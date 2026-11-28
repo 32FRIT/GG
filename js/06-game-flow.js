@@ -94,12 +94,12 @@
           const index = offsets[pos] + used[pos]++;
           const player = team[index];
           return player
-            ? `<div class="pitch-player has-player-card" aria-label="${esc(player.n)}">${cardHTML(player, "formation-player-card")}</div>`
-            : `<div class="pitch-player"><small>${POS_SHORT[roles[index]]}</small><b>—</b></div>`;
+            ? `<div class="pitch-player has-player-card" data-role="${roles[index] || ""}" aria-label="${esc(player.n)}">${cardHTML(player, "squad-player-card")}${roles[index] ? `<span class="match-role-tag" dir="ltr" aria-hidden="true"><i>${POS_SHORT[roles[index]] || roles[index]}</i><b>◆</b></span>` : ""}</div>`
+            : `<div class="pitch-player" data-role="${roles[index] || ""}"><small>${POS_SHORT[roles[index]]}</small><b>—</b></div>`;
         }).join("");
-        return `<div class="pitch-row">${players}</div>`;
+        return `<div class="pitch-row" data-line="${pos}" data-count="${count}">${players}</div>`;
       }).join("");
-      return `<div class="sec-title">${esc(title)} · <b dir="ltr">${formation.id}</b></div><div class="pitch">${rows}</div>`;
+      return `<div class="sec-title">${esc(title)} · <b dir="ltr">${formation.id}</b></div><div class="pitch fut-pitch lineup-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${rows}</div>`;
     }
 
     function matchRoleTag(role, warn) {
@@ -126,28 +126,28 @@
           const index = start + rowIndex;
           const player = team[index];
           const role = roles[index];
-          if (!player) return `<div class="pitch-player"><small>${POS_SHORT[role] || ""}</small><b>—</b></div>`;
+          if (!player) return `<div class="pitch-player" data-role="${role || ""}"><small>${POS_SHORT[role] || ""}</small><b>—</b></div>`;
           const rating = Number.isFinite(ratings[player.n]) ? ratings[player.n] : 6;
           const tone = rating < 6 ? "low" : rating < 7 ? "average" : "";
           const isMvp = player.n === mvpName;
-          return `<div class="pitch-player has-player-card"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card")}</div>${matchRoleTag(role, !playsRole(player, role))}</div>`;
+          return `<div class="pitch-player has-player-card" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card")}</div>${matchRoleTag(role, !playsRole(player, role))}</div>`;
         }).join("");
-        return `<div class="pitch-row">${players}</div>`;
+        return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
       }).join("");
     }
 
     function matchFormationHTML(myTeam, myFormation, myRatings, myMvp, opponentTeam, opponentFormation, opponentRatings, opponentMvp) {
       const mine = formationById(myFormation), theirs = formationById(opponentFormation);
-      const pitchHeight = Math.max(mine.lines.length, theirs.lines.length) * 136;
+      const pitchHeight = Math.max(mine.lines.length, theirs.lines.length) * 150;
       const pitchIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><circle cx="12" cy="12" r="3.2"/></svg>`;
       return `<div class="match-lineup" data-view="mine">
           <div class="match-lineup-view" data-lineup="mine">
             <div class="match-formation-label">تشكيلتك · <b dir="ltr">${mine.id}</b></div>
-            <div class="match-pitch single" style="--match-pitch-height:${pitchHeight}px;--match-row-count:${mine.lines.length}">${matchFormationRows(myTeam, mine.id, myRatings, myMvp, false)}</div>
+            <div class="match-pitch single fut-pitch" style="--match-pitch-height:${pitchHeight}px;--match-row-count:${mine.lines.length};--cols:${Math.max(...mine.lines.map(line => line[1]))}">${matchFormationRows(myTeam, mine.id, myRatings, myMvp, false)}</div>
           </div>
           <div class="match-lineup-view" data-lineup="opp" hidden>
             <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${theirs.id}</b></div>
-            <div class="match-pitch single" style="--match-pitch-height:${pitchHeight}px;--match-row-count:${theirs.lines.length}">${matchFormationRows(opponentTeam, theirs.id, opponentRatings, opponentMvp, false)}</div>
+            <div class="match-pitch single fut-pitch" style="--match-pitch-height:${pitchHeight}px;--match-row-count:${theirs.lines.length};--cols:${Math.max(...theirs.lines.map(line => line[1]))}">${matchFormationRows(opponentTeam, theirs.id, opponentRatings, opponentMvp, false)}</div>
           </div>
           <div class="match-pitch-tools" dir="ltr">
             <button type="button" class="match-view-btn active" data-match-view="mine" aria-pressed="true" aria-label="تشكيلتي" title="تشكيلتي">${pitchIcon}</button>
@@ -295,7 +295,7 @@
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار التشكيلة</span><span class="cnt">الجولة الأولى · اختار خطتك</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <p class="note">اختار الخطة قبل توزيع اللاعبين على المراكز.</p>
         <div class="formation-grid">${FORMATIONS.map(formation => `<button class="formation-option ${formation.id === selectedFormation ? "active" : ""}" data-choice-formation="${formation.id}" aria-pressed="${formation.id === selectedFormation}">
-          <b>${formation.id}</b><small>${formation.name}</small>
+          ${formationThumbHTML(formation)}<b>${formation.id}</b>
         </button>`).join("")}</div>`;
       bindQuitButton();
       app.querySelectorAll("[data-choice-formation]").forEach(button => {
@@ -315,8 +315,8 @@
               </button>`;
       const isCaptain = player.n === (S.captain && S.captain.n);
       const label = isCaptain ? `الكابتن ${esc(player.n)}` : `تبديل ${esc(player.n)} في مركز ${POS_NAME[role]}`;
-      return `<button class="pitch-player squad-slot has-player-card ${S.choiceSelectedIndex === index ? "selected" : ""}" data-choice-edit="${index}" data-choice-role="${role}" type="button" aria-label="${label}">
-                ${cardHTML(player, "choice-slot-card")}
+      return `<button class="pitch-player squad-slot has-player-card ${S.choiceSelectedIndex === index ? "selected" : ""}" data-choice-edit="${index}" data-choice-role="${role}" data-role="${role || ""}" type="button" aria-label="${label}">
+                ${cardHTML(player, "squad-player-card")}
                 ${role ? `<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span>` : ""}
               </button>`;
     }
@@ -364,7 +364,7 @@
           const index = offsets[position] + used[position]++;
           return choicePitchSlotHTML(index, S.roles[index], S.starters[index]);
         }).join("");
-        return `<div class="pitch-row">${cells}</div>`;
+        return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;
       }).join("");
       const sheetHTML = S.choiceBenchVisible ? `<div class="choice-bench-sheet"><div class="bench-grid">
           ${BENCH_SLOT_POSITIONS.map((position, index) => choiceBenchSlotHTML(index, position)).join("")}
@@ -403,7 +403,7 @@
           <span>كابتن: <b>${esc(S.captain.n)}</b></span>
           <span class="choice-live-ovr">OVR <b dir="ltr">${liveOverall}</b></span>
         </div>
-        <div class="pitch squad-pitch choice-draft-pitch">${rows}</div>
+        <div class="pitch squad-pitch fut-pitch choice-draft-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${rows}</div>
         ${sheetHTML}
         <div class="choice-draft-actions" dir="ltr">
           <button class="choice-bench-inline" id="choice-bench-inline" type="button">${S.choiceBenchVisible ? "إخفاء الاحتياطي" : "الاحتياطي"}</button>
@@ -615,12 +615,12 @@
           const role = S.roles[index];
           const player = S.starters[index];
           return player
-            ? `<div class="pitch-player squad-slot has-player-card">${cardHTML(player, "choice-slot-card")}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
-            : `<div class="pitch-player squad-slot empty">${emptySlotCardHTML(role)}</div>`;
+            ? `<div class="pitch-player squad-slot has-player-card" data-role="${role || ""}">${cardHTML(player, "squad-player-card")}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
+            : `<div class="pitch-player squad-slot empty" data-role="${role || ""}">${emptySlotCardHTML(role)}</div>`;
         }).join("");
-        return `<div class="pitch-row">${cells}</div>`;
+        return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;
       }).join("");
-      return `<div class="pitch squad-pitch choice-draft-pitch choice-bench-lineup">${rows}</div>`;
+      return `<div class="pitch squad-pitch fut-pitch choice-draft-pitch choice-bench-lineup" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${rows}</div>`;
     }
 
     function drawChoiceBenchRound() {

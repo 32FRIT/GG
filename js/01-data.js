@@ -122,24 +122,55 @@
       return shuffle(pool);
     }
     const FORMATIONS = [
+      { id: "3-1-4-2", name: "وسط مزدوج وارتكاز", lines: [["F", 2], ["M", 4], ["M", 1], ["D", 3], ["G", 1]] },
+      { id: "3-4-1-2", name: "صانع خلف مهاجمين", lines: [["F", 2], ["M", 1], ["M", 4], ["D", 3], ["G", 1]] },
+      { id: "3-4-2-1", name: "ثلاثي خلف المهاجم", lines: [["F", 1], ["M", 2], ["M", 4], ["D", 3], ["G", 1]] },
+      { id: "3-4-3", name: "ضغط هجومي", lines: [["F", 3], ["M", 4], ["D", 3], ["G", 1]] },
+      { id: "3-5-2", name: "سيطرة وسط", lines: [["F", 2], ["M", 5], ["D", 3], ["G", 1]] },
+      { id: "4-1-2-1-2", name: "معين واسع", lines: [["F", 2], ["M", 1], ["M", 2], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-1-2-1-2 (2)", name: "معين ضيق", lines: [["F", 2], ["M", 1], ["M", 2], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-1-3-2", name: "ارتكاز وثلاثي وسط", lines: [["F", 2], ["M", 3], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-1-4-1", name: "ارتكاز وأجنحة", lines: [["F", 1], ["M", 4], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-2-1-3", name: "صانع وثلاثي هجوم", lines: [["F", 3], ["M", 1], ["M", 2], ["D", 4], ["G", 1]] },
+      { id: "4-2-2-2", name: "ثنائي ارتكاز وثنائي صناعة", lines: [["F", 2], ["M", 2], ["M", 2], ["D", 4], ["G", 1]] },
+      { id: "4-2-3-1", name: "وسط وصانع لعب", lines: [["F", 1], ["M", 3], ["M", 2], ["D", 4], ["G", 1]] },
+      { id: "4-2-3-1 (2)", name: "أجنحة وصانع", lines: [["F", 1], ["M", 3], ["M", 2], ["D", 4], ["G", 1]] },
+      { id: "4-2-4", name: "هجوم مفتوح", lines: [["F", 4], ["M", 2], ["D", 4], ["G", 1]] },
+      { id: "4-3-1-2", name: "صانع خلف مهاجمين", lines: [["F", 2], ["M", 1], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-2-1", name: "شجرة كريسماس", lines: [["F", 1], ["M", 2], ["M", 3], ["D", 4], ["G", 1]] },
       { id: "4-3-3", name: "هجوم متوازن", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 (2)", name: "ارتكاز يمين", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 (3)", name: "ارتكاز يسار", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 (4)", name: "ثنائي ارتكاز", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
       { id: "4-3-3 DM", name: "ارتكاز دفاعي", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
       { id: "4-3-3 AM", name: "صانع لعب", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-4-1-1", name: "مهاجم وخلفه صانع", lines: [["F", 1], ["M", 1], ["M", 4], ["D", 4], ["G", 1]] },
       { id: "4-4-2", name: "توازن كلاسيكي", lines: [["F", 2], ["M", 4], ["D", 4], ["G", 1]] },
-      { id: "4-2-4", name: "هجوم مفتوح", lines: [["F", 4], ["M", 2], ["D", 4], ["G", 1]] },
-      { id: "4-2-3-1", name: "وسط وصانع لعب", lines: [["F", 1], ["M", 3], ["M", 2], ["D", 4], ["G", 1]] },
-      { id: "3-5-2", name: "سيطرة وسط", lines: [["F", 2], ["M", 5], ["D", 3], ["G", 1]] },
-      { id: "3-4-3", name: "ضغط هجومي", lines: [["F", 3], ["M", 4], ["D", 3], ["G", 1]] },
-      { id: "4-1-4-1", name: "ارتكاز وأجنحة", lines: [["F", 1], ["M", 4], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-4-2 (2)", name: "ثنائي ارتكاز", lines: [["F", 2], ["M", 4], ["D", 4], ["G", 1]] },
       { id: "4-5-1", name: "كتلة وسطية", lines: [["F", 1], ["M", 5], ["D", 4], ["G", 1]] },
+      { id: "4-5-1 (2)", name: "وسط بصانع", lines: [["F", 1], ["M", 5], ["D", 4], ["G", 1]] },
+      { id: "5-2-1-2", name: "خمسة خلفيين وصانع", lines: [["F", 2], ["M", 1], ["M", 2], ["D", 5], ["G", 1]] },
+      { id: "5-2-3", name: "دفاع بخمسة وهجوم ثلاثي", lines: [["F", 3], ["M", 2], ["D", 5], ["G", 1]] },
       { id: "5-3-2", name: "دفاع وهجمات مرتدة", lines: [["F", 2], ["M", 3], ["D", 5], ["G", 1]] },
-      { id: "5-4-1", name: "دفاع محكم", lines: [["F", 1], ["M", 4], ["D", 5], ["G", 1]] },
-      { id: "3-4-2-1", name: "ثلاثي خلف المهاجم", lines: [["F", 1], ["M", 2], ["M", 4], ["D", 3], ["G", 1]] }
+      { id: "5-4-1", name: "دفاع محكم", lines: [["F", 1], ["M", 4], ["D", 5], ["G", 1]] }
     ];
+    /* Mini pitch with dots for the formation picker screens */
+    const formationThumbHTML = formation => {
+      const rows = formation.lines.length;
+      const dots = formation.lines.map(([, count], row) => {
+        const y = 9 + row * (50 / Math.max(rows - 1, 1));
+        const half = 30 + (y / 62) * 16;
+        return Array.from({ length: count }, (_, i) => {
+          const x = 50 - half + (2 * half) * (i + 1) / (count + 1);
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7"/>`;
+        }).join("");
+      }).join("");
+      return `<svg class="formation-thumb" viewBox="0 0 100 64" aria-hidden="true"><polygon class="tp" points="20,2 80,2 98,62 2,62"/><path class="tl" d="M50 2V62M12 32H88M38 62V54H62V62M42 12H58"/><circle class="tc" cx="50" cy="32" r="8"/>${dots}</svg>`;
+    };
     const DEFAULT_FORMATION = "4-3-3";
     let selectedFormation = DEFAULT_FORMATION;
     let opponentFormation = DEFAULT_FORMATION;
-    const formationById = id => FORMATIONS.find(f => f.id === id) || FORMATIONS[0];
+    const formationById = id => FORMATIONS.find(f => f.id === id) || FORMATIONS.find(f => f.id === DEFAULT_FORMATION);
     const PLAYER_BY_NAME = new Map(P.map(player => [player.n, player]));
     const COACH_BY_NAME = new Map(COACHES.map(coach => [coach.n, coach]));
     const formationSlots = id => {
@@ -148,19 +179,37 @@
       return ["G", ...Array(counts.D).fill("D"), ...Array(counts.M).fill("M"), ...Array(counts.F).fill("F")];
     };
     const FORMATION_ROLE_LINES = {
+      "3-1-4-2": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CM", "RM", "CDM"], F: ["ST", "ST"] },
+      "3-4-1-2": { D: ["CB", "CB", "CB"], M: ["CAM", "LM", "CM", "CM", "RM"], F: ["ST", "ST"] },
+      "3-4-2-1": { D: ["CB", "CB", "CB"], M: ["CAM", "CAM", "LM", "CM", "CM", "RM"], F: ["ST"] },
+      "3-4-3": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CM", "RM"], F: ["LW", "ST", "RW"] },
+      "3-5-2": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CDM", "CM", "RM"], F: ["ST", "ST"] },
+      "4-1-2-1-2": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "LM", "RM", "CDM"], F: ["ST", "ST"] },
+      "4-1-2-1-2 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM", "CDM"], F: ["ST", "ST"] },
+      "4-1-3-2": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "RM", "CDM"], F: ["ST", "ST"] },
+      "4-1-4-1": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM", "CDM"], F: ["ST"] },
+      "4-2-1-3": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CDM", "CDM"], F: ["LW", "ST", "RW"] },
+      "4-2-2-2": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CAM", "CDM", "CDM"], F: ["ST", "ST"] },
+      "4-2-3-1": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CAM", "CAM", "CDM", "CDM"], F: ["ST"] },
+      "4-2-3-1 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CAM", "RM", "CDM", "CDM"], F: ["ST"] },
+      "4-2-4": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM"], F: ["LW", "ST", "ST", "RW"] },
+      "4-3-1-2": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM", "CM"], F: ["ST", "ST"] },
+      "4-3-2-1": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CAM", "CM", "CM", "CM"], F: ["ST"] },
       "4-3-3": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM", "CM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["CDM", "CM", "CM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 (3)": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM", "CDM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 (4)": { D: ["LB", "CB", "CB", "RB"], M: ["CDM", "CM", "CDM"], F: ["LW", "ST", "RW"] },
       "4-3-3 DM": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CDM", "CM"], F: ["LW", "ST", "RW"] },
       "4-3-3 AM": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CAM", "CM"], F: ["LW", "ST", "RW"] },
-      "4-2-4": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM"], F: ["LW", "ST", "ST", "RW"] },
+      "4-4-1-1": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "LM", "CM", "CM", "RM"], F: ["ST"] },
       "4-4-2": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM"], F: ["ST", "ST"] },
-      "4-2-3-1": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CAM", "CAM", "CDM", "CDM"], F: ["ST"] },
-      "3-5-2": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CDM", "CM", "RM"], F: ["ST", "ST"] },
-      "3-4-3": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CM", "RM"], F: ["LW", "ST", "RW"] },
-      "4-1-4-1": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM", "CDM"], F: ["ST"] },
+      "4-4-2 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CDM", "CDM", "RM"], F: ["ST", "ST"] },
       "4-5-1": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CDM", "CM", "RM"], F: ["ST"] },
+      "4-5-1 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CAM", "CM", "RM"], F: ["ST"] },
+      "5-2-1-2": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM"], F: ["ST", "ST"] },
+      "5-2-3": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CM", "CM"], F: ["LW", "ST", "RW"] },
       "5-3-2": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CM", "CDM", "CM"], F: ["ST", "ST"] },
-      "5-4-1": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM"], F: ["ST"] },
-      "3-4-2-1": { D: ["CB", "CB", "CB"], M: ["CAM", "CAM", "LM", "CM", "CM", "RM"], F: ["ST"] }
+      "5-4-1": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM"], F: ["ST"] }
     };
     const POSITION_GROUP = {
       GK: "G", CB: "D", LB: "D", RB: "D",

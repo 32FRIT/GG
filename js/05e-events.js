@@ -239,7 +239,7 @@
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="formation-grid">
     ${FORMATIONS.map(f => `<button class="formation-option ${f.id === selectedFormation ? "active" : ""}" data-formation="${f.id}" aria-pressed="${f.id === selectedFormation}">
-      <b>${f.id}</b><small>${f.name}</small>
+      ${formationThumbHTML(f)}<b>${f.id}</b>
     </button>`).join("")}
   </div>
   <button class="btn w" id="continue">اختار الخطة دي وكمل</button>`;

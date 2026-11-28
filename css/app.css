@@ -2920,3 +2920,120 @@
     .squad-screen .squad-pitch .squad-slot > .fc.custom-player-card {
       width: min(90%, var(--card-w))
     }
+
+/* ===== FUT-style pitch: one look for every formation screen (squad, draft, choose-a-card, match, last team) ===== */
+.fut-pitch {
+  --card-w: min(22cqw, calc(92cqw / var(--cols, 4)));
+  border: 0 !important;
+  border-radius: 12px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(70,130,88,.22) 0 22%, transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 34px, rgba(0,0,0,.07) 34px 68px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, rgba(0,0,0,.02) 1px 4px, transparent 4px 26px),
+    radial-gradient(ellipse at 50% 50%, #1a4a30 0%, #11331f 62%, #0a2014 100%) !important;
+  box-shadow: inset 0 0 90px rgba(0,0,0,.65), inset 0 0 16px rgba(0,0,0,.4) !important;
+}
+.pitch.fut-pitch { container-type: inline-size }
+.pitch.fut-pitch::before {
+  content: ""; position: absolute; z-index: 1; left: 50%; top: 50%;
+  width: 48%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(255,255,255,.2); border-radius: 50%; pointer-events: none;
+}
+.pitch.fut-pitch::after {
+  content: ""; position: absolute; z-index: 1; left: 50%; bottom: 0;
+  width: 62%; height: 17%; transform: translateX(-50%);
+  border: 1.5px solid rgba(255,255,255,.2); border-bottom: 0; border-radius: 6px 6px 0 0; pointer-events: none;
+}
+.fut-pitch .pitch-row { position: relative; z-index: 2; justify-content: space-evenly; gap: 0 }
+.fut-pitch .pitch-player { padding: 0 2px }
+
+/* card size: same rule everywhere */
+.fut-pitch .pitch-player.has-player-card,
+.fut-pitch .pitch-player.squad-slot {
+  flex: 0 0 auto; width: calc(var(--card-w) + 4px); max-width: none; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+}
+.fut-pitch .pitch-player.has-player-card > .fc,
+.fut-pitch .pitch-player.has-player-card .match-player-art { width: var(--card-w); margin: 0; flex: none }
+.fut-pitch .pitch-player.has-player-card .match-player-art > .fc { width: 100%; margin: 0 }
+.fut-pitch .pitch-player.has-player-card > .fc.custom-player-card { width: var(--card-w); margin: 0 }
+.fut-pitch .fc { filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)) }
+.fut-pitch .pitch-player.empty { width: var(--card-w); aspect-ratio: 3/4.05; height: auto; padding: 0; flex: none }
+.fut-pitch .pitch-player.empty .empty-slot-card { width: 100%; max-width: none; margin: 0 }
+
+/* position tag under the card: dark pill with diamonds, slightly over the card edge */
+.fut-pitch .match-role-tag {
+  position: relative; z-index: 4; margin-top: -9px; min-width: 38px; justify-content: center;
+  padding: 1px 6px; border: 0; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(14,40,62,.97), rgba(6,22,36,.97));
+  color: #fff; font-size: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+.fut-pitch .match-role-tag b { display: inline; color: #35d8ff; font-size: 8px; letter-spacing: -1px }
+.fut-pitch .match-role-tag:not(.warn) b::after { content: "◆" }
+.fut-pitch .match-role-tag.warn { background: linear-gradient(180deg, rgba(70,12,16,.97), rgba(40,6,8,.97)) }
+
+/* tidy FUT-like stagger: striker in front, wings a bit back, CDM back, CAM forward, wing-backs forward */
+.fut-pitch .pitch-row > * { transition: none }
+.fut-pitch .pitch-row[data-line="F"][data-count="3"] > :nth-child(2) { translate: 0 calc(var(--card-w) * -.34) }
+.fut-pitch .pitch-row[data-line="F"] > [data-role="LW"],
+.fut-pitch .pitch-row[data-line="F"] > [data-role="RW"] { translate: 0 calc(var(--card-w) * .14) }
+.fut-pitch .pitch-row[data-line="M"] > [data-role="CDM"] { translate: 0 calc(var(--card-w) * .1) }
+.fut-pitch .pitch-row[data-line="M"] > [data-role="CAM"] { translate: 0 calc(var(--card-w) * -.22) }
+.fut-pitch .pitch-row[data-line="M"] > [data-role="LM"],
+.fut-pitch .pitch-row[data-line="M"] > [data-role="RM"] { translate: 0 calc(var(--card-w) * -.14) }
+.fut-pitch .pitch-row[data-line="D"] > [data-role="LWB"],
+.fut-pitch .pitch-row[data-line="D"] > [data-role="RWB"] { translate: 0 calc(var(--card-w) * -.22) }
+.fut-pitch .pitch-row[data-line="D"][data-count="3"] > :nth-child(2) { translate: 0 calc(var(--card-w) * .16) }
+
+/* plain pitch (last online team): rows sized by content */
+.pitch.lineup-pitch { display: flex; flex-direction: column; gap: calc(var(--card-w) * .32); padding: calc(var(--card-w) * .55) 2px calc(var(--card-w) * .35) }
+
+/* squad screen + choose-a-card screen: pitch fills the height, cards sized by width and row height */
+.squad-screen .squad-pitch.fut-pitch,
+.choice-draft-pitch.fut-pitch {
+  container-type: size; display: flex; flex-direction: column; gap: 0; justify-content: flex-start;
+  padding: 96px 0 40px !important;
+  --row-h: calc((100cqh - 136px) / var(--rows));
+  --card-w: min(22cqw, calc(92cqw / var(--cols)), calc((var(--row-h) + 8px) * .7407));
+}
+.choice-draft-pitch.fut-pitch { padding: 40px 0 26px !important; --row-h: calc((100cqh - 66px) / var(--rows)) }
+.choice-bench-lineup.fut-pitch { padding: 34px 0 20px !important; --row-h: calc((100cqh - 54px) / var(--rows)) }
+.squad-screen .squad-pitch.fut-pitch .pitch-row,
+.choice-draft-pitch.fut-pitch .pitch-row { flex: 1 1 0; min-height: 0; align-items: center }
+.squad-screen .squad-pitch.fut-pitch .squad-slot,
+.choice-draft-pitch.fut-pitch .squad-slot { height: auto; flex: 0 0 auto; width: calc(var(--card-w) + 4px); max-width: none; padding: 0 2px; justify-content: center }
+.squad-screen .squad-pitch.fut-pitch .squad-slot > .fc,
+.choice-draft-pitch.fut-pitch .squad-slot > .fc { flex: none; width: var(--card-w) }
+.squad-screen .squad-pitch.fut-pitch .squad-slot.empty,
+.choice-draft-pitch.fut-pitch .squad-slot.empty { width: var(--card-w); height: auto; aspect-ratio: 3/4.05; flex: none; padding: 0 }
+.choice-draft-pitch.fut-pitch .pitch-player.has-player-card { width: calc(var(--card-w) + 4px) }
+.squad-screen .squad-pitch.fut-pitch .squad-slot > .fc.custom-player-card { width: var(--card-w) }
+
+/* match screen: fixed-height pitch, one team per view */
+.match-pitch.single.fut-pitch { --card-w: min(21vw, 84px, calc(92vw / var(--cols, 4))); border-radius: 10px }
+.match-pitch.single.fut-pitch .pitch-row { justify-content: space-evenly; align-items: center }
+.match-pitch.single.fut-pitch .pitch-player { flex: 0 0 auto; max-width: none }
+.match-pitch.single.fut-pitch::before { top: 50%; left: 50%; right: auto; width: 40%; aspect-ratio: 1; height: auto; border: 1.5px solid rgba(255,255,255,.2); border-radius: 50%; transform: translate(-50%, -50%) }
+.match-pitch.single.fut-pitch::after { top: auto; bottom: 0; width: 60%; height: 15%; aspect-ratio: auto; border: 1.5px solid rgba(255,255,255,.2); border-bottom: 0; border-radius: 6px 6px 0 0; transform: translateX(-50%) }
+
+/* ===== Formation picker: mini pitch thumbnails ===== */
+.formation-grid:has(.formation-thumb) { gap: 10px }
+.formation-option:has(.formation-thumb) {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  min-height: 0; padding: 10px 8px 8px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), var(--card);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+.formation-option:has(.formation-thumb) b { font-size: 16px; line-height: 1.2 }
+.formation-option:has(.formation-thumb) small { margin-top: 0; font-size: 11px }
+.formation-thumb { width: 100%; max-width: 150px; height: auto; display: block; overflow: visible }
+.formation-thumb .tp { fill: #17402a; stroke: rgba(255,255,255,.14); stroke-width: .8 }
+.formation-thumb .tl, .formation-thumb .tc { fill: none; stroke: rgba(255,255,255,.22); stroke-width: .6 }
+.formation-thumb circle:not(.tc) { fill: #fff; filter: drop-shadow(0 0 1.5px rgba(255,255,255,.7)) }
+.formation-option.active .formation-thumb .tp { stroke: var(--ac); stroke-width: 1.2 }
+.market-item-info:has(.formation-thumb) { display: flex; flex-direction: column; align-items: center; gap: 3px }
+.market-item-info .formation-thumb { max-width: 130px }
+.formation-grid:has(.formation-thumb) { direction: ltr }
+.formation-grid:has(.formation-thumb) .formation-option { direction: rtl }
+.match-pitch.single.fut-pitch { padding-top: calc(var(--card-w) * .4); --card-w: min(21vw, 84px, calc(88vw / var(--cols, 4))) }

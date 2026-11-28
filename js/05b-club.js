@@ -14,7 +14,7 @@
   <p class="note">اختار تشكيلتك الأولى مجانًا. تقدر تشتري تشكيلات إضافية من السوق مقابل ${formatCoins(FORMATION_PRICE)} 🪙 لكل تشكيلة.</p>
   <div class="formation-grid mt">
     ${FORMATIONS.map(formation => `<button class="formation-option" data-club-formation="${formation.id}">
-      <b>${formation.id}</b><small>${formation.name}</small>
+      ${formationThumbHTML(formation)}<b>${formation.id}</b>
     </button>`).join("")}
   </div>`;
       $("bk").onclick = screenHome;
@@ -168,12 +168,12 @@
             const active = owned && id === club.formation;
             if (!owned && draft && freeFormationId) {
               return `<button class="formation-option" data-select-free-formation="${id}">
-            <b dir="ltr">${formation.id}</b><small>${formation.name} · اختيار مجاني</small>
+            ${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b><small>اختيار مجاني</small>
           </button>`;
             }
             if (!owned) return "";
             return `<button class="formation-option ${active ? "active" : ""}" data-switch-club-formation="${id}">
-            <b dir="ltr">${formation.id}</b><small>${formation.name} · ${active ? "الحالية" : "تبديل"}</small>
+            ${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b><small>${active ? "الحالية" : "تبديل"}</small>
           </button>`;
           }).join("")}
   </div>
@@ -223,15 +223,15 @@
           const role = roles[index];
           const warn = player && role && !playsRole(player, role);
           return `<button class="pitch-player squad-slot ${player ? "has-player-card" : "empty"} ${selected ? "selected" : ""}"
-            data-squad-slot="starter" data-index="${index}" data-position="${position}" aria-pressed="${!!selected}"
+            data-squad-slot="starter" data-index="${index}" data-position="${position}" data-role="${role || ""}" aria-pressed="${!!selected}"
             aria-label="${player ? `اختيار ${esc(player.n)}` : `إضافة ${POS_NAME[role]}`}">
             ${player ? cardHTML(player, "squad-player-card") : emptySlotCardHTML(role)}
             ${player && role ? `<span class="match-role-tag${warn ? " warn" : ""}" dir="ltr" aria-hidden="true"><i>${POS_SHORT[role] || role}</i><b>${warn ? "!" : "◆"}</b></span>` : ""}
           </button>`;
         }).join("");
-        return `<div class="pitch-row">${players}</div>`;
+        return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
       }).join("");
-      return `<div class="pitch squad-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${overlayHTML || ""}${rows}</div>`;
+      return `<div class="pitch squad-pitch fut-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${overlayHTML || ""}${rows}</div>`;
     }
 
     function squadSlotPlayer(slot) {

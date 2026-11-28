@@ -355,7 +355,7 @@
               !guestProgress.club ? "اختار تشكيلتك" : !canAfford ? "رصيد غير كافٍ" :
                 `${guestProgress.club.confirmed ? "شراء" : "إضافة"} · ${formatCoins(FORMATION_PRICE)} 🪙`;
             return `<div class="market-item" data-market-search-item>
-              <div class="market-item-info"><b dir="ltr">${formation.id}</b><small>${esc(formation.name)} · السعر ${formatCoins(FORMATION_PRICE)} 🪙</small></div>
+              <div class="market-item-info">${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b><small>السعر ${formatCoins(FORMATION_PRICE)} 🪙</small></div>
               <button class="btn g sm market-price ${owned ? "owned" : ""}" data-buy-formation="${FORMATIONS.indexOf(formation)}"
                 ${active || owned || !guestProgress.club || !canAfford ? "disabled" : ""}>${label}</button>
             </div>`;
