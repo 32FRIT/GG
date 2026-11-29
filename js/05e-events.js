@@ -44,8 +44,15 @@
         flags.won = true;
         writeFlag(config.cupWonKey);
         if (!flags.granted) {
-          flags.granted = true; freePackChances++;
+          flags.granted = true;
           writeFlag(config.rewardKey);
+          /* المكافأة بقت هدية في صندوق الهدايا: تتستلم من هناك الأول، وبعدين تتفتح يدويًا من شاشة الحزم */
+          if (typeof window.ggGrantTournamentGift === "function") {
+            window.ggGrantTournamentGift(eventId);
+            toast(`كسبت ${config.name} · استلم هديتك من صندوق الهدايا 🎁`);
+            return screenHome();
+          }
+          freePackChances++;
           savePackChances();
           return screenPacks();
         }

@@ -1,7 +1,7 @@
 /* ================= SCREENS · 05b-club.js ================= */
     function openMarket(position, target, returnTo) {
       selectedSquadSlot = null;
-      marketContext = { position: position === "ANY" ? "ALL" : position, roles: [], target, returnTo, query: "", ratingMin: "", ratingMax: "", priceMin: "", priceMax: "", filtersOpen: false, searchOpen: false };
+      marketContext = { position: position === "ANY" ? "ALL" : position, roles: [], target, returnTo, query: "", ratingSort: "", priceSort: "", filtersOpen: false, searchOpen: false };
       screenMarket();
     }
 
@@ -323,80 +323,6 @@
       screenMyTeam();
     }
 
-    function reservePlayersForSlot(target) {
-      if (!guestProgress.club || target.area !== "starter") return [];
-      return guestProgress.club.bench
-        .map((name, index) => ({ player: name && findPlayer(name), index }))
-        .filter(item => item.player && canPlayerUseSlot(item.player.n, target));
-    }
-
-    function screenReserveChoices(target) {
-      _origPush(screenReserveChoices);
-      const candidates = reservePlayersForSlot(target);
-      if (!candidates.length) {
-        return openMarket(squadSlotPosition(target), {
-          kind: "player",
-          area: target.area,
-          index: target.index,
-          position: squadSlotRole(target) || squadSlotPosition(target)
-        }, "team");
-      }
-
-      const position = squadSlotPosition(target);
-      app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">اختار من الاحتياطي</span><span class="cnt">${POS_NAME[position]}</span></div>
-  <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">عندك ${candidates.length} لاعب مناسب للمركز ده في الاحتياطي.</p>
-  <div class="market-list player-grid">
-    ${candidates.map(({ player, index }) => `<div class="market-item player-market-card">
-      ${cardHTML(player, "reserve-choice-card")}
-      <button class="btn sm" data-use-reserve="${index}">إضافة للتشكيلة</button>
-    </div>`).join("")}
-  </div>
-  <button class="btn g w mt" id="reserve-market">شراء لاعب من السوق</button>`;
-      $("bk").onclick = screenMyTeam;
-      $("reserve-market").onclick = () => openMarket(position, {
-        kind: "player",
-        area: target.area,
-        index: target.index,
-        position: squadSlotRole(target) || position
-      }, "team");
-      app.querySelectorAll("[data-use-reserve]").forEach(button => {
-        button.onclick = () => {
-          const currentTarget = { area: target.area, index: target.index };
-          if (squadSlotPlayer(currentTarget) !== null) {
-            toast("المكان لم يعد فارغًا");
-            return screenMyTeam();
-          }
-          selectedSquadSlot = { area: "bench", index: Number(button.dataset.useReserve) };
-          moveSelectedSquadPlayer(currentTarget);
-        };
-      });
-    }
-
-    function handleSquadSlotTap(area, index, position) {
-      const target = { area, index };
-      if (!selectedSquadSlot) {
-        if (squadSlotPlayer(target)) {
-          selectedSquadSlot = target;
-          if (area === "bench") showBench = true;
-          return screenMyTeam();
-        }
-        if (area === "starter" && reservePlayersForSlot(target).length) {
-          return screenReserveChoices(target);
-        }
-        const requiredRole = area === "starter" ? squadSlotRole(target) : null;
-        openMarket(position || "ANY", {
-          kind: "player",
-          area,
-          index,
-          position: requiredRole || position || null
-        }, "team");
-        return;
-      }
-      moveSelectedSquadPlayer(target);
-    }
-
     function moveSelectedPlayerBetweenSquadAreas() {
       if (!selectedSquadSlot) return;
       const destination = selectedSquadSlot.area === "starter" ? "bench" : "starter";
@@ -404,22 +330,6 @@
       const target = firstEmptySquadSlot(destination, playerName);
       if (!target) return toast("مفيش مكان مناسب وفاضي");
       moveSelectedSquadPlayer(target);
-    }
-
-    function openSquadPlayerSwap() {
-      if (!selectedSquadSlot || !guestProgress.club) return;
-      const slot = { ...selectedSquadSlot };
-      const playerName = squadSlotPlayer(slot);
-      const player = findPlayer(playerName);
-      if (!player) return toast("اللاعب المحدد غير موجود");
-      const slotGroup = squadSlotPosition(slot) || player.p;
-      openMarket(slotGroup, {
-        kind: "player",
-        area: slot.area,
-        index: slot.index,
-        position: squadSlotRole(slot) || slotGroup,
-        replaceName: player.n
-      }, "team");
     }
 
     function removeDraftSquadPlayer() {
@@ -436,43 +346,6 @@
       saveGuestProgress();
       toast("تمت إزالة اللاعب بدون خصم");
       screenMyTeam();
-    }
-
-    function squadSelectionHTML() {
-      if (!selectedSquadSlot) return "";
-      const playerName = squadSlotPlayer(selectedSquadSlot);
-      if (!playerName) {
-        selectedSquadSlot = null;
-        return "";
-      }
-      const player = findPlayer(playerName);
-      if (!player) return "";
-      const slot = selectedSquadSlot;
-      const destination = slot.area === "starter" ? "الاحتياطي" : "التشكيلة الأساسية";
-      const hasTarget = !!firstEmptySquadSlot(slot.area === "starter" ? "bench" : "starter", playerName);
-      const selectedGroup = squadSlotPosition(slot) || player.p;
-      const selectedRole = squadSlotRole(slot);
-      const selectedPlace = slot.area === "starter" ? "أساسي" : "احتياطي";
-      const effectiveRating = selectedRole ? slotEffectiveRating(player, selectedRole, selectedGroup) : null;
-      const saleValue = guestProgress.club.confirmed ? cardSalePrice(player) : null;
-      return `<section class="squad-action-panel" aria-label="إجراءات اللاعب المحدد">
-        <div class="squad-player-summary">
-          <div class="squad-selected-art">${cardHTML(player, "squad-selected-card", "", selectedRole)}</div>
-          <div class="squad-selection-copy">
-            <small>${selectedPlace} · ${POS_NAME[selectedRole] || POS_NAME[selectedGroup] || selectedGroup}</small>
-            <strong>${esc(playerName)}</strong>
-            <span>OVR ${player.r}${effectiveRating !== null && effectiveRating !== player.r ? ` · ${POS_SHORT[selectedRole] || selectedRole} ${effectiveRating}` : ""}</span>
-          </div>
-        </div>
-        <p class="squad-selection-hint">اضغط على لاعب آخر للتبديل</p>
-        <div class="squad-action-buttons">
-          <button class="btn" id="auto-squad-move" ${hasTarget ? "" : "disabled"}>${slot.area === "starter" ? "نقل للاحتياطي" : "نقل للأساسي"}</button>
-          <button class="btn g" id="swap-selected-player">استبدال</button>
-          ${saleValue ? `<button class="btn sell" id="sell-selected-player">بيع ${formatCoins(saleValue)} 🪙</button>` : ""}
-          ${guestProgress.club.confirmed ? "" : `<button class="btn g" id="remove-draft-player">إزالة</button>`}
-          <button class="btn g" id="cancel-squad-selection">إلغاء</button>
-        </div>
-      </section>`;
     }
 
     function screenMyTeam() {
@@ -663,3 +536,1036 @@
         position === null && club.bench[index] === null);
       return flexibleIndex === -1 ? null : { key: "bench", index: flexibleIndex };
     }
+
+/* ================= أضافي اللاعبين + سلوك التشكيلة + المدربين (اتنقل من 05c-market.js) ================= */
+    /* كل كود النادي/التشكيلة/المخزن هنا؛ ملف 05c-market.js فيه السوق والحزم بس. */
+
+    function openCardSaleDialog(card, onConfirm) {
+      const salePrice = cardSalePrice(card);
+      if (salePrice === null || salePrice <= 0) {
+        toast("سعر البيع غير متاح");
+        return;
+      }
+      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
+        toast("رصيدك وصل للحد الأقصى للكوينز");
+        return;
+      }
+      const loss = card.price - salePrice;
+      const returnFocus = document.activeElement;
+      const overlay = document.createElement("div");
+      overlay.className = "pick-overlay sale-overlay";
+      overlay.innerHTML = `
+        <div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="sale-dialog-title">
+          <div class="pick-dialog-title" id="sale-dialog-title">تأكيد بيع الكارت</div>
+          <h3>${esc(card.n)}</h3>
+          <div class="sale-breakdown">
+            <span>السعر الحالي: <b>${formatCoins(card.price)} 🪙</b></span>
+            <span class="loss">الخسارة: <b>${formatCoins(loss)} 🪙</b></span>
+            <span>هتستلم: <b>${formatCoins(salePrice)} 🪙</b></span>
+          </div>
+          <div class="pick-actions">
+            <button class="btn" type="button" data-confirm-sale>تأكيد البيع</button>
+            <button class="btn g" type="button" data-cancel-sale>إلغاء</button>
+          </div>
+        </div>`;
+      document.body.appendChild(overlay);
+
+      const close = () => {
+        overlay.remove();
+        document.removeEventListener("keydown", handleKeydown);
+        if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus();
+      };
+      const handleKeydown = event => {
+        if (event.key === "Escape") close();
+      };
+      overlay.addEventListener("click", event => {
+        if (event.target === overlay) close();
+      });
+      overlay.querySelector("[data-cancel-sale]").onclick = close;
+      overlay.querySelector("[data-confirm-sale]").onclick = () => {
+        close();
+        onConfirm(salePrice);
+      };
+      document.addEventListener("keydown", handleKeydown);
+      overlay.querySelector("[data-confirm-sale]").focus();
+    }
+
+    function sellOwnedSquadPlayer(player) {
+      const club = guestProgress.club;
+      if (!club || !club.confirmed || !player) return toast("لا يمكن البيع قبل تأكيد التشكيلة");
+      const starterIndex = club.starters.indexOf(player.n);
+      const benchIndex = club.bench.indexOf(player.n);
+      const slot = starterIndex >= 0
+        ? { area: "starter", index: starterIndex }
+        : benchIndex >= 0 ? { area: "bench", index: benchIndex } : null;
+      if (!slot) return toast("اللاعب غير موجود في تشكيلتك");
+      openCardSaleDialog(player, salePrice => {
+        const currentClub = guestProgress.club;
+        const key = slot.area === "starter" ? "starters" : "bench";
+        if (!currentClub || !currentClub.confirmed || currentClub[key][slot.index] !== player.n) {
+          return toast("اللاعب لم يعد في هذا المكان");
+        }
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
+          return toast("رصيدك وصل للحد الأقصى للكوينز");
+        }
+        const previous = snapshotClubProgress();
+        currentClub[key][slot.index] = null;
+        delete currentClub.assetCosts.players[player.n];
+        guestProgress.coins += salePrice;
+        selectedSquadSlot = null;
+        showBench = slot.area === "bench";
+        if (!commitClubProgress(previous)) return screenMyTeam();
+        toast(`تم بيع ${player.n} · +${formatCoins(salePrice)} 🪙`);
+        screenMyTeam();
+      });
+    }
+
+    function sellClubCoach(coachIndex) {
+      const club = guestProgress.club;
+      const coach = COACHES[coachIndex];
+      if (!club || !coach || !club.coaches.includes(coach.n)) {
+        return toast("المدرب غير موجود في مجموعتك");
+      }
+      openCardSaleDialog(coach, salePrice => {
+        const currentClub = guestProgress.club;
+        if (!currentClub || !currentClub.coaches.includes(coach.n)) {
+          return toast("المدرب لم يعد في مجموعتك");
+        }
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
+          return toast("رصيدك وصل للحد الأقصى للكوينز");
+        }
+        const previous = snapshotClubProgress();
+        currentClub.coaches = currentClub.coaches.filter(name => name !== coach.n);
+        delete currentClub.assetCosts.coaches[coach.n];
+        if (currentClub.coach === coach.n) currentClub.coach = currentClub.coaches[0] || null;
+        guestProgress.coins += salePrice;
+        if (!commitClubProgress(previous)) return screenClubCoaches();
+        toast(`تم بيع ${coach.n} · +${formatCoins(salePrice)} 🪙`);
+        screenClubCoaches();
+      });
+    }
+
+    function selectClubCoach(coach) {
+      const club = guestProgress.club;
+      if (!club || !club.coaches.includes(coach.n)) return toast("المدرب غير موجود في مجموعتك");
+      if (club.coach === coach.n) return toast("المدرب الحالي بالفعل");
+      club.coach = coach.n;
+      saveGuestProgress();
+      toast(`المدرب الحالي: ${coach.n}`);
+      screenMyTeam();
+    }
+
+    function openClubCoachSwap() {
+      const club = guestProgress.club;
+      if (!club || !club.coach) return toast("اختار مدربك الأول");
+      openMarket("COACH", { kind: "coach", replaceName: club.coach }, "coaches");
+    }
+
+    function removeDraftClubCoach(coachIndex) {
+      const club = guestProgress.club;
+      const coach = COACHES[coachIndex];
+      if (!club || club.confirmed || !coach || !club.coaches.includes(coach.n)) {
+        return toast("لا يمكن إزالة المدرب من هنا");
+      }
+      const previous = snapshotClubProgress();
+      club.coaches = club.coaches.filter(name => name !== coach.n);
+      delete club.assetCosts.coaches[coach.n];
+      if (club.coach === coach.n) club.coach = club.coaches[0] || null;
+      if (!commitClubProgress(previous)) return screenClubCoaches();
+      toast(`تمت إزالة ${coach.n} قبل التأكيد`);
+      screenClubCoaches();
+    }
+
+    function screenClubCoaches() {
+      _origPush(screenClubCoaches);
+      const club = guestProgress.club;
+      if (!club) return screenMyTeam();
+      const coaches = club.coaches
+        .map(name => COACHES.find(coach => coach.n === name))
+        .filter(Boolean);
+      app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">مدربو تشكيلتي</span><span class="cnt">${coaches.length} مدرب</span></div>
+  <button class="btn g sm" id="bk">رجوع</button></div>
+  ${coaches.length ? `<div class="rows">${coaches.map(coach => {
+        const salePrice = cardSalePrice(coach);
+        const canSell = salePrice !== null && salePrice > 0;
+        const action = !club.confirmed
+          ? `<button class="btn g sm" data-remove-draft-coach="${COACHES.indexOf(coach)}">إزالة</button>`
+          : club.coach === coach.n
+            ? ""
+            : `<button class="btn g sm sell" data-sell-coach="${COACHES.indexOf(coach)}" ${canSell ? "" : "disabled"}>بيع</button>`;
+        return `<div class="row">
+      <span class="n">${esc(coach.n)} · تقييم ${coach.r}</span>
+      <div class="coach-collection-actions">
+        <button class="btn g sm" data-select-coach="${COACHES.indexOf(coach)}" ${club.coach === coach.n ? "disabled" : ""}>
+          ${club.coach === coach.n ? "الحالي" : "اختيار"}
+        </button>
+        ${action}
+      </div>
+    </div>`;
+      }).join("")}</div>` : `<p class="note">لسه ماعندكش مدربين. أضف مدربًا من السوق.</p>`}
+  <button class="btn g w mt" id="swap-club-coach" ${club.coach ? "" : "disabled"}>تبديل المدرب الحالي</button>
+  <button class="btn w mt" id="add-club-coach">إضافة مدربين من السوق</button>`;
+      $("bk").onclick = screenMyTeam;
+      $("add-club-coach").onclick = () => openMarket("COACH", { kind: "coach" }, "coaches");
+      $("swap-club-coach").onclick = openClubCoachSwap;
+      app.querySelectorAll("[data-select-coach]").forEach(button => {
+        button.onclick = () => selectClubCoach(COACHES[Number(button.dataset.selectCoach)]);
+      });
+      app.querySelectorAll("[data-sell-coach]").forEach(button => {
+        button.onclick = () => sellClubCoach(Number(button.dataset.sellCoach));
+      });
+      app.querySelectorAll("[data-remove-draft-coach]").forEach(button => {
+        button.onclick = () => removeDraftClubCoach(Number(button.dataset.removeDraftCoach));
+      });
+    }
+
+/* ================= أضافي اللاعبين · شاشة "اللاعبون" ================= */
+    /* أي لاعب تكسبه والتشكيلة كاملة بيتحفظ هنا، والشاشة بتعرض الاحتياطي وأضافي
+       بنفس شكل السوق وتصفية السوق (بحث + تقييم + مراكز). */
+    const CLUB_STORE_KEY = "gg_club_store_v1";
+    const storeFilter = { query: "", ratingSort: "", roles: [], filtersOpen: false, searchOpen: false };
+
+    function loadClubStore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CLUB_STORE_KEY) || "[]");
+        if (!Array.isArray(saved)) return [];
+        return [...new Set(saved.filter(name => typeof name === "string" && !!findPlayer(name)))];
+      } catch (_) { return []; }
+    }
+
+    function saveClubStore(names) {
+      try {
+        localStorage.setItem(CLUB_STORE_KEY, JSON.stringify([...new Set(names)]));
+        return true;
+      } catch (_) { toast("تعذر حفظ أضافي اللاعبين على هذا الجهاز"); return false; }
+    }
+
+    function addToClubStore(player) {
+      const names = loadClubStore();
+      if (names.includes(player.n)) return true;
+      return saveClubStore([...names, player.n]);
+    }
+
+    function removeFromClubStore(name) {
+      return saveClubStore(loadClubStore().filter(item => item !== name));
+    }
+
+    /* اللاعبون اللي معاك ومش في الأساسي: احتياطي التشكيلة + أضافي */
+    function clubStoreEntries() {
+      const club = guestProgress.club;
+      const starters = club ? club.starters.filter(Boolean) : [];
+      const entries = [];
+      if (club) {
+        club.bench.forEach((name, index) => {
+          if (!name || starters.includes(name)) return;
+          const player = findPlayer(name);
+          if (player) entries.push({ player, place: "bench", index });
+        });
+      }
+      loadClubStore().forEach(name => {
+        if (starters.includes(name) || (club && club.bench.includes(name))) return;
+        const player = findPlayer(name);
+        if (player) entries.push({ player, place: "store" });
+      });
+      return entries.sort((a, b) => b.player.r - a.player.r || a.player.n.localeCompare(b.player.n));
+    }
+
+    function ensureStoreStyle() {
+      if (document.getElementById("gg-store-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-store-style";
+      style.textContent = `
+.player-market-card[data-store-open]{cursor:pointer;transition:transform .12s ease}
+.player-market-card[data-store-open]:active{transform:scale(.97)}
+.player-market-card[data-store-open]:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+.gg-card-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.gg-card-box{width:100%;max-width:420px;max-height:96vh;overflow:auto;background:#10161f;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;text-align:center}
+.gg-card-title{font-weight:800;font-size:17px;margin-bottom:10px}
+.gg-card-note{font-size:12px;opacity:.75;margin:2px 0 8px;line-height:1.6}
+.gg-card-cards{display:grid;gap:8px;justify-items:center;margin:8px 0}
+.gg-card-cards>*{width:100%;max-width:200px}
+.card-dialog-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+`;
+      document.head.appendChild(style);
+    }
+
+    function storeCardHTML(entry, index) {
+      const player = entry.player;
+      const hasPrice = Number.isSafeInteger(player.price) && player.price > 0;
+      const value = hasPrice ? player.price : player.suggestedPrice;
+      return `<div class="market-item player-market-card" data-store-item data-store-open="${index}" data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}" role="button" tabindex="0" aria-label="${esc(player.n)} · اضغط لعرض الإجراءات">
+        ${cardHTML(player, "market-player-card")}
+        <small class="market-item-price">${entry.place === "bench" ? "احتياطي" : "أضافي"} · ${formatCoins(value)} 🪙</small>
+      </div>`;
+    }
+
+    /* نافذة كارت في نص الشاشة (نفس شكل كشف الحزمة): الكارت كبير وتحته أزرار الإجراءات */
+    function openCenteredCardDialog({ title, cardMarkup, note, buttons }) {
+      ensureStoreStyle();
+      document.getElementById("gg-card-dialog")?.remove();
+      const overlay = document.createElement("div");
+      overlay.id = "gg-card-dialog";
+      overlay.className = "gg-card-overlay";
+      overlay.innerHTML = `<div class="gg-card-box" role="dialog" aria-modal="true">
+        <div class="gg-card-title">${title}</div>
+        <div class="gg-card-cards" style="grid-template-columns:1fr">${cardMarkup}</div>
+        ${note ? `<p class="gg-card-note">${note}</p>` : ""}
+        <div class="card-dialog-actions">${buttons.map(button => button.html).join("")}</div>
+        <button class="btn g w mt-s" type="button" data-dialog-close>إغلاق</button>
+      </div>`;
+      document.body.appendChild(overlay);
+      const close = () => {
+        overlay.remove();
+        document.removeEventListener("keydown", handleKeydown);
+      };
+      const handleKeydown = event => { if (event.key === "Escape") close(); };
+      overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+      overlay.querySelector("[data-dialog-close]").onclick = close;
+      overlay.querySelectorAll("[data-dialog-act]").forEach(element => {
+        const action = buttons.find(button => button.act === element.dataset.dialogAct);
+        if (!action || typeof action.run !== "function") return;
+        element.onclick = () => { close(); action.run(); };
+      });
+      document.addEventListener("keydown", handleKeydown);
+      return close;
+    }
+
+    function storeActionsDialog(entry) {
+      if (!entry) return;
+      const player = entry.player;
+      const club = guestProgress.club;
+      const starterIndex = club ? bestStarterIndex(player, club.formation, club.starters) : -1;
+      /* أضافي بيتربط بالاحتياطي كمان: لو فيه خانة فاضية مناسبة في الاحتياطي نظهر زرارها */
+      const benchTarget = club && entry.place === "store" ? firstEmptySquadSlot("bench", player.n) : null;
+      const salePrice = cardSalePrice(player);
+      const hasPrice = Number.isSafeInteger(player.price) && player.price > 0;
+      const value = hasPrice ? player.price : player.suggestedPrice;
+      const buttons = [];
+      if (starterIndex !== -1) buttons.push({
+        act: "start",
+        html: `<button class="btn w" type="button" data-dialog-act="start" ${club ? "" : "disabled"}>للأساسي</button>`,
+        run: () => storeMoveToStarter(entry)
+      });
+      if (benchTarget) buttons.push({
+        act: "bench",
+        html: `<button class="btn w" type="button" data-dialog-act="bench">للاحتياطي</button>`,
+        run: () => storeMoveToBench(entry)
+      });
+      if (!buttons.length) buttons.push({
+        act: "swap",
+        html: `<button class="btn w" type="button" data-dialog-act="swap" ${club ? "" : "disabled"}>استبدال</button>`,
+        run: () => storeSwapDialog(entry)
+      });
+      if (club && entry.place === "bench") buttons.push({
+        act: "keep",
+        html: `<button class="btn g w" type="button" data-dialog-act="keep">للأضافي</button>`,
+        run: () => moveSquadSlotToStore({ area: "bench", index: entry.index }, screenClubStore)
+      });
+      buttons.push({
+        act: "sell",
+        html: `<button class="btn sell w" type="button" data-dialog-act="sell" ${salePrice ? "" : "disabled"}>بيع${salePrice ? ` · ${formatCoins(salePrice)} 🪙` : ""}</button>`,
+        run: () => openCardSaleDialog(player, price => storeSellPlayer(entry, price))
+      });
+      openCenteredCardDialog({
+        title: `${esc(player.n)} · ${player.r}`,
+        cardMarkup: cardHTML(player, "market-player-card"),
+        note: `${entry.place === "bench" ? "احتياطي" : "أضافي"} · ${esc(playerPosLabel(player))} · القيمة ${formatCoins(value)} 🪙`,
+        buttons
+      });
+    }
+
+    /* دبل-تاب على لاعب في التشكيلة (أساسي أو احتياطي): نفس نافذة الكارت مع إجراءات المكان */
+    function squadPlayerActionsDialog(slot) {
+      const club = guestProgress.club;
+      const name = club && squadSlotPlayer(slot);
+      const player = name && findPlayer(name);
+      if (!club || !player) return;
+      const role = squadSlotRole(slot);
+      const group = squadSlotPosition(slot) || player.p;
+      const salePrice = club.confirmed ? cardSalePrice(player) : null;
+      const hasPrice = Number.isSafeInteger(player.price) && player.price > 0;
+      const value = hasPrice ? player.price : player.suggestedPrice;
+      const moveTarget = firstEmptySquadSlot(slot.area === "starter" ? "bench" : "starter", name);
+      const buttons = [];
+      if (moveTarget) buttons.push({
+        act: "move",
+        html: `<button class="btn w" type="button" data-dialog-act="move">${slot.area === "starter" ? "نقل للاحتياطي" : "نقل للأساسي"}</button>`,
+        run: () => { selectedSquadSlot = { ...slot }; moveSelectedSquadPlayer(moveTarget); }
+      });
+      buttons.push({
+        act: "swap",
+        html: `<button class="btn g w" type="button" data-dialog-act="swap">استبدال</button>`,
+        run: () => { selectedSquadSlot = { ...slot }; openSquadPlayerSwap(); }
+      });
+      if (club.confirmed || !pendingUnpaidSlot(club, name)) buttons.push({
+        act: "store",
+        html: `<button class="btn g w" type="button" data-dialog-act="store">نقل للأضافي</button>`,
+        run: () => moveSquadSlotToStore({ ...slot })
+      });
+      if (salePrice) buttons.push({
+        act: "sell",
+        html: `<button class="btn sell w" type="button" data-dialog-act="sell">بيع · ${formatCoins(salePrice)} 🪙</button>`,
+        run: () => sellOwnedSquadPlayer(player)
+      });
+      if (!club.confirmed) buttons.push({
+        act: "remove",
+        html: `<button class="btn g w" type="button" data-dialog-act="remove">إزالة من التشكيلة</button>`,
+        run: () => { selectedSquadSlot = { ...slot }; removeDraftSquadPlayer(); }
+      });
+      openCenteredCardDialog({
+        title: `${esc(player.n)} · ${player.r}`,
+        cardMarkup: cardHTML(player, "market-player-card", "", role),
+        note: `${slot.area === "starter" ? "أساسي" : "احتياطي"} · ${POS_NAME[role] || esc(playerPosLabel(player))} · القيمة ${formatCoins(value)} 🪙`,
+        buttons
+      });
+    }
+
+    /* تاب واحدة على لاعب بتعلمه بس (من غير ما يفتح حاجة) عشان تبدله أو تحدد مكانه.
+       البانل اللي كان بيطلع تحت اتلغى — الإجراءات كلها في نافذة الكارت (دبل-تاب). */
+    function squadSelectionHTML() { return ""; }
+
+    function screenClubStore() {
+      _origPush(screenClubStore);
+      ensureStoreStyle();
+      const entries = clubStoreEntries()
+        .filter(entry => !storeFilter.roles.length || storeFilter.roles.some(role => playsRole(entry.player, role)));
+      if (storeFilter.ratingSort) entries.sort((a, b2) => storeFilter.ratingSort === "asc" ? a.player.r - b2.player.r : b2.player.r - a.player.r);
+      app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">اللاعبون</span><span class="cnt">أضافي النادي</span></div>
+  <button class="btn g sm" id="bk">رجوع</button></div>
+  <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
+  <p class="note">كل اللاعبين اللي معاك ومش في الأساسي (${entries.length}). أي لاعب تكسبه والتشكيلة كاملة بيتحفظ هنا تلقائيًا. اضغط على أي كارت لعرض إجراءاته.</p>
+  <div class="market-filter-wrap">
+    <div class="market-actions">
+      <button type="button" class="market-filter-toggle" id="store-filter-toggle" aria-expanded="${storeFilter.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية أضافي</span></button>
+      <button type="button" class="market-search-toggle" id="store-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${storeFilter.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>
+    </div>
+    <div class="market-search-box" ${storeFilter.searchOpen ? "" : "hidden"}><input class="market-search" id="store-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في أضافي اللاعبين" autocomplete="off" value="${esc(storeFilter.query)}"></div>
+    <div class="market-filter-panel" ${storeFilter.filtersOpen ? "" : "hidden"}>
+      <div class="market-filter-fields market-sort-fields" aria-label="ترتيب التقييم">
+        <button type="button" class="market-position-choice ${storeFilter.ratingSort === "desc" ? "active" : ""}" data-store-sort="desc" aria-pressed="${storeFilter.ratingSort === "desc"}">الأعلى تقييمًا</button>
+        <button type="button" class="market-position-choice ${storeFilter.ratingSort === "asc" ? "active" : ""}" data-store-sort="asc" aria-pressed="${storeFilter.ratingSort === "asc"}">الأقل تقييمًا</button>
+      </div>
+      <div class="market-position-choices" aria-label="اختيار المراكز">${MARKET_ROLE_FILTERS.map(([role, label, title]) => `<button type="button" class="market-position-choice ${storeFilter.roles.includes(role) ? "active" : ""}" data-store-role="${role}" title="${title}" aria-pressed="${storeFilter.roles.includes(role)}">${label}</button>`).join("")}</div>
+      ${storeFilter.roles.length || storeFilter.ratingSort ? `<button type="button" class="market-filter-clear" id="store-clear-filters">مسح التحديدات</button>` : ""}
+    </div>
+  </div>
+  <div class="market-list player-grid" id="store-list">${entries.map(storeCardHTML).join("") || `<div class="rows" data-store-empty><div class="row"><span class="n">أضافي فاضي — أي لاعب تكسبه زيادة عن التشكيلة هيتحفظ هنا.</span></div></div>`}
+    <div class="rows market-search-empty" id="store-search-empty" hidden><div class="row"><span class="n">مفيش نتائج مطابقة.</span></div></div>
+  </div>`;
+      $("bk").onclick = screenHome;
+      const search = $("store-search");
+      const applyStoreFilters = () => {
+        const query = search ? search.value.trim().toLocaleLowerCase() : "";
+        if (search) storeFilter.query = search.value;
+        let hasMatch = false;
+        app.querySelectorAll("[data-store-item]").forEach(item => {
+          const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
+          item.hidden = !matches;
+          if (matches) hasMatch = true;
+        });
+        const emptySearch = $("store-search-empty");
+        if (emptySearch) emptySearch.hidden = !query || hasMatch;
+      };
+      if (search) search.oninput = applyStoreFilters;
+      applyStoreFilters();
+      const filterToggle = $("store-filter-toggle");
+      if (filterToggle) filterToggle.onclick = () => { storeFilter.filtersOpen = !storeFilter.filtersOpen; screenClubStore(); };
+      const searchToggle = $("store-search-toggle");
+      if (searchToggle) searchToggle.onclick = () => { storeFilter.searchOpen = !storeFilter.searchOpen; screenClubStore(); if (storeFilter.searchOpen) $("store-search").focus(); };
+      app.querySelectorAll("[data-store-role]").forEach(button => button.onclick = () => {
+        const role = button.dataset.storeRole;
+        storeFilter.roles = storeFilter.roles.includes(role) ? storeFilter.roles.filter(value => value !== role) : [...storeFilter.roles, role];
+        screenClubStore();
+      });
+      app.querySelectorAll("[data-store-sort]").forEach(button => button.onclick = () => {
+        storeFilter.ratingSort = storeFilter.ratingSort === button.dataset.storeSort ? "" : button.dataset.storeSort;
+        screenClubStore();
+      });
+      const clearFilters = $("store-clear-filters");
+      if (clearFilters) clearFilters.onclick = () => { Object.assign(storeFilter, { roles: [], ratingSort: "" }); screenClubStore(); };
+      app.querySelectorAll("[data-store-open]").forEach(item => {
+        const open = () => storeActionsDialog(entries[Number(item.dataset.storeOpen)]);
+        item.onclick = open;
+        item.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } };
+      });
+    }
+
+    function storeMoveToStarter(entry) {
+      const club = guestProgress.club;
+      if (!club || !entry) return toast("اختار تشكيلتك الأول");
+      const player = entry.player;
+      const index = bestStarterIndex(player, club.formation, club.starters);
+      if (index === -1) return toast("مفيش خانة مناسبة في الأساسي");
+      if (clubHasOtherVersion(club, player, player.n)) return toast("نفس اللاعب موجود في تشكيلتك بنسخة تانية");
+      const previous = snapshotClubProgress();
+      if (entry.place === "bench") {
+        const benchIndex = club.bench.indexOf(player.n);
+        if (benchIndex !== -1) club.bench[benchIndex] = null;
+        club.assetCosts.players[player.n] = club.assetCosts.players[player.n] || 0;
+      } else {
+        club.assetCosts.players[player.n] = 0;
+      }
+      club.starters[index] = player.n;
+      if (!commitClubProgress(previous)) return;
+      if (entry.place === "store") removeFromClubStore(player.n);
+      toast(`تم إضافة ${player.n} للأساسي`);
+      screenClubStore();
+    }
+
+    /* نقل لاعب من أضافي لخانة فاضية محددة (أساسي أو احتياطي) */
+    function storeMoveToSquadSlot(entry, target, back) {
+      const club = guestProgress.club;
+      const done = typeof back === "function" ? back : screenMyTeam;
+      if (!club || !entry || !target) return toast("اختار تشكيلتك الأول");
+      const player = entry.player;
+      const key = target.area === "starter" ? "starters" : "bench";
+      if (club[key][target.index] !== null) { toast("المكان لم يعد فارغًا"); return done(); }
+      if (!canPlayerUseSlot(player.n, target)) return toast("اللاعب مش مناسب للمكان ده");
+      if (clubHasOtherVersion(club, player, player.n)) return toast("نفس اللاعب موجود في تشكيلتك بنسخة تانية");
+      const previousStore = loadClubStore();
+      const previous = snapshotClubProgress();
+      club[key][target.index] = player.n;
+      club.assetCosts.players[player.n] = 0;
+      saveClubStore(previousStore.filter(name => name !== player.n));
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      showBench = target.area === "bench";
+      toast(target.area === "starter" ? `اتضاف ${player.n} للتشكيلة` : `اتضاف ${player.n} للاحتياطي`);
+      done();
+    }
+
+    /* نقل لاعب من أضافي لأول خانة فاضية مناسبة في الاحتياطي */
+    function storeMoveToBench(entry) {
+      const club = guestProgress.club;
+      if (!club || !entry) return toast("اختار تشكيلتك الأول");
+      const target = firstEmptySquadSlot("bench", entry.player.n);
+      if (!target) return toast("مفيش خانة فاضية في الاحتياطي");
+      storeMoveToSquadSlot(entry, target, screenClubStore);
+    }
+
+    /* مفيش خانة فاضية مناسبة: استبدال بلاعب من الأساسي أو الاحتياطي.
+       اللاعب الخارج يتباع بـ 70٪ أو يتحفظ في أضافي — حسب اختيارك. */
+    function storeSwapDialog(entry) {
+      const club = guestProgress.club;
+      if (!club || !entry) return toast("اختار تشكيلتك الأول");
+      const player = entry.player;
+      const candidates = [];
+      club.starters.forEach((name, index) => {
+        const slotPlayer = name && findPlayer(name);
+        if (slotPlayer && canPlayerUseSlot(player.n, { area: "starter", index })) {
+          candidates.push({ area: "starter", index, player: slotPlayer });
+        }
+      });
+      club.bench.forEach((name, index) => {
+        if (!name || name === player.n) return;
+        const slotPlayer = findPlayer(name);
+        if (slotPlayer && canPlayerUseSlot(player.n, { area: "bench", index })) {
+          candidates.push({ area: "bench", index, player: slotPlayer });
+        }
+      });
+      const overlay = document.createElement("div");
+      overlay.className = "pick-overlay sale-overlay";
+      const renderList = () => {
+        ensureSwapCardStyle();
+        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+        <div class="pick-dialog-title">إضافة ${esc(player.n)} للتشكيلة</div>
+        <div class="swap-card-head">${swapThumbHTML(player)}
+          <span class="swap-info"><span class="nm">${esc(player.n)}</span><span class="mt">${player.r} · ${esc(playerPosLabel(player))} · جاي من ${entry.place === "bench" ? "الاحتياطي" : "أضافي"}</span></span>
+        </div>
+        <p class="note">مفيش خانة فاضية مناسبة. اختار لاعب يطلع من الأساسي أو الاحتياطي — وبعدها تقرر: بيعه بـ 70٪ أو حفظه في أضافي.</p>
+        ${candidates.length
+          ? `<div class="rows">${candidates.map((slot, i) => `<button class="row swap-opt-row" data-store-swap-pick="${i}">${swapThumbHTML(slot.player)}<span class="swap-info"><span class="nm">${esc(slot.player.n)}</span><span class="mt">${slot.player.r} · ${esc(playerPosLabel(slot.player))}${cardSalePrice(slot.player) ? ` · بيع ${formatCoins(cardSalePrice(slot.player))} 🪙` : " · للأضافي"}</span></span><span class="swap-place ${slot.area}">${slot.area === "starter" ? "أساسي" : "احتياطي"}</span></button>`).join("")}</div>`
+          : `<p class="note">مفيش لاعب في التشكيلة ينفع يستبدله في الخطة الحالية. جرّب تغيير الخطة من "تشكيلتي"، أو ابيع اللاعب.</p>`}
+        <button class="btn g w mt" id="store-swap-back">رجوع</button>
+      </div>`;
+        overlay.querySelector("#store-swap-back").onclick = () => overlay.remove();
+        overlay.querySelectorAll("[data-store-swap-pick]").forEach(button => button.onclick = () =>
+          renderMode(candidates[Number(button.dataset.storeSwapPick)]));
+      };
+      const renderMode = slot => {
+        if (!slot) return;
+        const salePrice = cardSalePrice(slot.player);
+        if (!salePrice) return storeSwapPlayer(entry, slot, overlay, "store");
+        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+        <div class="pick-dialog-title">${esc(slot.player.n)} هيخرج مكانه ${esc(player.n)}</div>
+        <p class="note">بيعه واستلم 70٪ من سعره، أو احفظه في أضافي من غير فلوس.</p>
+        <div class="pick-actions">
+          <button class="btn" type="button" id="store-swap-sell">بيع · +${formatCoins(salePrice)} 🪙</button>
+          <button class="btn g" type="button" id="store-swap-store">نقل للأضافي</button>
+        </div>
+        <button class="btn g w mt" id="store-swap-back2">رجوع</button>
+      </div>`;
+        overlay.querySelector("#store-swap-sell").onclick = () => storeSwapPlayer(entry, slot, overlay, "sell");
+        overlay.querySelector("#store-swap-store").onclick = () => storeSwapPlayer(entry, slot, overlay, "store");
+        overlay.querySelector("#store-swap-back2").onclick = renderList;
+      };
+      document.body.appendChild(overlay);
+      renderList();
+    }
+
+    function storeSwapPlayer(entry, slot, overlay, mode) {
+      const club = guestProgress.club;
+      const player = entry && entry.player;
+      if (!club || !player || !slot) return toast("اختار مكانًا مناسبًا");
+      const key = slot.area === "starter" ? "starters" : "bench";
+      const oldName = club[key][slot.index];
+      const oldPlayer = oldName && findPlayer(oldName);
+      if (!oldPlayer || oldName === player.n || !canPlayerUseSlot(player.n, slot)) return toast("اختار مكانًا مناسبًا");
+      const salePrice = cardSalePrice(oldPlayer);
+      if (mode !== "sell" && mode !== "store") mode = salePrice ? "sell" : "store";
+      if (mode === "sell" && !salePrice) mode = "store";
+      if (mode === "sell" && guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
+      const previousStore = loadClubStore();
+      const previous = snapshotClubProgress();
+      let nextStore = previousStore.filter(name => name !== player.n);
+      if (mode === "sell") {
+        guestProgress.coins += salePrice;
+        delete club.assetCosts.players[oldName];
+      } else {
+        /* اللاعب الخارج بيتحفظ في أضافي بدل البيع */
+        delete club.assetCosts.players[oldName];
+        if (!nextStore.includes(oldName)) nextStore = [...nextStore, oldName];
+      }
+      if (entry.place === "bench") {
+        const benchIndex = club.bench.indexOf(player.n);
+        if (benchIndex !== -1) club.bench[benchIndex] = null;
+        club.assetCosts.players[player.n] = club.assetCosts.players[player.n] || 0;
+      } else {
+        club.assetCosts.players[player.n] = 0;
+      }
+      club[key][slot.index] = player.n;
+      saveClubStore(nextStore);
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      overlay.remove();
+      toast(mode === "sell"
+        ? `اتضاف ${player.n} واتباع ${oldName} · +${formatCoins(salePrice)} 🪙`
+        : `اتضاف ${player.n} و${oldName} اتحفظ في أضافي`);
+      screenClubStore();
+    }
+
+    function storeSellPlayer(entry, salePrice) {
+      if (!entry) return;
+      const player = entry.player;
+      const price = Number.isSafeInteger(salePrice) && salePrice > 0 ? salePrice : cardSalePrice(player);
+      if (!price) return toast("سعر البيع غير متاح");
+      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) return toast("رصيدك وصل للحد الأقصى للكوينز");
+      const club = guestProgress.club;
+      const previousStore = loadClubStore();
+      const previous = snapshotClubProgress();
+      guestProgress.coins += price;
+      if (entry.place === "bench" && club) {
+        const benchIndex = club.bench.indexOf(player.n);
+        if (benchIndex !== -1) club.bench[benchIndex] = null;
+        delete club.assetCosts.players[player.n];
+      } else {
+        saveClubStore(previousStore.filter(name => name !== player.n));
+      }
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      toast(`تم بيع ${player.n} · +${formatCoins(price)} 🪙`);
+      screenClubStore();
+    }
+
+/* ================= حركة حرة بين الأساسي والاحتياطي وأضافي (من غير بيع) ================= */
+    function pendingUnpaidSlot(club, name) {
+      return !club.confirmed && Number(club.assetCosts.players[name]) > 0;
+    }
+
+    /* لاعب (أساسي أو احتياطي) → أضافي */
+    function moveSquadSlotToStore(slot, after) {
+      const club = guestProgress.club;
+      const done = typeof after === "function" ? after : screenMyTeam;
+      if (!club || !slot) return;
+      const key = slot.area === "starter" ? "starters" : "bench";
+      const name = club[key][slot.index];
+      if (!name) { toast("اللاعب لم يعد في مكانه"); return done(); }
+      if (pendingUnpaidSlot(club, name)) return toast("اللاعب لسه ما اتدفعش · اضغط إزالة أو أكد التشكيلة الأول");
+      const previousStore = loadClubStore();
+      const previous = snapshotClubProgress();
+      club[key][slot.index] = null;
+      delete club.assetCosts.players[name];
+      if (!saveClubStore([...previousStore.filter(n => n !== name), name])) { restoreClubProgress(previous); return; }
+      selectedSquadSlot = null;
+      showBench = slot.area === "bench";
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      toast(slot.area === "starter" ? `${name} اتنقل للأضافي · خانة الأساسي بقت فاضية` : `${name} اتنقل للأضافي`);
+      done();
+    }
+
+    /* لاعب من أضافي يدخل مكان لاعب موجود، واللاعب الخارج يتحفظ في أضافي (من غير بيع) */
+    function swapSlotWithStorePlayer(slot, storeName) {
+      const club = guestProgress.club;
+      if (!club || !slot) return;
+      const key = slot.area === "starter" ? "starters" : "bench";
+      const outName = club[key][slot.index];
+      const incoming = findPlayer(storeName);
+      if (!outName || !incoming || outName === storeName) return toast("اختار مكانًا مناسبًا");
+      if (!canPlayerUseSlot(storeName, slot)) return toast("اللاعب مش مناسب للمكان ده");
+      if (clubHasOtherVersion(club, incoming, outName)) return toast("نفس اللاعب موجود في تشكيلتك بنسخة تانية");
+      if (pendingUnpaidSlot(club, outName)) return toast("اللاعب لسه ما اتدفعش · اضغط إزالة أو أكد التشكيلة الأول");
+      const previousStore = loadClubStore();
+      const previous = snapshotClubProgress();
+      delete club.assetCosts.players[outName];
+      club.assetCosts.players[storeName] = 0;
+      club[key][slot.index] = storeName;
+      const nextStore = [...previousStore.filter(n => n !== storeName && n !== outName), outName];
+      if (!saveClubStore(nextStore)) { restoreClubProgress(previous); return; }
+      selectedSquadSlot = null;
+      showBench = slot.area === "bench";
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      toast(`دخل ${storeName} و${outName} اتحفظ في أضافي`);
+      screenMyTeam();
+    }
+
+    /* كارت اللاعب المصغّر جوه نوافذ الاستبدال (صورة الكارت نفسها بدل نص) */
+    function ensureSwapCardStyle() {
+      if (document.getElementById("gg-swap-card-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-swap-card-style";
+      style.textContent = `
+.pick-dialog .swap-card-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.04);text-align:right}
+.swap-thumb{display:block;flex:0 0 54px;width:54px;filter:drop-shadow(0 4px 9px rgba(0,0,0,.45))}
+.swap-thumb .fc{width:100%;height:auto;border-radius:8px}
+.swap-thumb .fc-name,.swap-thumb .fc-meta,.swap-thumb .fc-rule,.swap-thumb .fc-era,.swap-thumb .fc-player-silhouette{display:none}
+.pick-dialog .row.swap-opt-row{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:7px 9px;box-sizing:border-box;text-align:right;justify-content:flex-start}
+.swap-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto;text-align:right}
+.swap-info .nm{font-size:12.5px;font-weight:900;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swap-info .mt{font-size:10.5px;font-weight:700;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swap-place{flex:0 0 auto;font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;white-space:nowrap;border:1px solid rgba(46,224,138,.30);background:rgba(46,224,138,.13);color:var(--ac)}
+.swap-place.bench{color:#8fd0ff;border-color:rgba(143,208,255,.30);background:rgba(143,208,255,.12)}
+.swap-place.store{color:#ffd166;border-color:rgba(255,209,102,.30);background:rgba(255,209,102,.12)}
+`;
+      document.head.appendChild(style);
+    }
+
+    function swapThumbHTML(player) {
+      /* الكارت في نافذة الاستبدال ظاهر على طول، فبنحمّل صورته فورًا بدل lazy */
+      const art = cardHTML(player, "swap-fc").replace(' loading="lazy"', ' loading="eager"');
+      return `<span class="swap-thumb">${art}</span>`;
+    }
+
+    function playerPosLabel(player) {
+      return (player && (POS_NAME[player.role] || POS_NAME[player.p])) || "";
+    }
+
+    /* زرار "استبدال" على لاعب في الأساسي أو الاحتياطي: أضافي والاحتياطي الأول، والسوق آخر خيار */
+    function openSquadPlayerSwap() {
+      const club = guestProgress.club;
+      if (!selectedSquadSlot || !club) return;
+      const slot = { ...selectedSquadSlot };
+      const playerName = squadSlotPlayer(slot);
+      const player = findPlayer(playerName);
+      if (!player) return toast("اللاعب المحدد غير موجود");
+      const options = [];
+      loadClubStore().forEach(name => {
+        const p = findPlayer(name);
+        if (p && name !== playerName && !club.starters.includes(name) && !club.bench.includes(name) && canPlayerUseSlot(name, slot)) {
+          options.push({ p, from: "store" });
+        }
+      });
+      const otherKey = slot.area === "starter" ? "bench" : "starters";
+      const otherArea = slot.area === "starter" ? "bench" : "starter";
+      club[otherKey].forEach((name, index) => {
+        const p = name && findPlayer(name);
+        const other = { area: otherArea, index };
+        if (p && canPlayerUseSlot(name, slot) && canPlayerUseSlot(playerName, other)) options.push({ p, from: otherArea, index });
+      });
+      options.sort((a, b) => b.p.r - a.p.r);
+      const label = o => o.from === "store" ? "أضافي" : o.from === "bench" ? "احتياطي" : "أساسي";
+      ensureSwapCardStyle();
+      const overlay = document.createElement("div");
+      overlay.className = "pick-overlay sale-overlay";
+      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+        <div class="pick-dialog-title">استبدال ${esc(playerName)}</div>
+        <div class="swap-card-head">${swapThumbHTML(player)}
+          <span class="swap-info"><span class="nm">${esc(playerName)}</span><span class="mt">${player.r} · ${esc(playerPosLabel(player))} · ${slot.area === "starter" ? "أساسي" : "احتياطي"}</span></span>
+        </div>
+        <p class="note">من غير بيع: اللاعب الخارج بيروح مكان اللاعب الداخل أو أضافي.</p>
+        ${options.length ? `<div class="rows">${options.map((o, i) => `<button class="row swap-opt-row" data-swap-opt="${i}">${swapThumbHTML(o.p)}<span class="swap-info"><span class="nm">${esc(o.p.n)}</span><span class="mt">${o.p.r} · ${esc(playerPosLabel(o.p))}</span></span><span class="swap-place ${o.from}">${label(o)}</span></button>`).join("")}</div>` : `<p class="note">مفيش لاعب مناسب في أضافي أو الاحتياطي لمكان ده.</p>`}
+        <div class="pick-actions">
+          <button class="btn g" type="button" id="swap-to-store">نقل ${esc(playerName)} للأضافي</button>
+          <button class="btn g" type="button" id="swap-to-market">شراء من السوق</button>
+        </div>
+        <button class="btn g w mt" id="swap-cancel">رجوع</button>
+      </div>`;
+      document.body.appendChild(overlay);
+      overlay.querySelector("#swap-cancel").onclick = () => overlay.remove();
+      overlay.querySelector("#swap-to-store").onclick = () => { overlay.remove(); moveSquadSlotToStore(slot); };
+      overlay.querySelector("#swap-to-market").onclick = () => {
+        overlay.remove();
+        const slotGroup = squadSlotPosition(slot) || player.p;
+        openMarket(slotGroup, { kind: "player", area: slot.area, index: slot.index, position: squadSlotRole(slot) || slotGroup, replaceName: player.n }, "team");
+      };
+      overlay.querySelectorAll("[data-swap-opt]").forEach(button => button.onclick = () => {
+        const o = options[Number(button.dataset.swapOpt)];
+        overlay.remove();
+        if (!o) return;
+        if (o.from === "store") return swapSlotWithStorePlayer(slot, o.p.n);
+        selectedSquadSlot = slot;
+        moveSelectedSquadPlayer({ area: o.from, index: o.index });
+      });
+    }
+
+    /* إعادة بناء التشكيلة من الأول (قبل التأكيد بس): بضغطة واحدة بترجّع التشكيلة لحالة البداية.
+       قبل التأكيد مفيش حاجة اتدفعت، فكل لاعب/مدرب/خطة اشتريتهم في التجهيز بيتشالوا من غير خصم وترجع الفلوس لحسبة الإجمالي.
+       اللاعبين المجانيين (هدايا/أضافي، تكلفتهم 0) بيرجعوا للأضافي عشان ما يضيعوش. مفيش حاجة بتتباع. */
+    function openResetStartersDialog() {
+      const club = guestProgress.club;
+      if (!club || club.confirmed) return;
+      const names = [...club.starters, ...club.bench].filter(Boolean);
+      const paid = names.filter(n => Number(club.assetCosts.players[n]) > 0);
+      const free = names.length - paid.length;
+      const extras = [];
+      if (club.coaches.some(n => Number(club.assetCosts.coaches[n]) > 0)) extras.push("المدربين المضافين");
+      if (club.ownedFormations.some(id => Number(club.assetCosts.formations[id]) > 0)) extras.push("الخطط الإضافية");
+      if (!names.length && !extras.length) return toast("التشكيلة فاضية بالفعل");
+      const cost = clubSetupCostBreakdown(club).total;
+      const overlay = document.createElement("div");
+      overlay.className = "pick-overlay sale-overlay";
+      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+        <div class="pick-dialog-title">إعادة بناء التشكيلة من الأول</div>
+        <p class="note">هتتشال ${paid.length} لاعب${extras.length ? ` و${extras.join(" و")}` : ""} من غير خصم${cost ? ` (إجمالي ${formatCoins(cost)} 🪙 بيرجع صفر)` : ""}.${free ? ` ${free} لاعب مجاني هيرجعوا للأضافي.` : ""} مفيش حاجة بتتباع.</p>
+        <div class="pick-actions">
+          <button class="btn" type="button" id="reset-xi-ok">إعادة من الأول</button>
+          <button class="btn g" type="button" id="reset-xi-no">إلغاء</button>
+        </div>
+      </div>`;
+      document.body.appendChild(overlay);
+      overlay.querySelector("#reset-xi-no").onclick = () => overlay.remove();
+      overlay.querySelector("#reset-xi-ok").onclick = () => { overlay.remove(); resetClubSetup(); };
+    }
+
+    function resetClubSetup() {
+      const club = guestProgress.club;
+      if (!club || club.confirmed) return;
+      const previousStore = loadClubStore();
+      const previous = snapshotClubProgress();
+      const nextStore = previousStore.slice();
+      [...club.starters, ...club.bench].forEach(name => {
+        if (name && !(Number(club.assetCosts.players[name]) > 0) && !nextStore.includes(name)) nextStore.push(name);
+      });
+      club.starters = Array(11).fill(null);
+      club.bench = Array(club.bench.length).fill(null);
+      club.assetCosts.players = {};
+      club.coaches = club.coaches.filter(n => !(Number(club.assetCosts.coaches[n]) > 0));
+      Object.keys(club.assetCosts.coaches).forEach(n => { if (!club.coaches.includes(n)) delete club.assetCosts.coaches[n]; });
+      if (club.coach && !club.coaches.includes(club.coach)) club.coach = club.coaches[0] || null;
+      let owned = club.ownedFormations.filter(id => !(Number(club.assetCosts.formations[id]) > 0));
+      if (!owned.length) owned = [DEFAULT_FORMATION];
+      if (!owned.includes(club.formation)) club.formation = owned[0];
+      club.ownedFormations = owned;
+      Object.keys(club.assetCosts.formations).forEach(id => { if (!owned.includes(id)) delete club.assetCosts.formations[id]; });
+      owned.forEach(id => { if (!(id in club.assetCosts.formations)) club.assetCosts.formations[id] = 0; });
+      if (!saveClubStore(nextStore)) { restoreClubProgress(previous); return; }
+      selectedSquadSlot = null;
+      showBench = false;
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      toast("التشكيلة رجعت لحالة البداية · الإجمالي 0 🪙");
+      screenMyTeam();
+    }
+
+/* ================= الهدايا أول ما تفتح اللعبة ================= */
+    /* بنلفّ شاشة البداية عشان شريط استلام الهدايا يتحط تحت الهيدر على طول والتوهج يتجدد على زرار السوق،
+       وكمان بنقسّم زرار "تشكيلتي" لزرارين: اللاعبون (أضافي النادي) + التشكيلة. */
+    (function () {
+      const baseScreenHome = typeof screenHome === "function" ? screenHome : null;
+      if (!baseScreenHome) return;
+
+      function ensureHomeTeamStyle() {
+        if (document.getElementById("gg-home-team-style")) return;
+        const style = document.createElement("style");
+        style.id = "gg-home-team-style";
+        style.textContent = `
+.start-team-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:stretch}
+.start-team-row .start-team-summary{width:100%;min-width:0;gap:7px;padding:10px}
+.start-team-row .start-summary-arrow{display:none}
+.start-team-row .start-summary-title{flex:1 1 auto;min-width:0;overflow:hidden}
+.start-team-row .start-summary-title b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.start-team-row .start-summary-title small{display:none}
+.start-team-row .start-summary-value{min-width:0;flex:0 0 auto}
+.start-team-row .start-summary-value b{font-size:13px;white-space:nowrap}
+.start-team-row .start-summary-value small{font-size:9px;margin-top:2px}
+.start-club-store{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 6px;border:1px solid rgba(46,224,138,.24);border-radius:14px;background:linear-gradient(140deg,rgba(18,58,38,.92),rgba(9,28,19,.96));color:var(--tx);font:inherit;text-align:center;cursor:pointer}
+.start-club-store .ics{font-size:20px;line-height:1}
+.start-club-store .txs{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;max-width:100%}
+.start-club-store b{font-size:11.5px;font-weight:900;white-space:nowrap}
+.start-club-store small{font-size:9px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.start-club-store:active{transform:scale(.98)}
+`;
+        document.head.appendChild(style);
+      }
+
+      function mountHomeTeamSplit() {
+        const home = app.querySelector(".start-screen");
+        const summary = home && home.querySelector("#home-team-summary");
+        if (!summary || home.querySelector("#home-club-store")) return;
+        ensureHomeTeamStyle();
+        const count = typeof clubStoreEntries === "function" ? clubStoreEntries().length : 0;
+        const row = document.createElement("div");
+        row.className = "start-team-row";
+        summary.insertAdjacentElement("beforebegin", row);
+        const storeButton = document.createElement("button");
+        storeButton.type = "button";
+        storeButton.className = "start-club-store";
+        storeButton.id = "home-club-store";
+        storeButton.setAttribute("aria-label", "اللاعبون · أضافي النادي");
+        storeButton.innerHTML = `<span class="ics" aria-hidden="true">👥</span><span class="txs"><b>اللاعبون</b><small>${count ? `${count} لاعب` : "أضافي النادي"}</small></span>`;
+        row.appendChild(storeButton);
+        row.appendChild(summary);
+        storeButton.onclick = () => screenClubStore();
+      }
+
+      window.screenHome = function screenHome() {
+        baseScreenHome();
+        if (SlotPacks && typeof SlotPacks.mountHomeGifts === "function") {
+          try { SlotPacks.mountHomeGifts(); } catch (error) { console.error("GG home gifts:", error); }
+        }
+        try { mountHomeTeamSplit(); } catch (error) { console.error("GG home team split:", error); }
+      };
+    })();
+
+/* ================= ربط أضافي بالتشكيلة ================= */
+    /* تعديلات على شاشة التشكيلة (05b-club.js):
+       - الخانة الفاضية في التشكيلة تفتح شاشة الاحتياطي وأضافي بدل ما تفتح السوق على طول
+       - أضافي بيتربط بالاحتياطي كمان مش بالأساسي بس
+       - كارت "أضافي +N" جنب كروت الاحتياطي بنفس حجمها */
+
+    /* اللاعبون المناسبون لخانة فاضية: من الاحتياطي (للأساسي) + من أضافي (للاتنين) */
+    function reservePlayersForSlot(target) {
+      const club = guestProgress.club;
+      if (!club || !target) return [];
+      const results = [];
+      if (target.area === "starter") {
+        club.bench.forEach((name, index) => {
+          const player = name && findPlayer(name);
+          if (player && canPlayerUseSlot(player.n, target)) results.push({ player, place: "bench", index });
+        });
+      }
+      const inClub = new Set([...club.starters, ...club.bench].filter(Boolean));
+      loadClubStore().forEach(name => {
+        if (inClub.has(name)) return;
+        const player = findPlayer(name);
+        if (player && canPlayerUseSlot(player.n, target)) results.push({ player, place: "store" });
+      });
+      return results;
+    }
+
+    /* شاشة اختيار لاعب لخانة فاضية: الاحتياطي وأضافي أولاً، والسوق بزرار */
+    function screenReserveChoices(target) {
+      _origPush(screenReserveChoices);
+      const candidates = reservePlayersForSlot(target);
+      const position = squadSlotPosition(target);
+      const role = squadSlotRole(target);
+      const positionLabel = POS_NAME[role] || POS_NAME[position] || "أي مركز";
+      const openSlotMarket = () => openMarket(position || "ANY", {
+        kind: "player",
+        area: target.area,
+        index: target.index,
+        position: role || position || null
+      }, "team");
+      app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">${target.area === "starter" ? "اختار من الاحتياطي وأضافي" : "اختار من أضافي"}</span><span class="cnt">${positionLabel}</span></div>
+  <button class="btn g sm" id="bk">رجوع</button></div>
+  <p class="note">${candidates.length ? `عندك ${candidates.length} لاعب مناسب للمكان ده.` : "مفيش لاعب مناسب للمكان ده في الاحتياطي أو أضافي — تقدر تشتري من السوق."}</p>
+  ${candidates.length ? `<div class="market-list player-grid">
+    ${candidates.map((item, i) => `<div class="market-item player-market-card">
+      ${cardHTML(item.player, "reserve-choice-card")}
+      <small class="market-item-price">${item.place === "bench" ? "احتياطي" : "أضافي"}</small>
+      <button class="btn sm" data-use-reserve="${i}">${target.area === "starter" ? "إضافة للتشكيلة" : "إضافة للاحتياطي"}</button>
+    </div>`).join("")}
+  </div>` : ""}
+  <button class="btn g w mt" id="reserve-market">شراء لاعب من السوق</button>`;
+      $("bk").onclick = screenMyTeam;
+      $("reserve-market").onclick = openSlotMarket;
+      app.querySelectorAll("[data-use-reserve]").forEach(button => {
+        button.onclick = () => {
+          const item = candidates[Number(button.dataset.useReserve)];
+          if (!item) return;
+          const currentTarget = { area: target.area, index: target.index };
+          if (squadSlotPlayer(currentTarget) !== null) {
+            toast("المكان لم يعد فارغًا");
+            return screenMyTeam();
+          }
+          if (item.place === "bench") {
+            selectedSquadSlot = { area: "bench", index: item.index };
+            moveSelectedSquadPlayer(currentTarget);
+          } else {
+            storeMoveToSquadSlot({ player: item.player, place: "store" }, currentTarget, screenMyTeam);
+          }
+        };
+      });
+    }
+
+    /* الضغط على خانة فاضية يفتح الاحتياطي وأضافي بدل السوق.
+       تاب واحدة على لاعب: تحديد بس. دبل-تاب على نفس اللاعب: يفتح كارته في نص الشاشة. */
+    let lastSquadSlotTap = { key: null, time: 0 };
+    function handleSquadSlotTap(area, index, position) {
+      const target = { area, index };
+      if (squadSlotPlayer(target)) {
+        const key = `${area}:${index}`;
+        const now = Date.now();
+        const isDoubleTap = lastSquadSlotTap.key === key && now - lastSquadSlotTap.time < 400;
+        lastSquadSlotTap = { key, time: now };
+        if (isDoubleTap) {
+          lastSquadSlotTap = { key: null, time: 0 };
+          return squadPlayerActionsDialog(target);
+        }
+        if (!selectedSquadSlot) {
+          selectedSquadSlot = target;
+          if (area === "bench") showBench = true;
+          return screenMyTeam();
+        }
+        return moveSelectedSquadPlayer(target);
+      }
+      lastSquadSlotTap = { key: null, time: 0 };
+      if (!selectedSquadSlot) return screenReserveChoices(target);
+      moveSelectedSquadPlayer(target);
+    }
+
+    /* كارت أضافي "+N" جنب كروت الاحتياطي في شاشة التشكيلة */
+    (function () {
+      const baseScreenMyTeam = typeof screenMyTeam === "function" ? screenMyTeam : null;
+      if (!baseScreenMyTeam) return;
+
+      function ensureBenchStoreStyle() {
+        if (document.getElementById("gg-bench-store-style")) return;
+        const style = document.createElement("style");
+        style.id = "gg-bench-store-style";
+        style.textContent = `
+.bench-slot.bench-store-card{align-items:center;justify-content:center;text-align:center;gap:2px;padding:6px 3px;border:1px dashed rgba(46,224,138,.45);border-radius:9px;background:var(--card)}
+.bench-slot.bench-store-card small{position:static;right:auto;bottom:auto;color:var(--mu);font-size:10px;opacity:1}
+.bench-slot.bench-store-card .bench-store-ico{font-size:16px;line-height:1}
+.bench-slot.bench-store-card .bench-store-count{display:block;font-size:20px;font-weight:900;color:var(--ac);line-height:1.1}
+.bench-slot.bench-store-card:active{transform:scale(.97)}
+`;
+        document.head.appendChild(style);
+      }
+
+      function mountBenchStoreCard() {
+        const grid = app.querySelector(".squad-screen .bench-grid");
+        if (!grid || grid.querySelector(".bench-store-card")) return;
+        ensureBenchStoreStyle();
+        const count = loadClubStore().length;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "bench-slot bench-store-card";
+        card.setAttribute("aria-label", count ? `أضافي اللاعبين · ${count} لاعب` : "أضافي اللاعبين فاضي");
+        card.innerHTML = `<small>أضافي</small><span class="bench-store-ico" aria-hidden="true">👥</span><span class="bench-store-count" dir="ltr">+${count}</span>`;
+        card.onclick = () => selectedSquadSlot ? moveSquadSlotToStore({ ...selectedSquadSlot }) : screenClubStore();
+        grid.appendChild(card);
+      }
+
+      window.screenMyTeam = function screenMyTeam() {
+        baseScreenMyTeam();
+        try {
+          const strip = app.querySelector(".squad-substrip");
+          if (strip && !$("reset-xi") && guestProgress.club && !guestProgress.club.confirmed) {
+            const reset = document.createElement("button");
+            reset.className = "btn g sm"; reset.id = "reset-xi"; reset.type = "button"; reset.textContent = "إعادة";
+            reset.onclick = openResetStartersDialog;
+            strip.appendChild(reset);
+          }
+        } catch (error) { console.error("GG reset button:", error); }
+        try { mountBenchStoreCard(); } catch (error) { console.error("GG bench store card:", error); }
+      };
+    })();

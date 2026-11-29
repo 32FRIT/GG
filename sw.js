@@ -34,6 +34,7 @@ const SHELL = [
   "./js/10-network.js",
   "./js/11-navigation-boot.js",
   "./js/12-assets.js",
+  "./js/13-team-identity.js",
   "./assets/icons/icon-180.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

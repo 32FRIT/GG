@@ -21,10 +21,15 @@
         localStorage.removeItem(CENTER_BACKS_CUP_WON_KEY);
         localStorage.removeItem(CENTER_BACKS_CUP_OPENING_GRANTED_KEY);
         localStorage.removeItem(CENTER_BACKS_FREE_OPENING_KEY);
+        localStorage.removeItem(TOURNAMENT_GIFTS_KEY);
+        localStorage.removeItem(PACK_START_GIFTS_KEY);
         localStorage.removeItem(PACK_ROSTER_KEY);
         localStorage.removeItem(PACK_CLAIMS_KEY);
         localStorage.removeItem(PACK_PENDING_KEY);
         localStorage.removeItem("gg_muted");
+        /* امسح أي مفتاح تاني للعبة (الهدايا، اليومية، الإشعارات...) */
+        Object.keys(localStorage).filter(k => k.indexOf("gg_") === 0).forEach(k => localStorage.removeItem(k));
+        ["gg_daily_v1", "gg_weekly_v1", "gg_starter_gifts_v1", "gg_notifications_v1"].forEach(k => localStorage.removeItem(k));
 
       } catch (error) {
         console.error("Could not clear saved game data.", error);
@@ -32,7 +37,7 @@
         return;
       }
       guestProgress = emptyGuestProgress();
-      freePackChances = 2;
+      freePackChances = 0;
       Object.keys(tournamentFlags).forEach(eventId => { tournamentFlags[eventId] = { won: false, granted: false } });
       Object.keys(savedTournamentStates).forEach(eventId => { delete savedTournamentStates[eventId] });
       starKeeperPack = null;
@@ -44,8 +49,7 @@
       packClaims = {};
       packPending = [];
       try {
-        localStorage.setItem(STAR_KEEPER_FREE_OPENING_KEY, "true");
-        localStorage.setItem(CENTER_BACKS_FREE_OPENING_KEY, "true");
+        /* أول فتحتين مش بيتعلّموا هنا: بعد الريفريش بيدخلوا هديتين في صندوق الهدايا */
         localStorage.setItem(STAR_KEEPER_CUP_OPENING_GRANTED_KEY, "false");
         localStorage.setItem(CENTER_BACKS_CUP_OPENING_GRANTED_KEY, "false");
       } catch (_) { }
@@ -58,8 +62,9 @@
       selectedFormation = DEFAULT_FORMATION;
       opponentFormation = DEFAULT_FORMATION;
       if (!saveGuestProgress()) return;
-      screenHome();
-      toast("تم مسح بيانات اللعبة · رصيد البداية 9,000,000 🪙");
+      try { } catch (_) { }
+      /* إعادة تحميل الصفحة عشان أي حالة محفوظة في الذاكرة (هدايا، يومية، إشعارات) تتصفّر */
+      window.location.reload();
     }
 
     function screenHome() {
@@ -81,7 +86,7 @@
       app.innerHTML = `
   <main class="start-screen" aria-label="شاشة بداية GG">
     <header class="start-head">
-      <div class="start-brand"><div class="logo">GG</div><div class="start-wordmark">GG FOOTBALL<small>كوّن فريقك وابدأ التحدي</small></div></div>
+      <div class="start-brand"><div class="start-head-icons"><button type="button" class="start-icon-btn" id="home-notifs" aria-label="الإشعارات"><span aria-hidden="true">🔔</span><span class="start-icon-badge" hidden></span></button><button type="button" class="start-icon-btn" id="home-gifts" aria-label="الهدايا"><span aria-hidden="true">🎁</span><span class="start-icon-badge" hidden></span></button></div></div>
       <div class="wallet-badge brand-wallet" aria-label="رصيد الكوينز"><span>🪙</span><b>${formatCoins(guestProgress.coins)}</b></div>
     </header>
     <section class="start-hero" aria-label="ابدأ رحلتك الكروية">
@@ -104,12 +109,16 @@
     <footer class="start-bottom"><button id="record">سجل المباريات</button><button id="how">طريقة اللعب</button><button id="reset-game-data">مسح البيانات</button></footer>
   </main>`;
       $("go").onclick = () => { buzz(8); screenModes() };
-      $("how").onclick = screenHow;
       $("record").onclick = screenRecord;
+      $("how").onclick = screenHow;
       $("reset-game-data").onclick = resetGameData;
       $("home-team-summary").onclick = screenMyTeam;
       $("home-market").onclick = () => openMarket("ALL", null, "home");
       $("home-packs").onclick = () => screenPacks(false);
+      const homeNotifsBtn = $("home-notifs");
+      if (homeNotifsBtn) homeNotifsBtn.onclick = () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); };
+      const homeGiftsBtn = $("home-gifts");
+      if (homeGiftsBtn) homeGiftsBtn.onclick = () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); };
       if (typeof window.renderAssetPanel === "function") window.renderAssetPanel();
       showWelcomeGuide();
     }

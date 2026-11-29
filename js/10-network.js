@@ -245,6 +245,9 @@
             toast("بيانات فريق الخصم غير مكتملة، مش قادرين نعرض النتيجة");
             return;
           }
+          /* هوية الخصم (اسم/اختصار/شعار) لو بعتها مع فريقه؛ لو مش موجودة نرجع لـ"الخصم".
+             sanitizeTeamIdentity بتتحقق من كل حاجة جاية من الشبكة. */
+          const incomingIdentity = typeof sanitizeTeamIdentity === "function" ? sanitizeTeamIdentity(d.identity) : null;
           OPP = {
             avg: d.avg,
             baseAvg: d.baseAvg,
@@ -252,7 +255,8 @@
             benchNames: Array.isArray(benchNames) ? benchNames.slice() : [],
             players: team,
             benchPlayers: Array.isArray(benchPlayers) ? benchPlayers.slice() : [],
-            name: "الخصم",
+            name: incomingIdentity ? incomingIdentity.name : "الخصم",
+            identity: incomingIdentity,
             formation: formation.id,
             slots,
             coach,

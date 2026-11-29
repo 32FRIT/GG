@@ -1,4 +1,7 @@
 /* ================= SCREENS · 05c-market.js ================= */
+    /* تسجيل إشعار في جرز الشاشة الرئيسية: بيشتغل بعد ما وحدة الإشعارات (آخر الملف) تتحمل */
+    const ggBell = text => { if (typeof window.ggNotify === "function") window.ggNotify(text); };
+
     function buyMarketPlayer(player) {
       const club = guestProgress.club;
       const ownedPlayers = club ? [...club.starters, ...club.bench].filter(Boolean) : [];
@@ -7,7 +10,7 @@
       if (clubHasOtherVersion(club, player, marketContext.target && marketContext.target.replaceName)) return toast("نفس اللاعب موجود في تشكيلتك بنسخة تانية");
       const slot = findPlayerSlot(player, marketContext.target);
       const target = marketContext.target;
-      /* التشكيلة كاملة: الشراء بيتحفظ في مخزن اللاعبين بدل ما يترفض */
+      /* التشكيلة كاملة: الشراء بيتحفظ في أضافي اللاعبين بدل ما يترفض */
       if (!slot && !target) {
         if (!club) return toast("اختار تشكيلتك الأول");
         const pendingCosts = club.confirmed ? 0 : clubSetupCostBreakdown(club).total;
@@ -18,7 +21,8 @@
         guestProgress.coins = available - player.price;
         if (!saveGuestProgress()) { restoreClubProgress(previous); return; }
         if (!addToClubStore(player)) { restoreClubProgress(previous); saveClubStore(storeBefore); return; }
-        toast(`اتحفظ ${player.n} في مخزن اللاعبين · ${formatCoins(player.price)} 🪙`);
+        ggBell(`شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`);
+        toast(`اتحفظ ${player.n} في أضافي اللاعبين · ${formatCoins(player.price)} 🪙`);
         screenMarket();
         return;
       }
@@ -57,6 +61,7 @@
         : club.confirmed
           ? `تم شراء ${player.n} · ${formatCoins(player.price)} 🪙`
           : `تمت إضافة ${player.n} · السعر عند التأكيد ${formatCoins(player.price)} 🪙`);
+      ggBell(oldName ? `تبديل من السوق: ${player.n} بدل ${oldName}` : `شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`);
       screenMyTeam();
     }
 
@@ -103,6 +108,7 @@
         : club.confirmed
           ? `تم شراء ${coach.n} · ${formatCoins(price)} 🪙`
           : `تمت إضافة ${coach.n} · السعر عند التأكيد ${formatCoins(price)} 🪙`);
+      ggBell(oldName ? `تبديل مدرب: ${coach.n} بدل ${oldName}` : `شراء مدرب: ${coach.n} · ${formatCoins(price)} 🪙`);
       if (marketContext.returnTo === "coaches") screenClubCoaches();
       else screenMyTeam();
     }
@@ -123,187 +129,8 @@
       toast(club.confirmed
         ? `تم شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`
         : `تمت إضافة تشكيلة ${formation.id} · السعر عند التأكيد ${formatCoins(FORMATION_PRICE)} 🪙`);
+      ggBell(`شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`);
       screenMyTeam();
-    }
-
-    function openCardSaleDialog(card, onConfirm) {
-      const salePrice = cardSalePrice(card);
-      if (salePrice === null || salePrice <= 0) {
-        toast("سعر البيع غير متاح");
-        return;
-      }
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
-        toast("رصيدك وصل للحد الأقصى للكوينز");
-        return;
-      }
-      const loss = card.price - salePrice;
-      const returnFocus = document.activeElement;
-      const overlay = document.createElement("div");
-      overlay.className = "pick-overlay sale-overlay";
-      overlay.innerHTML = `
-        <div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="sale-dialog-title">
-          <div class="pick-dialog-title" id="sale-dialog-title">تأكيد بيع الكارت</div>
-          <h3>${esc(card.n)}</h3>
-          <div class="sale-breakdown">
-            <span>السعر الحالي: <b>${formatCoins(card.price)} 🪙</b></span>
-            <span class="loss">الخسارة: <b>${formatCoins(loss)} 🪙</b></span>
-            <span>هتستلم: <b>${formatCoins(salePrice)} 🪙</b></span>
-          </div>
-          <div class="pick-actions">
-            <button class="btn" type="button" data-confirm-sale>تأكيد البيع</button>
-            <button class="btn g" type="button" data-cancel-sale>إلغاء</button>
-          </div>
-        </div>`;
-      document.body.appendChild(overlay);
-
-      const close = () => {
-        overlay.remove();
-        document.removeEventListener("keydown", handleKeydown);
-        if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus();
-      };
-      const handleKeydown = event => {
-        if (event.key === "Escape") close();
-      };
-      overlay.addEventListener("click", event => {
-        if (event.target === overlay) close();
-      });
-      overlay.querySelector("[data-cancel-sale]").onclick = close;
-      overlay.querySelector("[data-confirm-sale]").onclick = () => {
-        close();
-        onConfirm(salePrice);
-      };
-      document.addEventListener("keydown", handleKeydown);
-      overlay.querySelector("[data-confirm-sale]").focus();
-    }
-
-    function sellOwnedSquadPlayer(player) {
-      const club = guestProgress.club;
-      if (!club || !club.confirmed || !player) return toast("لا يمكن البيع قبل تأكيد التشكيلة");
-      const starterIndex = club.starters.indexOf(player.n);
-      const benchIndex = club.bench.indexOf(player.n);
-      const slot = starterIndex >= 0
-        ? { area: "starter", index: starterIndex }
-        : benchIndex >= 0 ? { area: "bench", index: benchIndex } : null;
-      if (!slot) return toast("اللاعب غير موجود في تشكيلتك");
-      openCardSaleDialog(player, salePrice => {
-        const currentClub = guestProgress.club;
-        const key = slot.area === "starter" ? "starters" : "bench";
-        if (!currentClub || !currentClub.confirmed || currentClub[key][slot.index] !== player.n) {
-          return toast("اللاعب لم يعد في هذا المكان");
-        }
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
-          return toast("رصيدك وصل للحد الأقصى للكوينز");
-        }
-        const previous = snapshotClubProgress();
-        currentClub[key][slot.index] = null;
-        delete currentClub.assetCosts.players[player.n];
-        guestProgress.coins += salePrice;
-        selectedSquadSlot = null;
-        showBench = slot.area === "bench";
-        if (!commitClubProgress(previous)) return screenMyTeam();
-        toast(`تم بيع ${player.n} · +${formatCoins(salePrice)} 🪙`);
-        screenMyTeam();
-      });
-    }
-
-    function sellClubCoach(coachIndex) {
-      const club = guestProgress.club;
-      const coach = COACHES[coachIndex];
-      if (!club || !coach || !club.coaches.includes(coach.n)) {
-        return toast("المدرب غير موجود في مجموعتك");
-      }
-      openCardSaleDialog(coach, salePrice => {
-        const currentClub = guestProgress.club;
-        if (!currentClub || !currentClub.coaches.includes(coach.n)) {
-          return toast("المدرب لم يعد في مجموعتك");
-        }
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
-          return toast("رصيدك وصل للحد الأقصى للكوينز");
-        }
-        const previous = snapshotClubProgress();
-        currentClub.coaches = currentClub.coaches.filter(name => name !== coach.n);
-        delete currentClub.assetCosts.coaches[coach.n];
-        if (currentClub.coach === coach.n) currentClub.coach = currentClub.coaches[0] || null;
-        guestProgress.coins += salePrice;
-        if (!commitClubProgress(previous)) return screenClubCoaches();
-        toast(`تم بيع ${coach.n} · +${formatCoins(salePrice)} 🪙`);
-        screenClubCoaches();
-      });
-    }
-
-    function selectClubCoach(coach) {
-      const club = guestProgress.club;
-      if (!club || !club.coaches.includes(coach.n)) return toast("المدرب غير موجود في مجموعتك");
-      if (club.coach === coach.n) return toast("المدرب الحالي بالفعل");
-      club.coach = coach.n;
-      saveGuestProgress();
-      toast(`المدرب الحالي: ${coach.n}`);
-      screenMyTeam();
-    }
-
-    function openClubCoachSwap() {
-      const club = guestProgress.club;
-      if (!club || !club.coach) return toast("اختار مدربك الأول");
-      openMarket("COACH", { kind: "coach", replaceName: club.coach }, "coaches");
-    }
-
-    function removeDraftClubCoach(coachIndex) {
-      const club = guestProgress.club;
-      const coach = COACHES[coachIndex];
-      if (!club || club.confirmed || !coach || !club.coaches.includes(coach.n)) {
-        return toast("لا يمكن إزالة المدرب من هنا");
-      }
-      const previous = snapshotClubProgress();
-      club.coaches = club.coaches.filter(name => name !== coach.n);
-      delete club.assetCosts.coaches[coach.n];
-      if (club.coach === coach.n) club.coach = club.coaches[0] || null;
-      if (!commitClubProgress(previous)) return screenClubCoaches();
-      toast(`تمت إزالة ${coach.n} قبل التأكيد`);
-      screenClubCoaches();
-    }
-
-    function screenClubCoaches() {
-      _origPush(screenClubCoaches);
-      const club = guestProgress.club;
-      if (!club) return screenMyTeam();
-      const coaches = club.coaches
-        .map(name => COACHES.find(coach => coach.n === name))
-        .filter(Boolean);
-      app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">مدربو تشكيلتي</span><span class="cnt">${coaches.length} مدرب</span></div>
-  <button class="btn g sm" id="bk">رجوع</button></div>
-  ${coaches.length ? `<div class="rows">${coaches.map(coach => {
-        const salePrice = cardSalePrice(coach);
-        const canSell = salePrice !== null && salePrice > 0;
-        const action = !club.confirmed
-          ? `<button class="btn g sm" data-remove-draft-coach="${COACHES.indexOf(coach)}">إزالة</button>`
-          : club.coach === coach.n
-            ? ""
-            : `<button class="btn g sm sell" data-sell-coach="${COACHES.indexOf(coach)}" ${canSell ? "" : "disabled"}>بيع</button>`;
-        return `<div class="row">
-      <span class="n">${esc(coach.n)} · تقييم ${coach.r}</span>
-      <div class="coach-collection-actions">
-        <button class="btn g sm" data-select-coach="${COACHES.indexOf(coach)}" ${club.coach === coach.n ? "disabled" : ""}>
-          ${club.coach === coach.n ? "الحالي" : "اختيار"}
-        </button>
-        ${action}
-      </div>
-    </div>`;
-      }).join("")}</div>` : `<p class="note">لسه ماعندكش مدربين. أضف مدربًا من السوق.</p>`}
-  <button class="btn g w mt" id="swap-club-coach" ${club.coach ? "" : "disabled"}>تبديل المدرب الحالي</button>
-  <button class="btn w mt" id="add-club-coach">إضافة مدربين من السوق</button>`;
-      $("bk").onclick = screenMyTeam;
-      $("add-club-coach").onclick = () => openMarket("COACH", { kind: "coach" }, "coaches");
-      $("swap-club-coach").onclick = openClubCoachSwap;
-      app.querySelectorAll("[data-select-coach]").forEach(button => {
-        button.onclick = () => selectClubCoach(COACHES[Number(button.dataset.selectCoach)]);
-      });
-      app.querySelectorAll("[data-sell-coach]").forEach(button => {
-        button.onclick = () => sellClubCoach(Number(button.dataset.sellCoach));
-      });
-      app.querySelectorAll("[data-remove-draft-coach]").forEach(button => {
-        button.onclick = () => removeDraftClubCoach(Number(button.dataset.removeDraftCoach));
-      });
     }
 
     function screenMarket() {
@@ -326,10 +153,21 @@
         ? COACHES.slice().sort((a, b) => b.r - a.r || a.price - b.price)
         : isFormationMarket ? FORMATIONS :
           P.filter(player => marketPositionMatches(player, listPosition, marketContext.roles, target))
-            .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n));
+            .sort((a, b) => {
+              if (marketContext.priceSort) {
+                const pa = Number.isSafeInteger(a.price) && a.price > 0 ? a.price : null;
+                const pb = Number.isSafeInteger(b.price) && b.price > 0 ? b.price : null;
+                if (pa === null && pb === null) return b.r - a.r || a.n.localeCompare(b.n);
+                if (pa === null) return 1;
+                if (pb === null) return -1;
+                return (marketContext.priceSort === "asc" ? pa - pb : pb - pa) || b.r - a.r || a.n.localeCompare(b.n);
+              }
+              if (marketContext.ratingSort === "asc") return a.r - b.r || a.n.localeCompare(b.n);
+              return b.r - a.r || a.n.localeCompare(b.n);
+            });
       const roleFilters = MARKET_ROLE_FILTERS;
       const filterCount = marketContext.roles.length +
-        (marketContext.ratingMin || marketContext.ratingMax ? 1 : 0) + (marketContext.priceMin || marketContext.priceMax ? 1 : 0);
+        (marketContext.ratingSort || marketContext.priceSort ? 1 : 0);
       const categoryOptions = [["PLAYERS", "لاعبون"], ["COACH", "مدربون"], ["FORMATION", "تشكيلات"], ["PACKS", "🎁 حزم"]];
       const pendingGifts = SlotPacks && typeof SlotPacks.pendingCount === "function" ? SlotPacks.pendingCount() : 0;
       if (!document.getElementById("gg-market-tabs-style")) {
@@ -352,7 +190,7 @@
       const marketFilterControls = `<div class="market-filter-wrap"><div class="market-actions">
         ${isPacksMarket ? "" : `<button type="button" class="market-filter-toggle" id="market-filter-toggle" aria-expanded="${marketContext.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية السوق</span>${filterCount ? `<span class="market-filter-count">${filterCount}</span>` : ""}</button>`}${isPacksMarket ? "" : `<button type="button" class="market-search-toggle" id="market-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${marketContext.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>`}</div>${marketTabs}<div class="market-search-box" ${marketContext.searchOpen ? "" : "hidden"}><input class="market-search" id="market-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في السوق" autocomplete="off" value="${esc(marketContext.query)}"></div><div class="market-filter-panel" ${marketContext.filtersOpen ? "" : "hidden"}>
           <div class="market-filter-fields">
-            ${isPacksMarket || isCoachMarket || isFormationMarket ? "" : `<label>أقل تقييم<input type="number" id="market-rating-min" min="1" max="99" inputmode="numeric" placeholder="من" value="${esc(marketContext.ratingMin)}"></label><label>أعلى تقييم<input type="number" id="market-rating-max" min="1" max="99" inputmode="numeric" placeholder="إلى" value="${esc(marketContext.ratingMax)}"></label><label>أقل سعر 🪙<input type="number" id="market-price-min" min="0" inputmode="numeric" placeholder="من" value="${esc(marketContext.priceMin)}"></label><label>أعلى سعر 🪙<input type="number" id="market-price-max" min="0" inputmode="numeric" placeholder="إلى" value="${esc(marketContext.priceMax)}"></label>`}
+            ${isPacksMarket || isCoachMarket || isFormationMarket ? "" : `<div class="market-sort-choices" aria-label="ترتيب اللاعبين"><button type="button" class="market-position-choice ${marketContext.ratingSort === "desc" ? "active" : ""}" data-market-sort-rating="desc" aria-pressed="${marketContext.ratingSort === "desc"}">الأعلى تقييمًا</button><button type="button" class="market-position-choice ${marketContext.ratingSort === "asc" ? "active" : ""}" data-market-sort-rating="asc" aria-pressed="${marketContext.ratingSort === "asc"}">الأقل تقييمًا</button><button type="button" class="market-position-choice ${marketContext.priceSort === "asc" ? "active" : ""}" data-market-sort-price="asc" aria-pressed="${marketContext.priceSort === "asc"}">الأرخص سعرًا</button><button type="button" class="market-position-choice ${marketContext.priceSort === "desc" ? "active" : ""}" data-market-sort-price="desc" aria-pressed="${marketContext.priceSort === "desc"}">الأغلى سعرًا</button></div>`}
           </div>
           ${!isPacksMarket && !isCoachMarket && !isFormationMarket ? `<div class="market-position-choices" aria-label="اختيار المراكز">${roleFilters.map(([role,label,title]) => `<button type="button" class="market-position-choice ${marketContext.roles.includes(role) ? "active" : ""}" data-market-role="${role}" title="${title}" aria-pressed="${marketContext.roles.includes(role)}">${label}</button>`).join("")}</div>` : ""}
           ${filterCount ? `<button type="button" class="market-filter-clear" id="clear-market-filters">مسح التحديدات</button>` : ""}
@@ -397,7 +235,8 @@
             </div>`;
           }).join("")
           : items.map(player => {
-            const owned = ownedPlayers.includes(player.n);
+            /* اللاعبين المخزنين في أضافي يظهروا «مملوك» مش زرار «للأضافي» */
+            const owned = ownedPlayers.includes(player.n) || loadClubStore().includes(player.n);
             const slot = owned ? null : findPlayerSlot(player, target);
             const otherVersion = !owned && guestProgress.club &&
               clubHasOtherVersion(guestProgress.club, player, target && target.replaceName);
@@ -413,13 +252,13 @@
             const difference = player.price - refund;
             const salePrice = cardSalePrice(player);
 
-            const canSellOwned = owned && !target && guestProgress.club && guestProgress.club.confirmed &&
+            const canSellOwned = ownedPlayers.includes(player.n) && !target && guestProgress.club && guestProgress.club.confirmed &&
               salePrice !== null && salePrice > 0;
             /* The price already sits above the button, so the action label stays short
                enough for the narrow grid column. */
             const label = owned ? canSellOwned ? `بيع · ${formatCoins(salePrice)} 🪙` : "مملوك" :
               !guestProgress.club ? "اختار تشكيلتك" :
-                !hasPrice ? "مقترح" : otherVersion ? "نسخة تانية معاك" : !slot ? "للمخزن" :
+                !hasPrice ? "مقترح" : otherVersion ? "نسخة تانية معاك" : !slot ? "للأضافي" :
                   !canAfford ? "رصيد غير كافٍ" :
                     `${replacing ? "تبديل" : guestProgress.club.confirmed ? "شراء" : "اختيار"}`;
             const actionAttribute = canSellOwned
@@ -451,32 +290,18 @@
         returnTo === "team" ? screenMyTeam : screenHome;
       const marketSearch = $("market-search");
       const applyMarketSearch = () => {
-        const ratingMinInput = $("market-rating-min"), ratingMaxInput = $("market-rating-max");
-        const priceMinInput = $("market-price-min"), priceMaxInput = $("market-price-max");
-        const readBound = input => input && input.value.trim() !== "" ? Number(input.value) : null;
-        const ratingMin = readBound(ratingMinInput), ratingMax = readBound(ratingMaxInput);
-        const priceMin = readBound(priceMinInput), priceMax = readBound(priceMaxInput);
-        if (ratingMinInput) marketContext.ratingMin = ratingMinInput.value;
-        if (ratingMaxInput) marketContext.ratingMax = ratingMaxInput.value;
-        if (priceMinInput) marketContext.priceMin = priceMinInput.value;
-        if (priceMaxInput) marketContext.priceMax = priceMaxInput.value;
         const query = marketSearch ? marketSearch.value.trim().toLocaleLowerCase() : "";
         if (marketSearch) marketContext.query = marketSearch.value;
         let hasMatch = false;
         app.querySelectorAll("[data-market-search-item]").forEach(item => {
-          let matches = !query || item.textContent.toLocaleLowerCase().includes(query);
-          if (matches && item.hasAttribute("data-market-player")) {
-            const rating = Number(item.dataset.marketRating), price = item.dataset.marketPrice === "" ? null : Number(item.dataset.marketPrice);
-            if (ratingMin !== null && rating < ratingMin || ratingMax !== null && rating > ratingMax || priceMin !== null && (price === null || price < priceMin) || priceMax !== null && (price === null || price > priceMax)) matches = false;
-          }
+          const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
           item.hidden = !matches; if (matches) hasMatch = true;
         });
         const emptyMarket = app.querySelector("[data-market-empty]");
-        if (emptyMarket) emptyMarket.hidden = !!query || ratingMin !== null || ratingMax !== null || priceMin !== null || priceMax !== null;
-        const emptySearch = $("market-search-empty"); if (emptySearch) emptySearch.hidden = !query && ratingMin === null && ratingMax === null && priceMin === null && priceMax === null || hasMatch;
+        if (emptyMarket) emptyMarket.hidden = !!query;
+        const emptySearch = $("market-search-empty"); if (emptySearch) emptySearch.hidden = !query || hasMatch;
       };
       if (marketSearch) marketSearch.oninput = applyMarketSearch;
-      app.querySelectorAll(".market-filter-panel input").forEach(input => { input.oninput = applyMarketSearch });
       applyMarketSearch();
       const toggle = $("market-filter-toggle"); if (toggle) toggle.onclick = () => { marketContext.filtersOpen = !marketContext.filtersOpen; screenMarket(); };
       const searchToggle = $("market-search-toggle"); if (searchToggle) searchToggle.onclick = () => { marketContext.searchOpen = !marketContext.searchOpen; screenMarket(); if (marketContext.searchOpen) $("market-search").focus(); };
@@ -486,7 +311,17 @@
         marketContext.roles = marketContext.roles.includes(role) ? marketContext.roles.filter(value => value !== role) : [...marketContext.roles, role];
         screenMarket();
       });
-      const clearFilters = $("clear-market-filters"); if (clearFilters) clearFilters.onclick = () => { Object.assign(marketContext,{roles:[],ratingMin:"",ratingMax:"",priceMin:"",priceMax:""}); screenMarket(); };
+      app.querySelectorAll("[data-market-sort-rating]").forEach(button => button.onclick = () => {
+        marketContext.ratingSort = marketContext.ratingSort === button.dataset.marketSortRating ? "" : button.dataset.marketSortRating;
+        marketContext.priceSort = "";
+        screenMarket();
+      });
+      app.querySelectorAll("[data-market-sort-price]").forEach(button => button.onclick = () => {
+        marketContext.priceSort = marketContext.priceSort === button.dataset.marketSortPrice ? "" : button.dataset.marketSortPrice;
+        marketContext.ratingSort = "";
+        screenMarket();
+      });
+      const clearFilters = $("clear-market-filters"); if (clearFilters) clearFilters.onclick = () => { Object.assign(marketContext,{roles:[],ratingSort:"",priceSort:""}); screenMarket(); };
       app.querySelectorAll("[data-buy-player]").forEach(button => {
         button.onclick = () => buyMarketPlayer(P[Number(button.dataset.buyPlayer)]);
       });
@@ -505,19 +340,23 @@
     function screenHow() {
       _origPush(screenHow);
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">إزاي تلعب</span><span class="cnt">القواعد</span></div>
+  <div class="hdr"><div class="l"><span class="pos">إزاي تلعب</span><span class="cnt">من أول ما تفتح لحد البطولة</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="rows rows-text">
-    <div class="row"><span class="n">١. اختار كارت من 4</span></div>
-    <div class="row"><span class="n">كل مركز فيه 4 كروت مقلوبة — اختار واحد واكشفه.</span></div>
-    <div class="row"><span class="n">٢. عندك تغيير واحد</span></div>
-    <div class="row"><span class="n">في كل مركز تقدر تغيّر الكارت مرة واحدة بس.</span></div>
-    <div class="row"><span class="n">٣. الخصم بيختار</span></div>
-    <div class="row"><span class="n">بعد اختيارك بيظهر اختيار الخصم — الأخضر اختاره والأحمر غيّره.</span></div>
-    <div class="row"><span class="n">٤. اختار مدربك من ٤ كروت بعد ما تكمل فريقك.</span></div>
-    <div class="row"><span class="n">تقييم المدرب يزود أو يقلل قوة فريقك بالنسبة الموضحة على كارت المدرب.</span></div>
-    <div class="row"><span class="n">٥. النتيجة</span></div>
-    <div class="row"><span class="n">تقييم فريقك بيحدد فرصك في الفوز، لكن النتيجة بتتحسم في الملعب: التعادل أو الخسارة واردين حتى لو فريقك الأقوى.</span></div>
+    <div class="row"><span class="n">١. كوّن تشكيلتك أو العب دريفت</span></div>
+    <div class="row"><span class="n">«تشكيلتي»: اختار خطة و11 لاعب أساسي و4 بدلاء ومدرب. أو «دريفت الكروت»: كل مركز فيه 4 كروت مقلوبة، تختار واحد وتقدر تغيّر مرة واحدة، والخصم بيختار كمان.</span></div>
+    <div class="row"><span class="n">٢. العب</span></div>
+    <div class="row"><span class="n">مباريات تشكيلتي بفريقك ومدربك، أو دريفت ضد الكمبيوتر، أو غرفة مع صاحبك، أو أونلاين.</span></div>
+    <div class="row"><span class="n">٣. النتيجة</span></div>
+    <div class="row"><span class="n">تقييم فريقك ومدربك بيحدد فرصك في الفوز، لكن المباراة بتتحسم على الملعب: التعادل أو الخسارة واردين حتى لو فريقك الأقوى.</span></div>
+    <div class="row"><span class="n">٤. صندوق الهدايا 🎁</span></div>
+    <div class="row"><span class="n">من علامة الهدية في الرئيسية: هدية اليوم، وأول فتحتين مجانيتين لحزم البطولات، وهدايا البداية (4 حزم). استلم الهدية واكشف فئتها من هنا الأول.</span></div>
+    <div class="row"><span class="n">٥. افتح الحزم</span></div>
+    <div class="row"><span class="n">بعد الاستلام، افتح الحزمة من زرار «حزم» في الرئيسية أو من تبويب الحزم في السوق. الحزمة بتطلعلك لاعبين في مركزها على قد تشكيلتك، وبيتضافوا لتشكيلتك أو لأضافي النادي.</span></div>
+    <div class="row"><span class="n">٦. البطولات 🏆</span></div>
+    <div class="row"><span class="n">«الأحداث والبطولات»: بطولة إقصائية من 3 جولات ضد الكمبيوتر. الفوز بالنهائي بيديك هدية حزمة في صندوق الهدايا.</span></div>
+    <div class="row"><span class="n">٧. السوق</span></div>
+    <div class="row"><span class="n">اشتري وبيع لاعبين ومدربين وتشكيلات بالكوينز. الكارت اللي تشتريه بيتحفظ في أضافي النادي لو التشكيلة كاملة.</span></div>
   </div>
   <button class="btn w mt" id="go">يلا نبدأ</button>`;
       $("bk").onclick = screenHome;
@@ -540,7 +379,6 @@
       $("mDraft").onclick = screenDraftModes;
       $("mEvents").onclick = screenEvents;
     }
-
 
 /* ================= حزم المراكز (جديد) ================= */
     /* 1) هدايا البداية: 4 خانات (حراسة/دفاع/وسط/هجوم). كل خانة بتتكشف بحظ عشوائي لفئة (ضعيفة/متوسطة/عالية/أسطورية)،
@@ -626,7 +464,7 @@
     }
 
     /* هدايا البداية دايمًا على قد 4-3-3: حارس + 4 دفاع + 3 وسط + 3 هجوم، والوسط لاعبين CM بس.
-       لو تشكيلتك الحالية 4-3-3 بنحسب الخانات الفاضية بس، ولو تشكيلة تانية بنعطيك العدد الكامل (الزيادة تروح الاحتياطي أو المخزن). */
+       لو تشكيلتك الحالية 4-3-3 بنحسب الخانات الفاضية بس، ولو تشكيلة تانية بنعطيك العدد الكامل (الزيادة تروح الاحتياطي أو أضافي). */
     const GIFT_FORMATION = "4-3-3";
     function giftSlotCounts(group) {
       const club = guestProgress.club;
@@ -654,6 +492,7 @@
       let changed = false;
       SP_GROUP_ORDER.forEach(g => { if (!state[g].claimed && !state[g].opened) { state[g].claimed = true; changed = true; } });
       if (changed && !saveGifts(state)) return;
+      if (changed) ggBell("استلمت هدايا البداية 🎁 · افتحها من السوق، تاب الحزم");
       if (changed) toast("استلمت هداياك 🎁 · افتحها من السوق، تاب الحزم");
       (typeof after === "function" ? after : screenHome)();
     }
@@ -721,14 +560,14 @@
     }
 
     /* كشف الفئة (هدية البداية): كارت بيتقلب ويظهر الفئة */
-    function showTierReveal(group, tierId, done) {
+    function showTierReveal(group, tierId, done, btnLabel) {
       const tier = SP_TIERS[tierId];
       const el = overlay(`<div class="sp-title">${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}</div><div class="sp-back">؟</div>`);
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}</div>
           <div class="sp-tier-big ${tier.cls}">${tier.name}</div>
-          <p class="sp-note">افتح الحزمة من الشاشة اللي بعدها لتشوف اللاعبين.</p>
-          <button class="btn w" id="sp-ok">تمام</button>`;
+          <p class="sp-note">افتحها من تبويب الحزم في السوق.</p>
+          <button class="btn w" id="sp-ok">${btnLabel || "تمام"}</button>`;
         $("sp-ok").onclick = () => { el.remove(); done(); };
       }, 900);
     }
@@ -770,7 +609,7 @@
         const reserve = BENCH_SLOT_POSITIONS.findIndex((pos, i) =>
           club.bench[i] === null && (pos === null || playsGroup(player, pos)));
         if (reserve === -1) {
-          /* التشكيلة كاملة: اللاعب بيتحفظ في مخزن اللاعبين بدل ما يضيع */
+          /* التشكيلة كاملة: اللاعب بيتحفظ في أضافي اللاعبين بدل ما يضيع */
           statuses.push(addToClubStore(player) ? "storage" : "full");
           continue;
         }
@@ -816,14 +655,15 @@
       return true;
     }
 
-    function revealGift(group, after) {
+    function revealGift(group, after, btnLabel) {
       const done = typeof after === "function" ? after : screenMarket;
       const state = giftState();
       if (!state || !state[group].claimed || state[group].tier || state[group].opened) return;
       const tier = rollTier(STARTER_ODDS);
       state[group].tier = tier;
       if (!saveGifts(state)) { state[group].tier = null; return; }
-      showTierReveal(group, tier, done);
+      ggBell(`حزمة ${SP_GROUPS[group].name}: الفئة ${SP_TIERS[tier].name}`);
+      showTierReveal(group, tier, done, btnLabel);
     }
 
     function openGift(group, after) {
@@ -846,9 +686,36 @@
         return done();
       }
       const stored = statuses.filter(s => s === "storage").length;
+      ggBell(`اتفتحت حزمة ${SP_GROUPS[group].name} · ${players.length} لاعب انضموا${stored ? ` (${stored} في أضافي)` : ""}`);
       showPlayersReveal(`${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}`, tierId, players,
-        stored ? `${stored} لاعب اتحفظوا في مخزن اللاعبين.`
+        stored ? `${stored} لاعب اتحفظوا في أضافي اللاعبين.`
           : statuses.every(s => s === "added") ? "كلهم اتضافوا لتشكيلتك مجانًا." : "اتضافوا لتشكيلتك مجانًا.", done);
+    }
+
+    /* --- نافذة الهدايا (علامة الهدية في هيدر الشاشة الرئيسية) --- */
+    /* استلام هدية واحدة من النافذة: استلام + كشف فئتها على طول؛ الفتح يدويًا من تبويب الحزم في السوق */
+    function claimAndReveal(group, after, btnLabel) {
+      const done = typeof after === "function" ? after : screenHome;
+      const state = giftState();
+      if (!state || state[group].opened) return;
+      if (!state[group].claimed) {
+        state[group].claimed = true;
+        if (!saveGifts(state)) return;
+      }
+      if (state[group].tier) return done();
+      revealGift(group, done, btnLabel);
+    }
+
+    /* شاشة تسليم هدية واحدة: بتتعرض لوحدها، ووقت "استلام الكل" بتتعرض بالترتيب ورا بعضها */
+    function showDelivery(opts, done) {
+      const el = overlay(`<div class="sp-title">${opts.icon} ${opts.title}</div><div class="sp-back">؟</div>`);
+      setTimeout(() => {
+        el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${opts.icon} ${opts.title}</div>
+          <div class="sp-tier-big">${opts.big}</div>
+          <p class="sp-note">${opts.note}</p>
+          <button class="btn w" id="sp-ok">${opts.btn || "تمام"}</button>`;
+        $("sp-ok").onclick = () => { el.remove(); if (typeof done === "function") done(); };
+      }, 700);
     }
 
     /* --- حزمة خانة بفلوس --- */
@@ -865,16 +732,17 @@
       const status = addPlayersToClub([player], group)[0];
       if (!saveGuestProgress()) { restoreClubProgress(previous); return; }
       const actual = tierOf(player.r);
+      ggBell(`حزمة ${SP_GROUPS[group].name}: كسبت ${player.n} · تقييم ${player.r}`);
       showPlayersReveal(`${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}`, actual, [player],
         status === "added" ? `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙`
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
-            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في مخزن اللاعبين."
+            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
               : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تبيع الجديد.",
         () => status === "full" ? showPackFullChoice(player)
           : status === "storage" ? screenClubStore() : screenMarket());
     }
 
-    /* التشكيلة ممتلئة والمخزن اتحفظ فيه اللاعب ميكانيكيًا فشل: استبدال لاعب (القديم يتباع بـ 70٪) أو بيع المكشوف */
+    /* التشكيلة ممتلئة وأضافي اتحفظ فيه اللاعب ميكانيكيًا فشل: استبدال لاعب (القديم يتباع بـ 70٪) أو بيع المكشوف */
     function showPackFullChoice(player) {
       document.getElementById("pack-full-choice")?.remove();
       const overlay = document.createElement("div");
@@ -944,11 +812,11 @@
       let html = "";
       if (state && !SP_GROUP_ORDER.every(g => state[g].opened)) {
         html += `<div class="sp-sec"><div class="sec-title">🎁 هدايا البداية · 4 حزم مجانية</div>
-          <p class="sp-note">كل هدية بتتكشف بالحظ لفئة (منخفضة · متوسطة · عالية · أسطورية)، وبعدين تفتحها وتطلعلك لاعبين المركز على قد تشكيلة ${GIFT_FORMATION}: حارس · 4 دفاع · 3 وسط (CM) · RW-ST-LW.</p>
+          <p class="sp-note">استلم الهدية واكشف فئتها من علامة 🎁 في الرئيسية، وارجع هنا افتحها: بتطلعلك لاعبين المركز على قد تشكيلة ${GIFT_FORMATION}: حارس · 4 دفاع · 3 وسط (CM) · RW-ST-LW.</p>
           <div class="sp-grid">${SP_GROUP_ORDER.map(g => {
             const s = state[g], cfg = SP_GROUPS[g], { empty } = giftSlotCounts(g);
             if (s.opened) return `<button class="sp-tile sp-done" disabled><span class="sp-ic">${cfg.icon}</span><b>${cfg.name}</b><small>اتفتحت ✓</small></button>`;
-            if (!s.claimed) return `<button class="sp-tile sp-locked" disabled><span class="sp-ic">🎁</span><b>${cfg.name}</b><small>استلمها من الشاشة الرئيسية الأول</small></button>`;
+            if (!s.claimed) return `<button class="sp-tile sp-locked" disabled><span class="sp-ic">🎁</span><b>${cfg.name}</b><small>استلمها من علامة 🎁 في الرئيسية الأول</small></button>`;
             if (!s.tier) return `<button class="sp-tile" data-sp-reveal="${g}"><span class="sp-ic">🎁</span><b>${cfg.name}</b><small>اضغط لكشف الحزمة</small></button>`;
             return `<button class="sp-tile ${SP_TIERS[s.tier].cls}" data-sp-open="${g}" ${empty ? "" : "disabled"}><span class="sp-ic">${cfg.icon}</span><b>${cfg.name} · ${SP_TIERS[s.tier].name}</b><small>${empty ? `فتح الحزمة · ${empty} لاعب` : "الخانات ممتلئة"}</small></button>`;
           }).join("")}</div></div>`;
@@ -971,9 +839,9 @@
       app.querySelectorAll("[data-sp-open]").forEach(b => b.onclick = () => openGift(b.dataset.spOpen));
       app.querySelectorAll("[data-sp-buy]").forEach(b => b.onclick = () => buySlotPack(b.dataset.spBuy));
     }
-    /* --- شريط هدايا البداية على الشاشة الرئيسية (أول ما تفتح اللعبة) ---
-       شكل مضغوط زي شريط تحميل الصور: استلام فقط. بعد الاستلام الهدية بتبقى حزمة
-       مستنية الفتح في السوق، وزرار السوق بيتوهج وعليه عدد الهدايا لحد ما تتفتح كلها. */
+    /* --- هدايا البداية على الشاشة الرئيسية ---
+       الاستلام والكشف بقوا من علامة الهدية في الهيدر (وحدة الجرز والهدايا في آخر الملف).
+       هنا بنحافظ بس على توهج زرار السوق وعدّاد الحزم المستلمة اللي لسه ماتفتحتش. */
     function ensureHomeGiftStyle() {
       if (document.getElementById("gg-home-gifts-style")) return;
       const style = document.createElement("style");
@@ -985,15 +853,6 @@
 @keyframes gg-gift-glow{0%,100%{box-shadow:0 0 8px rgba(245,197,66,.35)}50%{box-shadow:0 0 16px rgba(245,197,66,.7),0 0 26px rgba(245,197,66,.28)}}
 `;
       document.head.appendChild(style);
-    }
-
-    function homeGiftsBarHTML(unclaimed) {
-      return `<div class="asset-card gift-claim-bar" data-home-gifts>
-        <div class="asset-row">
-          <span><b class="asset-title">🎁 هدايا البداية</b><span class="asset-meta">${unclaimed === 4 ? "4 هدايا مستنيةك" : `فاضل ${unclaimed} هدية`} · استلام بس، والفتح من السوق</span></span>
-          <button class="btn g sm" id="gift-claim-btn" type="button">استلام</button>
-        </div>
-      </div>`;
     }
 
     /* توهج زرار السوق في الشاشة الرئيسية + شارة بعدد الهدايا المستلمة اللي لسه ماتفتحتش */
@@ -1012,337 +871,439 @@
       const home = app.querySelector(".start-screen");
       if (!home) return;
       ensureHomeGiftStyle();
-      home.querySelector("[data-home-gifts]")?.closest("section")?.remove();
       const state = giftState();
       if (!state) return;
-      const unclaimed = SP_GROUP_ORDER.filter(g => !state[g].claimed && !state[g].opened).length;
       const pending = SP_GROUP_ORDER.filter(g => state[g].claimed && !state[g].opened).length;
-      if (unclaimed) {
-        const wrap = document.createElement("section");
-        wrap.innerHTML = homeGiftsBarHTML(unclaimed);
-        const anchor = home.querySelector(".start-head");
-        if (anchor) anchor.insertAdjacentElement("afterend", wrap); else home.prepend(wrap);
-        const claimBtn = wrap.querySelector("#gift-claim-btn");
-        if (claimBtn) claimBtn.onclick = () => claimAllGifts(screenHome);
-      }
       glowHomeMarketButton(pending);
     }
 
-    return { render, bind, mountHomeGifts, pendingCount, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS, SLOT_PACK_ODDS } };
+    return { render, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS, SLOT_PACK_ODDS } };
     })();
 
-/* ================= مخزن اللاعبين · شاشة "اللاعبون" ================= */
-    /* أي لاعب تكسبه والتشكيلة كاملة بيتحفظ هنا، والشاشة بتعرض الاحتياطي والمخزن
-       بنفس شكل السوق وتصفية السوق (بحث + تقييم + مراكز). */
-    const CLUB_STORE_KEY = "gg_club_store_v1";
-    const storeFilter = { query: "", ratingMin: "", ratingMax: "", roles: [], filtersOpen: false, searchOpen: false };
-
-    function loadClubStore() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CLUB_STORE_KEY) || "[]");
-        if (!Array.isArray(saved)) return [];
-        return [...new Set(saved.filter(name => typeof name === "string" && !!findPlayer(name)))];
-      } catch (_) { return []; }
-    }
-
-    function saveClubStore(names) {
-      try {
-        localStorage.setItem(CLUB_STORE_KEY, JSON.stringify([...new Set(names)]));
-        return true;
-      } catch (_) { toast("تعذر حفظ مخزن اللاعبين على هذا الجهاز"); return false; }
-    }
-
-    function addToClubStore(player) {
-      const names = loadClubStore();
-      if (names.includes(player.n)) return true;
-      return saveClubStore([...names, player.n]);
-    }
-
-    function removeFromClubStore(name) {
-      return saveClubStore(loadClubStore().filter(item => item !== name));
-    }
-
-    /* اللاعبون اللي معاك ومش في الأساسي: احتياطي التشكيلة + المخزن */
-    function clubStoreEntries() {
-      const club = guestProgress.club;
-      const starters = club ? club.starters.filter(Boolean) : [];
-      const entries = [];
-      if (club) {
-        club.bench.forEach((name, index) => {
-          if (!name || starters.includes(name)) return;
-          const player = findPlayer(name);
-          if (player) entries.push({ player, place: "bench", index });
-        });
-      }
-      loadClubStore().forEach(name => {
-        if (starters.includes(name) || (club && club.bench.includes(name))) return;
-        const player = findPlayer(name);
-        if (player) entries.push({ player, place: "store" });
-      });
-      return entries.sort((a, b) => b.player.r - a.player.r || a.player.n.localeCompare(b.player.n));
-    }
-
-    function ensureStoreStyle() {
-      if (document.getElementById("gg-store-style")) return;
-      const style = document.createElement("style");
-      style.id = "gg-store-style";
-      style.textContent = `
-.store-actions{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px;width:100%}
-.store-actions .btn{min-width:0;min-height:36px;padding:7px 4px;border-radius:10px;font-size:11.5px}
-`;
-      document.head.appendChild(style);
-    }
-
-    function storeCardHTML(entry, index) {
-      const player = entry.player;
-      const club = guestProgress.club;
-      const starterIndex = club ? bestStarterIndex(player, club.formation, club.starters) : -1;
-      const salePrice = cardSalePrice(player);
-      const hasPrice = Number.isSafeInteger(player.price) && player.price > 0;
-      const value = hasPrice ? player.price : player.suggestedPrice;
-      const addLabel = starterIndex !== -1 ? "للأساسي" : "استبدال";
-      const addAttr = starterIndex !== -1 ? `data-store-start="${index}"` : `data-store-swap="${index}"`;
-      return `<div class="market-item player-market-card" data-store-item data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}">
-        ${cardHTML(player, "market-player-card")}
-        <small class="market-item-price">${entry.place === "bench" ? "احتياطي" : "مخزن"} · ${formatCoins(value)} 🪙</small>
-        <div class="store-actions">
-          <button class="btn g sm" ${addAttr} ${club ? "" : "disabled"}>${addLabel}</button>
-          <button class="btn sell sm" data-store-sell="${index}" ${salePrice ? "" : "disabled"}>بيع</button>
-        </div>
-      </div>`;
-    }
-
-    function screenClubStore() {
-      _origPush(screenClubStore);
-      ensureStoreStyle();
-      const entries = clubStoreEntries()
-        .filter(entry => !storeFilter.roles.length || storeFilter.roles.some(role => playsRole(entry.player, role)));
-      app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">اللاعبون</span><span class="cnt">مخزن النادي</span></div>
-  <button class="btn g sm" id="bk">رجوع</button></div>
-  <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
-  <p class="note">كل اللاعبين اللي معاك ومش في الأساسي (${entries.length}). أي لاعب تكسبه والتشكيلة كاملة بيتحفظ هنا تلقائيًا.</p>
-  <div class="market-filter-wrap">
-    <div class="market-actions">
-      <button type="button" class="market-filter-toggle" id="store-filter-toggle" aria-expanded="${storeFilter.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية المخزن</span></button>
-      <button type="button" class="market-search-toggle" id="store-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${storeFilter.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>
-    </div>
-    <div class="market-search-box" ${storeFilter.searchOpen ? "" : "hidden"}><input class="market-search" id="store-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في مخزن اللاعبين" autocomplete="off" value="${esc(storeFilter.query)}"></div>
-    <div class="market-filter-panel" ${storeFilter.filtersOpen ? "" : "hidden"}>
-      <div class="market-filter-fields">
-        <label>أقل تقييم<input type="number" id="store-rating-min" min="1" max="99" inputmode="numeric" placeholder="من" value="${esc(storeFilter.ratingMin)}"></label>
-        <label>أعلى تقييم<input type="number" id="store-rating-max" min="1" max="99" inputmode="numeric" placeholder="إلى" value="${esc(storeFilter.ratingMax)}"></label>
-      </div>
-      <div class="market-position-choices" aria-label="اختيار المراكز">${MARKET_ROLE_FILTERS.map(([role, label, title]) => `<button type="button" class="market-position-choice ${storeFilter.roles.includes(role) ? "active" : ""}" data-store-role="${role}" title="${title}" aria-pressed="${storeFilter.roles.includes(role)}">${label}</button>`).join("")}</div>
-      ${storeFilter.roles.length || storeFilter.ratingMin || storeFilter.ratingMax ? `<button type="button" class="market-filter-clear" id="store-clear-filters">مسح التحديدات</button>` : ""}
-    </div>
-  </div>
-  <div class="market-list player-grid" id="store-list">${entries.map(storeCardHTML).join("") || `<div class="rows" data-store-empty><div class="row"><span class="n">المخزن فاضي — أي لاعب تكسبه زيادة عن التشكيلة هيتحفظ هنا.</span></div></div>`}
-    <div class="rows market-search-empty" id="store-search-empty" hidden><div class="row"><span class="n">مفيش نتائج مطابقة.</span></div></div>
-  </div>`;
-      $("bk").onclick = screenHome;
-      const search = $("store-search");
-      const applyStoreFilters = () => {
-        const ratingMinInput = $("store-rating-min"), ratingMaxInput = $("store-rating-max");
-        const readBound = input => input && input.value.trim() !== "" ? Number(input.value) : null;
-        const ratingMin = readBound(ratingMinInput), ratingMax = readBound(ratingMaxInput);
-        if (ratingMinInput) storeFilter.ratingMin = ratingMinInput.value;
-        if (ratingMaxInput) storeFilter.ratingMax = ratingMaxInput.value;
-        const query = search ? search.value.trim().toLocaleLowerCase() : "";
-        if (search) storeFilter.query = search.value;
-        let hasMatch = false;
-        app.querySelectorAll("[data-store-item]").forEach(item => {
-          let matches = !query || item.textContent.toLocaleLowerCase().includes(query);
-          if (matches) {
-            const rating = Number(item.dataset.marketRating);
-            if (ratingMin !== null && rating < ratingMin || ratingMax !== null && rating > ratingMax) matches = false;
-          }
-          item.hidden = !matches;
-          if (matches) hasMatch = true;
-        });
-        const emptySearch = $("store-search-empty");
-        if (emptySearch) emptySearch.hidden = (!query && ratingMin === null && ratingMax === null) || hasMatch;
-      };
-      if (search) search.oninput = applyStoreFilters;
-      app.querySelectorAll(".market-filter-panel input").forEach(input => { input.oninput = applyStoreFilters });
-      applyStoreFilters();
-      const filterToggle = $("store-filter-toggle");
-      if (filterToggle) filterToggle.onclick = () => { storeFilter.filtersOpen = !storeFilter.filtersOpen; screenClubStore(); };
-      const searchToggle = $("store-search-toggle");
-      if (searchToggle) searchToggle.onclick = () => { storeFilter.searchOpen = !storeFilter.searchOpen; screenClubStore(); if (storeFilter.searchOpen) $("store-search").focus(); };
-      app.querySelectorAll("[data-store-role]").forEach(button => button.onclick = () => {
-        const role = button.dataset.storeRole;
-        storeFilter.roles = storeFilter.roles.includes(role) ? storeFilter.roles.filter(value => value !== role) : [...storeFilter.roles, role];
-        screenClubStore();
-      });
-      const clearFilters = $("store-clear-filters");
-      if (clearFilters) clearFilters.onclick = () => { Object.assign(storeFilter, { roles: [], ratingMin: "", ratingMax: "" }); screenClubStore(); };
-      app.querySelectorAll("[data-store-start]").forEach(button => button.onclick = () => storeMoveToStarter(entries[Number(button.dataset.storeStart)]));
-      app.querySelectorAll("[data-store-swap]").forEach(button => button.onclick = () => storeSwapDialog(entries[Number(button.dataset.storeSwap)]));
-      app.querySelectorAll("[data-store-sell]").forEach(button => button.onclick = () => {
-        const entry = entries[Number(button.dataset.storeSell)];
-        if (!entry) return;
-        openCardSaleDialog(entry.player, salePrice => storeSellPlayer(entry, salePrice));
-      });
-    }
-
-    function storeMoveToStarter(entry) {
-      const club = guestProgress.club;
-      if (!club || !entry) return toast("اختار تشكيلتك الأول");
-      const player = entry.player;
-      const index = bestStarterIndex(player, club.formation, club.starters);
-      if (index === -1) return toast("مفيش خانة مناسبة في الأساسي");
-      if (clubHasOtherVersion(club, player, player.n)) return toast("نفس اللاعب موجود في تشكيلتك بنسخة تانية");
-      const previous = snapshotClubProgress();
-      if (entry.place === "bench") {
-        const benchIndex = club.bench.indexOf(player.n);
-        if (benchIndex !== -1) club.bench[benchIndex] = null;
-        club.assetCosts.players[player.n] = club.assetCosts.players[player.n] || 0;
-      } else {
-        club.assetCosts.players[player.n] = 0;
-      }
-      club.starters[index] = player.n;
-      if (!commitClubProgress(previous)) return;
-      if (entry.place === "store") removeFromClubStore(player.n);
-      toast(`تم إضافة ${player.n} للأساسي`);
-      screenClubStore();
-    }
-
-    /* مفيش خانة فاضية مناسبة: استبدال بلاعب من التشكيلة (القديم يتباع بـ 70٪) */
-    function storeSwapDialog(entry) {
-      const club = guestProgress.club;
-      if (!club || !entry) return toast("اختار تشكيلتك الأول");
-      const player = entry.player;
-      const slots = club.starters.map((name, index) => ({ name, index }))
-        .filter(slot => slot.name)
-        .map(slot => ({ ...slot, player: findPlayer(slot.name) }))
-        .filter(slot => slot.player && canPlayerUseSlot(player.n, { area: "starter", index: slot.index }));
-      const overlay = document.createElement("div");
-      overlay.className = "pick-overlay sale-overlay";
-      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
-        <div class="pick-dialog-title">إضافة ${esc(player.n)} للأساسي</div>
-        <p class="note">مفيش خانة فاضية مناسبة. اختار لاعب من التشكيلة يستبدله — القديم يتباع بـ 70٪ من سعره، ولو ملوش سعر بيتحفظ في المخزن.</p>
-        ${slots.length
-          ? `<div class="rows">${slots.map(slot => `<button class="row" data-store-swap-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">${cardSalePrice(slot.player) ? `بيع ${formatCoins(cardSalePrice(slot.player))} 🪙` : "للمخزن"}</span></button>`).join("")}</div>`
-          : `<p class="note">مفيش لاعب في التشكيلة ينفع يستبدله في الخطة الحالية. جرّب تغيير الخطة من "تشكيلتي"، أو ابيع اللاعب.</p>`}
-        <button class="btn g w mt" id="store-swap-back">رجوع</button>
-      </div>`;
-      document.body.appendChild(overlay);
-      $("store-swap-back").onclick = () => overlay.remove();
-      overlay.querySelectorAll("[data-store-swap-index]").forEach(button => button.onclick = () =>
-        storeSwapPlayer(entry, Number(button.dataset.storeSwapIndex), overlay));
-    }
-
-    function storeSwapPlayer(entry, index, overlay) {
-      const club = guestProgress.club;
-      const player = entry.player;
-      const oldName = club && club.starters[index];
-      const oldPlayer = oldName && findPlayer(oldName);
-      if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area: "starter", index })) return toast("اختار مكانًا مناسبًا");
-      const salePrice = cardSalePrice(oldPlayer);
-      if (salePrice && guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
-      const previousStore = loadClubStore();
-      const previous = snapshotClubProgress();
-      if (salePrice) {
-        guestProgress.coins += salePrice;
-        delete club.assetCosts.players[oldName];
-      } else {
-        /* اللاعب القديم ملوش سعر بيع (مثلاً جاي من هدية) — بيتحفظ في المخزن بدل ما يضيع */
-        delete club.assetCosts.players[oldName];
-        saveClubStore([...previousStore, oldName]);
-      }
-      club.starters[index] = player.n;
-      if (entry.place === "bench") {
-        const benchIndex = club.bench.indexOf(player.n);
-        if (benchIndex !== -1) club.bench[benchIndex] = null;
-        club.assetCosts.players[player.n] = club.assetCosts.players[player.n] || 0;
-      } else {
-        club.assetCosts.players[player.n] = 0;
-      }
-      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
-      if (entry.place === "store") removeFromClubStore(player.n);
-      overlay.remove();
-      toast(salePrice
-        ? `اتضاف ${player.n} واتباع ${oldName} · +${formatCoins(salePrice)} 🪙`
-        : `اتضاف ${player.n} و${oldName} اتحفظ في المخزن`);
-      screenClubStore();
-    }
-
-    function storeSellPlayer(entry, salePrice) {
-      if (!entry) return;
-      const player = entry.player;
-      const price = Number.isSafeInteger(salePrice) && salePrice > 0 ? salePrice : cardSalePrice(player);
-      if (!price) return toast("سعر البيع غير متاح");
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) return toast("رصيدك وصل للحد الأقصى للكوينز");
-      const club = guestProgress.club;
-      const previousStore = loadClubStore();
-      const previous = snapshotClubProgress();
-      guestProgress.coins += price;
-      if (entry.place === "bench" && club) {
-        const benchIndex = club.bench.indexOf(player.n);
-        if (benchIndex !== -1) club.bench[benchIndex] = null;
-        delete club.assetCosts.players[player.n];
-      } else {
-        saveClubStore(previousStore.filter(name => name !== player.n));
-      }
-      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
-      toast(`تم بيع ${player.n} · +${formatCoins(price)} 🪙`);
-      screenClubStore();
-    }
-
-/* ================= الهدايا أول ما تفتح اللعبة ================= */
-    /* بنلفّ شاشة البداية عشان شريط استلام الهدايا يتحط تحت الهيدر على طول والتوهج يتجدد على زرار السوق،
-       وكمان بنقسّم زرار "تشكيلتي" لزرارين: اللاعبون (مخزن النادي) + التشكيلة. */
+/* ================= هدية يومية + تحدي الأسبوع (محلي، من غير سيرفر) ================= */
+    /* كله متخزن على الجهاز. التاريخ بيتاخد من ساعة الموبايل، فمش محمي من تغيير الساعة.
+       الترتيب الحقيقي بين اللاعبين محتاج سيرفر. */
     (function () {
-      const baseScreenHome = typeof screenHome === "function" ? screenHome : null;
-      if (!baseScreenHome) return;
+      const DAILY_KEY = "gg_daily_v1";
+      const WEEKLY_KEY = "gg_weekly_v1";
+      const DAILY_REWARDS = [20000, 30000, 40000, 50000, 60000, 80000, 250000];
+      const WEEKLY_TIERS = [{ pts: 6, coins: 50000 }, { pts: 15, coins: 150000 }, { pts: 30, coins: 400000 }];
 
-      function ensureHomeTeamStyle() {
-        if (document.getElementById("gg-home-team-style")) return;
-        const style = document.createElement("style");
-        style.id = "gg-home-team-style";
-        style.textContent = `
-.start-team-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;align-items:stretch}
-.start-team-row .start-team-summary{width:100%;min-width:0}
-.start-team-row .start-summary-arrow{display:none}
-.start-team-row .start-summary-value{min-width:26px}
-.start-team-row .start-summary-value b{font-size:13.5px}
-.start-team-row .start-summary-title b{font-size:12px}
-.start-club-store{display:flex;align-items:center;gap:6px;min-width:0;padding:9px 8px;border:1px solid rgba(46,224,138,.24);border-radius:14px;background:linear-gradient(140deg,rgba(18,58,38,.92),rgba(9,28,19,.96));color:var(--tx);font:inherit;text-align:right;cursor:pointer}
-.start-club-store .ics{font-size:18px;line-height:1}
-.start-club-store .txs{display:flex;flex-direction:column;gap:3px;min-width:0}
-.start-club-store b{font-size:12px;font-weight:900}
-.start-club-store small{font-size:9.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.start-club-store:active{transform:scale(.98)}
-`;
-        document.head.appendChild(style);
-      }
-
-      function mountHomeTeamSplit() {
-        const home = app.querySelector(".start-screen");
-        const summary = home && home.querySelector("#home-team-summary");
-        if (!summary || home.querySelector("#home-club-store")) return;
-        ensureHomeTeamStyle();
-        const count = typeof clubStoreEntries === "function" ? clubStoreEntries().length : 0;
-        const row = document.createElement("div");
-        row.className = "start-team-row";
-        summary.insertAdjacentElement("beforebegin", row);
-        const storeButton = document.createElement("button");
-        storeButton.type = "button";
-        storeButton.className = "start-club-store";
-        storeButton.id = "home-club-store";
-        storeButton.setAttribute("aria-label", "اللاعبون · مخزن النادي");
-        storeButton.innerHTML = `<span class="ics" aria-hidden="true">👥</span><span class="txs"><b>اللاعبون</b><small>${count ? `${count} لاعب` : "مخزن النادي"}</small></span>`;
-        row.appendChild(storeButton);
-        row.appendChild(summary);
-        storeButton.onclick = () => screenClubStore();
-      }
-
-      window.screenHome = function screenHome() {
-        baseScreenHome();
-        if (SlotPacks && typeof SlotPacks.mountHomeGifts === "function") {
-          try { SlotPacks.mountHomeGifts(); } catch (error) { console.error("GG home gifts:", error); }
-        }
-        try { mountHomeTeamSplit(); } catch (error) { console.error("GG home team split:", error); }
+      const pad = n => String(n).padStart(2, "0");
+      const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const today = () => dayKey(new Date());
+      const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+      /* بداية الأسبوع: السبت */
+      const weekKey = () => {
+        const d = new Date();
+        d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
+        return dayKey(d);
       };
+      const readJSON = (key, fallback) => {
+        try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v && typeof v === "object" ? v : fallback; }
+        catch (_) { return fallback; }
+      };
+      const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
+
+      function dailyState() {
+        const s = readJSON(DAILY_KEY, { last: "", streak: 0 });
+        return { last: typeof s.last === "string" ? s.last : "", streak: Number.isSafeInteger(s.streak) && s.streak >= 0 ? s.streak : 0 };
+      }
+      function dailyInfo() {
+        const s = dailyState();
+        const canClaim = s.last !== today();
+        const nextStreak = canClaim ? (s.last === yesterday() ? (s.streak % 7) + 1 : 1) : s.streak;
+        return { canClaim, nextStreak, reward: DAILY_REWARDS[nextStreak - 1], state: s };
+      }
+      function claimDaily(after) {
+        const info = dailyInfo();
+        if (!info.canClaim) return toast("استلمت هدية النهاردة، تعالى بكرة");
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - info.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
+        const before = guestProgress.coins;
+        guestProgress.coins += info.reward;
+        if (!saveGuestProgress()) { guestProgress.coins = before; return; }
+        writeJSON(DAILY_KEY, { last: today(), streak: info.nextStreak });
+        toast(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
+        ggBell(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
+        (typeof after === "function" ? after : screenHome)();
+      }
+
+      function weeklyState() {
+        const wk = weekKey();
+        const s = readJSON(WEEKLY_KEY, null);
+        if (!s || s.week !== wk) {
+          return { week: wk, points: 0, played: 0, wins: 0, claimed: [], prevPoints: s && Number.isSafeInteger(s.points) ? s.points : 0 };
+        }
+        return {
+          week: wk,
+          points: Number.isSafeInteger(s.points) ? s.points : 0,
+          played: Number.isSafeInteger(s.played) ? s.played : 0,
+          wins: Number.isSafeInteger(s.wins) ? s.wins : 0,
+          claimed: Array.isArray(s.claimed) ? s.claimed.filter(Number.isSafeInteger) : [],
+          prevPoints: Number.isSafeInteger(s.prevPoints) ? s.prevPoints : 0
+        };
+      }
+      function claimWeekly(index) {
+        const s = weeklyState();
+        const tier = WEEKLY_TIERS[index];
+        if (!tier || s.points < tier.pts || s.claimed.includes(index)) return;
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - tier.coins) return toast("رصيدك وصل للحد الأقصى للكوينز");
+        const before = guestProgress.coins;
+        guestProgress.coins += tier.coins;
+        if (!saveGuestProgress()) { guestProgress.coins = before; return; }
+        s.claimed.push(index);
+        writeJSON(WEEKLY_KEY, s);
+        toast(`جائزة التحدي: +${formatCoins(tier.coins)} 🪙`);
+        ggBell(`جائزة تحدي الأسبوع: +${formatCoins(tier.coins)} 🪙`);
+        screenWeekly();
+      }
+
+      /* كل مباراة (عادية أو أونلاين) بتضيف نقط: فوز 3، تعادل 1، خسارة 0 */
+      const baseRecord = typeof recordGuestMatch === "function" ? recordGuestMatch : null;
+      if (baseRecord) {
+        recordGuestMatch = function (match, goalsFor, goalsAgainst) {
+          const result = baseRecord.apply(this, arguments);
+          try {
+            if (match && (match.mode === "ai" || match.mode === "online")) {
+              const s = weeklyState();
+              s.played += 1;
+              if (goalsFor > goalsAgainst) { s.wins += 1; s.points += 3; }
+              else if (goalsFor === goalsAgainst) s.points += 1;
+              writeJSON(WEEKLY_KEY, s);
+            }
+          } catch (error) { console.error("GG weekly:", error); }
+          return result;
+        };
+      }
+
+      function ensureStyle() {
+        if (document.getElementById("gg-daily-style")) return;
+        const st = document.createElement("style");
+        st.id = "gg-daily-style";
+        st.textContent = `
+.daily-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0}
+.daily-btn{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid rgba(255,200,60,.3);border-radius:14px;background:linear-gradient(140deg,rgba(60,48,12,.9),rgba(24,20,8,.95));color:var(--tx);font:inherit;text-align:right;cursor:pointer;min-width:0}
+.daily-btn b{font-size:12.5px;font-weight:900}
+.daily-btn small{font-size:10px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daily-btn.ready{box-shadow:0 0 0 1px rgba(255,200,60,.6),0 0 14px rgba(255,200,60,.25)}
+.daily-btn:active{transform:scale(.98)}
+.weekly-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 10px}
+.weekly-bar i{display:block;height:100%;background:var(--ac)}
+`;
+        document.head.appendChild(st);
+      }
+
+      function screenWeekly() {
+        _origPush(screenWeekly);
+        const s = weeklyState();
+        const max = WEEKLY_TIERS[WEEKLY_TIERS.length - 1].pts;
+        app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">تحدي الأسبوع</span><span class="cnt">بيتجدد كل سبت</span></div>
+  <button class="btn g sm" id="bk">رجوع</button></div>
+  <p class="note">العب أي مباراة: فوز = 3 نقط، تعادل = 1، خسارة = 0. كل ما تجمع نقط تفتح جايزة.</p>
+  <div class="wallet-badge"><b>${s.points}</b> نقطة · ${s.played} مباراة · ${s.wins} فوز</div>
+  <div class="weekly-bar"><i style="width:${Math.min(100, Math.round(s.points / max * 100))}%"></i></div>
+  <div class="rows">${WEEKLY_TIERS.map((t, i) => {
+          const done = s.claimed.includes(i), ready = !done && s.points >= t.pts;
+          return `<div class="row"><span class="n">${t.pts} نقطة · ${formatCoins(t.coins)} 🪙</span>
+      <button class="btn ${ready ? "" : "g"} sm" data-weekly-claim="${i}" ${ready ? "" : "disabled"}>${done ? "اتستلمت" : ready ? "استلم" : "مقفول"}</button></div>`;
+        }).join("")}</div>
+  ${s.prevPoints ? `<p class="note">نقط الأسبوع اللي فات: ${s.prevPoints}</p>` : ""}
+  <button class="btn w mt" id="weekly-play">العب مباراة</button>`;
+        $("bk").onclick = screenHome;
+        $("weekly-play").onclick = screenHome;
+        app.querySelectorAll("[data-weekly-claim]").forEach(b => b.onclick = () => claimWeekly(Number(b.dataset.weeklyClaim)));
+      }
+      window.screenWeekly = screenWeekly;
+      /* لنافذة الهدايا في الهيدر: الهدية اليومية بتتستلم من هناك */
+      window.GGDaily = { info: dailyInfo, claim: claimDaily };
+
+      const baseHome = typeof window.screenHome === "function" ? window.screenHome : null;
+      if (baseHome) {
+        window.screenHome = function screenHome() {
+          baseHome();
+          try {
+            const home = app.querySelector(".start-screen");
+            const anchor = home && (home.querySelector(".start-team-row") || home.querySelector("#home-team-summary"));
+            if (!anchor || home.querySelector(".daily-row")) return;
+            ensureStyle();
+            const w = weeklyState();
+            /* الهدية اليومية نقلت لنافذة الهدايا (علامة الهدية في الهيدر) */
+            const row = document.createElement("div");
+            row.className = "daily-row";
+            row.style.gridTemplateColumns = "1fr";
+            row.innerHTML = `<button type="button" class="daily-btn" id="home-weekly"><b>🏆 تحدي الأسبوع</b><small>${w.points} نقطة</small></button>`;
+            anchor.insertAdjacentElement("beforebegin", row);
+            $("home-weekly").onclick = screenWeekly;
+          } catch (error) { console.error("GG daily:", error); }
+        };
+      }
+    })();
+/* ================= الجرز + نافذة الهدايا (هيدر الشاشة الرئيسية) ================= */
+    /* مكان عنوان "GG FOOTBALL" في الهيدر: جرز أخضر بعدد الإشعارات غير المقروءة، وجنبه
+       علامة هدية خضرا بعدد الهدايا اللي مستنية إجراء. الإشعارات محلية على الجهاز (آخر 100). */
+    (function () {
+      const NOTIF_KEY = "gg_notifications_v1";
+      const NOTIF_LIMIT = 100;
+
+      const readNotifs = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem(NOTIF_KEY) || "null");
+          return Array.isArray(v) ? v.filter(n => n && typeof n.t === "string" && Number.isSafeInteger(n.ts)) : [];
+        } catch (_) { return []; }
+      };
+      const writeNotifs = list => { try { localStorage.setItem(NOTIF_KEY, JSON.stringify(list.slice(0, NOTIF_LIMIT))); return true; } catch (_) { return false; } };
+      const unreadCount = () => readNotifs().reduce((sum, n) => sum + (n.read ? 0 : 1), 0);
+
+      /* أي ملف يقدر يسجّل إشعار بـ window.ggNotify("النص") */
+      function notify(text) {
+        if (typeof text !== "string" || !text.trim()) return;
+        const list = readNotifs();
+        list.unshift({ t: text, ts: Date.now(), read: false });
+        writeNotifs(list);
+        refreshHeaderBadges();
+      }
+      window.ggNotify = notify;
+
+      /* عداد الهدايا: اللي لسه ماتستلمتش (هدايا البداية + هدايا البطولات) + الهدية اليومية لو متاحة (المستلم بيتشال من النافذة) */
+      function giftsCount() {
+        let count = 0;
+        try {
+          if (typeof SlotPacks !== "undefined" && SlotPacks && typeof SlotPacks.giftState === "function") {
+            const state = SlotPacks.giftState();
+            if (state) count += SlotPacks.SP_GROUP_ORDER.filter(g => !state[g].opened && !state[g].tier && !state[g].claimed).length;
+          }
+        } catch (_) { }
+        try { count += tourneyPendingCount(); } catch (_) { }
+        try { if (window.GGDaily && typeof window.GGDaily.info === "function" && window.GGDaily.info().canClaim) count += 1; } catch (_) { }
+        return count;
+      }
+      window.ggHeaderBadges = () => ({ notifications: unreadCount(), gifts: giftsCount() });
+
+      function setBadge(btnId, count) {
+        const badge = document.querySelector(`#${btnId} .start-icon-badge`);
+        if (!badge) return;
+        badge.hidden = count <= 0;
+        badge.textContent = count > 99 ? "99+" : String(count);
+      }
+      function refreshHeaderBadges() {
+        setBadge("home-notifs", unreadCount());
+        setBadge("home-gifts", giftsCount());
+        /* تحديث عداد فرص الحزم في زرار الرئيسية لو الشاشة الرئيسية مفتوحة */
+        const packsBtn = $("home-packs");
+        if (packsBtn) packsBtn.innerHTML = `🎁 <span>حزم· ${freePackChances}</span>`;
+      }
+      window.ggRefreshHeaderBadges = refreshHeaderBadges;
+
+      /* هدايا البطولات: الفوز ببطولة (حارس نجم / قلوب الدفاع) بيضيف هدية للصندوق.
+         الاستلام بيضيف فرصة الفتح المجانية، وبعدها الحزمة تتفتح يدويًا من شاشة الحزم في الرئيسية. */
+      const TOURNEY_GIFT_DEFS = [
+        { event: "star-keeper", icon: "🏆", name: "حزمة حارس نجم" },
+        { event: "center-backs", icon: "🛡️", name: "حزمة قلوب الدفاع" }
+      ];
+      const readTourneyGifts = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem(TOURNAMENT_GIFTS_KEY) || "null");
+          return v && typeof v === "object" ? v : {};
+        } catch (_) { return {}; }
+      };
+      const writeTourneyGifts = map => { try { localStorage.setItem(TOURNAMENT_GIFTS_KEY, JSON.stringify(map)); return true; } catch (_) { return false; } };
+      /* الهدية ممكن تبقى أكتر من واحدة لنفس الحزمة (أول فتحتين + الفوز ببطولة)، فالقيمة عدد مش true/false */
+      const giftCount = value => value === true ? 1 : Math.max(0, Number(value) || 0);
+      const tourneyPending = () => TOURNEY_GIFT_DEFS
+        .map(def => Object.assign({}, def, { count: giftCount(readTourneyGifts()[def.event]) }))
+        .filter(def => def.count > 0);
+      const tourneyPendingCount = () => tourneyPending().reduce((sum, def) => sum + def.count, 0);
+
+      window.ggGrantTournamentGift = eventId => {
+        const def = TOURNEY_GIFT_DEFS.find(d => d.event === eventId);
+        if (!def) return;
+        const map = readTourneyGifts();
+        map[eventId] = giftCount(map[eventId]) + 1;
+        if (!writeTourneyGifts(map)) return;
+        ggBell(`كسبت ${def.name} · استلمها من صندوق الهدايا`);
+        refreshHeaderBadges();
+      };
+
+      function claimTourneyGift(eventId) {
+        const def = TOURNEY_GIFT_DEFS.find(d => d.event === eventId);
+        const map = readTourneyGifts();
+        const left = giftCount(map[eventId]) - 1;
+        if (!def || left < 0) return null;
+        if (left > 0) map[eventId] = left; else delete map[eventId];
+        if (!writeTourneyGifts(map)) return null;
+        freePackChances++;
+        savePackChances();
+        ggBell(`استلمت ${def.name} · فرصة فتح مجانية اتضافت (${freePackChances})`);
+        refreshHeaderBadges();
+        return def;
+      }
+
+      const HUB_TIER_CLS = { low: "gg-tier-low", mid: "gg-tier-mid", high: "gg-tier-high", legend: "gg-tier-legend" };
+
+      /* عدد فتحات الحزم بالعربي: 1 فتحة · 2 فتحتين · أكتر من كده فتحات */
+      const packOpeningLabel = count => count === 1 ? "فتحة مجانية" : count === 2 ? "فتحتين مجانيتين" : `${count} فتحات مجانية`;
+
+      function ensureHubStyle() {
+        if (document.getElementById("gg-hub-style")) return;
+        const st = document.createElement("style");
+        st.id = "gg-hub-style";
+        st.textContent = `
+.start-head-icons{display:flex;gap:10px;align-items:center}
+.start-icon-btn{position:relative;width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(46,224,138,.45);background:linear-gradient(140deg,rgba(18,58,38,.92),rgba(9,28,19,.96));box-shadow:0 0 10px rgba(46,224,138,.18);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.start-icon-btn:active{transform:scale(.94)}
+.start-icon-badge{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#2ee08a,#14a35c);color:#04150d;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.start-icon-badge[hidden]{display:none!important}
+.gg-hub-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.gg-hub-box{width:100%;max-width:420px;max-height:96vh;overflow:auto;background:#10161f;border:1px solid rgba(46,224,138,.3);border-radius:16px;padding:16px}
+.gg-hub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.gg-hub-title{font-weight:900;font-size:16px}
+.gg-hub-list{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-height:52vh;overflow:auto}
+.gg-hub-item{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.05);font-size:12.5px;line-height:1.7}
+.gg-hub-item.unread{border-color:rgba(46,224,138,.45);background:rgba(46,224,138,.08)}
+.gg-hub-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#2ee08a;margin-top:6px}
+.gg-hub-dot.read{visibility:hidden}
+.gg-hub-text{flex:1;min-width:0}
+.gg-hub-time{display:block;font-size:10px;color:var(--mu);margin-top:2px}
+.gg-hub-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gg-hub-empty{text-align:center;color:var(--mu);font-size:12.5px;padding:18px 0}
+.gg-hub-note{font-size:11.5px;opacity:.75;margin:4px 0 8px;line-height:1.6}
+.gg-gift-daily{display:flex;flex-direction:column;gap:3px;width:100%;padding:10px 12px;border:1px solid rgba(255,200,60,.3);border-radius:14px;background:linear-gradient(140deg,rgba(60,48,12,.9),rgba(24,20,8,.95));color:var(--tx);font:inherit;text-align:right;cursor:pointer;margin:6px 0}
+.gg-gift-daily.ready{box-shadow:0 0 0 1px rgba(255,200,60,.6),0 0 14px rgba(255,200,60,.25)}
+.gg-gift-daily:disabled{opacity:.6;cursor:default}
+.gg-gift-daily b{font-size:12.5px;font-weight:900}
+.gg-gift-daily small{font-size:10.5px;color:var(--mu)}
+.gg-gift-grid{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.gg-gift-grid .gg-gift-daily{margin:0}
+.gg-tier-low{border-color:#8d99a6!important}
+.gg-tier-mid{border-color:#4aa3ff!important;background:rgba(74,163,255,.12)!important}
+.gg-tier-high{border-color:#b56bff!important;background:rgba(181,107,255,.16)!important}
+.gg-tier-legend{border-color:#ffc83d!important;background:linear-gradient(135deg,rgba(255,200,61,.28),rgba(255,120,30,.2))!important}
+`;
+        document.head.appendChild(st);
+      }
+
+      function hubOverlay(inner) {
+        ensureHubStyle();
+        document.getElementById("gg-hub-overlay")?.remove();
+        const el = document.createElement("div");
+        el.id = "gg-hub-overlay";
+        el.className = "gg-hub-overlay";
+        el.innerHTML = `<div class="gg-hub-box" role="dialog" aria-modal="true">${inner}</div>`;
+        el.addEventListener("click", event => { if (event.target === el) el.remove(); });
+        document.body.appendChild(el);
+        return el;
+      }
+
+      /* نافذة الإشعارات: القايمة + زرار تحت لتحديد الكل كمقروء + زرار لحذف كل الرسايل */
+      function openNotifications() {
+        const list = readNotifs();
+        const fmtTime = ts => {
+          const d = new Date(ts), pad = n => String(n).padStart(2, "0");
+          return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        };
+        const el = hubOverlay(`
+          <div class="gg-hub-head"><span class="gg-hub-title">🔔 الإشعارات</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
+          ${list.length ? `<div class="gg-hub-list">${list.map(n => `<div class="gg-hub-item ${n.read ? "" : "unread"}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(n.t)}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></div>`).join("")}</div>
+          <div class="gg-hub-actions"><button type="button" class="btn g sm" id="gg-notif-read">تحديد الكل كمقروء</button><button type="button" class="btn g sm" id="gg-notif-del">حذف كل الإشعارات</button></div>`
+          : `<div class="gg-hub-empty">مفيش إشعارات لسه</div>`}
+        `);
+        el.querySelector("#gg-hub-close").onclick = () => el.remove();
+        const readBtn = el.querySelector("#gg-notif-read");
+        if (readBtn) readBtn.onclick = () => { writeNotifs(readNotifs().map(n => Object.assign({}, n, { read: true }))); refreshHeaderBadges(); el.remove(); openNotifications(); };
+        const delBtn = el.querySelector("#gg-notif-del");
+        if (delBtn) delBtn.onclick = () => { writeNotifs([]); refreshHeaderBadges(); el.remove(); openNotifications(); };
+      }
+      window.ggOpenNotifications = openNotifications;
+
+      /* نافذة الهدايا: الهدية اليومية + هدايا البداية الأربعة + زرار استلام الكل تحت.
+         الاستلام وكشف الفئة من هنا؛ الفتح يدويًا من تبويب الحزم في السوق، والمستلم بيتشال من النافذة. */
+      function openGifts() {
+        const state = typeof SlotPacks !== "undefined" && SlotPacks && typeof SlotPacks.giftState === "function" ? SlotPacks.giftState() : null;
+        const daily = window.GGDaily && typeof window.GGDaily.info === "function" ? window.GGDaily.info() : null;
+        const dailyReady = !!(daily && daily.canClaim);
+        /* الهدية بتتشال من النافذة أول ما تتستلم؛ اللي اتكشفت فئتها بتتفتح لوحدها أول ما يدخل السوق */
+        const pending = state ? SlotPacks.SP_GROUP_ORDER.filter(g => !state[g].opened && !state[g].tier && !state[g].claimed) : [];
+        const giftTiles = pending.map(g => {
+          const cfg = SlotPacks.SP_GROUPS[g];
+          return `<button type="button" class="gg-gift-daily ready" data-gg-gift="${g}"><b>🎁 ${cfg.name}</b><small>استلام وكشف الفئة</small></button>`;
+        }).join("");
+        const tourneys = tourneyPending();
+        const tourneyTiles = tourneys.map(d => `<button type="button" class="gg-gift-daily ready" data-gg-tourney="${d.event}"><b>${d.icon} ${d.name}${d.count > 1 ? ` ×${d.count}` : ""}</b><small>فرصة فتح مجانية · اضغط للاستلام</small></button>`).join("");
+        const el = hubOverlay(`
+          <div class="gg-hub-head"><span class="gg-hub-title">🎁 الهدايا</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
+          ${dailyReady ? `<div class="sec-title">الهدية اليومية</div>
+          <button type="button" class="gg-gift-daily ready" id="gg-gift-daily"><b>🎁 هدية اليوم</b><small>يوم ${daily.nextStreak} · +${formatCoins(daily.reward)} 🪙</small></button>` : ""}
+          ${tourneys.length ? `<div class="sec-title" style="margin-top:12px">حزم البطولات · ${packOpeningLabel(tourneys.reduce((sum, d) => sum + d.count, 0))}</div>
+          <p class="gg-hub-note">أول فتحتين مجانيتين مع بداية اللعبة بيوصلوا هنا هدايا، وكل بطولة تكسبها بتضيف هدية كمان. استلم الهدية الأول، وبعدين افتح الحزمة من زرار «حزم» في الرئيسية.</p>
+          <div class="gg-gift-grid">${tourneyTiles}</div>` : ""}
+          ${pending.length ? `<div class="sec-title" style="margin-top:12px">هدايا البداية · ${pending.length} حزم مجانية</div>
+          <p class="gg-hub-note">استلم الهدية واكشف فئتها من هنا (منخفضة · متوسطة · عالية · أسطورية)، وبعدين روح تبويب الحزم في السوق وافتحها بنفسك.</p>
+          <div class="gg-gift-grid">${giftTiles}</div>` : ""}
+          ${dailyReady || pending.length || tourneys.length ? `<button type="button" class="btn w mt" id="gg-gift-claim-all">استلام الكل</button>` : ""}
+          ${!dailyReady && !pending.length && !tourneys.length ? `<div class="gg-hub-empty">مفيش هدايا مستنيةك دلوقتي · تعالى بكرة 🎁</div>` : ""}
+        `);
+        el.querySelector("#gg-hub-close").onclick = () => el.remove();
+        const dailyBtn = el.querySelector("#gg-gift-daily");
+        if (dailyBtn && dailyReady) dailyBtn.onclick = () => window.GGDaily.claim(() => { refreshHeaderBadges(); el.remove(); openGifts(); });
+        el.querySelectorAll("[data-gg-gift]").forEach(btn => btn.onclick = () => {
+          const group = btn.dataset.ggGift;
+          el.remove();
+          SlotPacks.claimAndReveal(group, () => { refreshHeaderBadges(); openGifts(); });
+        });
+        el.querySelectorAll("[data-gg-tourney]").forEach(btn => btn.onclick = () => {
+          const eventId = btn.dataset.ggTourney;
+          el.remove();
+          const def = claimTourneyGift(eventId);
+          if (def) SlotPacks.showDelivery({
+            icon: def.icon, title: def.name,
+            big: "فرصة فتح مجانية ✓",
+            note: "افتحها من شاشة الحزم في الرئيسية.", btn: "تمام"
+          }, () => openGifts());
+          else openGifts();
+        });
+        const allBtn = el.querySelector("#gg-gift-claim-all");
+        if (allBtn) allBtn.onclick = () => { el.remove(); claimAllSequence(dailyReady ? daily : null, pending, tourneys.map(d => d.event)); };
+      }
+      window.ggOpenGifts = openGifts;
+
+      /* استلام الكل: بيستلم كل هدايا الصندوق ويسلّمها واحدة واحدة بالترتيب —
+         الأول شاشة الهدية اليومية، وبعدها فتحات حزم البطولات، وبعدهم كل حزمة من هدايا البداية. */
+      function claimAllSequence(dailyInfo, groups, tourneyEvents) {
+        const steps = [];
+        if (dailyInfo) steps.push({ kind: "daily", info: dailyInfo });
+        (tourneyEvents || []).forEach(ev => steps.push({ kind: "tourney", event: ev }));
+        groups.forEach(g => steps.push({ kind: "gift", group: g }));
+        const run = i => {
+          if (i >= steps.length) { refreshHeaderBadges(); openGifts(); return; }
+          const step = steps[i], last = i === steps.length - 1, btn = last ? "تمام" : "التالي";
+          if (step.kind === "daily") {
+            window.GGDaily.claim(() => SlotPacks.showDelivery({
+              icon: "🎁", title: "هدية اليوم",
+              big: `يوم ${step.info.nextStreak} · +${formatCoins(step.info.reward)} 🪙`,
+              note: "اتضافت لرصيدك · تعالى بكرة لهدية جديدة.", btn
+            }, () => run(i + 1)));
+          } else if (step.kind === "tourney") {
+            const def = claimTourneyGift(step.event);
+            if (!def) return run(i + 1);
+            SlotPacks.showDelivery({
+              icon: def.icon, title: def.name,
+              big: "فرصة فتح مجانية ✓",
+              note: "افتحها من شاشة الحزم في الرئيسية.", btn
+            }, () => run(i + 1));
+          } else {
+            SlotPacks.claimAndReveal(step.group, () => run(i + 1), btn);
+          }
+        };
+        run(0);
+      }
+
+      /* تحديث شارات الهيدر كل ما الشاشة الرئيسية تترسم */
+      const baseHome = typeof window.screenHome === "function" ? window.screenHome : null;
+      if (baseHome) {
+        window.screenHome = function screenHome() {
+          baseHome();
+          try { ensureHubStyle(); refreshHeaderBadges(); } catch (error) { console.error("GG header badges:", error); }
+        };
+      }
     })();

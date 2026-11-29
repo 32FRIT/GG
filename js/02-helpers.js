@@ -31,6 +31,8 @@
     const CENTER_BACKS_CUP_WON_KEY = "gg_center_backs_cup_won_v1";
     const CENTER_BACKS_CUP_OPENING_GRANTED_KEY = "gg_center_backs_cup_opening_granted_v1";
     const CENTER_BACKS_FREE_OPENING_KEY = "gg_center_backs_free_opening_granted_v1";
+    const TOURNAMENT_GIFTS_KEY = "gg_tournament_gifts_v1";
+    const PACK_START_GIFTS_KEY = "gg_pack_start_gifts_v1";
     const EVENT_TOURNAMENTS = {
       "star-keeper": {
         id: "star-keeper",
@@ -285,23 +287,48 @@
       starKeeperPackOpened = false;
       try { localStorage.removeItem(STAR_KEEPER_PACK_OPENED_KEY) } catch (_) { }
     }
-    if (!readFlag(STAR_KEEPER_FREE_OPENING_KEY)) {
-      if (!starKeeperPackOpened && !starKeeperPackWinner) freePackChances = Math.max(1, freePackChances);
-      writeFlag(STAR_KEEPER_FREE_OPENING_KEY);
-      savePackChances();
+    /* أول فتحتين مجانيتين (حارس نجم + قلوب الدفاع) بيوصلوا هديتين في صندوق الهدايا،
+       مش فرص جاهزة: تتستلم من الصندوق الأول، وبعدها الحزمة تتفتح من شاشة الحزم. */
+    function grantTournamentGift(eventId) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(TOURNAMENT_GIFTS_KEY) || "{}");
+        const gifts = saved && typeof saved === "object" ? saved : {};
+        const current = gifts[eventId] === true ? 1 : Number(gifts[eventId]) || 0;
+        gifts[eventId] = current + 1;
+        localStorage.setItem(TOURNAMENT_GIFTS_KEY, JSON.stringify(gifts));
+        return true;
+      } catch (error) {
+        console.warn("Could not grant tournament gift.", error);
+        return false;
+      }
     }
-    if (!readFlag(CENTER_BACKS_FREE_OPENING_KEY)) {
-      freePackChances++;
+    if (!readFlag(PACK_START_GIFTS_KEY)) {
+      const oldSave = readFlag(STAR_KEEPER_FREE_OPENING_KEY) || readFlag(CENTER_BACKS_FREE_OPENING_KEY);
+      writeFlag(PACK_START_GIFTS_KEY);
+      if (oldSave) {
+        /* حفظة قديمة: أي فرصة لسه ماتاخدتش تتاخد زي الأول */
+        if (!readFlag(STAR_KEEPER_FREE_OPENING_KEY) && !starKeeperPackOpened && !starKeeperPackWinner) freePackChances = Math.max(1, freePackChances);
+        if (!readFlag(CENTER_BACKS_FREE_OPENING_KEY)) freePackChances++;
+      } else {
+        /* لاعب جديد: الفرصتين بيوصلوا هدايا في الصندوق بدل ما يبقوا جاهزين على شاشة الحزم */
+        grantTournamentGift("star-keeper");
+        grantTournamentGift("center-backs");
+      }
+      writeFlag(STAR_KEEPER_FREE_OPENING_KEY);
       writeFlag(CENTER_BACKS_FREE_OPENING_KEY);
       savePackChances();
     }
+    /* مكافأة الفوز بالبطولة بقت هدية بتتستلم من صندوق الهدايا الأول، وبعدها تتفتح يدويًا من شاشة الحزم.
+       هنا بنجهز الهدية للحفظات القديمة اللي سجلت فوز من غير ما تتصرف المكافأة. */
     Object.keys(EVENT_TOURNAMENTS).forEach(eventId => {
       const flags = tournamentFlags[eventId];
       if (flags.won && !flags.granted) {
-        freePackChances++;
         flags.granted = true;
         writeFlag(EVENT_TOURNAMENTS[eventId].rewardKey);
-        savePackChances();
+        if (!grantTournamentGift(eventId)) {
+          freePackChances++;
+          savePackChances();
+        }
       }
     });
 

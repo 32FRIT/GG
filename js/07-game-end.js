@@ -188,6 +188,36 @@
       }
     }
 
+    /* شعار + اختصار + اسم الفريق لسكوربورد المباراة (شكل FIFA/PES).
+       الهوية بتيجي من 13-team-identity.js لو الملف متحمّل. */
+    function matchTeamBadge(identity, fallbackName) {
+      const clean = typeof sanitizeTeamIdentity === "function" ? sanitizeTeamIdentity(identity) : null;
+      const name = (clean && clean.name) || fallbackName || "فريق";
+      /* مفيش هوية = مفيش اختصار، بنعرض الاسم بس بدل حروف مقطوعة */
+      const abbr = clean && clean.abbr ? clean.abbr : "";
+      const crest = clean && typeof crestSVG === "function" ? crestSVG(clean, 34) : "";
+      return { name, abbr, crest };
+    }
+
+    function ensureMatchBadgeStyle() {
+      if (document.getElementById("gg-match-badge-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-match-badge-style";
+      style.textContent = `
+.match-scoreboard{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.4vw,12px);margin:6px 0 0}
+.match-scoreboard .score{flex:none}
+.msb-side{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 0}
+.msb-side-mine{justify-content:flex-end}
+.msb-crest{display:inline-flex;flex:none}
+.msb-crest svg{display:block;width:clamp(24px,7.5vw,32px);height:auto}
+.msb-info{display:flex;flex-direction:column;min-width:0;line-height:1.2;text-align:left}
+.msb-side-mine .msb-info{text-align:right}
+.msb-abbr{font-size:clamp(12px,3.6vw,15px);font-weight:900;letter-spacing:.6px;color:var(--tx);white-space:nowrap}
+.msb-name{display:block;font-size:clamp(8px,2.6vw,9.5px);font-weight:700;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+`;
+      document.head.appendChild(style);
+    }
+
     function runMatch(me) {
       const box = $("match"); if (!box) return;
       const matchState = S;
@@ -210,6 +240,8 @@
         entry: S.entry,
         seed: S.matchSeed
       };
+      /* هوية فريقي (اسم/اختصار/شعار) بتروح للخصم عشان يشوفها في السكوربورد */
+      const myIdentity = typeof loadTeamIdentity === "function" ? loadTeamIdentity() : null;
       if (conn && conn.open) {
         publishTeamResult(conn, {
           t: "team",
@@ -221,7 +253,8 @@
           benchPlayers: mt.benchPlayers,
           formation: mt.formation,
           coach: mt.coach.n,
-          seed: mt.seed
+          seed: mt.seed,
+          identity: myIdentity
         });
       }
 
@@ -267,6 +300,11 @@
         <small>${esc(OPP.coach.n)} · ${formationById(OPP.formation).id}</small>
       </div>`;
       }
+      ensureMatchBadgeStyle();
+      const myBadge = matchTeamBadge(myIdentity, "فريقي");
+      const oppBadge = OPP
+        ? matchTeamBadge(OPP.identity || null, OPP.name || "الخصم")
+        : { name: "الخصم", abbr: "خصم", crest: "" };
       const r = simulate(mt, OPP);
       const evs = r.ev.map(e => ({ ...e, me: (e.s === "A") === r.mine }));
       const motm = { ...r.motm, me: (r.motm.s === "A") === r.mine };
@@ -274,8 +312,17 @@
     <div class="sec-title">المباراة</div>
     <div class="match-score-card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center">
 
-      <div class="score" id="sc" dir="ltr" style="font-size:clamp(38px,12vw,52px);margin:8px 0 4px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,14px)"><span id="sc-opp">0</span><i id="mn" style="font-style:normal;font-size:clamp(15px,4.5vw,20px);font-weight:900;color:var(--mu);min-width:clamp(34px,10vw,46px);text-align:center">0'</i><span id="sc-mine">0</span></div>
-      <div dir="ltr" style="font-size:11px;font-weight:800;color:var(--mu)">فريقك · الخصم</div>
+      <div class="match-scoreboard" dir="ltr">
+        <div class="msb-side">
+          ${oppBadge.crest ? `<span class="msb-crest">${oppBadge.crest}</span>` : ""}
+          <span class="msb-info">${oppBadge.abbr ? `<b class="msb-abbr">${esc(oppBadge.abbr)}</b>` : ""}<small class="msb-name" title="${esc(oppBadge.name)}">${esc(oppBadge.name)}</small></span>
+        </div>
+        <div class="score" id="sc" style="font-size:clamp(38px,12vw,52px);margin:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,14px)"><span id="sc-opp">0</span><i id="mn" style="font-style:normal;font-size:clamp(15px,4.5vw,20px);font-weight:900;color:var(--mu);min-width:clamp(34px,10vw,46px);text-align:center">0'</i><span id="sc-mine">0</span></div>
+        <div class="msb-side msb-side-mine">
+          <span class="msb-info">${myBadge.abbr ? `<b class="msb-abbr">${esc(myBadge.abbr)}</b>` : ""}<small class="msb-name" title="${esc(myBadge.name)}">${esc(myBadge.name)}</small></span>
+          ${myBadge.crest ? `<span class="msb-crest">${myBadge.crest}</span>` : ""}
+        </div>
+      </div>
       <div id="match-live" style="display:flex;justify-content:center;margin:4px 0 0">
         <button class="btn g sm" id="skip-match" type="button" disabled>تخطي للنتيجة</button>
       </div>

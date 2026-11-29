@@ -3157,3 +3157,14 @@ html, body { overflow-x: clip }
   55% { transform: rotateY(540deg) scale(1.06); }
   100% { transform: rotateY(720deg) scale(1); }
 }
+
+
+/* ===== GG pitch layout patch: GK lower + CBs lower than fullbacks (all screens/formations) ===== */
+.pitch { --gg-gk-drop: calc(var(--card-w, 48px) * .24); --gg-cb-drop: calc(var(--card-w, 48px) * .30) }
+.pitch-row[data-line="G"]:last-child { transform: translateY(var(--gg-gk-drop)) }
+.pitch-row[data-line="G"]:first-child { transform: translateY(calc(var(--gg-gk-drop) * -1)) }
+.pitch-row[data-line="D"]:has([data-role="LB"], [data-role="RB"]):has(+ .pitch-row[data-line="G"]) .pitch-player[data-role="CB"] { transform: translateY(var(--gg-cb-drop)) }
+.pitch-row[data-line="G"] + .pitch-row[data-line="D"]:has([data-role="LB"], [data-role="RB"]) .pitch-player[data-role="CB"] { transform: translateY(calc(var(--gg-cb-drop) * -1)) }
+/* team-name chip: show the full name */
+.squad-topline .gg-ti-chip { max-width: 100%; min-width: 0; justify-self: end }
+.squad-topline .gg-ti-chip-name { max-width: 100%; min-width: 0 }
