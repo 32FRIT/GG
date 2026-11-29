@@ -1,5 +1,10 @@
 /* ================= ASSET DOWNLOAD ================= */
-    const ASSET_CACHE_NAME = "gg-app-v1"; // same cache the service worker reads from
+    const ASSET_CACHE_NAME = "gg-images-v1"; // كاش الصور الدائم (الـ sw.js مبيمسحوش)
+    const LEGACY_CACHE_NAME = "gg-app-v1";
+    const HASH_KEY = "gg_asset_hashes_v1";
+    /* داخل تطبيق الأندرويد (APK) الصور جوه التطبيق نفسه: مفيش تحميل ولا تحديث صور،
+       التحديث بيجي بنسخة APK جديدة. */
+    const BUNDLED = !!(window.Capacitor || window.cordova) || !/^https?:$/.test(location.protocol);
     const ASSET_STATE_KEY = "gg_assets_v1";
     const ASSET_SIZE_LABEL = "حوالي 100 ميجا";
     const assetManager = (() => {
@@ -12,17 +17,86 @@
       ].filter(path => typeof path === "string" && path.length))]
         .map(path => new URL(path, document.baseURI).href);
 
-      const state = { running: false, mode: null, done: 0, failed: [], uncached: 0, refresh: false, cache: null };
+      const state = { bytesDone: 0, bytesTotal: 0, running: false, mode: null, done: 0, failed: [], uncached: 0, refresh: false, cache: null };
       let stored = readState();
       let done = stored.version === version && !!stored.done;
       /* No saved version means this is the first run of the downloader; keep
          whatever the browser already cached instead of refetching all of it. */
-      const versionChanged = typeof stored.version === "string" && stored.version !== version;
+      const versionChanged = false; // بقى التحديث بالبصمات (assets-manifest.json) مش بإعادة تحميل الكل
       let renderTimer = null;
       let promptBox = null;
       let overlay = null;
       let pill = null;
       let booted = false;
+      let manifest = null;
+      let sizes = {};
+      const mb = n => (n / 1048576).toFixed(n >= 10485760 ? 0 : 1);
+      let hashes = readHashes();
+
+      function readHashes() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(HASH_KEY) || "{}");
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (error) { return {}; }
+      }
+      function writeHashes() {
+        try { localStorage.setItem(HASH_KEY, JSON.stringify(hashes)) } catch (_) { }
+      }
+      function relPath(url) {
+        const base = new URL("./", document.baseURI).pathname;
+        const path = new URL(url).pathname;
+        return path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, "");
+      }
+      async function loadManifest() {
+        try {
+          const response = await fetch("./assets-manifest.json", { cache: "no-cache" });
+          if (!response.ok) return;
+          const json = await response.json();
+          if (json && json.files && typeof json.files === "object") { manifest = json.files; sizes = json.sizes || {}; }
+        } catch (_) { }
+      }
+      function staleUrls() {
+        if (!manifest) return [];
+        return urls.filter(url => { const key = relPath(url); return manifest[key] && hashes[key] !== manifest[key]; });
+      }
+      /* ينقل الصور من الكاش القديم (gg-app-v1) للكاش الدائم بدل ما تتحمل تاني. */
+      async function migrateLegacy() {
+        if (typeof caches === "undefined") return;
+        try {
+          if (!(await caches.has(LEGACY_CACHE_NAME))) return;
+          const from = await caches.open(LEGACY_CACHE_NAME);
+          const to = await caches.open(ASSET_CACHE_NAME);
+          for (const request of await from.keys()) {
+            if (!/\.(?:png|jpe?g|webp|gif|svg)$/i.test(new URL(request.url).pathname)) continue;
+            if (await to.match(request)) continue;
+            const hit = await from.match(request);
+            if (hit) await to.put(request, hit);
+          }
+          await caches.delete(LEGACY_CACHE_NAME);
+        } catch (_) { }
+      }
+      /* أول مرة بعد التحديث ده: اللي نزّل الصور قبل كده نعتبرها حديثة ونسجّل بصماتها. */
+      async function adoptExisting() {
+        if (!manifest || stored.hashesInit) return;
+        if (stored.done) {
+          const cache = await openCache();
+          for (const url of urls) {
+            const key = relPath(url);
+            if (manifest[key] && cache && await cache.match(url).catch(() => null)) hashes[key] = manifest[key];
+          }
+          writeHashes();
+        }
+        writeState({ hashesInit: true });
+      }
+      async function pruneRemoved() {
+        if (!manifest || !state.cache) return;
+        try {
+          for (const request of await state.cache.keys()) {
+            const key = relPath(request.url);
+            if (key.startsWith("assets/") && !(key in manifest)) { await state.cache.delete(request); delete hashes[key]; }
+          }
+        } catch (_) { }
+      }
 
       function readState() {
         try {
@@ -40,6 +114,7 @@
       }
 
       function percent() {
+        if (state.bytesTotal > 0) return Math.min(100, Math.round(state.bytesDone / state.bytesTotal * 100));
         const settled = state.done + state.failed.length;
         return urls.length ? Math.round(settled / urls.length * 100) : 100;
       }
@@ -118,12 +193,12 @@
         }
       }
 
-      async function fetchAsset(url) {
+      async function fetchAsset(url, force) {
         const controller = typeof AbortController === "function" ? new AbortController() : null;
         const timer = controller ? setTimeout(() => controller.abort(), 30000) : null;
         try {
           const response = await fetch(url, {
-            ...(state.refresh ? { cache: "reload" } : {}),
+            ...(force ? { cache: "reload" } : {}),
             ...(controller ? { signal: controller.signal } : {})
           });
           if (!response.ok) throw new Error("HTTP " + response.status);
@@ -160,10 +235,10 @@
         promptBox.setAttribute("data-asset-prompt", "");
         promptBox.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="asset-title">
       <div class="asset-dialog-title" id="asset-title">تحميل صور اللعبة</div>
-      <p class="note">عايز نحمّل صور كل اللاعبين والمدربين (${ASSET_SIZE_LABEL}) على جهازك؟<br>كده اللعبة تفتح أسرع وتشتغل من غير إنترنت. لو قلت لا، هنكمل التحميل في الخلفية وأنت بتلعب.</p>
+      <p class="note">حمّل صور اللعبة مرة واحدة (${ASSET_SIZE_LABEL}) عشان تفتح أسرع وتشتغل من غير نت. الأفضل تكون على واي فاي.<br>بعد كده بينزل بس اللي بيتغير في أي تحديث.</p>
       <div class="pick-actions">
-        <button class="btn w" id="asset-yes" type="button">نعم، حمّل دلوقتي</button>
-        <button class="btn g w" id="asset-no" type="button">لا، العب عادي</button>
+        <button class="btn w" id="asset-yes" type="button">حمّل الآن (واي فاي يفضّل)</button>
+        <button class="btn g w" id="asset-no" type="button">مش دلوقتي</button>
       </div>
     </div>`;
         document.body.appendChild(promptBox);
@@ -173,9 +248,8 @@
         };
         promptBox.querySelector("#asset-no").onclick = () => {
           removePrompt();
-          writeState({ version, done: false, declined: true });
-          start("background");
-          toast("تحميل الصور شغال في الخلفية");
+          writeState({ version, done: false, declined: true, askAfter: Date.now() + 3 * 86400000 });
+          toast("تمام، الصور هتتحمّل لحظة ما تحتاجها، وتقدر تحمّلها من الرئيسية");
         };
       }
 
@@ -219,7 +293,7 @@
           document.body.appendChild(pill);
         }
         const pct = percent();
-        pill.querySelector("#asset-pill-text").textContent = `تحميل صور اللعبة ${pct}%`;
+        pill.querySelector("#asset-pill-text").textContent = `تحميل الصور ${pct}%` + (state.bytesTotal ? ` · ${mb(state.bytesDone)}/${mb(state.bytesTotal)} MB` : "");
         pill.querySelector("#asset-pill-bar").style.width = pct + "%";
       }
 
@@ -232,7 +306,7 @@
         const pct = percent();
         const text = overlay.querySelector("#asset-progress-text");
         const bar = overlay.querySelector("#asset-progress-bar");
-        if (text) text.innerHTML = `<b dir="ltr">${pct}%</b>`;
+        if (text) text.innerHTML = `<b dir="ltr">${pct}%</b>` + (state.bytesTotal ? `<br><small dir="ltr">${mb(state.bytesDone)} / ${mb(state.bytesTotal)} MB</small>` : "");
         if (bar) bar.style.width = pct + "%";
       }
 
@@ -287,8 +361,10 @@
 
       function finish() {
         state.running = false;
+        writeHashes();
         if (!state.failed.length && !state.uncached) {
           done = true;
+          pruneRemoved().then(writeHashes);
           writeState({ version, done: true, declined: false, count: urls.length, signature: urlsSignature(), at: Date.now() });
           hideOverlay();
           renderAll();
@@ -304,6 +380,8 @@
 
       async function run() {
         state.done = 0;
+        state.bytesDone = 0;
+        state.bytesTotal = urls.reduce((sum, u) => sum + (sizes[relPath(u)] || 0), 0);
         state.failed = [];
         state.uncached = 0;
         state.refresh = versionChanged;
@@ -319,15 +397,16 @@
             const url = urls[cursor++];
             let loaded = false;
             try {
-              const cached = !state.refresh && state.cache ? await state.cache.match(url).catch(() => null) : null;
-              if (cached) {
+              const key = relPath(url);
+              const want = manifest && manifest[key];
+              const cached = state.cache ? await state.cache.match(url).catch(() => null) : null;
+              if (cached && (!want || hashes[key] === want)) {
                 loaded = true;
               } else {
-                if (state.refresh && state.cache) await state.cache.delete(url).catch(() => false);
                 if (useFetch) {
                   for (let attempt = 0; attempt < 2 && !loaded; attempt++) {
                     try {
-                      const response = await fetchAsset(url);
+                      const response = await fetchAsset(url, !!want);
                       if (state.cache) {
                         try { await state.cache.put(url, response.clone()) }
                         catch (error) {
@@ -336,6 +415,7 @@
                         }
                       }
                       await response.blob();
+                      if (want) hashes[key] = want;
                       loaded = true;
                     } catch (error) {
                       if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 250));
@@ -347,7 +427,7 @@
                 }
               }
             } catch (error) { }
-            if (loaded) state.done++;
+            if (loaded) { state.done++; state.bytesDone += sizes[relPath(url)] || 0; }
             else state.failed.push(url);
             scheduleRender();
             if (state.mode === "background") {
@@ -382,20 +462,27 @@
 
       async function boot() {
         booted = true;
+        if (BUNDLED) { done = true; renderPanel(); return; }
+        await migrateLegacy();
+        await loadManifest();
         if (!window.GG_PACKS && typeof loadPacks === "function") {
           try { await loadPacks() } catch (_) { }
         }
         addPackArt();
         await verifyStoredDone();
+        await adoptExisting();
         if (done && !stored.signature) writeState({ signature: urlsSignature(), count: urls.length });
         /* A new data snapshot means every portrait may have changed, so never
            carry the previous version's "downloaded" flag into this one. */
         if (versionChanged) writeState({ version, done: false, declined: false });
+        if (done && staleUrls().length) { done = false; writeState({ done: false }); }
         renderPanel();
         if (done) return;
-        if (stored.version === version && stored.declined) {
-          if (navigator.onLine !== false) start("background");
-        } else setTimeout(showPrompt, 1200);
+        /* تحديث لصور اتغيرت بس: بيشتغل في الخلفية من غير سؤال */
+        const saveData = !!(navigator.connection && navigator.connection.saveData);
+        if (stored.at && navigator.onLine !== false && !saveData) { start("background"); return; }
+        if (stored.declined && stored.askAfter && Date.now() < stored.askAfter) return;
+        setTimeout(showPrompt, 1200);
       }
 
       return { urls, state, boot, start, renderPanel, done: () => done, addPackArt };
@@ -405,3 +492,4 @@
     if (!/[?&]smoke=/.test(location.search)) {
       assetManager.boot().catch(error => console.warn("Asset sync boot failed.", error));
     }
+

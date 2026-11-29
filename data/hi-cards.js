@@ -1,6 +1,5 @@
 /* Player card images for all players in fut-data.js */
 var HI_CARD_ART = {
-  230025: "./assets/230025.png",
   254642: "./assets/254642.png",
   190048: "./assets/190048.png",
   1179: "./assets/1179.png",
@@ -86,7 +85,6 @@ var HI_CARD_ART = {
   238794: "./assets/238794.png",
   256196: "./assets/256196.png",
   235212: "./assets/235212.png",
-  34079: "./assets/34079.webp",
   121944: "./assets/121944.png",
   191208: "./assets/191208.png",
   1668: "./assets/1668.png",

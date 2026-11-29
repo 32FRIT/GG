@@ -1,5 +1,11 @@
 /* Offline shell for the GG static app. */
-const CACHE = "gg-app-v6";
+/* SHELL_VERSION بيتحدّث لوحده من: node tools/build-manifest.mjs
+   الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
+const SHELL_VERSION = "dev";
+const CACHE = "gg-shell-" + SHELL_VERSION;
+const IMAGE_CACHE = "gg-images-v1";
+const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من assetManager وبعدين يتمسح */
+const KEEP = [CACHE, IMAGE_CACHE, LEGACY_IMAGE_CACHE];
 const SHELL = [
   "./",
   "./index.html",
@@ -36,14 +42,14 @@ const SHELL = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(cache => cache.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => !KEEP.includes(key)).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -88,7 +94,7 @@ async function navigation(request) {
   }
 }
 
-async function cacheFirst(request) {
+async function cacheFirst(request, cacheName) {
   try {
     const cached = await caches.match(request);
     if (cached) return cached;
@@ -96,12 +102,16 @@ async function cacheFirst(request) {
   const response = await fetch(request);
   if (response && (response.ok || response.type === "opaque")) {
     try {
-      const cache = await caches.open(CACHE);
+      const cache = await caches.open(cacheName || CACHE);
       await cache.put(request, response.clone());
     } catch (_) { }
   }
   return response;
 }
+
+self.addEventListener("message", event => {
+  if (event.data === "skipWaiting") self.skipWaiting();
+});
 
 self.addEventListener("fetch", event => {
   const request = event.request;
@@ -115,7 +125,7 @@ self.addEventListener("fetch", event => {
     const isImage = request.destination === "image" || /\.(?:png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname);
     /* السكريبتات بتاتي بعلامة نسخة ?v= بتتغير كل ساعة، فنتعامل معها كـ network-first
        عشان الكاش ميعرضش نسخة قديمة من الكود عند تحديث اللعبة. */
-    event.respondWith(isImage ? cacheFirst(request) : networkFirst(request));
+    event.respondWith(isImage ? cacheFirst(request, IMAGE_CACHE) : networkFirst(request));
     return;
   }
   /* Fonts and the PeerJS CDN: cached after first use, not required offline. */

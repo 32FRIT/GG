@@ -249,5 +249,43 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-paolo-maldini-16blsqq.webp",
     "isCustom": true
+  },
+  {
+    "n": "Ashley Cole",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "England",
+    "club": "Custom",
+    "era": "L",
+    "r": 92,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ashley-cole-syt0sc.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Bobby Charlton",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM",
+      "LW"
+    ],
+    "nat": "England",
+    "club": "Custom",
+    "era": "L",
+    "r": 90,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-bobby-charlton-6ydou.webp",
+    "isCustom": true
   }
 ];

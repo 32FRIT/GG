@@ -69,10 +69,23 @@
   });
 </script>
 <script>
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !window.cordova) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js").catch(function (error) {
-        console.warn("Service worker registration failed:", error);
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register("./sw.js").then(function (reg) {
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) reg.update().catch(function () { });
+        });
+      }).catch(function (error) { console.warn("Service worker registration failed:", error); });
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController) { hadController = true; return; } /* أول تثبيت: مفيش تحديث */
+        if (document.getElementById("gg-update-bar")) return;
+        var bar = document.createElement("div");
+        bar.id = "gg-update-bar";
+        bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:99999;background:#0f3a26;color:#fff;border:1px solid #2fbf71;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:600 14px Cairo,sans-serif;direction:rtl";
+        bar.innerHTML = '<span>في تحديث جديد للعبة</span><button type="button" style="background:#2fbf71;color:#04130b;border:0;border-radius:10px;padding:8px 14px;font:700 14px Cairo,sans-serif">حدّث</button>';
+        bar.querySelector("button").onclick = function () { location.reload(); };
+        document.body.appendChild(bar);
       });
     });
   }

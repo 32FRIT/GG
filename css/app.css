@@ -3074,3 +3074,86 @@
 .fut-pitch .match-role-tag.alt { background: linear-gradient(180deg, rgba(90,66,10,.97), rgba(48,34,4,.97)) }
 .fut-pitch .match-role-tag.alt b { color: #ffd979 }
 .fut-pitch .slot-eff-rating { margin-top: -4px }
+
+/* ===== no-scroll fix (Nov 29): screens must fit the phone height, safe areas included ===== */
+/* cause: #app already has padding (42px + safe areas) and .start-screen asked for 100dvh-42px on top of it,
+   so the home screen was always taller than the screen by the safe-area size (~93px on iPhone). */
+/* fix: was overflow-x:hidden on html+body, which turns body into its own scroll box and kills page scroll on phones. clip never creates a scroll box. */
+html, body { overflow-x: clip }
+#app { padding-bottom: calc(12px + var(--sab)) }
+.start-screen { min-height: 0 }
+.start-hero { min-height: 190px }
+.play-menu { gap: 10px }
+.play-menu .play-club-card { min-height: 78px; padding: 12px }
+#app:has(.draft-menu) .draft-menu { padding: 12px }
+#app:has(.draft-menu) .draft-menu-head { margin-bottom: 8px }
+#app:has(.draft-menu) .draft-submode { min-height: 60px }
+#app:has(.draft-menu) .timer-options { margin-bottom: 4px }
+#app:has(.draft-menu) .play-club-card { min-height: 64px }
+@media (max-height: 900px) {
+  #app:has(.pick-grid) { padding-top: calc(6px + var(--sat)); padding-bottom: calc(8px + var(--sab)) }
+  #app:has(.pick-grid) .bar { margin-bottom: 6px }
+  #app:has(.pick-grid) .note { margin-top: 6px; font-size: 12px; line-height: 1.4 }
+  .pick-grid { margin-top: 8px !important }
+  .pick-grid > .fc, .pick-grid > .fcwrap { width: min(100%, 150px); justify-self: center }
+  .squad { margin-top: 8px }
+}
+.match-pitch.single.fut-pitch {
+  --pitch-h: clamp(340px, calc(100dvh - var(--sat) - var(--sab) - 195px), var(--match-pitch-max, 600px));
+}
+@media (max-height: 700px) {
+  #app:has(.draft-menu) .play-club-card { min-height: 54px; padding: 8px 12px }
+  #app:has(.draft-menu) .draft-submode { min-height: 48px }
+  #app:has(.draft-menu) .draft-menu-head small { display: none }
+  .rows-text .row { padding: 7px 12px; font-size: 12.5px }
+  .rows-text { margin-top: 8px }
+}
+@media (max-height: 700px) {
+  .match-pitch.single.fut-pitch { --pitch-h: clamp(300px, calc(100dvh - var(--sat) - var(--sab) - 215px), var(--match-pitch-max, 600px)) }
+}
+@media (max-height: 700px) {
+  .match-pitch.single.fut-pitch { --pitch-h: clamp(300px, calc(100dvh - var(--sat) - var(--sab) - 215px), var(--match-pitch-max, 600px)) }
+}
+.fc-card-art{background:linear-gradient(110deg,#0d2318 30%,#16382a 50%,#0d2318 70%);background-size:200% 100%;animation:ggShimmer 1.3s linear infinite;color:transparent}
+@keyframes ggShimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.fc-card-art{animation:none}}
+.asset-pill{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+
+.luck-groups { display: flex; flex-direction: column; gap: 14px; }
+.luck-band-range { font-size: 11px; opacity: .65; margin: -4px 0 8px; }
+.luck-tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.luck-tier-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.05); color: inherit; cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease;
+}
+.luck-tier-card:not(:disabled):active { transform: scale(.96); }
+.luck-tier-card:disabled { opacity: .45; cursor: default; }
+.luck-tier-card b { font-size: 14px; }
+.luck-tier-card small { font-size: 10px; opacity: .7; text-align: center; line-height: 1.5; }
+.luck-tier-price { font-size: 12px; font-weight: 700; }
+.luck-tier-low  { border-color: rgba(255,255,255,.18); }
+.luck-tier-mid  { border-color: var(--ac); }
+.luck-tier-high { border-color: var(--gold); box-shadow: 0 0 12px rgba(255, 200, 60, .18); }
+.luck-tier-high .luck-tier-price { color: var(--gold); }
+.luck-tier-mid .luck-tier-price { color: var(--ac); }
+
+/* كشف الكارت */
+.luck-reveal-overlay { display: flex; align-items: center; justify-content: center; }
+.luck-reveal-box { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(82vw, 320px); }
+.luck-reveal-title { font-size: 15px; font-weight: 700; color: var(--gold); }
+.luck-reveal-card { width: min(62vw, 230px); perspective: 700px; }
+.luck-card-back {
+  width: 100%; aspect-ratio: 0.741; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px; font-weight: 800; color: rgba(255,255,255,.85);
+  background: linear-gradient(160deg, #233049, #101726);
+  border: 2px solid var(--gold);
+}
+.luck-reveal-card.is-flipping .luck-card-back { animation: luckFlip .85s ease forwards; }
+@keyframes luckFlip {
+  0% { transform: rotateY(0) scale(1); }
+  55% { transform: rotateY(540deg) scale(1.06); }
+  100% { transform: rotateY(720deg) scale(1); }
+}

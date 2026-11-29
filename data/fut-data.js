@@ -3,21 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Bobby Charlton",
-      "p": "M",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 92,
-      "price": 3800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 230025,
-      "id": 230025,
-      "role": "CAM"
-    },
-    {
       "n": "Ferenc Puskás",
       "p": "F",
       "nat": "Hungary",
@@ -1316,21 +1301,7 @@ var FUT_DATA = {
       "id": 235212,
       "role": "RB"
     },
-    {
-      "n": "Ashley Cole",
-      "p": "D",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 92,
-      "price": 1200000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 34079,
-      "id": 34079,
-      "role": "LB"
-    },
+
     {
       "n": "Bastian Schweinsteiger",
       "p": "M",
