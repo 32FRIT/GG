@@ -3037,3 +3037,40 @@
 .formation-grid:has(.formation-thumb) { direction: ltr }
 .formation-grid:has(.formation-thumb) .formation-option { direction: rtl }
 .match-pitch.single.fut-pitch { padding-top: calc(var(--card-w) * .4); --card-w: min(21vw, 84px, calc(88vw / var(--cols, 4))) }
+
+/* 5 defenders: LB/RB higher up, the middle CB lower */
+.fut-pitch .pitch-row[data-line="D"][data-count="5"] > :nth-child(1),
+.fut-pitch .pitch-row[data-line="D"][data-count="5"] > :nth-child(5) { translate: 0 calc(var(--card-w) * -.32) }
+.fut-pitch .pitch-row[data-line="D"][data-count="5"] > :nth-child(3) { translate: 0 calc(var(--card-w) * .22) }
+
+/* choose-a-card screens (captain / coach / player): 2x3 grid that always fits the screen height */
+#app > .grid.choice-grid {
+  --pick-h: calc((100dvh - 172px - var(--sat) - var(--sab)) / 3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 8px; column-gap: 10px; justify-items: center; align-items: start; margin-top: 6px !important;
+}
+#app > .grid.choice-grid > .choice-card { width: min(100%, calc(var(--pick-h) * .741), 190px) }
+
+/* match screen: fit a phone (no wasted top space, pitch sized to the screen so the keeper is always visible) */
+#app:has(#match) > #match.mt { margin-top: 0 }
+#app:has(#match) { padding-top: calc(6px + var(--sat)); padding-bottom: calc(16px + var(--sab)) }
+#app:has(#match) #match > .sec-title { margin: 4px 0 6px; font-size: 14px }
+#app:has(#match) .match-score-card { padding: 6px 8px 8px !important }
+#app:has(#match) .match-score-card #sc { font-size: clamp(30px,9vw,40px) !important; margin: 0 0 2px !important }
+#app:has(#match) .match-score-card #match-live { margin: 2px 0 0 !important }
+#app:has(#match) #match-pitch { margin-top: 4px !important }
+#app:has(#match) .match-formation-label { margin: 2px 0 4px }
+.match-pitch.single.fut-pitch {
+  --pitch-h: clamp(380px, calc(100dvh - var(--sat) - var(--sab) - 150px), var(--match-pitch-max, 600px));
+  height: var(--pitch-h);
+  padding-top: calc(var(--card-w) * .22);
+  --card-w: min(21vw, 84px, calc(88vw / var(--cols, 4)), calc((var(--pitch-h) / var(--match-row-count, 4) - 22px) * .7407));
+}
+/* مركز بديل: بادج دهبي + التقييم الفعلي */
+.match-role-tag.alt { border-color:rgba(245,196,81,.7);background:rgba(60,44,6,.94) }
+.match-role-tag.alt b { color:#f5c451 }
+.match-role-tag em { font-style:normal;color:#ffd979;font-size:9px;font-weight:900;margin-inline-start:2px;padding-inline-start:4px;border-inline-start:1px solid rgba(255,217,121,.4) }
+.slot-eff-rating { display:inline-flex;align-items:center;justify-content:center;margin-top:2px;padding:0 5px;border:1px solid rgba(245,196,81,.55);border-radius:5px;background:rgba(48,35,5,.95);color:#ffd979;font-size:9px;font-weight:900;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.4) }
+.fut-pitch .match-role-tag.alt { background: linear-gradient(180deg, rgba(90,66,10,.97), rgba(48,34,4,.97)) }
+.fut-pitch .match-role-tag.alt b { color: #ffd979 }
+.fut-pitch .slot-eff-rating { margin-top: -4px }

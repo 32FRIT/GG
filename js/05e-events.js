@@ -241,14 +241,12 @@
     ${FORMATIONS.map(f => `<button class="formation-option ${f.id === selectedFormation ? "active" : ""}" data-formation="${f.id}" aria-pressed="${f.id === selectedFormation}">
       ${formationThumbHTML(f)}<b>${f.id}</b>
     </button>`).join("")}
-  </div>
-  <button class="btn w" id="continue">اختار الخطة دي وكمل</button>`;
+  </div>`;
       $("bk").onclick = screenModes;
       app.querySelectorAll("[data-formation]").forEach(button => button.onclick = () => {
         selectedFormation = button.dataset.formation;
-        screenFormations(onContinue);
+        onContinue();
       });
-      $("continue").onclick = onContinue;
     }
 
     function startAIGame() {

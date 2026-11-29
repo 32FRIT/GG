@@ -68,7 +68,8 @@
         isIcon: player.isIcon,
         eaId: player.eaId,
         art: player.art,
-        isCustom: player.isCustom === true
+        isCustom: player.isCustom === true,
+        person: typeof player.person === "string" ? player.person.trim().toLowerCase() : ""
       };
     });
     if (P.length === 0 || P.some(player => !Number.isInteger(player.r) || player.r < 1 || player.r > 99 || !player.p || !player.role)) {
@@ -77,6 +78,72 @@
     if (P.some(player => player.price === null &&
       (!Number.isSafeInteger(player.suggestedPrice) || player.suggestedPrice <= 0))) {
       fatalStartup("كل لاعب من غير سعر سوق لازم يكون له سعر مقترح.");
+    }
+
+    /* ===== نفس اللاعب بأي نسخة: كل النسخ ليها نفس personId =====
+       لو الاسم مختلف (مثلا "LEO MESSI" و "Lionel Messi") الكود بيربطهم لو نفس اسم العيلة
+       ونفس الجنسية وأول حرف من الاسم الأول واحد. ولو عايز تربط نسخ يدويًا حط في سجل اللاعب
+       حقل "person" بنفس القيمة (مثلا person: "messi"). */
+    const VERSION_WORDS = new Set(["st","cf","lw","rw","lm","rm","cm","cam","cdm","cb","lb","rb","gk","toty","tots","totw","icon","hero","base","rare","gold","legend","legendary","mvp","pro","fut","ucl","potm","sbc","captain","c"]);
+    function nameParts(name) {
+      const words = String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/\([^)]*\)/g, " ").split(/[^a-z\u0600-\u06ff]+/).filter(Boolean);
+      while (words.length > 1 && VERSION_WORDS.has(words[words.length - 1])) words.pop();
+      return { surname: words[words.length - 1] || "", first: words.length > 1 ? words[0] : "" };
+    }
+    const FIRST_NAME_ALIASES = { leo: "lionel", cris: "cristiano", cr: "cristiano", kun: "sergio", ney: "neymar", vini: "vinicius", mo: "mohamed", mohammed: "mohamed", mohammad: "mohamed", mohamad: "mohamed" };
+    function firstNamesMatch(x, y) {
+      x = FIRST_NAME_ALIASES[x] || x; y = FIRST_NAME_ALIASES[y] || y;
+      if (x === y) return true;
+      const [short, long] = x.length <= y.length ? [x, y] : [y, x];
+      return short.length >= 4 && long.startsWith(short);
+    }
+    (function assignPersonIds() {
+      const parent = P.map((_, i) => i);
+      const find = i => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+      const union = (a, b) => { parent[find(a)] = find(b); };
+      const parts = P.map(player => nameParts(player.n));
+      const wild = player => !player.nat || String(player.nat).toLowerCase() === "custom";
+      const byPerson = new Map();
+      P.forEach((player, i) => {
+        if (!player.person) return;
+        if (byPerson.has(player.person)) union(i, byPerson.get(player.person)); else byPerson.set(player.person, i);
+      });
+      for (let i = 0; i < P.length; i++) {
+        for (let j = i + 1; j < P.length; j++) {
+          const a = parts[i], b = parts[j];
+          if (!a.surname || a.surname !== b.surname) continue;
+          /* لازم الاسم الأول يبقى موجود في الاتنين ومتقارب (نفسه، أو بداية الآخر، أو لقب معروف) */
+          if (a.first && b.first) {
+            if (!firstNamesMatch(a.first, b.first)) continue;
+            if (P[i].nat !== P[j].nat && !wild(P[i]) && !wild(P[j])) continue;
+          } else if (a.first || b.first) {
+            /* اسم واحد بس (زي "Messi RW") مع اسم كامل: لازم نفس الجنسية ومكتوبة صراحة */
+            if (P[i].nat !== P[j].nat || wild(P[i])) continue;
+          } else continue;
+          union(i, j);
+        }
+      }
+      const rootName = new Map();
+      P.forEach((player, i) => { const r = find(i); if (!rootName.has(r) || player.n < rootName.get(r)) rootName.set(r, player.n); });
+      P.forEach((player, i) => { player.pid = "p:" + rootName.get(find(i)); });
+    })();
+    const PID_BY_NAME = new Map(P.map(player => [player.n, player.pid]));
+    const pidOfName = name => PID_BY_NAME.get(name) || "n:" + name;
+    const personUsed = (set, player) => !!player && !!set && (set.has(player.n) || set.has("#" + player.pid));
+    function personMark(set, player) { if (set && player) { set.add(player.n); set.add("#" + player.pid); } return set; }
+    /* نسخة واحدة بس من كل لاعب في القايمة */
+    function onePerPerson(list) {
+      const seen = new Set();
+      return list.filter(player => { if (seen.has(player.pid)) return false; seen.add(player.pid); return true; });
+    }
+    /* التشكيلة (أساسي + احتياطي) فيها نفس اللاعب بنسخة تانية؟ ignoreName = اللاعب اللي بيتبدل */
+    function clubHasOtherVersion(club, player, ignoreName) {
+      if (!club || !player) return false;
+      return [...club.starters, ...club.bench].some(name => {
+        if (!name || name === ignoreName) return false;
+        return pidOfName(name) === player.pid;
+      });
     }
     /* The catalog ships a tier per manager; the rating is the fallback. */
     const coachTierOf = coach => coach.tier === "legendary" || coach.tier === "regular" || coach.tier === "weak"
@@ -126,7 +193,7 @@
       { id: "3-4-1-2", name: "صانع خلف مهاجمين", lines: [["F", 2], ["M", 1], ["M", 4], ["D", 3], ["G", 1]] },
       { id: "3-4-2-1", name: "ثلاثي خلف المهاجم", lines: [["F", 1], ["M", 2], ["M", 4], ["D", 3], ["G", 1]] },
       { id: "3-4-3", name: "ضغط هجومي", lines: [["F", 3], ["M", 4], ["D", 3], ["G", 1]] },
-      { id: "3-5-2", name: "سيطرة وسط", lines: [["F", 2], ["M", 5], ["D", 3], ["G", 1]] },
+      { id: "3-5-2", name: "سيطرة وسط", lines: [["F", 2], ["M", 1], ["M", 4], ["D", 3], ["G", 1]] },
       { id: "4-1-2-1-2", name: "معين واسع", lines: [["F", 2], ["M", 1], ["M", 2], ["M", 1], ["D", 4], ["G", 1]] },
       { id: "4-1-2-1-2 (2)", name: "معين ضيق", lines: [["F", 2], ["M", 1], ["M", 2], ["M", 1], ["D", 4], ["G", 1]] },
       { id: "4-1-3-2", name: "ارتكاز وثلاثي وسط", lines: [["F", 2], ["M", 3], ["M", 1], ["D", 4], ["G", 1]] },
@@ -136,22 +203,22 @@
       { id: "4-2-3-1", name: "وسط وصانع لعب", lines: [["F", 1], ["M", 3], ["M", 2], ["D", 4], ["G", 1]] },
       { id: "4-2-3-1 (2)", name: "أجنحة وصانع", lines: [["F", 1], ["M", 3], ["M", 2], ["D", 4], ["G", 1]] },
       { id: "4-2-4", name: "هجوم مفتوح", lines: [["F", 4], ["M", 2], ["D", 4], ["G", 1]] },
-      { id: "4-3-1-2", name: "صانع خلف مهاجمين", lines: [["F", 2], ["M", 1], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-1-2", name: "صانع خلف مهاجمين", lines: [["F", 2], ["M", 1], ["M", 2], ["M", 1], ["D", 4], ["G", 1]] },
       { id: "4-3-2-1", name: "شجرة كريسماس", lines: [["F", 1], ["M", 2], ["M", 3], ["D", 4], ["G", 1]] },
       { id: "4-3-3", name: "هجوم متوازن", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
-      { id: "4-3-3 (2)", name: "ارتكاز يمين", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
-      { id: "4-3-3 (3)", name: "ارتكاز يسار", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
-      { id: "4-3-3 (4)", name: "ثنائي ارتكاز", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
-      { id: "4-3-3 DM", name: "ارتكاز دفاعي", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
-      { id: "4-3-3 AM", name: "صانع لعب", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 (2)", name: "وسطين ومحور ارتكاز", lines: [["F", 3], ["M", 2], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 (3)", name: "وسط وثنائي ارتكاز", lines: [["F", 3], ["M", 1], ["M", 2], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 (4)", name: "صانع لعب بين وسطين", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 DM", name: "ارتكاز في وسط الصف", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] },
+      { id: "4-3-3 AM", name: "صانع متقدم ووسطين", lines: [["F", 3], ["M", 1], ["M", 2], ["D", 4], ["G", 1]] },
       { id: "4-4-1-1", name: "مهاجم وخلفه صانع", lines: [["F", 1], ["M", 1], ["M", 4], ["D", 4], ["G", 1]] },
       { id: "4-4-2", name: "توازن كلاسيكي", lines: [["F", 2], ["M", 4], ["D", 4], ["G", 1]] },
       { id: "4-4-2 (2)", name: "ثنائي ارتكاز", lines: [["F", 2], ["M", 4], ["D", 4], ["G", 1]] },
-      { id: "4-5-1", name: "كتلة وسطية", lines: [["F", 1], ["M", 5], ["D", 4], ["G", 1]] },
-      { id: "4-5-1 (2)", name: "وسط بصانع", lines: [["F", 1], ["M", 5], ["D", 4], ["G", 1]] },
+      { id: "4-5-1", name: "أجنحة وصانعين وارتكاز", lines: [["F", 1], ["M", 4], ["M", 1], ["D", 4], ["G", 1]] },
+      { id: "4-5-1 (2)", name: "خمسة وسط في صف", lines: [["F", 1], ["M", 5], ["D", 4], ["G", 1]] },
       { id: "5-2-1-2", name: "خمسة خلفيين وصانع", lines: [["F", 2], ["M", 1], ["M", 2], ["D", 5], ["G", 1]] },
       { id: "5-2-3", name: "دفاع بخمسة وهجوم ثلاثي", lines: [["F", 3], ["M", 2], ["D", 5], ["G", 1]] },
-      { id: "5-3-2", name: "دفاع وهجمات مرتدة", lines: [["F", 2], ["M", 3], ["D", 5], ["G", 1]] },
+      { id: "5-3-2", name: "دفاع وهجمات مرتدة", lines: [["F", 2], ["M", 2], ["M", 1], ["D", 5], ["G", 1]] },
       { id: "5-4-1", name: "دفاع محكم", lines: [["F", 1], ["M", 4], ["D", 5], ["G", 1]] }
     ];
     /* Mini pitch with dots for the formation picker screens */
@@ -183,7 +250,7 @@
       "3-4-1-2": { D: ["CB", "CB", "CB"], M: ["CAM", "LM", "CM", "CM", "RM"], F: ["ST", "ST"] },
       "3-4-2-1": { D: ["CB", "CB", "CB"], M: ["CAM", "CAM", "LM", "CM", "CM", "RM"], F: ["ST"] },
       "3-4-3": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CM", "RM"], F: ["LW", "ST", "RW"] },
-      "3-5-2": { D: ["CB", "CB", "CB"], M: ["LM", "CM", "CDM", "CM", "RM"], F: ["ST", "ST"] },
+      "3-5-2": { D: ["CB", "CB", "CB"], M: ["CAM", "LM", "CDM", "CDM", "RM"], F: ["ST", "ST"] },
       "4-1-2-1-2": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "LM", "RM", "CDM"], F: ["ST", "ST"] },
       "4-1-2-1-2 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM", "CDM"], F: ["ST", "ST"] },
       "4-1-3-2": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "RM", "CDM"], F: ["ST", "ST"] },
@@ -196,19 +263,19 @@
       "4-3-1-2": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM", "CM"], F: ["ST", "ST"] },
       "4-3-2-1": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CAM", "CM", "CM", "CM"], F: ["ST"] },
       "4-3-3": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM", "CM"], F: ["LW", "ST", "RW"] },
-      "4-3-3 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["CDM", "CM", "CM"], F: ["LW", "ST", "RW"] },
-      "4-3-3 (3)": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM", "CDM"], F: ["LW", "ST", "RW"] },
-      "4-3-3 (4)": { D: ["LB", "CB", "CB", "RB"], M: ["CDM", "CM", "CDM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CM", "CDM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 (3)": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CDM", "CDM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 (4)": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CAM", "CM"], F: ["LW", "ST", "RW"] },
       "4-3-3 DM": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CDM", "CM"], F: ["LW", "ST", "RW"] },
-      "4-3-3 AM": { D: ["LB", "CB", "CB", "RB"], M: ["CM", "CAM", "CM"], F: ["LW", "ST", "RW"] },
+      "4-3-3 AM": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM"], F: ["LW", "ST", "RW"] },
       "4-4-1-1": { D: ["LB", "CB", "CB", "RB"], M: ["CAM", "LM", "CM", "CM", "RM"], F: ["ST"] },
       "4-4-2": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM"], F: ["ST", "ST"] },
       "4-4-2 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CDM", "CDM", "RM"], F: ["ST", "ST"] },
-      "4-5-1": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CDM", "CM", "RM"], F: ["ST"] },
-      "4-5-1 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CAM", "CM", "RM"], F: ["ST"] },
+      "4-5-1": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CAM", "CAM", "RM", "CM"], F: ["ST"] },
+      "4-5-1 (2)": { D: ["LB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "CM", "RM"], F: ["ST"] },
       "5-2-1-2": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CAM", "CM", "CM"], F: ["ST", "ST"] },
       "5-2-3": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CM", "CM"], F: ["LW", "ST", "RW"] },
-      "5-3-2": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CM", "CDM", "CM"], F: ["ST", "ST"] },
+      "5-3-2": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["CM", "CM", "CDM"], F: ["ST", "ST"] },
       "5-4-1": { D: ["LB", "CB", "CB", "CB", "RB"], M: ["LM", "CM", "CM", "RM"], F: ["ST"] }
     };
     const POSITION_GROUP = {
@@ -228,12 +295,28 @@
       const values = players.map((player, index) => {
         const role = roles[index];
         if (!role) return player.r;
-        if (player.role === role) return player.r;
-        if (playsRole(player, role)) return player.r - 2;
+        /* المراكز البديلة للكارت تتحسب زي المركز الأساسي: من غير خصم. */
+        if (playsRole(player, role)) return player.r;
         if (playsGroup(player, POSITION_GROUP[role] || slots[index])) return player.r - 5;
         return player.r - 8;
       });
       return Math.round(values.reduce((sum, rating) => sum + rating, 0) / 11);
+    };
+    /* تقييم اللاعب الفعلي في مركز معيّن — نفس حساب تقييم الفريق بالظبط. */
+    const slotEffectiveRating = (player, role, group) => {
+      if (!player) return null;
+      if (!role) return player.r;
+      if (player.role === role) return player.r;
+      if (playsRole(player, role)) return player.r;
+      if (playsGroup(player, POSITION_GROUP[role] || group)) return player.r - 5;
+      return player.r - 8;
+    };
+    /* اللاعب في مركزه الأساسي ولا مركز بديل ولا نفس الخط ولا خارج مركزه. */
+    const slotRoleState = (player, role) => {
+      if (!player || !role) return "";
+      if (player.role === role) return "main";
+      if (playsRole(player, role)) return "alt";
+      return playsGroup(player, POSITION_GROUP[role]) ? "group" : "out";
     };
     /* Main role + optional extra roles ("alt" in fut-data.js). */
     const playerRoles = player => [player.role, ...(player.alt || [])];

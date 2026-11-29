@@ -30,7 +30,7 @@
       border-radius: 11px; background: #091a11; color: inherit; font: inherit;
     }
     input[type=file] { padding: 8px; font-size: 12px; }
-    input[type=range] { min-height: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; accent-color: var(--accent); }
+    input[type=range] { min-height: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; accent-color: var(--accent); direction: ltr; }
     input[type=color] { padding: 6px; cursor: pointer; }
     input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .hint { margin: -8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
@@ -53,6 +53,7 @@
     .badge-controls[open] summary { margin-bottom: 12px; }
     .badge-fields { display: grid; gap: 12px; }
     .preview-panel { display: grid; justify-items: center; gap: 12px; }
+    .preview-panel .photo-controls { justify-self: stretch; width: 100%; box-sizing: border-box; }
     .preview-title { justify-self: stretch; margin: 0; font-size: 15px; }
     canvas { display: block; width: min(100%, 260px); height: auto; filter: drop-shadow(0 14px 26px rgba(0,0,0,.4)); }
     button {
@@ -136,22 +137,6 @@
         <label for="player-image">صورة اللاعب
           <input id="player-image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
         </label>
-        <details class="photo-controls">
-          <summary>ضبط موضع وقص الصورة</summary>
-          <label class="photo-range" for="photo-zoom">
-            <span>التقريب <output id="photo-zoom-value" for="photo-zoom">50%</output></span>
-            <input id="photo-zoom" type="range" min="50" max="170" value="50">
-          </label>
-          <label class="photo-range" for="photo-x">
-            <span>تحريك أفقي <output id="photo-x-value" for="photo-x">50%</output></span>
-            <input id="photo-x" type="range" min="0" max="100" value="50">
-          </label>
-          <label class="photo-range" for="photo-y">
-            <span>تحريك رأسي <output id="photo-y-value" for="photo-y">35%</output></span>
-            <input id="photo-y" type="range" min="0" max="100" value="35">
-          </label>
-          <button class="photo-reset" id="photo-reset" type="button">إرجاع موضع الصورة</button>
-        </details>
         <p class="hint">اختار صورة تملك حق استخدامها. هتتقص تلقائيًا جوه الكارت، والتصدير WebP خفيف بدقة 700×854.</p>
         <button id="download" type="submit" disabled>حفظ الكارت وبيانات اللعبة</button>
         <p class="hint">هيتنزّل ملف صورة WebP خفيف وملف custom-players.js. ارفع الصورة إلى assets/custom-cards واستبدل data/custom-players.js لنشر الكارت في اللعبة.</p>
@@ -159,6 +144,22 @@
       <section class="preview-panel" aria-label="معاينة الكارت">
         <h2 class="preview-title">معاينة مباشرة</h2>
         <canvas id="card-preview" width="700" height="854" aria-label="معاينة كارت اللاعب"></canvas>
+        <details class="photo-controls" open>
+          <summary>ضبط موضع وقص الصورة</summary>
+          <label class="photo-range" for="photo-zoom">
+            <span>التقريب <output id="photo-zoom-value" for="photo-zoom">50%</output></span>
+            <input id="photo-zoom" type="range" min="50" max="170" value="50">
+          </label>
+          <label class="photo-range" for="photo-x">
+            <span>تحريك أفقي <output id="photo-x-value" for="photo-x">50%</output></span>
+            <input id="photo-x" type="range" min="-100" max="200" value="50">
+          </label>
+          <label class="photo-range" for="photo-y">
+            <span>تحريك رأسي <output id="photo-y-value" for="photo-y">35%</output></span>
+            <input id="photo-y" type="range" min="-100" max="200" value="35">
+          </label>
+          <button class="photo-reset" id="photo-reset" type="button">إرجاع موضع الصورة</button>
+        </details>
         <p class="status" id="status" role="status" aria-live="polite">املأ البيانات وارفع الصورة.</p>
       </section>
     </div>
@@ -298,11 +299,22 @@ const cardStyles = {
 
       function drawCover(ctx, image, x, y, width, height, zoom, focusX, focusY) {
         const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * zoom;
-        const sourceWidth = width / scale;
-        const sourceHeight = height / scale;
-        const sourceX = (image.naturalWidth - sourceWidth) * focusX / 100;
-        const sourceY = (image.naturalHeight - sourceHeight) * focusY / 100;
-        ctx.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, x, y, width, height);
+        const drawW = image.naturalWidth * scale;
+        const drawH = image.naturalHeight * scale;
+        // 0-100 keeps the old framing; beyond either end, continue the same direction (60% of the card per 100 units)
+        const place = (f, box, draw) => {
+          const t = f / 100;
+          const c = Math.min(1, Math.max(0, t));
+          return (box - draw) * c - (t - c) * box * 0.6;
+        };
+        const dx = x + place(focusX, width, drawW);
+        const dy = y + place(focusY, height, drawH);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, width, height);
+        ctx.clip();
+        ctx.drawImage(image, dx, dy, drawW, drawH);
+        ctx.restore();
       }
 
       function drawContain(ctx, image, x, y, width, height) {
@@ -625,8 +637,9 @@ const cardStyles = {
 
       function drawBlurLayer(ctx, blur, fadeStart, fadeEnd) {
         const zoom = Number(zoomInput.value) / 100;
-        const focusX = Number(photoXInput.value);
-        const focusY = Number(photoYInput.value);
+        // Preserve the existing framing at defaults while making slider changes move the photo naturally.
+        const focusX = 100 - Number(photoXInput.value);
+        const focusY = 70 - Number(photoYInput.value);
         const b = blurContext;
         b.setTransform(1, 0, 0, 1, 0, 0);
         b.clearRect(0, 0, 600, 732);
@@ -691,8 +704,8 @@ function drawCard() {
             600,
             732,
             Number(zoomInput.value) / 100,
-            Number(photoXInput.value),
-            Number(photoYInput.value)
+            100 - Number(photoXInput.value),
+            70 - Number(photoYInput.value)
           );
           ctx.restore();
           // Bottom blur-fade: photo melts into the frosted panel

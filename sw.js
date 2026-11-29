@@ -1,5 +1,5 @@
 /* Offline shell for the GG static app. */
-const CACHE = "gg-app-v4";
+const CACHE = "gg-app-v6";
 const SHELL = [
   "./",
   "./index.html",

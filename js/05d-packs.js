@@ -81,7 +81,7 @@
       const club = guestProgress.club;
       if (!club) return "no-club";
       const owned = [...club.starters, ...club.bench].filter(Boolean);
-      if (owned.includes(player.n)) {
+      if (owned.includes(player.n) || clubHasOtherVersion(club, player, null)) {
         starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
         saveStarKeeperPlayerClaims();
         return "already-owned";
@@ -331,7 +331,7 @@
       const club = guestProgress.club;
       if (!club) return "no-club";
       const owned = [...club.starters, ...club.bench].filter(Boolean);
-      if (owned.includes(player.n)) { clearPackPending(player.n); return "already-owned" }
+      if (owned.includes(player.n) || clubHasOtherVersion(club, player, null)) { clearPackPending(player.n); return "already-owned" }
       const slot = findPlayerSlot(player, null);
       if (!slot) return "full";
       const previous = snapshotClubProgress();

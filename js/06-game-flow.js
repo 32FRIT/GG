@@ -38,7 +38,10 @@
 
     function mkPool(role, used) {
       const exact = P.filter(player => playsRole(player, role) && !used.has(player.n));
-      const av = exact.length ? exact : P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !used.has(player.n));
+      /* بس اللي مركزه أو مركزه البديل = المركز ده. لو الكل اتشاف، نتجاهل قائمة "اتشاف" بس (مش المختارين) */
+      let av = exact;
+      if (!av.length) av = P.filter(player => playsRole(player, role) && !(S && S.used && S.used.has(player.n)));
+      if (!av.length) av = P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !used.has(player.n));
       const st = shuffle(av.filter(x => x.r >= 88));
       const md = shuffle(av.filter(x => x.r >= 75 && x.r < 88));
       const wk = shuffle(av.filter(x => x.r < 75));
@@ -94,7 +97,7 @@
           const index = offsets[pos] + used[pos]++;
           const player = team[index];
           return player
-            ? `<div class="pitch-player has-player-card" data-role="${roles[index] || ""}" aria-label="${esc(player.n)}">${cardHTML(player, "squad-player-card")}${roles[index] ? `<span class="match-role-tag" dir="ltr" aria-hidden="true"><i>${POS_SHORT[roles[index]] || roles[index]}</i><b>◆</b></span>` : ""}</div>`
+            ? `<div class="pitch-player has-player-card" data-role="${roles[index] || ""}" aria-label="${esc(player.n)}">${cardHTML(player, "squad-player-card", "", roles[index])}${roles[index] ? `<span class="match-role-tag" dir="ltr" aria-hidden="true"><i>${POS_SHORT[roles[index]] || roles[index]}</i><b>◆</b></span>` : ""}</div>`
             : `<div class="pitch-player" data-role="${roles[index] || ""}"><small>${POS_SHORT[roles[index]]}</small><b>—</b></div>`;
         }).join("");
         return `<div class="pitch-row" data-line="${pos}" data-count="${count}">${players}</div>`;
@@ -102,15 +105,15 @@
       return `<div class="sec-title">${esc(title)} · <b dir="ltr">${formation.id}</b></div><div class="pitch fut-pitch lineup-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${rows}</div>`;
     }
 
-    function matchRoleTag(role, warn) {
+    function matchRoleTag(role, warn, alt) {
       const text = POS_SHORT[role] || role || "";
       if (!text) return "";
-      return `<span class="match-role-tag${warn ? " warn" : ""}" dir="ltr" aria-label="${text}${warn ? " · مركز غير مناسب" : ""}"><i>${text}</i><b aria-hidden="true">${warn ? "!" : "◆"}</b></span>`;
+      return `<span class="match-role-tag${warn ? " warn" : ""}${alt ? " alt" : ""}" dir="ltr" aria-label="${text}${warn ? " · مركز غير مناسب" : alt ? " · مركز بديل" : ""}"><i>${text}</i><b aria-hidden="true">${warn ? "!" : "◆"}</b></span>`;
     }
 
-    function matchFormationRows(team, formationId, ratings, mvpName, reverseRows) {
+    function matchFormationRows(team, formationId, ratings, mvpName, reverseRows, keepOrder) {
       const formation = formationById(formationId);
-      team = alignTeamToFormation(team, formation.id);
+      if (!keepOrder) team = alignTeamToFormation(team, formation.id);
       const slots = formationSlots(formation.id);
       const roles = formationRoleSlots(formation.id);
       const offsets = { G: 0, D: 1, M: 1 + slots.filter(pos => pos === "D").length, F: 1 + slots.filter(pos => pos === "D").length + slots.filter(pos => pos === "M").length };
@@ -130,7 +133,10 @@
           const rating = Number.isFinite(ratings[player.n]) ? ratings[player.n] : 6;
           const tone = rating < 6 ? "low" : rating < 7 ? "average" : "";
           const isMvp = player.n === mvpName;
-          return `<div class="pitch-player has-player-card" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card")}</div>${matchRoleTag(role, !playsRole(player, role))}</div>`;
+          const roleState = role ? slotRoleState(player, role) : "";
+          const effective = role ? slotEffectiveRating(player, role, slots[index]) : null;
+          const showEffective = effective !== null && effective !== player.r;
+          return `<div class="pitch-player has-player-card" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card", "", role)}</div>${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييمه في المركز ده ${effective} بدل ${player.r}">${effective}</span>` : ""}</div>`;
         }).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
       }).join("");
@@ -143,11 +149,11 @@
       return `<div class="match-lineup" data-view="mine">
           <div class="match-lineup-view" data-lineup="mine">
             <div class="match-formation-label">تشكيلتك · <b dir="ltr">${mine.id}</b></div>
-            <div class="match-pitch single fut-pitch" style="--match-pitch-height:${pitchHeight}px;--match-row-count:${mine.lines.length};--cols:${Math.max(...mine.lines.map(line => line[1]))}">${matchFormationRows(myTeam, mine.id, myRatings, myMvp, false)}</div>
+            <div class="match-pitch single fut-pitch" style="--match-pitch-max:${pitchHeight}px;--match-row-count:${mine.lines.length};--cols:${Math.max(...mine.lines.map(line => line[1]))}">${matchFormationRows(myTeam, mine.id, myRatings, myMvp, false, !!(S && S.entry === "club"))}</div>
           </div>
           <div class="match-lineup-view" data-lineup="opp" hidden>
             <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${theirs.id}</b></div>
-            <div class="match-pitch single fut-pitch" style="--match-pitch-height:${pitchHeight}px;--match-row-count:${theirs.lines.length};--cols:${Math.max(...theirs.lines.map(line => line[1]))}">${matchFormationRows(opponentTeam, theirs.id, opponentRatings, opponentMvp, false)}</div>
+            <div class="match-pitch single fut-pitch" style="--match-pitch-max:${pitchHeight}px;--match-row-count:${theirs.lines.length};--cols:${Math.max(...theirs.lines.map(line => line[1]))}">${matchFormationRows(opponentTeam, theirs.id, opponentRatings, opponentMvp, false)}</div>
           </div>
           <div class="match-pitch-tools" dir="ltr">
             <button type="button" class="match-view-btn active" data-match-view="mine" aria-pressed="true" aria-label="تشكيلتي" title="تشكيلتي">${pitchIcon}</button>
@@ -316,7 +322,7 @@
       const isCaptain = player.n === (S.captain && S.captain.n);
       const label = isCaptain ? `الكابتن ${esc(player.n)}` : `تبديل ${esc(player.n)} في مركز ${POS_NAME[role]}`;
       return `<button class="pitch-player squad-slot has-player-card ${S.choiceSelectedIndex === index ? "selected" : ""}" data-choice-edit="${index}" data-choice-role="${role}" data-role="${role || ""}" type="button" aria-label="${label}">
-                ${cardHTML(player, "squad-player-card")}
+                ${cardHTML(player, "squad-player-card", "", role)}
                 ${role ? `<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span>` : ""}
               </button>`;
     }
@@ -615,7 +621,7 @@
           const role = S.roles[index];
           const player = S.starters[index];
           return player
-            ? `<div class="pitch-player squad-slot has-player-card" data-role="${role || ""}">${cardHTML(player, "squad-player-card")}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
+            ? `<div class="pitch-player squad-slot has-player-card" data-role="${role || ""}">${cardHTML(player, "squad-player-card", "", role)}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
             : `<div class="pitch-player squad-slot empty" data-role="${role || ""}">${emptySlotCardHTML(role)}</div>`;
         }).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;

@@ -1,9 +1,9 @@
 /* ================= AI OPPONENT ================= */
     function aiPlayerPool(role, used) {
-      const exact = P.filter(player => playsRole(player, role) && !used.has(player.n));
+      const exact = P.filter(player => playsRole(player, role) && !personUsed(used, player));
       const available = exact.length
         ? exact
-        : P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !used.has(player.n));
+        : P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !personUsed(used, player));
       const strong = shuffle(available.filter(player => player.r >= 88));
       const medium = shuffle(available.filter(player => player.r >= 75 && player.r < 88));
       const weak = shuffle(available.filter(player => player.r < 75));
@@ -25,7 +25,7 @@
         const x = c[i] || c[0];
         sws.push(i && c[0] ? c[0].n : null);
         pools.push(c.map(z => z.n));
-        used.add(x.n);
+        personMark(used, x);
         names.push(x.n);
         sum += x.r;
       });
@@ -40,8 +40,8 @@
       const roles = formationRoleSlots(formation.id);
       const used = new Set();
       const names = roles.map(role => {
-        const exact = P.filter(player => playsRole(player, role) && !used.has(player.n));
-        const available = exact.length ? exact : P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !used.has(player.n));
+        const exact = P.filter(player => playsRole(player, role) && !personUsed(used, player));
+        const available = exact.length ? exact : P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !personUsed(used, player));
         const inRange = available.filter(player => player.r >= difficulty.min && player.r <= difficulty.max);
         const candidates = inRange.length
           ? inRange
@@ -49,7 +49,7 @@
             Math.abs(a.r - difficulty.target) - Math.abs(b.r - difficulty.target)).slice(0, 10);
         if (!candidates.length) throw new Error(`No computer players available for position ${role}.`);
         const player = candidates[Math.floor(Math.random() * candidates.length)];
-        used.add(player.n);
+        personMark(used, player);
         return player.n;
       });
       const players = names.map(name => P.find(player => player.n === name));

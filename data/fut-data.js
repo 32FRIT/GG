@@ -3,153 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Diego Armando Maradona",
-      "p": "M",
-      "nat": "Argentina",
-      "club": "ICON",
-      "era": "L",
-      "r": 95,
-      "price": 12000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 190042,
-      "id": 190042,
-      "role": "CAM",
-      "alt": [
-        "RW",
-        "ST"
-      ]
-    },
-    {
-      "n": "Pelé",
-      "p": "M",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 95,
-      "price": 11000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 237067,
-      "id": 237067,
-      "role": "CAM"
-    },
-    {
-      "n": "Ronaldo",
-      "p": "F",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 94,
-      "price": 9000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 37576,
-      "id": 37576,
-      "role": "ST"
-    },
-    {
-      "n": "Zinedine Zidane",
-      "p": "M",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 94,
-      "price": 8500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 1397,
-      "id": 1397,
-      "role": "CAM"
-    },
-    {
-      "n": "Franz Beckenbauer",
-      "p": "D",
-      "nat": "Germany",
-      "club": "ICON",
-      "era": "L",
-      "r": 93,
-      "price": 5500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 168473,
-      "id": 168473,
-      "role": "CB"
-    },
-    {
-      "n": "Garrincha",
-      "p": "F",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 93,
-      "price": 5000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 247553,
-      "id": 247553,
-      "role": "RW"
-    },
-    {
-      "n": "Johan Cruyff",
-      "p": "M",
-      "nat": "Netherlands",
-      "club": "ICON",
-      "era": "L",
-      "r": 93,
-      "price": 7000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 190045,
-      "id": 190045,
-      "role": "CAM"
-    },
-    {
-      "n": "Paolo Maldini",
-      "p": "D",
-      "nat": "Italy",
-      "club": "ICON",
-      "era": "L",
-      "r": 93,
-      "price": 6500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 238439,
-      "id": 238439,
-      "role": "CB",
-      "alt": [
-        "LB"
-      ]
-    },
-    {
-      "n": "Ronaldinho",
-      "p": "F",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 93,
-      "price": 7500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 28130,
-      "id": 28130,
-      "role": "LW",
-      "alt": [
-        "LM",
-        "CAM",
-        "ST"
-      ]
-    },
-    {
       "n": "Bobby Charlton",
       "p": "M",
       "nat": "England",
@@ -298,21 +151,6 @@ var FUT_DATA = {
       "eaId": 166906,
       "id": 166906,
       "role": "CB"
-    },
-    {
-      "n": "Kylian Mbappé",
-      "p": "F",
-      "nat": "France",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 92,
-      "price": 1200000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 231747,
-      "id": 231747,
-      "role": "ST"
     },
     {
       "n": "Marco van Basten",
@@ -1166,26 +1004,6 @@ var FUT_DATA = {
       "eaId": 1615,
       "id": 1615,
       "role": "RB"
-    },
-    {
-      "n": "Lionel Messi",
-      "p": "F",
-      "nat": "Argentina",
-      "club": "Inter Miami CF",
-      "era": "2020s",
-      "r": 98,
-      "price": 1550000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 158023,
-      "id": 158023,
-      "role": "ST",
-      "alt": [
-        "RM",
-        "CAM",
-        "RW"
-      ]
     },
     {
       "n": "Lúcio",
@@ -3343,24 +3161,7 @@ var FUT_DATA = {
       "id": 243014,
       "role": "RW"
     },
-    {
-      "n": "Cristiano Ronaldo",
-      "p": "F",
-      "nat": "Portugal",
-      "club": "Al Nassr",
-      "era": "2020s",
-      "r": 96,
-      "price": 1200000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 20801,
-      "id": 20801,
-      "role": "ST",
-      "alt": [
-        "LW"
-      ]
-    },
+
     {
       "n": "Dani Olmo",
       "p": "M",
@@ -5980,26 +5781,7 @@ var FUT_DATA = {
       "id": 223885,
       "role": "GK"
     },
-    {
-      "n": "Neymar",
-      "p": "F",
-      "nat": "Brazil",
-      "club": "Santos",
-      "era": "2020s",
-      "r": 91,
-      "price": 1200000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 900001,
-      "id": 900001,
-      "role": "LW",
-      "alt": [
-        "CAM",
-        "ST",
-        "LM"
-      ]
-    }
+
   ],
   "coaches": [
     {

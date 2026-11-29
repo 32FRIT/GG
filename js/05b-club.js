@@ -84,7 +84,7 @@
           if (found) { remaining.delete(found.n); starters[i] = found.n; }
         });
       });
-      starterGroups.forEach((group, i) => { if (starters[i] === null) starters[i] = takePlayer(group); });
+      /* مفيش تعبئة بالخط: اللاعب مايتحطش غير في مركزه أو مركز بديل ليه */
       const bench = Array(BENCH_SLOT_POSITIONS.length).fill(null);
 
       BENCH_SLOT_POSITIONS.forEach((position, index) => {
@@ -113,6 +113,14 @@
 
       const previous = snapshotClubProgress();
       const lineup = arrangeClubForFormation(club, formationId);
+      const ownedCount = [...club.starters, ...club.bench].filter(Boolean).length;
+      const placedCount = [...lineup.starters, ...lineup.bench].filter(Boolean).length;
+      if (placedCount < ownedCount) {
+        const placedNames = new Set([...lineup.starters, ...lineup.bench].filter(Boolean));
+        const left = [...club.starters, ...club.bench].filter(name => name && !placedNames.has(name)).map(name => findPlayer(name)).filter(Boolean);
+        const need = left.map(player => `${player.n} (${POS_SHORT[player.role] || player.role})`).join("، ");
+        return toast(`التشكيلة دي مش مناسبة للاعبينك: ${need} ملهمش مركز فيها. اللاعب بيلعب بس في مركزه أو مراكزه البديلة`);
+      }
       club.formation = formationId;
       club.starters = lineup.starters;
       club.bench = lineup.bench;
@@ -136,6 +144,14 @@
       delete club.assetCosts.formations[oldFreeFormation];
       club.assetCosts.formations[formationId] = 0;
       const lineup = arrangeClubForFormation(club, formationId);
+      const ownedCount = [...club.starters, ...club.bench].filter(Boolean).length;
+      const placedCount = [...lineup.starters, ...lineup.bench].filter(Boolean).length;
+      if (placedCount < ownedCount) {
+        const placedNames = new Set([...lineup.starters, ...lineup.bench].filter(Boolean));
+        const left = [...club.starters, ...club.bench].filter(name => name && !placedNames.has(name)).map(name => findPlayer(name)).filter(Boolean);
+        const need = left.map(player => `${player.n} (${POS_SHORT[player.role] || player.role})`).join("، ");
+        return toast(`التشكيلة دي مش مناسبة للاعبينك: ${need} ملهمش مركز فيها. اللاعب بيلعب بس في مركزه أو مراكزه البديلة`);
+      }
       club.formation = formationId;
       club.starters = lineup.starters;
       club.bench = lineup.bench;
@@ -221,12 +237,15 @@
           const player = name && findPlayer(name);
           const selected = selectedSquadSlot && selectedSquadSlot.area === "starter" && selectedSquadSlot.index === index;
           const role = roles[index];
-          const warn = player && role && !playsRole(player, role);
+          const roleState = player && role ? slotRoleState(player, role) : "";
+          const warn = roleState === "group" || roleState === "out";
+          const effective = player && role ? slotEffectiveRating(player, role, slots[index]) : null;
+          const showEffective = effective !== null && effective !== player.r;
           return `<button class="pitch-player squad-slot ${player ? "has-player-card" : "empty"} ${selected ? "selected" : ""}"
             data-squad-slot="starter" data-index="${index}" data-position="${position}" data-role="${role || ""}" aria-pressed="${!!selected}"
             aria-label="${player ? `اختيار ${esc(player.n)}` : `إضافة ${POS_NAME[role]}`}">
-            ${player ? cardHTML(player, "squad-player-card") : emptySlotCardHTML(role)}
-            ${player && role ? `<span class="match-role-tag${warn ? " warn" : ""}" dir="ltr" aria-hidden="true"><i>${POS_SHORT[role] || role}</i><b>${warn ? "!" : "◆"}</b></span>` : ""}
+            ${player ? cardHTML(player, "squad-player-card", "", role) : emptySlotCardHTML(role)}
+            ${player && role ? `<span class="match-role-tag${warn ? " warn" : ""}${roleState === "alt" ? " alt" : ""}" dir="ltr" aria-hidden="true"${showEffective ? ` title="مركز بديل · تقييمه ${effective} بدل ${player.r}"` : ""}><i>${POS_SHORT[role] || role}</i><b>${warn ? "!" : "◆"}</b>${showEffective ? `<em>${effective}</em>` : ""}</span>` : ""}
           </button>`;
         }).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
@@ -282,9 +301,14 @@
       }
       const sourceName = squadSlotPlayer(source);
       const targetName = squadSlotPlayer(target);
-      if (!sourceName || !canPlayerUseSlot(sourceName, target) ||
-        (targetName && !canPlayerUseSlot(targetName, source))) {
-        toast("المركز غير مناسب للاعب");
+      if (!sourceName || !canPlayerUseSlot(sourceName, target)) {
+        const targetRole = squadSlotRole(target) || squadSlotPosition(target);
+        toast(`${sourceName || "اللاعب"} مش ينفع يلعب في مركز ${POS_NAME[targetRole] || "ده"}`);
+        return;
+      }
+      if (targetName && !canPlayerUseSlot(targetName, source)) {
+        const sourceRole = squadSlotRole(source) || squadSlotPosition(source);
+        toast(`${targetName} مش ينفع يلعب في مركز ${POS_NAME[sourceRole] || "ده"} — انقله للاحتياطي الأول`);
         return;
       }
 
@@ -427,15 +451,17 @@
       const destination = slot.area === "starter" ? "الاحتياطي" : "التشكيلة الأساسية";
       const hasTarget = !!firstEmptySquadSlot(slot.area === "starter" ? "bench" : "starter", playerName);
       const selectedGroup = squadSlotPosition(slot) || player.p;
+      const selectedRole = squadSlotRole(slot);
       const selectedPlace = slot.area === "starter" ? "أساسي" : "احتياطي";
+      const effectiveRating = selectedRole ? slotEffectiveRating(player, selectedRole, selectedGroup) : null;
       const saleValue = guestProgress.club.confirmed ? cardSalePrice(player) : null;
       return `<section class="squad-action-panel" aria-label="إجراءات اللاعب المحدد">
         <div class="squad-player-summary">
-          <div class="squad-selected-art">${cardHTML(player, "squad-selected-card")}</div>
+          <div class="squad-selected-art">${cardHTML(player, "squad-selected-card", "", selectedRole)}</div>
           <div class="squad-selection-copy">
-            <small>${selectedPlace} · ${POS_NAME[selectedGroup] || selectedGroup}</small>
+            <small>${selectedPlace} · ${POS_NAME[selectedRole] || POS_NAME[selectedGroup] || selectedGroup}</small>
             <strong>${esc(playerName)}</strong>
-            <span>OVR ${player.r}</span>
+            <span>OVR ${player.r}${effectiveRating !== null && effectiveRating !== player.r ? ` · ${POS_SHORT[selectedRole] || selectedRole} ${effectiveRating}` : ""}</span>
           </div>
         </div>
         <p class="squad-selection-hint">اضغط على لاعب آخر للتبديل</p>
@@ -608,7 +634,6 @@
       const roles = formationRoleSlots(formationId);
       let index = roles.findIndex((role, i) => role === player.role && occupied[i] === null);
       if (index === -1) index = roles.findIndex((role, i) => playsRole(player, role) && occupied[i] === null);
-      if (index === -1) index = emptyGroupIndex(player, formationSlots(formationId), occupied);
       return index;
     }
 
