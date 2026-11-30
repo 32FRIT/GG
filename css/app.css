@@ -3170,3 +3170,57 @@ html, body { overflow-x: clip }
 .squad-topline .gg-ti-chip { max-width: 100%; min-width: 0; justify-self: end }
 .squad-topline .gg-ti-chip-name { max-width: 100%; min-width: 0 }
 
+
+/* ===== home screen polish (Nov 30): one calm card style, clear order, no glow/gradient clutter ===== */
+#app .start-screen { gap: 12px }
+#app .start-screen > .start-head { order: 0 }
+#app .start-screen > .start-hero { order: 1 }
+#app .start-screen > .start-team-row,
+#app .start-screen > .start-team-summary { order: 2 }
+#app .start-screen > .start-play { order: 3 }
+#app .start-screen > .start-shortcuts { order: 4 }
+#app .start-screen > .daily-row { order: 5 }
+#app .start-screen > .asset-slot { order: 6 }
+#app .start-screen > .start-bottom { order: 7 }
+
+/* header */
+#app .start-screen .wallet-badge.brand-wallet { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px }
+#app .start-screen .start-head-icons { gap: 8px }
+#app .start-screen .start-icon-btn { width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card); box-shadow: none; font-size: 18px }
+
+/* hero */
+#app .start-screen .start-hero { border: 0; border-radius: 22px; box-shadow: none; padding: 22px 16px 28px }
+#app .start-screen .start-title { margin: 0 }
+
+/* team card: one card, two halves */
+#app .start-screen .start-team-row { gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden }
+#app .start-screen .start-team-row .start-club-store { border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent }
+#app .start-screen .start-team-row .start-team-summary { border: 0; border-radius: 0; background: transparent; min-height: 64px }
+#app .start-screen > .start-team-summary { border: 1px solid var(--line); border-radius: 16px; background: var(--card) }
+#app .start-screen .start-summary-title b { font-size: 14px }
+
+/* main button */
+#app .start-screen .start-play { border: 0; border-radius: 16px; min-height: 58px; box-shadow: none; background: linear-gradient(100deg, #2ee08a, #19a966) }
+
+/* market + packs: same style, no tints */
+#app .start-screen .start-shortcuts { gap: 10px }
+#app .start-screen .start-shortcut,
+#app .start-screen .start-shortcut:first-child,
+#app .start-screen .start-shortcut:last-child { min-height: 52px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: none; font-size: 14px }
+#app .start-screen .start-shortcut.gift-glow { border-color: rgba(245,197,66,.7) }
+
+/* weekly challenge: slim row */
+#app .start-screen .daily-row { margin: 0 }
+#app .start-screen .daily-btn { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: none }
+#app .start-screen .daily-btn b { font-size: 13.5px }
+#app .start-screen .daily-btn small { font-size: 12px; color: var(--gold) }
+#app .start-screen .daily-btn.ready { border-color: rgba(245,196,81,.55); box-shadow: none }
+
+/* assets card */
+#app .start-screen .asset-card { border-radius: 14px; padding: 10px 12px }
+
+/* footer links: evenly spaced with dividers, reset is muted red */
+#app .start-screen .start-bottom { justify-content: stretch; gap: 0; padding: 0; border-top: 1px solid var(--line); margin-top: 2px }
+#app .start-screen .start-bottom button { flex: 1; padding: 12px 4px; font-size: 12.5px; text-align: center }
+#app .start-screen .start-bottom button + button { border-inline-start: 1px solid var(--line) }
+#app .start-screen .start-bottom #reset-game-data { color: rgba(255,130,130,.8) }

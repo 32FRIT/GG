@@ -68,23 +68,23 @@
       _origPush(screenDraftModes);
       app.innerHTML = `
   <main class="play-menu">
-    <header class="hdr"><div class="l"><span class="pos">دريفت الكروت</span><span class="cnt">اختار نوع الدريفت وطريقة المنافسة</span></div><button class="btn g sm" id="bk">رجوع</button></header>
+    <header class="hdr"><div class="l"><span class="pos">دريفت الكروت</span></div><button class="btn g sm" id="bk">رجوع</button></header>
     <section class="draft-menu" aria-label="نوع الدريفت">
-      <header class="draft-menu-head"><span class="play-mode-icon">🃏</span><span><b>نوع الدريفت</b><small>اختار شكل الكروت وطريقة الاختيار</small></span></header>
+      <header class="draft-menu-head"><span class="play-mode-icon">🃏</span><span><b>نوع الدريفت</b></span></header>
       <div class="draft-submodes">
         <button class="draft-submode ${draftMode === "hidden" ? "active" : ""}" data-draft-mode="hidden" aria-pressed="${draftMode === "hidden"}"><span>🎴</span><b>كروت مخفية</b></button>
         <button class="draft-submode ${draftMode === "choice" ? "active" : ""}" data-draft-mode="choice" aria-pressed="${draftMode === "choice"}"><span>⚽</span><b>اختار لاعب</b></button>
       </div>
     </section>
     <section class="draft-menu" aria-label="إعدادات الدريفت">
-      <header class="draft-menu-head"><span class="play-mode-icon">⏱️</span><span><b>${draftMode === "choice" ? "وقت تجهيز التشكيلة" : "وقت كل اختيار"}</b><small>${draftMode === "choice" ? "الوقت يبدأ عند دخول الدريفت" : "تقدر تغيّره قبل كل جولة"}</small></span></header>
+      <header class="draft-menu-head"><span class="play-mode-icon">⏱️</span><span><b>${draftMode === "choice" ? "وقت تجهيز التشكيلة" : "وقت كل اختيار"}</b></span></header>
       ${draftMode === "choice"
         ? `<div class="timer-options">${[3,5,10].map(minutes => `<button class="btn ${minutes === choiceMatchMinutes ? "" : "g"} sm" data-choice-time="${minutes}" aria-pressed="${minutes === choiceMatchMinutes}">${minutes} دقائق</button>`).join("")}</div>`
         : `<div class="timer-options">${[15,30,45].map(s => `<button class="btn ${s === TM ? "" : "g"} sm" data-t="${s}" aria-pressed="${s === TM}">${s} ثانية</button>`).join("")}</div>`}
     </section>
-    <button class="play-club-card" id="mAi"><span class="play-mode-icon">🤖</span><span class="play-mode-copy"><b>ضد الكمبيوتر</b><small>ابدأ دريفت فردي</small></span><span class="play-mode-arrow">‹</span></button>
-    <button class="play-club-card secondary" id="mRoom"><span class="play-mode-icon">👥</span><span class="play-mode-copy"><b>العب مع صاحبك</b><small>اعمل غرفة وابعتله الكود</small></span><span class="play-mode-arrow">‹</span></button>
-    <button class="play-club-card secondary" id="mOn"><span class="play-mode-icon">🌐</span><span class="play-mode-copy"><b>أونلاين</b><small>قابل لاعب عشوائي</small></span><span class="play-mode-arrow">‹</span></button>
+    <button class="play-club-card" id="mAi"><span class="play-mode-icon">🤖</span><span class="play-mode-copy"><b>ضد الكمبيوتر</b></span><span class="play-mode-arrow">‹</span></button>
+    <button class="play-club-card secondary" id="mRoom"><span class="play-mode-icon">👥</span><span class="play-mode-copy"><b>العب مع صاحبك</b></span><span class="play-mode-arrow">‹</span></button>
+    <button class="play-club-card secondary" id="mOn"><span class="play-mode-icon">🌐</span><span class="play-mode-copy"><b>أونلاين</b></span><span class="play-mode-arrow">‹</span></button>
   </main>`;
       $("bk").onclick = screenModes;
       app.querySelectorAll("[data-draft-mode]").forEach(b => b.onclick = () => {
@@ -107,20 +107,19 @@
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">مباريات تشكيلتي</span><span class="cnt" dir="ltr">${guestProgress.club ? formationById(guestProgress.club.formation).id : "—"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">لازم تكمل 11 لاعبًا أساسيًا، و4 بدلاء للمراكز، وتختار مدربًا قبل اللعب. الاحتياطي المرن اختياري.</p>
   <button class="mode primary" id="clubCpu">
     <div class="ic">🤖</div>
-    <div class="tx"><b>ضد الكمبيوتر</b><small>اختار مستوى المنافس</small></div>
+    <div class="tx"><b>ضد الكمبيوتر</b></div>
     <div class="arw">‹</div>
   </button>
   <button class="mode" id="clubFriend">
     <div class="ic">👥</div>
-    <div class="tx"><b>العب مع صاحبك</b><small>اعمل غرفة أو ادخل بكود</small></div>
+    <div class="tx"><b>العب مع صاحبك</b></div>
     <div class="arw">‹</div>
   </button>
   <button class="mode" id="clubOnline">
     <div class="ic">🌐</div>
-    <div class="tx"><b>العب أونلاين</b><small>قابل لاعبًا عشوائيًا بتشكيلته</small></div>
+    <div class="tx"><b>العب أونلاين</b></div>
     <div class="arw">‹</div>
   </button>`;
       $("bk").onclick = screenModes;
@@ -135,9 +134,8 @@
     function screenClubDifficulties() {
       _origPush(screenClubDifficulties);
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">مستوى الكمبيوتر</span><span class="cnt">العب بتشكيلتك</span></div>
+  <div class="hdr"><div class="l"><span class="pos">مستوى الكمبيوتر</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">الكمبيوتر هيكوّن 11 لاعبًا وتشكيلة ومدربًا حسب المستوى.</p>
   <div class="formation-grid">
     ${COMPUTER_DIFFICULTIES.map(level => `<button class="formation-option" data-club-level="${level.id}">
       <b>${level.name}</b><small>تقييم لاعبين ${level.min}–${level.max}</small>
@@ -242,7 +240,7 @@
     function screenFormations(onContinue) {
       _origPush(() => screenFormations(onContinue), "formations");
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">اختار خطة فريقك</span><span class="cnt">الخطة هتحدد مراكز الكروت</span></div>
+  <div class="hdr"><div class="l"><span class="pos">اختار خطة فريقك</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="formation-grid">
     ${FORMATIONS.map(f => `<button class="formation-option ${f.id === selectedFormation ? "active" : ""}" data-formation="${f.id}" aria-pressed="${f.id === selectedFormation}">
@@ -273,11 +271,11 @@
       const isClubMatch = gameType === "club";
       const returnScreen = isClubMatch ? screenClubModes : screenModes;
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">${isClubMatch ? "مباراة تشكيلتي مع صاحبك" : "غرفة مع صاحبك"}</span><span class="cnt">كود من ${ROOM_CODE_LENGTH} حروف</span></div>
+  <div class="hdr"><div class="l"><span class="pos">${isClubMatch ? "مباراة تشكيلتي مع صاحبك" : "غرفة مع صاحبك"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <button class="mode primary" id="mk">
     <div class="ic">➕</div>
-    <div class="tx"><b>اعمل غرفة جديدة</b><small>هيطلعلك كود تبعته لصاحبك</small></div>
+    <div class="tx"><b>اعمل غرفة جديدة</b></div>
     <div class="arw">‹</div>
   </button>
   <div class="sec-title">أو ادخل بكود</div>

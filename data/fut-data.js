@@ -3,81 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Carlos Alberto",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 167135,
-      "id": 167135,
-      "role": "RB"
-    },
-    {
-      "n": "Erling Haaland",
-      "p": "F",
-      "nat": "Norway",
-      "club": "Manchester City",
-      "era": "2020s",
-      "r": 91,
-      "price": 950000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 239085,
-      "id": 239085,
-      "role": "ST"
-    },
-    {
-      "n": "Eusébio",
-      "p": "F",
-      "nat": "Portugal",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 242519,
-      "id": 242519,
-      "role": "ST"
-    },
-    {
-      "n": "Franco Baresi",
-      "p": "D",
-      "nat": "Italy",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2600000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 166906,
-      "id": 166906,
-      "role": "CB"
-    },
-    {
-      "n": "Marco van Basten",
-      "p": "F",
-      "nat": "Netherlands",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2700000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 192181,
-      "id": 192181,
-      "role": "ST"
-    },
-    {
       "n": "Oliver Kahn",
       "p": "G",
       "nat": "Germany",
@@ -288,21 +213,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Jude Bellingham",
-      "p": "M",
-      "nat": "England",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 91,
-      "price": 700000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 252371,
-      "id": 252371,
-      "role": "CAM"
-    },
-    {
       "n": "Kaká",
       "p": "M",
       "nat": "Brazil",
@@ -346,24 +256,6 @@ var FUT_DATA = {
       "eaId": 247699,
       "id": 247699,
       "role": "ST"
-    },
-    {
-      "n": "Lamine Yamal",
-      "p": "F",
-      "nat": "Spain",
-      "club": "FC Barcelona",
-      "era": "2020s",
-      "r": 91,
-      "price": 650000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 277643,
-      "id": 277643,
-      "role": "RW",
-      "alt": [
-        "RM"
-      ]
     },
     {
       "n": "Lothar Matthäus",
@@ -2277,21 +2169,7 @@ var FUT_DATA = {
       "id": 236772,
       "role": "CAM"
     },
-    {
-      "n": "Enzo Fernández",
-      "p": "M",
-      "nat": "Argentina",
-      "club": "Manchester City",
-      "era": "2020s",
-      "r": 91,
-      "price": 500000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 50578738,
-      "id": 247090,
-      "role": "CM"
-    },
+
     {
       "n": "Fabián Ruiz",
       "p": "M",

@@ -235,7 +235,7 @@
         promptBox.setAttribute("data-asset-prompt", "");
         promptBox.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="asset-title">
       <div class="asset-dialog-title" id="asset-title">تحميل صور اللعبة</div>
-      <p class="note">حمّل صور اللعبة مرة واحدة (${ASSET_SIZE_LABEL}) عشان تفتح أسرع وتشتغل من غير نت. الأفضل تكون على واي فاي.<br>بعد كده بينزل بس اللي بيتغير في أي تحديث.</p>
+      <p class="note">حمّل صور اللعبة (${ASSET_SIZE_LABEL})</p>
       <div class="pick-actions">
         <button class="btn w" id="asset-yes" type="button">حمّل الآن (واي فاي يفضّل)</button>
         <button class="btn g w" id="asset-no" type="button">مش دلوقتي</button>
@@ -319,7 +319,6 @@
       <div class="asset-dialog-title">بنجهز صور اللعبة</div>
       <p class="asset-progress-text" id="asset-progress-text"></p>
       <div class="asset-track"><i id="asset-progress-bar"></i></div>
-      <p class="asset-hint">سيب الصفحة مفتوحة لحد 100%، أو كمّل التحميل في الخلفية وألعب عادي.</p>
       <div class="pick-actions"><button class="btn g w" id="asset-background" type="button">كمّل في الخلفية</button></div>
     </div>`;
         document.body.appendChild(overlay);

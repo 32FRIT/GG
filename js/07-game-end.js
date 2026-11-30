@@ -21,7 +21,6 @@
       <div class="rating-card opponent">
         <div class="label">تقييم الخصم</div>
         <div class="value">—</div>
-        <small>مستني بيانات فريقه</small>
       </div>
     </div>
     <div class="sec-title">المدربين</div>
@@ -35,7 +34,6 @@
         <div class="fcwrap"><div class="fc back" aria-hidden="true"><span>؟</span></div></div>
       </div>
     </div>
-    <p class="note">قوة اللاعبين ${baseAvg}، وتأثير المدرب ${coachMultiplier(S.coach).toFixed(3)}، فيصبح تقييم الفريق <b>${avg}</b>.</p>
     <div class="mt" style="display:flex;gap:10px">
       <button class="btn" id="again" style="flex:1" ${S.entry === "event" ? "disabled" : ""}>${S.entry === "event" ? `مباراة ${esc(eventTournamentRoundLabel)} جارية` : "إعادة المباراة"}</button>
       <button class="btn g" id="hm" style="flex:1">الرئيسية</button>
@@ -55,7 +53,6 @@
       overlay.className = "pick-overlay sale-overlay";
       overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="rematch-title">
         <div class="pick-dialog-title" id="rematch-title">إعادة المباراة</div>
-        <p>${online ? "اختاروا نفس الاختيار عشان تبدأ المباراة الجديدة عندكم" : "اختار طريقة اللعب من جديد"}</p>
         <div class="pick-actions">
           <button class="btn" type="button" data-rematch="same">بنفس التشكيلة</button>
           <button class="btn g" type="button" data-rematch="${isClub ? "edit" : "new"}">${isClub ? "تعديل التشكيلة" : "تشكيلة جديدة"}</button>

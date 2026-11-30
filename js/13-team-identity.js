@@ -175,22 +175,20 @@ function screenTeamIdentity(returnTo, options) {
     `<button type="button" class="btn g sm gg-ti-symbol ${symbol === draft.symbol ? "gg-ti-on" : ""}" data-ti-symbol="${symbol}">${symbol || "أول حرف"}</button>`).join("");
 
   app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">هوية فريقك</span><span class="cnt">اسم وشعار من تصميمك</span></div>
+  <div class="hdr"><div class="l"><span class="pos">هوية فريقك</span></div>
   <button class="btn g sm" id="ti-back">رجوع</button></div>
-  ${firstRun ? `<p class="note">قبل ما تختار تشكيلتك: سمّي فريقك وصمّم شعاره. الاسم والشعار بتوعك أنت، مش أندية حقيقية.</p>` : ""}
   <div class="gg-ti-preview" id="ti-preview"></div>
   <div class="gg-ti-field">
     <label class="gg-ti-label" for="ti-name">اسم الفريق</label>
     <input class="gg-ti-input" id="ti-name" type="text" maxlength="${TEAM_NAME_MAX}" dir="rtl"
-      placeholder="مثال: صقور الجونة" value="${esc(draft.name)}" autocomplete="off">
+      placeholder="Barcelona" value="${esc(draft.name)}" autocomplete="off">
   </div>
   <div class="gg-ti-field">
     <label class="gg-ti-label" for="ti-abbr">اختصار الفريق (${TEAM_ABBR_MAX} حروف)</label>
     <input class="gg-ti-input gg-ti-abbr" id="ti-abbr" type="text" maxlength="${TEAM_ABBR_MAX}" dir="ltr"
       placeholder="FCB" value="${esc(draft.abbr || (draft.name ? tiAbbrFromName(draft.name) : ""))}" autocomplete="off" autocapitalize="characters" spellcheck="false">
-    <small class="gg-ti-hint">بيظهر جنب النتيجة في المباراة، ومعاه شعارك.</small>
   </div>
-  <div class="gg-ti-field"><span class="gg-ti-label">فريم الشعار · ${TI_FRAMES.length} شكل</span><div class="gg-ti-frames" id="ti-frames">${frameRow}</div></div>
+  <div class="gg-ti-field"><span class="gg-ti-label">فريم الشعار</span><div class="gg-ti-frames" id="ti-frames">${frameRow}</div></div>
   <div class="gg-ti-field"><span class="gg-ti-label">شكل جوه الشعار</span><div class="gg-ti-row" id="ti-inners">${innerRow}</div></div>
   <div class="gg-ti-field"><span class="gg-ti-label">لون الفريم</span><div class="gg-ti-row">${swatchRow("framecolor", draft.frameColor)}</div></div>
   <div class="gg-ti-field"><span class="gg-ti-label">لون الخلفية جواه</span><div class="gg-ti-row">${swatchRow("bg", draft.bg)}</div></div>
@@ -219,7 +217,7 @@ function screenTeamIdentity(returnTo, options) {
     const identity = sanitizeTeamIdentity(draft);
     box.innerHTML = identity
       ? `${crestSVG(identity, 120)}<b class="gg-ti-preview-name">${esc(identity.name)}</b><span class="gg-ti-preview-abbr" dir="ltr">${esc(identity.abbr)}</span>`
-      : `<div class="gg-ti-preview-empty">${normalizeTeamName(draft.name) ? "الاسم لسه قصير" : "اكتب اسم فريقك وشوف الشعار هنا"}</div>`;
+      : (normalizeTeamName(draft.name) ? `<div class="gg-ti-preview-empty">الاسم لسه قصير</div>` : "");
   };
   preview();
 
@@ -360,10 +358,11 @@ resetGameData = function () {
   style.textContent = `
 .gg-ti-preview{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 4px}
 .gg-ti-preview-name{font-size:18px}
-.gg-ti-preview-empty{color:#9fb3a8;font-size:14px;padding:40px 0;text-align:center}
+.gg-ti-preview:empty{display:none}
+.gg-ti-preview-empty{color:#9fb3a8;font-size:14px;padding:12px 0;text-align:center}
+#app .note:empty{display:none}
 .gg-ti-preview-abbr{display:inline-block;direction:ltr;font:900 12px Cairo,sans-serif;letter-spacing:1px;color:#04130b;background:#2fbf71;border-radius:8px;padding:2px 8px}
 .gg-ti-input.gg-ti-abbr{text-align:center;letter-spacing:3px;font-weight:900;text-transform:uppercase}
-.gg-ti-hint{display:block;margin-top:6px;font-size:11.5px;color:#9fb3a8}
 .gg-ti-field{margin-top:14px}
 .gg-ti-label{display:block;font-size:13px;color:#9fb3a8;margin-bottom:6px}
 .gg-ti-input{width:100%;box-sizing:border-box;background:#0f3a26;border:1px solid #2fbf71;border-radius:12px;color:#fff;padding:10px 12px;font:600 16px Cairo,sans-serif}

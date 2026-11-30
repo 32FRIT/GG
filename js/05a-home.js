@@ -91,10 +91,10 @@
     </header>
     <section class="start-hero" aria-label="ابدأ رحلتك الكروية">
       <div class="start-pitch" aria-hidden="true"><span class="start-goal top"></span><span class="start-goal bottom"></span></div>
-      <h1 class="start-title">ابني فريق أحلامك</h1><p class="start-caption">اختار 11 لاعب ونافس صحابك</p>
+      <h1 class="start-title">ابني فريق أحلامك</h1>
     </section>
     <button class="start-team-summary" id="home-team-summary" aria-label="عرض ملخص تشكيلتي">
-      <span class="start-summary-title"><b>${homeClub ? "تشكيلتي" : "كوّن تشكيلتك"}</b><small>${homeClub ? homeCoach ? `مدرب ${esc(homeCoach.n)}` : "كمّل اختيار المدرب" : "اختار خطتك ولاعبيك"}</small></span>
+      <span class="start-summary-title"><b>${homeClub ? "تشكيلتي" : "كوّن تشكيلتك"}</b></span>
       <span class="start-summary-value"><b>${homeStarters.length}/11</b><small>لاعب</small></span>
       <span class="start-summary-value"><b dir="ltr">${homeClub ? esc(formationById(homeClub.formation).id) : "—"}</b><small>الخطة</small></span>
       <span class="start-summary-value start-summary-rating"><b>${homeRating}</b><small>التقييم</small></span>
@@ -136,7 +136,6 @@
         overlay.innerHTML = `<div class="pick-dialog welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
           <span class="welcome-kicker">أهلًا بك في GG FOOTBALL</span>
           <h2 id="welcome-title">ابدأ رحلتك في 3 خطوات</h2>
-          <p>كوّن فريقك واختار طريقة اللعب، ثم شوف النتيجة على الملعب.</p>
           <div class="welcome-steps">
             <div class="welcome-step"><span>1</span><b>كوّن تشكيلة من 11 لاعب</b></div>
             <div class="welcome-step"><span>2</span><b>اختار مباراة عادية أو دريفت كروت</b></div>
@@ -161,7 +160,6 @@
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">سجل مبارياتي</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <div class="sec-title">إحصائيات المباريات</div>
   <div class="rows">
     <div class="row"><span class="n">إجمالي المباريات</span><span class="v">${record.played}</span></div>
     <div class="row"><span class="n">فوز</span><span class="v">${record.wins}</span></div>

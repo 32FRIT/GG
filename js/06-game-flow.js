@@ -252,8 +252,7 @@
     function drawChoiceCoach() {
       S.phase = "choice-coach";
       S.coachPool = shuffle(COACHES).slice(0, 6);
-      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار المدرب</span><span class="cnt">الجولة الثانية · اختار واحد من 6</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
-        <p class="note">اختار المدرب المكشوف لفريقك.</p>
+      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار المدرب</span><span class="cnt">الجولة الثانية</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="grid pick-grid choice-grid">${S.coachPool.map((coach, index) => `<button class="fcwrap choice-card" data-choice-coach="${index}" aria-label="اختار مدرب ${esc(coach.n)}">${coachCardHTML(coach, "pick")}</button>`).join("")}</div>`;
       bindQuitButton();
       app.querySelectorAll("[data-choice-coach]").forEach(button => {
@@ -272,8 +271,7 @@
         player.r >= 90 &&
         availableRoles.some(role => choicePlayerFitsRole(player, role))
       )).slice(0, 6);
-      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار الكابتن</span><span class="cnt">الجولة الثالثة · اختار قائد قوي</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
-        <p class="note">الكابتن اختياري قوي من 90 فما فوق.</p>
+      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار الكابتن</span><span class="cnt">الجولة الثالثة</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="grid pick-grid choice-grid">${S.captainPool.map((player, index) => `<button class="fcwrap choice-card" data-choice-captain="${index}" aria-label="اختار كابتن ${esc(player.n)}">${cardHTML(player, "pick")}</button>`).join("")}</div>`;
       bindQuitButton();
       app.querySelectorAll("[data-choice-captain]").forEach(button => {
@@ -298,8 +296,7 @@
 
     function drawChoiceFormation() {
       S.phase = "choice-formation";
-      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار التشكيلة</span><span class="cnt">الجولة الأولى · اختار خطتك</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
-        <p class="note">اختار الخطة قبل توزيع اللاعبين على المراكز.</p>
+      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار التشكيلة</span><span class="cnt">الجولة الأولى</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="formation-grid">${FORMATIONS.map(formation => `<button class="formation-option ${formation.id === selectedFormation ? "active" : ""}" data-choice-formation="${formation.id}" aria-pressed="${formation.id === selectedFormation}">
           ${formationThumbHTML(formation)}<b>${formation.id}</b>
         </button>`).join("")}</div>`;
@@ -577,8 +574,7 @@
       S.choiceSlotIndex = slotIndex;
       S.pool = choicePool(6, role);
       S.pool = S.pool.filter(player => player.n !== S.captain.n).slice(0, 6);
-      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">${role} · ${POS_NAME[role] || role}</span><span class="cnt">اختيار اللاعب · الأساسيات ${S.team.length} من 11</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
-        <p class="note">اختار واحدًا من 6 كروت مكشوفة لهذا المركز.</p>
+      app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">${role} · ${POS_NAME[role] || role}</span><span class="cnt">الأساسيات ${S.team.length} من 11</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-player="${index}" aria-label="اختار ${esc(player.n)}">${cardHTML(player, "pick")}</button>`).join("")}</div>`;
       bindQuitButton();
       app.querySelectorAll("[data-choice-player]").forEach(button => {
@@ -674,8 +670,8 @@
         S.pool = choicePool(6, role);
       }
       app.innerHTML = `<div class="choice-draft-screen">
-        <div class="hdr"><div class="l"><span class="pos">${POS_NAME[position]}</span><span class="cnt">اختيار الاحتياطي · ${benchIndex + 1} من 4</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
-        <div class="choice-draft-top"><span>اختار لاعبًا احتياطيًا لـ <b>${POS_NAME[position]}</b></span><span dir="ltr">${role}</span></div>
+        <div class="hdr"><div class="l"><span class="pos">${POS_NAME[position]}</span><span class="cnt">الاحتياطي ${benchIndex + 1} من 4</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
+        <div class="choice-draft-top"><span dir="ltr">${role}</span></div>
         <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-bench="${index}" aria-label="اختار احتياطي ${esc(player.n)}">${cardHTML(player, "pick")}</button>`).join("")}</div>
         <button class="btn g w mt" id="bench-change-slot">تغيير المركز</button>
       </div>`;
@@ -754,7 +750,7 @@
        </div>
      </div>`;
       app.innerHTML = coachHeaderHTML() +
-        `<p class="note">اختار مدربك من ٤ كروت. تقييمه هيأثر على قوة فريقك.<br><b>${S.coachSwap ? "عندك تغيير واحد" : "التغيير خلص — اختيارك التالي إجباري"}</b></p>
+        `<p class="note"><b>${S.coachSwap ? "عندك تغيير واحد" : "التغيير خلص — اختيارك التالي إجباري"}</b></p>
      ${coachGrid}`;
       bindQuitButton();
       app.querySelectorAll("[data-coach]").forEach(button => button.onclick = () => {
@@ -790,7 +786,7 @@
     function drawPick() {
       S.phase = "pick";
       app.innerHTML = headerHTML() +
-        `<p class="note">كل الكروت مخفية — اختار كارت وجرّب حظك.<br><b>${S.sw > 0 ? "عندك تغيير واحد في المركز ده" : "خلص تغييرك في المركز ده"}</b></p>
+        `<p class="note"><b>${S.sw > 0 ? "عندك تغيير واحد في المركز ده" : "خلص تغييرك في المركز ده"}</b></p>
      <div class="grid pick-grid" style="margin-top:14px">
        ${S.pool.map((x, k) => backHTML(k, S.shown.has(x.n))).join("")}
      </div>`+ squadHTML();
@@ -813,7 +809,7 @@
       const hidden = S.pool.filter(y => !S.shown.has(y.n)).length;
       const canSwap = S.sw > 0 && hidden > 1;
       app.innerHTML = headerHTML() +
-        `<p class="note">الكارت اللي اخترته ظهر لك — ضمّه لفريقك أو غيّره.</p>
+        `
      <div class="pick-stage" style="margin-top:14px">
        <div class="grid pick-grid pick-stage-grid" aria-hidden="true">
          ${S.pool.map(() => `<div class="fc back"><span>GG</span></div>`).join("")}
@@ -855,7 +851,7 @@
     function revealAll(sel) {
       const x = S.pool[sel];
       app.innerHTML = headerHTML() +
-        `<p class="note">كروتك اتكشفت</p>
+        `
      <div class="grid pick-grid" style="margin-top:12px">
        ${S.pool.map((y, k) => {
           const isPick = y.n === x.n;

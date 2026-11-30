@@ -370,10 +370,10 @@
       _origPush(screenModes);
       app.innerHTML = `
   <main class="play-menu">
-    <header class="hdr"><div class="l"><span class="pos">اختار طريقة اللعب</span><span class="cnt">ابدأ مباراة بتشكيلتك أو كوّن فريق بالدريفت</span></div><button class="btn g sm" id="bk">رجوع</button></header>
-    <button class="play-club-card" id="mClub"><span class="play-mode-icon">🏟️</span><span class="play-mode-copy"><b>مباريات تشكيلتي</b><small>العب بفريقك ومدربك والبدلاء</small></span><span class="play-mode-arrow">‹</span></button>
-    <button class="play-club-card secondary" id="mDraft"><span class="play-mode-icon">🃏</span><span class="play-mode-copy"><b>دريفت الكروت</b><small>اكشف الكروت وكوّن فريقك جولة بجولة</small></span><span class="play-mode-arrow">‹</span></button>
-    <button class="play-club-card secondary" id="mEvents"><span class="play-mode-icon">🏆</span><span class="play-mode-copy"><b>الأحداث والبطولات</b><small>نافس الكمبيوتر في بطولة إقصائية واربح فرصة حزمة</small></span><span class="play-mode-arrow">‹</span></button>
+    <header class="hdr"><div class="l"><span class="pos">اختار طريقة اللعب</span></div><button class="btn g sm" id="bk">رجوع</button></header>
+    <button class="play-club-card" id="mClub"><span class="play-mode-icon">🏟️</span><span class="play-mode-copy"><b>مباريات تشكيلتي</b></span><span class="play-mode-arrow">‹</span></button>
+    <button class="play-club-card secondary" id="mDraft"><span class="play-mode-icon">🃏</span><span class="play-mode-copy"><b>دريفت الكروت</b></span><span class="play-mode-arrow">‹</span></button>
+    <button class="play-club-card secondary" id="mEvents"><span class="play-mode-icon">🏆</span><span class="play-mode-copy"><b>الأحداث والبطولات</b></span><span class="play-mode-arrow">‹</span></button>
   </main>`;
       $("bk").onclick = screenHome;
       $("mClub").onclick = screenClubModes;
@@ -502,7 +502,7 @@
       SP_GROUP_ORDER.forEach(g => { if (!state[g].claimed && !state[g].opened) { state[g].claimed = true; changed = true; } });
       if (changed && !saveGifts(state)) return;
       if (changed) ggBell("استلمت هدايا البداية 🎁 · افتحها من السوق، تاب الحزم");
-      if (changed) toast("استلمت هداياك 🎁 · افتحها من السوق، تاب الحزم");
+      if (changed) toast("استلمت هداياك 🎁");
       (typeof after === "function" ? after : screenHome)();
     }
 
@@ -597,7 +597,6 @@
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}</div>
           <div class="sp-tier-big ${tier.cls}">${tier.name}</div>
-          <p class="sp-note">افتحها من تبويب الحزم في السوق.</p>
           <button class="btn w" id="sp-ok">${btnLabel || "تمام"}</button>`;
         $("sp-ok").onclick = () => { el.remove(); done(); };
       }, 900);
@@ -682,7 +681,7 @@
         }
       } catch (_) { }
       if (!commitClubProgress(previous)) return false;
-      toast(`جهزتلك تشكيلة ${formation} · تقدر تغيرها مجانًا من "تشكيلتي" قبل التأكيد`);
+      toast(`جهزتلك تشكيلة ${formation}`);
       return true;
     }
 
@@ -743,7 +742,7 @@
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${opts.icon} ${opts.title}</div>
           <div class="sp-tier-big">${opts.big}</div>
-          <p class="sp-note">${opts.note}</p>
+          ${opts.note ? `<p class="sp-note">${opts.note}</p>` : ""}
           <button class="btn w" id="sp-ok">${opts.btn || "تمام"}</button>`;
         $("sp-ok").onclick = () => { el.remove(); if (typeof done === "function") done(); };
       }, 700);
@@ -809,7 +808,7 @@
       const sellPrice = cardSalePrice(player);
       overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. استبدل لاعبًا (القديم يتباع بـ 70٪ من سعره) أو بِع اللاعب الجديد.</p>
+        <p class="note">تشكيلتك ممتلئة. القديم يتباع بـ 70٪ من سعره.</p>
         <button class="btn w" id="pack-replace-open">استبدال لاعب من التشكيلة</button>
         <button class="btn g w mt-s" id="pack-sell-won">بيع ${esc(player.n)} · ${formatCoins(sellPrice)} 🪙</button>
       </div>`;
@@ -870,7 +869,6 @@
       let html = "";
       if (state && !SP_GROUP_ORDER.every(g => state[g].opened)) {
         html += `<div class="sp-sec"><div class="sec-title">🎁 هدايا البداية · 4 حزم مجانية</div>
-          <p class="sp-note">استلم الهدية واكشف فئتها من علامة 🎁 في الرئيسية، وارجع هنا افتحها: بتطلعلك لاعبين المركز على قد تشكيلة ${GIFT_FORMATION}: حارس · 4 دفاع · 3 وسط (CM) · RW-ST-LW.</p>
           <div class="sp-grid">${SP_GROUP_ORDER.map(g => {
             const s = state[g], cfg = SP_GROUPS[g], { empty } = giftSlotCounts(g);
             if (s.opened) return `<button class="sp-tile sp-done" disabled><span class="sp-ic">${cfg.icon}</span><b>${cfg.name}</b><small>اتفتحت ✓</small></button>`;
@@ -880,7 +878,7 @@
           }).join("")}</div></div>`;
       }
       html += `<div class="sp-sec"><div class="sec-title">⚡ حزمة خانة · ${formatCoins(SLOT_PACK_PRICE)} 🪙</div>
-        <p class="sp-note">لاعب واحد للمركز اللي تختاره، فئته بالحظ: ${oddsText(SLOT_PACK_ODDS)}.<br>${rangeText()}.<br>تقدر تفتحها حتى لو التشكيلة كاملة.</p>
+        <p class="sp-note">${oddsText(SLOT_PACK_ODDS)}.<br>${rangeText()}.</p>
         <div class="sp-grid">${SP_GROUP_ORDER.map(g => {
           const cfg = SP_GROUPS[g];
           const counts = club ? slotCounts(g) : null;
@@ -896,7 +894,6 @@
       ensureStyle();
       const club = guestProgress.club;
       return `<div class="sp-sec"><div class="sec-title">🃏 باكات التقييم</div>
-        <p class="sp-note">كل باك بيطلعلك لاعب عشوائي من أي مركز في مدى التقييم المكتوب. اللي معاك مش بيطلع تاني.</p>
         <div class="bag-list">${RATING_PACKS.map(pk => {
           const n = ratingPackPool(pk).length;
           const off = !club || guestProgress.coins < pk.price || !n;
@@ -1070,9 +1067,9 @@
         const s = weeklyState();
         const max = WEEKLY_TIERS[WEEKLY_TIERS.length - 1].pts;
         app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">تحدي الأسبوع</span><span class="cnt">بيتجدد كل سبت</span></div>
+  <div class="hdr"><div class="l"><span class="pos">تحدي الأسبوع</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">العب أي مباراة: فوز = 3 نقط، تعادل = 1، خسارة = 0. كل ما تجمع نقط تفتح جايزة.</p>
+  <p class="note">فوز 3 نقط · تعادل 1 · خسارة 0</p>
   <div class="wallet-badge"><b>${s.points}</b> نقطة · ${s.played} مباراة · ${s.wins} فوز</div>
   <div class="weekly-bar"><i style="width:${Math.min(100, Math.round(s.points / max * 100))}%"></i></div>
   <div class="rows">${WEEKLY_TIERS.map((t, i) => {
@@ -1298,19 +1295,17 @@
         const pending = state ? SlotPacks.SP_GROUP_ORDER.filter(g => !state[g].opened && !state[g].tier && !state[g].claimed) : [];
         const giftTiles = pending.map(g => {
           const cfg = SlotPacks.SP_GROUPS[g];
-          return `<button type="button" class="gg-gift-daily ready" data-gg-gift="${g}"><b>🎁 ${cfg.name}</b><small>استلام وكشف الفئة</small></button>`;
+          return `<button type="button" class="gg-gift-daily ready" data-gg-gift="${g}"><b>🎁 ${cfg.name}</b></button>`;
         }).join("");
         const tourneys = tourneyPending();
-        const tourneyTiles = tourneys.map(d => `<button type="button" class="gg-gift-daily ready" data-gg-tourney="${d.event}"><b>${d.icon} ${d.name}${d.count > 1 ? ` ×${d.count}` : ""}</b><small>فرصة فتح مجانية · اضغط للاستلام</small></button>`).join("");
+        const tourneyTiles = tourneys.map(d => `<button type="button" class="gg-gift-daily ready" data-gg-tourney="${d.event}"><b>${d.icon} ${d.name}${d.count > 1 ? ` ×${d.count}` : ""}</b></button>`).join("");
         const el = hubOverlay(`
           <div class="gg-hub-head"><span class="gg-hub-title">🎁 الهدايا</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
           ${dailyReady ? `<div class="sec-title">الهدية اليومية</div>
           <button type="button" class="gg-gift-daily ready" id="gg-gift-daily"><b>🎁 هدية اليوم</b><small>يوم ${daily.nextStreak} · +${formatCoins(daily.reward)} 🪙</small></button>` : ""}
           ${tourneys.length ? `<div class="sec-title" style="margin-top:12px">حزم البطولات · ${packOpeningLabel(tourneys.reduce((sum, d) => sum + d.count, 0))}</div>
-          <p class="gg-hub-note">أول فتحتين مجانيتين مع بداية اللعبة بيوصلوا هنا هدايا، وكل بطولة تكسبها بتضيف هدية كمان. استلم الهدية الأول، وبعدين افتح الحزمة من زرار «حزم» في الرئيسية.</p>
           <div class="gg-gift-grid">${tourneyTiles}</div>` : ""}
           ${pending.length ? `<div class="sec-title" style="margin-top:12px">هدايا البداية · ${pending.length} حزم مجانية</div>
-          <p class="gg-hub-note">استلم الهدية واكشف فئتها من هنا (منخفضة · متوسطة · عالية · أسطورية)، وبعدين روح تبويب الحزم في السوق وافتحها بنفسك.</p>
           <div class="gg-gift-grid">${giftTiles}</div>` : ""}
           ${dailyReady || pending.length || tourneys.length ? `<button type="button" class="btn w mt" id="gg-gift-claim-all">استلام الكل</button>` : ""}
           ${!dailyReady && !pending.length && !tourneys.length ? `<div class="gg-hub-empty">مفيش هدايا مستنيةك دلوقتي · تعالى بكرة 🎁</div>` : ""}
@@ -1330,7 +1325,7 @@
           if (def) SlotPacks.showDelivery({
             icon: def.icon, title: def.name,
             big: "فرصة فتح مجانية ✓",
-            note: "افتحها من شاشة الحزم في الرئيسية.", btn: "تمام"
+            btn: "تمام"
           }, () => openGifts());
           else openGifts();
         });
@@ -1353,7 +1348,7 @@
             window.GGDaily.claim(() => SlotPacks.showDelivery({
               icon: "🎁", title: "هدية اليوم",
               big: `يوم ${step.info.nextStreak} · +${formatCoins(step.info.reward)} 🪙`,
-              note: "اتضافت لرصيدك · تعالى بكرة لهدية جديدة.", btn
+              btn
             }, () => run(i + 1)));
           } else if (step.kind === "tourney") {
             const def = claimTourneyGift(step.event);
@@ -1361,7 +1356,7 @@
             SlotPacks.showDelivery({
               icon: def.icon, title: def.name,
               big: "فرصة فتح مجانية ✓",
-              note: "افتحها من شاشة الحزم في الرئيسية.", btn
+              btn
             }, () => run(i + 1));
           } else {
             SlotPacks.claimAndReveal(step.group, () => run(i + 1), btn);

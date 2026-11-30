@@ -8,10 +8,9 @@
     function screenClubFormations() {
       _origPush(screenClubFormations);
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">اختار تشكيلتك</span><span class="cnt">الخطة الأولى مجانية</span></div>
+  <div class="hdr"><div class="l"><span class="pos">اختار تشكيلتك</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
-  <p class="note">اختار تشكيلتك الأولى مجانًا. تقدر تشتري تشكيلات إضافية من السوق مقابل ${formatCoins(FORMATION_PRICE)} 🪙 لكل تشكيلة.</p>
   <div class="formation-grid mt">
     ${FORMATIONS.map(formation => `<button class="formation-option" data-club-formation="${formation.id}">
       ${formationThumbHTML(formation)}<b>${formation.id}</b>
@@ -174,9 +173,6 @@
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">تغيير التشكيلة</span><span class="cnt">${club.ownedFormations.length} تشكيلات</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">${draft
-          ? "اختار أي خطة مجانًا للتجهيز الأول. الخطط الإضافية تقدر تضيفها من السوق بسعرها الظاهر."
-          : "اضغط على أي خطة اشتريتها لتفعيلها. التبديل بين خططك المملوكة مجاني."}</p>
   <div class="formation-grid mt">
     ${visibleFormations.map(id => {
             const formation = formationById(id);
@@ -184,7 +180,7 @@
             const active = owned && id === club.formation;
             if (!owned && draft && freeFormationId) {
               return `<button class="formation-option" data-select-free-formation="${id}">
-            ${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b><small>اختيار مجاني</small>
+            ${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b>
           </button>`;
             }
             if (!owned) return "";
@@ -931,10 +927,9 @@
         .filter(entry => !storeFilter.roles.length || storeFilter.roles.some(role => playsRole(entry.player, role)));
       if (storeFilter.ratingSort) entries.sort((a, b2) => storeFilter.ratingSort === "asc" ? a.player.r - b2.player.r : b2.player.r - a.player.r);
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">اللاعبون</span><span class="cnt">أضافي النادي</span></div>
+  <div class="hdr"><div class="l"><span class="pos">اللاعبون</span><span class="cnt">${entries.length}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
-  <p class="note">كل اللاعبين اللي معاك ومش في الأساسي (${entries.length}). أي لاعب تكسبه والتشكيلة كاملة بيتحفظ هنا تلقائيًا. اضغط على أي كارت لعرض إجراءاته.</p>
   <div class="market-filter-wrap">
     <div class="market-actions">
       <button type="button" class="market-filter-toggle" id="store-filter-toggle" aria-expanded="${storeFilter.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية أضافي</span></button>
@@ -1072,7 +1067,7 @@
         <div class="swap-card-head">${swapThumbHTML(player)}
           <span class="swap-info"><span class="nm">${esc(player.n)}</span><span class="mt">${player.r} · ${esc(playerPosLabel(player))} · جاي من ${entry.place === "bench" ? "الاحتياطي" : "أضافي"}</span></span>
         </div>
-        <p class="note">مفيش خانة فاضية مناسبة. اختار لاعب يطلع من الأساسي أو الاحتياطي — وبعدها تقرر: بيعه بـ 70٪ أو حفظه في أضافي.</p>
+        <p class="note">مفيش خانة فاضية مناسبة. اختار لاعب يطلع.</p>
         ${candidates.length
           ? `<div class="rows">${candidates.map((slot, i) => `<button class="row swap-opt-row" data-store-swap-pick="${i}">${swapThumbHTML(slot.player)}<span class="swap-info"><span class="nm">${esc(slot.player.n)}</span><span class="mt">${slot.player.r} · ${esc(playerPosLabel(slot.player))}${cardSalePrice(slot.player) ? ` · بيع ${formatCoins(cardSalePrice(slot.player))} 🪙` : " · للأضافي"}</span></span><span class="swap-place ${slot.area}">${slot.area === "starter" ? "أساسي" : "احتياطي"}</span></button>`).join("")}</div>`
           : `<p class="note">مفيش لاعب في التشكيلة ينفع يستبدله في الخطة الحالية. جرّب تغيير الخطة من "تشكيلتي"، أو ابيع اللاعب.</p>`}
@@ -1088,7 +1083,6 @@
         if (!salePrice) return storeSwapPlayer(entry, slot, overlay, "store");
         overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">${esc(slot.player.n)} هيخرج مكانه ${esc(player.n)}</div>
-        <p class="note">بيعه واستلم 70٪ من سعره، أو احفظه في أضافي من غير فلوس.</p>
         <div class="pick-actions">
           <button class="btn" type="button" id="store-swap-sell">بيع · +${formatCoins(salePrice)} 🪙</button>
           <button class="btn g" type="button" id="store-swap-store">نقل للأضافي</button>
@@ -1279,7 +1273,6 @@
         <div class="swap-card-head">${swapThumbHTML(player)}
           <span class="swap-info"><span class="nm">${esc(playerName)}</span><span class="mt">${player.r} · ${esc(playerPosLabel(player))} · ${slot.area === "starter" ? "أساسي" : "احتياطي"}</span></span>
         </div>
-        <p class="note">من غير بيع: اللاعب الخارج بيروح مكان اللاعب الداخل أو أضافي.</p>
         ${options.length ? `<div class="rows">${options.map((o, i) => `<button class="row swap-opt-row" data-swap-opt="${i}">${swapThumbHTML(o.p)}<span class="swap-info"><span class="nm">${esc(o.p.n)}</span><span class="mt">${o.p.r} · ${esc(playerPosLabel(o.p))}</span></span><span class="swap-place ${o.from}">${label(o)}</span></button>`).join("")}</div>` : `<p class="note">مفيش لاعب مناسب في أضافي أو الاحتياطي لمكان ده.</p>`}
         <div class="pick-actions">
           <button class="btn g" type="button" id="swap-to-store">نقل ${esc(playerName)} للأضافي</button>
@@ -1465,7 +1458,7 @@
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">${target.area === "starter" ? "اختار من الاحتياطي وأضافي" : "اختار من أضافي"}</span><span class="cnt">${positionLabel}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">${candidates.length ? `عندك ${candidates.length} لاعب مناسب للمكان ده.` : "مفيش لاعب مناسب للمكان ده في الاحتياطي أو أضافي — تقدر تشتري من السوق."}</p>
+  ${candidates.length ? "" : `<p class="note">مفيش لاعب مناسب للمكان ده.</p>`}
   ${candidates.length ? `<div class="market-list player-grid">
     ${candidates.map((item, i) => `<div class="market-item player-market-card">
       ${cardHTML(item.player, "reserve-choice-card")}

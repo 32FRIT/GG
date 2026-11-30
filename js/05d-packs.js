@@ -30,7 +30,7 @@
       _origPush(screenEvents);
       app.innerHTML = `
   <main class="play-menu">
-    <header class="hdr"><div class="l"><span class="pos">الأحداث والبطولات</span><span class="cnt">بطولات إقصائية ضد الكمبيوتر · اربح فرص فتح</span></div><button class="btn g sm" id="bk">رجوع</button></header>
+    <header class="hdr"><div class="l"><span class="pos">الأحداث والبطولات</span></div><button class="btn g sm" id="bk">رجوع</button></header>
     ${Object.keys(EVENT_TOURNAMENTS).map(tournamentTileHTML).join("")}
   </main>`;
       $("bk").onclick = screenModes;
@@ -230,8 +230,8 @@
       processPendingPackPlayers();
       const packs = Object.values(window.GG_PACKS || {}).filter(validPack);
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span><span class="cnt">${freePackChances} فرصة فتح متاحة</span></div><button class="btn g sm" id="bk">رجوع</button></div>
-        <button class="star-keeper-pack-tile" id="open-star-keeper-pack"><span class="star-keeper-pack-tile-copy"><b>حزمة حارس نجم</b><small>11 حارسًا · ${freePackChances} فرصة فتح</small><small>3 حراس مميزون و8 حراس تقييمهم أقل من 83</small></span>${starKeeperCoverHTML()}</button>
-        ${packs.map(pack => `<button class="star-keeper-pack-tile" data-open-pack="${esc(pack.id)}"><span class="star-keeper-pack-tile-copy"><b>${esc(pack.name)}</b><small>${esc(pack.subtitle || `${pack.players.length} لاعب`)} · ${freePackChances} فرصة فتح</small></span>${packCoverHTML(pack)}</button>`).join("")}`;
+        <button class="star-keeper-pack-tile" id="open-star-keeper-pack"><span class="star-keeper-pack-tile-copy"><b>حزمة حارس نجم</b><small>${freePackChances} فرصة فتح</small></span>${starKeeperCoverHTML()}</button>
+        ${packs.map(pack => `<button class="star-keeper-pack-tile" data-open-pack="${esc(pack.id)}"><span class="star-keeper-pack-tile-copy"><b>${esc(pack.name)}</b><small>${freePackChances} فرصة فتح</small></span>${packCoverHTML(pack)}</button>`).join("")}`;
       $("bk").onclick = screenHome;
       $("open-star-keeper-pack").onclick = screenStarKeeperPackDetails;
       app.querySelectorAll("[data-open-pack]").forEach(button => button.onclick = () => screenPackDetails(button.dataset.openPack));
@@ -240,7 +240,7 @@
     function screenPacks() {
       _origPush(() => screenPacks(), "packs");
       if (!window.GG_PACKS) {
-        app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span><span class="cnt">بنجهز الحزم…</span></div><button class="btn g sm" id="bk">رجوع</button></div><p class="note">بنحمّل ملف الحزم…</p>`;
+        app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span></div><button class="btn g sm" id="bk">رجوع</button></div><p class="note">بنحمّل ملف الحزم…</p>`;
         $("bk").onclick = screenHome;
         loadPacks().then(renderPacksScreen).catch(error => {
           console.warn("Could not load packs.", error);
