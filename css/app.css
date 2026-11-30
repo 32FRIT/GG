@@ -3224,3 +3224,21 @@ html, body { overflow-x: clip }
 #app .start-screen .start-bottom button { flex: 1; padding: 12px 4px; font-size: 12.5px; text-align: center }
 #app .start-screen .start-bottom button + button { border-inline-start: 1px solid var(--line) }
 #app .start-screen .start-bottom #reset-game-data { color: rgba(255,130,130,.8) }
+
+/* ---------- GG PASS next to the start button ---------- */
+.start-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: stretch }
+.start-actions .start-play { width: 100%; min-height: 60px; font-size: 17px }
+.start-pass { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 60px; padding: 0 8px; border-radius: 15px; border: 1px solid rgba(245,196,81,.45); background: linear-gradient(100deg,#8a6524,#5a3d12); color: #ffe9a8; font-size: 15.5px; font-weight: 900; letter-spacing: .4px; cursor: pointer; box-shadow: 0 6px 18px rgba(90,60,16,.35); transition: transform .12s ease, box-shadow .2s ease }
+.start-pass:active { transform: scale(.975) }
+.start-pass b { font-weight: 900 }
+.start-pass.ready { border-color: rgba(255,214,120,.95); animation: gg-pass-glow 1.9s ease-in-out infinite }
+@keyframes gg-pass-glow {
+  0%,100% { box-shadow: 0 0 0 1px rgba(255,214,120,.55), 0 0 14px rgba(255,196,70,.35) }
+  50% { box-shadow: 0 0 0 2px rgba(255,226,150,.95), 0 0 26px rgba(255,196,70,.7) }
+}
+@media (max-width:360px) {
+  .start-actions .start-play { font-size: 15px }
+  .start-pass { font-size: 13.5px }
+}
+
+#app .start-screen > .start-actions { order: 3 }

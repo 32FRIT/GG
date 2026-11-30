@@ -169,7 +169,7 @@
       const roleFilters = MARKET_ROLE_FILTERS;
       const filterCount = marketContext.roles.length +
         (marketContext.ratingSort || marketContext.priceSort ? 1 : 0);
-      const categoryOptions = [["PLAYERS", "لاعبون"], ["COACH", "مدربون"], ["FORMATION", "تشكيلات"], ["PACKS", "🎁 حزم"], ["BAGS", "🃏 باكات"]];
+      const categoryOptions = [["PLAYERS", "لاعبون"], ["COACH", "مدربون"], ["FORMATION", "تشكيلات"], ["PACKS", "🎁 حزم"], ["BAGS", "🃏 باكات"], ["TOPUP", "⚡ شحن الكوينز"]];
       const pendingGifts = SlotPacks && typeof SlotPacks.pendingCount === "function" ? SlotPacks.pendingCount() : 0;
       if (!document.getElementById("gg-market-tabs-style")) {
         const tabStyle = document.createElement("style");
@@ -187,7 +187,7 @@
       const activeTab = position === "ALL" ? "PLAYERS" : position;
       /* زرار اللاعبين لوحده بالعرض في أول صف، والتلاتة التانيين تحته في شبكة 2×2.
          تاب الحزم بيتوهج وعليه عدد الهدايا المستلمة اللي لسه ماتفتحتش */
-      const marketTabs = `<div class="market-main-tabs" role="tablist">${categoryOptions.map(([value,label]) => `<button type="button" role="tab" aria-selected="${activeTab === value}" class="market-main-tab ${value === "PLAYERS" ? "is-main" : ""} ${activeTab === value ? "active" : ""} ${value === "PACKS" && pendingGifts ? "gift-glow" : ""}" data-market-category="${value}">${label}${value === "PACKS" && pendingGifts ? `<span class="gift-count-badge">${pendingGifts}</span>` : ""}</button>`).join("")}</div>`;
+      const marketTabs = `<div class="market-main-tabs" role="tablist">${categoryOptions.map(([value,label]) => `<button type="button" role="tab" aria-selected="${activeTab === value}" class="market-main-tab ${value === "PLAYERS" || value === "TOPUP" ? "is-main" : ""} ${activeTab === value ? "active" : ""} ${value === "PACKS" && pendingGifts ? "gift-glow" : ""}" data-market-category="${value}">${label}${value === "PACKS" && pendingGifts ? `<span class="gift-count-badge">${pendingGifts}</span>` : ""}</button>`).join("")}</div>`;
       const marketFilterControls = `<div class="market-filter-wrap"><div class="market-actions">
         ${isPacksMarket ? "" : `<button type="button" class="market-filter-toggle" id="market-filter-toggle" aria-expanded="${marketContext.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية السوق</span>${filterCount ? `<span class="market-filter-count">${filterCount}</span>` : ""}</button>`}${isPacksMarket ? "" : `<button type="button" class="market-search-toggle" id="market-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${marketContext.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>`}</div>${marketTabs}<div class="market-search-box" ${marketContext.searchOpen ? "" : "hidden"}><input class="market-search" id="market-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في السوق" autocomplete="off" value="${esc(marketContext.query)}"></div><div class="market-filter-panel" ${marketContext.filtersOpen ? "" : "hidden"}>
           <div class="market-filter-fields">
@@ -279,7 +279,7 @@
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
+  <div class="wallet-badge gg-wallet-topup" id="market-wallet" role="button" title="شحن الكوينز">🪙 <b>${formatCoins(guestProgress.coins)}</b><span class="gg-wallet-plus">+ شحن</span></div>
   ${marketFilterControls}
   <div class="market-list ${!isPacksMarket && !isFormationMarket ? "player-grid" : ""}" id="market-list">
     ${marketItems
@@ -289,6 +289,8 @@
   </div>`;
       $("bk").onclick = returnTo === "coaches" ? screenClubCoaches :
         returnTo === "team" ? screenMyTeam : screenHome;
+      const marketWallet = $("market-wallet");
+      if (marketWallet) marketWallet.onclick = () => { if (typeof window.screenTopup === "function") window.screenTopup(); };
       const marketSearch = $("market-search");
       const applyMarketSearch = () => {
         const query = marketSearch ? marketSearch.value.trim().toLocaleLowerCase() : "";
@@ -306,7 +308,10 @@
       applyMarketSearch();
       const toggle = $("market-filter-toggle"); if (toggle) toggle.onclick = () => { marketContext.filtersOpen = !marketContext.filtersOpen; screenMarket(); };
       const searchToggle = $("market-search-toggle"); if (searchToggle) searchToggle.onclick = () => { marketContext.searchOpen = !marketContext.searchOpen; screenMarket(); if (marketContext.searchOpen) $("market-search").focus(); };
-      app.querySelectorAll("[data-market-category]").forEach(button => button.onclick = () => { marketContext.position = button.dataset.marketCategory; marketContext.target = null; marketContext.roles = []; screenMarket(); });
+      app.querySelectorAll("[data-market-category]").forEach(button => button.onclick = () => {
+        if (button.dataset.marketCategory === "TOPUP") { if (typeof window.screenTopup === "function") window.screenTopup(); return; }
+        marketContext.position = button.dataset.marketCategory; marketContext.target = null; marketContext.roles = []; screenMarket();
+      });
       app.querySelectorAll("[data-market-role]").forEach(button => button.onclick = () => {
         const role = button.dataset.marketRole;
         marketContext.roles = marketContext.roles.includes(role) ? marketContext.roles.filter(value => value !== role) : [...marketContext.roles, role];
@@ -949,165 +954,6 @@
     return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS, SLOT_PACK_ODDS } };
     })();
 
-/* ================= هدية يومية + تحدي الأسبوع (محلي، من غير سيرفر) ================= */
-    /* كله متخزن على الجهاز. التاريخ بيتاخد من ساعة الموبايل، فمش محمي من تغيير الساعة.
-       الترتيب الحقيقي بين اللاعبين محتاج سيرفر. */
-    (function () {
-      const DAILY_KEY = "gg_daily_v1";
-      const WEEKLY_KEY = "gg_weekly_v1";
-      const DAILY_REWARDS = [20000, 30000, 40000, 50000, 60000, 80000, 250000];
-      const WEEKLY_TIERS = [{ pts: 6, coins: 50000 }, { pts: 15, coins: 150000 }, { pts: 30, coins: 400000 }];
-
-      const pad = n => String(n).padStart(2, "0");
-      const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-      const today = () => dayKey(new Date());
-      const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
-      /* بداية الأسبوع: السبت */
-      const weekKey = () => {
-        const d = new Date();
-        d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
-        return dayKey(d);
-      };
-      const readJSON = (key, fallback) => {
-        try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v && typeof v === "object" ? v : fallback; }
-        catch (_) { return fallback; }
-      };
-      const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
-
-      function dailyState() {
-        const s = readJSON(DAILY_KEY, { last: "", streak: 0 });
-        return { last: typeof s.last === "string" ? s.last : "", streak: Number.isSafeInteger(s.streak) && s.streak >= 0 ? s.streak : 0 };
-      }
-      function dailyInfo() {
-        const s = dailyState();
-        const canClaim = s.last !== today();
-        const nextStreak = canClaim ? (s.last === yesterday() ? (s.streak % 7) + 1 : 1) : s.streak;
-        return { canClaim, nextStreak, reward: DAILY_REWARDS[nextStreak - 1], state: s };
-      }
-      function claimDaily(after) {
-        const info = dailyInfo();
-        if (!info.canClaim) return toast("استلمت هدية النهاردة، تعالى بكرة");
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - info.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
-        const before = guestProgress.coins;
-        guestProgress.coins += info.reward;
-        if (!saveGuestProgress()) { guestProgress.coins = before; return; }
-        writeJSON(DAILY_KEY, { last: today(), streak: info.nextStreak });
-        toast(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
-        ggBell(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
-        (typeof after === "function" ? after : screenHome)();
-      }
-
-      function weeklyState() {
-        const wk = weekKey();
-        const s = readJSON(WEEKLY_KEY, null);
-        if (!s || s.week !== wk) {
-          return { week: wk, points: 0, played: 0, wins: 0, claimed: [], prevPoints: s && Number.isSafeInteger(s.points) ? s.points : 0 };
-        }
-        return {
-          week: wk,
-          points: Number.isSafeInteger(s.points) ? s.points : 0,
-          played: Number.isSafeInteger(s.played) ? s.played : 0,
-          wins: Number.isSafeInteger(s.wins) ? s.wins : 0,
-          claimed: Array.isArray(s.claimed) ? s.claimed.filter(Number.isSafeInteger) : [],
-          prevPoints: Number.isSafeInteger(s.prevPoints) ? s.prevPoints : 0
-        };
-      }
-      function claimWeekly(index) {
-        const s = weeklyState();
-        const tier = WEEKLY_TIERS[index];
-        if (!tier || s.points < tier.pts || s.claimed.includes(index)) return;
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - tier.coins) return toast("رصيدك وصل للحد الأقصى للكوينز");
-        const before = guestProgress.coins;
-        guestProgress.coins += tier.coins;
-        if (!saveGuestProgress()) { guestProgress.coins = before; return; }
-        s.claimed.push(index);
-        writeJSON(WEEKLY_KEY, s);
-        toast(`جائزة التحدي: +${formatCoins(tier.coins)} 🪙`);
-        ggBell(`جائزة تحدي الأسبوع: +${formatCoins(tier.coins)} 🪙`);
-        screenWeekly();
-      }
-
-      /* كل مباراة (عادية أو أونلاين) بتضيف نقط: فوز 3، تعادل 1، خسارة 0 */
-      const baseRecord = typeof recordGuestMatch === "function" ? recordGuestMatch : null;
-      if (baseRecord) {
-        recordGuestMatch = function (match, goalsFor, goalsAgainst) {
-          const result = baseRecord.apply(this, arguments);
-          try {
-            if (match && (match.mode === "ai" || match.mode === "online")) {
-              const s = weeklyState();
-              s.played += 1;
-              if (goalsFor > goalsAgainst) { s.wins += 1; s.points += 3; }
-              else if (goalsFor === goalsAgainst) s.points += 1;
-              writeJSON(WEEKLY_KEY, s);
-            }
-          } catch (error) { console.error("GG weekly:", error); }
-          return result;
-        };
-      }
-
-      function ensureStyle() {
-        if (document.getElementById("gg-daily-style")) return;
-        const st = document.createElement("style");
-        st.id = "gg-daily-style";
-        st.textContent = `
-.daily-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0}
-.daily-btn{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid rgba(255,200,60,.3);border-radius:14px;background:linear-gradient(140deg,rgba(60,48,12,.9),rgba(24,20,8,.95));color:var(--tx);font:inherit;text-align:right;cursor:pointer;min-width:0}
-.daily-btn b{font-size:12.5px;font-weight:900}
-.daily-btn small{font-size:10px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.daily-btn.ready{box-shadow:0 0 0 1px rgba(255,200,60,.6),0 0 14px rgba(255,200,60,.25)}
-.daily-btn:active{transform:scale(.98)}
-.weekly-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 10px}
-.weekly-bar i{display:block;height:100%;background:var(--ac)}
-`;
-        document.head.appendChild(st);
-      }
-
-      function screenWeekly() {
-        _origPush(screenWeekly);
-        const s = weeklyState();
-        const max = WEEKLY_TIERS[WEEKLY_TIERS.length - 1].pts;
-        app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">تحدي الأسبوع</span></div>
-  <button class="btn g sm" id="bk">رجوع</button></div>
-  <p class="note">فوز 3 نقط · تعادل 1 · خسارة 0</p>
-  <div class="wallet-badge"><b>${s.points}</b> نقطة · ${s.played} مباراة · ${s.wins} فوز</div>
-  <div class="weekly-bar"><i style="width:${Math.min(100, Math.round(s.points / max * 100))}%"></i></div>
-  <div class="rows">${WEEKLY_TIERS.map((t, i) => {
-          const done = s.claimed.includes(i), ready = !done && s.points >= t.pts;
-          return `<div class="row"><span class="n">${t.pts} نقطة · ${formatCoins(t.coins)} 🪙</span>
-      <button class="btn ${ready ? "" : "g"} sm" data-weekly-claim="${i}" ${ready ? "" : "disabled"}>${done ? "اتستلمت" : ready ? "استلم" : "مقفول"}</button></div>`;
-        }).join("")}</div>
-  ${s.prevPoints ? `<p class="note">نقط الأسبوع اللي فات: ${s.prevPoints}</p>` : ""}
-  <button class="btn w mt" id="weekly-play">العب مباراة</button>`;
-        $("bk").onclick = screenHome;
-        $("weekly-play").onclick = screenHome;
-        app.querySelectorAll("[data-weekly-claim]").forEach(b => b.onclick = () => claimWeekly(Number(b.dataset.weeklyClaim)));
-      }
-      window.screenWeekly = screenWeekly;
-      /* لنافذة الهدايا في الهيدر: الهدية اليومية بتتستلم من هناك */
-      window.GGDaily = { info: dailyInfo, claim: claimDaily };
-
-      const baseHome = typeof window.screenHome === "function" ? window.screenHome : null;
-      if (baseHome) {
-        window.screenHome = function screenHome() {
-          baseHome();
-          try {
-            const home = app.querySelector(".start-screen");
-            const anchor = home && (home.querySelector(".start-team-row") || home.querySelector("#home-team-summary"));
-            if (!anchor || home.querySelector(".daily-row")) return;
-            ensureStyle();
-            const w = weeklyState();
-            /* الهدية اليومية نقلت لنافذة الهدايا (علامة الهدية في الهيدر) */
-            const row = document.createElement("div");
-            row.className = "daily-row";
-            row.style.gridTemplateColumns = "1fr";
-            row.innerHTML = `<button type="button" class="daily-btn" id="home-weekly"><b>🏆 تحدي الأسبوع</b><small>${w.points} نقطة</small></button>`;
-            anchor.insertAdjacentElement("beforebegin", row);
-            $("home-weekly").onclick = screenWeekly;
-          } catch (error) { console.error("GG daily:", error); }
-        };
-      }
-    })();
 /* ================= الجرز + نافذة الهدايا (هيدر الشاشة الرئيسية) ================= */
     /* مكان عنوان "GG FOOTBALL" في الهيدر: جرز أخضر بعدد الإشعارات غير المقروءة، وجنبه
        علامة هدية خضرا بعدد الهدايا اللي مستنية إجراء. الإشعارات محلية على الجهاز (آخر 100). */

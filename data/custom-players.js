@@ -9,7 +9,6 @@ window.GG_CUSTOM_PLAYERS = [
       "ST"
     ],
     "nat": "Argentina",
-    "club": "Custom",
     "era": "C",
     "r": 98,
     "price": 1900000,
@@ -28,7 +27,6 @@ window.GG_CUSTOM_PLAYERS = [
       "ST"
     ],
     "nat": "Argentina",
-    "club": "Custom",
     "era": "L",
     "r": 95,
     "price": 6000000,
@@ -47,7 +45,6 @@ window.GG_CUSTOM_PLAYERS = [
       "ST"
     ],
     "nat": "Brazil",
-    "club": "Custom",
     "era": "L",
     "r": 95,
     "price": 6000000,
@@ -64,7 +61,6 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "ST",
     "alt": [],
     "nat": "Brazil",
-    "club": "Custom",
     "era": "L",
     "r": 95,
     "price": 6000000,
@@ -83,7 +79,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LW"
     ],
     "nat": "Portugal",
-    "club": "Custom",
     "era": "C",
     "r": 95,
     "price": 1900000,
@@ -104,7 +99,6 @@ window.GG_CUSTOM_PLAYERS = [
       "ST"
     ],
     "nat": "Brazil",
-    "club": "Custom",
     "era": "C",
     "r": 95,
     "price": 1900000,
@@ -123,7 +117,6 @@ window.GG_CUSTOM_PLAYERS = [
       "CM"
     ],
     "nat": "France",
-    "club": "Custom",
     "era": "L",
     "r": 94,
     "price": 3900000,
@@ -143,7 +136,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LM"
     ],
     "nat": "Brazil",
-    "club": "Custom",
     "era": "L",
     "r": 95,
     "price": 6000000,
@@ -162,7 +154,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LW"
     ],
     "nat": "France",
-    "club": "Custom",
     "era": "C",
     "r": 90,
     "price": 1500000,
@@ -182,7 +173,6 @@ window.GG_CUSTOM_PLAYERS = [
       "CM"
     ],
     "nat": "Germany",
-    "club": "Custom",
     "era": "L",
     "r": 93,
     "price": 3500000,
@@ -201,7 +191,6 @@ window.GG_CUSTOM_PLAYERS = [
       "RM"
     ],
     "nat": "Brazil",
-    "club": "Custom",
     "era": "L",
     "r": 93,
     "price": 3500000,
@@ -220,7 +209,6 @@ window.GG_CUSTOM_PLAYERS = [
       "ST"
     ],
     "nat": "Netherlands",
-    "club": "Custom",
     "era": "L",
     "r": 93,
     "price": 5500000,
@@ -239,7 +227,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LB"
     ],
     "nat": "Italy",
-    "club": "Custom",
     "era": "L",
     "r": 93,
     "price": 5500000,
@@ -256,7 +243,6 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "LB",
     "alt": [],
     "nat": "England",
-    "club": "Custom",
     "era": "L",
     "r": 92,
     "price": 3000000,
@@ -277,7 +263,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LW"
     ],
     "nat": "England",
-    "club": "Custom",
     "era": "L",
     "r": 90,
     "price": 3000000,
@@ -294,7 +279,6 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "ST",
     "alt": [],
     "nat": "Hungary",
-    "club": "Custom",
     "era": "L",
     "r": 92,
     "price": 4000000,
@@ -311,7 +295,6 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "ST",
     "alt": [],
     "nat": "Germany",
-    "club": "Custom",
     "era": "L",
     "r": 92,
     "price": 4000000,
@@ -328,7 +311,6 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "GK",
     "alt": [],
     "nat": "Italy",
-    "club": "Custom",
     "era": "L",
     "r": 93,
     "price": 5500000,
@@ -350,7 +332,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LW"
     ],
     "nat": "Spain",
-    "club": "Custom",
     "era": "L",
     "r": 93,
     "price": 4000000,
@@ -369,7 +350,6 @@ window.GG_CUSTOM_PLAYERS = [
       "RM"
     ],
     "nat": "Brazil",
-    "club": "Custom",
     "era": "L",
     "r": 92,
     "price": 4000000,
@@ -388,7 +368,6 @@ window.GG_CUSTOM_PLAYERS = [
       "LW"
     ],
     "nat": "France",
-    "club": "Custom",
     "era": "C",
     "r": 92,
     "price": 2000000,

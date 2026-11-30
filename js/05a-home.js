@@ -100,7 +100,10 @@
       <span class="start-summary-value start-summary-rating"><b>${homeRating}</b><small>التقييم</small></span>
       <span class="start-summary-arrow" aria-hidden="true">‹</span>
     </button>
-    <button class="start-play" id="go"><span>ابدأ اللعب</span><span aria-hidden="true">‹</span></button>
+    <div class="start-actions">
+      <button class="start-play" id="go"><span>ابدأ اللعب</span><span aria-hidden="true">‹</span></button>
+      <button class="start-pass" id="home-season" type="button" aria-label="GG PASS"><b>GG PASS</b></button>
+    </div>
     <nav class="start-shortcuts" aria-label="اختصارات اللعبة">
       <button class="start-shortcut" id="home-market">🛒 <span>السوق</span></button>
       <button class="start-shortcut" id="home-packs">🎁 <span>حزم· ${freePackChances}</span></button>
