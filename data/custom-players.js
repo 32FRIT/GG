@@ -12,7 +12,7 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "Custom",
     "era": "C",
     "r": 98,
-    "price": 1900000,
+    "price": 7000000,
     "suggestedPrice": null,
     "rarity": "legendary",
     "isIcon": false,
@@ -86,7 +86,7 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "Custom",
     "era": "C",
     "r": 95,
-    "price": 1900000,
+    "price": 6000000,
     "suggestedPrice": null,
     "rarity": "legendary",
     "isIcon": false,
@@ -107,7 +107,7 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "Custom",
     "era": "C",
     "r": 95,
-    "price": 1900000,
+    "price": 6000000,
     "suggestedPrice": null,
     "rarity": "legendary",
     "isIcon": false,
@@ -337,6 +337,47 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": true,
     "eaId": null,
     "art": "./assets/custom-cards/custom-gianluigi-buffon-f2dstc.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Iniesta",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM",
+      "LM",
+      "LW"
+    ],
+    "nat": "Spain",
+    "club": "Custom",
+    "era": "L",
+    "r": 93,
+    "price": 4000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-iniesta-h9lm9u.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Cafu",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Brazil",
+    "club": "Custom",
+    "era": "L",
+    "r": 92,
+    "price": 4000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-cafu-1achh5k.webp",
     "isCustom": true
   }
 ];

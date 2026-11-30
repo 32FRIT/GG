@@ -3064,6 +3064,7 @@
   --pitch-h: clamp(380px, calc(100dvh - var(--sat) - var(--sab) - 150px), var(--match-pitch-max, 600px));
   height: var(--pitch-h);
   padding-top: calc(var(--card-w) * .22);
+  padding-bottom: calc(var(--card-w) * .28);
   --card-w: min(21vw, 84px, calc(88vw / var(--cols, 4)), calc((var(--pitch-h) / var(--match-row-count, 4) - 22px) * .7407));
 }
 /* مركز بديل: بادج دهبي + التقييم الفعلي */
@@ -3160,7 +3161,7 @@ html, body { overflow-x: clip }
 
 
 /* ===== GG pitch layout patch: GK lower + CBs lower than fullbacks (all screens/formations) ===== */
-.pitch { --gg-gk-drop: calc(var(--card-w, 48px) * .24); --gg-cb-drop: calc(var(--card-w, 48px) * .30) }
+.pitch, .match-pitch { --gg-gk-drop: calc(var(--card-w, 48px) * .24); --gg-cb-drop: calc(var(--card-w, 48px) * .30) }
 .pitch-row[data-line="G"]:last-child { transform: translateY(var(--gg-gk-drop)) }
 .pitch-row[data-line="G"]:first-child { transform: translateY(calc(var(--gg-gk-drop) * -1)) }
 .pitch-row[data-line="D"]:has([data-role="LB"], [data-role="RB"]):has(+ .pitch-row[data-line="G"]) .pitch-player[data-role="CB"] { transform: translateY(var(--gg-cb-drop)) }
@@ -3168,3 +3169,4 @@ html, body { overflow-x: clip }
 /* team-name chip: show the full name */
 .squad-topline .gg-ti-chip { max-width: 100%; min-width: 0; justify-self: end }
 .squad-topline .gg-ti-chip-name { max-width: 100%; min-width: 0 }
+

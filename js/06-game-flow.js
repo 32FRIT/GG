@@ -468,14 +468,18 @@
             drawChoiceLineup();
             return;
           }
-          if (!Number.isInteger(S.choiceSelectedIndex)) {
-            S.choiceSelectedIndex = index;
-            buzz(6);
+          if (S.choiceSelectedIndex === index) {
+            /* تاب تاني على نفس اللاعب = إلغاء التحديد وقفل الاحتياطي */
+            S.choiceSelectedIndex = null;
+            S.choiceBenchVisible = false;
             drawChoiceLineup();
             return;
           }
-          if (S.choiceSelectedIndex === index) {
-            S.choiceSelectedIndex = null;
+          if (!Number.isInteger(S.choiceSelectedIndex)) {
+            /* تاب واحدة على لاعب موجود = تحديده وفتح الاحتياطي على طول */
+            S.choiceSelectedIndex = index;
+            S.choiceBenchVisible = true;
+            buzz(6);
             drawChoiceLineup();
             return;
           }
@@ -520,10 +524,21 @@
               toast("اللاعب لا يناسب مكان الاحتياطي");
               return;
             }
+            /* تبديل حقيقي: الاحتياطي الموجود بيروح مكان اللاعب بدل ما يتمسح */
+            const benchPlayer = S.bench[index] || null;
+            if (benchPlayer && !choicePlayerFitsRole(benchPlayer, S.roles[starterIndex])) {
+              toast("الاحتياطي ده لا يناسب مركز اللاعب");
+              return;
+            }
             S.bench[index] = starterPlayer;
-            S.starters[starterIndex] = null;
+            S.starters[starterIndex] = benchPlayer;
             S.choiceSelectedIndex = null;
             S.team = S.starters.filter(Boolean);
+            if (choiceReadyLocal) {
+              choiceReadyLocal = false;
+              if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+            }
+            buzz(6);
             drawChoiceLineup();
             return;
           }
@@ -910,3 +925,19 @@
     }
 
 
+
+
+    /* تاب في أي مكان تاني في شاشة الدريفت = إلغاء التحديد وقفل الاحتياطي */
+    (function () {
+      document.addEventListener("click", event => {
+        if (!S || S.phase !== "choice-position") return;
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (!document.querySelector(".choice-draft-screen")) return;
+        if (target.closest(".choice-bench-sheet, [data-choice-edit], [data-choice-bench-slot], #choice-bench-inline")) return;
+        if (!S.choiceBenchVisible && !Number.isInteger(S.choiceSelectedIndex)) return;
+        S.choiceBenchVisible = false;
+        S.choiceSelectedIndex = null;
+        drawChoiceLineup();
+      });
+    })();

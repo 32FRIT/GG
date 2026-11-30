@@ -435,6 +435,11 @@
           button.dataset.position === "ANY" ? null : button.dataset.position
         );
       });
+      /* تاب على لاعب موجود بيفتح الاحتياطي، وميخلّيش المستمع العام يقفله في نفس التاب */
+      const squadPitchEl = app.querySelector(".squad-pitch");
+      if (squadPitchEl) squadPitchEl.addEventListener("click", event => {
+        if (event.target instanceof Element && event.target.closest(".pitch-player.has-player-card")) event.stopPropagation();
+      });
     }
 
     function openClubSetupConfirmation() {
@@ -756,13 +761,7 @@
       const club = guestProgress.club;
       const starters = club ? club.starters.filter(Boolean) : [];
       const entries = [];
-      if (club) {
-        club.bench.forEach((name, index) => {
-          if (!name || starters.includes(name)) return;
-          const player = findPlayer(name);
-          if (player) entries.push({ player, place: "bench", index });
-        });
-      }
+      /* الاحتياطي مش جزء من أضافي — مكانه في شاشة التشكيلة بس */
       loadClubStore().forEach(name => {
         if (starters.includes(name) || (club && club.bench.includes(name))) return;
         const player = findPlayer(name);
@@ -1510,9 +1509,17 @@
           lastSquadSlotTap = { key: null, time: 0 };
           return squadPlayerActionsDialog(target);
         }
+        /* تاب تاني على نفس اللاعب المحدد = إلغاء التحديد وقفل الاحتياطي */
+        if (selectedSquadSlot && selectedSquadSlot.area === area && selectedSquadSlot.index === index) {
+          selectedSquadSlot = null;
+          showBench = false;
+          lastSquadSlotTap = { key: null, time: 0 };
+          return screenMyTeam();
+        }
         if (!selectedSquadSlot) {
+          /* تاب واحدة على لاعب موجود = تحديده وفتح الاحتياطي على طول */
           selectedSquadSlot = target;
-          if (area === "bench") showBench = true;
+          showBench = true;
           return screenMyTeam();
         }
         return moveSelectedSquadPlayer(target);
@@ -1569,3 +1576,4 @@
         try { mountBenchStoreCard(); } catch (error) { console.error("GG bench store card:", error); }
       };
     })();
+

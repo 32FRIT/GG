@@ -3,36 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Iniesta",
-      "p": "M",
-      "nat": "Spain",
-      "club": "ICON",
-      "era": "L",
-      "r": 92,
-      "price": 4000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 41,
-      "id": 41,
-      "role": "CM"
-    },
-    {
-      "n": "Cafu",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2200000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 5003,
-      "id": 5003,
-      "role": "RB"
-    },
-    {
       "n": "Carlos Alberto",
       "p": "D",
       "nat": "Brazil",

@@ -140,7 +140,8 @@
       const isCoachMarket = position === "COACH";
       const isFormationMarket = position === "FORMATION";
       /* تاب الحزم هو واجهة هدايا البداية وحزم الخانات لما مفيش مركز محدد؛ "لاعبون" بيوصل للسوق المباشر */
-      const isPacksMarket = !target && position === "PACKS";
+      const isBagsMarket = !target && position === "BAGS";
+      const isPacksMarket = !target && (position === "PACKS" || position === "BAGS");
       const listPosition = position === "PLAYERS" ? "ALL" : position;
       const ownedPlayers = guestProgress.club
         ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean)
@@ -168,7 +169,7 @@
       const roleFilters = MARKET_ROLE_FILTERS;
       const filterCount = marketContext.roles.length +
         (marketContext.ratingSort || marketContext.priceSort ? 1 : 0);
-      const categoryOptions = [["PLAYERS", "لاعبون"], ["COACH", "مدربون"], ["FORMATION", "تشكيلات"], ["PACKS", "🎁 حزم"]];
+      const categoryOptions = [["PLAYERS", "لاعبون"], ["COACH", "مدربون"], ["FORMATION", "تشكيلات"], ["PACKS", "🎁 حزم"], ["BAGS", "🃏 باكات"]];
       const pendingGifts = SlotPacks && typeof SlotPacks.pendingCount === "function" ? SlotPacks.pendingCount() : 0;
       if (!document.getElementById("gg-market-tabs-style")) {
         const tabStyle = document.createElement("style");
@@ -194,7 +195,7 @@
           </div>
           ${!isPacksMarket && !isCoachMarket && !isFormationMarket ? `<div class="market-position-choices" aria-label="اختيار المراكز">${roleFilters.map(([role,label,title]) => `<button type="button" class="market-position-choice ${marketContext.roles.includes(role) ? "active" : ""}" data-market-role="${role}" title="${title}" aria-pressed="${marketContext.roles.includes(role)}">${label}</button>`).join("")}</div>` : ""}
           ${filterCount ? `<button type="button" class="market-filter-clear" id="clear-market-filters">مسح التحديدات</button>` : ""}
-        </div></div>`;      const marketItems = isPacksMarket ? SlotPacks.render() : isCoachMarket
+        </div></div>`;      const marketItems = isBagsMarket ? SlotPacks.renderBags() : isPacksMarket ? SlotPacks.render() : isCoachMarket
         ? items.map(coach => {
           const price = coachPrice(coach);
           const owned = guestProgress.club && guestProgress.club.coaches.includes(coach.n);
@@ -276,7 +277,7 @@
           </div>`;
           }).join("");
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
+  <div class="hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
   ${marketFilterControls}
@@ -406,6 +407,14 @@
       F: { name: "الهجوم", icon: "⚽" }
     };
     const SP_GROUP_ORDER = ["G", "D", "M", "F"];
+    /* حزم التقييم: كارت مقلوب عليه التقييم، بتطلع لاعب عشوائي (أي مركز) في المدى ده. عدّل الأسعار والمدى من هنا */
+    const RATING_PACKS = [
+      { id: "r80", label: "80+", min: 80, max: 82, price: 50000 },
+      { id: "r82", label: "82+", min: 82, max: 85, price: 150000 },
+      { id: "r85", label: "85+", min: 85, max: 88, price: 500000 },
+      { id: "r90", label: "90+", min: 90, max: 91, price: 2000000 },
+      { id: "r92", label: "92+", min: 92, max: 99, price: 3000000 }
+    ];
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* ----------------------------------------- */
 
@@ -544,6 +553,28 @@
 .sp-back{width:96px;height:132px;margin:8px auto;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;background:linear-gradient(135deg,#243247,#0d1522);border:2px solid #f5c542;animation:sp-flip .9s ease-in-out infinite alternate}
 @keyframes sp-flip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 .sp-cards{display:grid;gap:8px;justify-items:center;margin:8px 0}.sp-cards>*{width:100%;max-width:150px}.sp-cards.n1>*{max-width:200px}
+.bag-list{display:flex;flex-direction:column;gap:22px;margin-top:6px}
+.bag-card{position:relative;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;min-height:122px;padding:14px 14px 34px;border-radius:18px;border:1px solid rgba(46,224,138,.4);background:linear-gradient(135deg,#6a2bff 0%,#1d0f4d 55%,#0a0716 100%)}
+.bag-text{flex:1;min-width:0}
+.bag-title{display:block;font-size:20px;font-weight:900;color:#fff;margin-bottom:4px}
+.bag-desc{margin:0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.7)}
+.bag-note{display:block;margin-top:4px;font-size:11px;color:#f5c542}
+.bag-art{flex:0 0 62px;width:62px;cursor:default}
+.bag-art span{font-size:19px!important;line-height:1}
+.bag-card .fc.back:active{transform:none;filter:none}
+.bag-price{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);min-width:130px;padding:9px 18px;border-radius:999px;border:2px solid #2ee08a;background:linear-gradient(180deg,#14304a,#08121f);color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
+.bag-price:active{transform:translateX(-50%) scale(.97)}
+.bag-price:disabled{opacity:.45;cursor:default}
+.rp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rp-tile{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;text-align:center;aspect-ratio:.72;padding:8px 4px;border-radius:12px;border:2px solid #f5c542;background:linear-gradient(160deg,#2a3a54,#0d1522);color:inherit;font:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.rp-tile:disabled{opacity:.45;cursor:default}
+.rp-tile .rp-label{font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(245,197,66,.6)}
+.rp-tile .sp-price{font-size:12px}
+.rp-tile small{font-size:10px;opacity:.8}
+.rp-r82{border-color:#4aa3ff}.rp-r85{border-color:#b56bff}
+.rp-r90{border-color:#ffc83d;box-shadow:0 0 14px rgba(255,200,61,.45)}
+.rp-r92{border-color:#ff7a1e;background:linear-gradient(160deg,#4a2a14,#150d08);box-shadow:0 0 18px rgba(255,120,30,.6)}
+.sp-back{padding:0 4px;text-align:center}
 .sp-tier-big{font-size:26px;font-weight:900;padding:18px;border-radius:14px;border:2px solid;margin:8px 0}
 `;
       document.head.appendChild(style);
@@ -573,9 +604,9 @@
     }
 
     /* كشف اللاعبين */
-    function showPlayersReveal(title, tierId, players, note, done) {
+    function showPlayersReveal(title, tierId, players, note, done, backLabel) {
       const tier = SP_TIERS[tierId];
-      const el = overlay(`<div class="sp-title">${title}</div><div class="sp-back">؟</div>`);
+      const el = overlay(`<div class="sp-title">${title}</div><div class="sp-back" dir="ltr">${backLabel || "؟"}</div>`);
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${title} · <span class="${tier.cls}" style="padding:2px 8px;border-radius:8px;border:1px solid">${tier.name}</span></div>
           <div class="sp-cards n${players.length}" style="grid-template-columns:repeat(${players.length === 1 ? 1 : players.length <= 4 ? 2 : 3},1fr)">${players.map(p => cardHTML(p, "pack-player-card")).join("")}</div>
@@ -718,6 +749,33 @@
       }, 700);
     }
 
+    /* --- حزم التقييم --- */
+    function ratingPackPool(pack) {
+      return P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p));
+    }
+    function buyRatingPack(id) {
+      const pack = RATING_PACKS.find(x => x.id === id);
+      const club = guestProgress.club;
+      if (!pack) return;
+      if (!club) return toast("اختار تشكيلتك الأول");
+      if (guestProgress.coins < pack.price) return toast("رصيد الكوينز غير كافٍ");
+      const pool = ratingPackPool(pack);
+      if (!pool.length) return toast("خلاص جمعت كل لاعبين الحزمة دي");
+      const player = pool[Math.floor(Math.random() * pool.length)];
+      const previous = snapshotClubProgress();
+      guestProgress.coins -= pack.price;
+      const status = addPlayersToClub([player], player.p)[0];
+      if (!saveGuestProgress()) { restoreClubProgress(previous); return; }
+      ggBell(`حزمة ${pack.label} · كسبت ${player.n} · تقييم ${player.r}`);
+      showPlayersReveal(`🃏 حزمة <bdi dir="ltr">${pack.label}</bdi>`, tierOf(player.r), [player],
+        status === "added" ? `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙`
+          : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
+            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
+              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تبيع الجديد.",
+        () => status === "full" ? showPackFullChoice(player)
+          : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
+    }
+
     /* --- حزمة خانة بفلوس --- */
     function buySlotPack(group) {
       const club = guestProgress.club;
@@ -834,10 +892,24 @@
       return html;
     }
 
+    function renderBags() {
+      ensureStyle();
+      const club = guestProgress.club;
+      return `<div class="sp-sec"><div class="sec-title">🃏 باكات التقييم</div>
+        <p class="sp-note">كل باك بيطلعلك لاعب عشوائي من أي مركز في مدى التقييم المكتوب. اللي معاك مش بيطلع تاني.</p>
+        <div class="bag-list">${RATING_PACKS.map(pk => {
+          const n = ratingPackPool(pk).length;
+          const off = !club || guestProgress.coins < pk.price || !n;
+          const note = !club ? "اختار تشكيلتك الأول" : !n ? "جمعت الكل" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
+          return `<div class="bag-card bag-${pk.id}"><div class="bag-text"><b class="bag-title">باك <span style="display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate">${pk.min === pk.max ? "" : ""}${pk.label.replace("+","")}<span>+</span></span></b><p class="bag-desc">لاعب واحد تقييمه من ${pk.min} لـ ${pk.max}، من أي مركز.</p>${note ? `<small class="bag-note">${note}</small>` : ""}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${pk.label}</span></div><button type="button" class="bag-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}>🪙 ${formatCoins(pk.price)}</button></div>`;
+        }).join("")}</div></div>`;
+    }
+
     function bind() {
       app.querySelectorAll("[data-sp-reveal]").forEach(b => b.onclick = () => revealGift(b.dataset.spReveal));
       app.querySelectorAll("[data-sp-open]").forEach(b => b.onclick = () => openGift(b.dataset.spOpen));
       app.querySelectorAll("[data-sp-buy]").forEach(b => b.onclick = () => buySlotPack(b.dataset.spBuy));
+      app.querySelectorAll("[data-rp-buy]").forEach(b => b.onclick = () => buyRatingPack(b.dataset.rpBuy));
     }
     /* --- هدايا البداية على الشاشة الرئيسية ---
        الاستلام والكشف بقوا من علامة الهدية في الهيدر (وحدة الجرز والهدايا في آخر الملف).
@@ -877,7 +949,7 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS, SLOT_PACK_ODDS } };
+    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS, SLOT_PACK_ODDS } };
     })();
 
 /* ================= هدية يومية + تحدي الأسبوع (محلي، من غير سيرفر) ================= */
