@@ -26,12 +26,17 @@
       return Array.from(bytes, byte => ROOM_CODE_ALPHABET[byte % ROOM_CODE_ALPHABET.length]).join("");
     }
     function roomPeerId(code, gameType) {
-      return `${gameType === "club" ? "ggc-" : "ggf-"}${code}`;
+      return `${gameType === "club" ? "ggc-" : gameType === "coach" ? "ggk-" : "ggf-"}${code}`;
+    }
+    function roomReturnScreen(gameType) {
+      if (gameType === "club") return screenClubModes;
+      if (gameType === "coach" && window.ggCoach && window.ggCoach.home) return window.ggCoach.home;
+      return screenModes;
     }
     function hostRoom(code, lobby, gameType = "draft") {
       resetOpponent();
-      const returnScreen = gameType === "club" ? screenClubModes : screenModes;
-      if (gameType === "club" && !getClubMatchSetup()) return;
+      const returnScreen = roomReturnScreen(gameType);
+      if ((gameType === "club" || gameType === "coach") && !getClubMatchSetup()) return;
       if (typeof Peer === "undefined") return netFail("مكتبة الاتصال لسه بتحمّل، جرّب تاني", returnScreen);
       killNet();
       activeRoomType = gameType;
@@ -51,8 +56,8 @@
     }
     function joinRoom(code, gameType = "draft") {
       resetOpponent();
-      const returnScreen = gameType === "club" ? screenClubModes : screenModes;
-      if (gameType === "club" && !getClubMatchSetup()) return;
+      const returnScreen = roomReturnScreen(gameType);
+      if ((gameType === "club" || gameType === "coach") && !getClubMatchSetup()) return;
       if (typeof Peer === "undefined") return netFail("مكتبة الاتصال لسه بتحمّل، جرّب تاني", returnScreen);
       killNet();
       activeRoomType = gameType;
@@ -94,7 +99,7 @@
     function link(isHost, gameType = "draft") {
       if (!conn) return;
       const connection = conn;
-      const returnScreen = gameType === "club" ? screenClubModes : screenModes;
+      const returnScreen = roomReturnScreen(gameType);
       connection.on("data", d => {
         if (conn !== connection || !d || typeof d !== "object" || !d.t) return;
         lastNetMessage = Date.now();
@@ -104,6 +109,10 @@
           return;
         }
         if (d.t === "pong") return;
+        if (typeof d.t === "string" && d.t.indexOf("coach-") === 0) {
+          if (gameType === "coach" && window.ggCoach && window.ggCoach.onNet) window.ggCoach.onNet(d, isHost);
+          return;
+        }
         if (d.t === "skip-request" || d.t === "skip-accept" || d.t === "skip-decline") {
           handleMatchSkipMessage(d);
           return;
@@ -134,18 +143,18 @@
           return;
         }
         if (d.t === "hello" && isHost) {
-          const remoteGameType = d.gameType === "club" ? "club" : "draft";
+          const remoteGameType = d.gameType === "club" ? "club" : d.gameType === "coach" ? "coach" : "draft";
           if (remoteGameType !== gameType) {
             try { connection.send({ t: "mode_error" }) }
             catch (e) { handleOpponentDisconnect(connection); return }
             return netFail("نوع المباراة مختلف بين اللاعبين", returnScreen);
           }
-          if (draftMode !== (d.draftMode === "choice" ? "choice" : "hidden")) {
+          if (gameType !== "coach" && draftMode !== (d.draftMode === "choice" ? "choice" : "hidden")) {
             try { connection.send({ t: "mode_error" }) }
             catch (e) { handleOpponentDisconnect(connection); return }
             return netFail("نوع الدريفت مختلف بين اللاعبين", returnScreen);
           }
-          if (draftMode === "choice" && Number.isInteger(d.choiceMatchMinutes) && d.choiceMatchMinutes !== choiceMatchMinutes) {
+          if (gameType !== "coach" && draftMode === "choice" && Number.isInteger(d.choiceMatchMinutes) && d.choiceMatchMinutes !== choiceMatchMinutes) {
             try { connection.send({ t: "mode_error" }) }
             catch (e) { handleOpponentDisconnect(connection); return }
             return netFail("وقت التشكيلة مختلف بين اللاعبين", returnScreen);
@@ -153,6 +162,12 @@
           const formation = FORMATIONS.find(item => item.id === d.formation);
           if (!formation) return netFail("خطة الخصم غير صالحة", returnScreen);
           opponentFormation = formation.id;
+          if (gameType === "coach") {
+            try { connection.send({ t: "coach-link" }) }
+            catch (e) { handleOpponentDisconnect(connection); return }
+            if (window.ggCoach && window.ggCoach.onNet) window.ggCoach.onNet({ t: "coach-link" }, true);
+            return;
+          }
           if (gameType === "club") {
             try { connection.send({ t: "club-ready" }) }
             catch (e) { handleOpponentDisconnect(connection); return }
@@ -273,7 +288,7 @@
       });
       const go = () => {
         if (!isHost) {
-          const formation = gameType === "club" && guestProgress.club
+          const formation = (gameType === "club" || gameType === "coach") && guestProgress.club
             ? guestProgress.club.formation
             : selectedFormation;
           try { connection.send({ t: "hello", formation, gameType, draftMode, choiceMatchMinutes }) }

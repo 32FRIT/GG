@@ -268,10 +268,10 @@
 
     function screenRoom(gameType = "draft") {
       _origPush(() => screenRoom(gameType), "room");
-      const isClubMatch = gameType === "club";
-      const returnScreen = isClubMatch ? screenClubModes : screenModes;
+      const isClubMatch = gameType === "club" || gameType === "coach";
+      const returnScreen = roomReturnScreen(gameType);
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">${isClubMatch ? "مباراة تشكيلتي مع صاحبك" : "غرفة مع صاحبك"}</span></div>
+  <div class="hdr"><div class="l"><span class="pos">${gameType === "coach" ? "العب مع صاحبك" : isClubMatch ? "مباراة تشكيلتي مع صاحبك" : "غرفة مع صاحبك"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <button class="mode primary" id="mk">
     <div class="ic">➕</div>

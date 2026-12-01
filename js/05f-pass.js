@@ -245,10 +245,12 @@
           const proDone = s.claimedPro.includes(i);
           const freeReady = reached && !freeDone;
           const proReady = reached && s.pro && !proDone;
-          const nextPts = i + 1 < SEASON_TIERS.length ? SEASON_TIERS[i + 1].pts : null;
-          const linkFill = nextPts === null ? 0
-            : s.points >= nextPts ? 100
-              : s.points >= t.pts ? Math.max(0, Math.min(100, Math.round((s.points - t.pts) / (nextPts - t.pts) * 100))) : 0;
+          /* العمود اللي فوق كل مستوى بيمتلئ بنسبة التقدم ناحية المستوى ده نفسه:
+             لو فاضل 3 نقط من 8 يبقى العمود أخضر 62%، والمستويات اللي عدّت أخضر كامل. */
+          const fromPts = i === 0 ? 0 : SEASON_TIERS[i - 1].pts;
+          const linkFill = s.points >= t.pts ? 100
+            : s.points <= fromPts ? 0
+              : Math.max(0, Math.min(100, Math.round((s.points - fromPts) / (t.pts - fromPts) * 100)));
           return `<div class="gg-pass-tier ${reached ? "reached" : ""}">
     <i class="gg-pass-link" aria-hidden="true"><i style="--fill:${linkFill}%"></i></i>
     <span class="gg-pass-node" aria-hidden="true">${reached ? "✓" : i + 1}</span>
@@ -478,10 +480,10 @@
 .gg-pass-hero-btn{flex:none;border:none;border-radius:999px;padding:9px 16px;font:inherit;font-size:12.5px;font-weight:900;color:#3a2a00;background:linear-gradient(135deg,#ffe08a,#f0b72e);box-shadow:0 4px 12px rgba(240,183,46,.35);cursor:pointer;transition:transform .15s ease}
 .gg-pass-hero-btn:active{transform:scale(.95)}
 .gg-pass-track{display:flex;flex-direction:column;position:relative}
+.gg-pass-track{padding-top:26px}
 .gg-pass-tier{display:flex;gap:10px;align-items:flex-start;padding:7px 0;position:relative}
-.gg-pass-link{position:absolute;inset-inline-start:16px;top:24px;bottom:-24px;width:3px;border-radius:2px;background:rgba(255,255,255,.09);z-index:0;pointer-events:none;overflow:hidden}
+.gg-pass-link{position:absolute;inset-inline-start:16px;top:-24px;bottom:24px;width:3px;border-radius:2px;background:rgba(255,255,255,.09);z-index:0;pointer-events:none;overflow:hidden}
 .gg-pass-link i{position:absolute;inset-inline:0;top:0;height:var(--fill,0%);border-radius:2px;background:linear-gradient(180deg,#5eeaa0,#1db866);box-shadow:0 0 8px rgba(46,224,138,.35);transition:height .45s ease}
-.gg-pass-tier:last-child .gg-pass-link{display:none}
 .gg-pass-node{flex:none;width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;color:var(--mu);background:var(--card);border:2px solid rgba(255,255,255,.12);position:relative;z-index:1}
 .gg-pass-tier.reached .gg-pass-node{color:#04150d;background:linear-gradient(135deg,#5eeaa0,#1db866);border-color:transparent;box-shadow:0 0 12px rgba(46,224,138,.4)}
 .gg-pass-body{flex:1;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px 12px;transition:border-color .2s ease}
@@ -566,3 +568,4 @@
         };
       }
     })();
+

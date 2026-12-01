@@ -1430,7 +1430,7 @@
         storeButton.className = "start-club-store";
         storeButton.id = "home-club-store";
         storeButton.setAttribute("aria-label", "اللاعبون · أضافي النادي");
-        storeButton.innerHTML = `<span class="ics" aria-hidden="true">👥</span><span class="txs"><b>اللاعبون</b><small>${count ? `${count} لاعب` : "أضافي النادي"}</small></span>`;
+        storeButton.innerHTML = `<span class="ics" aria-hidden="true">${typeof HP_ICONS !== "undefined" ? HP_ICONS.users : "👥"}</span><span class="txs"><b>اللاعبون</b>${count ? `<small>${count}</small>` : ""}</span>`;
         row.appendChild(storeButton);
         row.appendChild(summary);
         storeButton.onclick = () => screenClubStore();

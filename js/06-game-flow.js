@@ -111,7 +111,7 @@
       return `<span class="match-role-tag${warn ? " warn" : ""}${alt ? " alt" : ""}" dir="ltr" aria-label="${text}${warn ? " · مركز غير مناسب" : alt ? " · مركز بديل" : ""}"><i>${text}</i><b aria-hidden="true">${warn ? "!" : "◆"}</b></span>`;
     }
 
-    function matchFormationRows(team, formationId, ratings, mvpName, reverseRows, keepOrder) {
+    function matchFormationRows(team, formationId, ratings, mvpName, reverseRows, keepOrder, isMine) {
       const formation = formationById(formationId);
       if (!keepOrder) team = alignTeamToFormation(team, formation.id);
       const slots = formationSlots(formation.id);
@@ -136,7 +136,7 @@
           const roleState = role ? slotRoleState(player, role) : "";
           const effective = role ? slotEffectiveRating(player, role, slots[index]) : null;
           const showEffective = effective !== null && effective !== player.r;
-          return `<div class="pitch-player has-player-card" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card", "", role)}</div>${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييمه في المركز ده ${effective} بدل ${player.r}">${effective}</span>` : ""}</div>`;
+          return `<div class="pitch-player has-player-card" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card", "", role)}${typeof window.matchCardsBadgeHTML === "function" ? window.matchCardsBadgeHTML(player.n, isMine !== false) : ""}</div>${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييمه في المركز ده ${effective} بدل ${player.r}">${effective}</span>` : ""}</div>`;
         }).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
       }).join("");
@@ -149,11 +149,11 @@
       return `<div class="match-lineup" data-view="mine">
           <div class="match-lineup-view" data-lineup="mine">
             <div class="match-formation-label">تشكيلتك · <b dir="ltr">${mine.id}</b></div>
-            <div class="match-pitch single fut-pitch" style="--match-pitch-max:${pitchHeight}px;--match-row-count:${mine.lines.length};--cols:${Math.max(...mine.lines.map(line => line[1]))}">${matchFormationRows(myTeam, mine.id, myRatings, myMvp, false, !!(S && S.entry === "club"))}</div>
+            <div class="match-pitch single fut-pitch" style="--match-pitch-max:${pitchHeight}px;--match-row-count:${mine.lines.length};--cols:${Math.max(...mine.lines.map(line => line[1]))}">${matchFormationRows(myTeam, mine.id, myRatings, myMvp, false, !!(S && S.entry === "club"), true)}</div>
           </div>
           <div class="match-lineup-view" data-lineup="opp" hidden>
             <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${theirs.id}</b></div>
-            <div class="match-pitch single fut-pitch" style="--match-pitch-max:${pitchHeight}px;--match-row-count:${theirs.lines.length};--cols:${Math.max(...theirs.lines.map(line => line[1]))}">${matchFormationRows(opponentTeam, theirs.id, opponentRatings, opponentMvp, false)}</div>
+            <div class="match-pitch single fut-pitch" style="--match-pitch-max:${pitchHeight}px;--match-row-count:${theirs.lines.length};--cols:${Math.max(...theirs.lines.map(line => line[1]))}">${matchFormationRows(opponentTeam, theirs.id, opponentRatings, opponentMvp, false, false, false)}</div>
           </div>
           <div class="match-pitch-tools" dir="ltr">
             <button type="button" class="match-view-btn active" data-match-view="mine" aria-pressed="true" aria-label="تشكيلتي" title="تشكيلتي">${pitchIcon}</button>

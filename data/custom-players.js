@@ -805,5 +805,372 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-ruud-gullit-1crkqti.webp",
     "isCustom": true
+  },
+  {
+    "n": "Xavi Hernández",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 92,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-xavi-hern-ndez-drds2s.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Zico",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 91,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-zico-1o9w8wm.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Zlatan Ibrahimović",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "L",
+    "r": 90,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-zlatan-ibrahimovi-1n09ego.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Alessandro Del Piero",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "ST"
+    ],
+    "nat": "Italy",
+    "era": "L",
+    "r": 90,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-alessandro-del-piero-1o5iiwx.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Andrea Pirlo",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "L",
+    "r": 90,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-andrea-pirlo-1yjed30.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Bobby Moore",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "L",
+    "r": 90,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-bobby-moore-zck221.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Iker Casillas",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "L",
+    "r": 90,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-iker-casillas-sz21k6.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Dennis Bergkamp",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-dennis-bergkamp-73hbe9.webp",
+    "isCustom": true
+  },
+  {
+    "n": "George Best",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "LM",
+      "RM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-george-best-up8r3i.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Harry Kane",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 90,
+    "price": 1500000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-harry-kane-1nvohj6.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Joan García",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 90,
+    "price": 1500000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-joan-garc-a-y908ou.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Ricardo Kaká",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "ST"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 91,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ricardo-kak-bsrret.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Kenny Dalglish",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Scotland",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-kenny-dalglish-r3zp5a.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Karl-Heinz Rummenigge",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Germany",
+    "era": "L",
+    "r": 88,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-karl-heinz-rummenigge-1fpj1lo.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Lothar Matthäus",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CB",
+      "CDM"
+    ],
+    "nat": "Germany",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-lothar-matth-us-ll9x2j.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Luís Figo",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM"
+    ],
+    "nat": "Portugal",
+    "era": "L",
+    "r": 90,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-lu-s-figo-1627f9d.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Luka Modrić",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 91,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-luka-modri-q8xou0.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Raúl",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM",
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 90,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ra-l-1aooc0q.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Rivaldo",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "CM",
+      "CAM",
+      "LM",
+      "RM",
+      "RW",
+      "ST"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 92,
+    "price": 4000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rivaldo-38gh1y.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Rivellino",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rivellino-1me0htb.webp",
+    "isCustom": true
   }
 ];

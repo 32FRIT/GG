@@ -1,7 +1,102 @@
 /* ================= SCREENS · 05a-home.js ================= */
 /* ================= SCREENS ================= */
+    const HP_ICONS = {
+      ball: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v5M15.5 10.5L20 9M14.2 14.5l2.8 3.6M9.8 14.5L7 18.1M8.5 10.5L4 9"/></svg>',
+      bell: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg>',
+      gift: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C9 8 7.5 6.5 8.2 5.2 9.2 3.6 12 5.2 12 8zM12 8c3 0 4.5-1.5 3.8-2.8C14.8 3.6 12 5.2 12 8z"/></svg>',
+      play: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M15.5 5.5v13a1 1 0 01-1.6.8l-8-6.5a1 1 0 010-1.6l8-6.5a1 1 0 011.6.8z"/></svg>',
+      crown: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>',
+      cart: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
+      pack: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>',
+      history: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7L4 9"/><path d="M4 4v5h5M12 8v4l3 2"/></svg>',
+      how: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2M12 17h.01"/></svg>',
+      trash: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+      warn: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+      users: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.6 0 4 2 4 5"/></svg>',
+      chev: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+    };
+
+    const HP_CSS = `
+#app .start-screen { gap: 12px; position: relative }
+#app .start-screen .start-head { padding: 2px 0 }
+#app .start-screen .start-head-icons { gap: 9px }
+#app .start-screen .start-icon-btn { position: relative; width: 42px; height: 42px; padding: 9px; border-radius: 50%; color: #7ef0b8; border: 1px solid rgba(126,240,184,.22); background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(8px); font-size: 0; transition: transform .12s }
+#app .start-screen .start-icon-btn:active { transform: scale(.92) }
+#app .start-screen .start-icon-btn.is-gift { color: #ff8aa0 }
+#app .start-screen .start-icon-btn .start-icon-badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: linear-gradient(135deg,#2ee08a,#7ef0b8); color: #04150d; font-size: 10.5px; font-weight: 900; line-height: 18px; text-align: center; border: 1.5px solid #07130d }
+#app .start-screen .wallet-badge.brand-wallet { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; border: 1px solid rgba(245,196,81,.28); background: linear-gradient(160deg, rgba(245,196,81,.12), rgba(255,255,255,.02)); box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); direction: ltr }
+#app .start-screen .hp-coin { width: 28px; height: 28px; padding: 5px; border-radius: 50%; color: #4a2f05; background: radial-gradient(circle at 30% 25%, #ffe9a8, #f5c451 55%, #c98a14); border: 1px solid rgba(255,240,190,.7); box-shadow: 0 0 10px rgba(245,196,81,.35) }
+#app .start-screen .wallet-badge b { color: #ffd97a; font-size: 14px; font-weight: 900; letter-spacing: .3px }
+#app .start-screen .start-hero { min-height: 230px; border-radius: 26px; border: 1px solid rgba(126,240,184,.3); box-shadow: 0 14px 40px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.05), inset 0 -60px 70px rgba(4,16,10,.75); justify-content: center; padding: 20px 16px }
+#app .start-screen .start-hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 45% at 25% 0%, rgba(126,240,184,.30), transparent 70%), radial-gradient(ellipse 60% 45% at 75% 0%, rgba(94,234,212,.24), transparent 70%), linear-gradient(180deg, rgba(4,18,11,.15), rgba(4,18,11,.55)) }
+#app .start-screen .start-pitch { border-color: rgba(126,240,184,.38); box-shadow: 0 0 18px rgba(46,224,138,.12) }
+#app .start-screen .start-pitch::before, #app .start-screen .start-pitch::after, #app .start-screen .start-goal { border-color: rgba(126,240,184,.34) }
+#app .start-screen .start-title { margin: 0; font-size: clamp(30px, 9.2vw, 38px); line-height: 1.25; font-weight: 900; letter-spacing: 0; background: linear-gradient(180deg, #fff 30%, #b8f5d6); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 14px rgba(0,0,0,.7)) }
+#app .start-screen .start-team-summary { position: relative; min-height: 0; padding: 12px; gap: 8px; border-radius: 20px; border: 1px solid rgba(126,240,184,.2); background: linear-gradient(160deg, rgba(20,60,40,.85), rgba(9,26,18,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07) }
+#app .start-screen .start-summary-title b { font-size: 16px }
+#app .start-screen .start-summary-title b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: #2ee08a; box-shadow: 0 0 8px #2ee08a; vertical-align: middle }
+#app .start-screen .start-summary-value { min-width: 58px; padding: 7px 6px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07) }
+#app .start-screen .start-summary-value b { font-size: 16px }
+#app .start-screen .start-summary-rating { background: rgba(245,196,81,.10); border-color: rgba(245,196,81,.3) }
+#app .start-screen .start-summary-arrow { width: 16px; height: 16px; font-size: 0; color: #7ef0b8 }
+#app .start-screen .start-team-row { grid-template-columns: 72px minmax(0,1fr); gap: 8px }
+#app .start-screen .start-team-row .start-team-summary { padding: 10px; gap: 6px }
+#app .start-screen .start-team-row .start-summary-title b { font-size: 14px }
+#app .start-screen .start-team-row .start-summary-title b::before { display: none }
+#app .start-screen .start-team-row .start-summary-value { min-width: 44px; padding: 6px 4px }
+#app .start-screen .start-team-row .start-summary-value b { font-size: 14px }
+#app .start-screen .start-club-store { border-radius: 20px; border: 1px solid rgba(126,240,184,.2); background: linear-gradient(160deg, rgba(20,60,40,.85), rgba(9,26,18,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07) }
+#app .start-screen .start-club-store .ics { width: 26px; height: 26px; color: #7ef0b8 }
+#app .start-screen .start-club-store b { font-size: 11.5px }
+#app .start-screen .start-actions { gap: 10px }
+#app .start-screen .start-actions .start-play { position: relative; min-height: 64px; border-radius: 20px; font-size: 19px; border: 1px solid rgba(190,255,220,.55); background: linear-gradient(135deg,#34e896,#12a566); box-shadow: 0 10px 26px rgba(46,224,138,.28), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .12s }
+#app .start-screen .start-play .hp-play-ic { width: 28px; height: 28px; padding: 7px 8px 7px 6px; border-radius: 50%; background: rgba(4,21,13,.85); color: #7ef0b8; font-size: 0 }
+#app .start-screen .start-pass { position: relative; min-height: 64px; border-radius: 20px; gap: 6px; color: #2a1a02; font-size: 16px; letter-spacing: 1px; border: 1px solid rgba(255,236,170,.7); background: linear-gradient(135deg,#ffd36a,#e79a1c); box-shadow: 0 10px 26px rgba(231,154,28,.25), inset 0 1px 0 rgba(255,255,255,.4); flex-direction: column }
+#app .start-screen .start-pass .hp-crown { width: 16px; height: 16px; color: #5a3500 }
+#app .start-screen .start-pass.ready { border-color: #fff3c4 }
+#app .start-screen .start-shortcuts { gap: 10px }
+#app .start-screen .start-shortcut { min-height: 54px; border-radius: 18px; gap: 10px; font-size: 15px; font-weight: 900; border: 1px solid rgba(255,255,255,.10); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06) }
+#app .start-screen .start-shortcut:first-child { border-color: rgba(126,240,184,.25) }
+#app .start-screen .start-shortcut:last-child { border-color: rgba(245,196,81,.28) }
+#app .start-screen .hp-sc-ic { width: 32px; height: 32px; padding: 7px; border-radius: 11px; background: rgba(126,240,184,.12); color: #7ef0b8 }
+#app .start-screen .start-shortcut:last-child .hp-sc-ic { background: rgba(245,196,81,.14); color: #f5c451 }
+#app .start-screen .start-shortcut small { color: #f5c451; font-size: 15px; font-weight: 900 }
+#app .start-screen .start-bottom { margin-top: auto; padding: 10px 0 2px; border-top: 1px solid rgba(255,255,255,.09); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 }
+#app .start-screen .start-bottom button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; font-size: 11px; font-weight: 800; color: #9fb8ab }
+#app .start-screen .start-bottom button + button { border-right: 1px solid rgba(255,255,255,.09) }
+#app .start-screen .start-bottom .hp-nav-ic { width: 20px; height: 20px }
+#app .start-screen .start-bottom #reset-game-data { color: rgba(251,113,133,.9) }
+.hp-modal { text-align: center; max-width: 300px; border-radius: 24px; border: 1px solid rgba(251,113,133,.35); background: linear-gradient(160deg, rgba(20,44,32,.97), rgba(8,22,15,.98)) }
+.hp-modal-ic { width: 48px; height: 48px; padding: 11px; margin: 0 auto 10px; border-radius: 16px; color: #fb7185; background: rgba(251,113,133,.14); border: 1px solid rgba(251,113,133,.32) }
+.hp-modal h2 { margin: 0 0 16px; font-size: 17px; font-weight: 900 }
+.hp-modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.hp-modal-btns button { min-height: 44px; border: 0; border-radius: 14px; font-size: 14px; font-weight: 900; color: #fff; cursor: pointer }
+.hp-m-cancel { background: rgba(255,255,255,.10) }
+.hp-m-ok { background: linear-gradient(135deg,#f43f5e,#be123c); box-shadow: 0 6px 18px rgba(244,63,94,.3) }
+`;
+    function hpInjectStyle() {
+      let st = document.getElementById("gg-home-pro");
+      if (!st) { st = document.createElement("style"); st.id = "gg-home-pro"; document.head.appendChild(st); }
+      st.textContent = HP_CSS;
+    }
+
     function resetGameData() {
-      if (!window.confirm("هل تريد مسح كل بياناتك في اللعبة؟ سيتم حذف السجل والتشكيلة والكوينز المحفوظة وإرجاع رصيد البداية إلى 9,000,000. صور اللاعبين ستظل محفوظة.")) return;
+      if (document.querySelector("[data-reset-modal]")) return;
+      const ov = document.createElement("div");
+      ov.className = "pick-overlay sale-overlay";
+      ov.setAttribute("data-reset-modal", "");
+      ov.innerHTML = `<div class="pick-dialog hp-modal" role="dialog" aria-modal="true" aria-labelledby="hp-reset-t">
+        <div class="hp-modal-ic">${HP_ICONS.warn}</div>
+        <h2 id="hp-reset-t">مسح بيانات اللعبة؟</h2>
+        <div class="hp-modal-btns"><button type="button" class="hp-m-cancel">إلغاء</button><button type="button" class="hp-m-ok">امسح</button></div>
+      </div>`;
+      document.body.appendChild(ov);
+      ov.querySelector(".hp-m-cancel").onclick = () => ov.remove();
+      ov.onclick = e => { if (e.target === ov) ov.remove(); };
+      ov.querySelector(".hp-m-ok").onclick = () => { ov.remove(); doResetGameData(); };
+    }
+
+    function doResetGameData() {
       cancelGameTimers();
       killNet();
       resetOpponent();
@@ -83,11 +178,12 @@
         ? Math.round(homeStarters.reduce((sum, player) => sum + player.r, 0) / homeStarters.length)
         : null;
       const homeRating = homeBaseRating === null ? "—" : homeCoach ? coachAdjustedPower(homeBaseRating, homeCoach) : homeBaseRating;
+      hpInjectStyle();
       app.innerHTML = `
   <main class="start-screen" aria-label="شاشة بداية GG">
     <header class="start-head">
-      <div class="start-brand"><div class="start-head-icons"><button type="button" class="start-icon-btn" id="home-notifs" aria-label="الإشعارات"><span aria-hidden="true">🔔</span><span class="start-icon-badge" hidden></span></button><button type="button" class="start-icon-btn" id="home-gifts" aria-label="الهدايا"><span aria-hidden="true">🎁</span><span class="start-icon-badge" hidden></span></button></div></div>
-      <div class="wallet-badge brand-wallet" aria-label="رصيد الكوينز"><span>🪙</span><b>${formatCoins(guestProgress.coins)}</b></div>
+      <div class="start-brand"><div class="start-head-icons"><button type="button" class="start-icon-btn" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button><button type="button" class="start-icon-btn is-gift" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button></div></div>
+      <div class="wallet-badge brand-wallet" aria-label="رصيد الكوينز"><span class="hp-coin">${HP_ICONS.ball}</span><b>${formatCoins(guestProgress.coins)}</b></div>
     </header>
     <section class="start-hero" aria-label="ابدأ رحلتك الكروية">
       <div class="start-pitch" aria-hidden="true"><span class="start-goal top"></span><span class="start-goal bottom"></span></div>
@@ -98,18 +194,18 @@
       <span class="start-summary-value"><b>${homeStarters.length}/11</b><small>لاعب</small></span>
       <span class="start-summary-value"><b dir="ltr">${homeClub ? esc(formationById(homeClub.formation).id) : "—"}</b><small>الخطة</small></span>
       <span class="start-summary-value start-summary-rating"><b>${homeRating}</b><small>التقييم</small></span>
-      <span class="start-summary-arrow" aria-hidden="true">‹</span>
+      <span class="start-summary-arrow" aria-hidden="true">${HP_ICONS.chev}</span>
     </button>
     <div class="start-actions">
-      <button class="start-play" id="go"><span>ابدأ اللعب</span><span aria-hidden="true">‹</span></button>
-      <button class="start-pass" id="home-season" type="button" aria-label="GG PASS"><b>GG PASS</b></button>
+      <button class="start-play" id="go"><span>ابدأ اللعب</span><span class="hp-play-ic" aria-hidden="true">${HP_ICONS.play}</span></button>
+      <button class="start-pass" id="home-season" type="button" aria-label="GG PASS"><span class="hp-crown" aria-hidden="true">${HP_ICONS.crown}</span><b>GG PASS</b></button>
     </div>
     <nav class="start-shortcuts" aria-label="اختصارات اللعبة">
-      <button class="start-shortcut" id="home-market">🛒 <span>السوق</span></button>
-      <button class="start-shortcut" id="home-packs">🎁 <span>حزم· ${freePackChances}</span></button>
+      <button class="start-shortcut" id="home-market"><span class="hp-sc-ic">${HP_ICONS.cart}</span><span>السوق</span></button>
+      <button class="start-shortcut" id="home-packs"><span class="hp-sc-ic">${HP_ICONS.pack}</span><span>حزم</span><small>${freePackChances}</small></button>
     </nav>
     <div class="asset-slot" id="asset-slot"></div>
-    <footer class="start-bottom"><button id="record">سجل المباريات</button><button id="how">طريقة اللعب</button><button id="reset-game-data">مسح البيانات</button></footer>
+    <footer class="start-bottom"><button id="record"><span class="hp-nav-ic">${HP_ICONS.history}</span>سجل المباريات</button><button id="how"><span class="hp-nav-ic">${HP_ICONS.how}</span>طريقة اللعب</button><button id="reset-game-data"><span class="hp-nav-ic">${HP_ICONS.trash}</span>مسح البيانات</button></footer>
   </main>`;
       $("go").onclick = () => { buzz(8); screenModes() };
       $("record").onclick = screenRecord;

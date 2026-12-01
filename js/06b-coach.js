@@ -10,6 +10,8 @@
   const TICK_MS = 100;
   const NEWS_MS = 2000;   /* الحدث بيظهر ثانيتين، وعداد المباراة واقف طول المدة دي */
   const MAX_SUBS = 4;             /* أقصى عدد تبديلات في المباراة */
+  const PAUSE_BUDGET_MS = 20000;  /* أونلاين: 20 ثانية إيقاف للاعب في المباراة كلها */
+  const CHANGE_LEAD = 5;          /* أونلاين: التبديل/التكتيك بيتنفذ عند الجهازين بعد ٥ دقايق مباراة من لحظة الطلب */
   const SUB_WINDOW_MS = 10000;    /* 10 ثواني لاختيار التبديل والساعة واقفة */
 
   const CG = {
@@ -20,10 +22,11 @@
     subsLeft: MAX_SUBS, subOpen: false, subIn: -1, subOut: -1, subTimer: null,
     timer: null, lastTs: 0, myName: "فريقي", oppName: "الخصم",
     tactics: null, tacticsBreakdown: null, split: null, oppSplit: null,
-    used: [], sentOff: [], openCard: -1,
-    penOpen: false, penTimer: null, penLeft: 0, penMine: true, penFoul: "",
-    benchPick: -1, benchVisible: false, tacticsView: "lineup", suppressClick: false,
-    finalRatings: null, finalOppRatings: null, finalMvp: null, pickFormation: null
+    used: [], sentOff: [], off: {}, offAt: {}, openCard: -1,
+    penOpen: false, penTimer: null, penLeft: 0, penMine: true, penFoul: "", penReason: "",
+    benchPick: -1, benchVisible: false, tacticsView: "lineup", suppressClick: false, swapPick: -1,
+    finalRatings: null, finalOppRatings: null, finalMvp: null, finalMvpSide: null, pickFormation: null,
+    online: false, guest: false, pendingOpp: null, onlineReady: false, onlineStarted: false, onlineLeft: 0, onlineTimer: null, lobbyTimer: null
   };
 
   const el = id => document.getElementById(id);
@@ -50,11 +53,40 @@
 .ggm-ev .ac.error{background:#ff5d5d}
 .ggm-ev .ac.combo{background:#9d7bff}
 .ggm-pill{padding:0 6px;font-size:11px;min-height:38px;white-space:nowrap}
-.ggm-lineup{--card-w:58px;padding:26px 4px 16px;gap:8px;margin:0;overflow:visible}
+.ggm-lineup{--card-w:var(--luw,58px);padding:26px 4px 16px;gap:8px;margin:0;overflow:visible}
+.match-lineup-view .match-pitch.single.fut-pitch{--card-w:var(--luw,58px);padding:26px 4px 16px;gap:8px;margin:0;height:auto;overflow:visible}
+.match-lineup-view .match-pitch.single.fut-pitch .pitch-row{overflow:visible;padding:4px 0;justify-content:space-evenly;gap:2px}
+.match-lineup-view .match-pitch.single.fut-pitch .pitch-player{overflow:visible;position:relative;flex:0 0 auto;max-width:none;padding:0}
 .ggm-lineup .pitch-row{overflow:visible;padding:4px 0}
 .ggm-lineup .pitch-player{overflow:visible}
 .ggm-lineup .pitch-row{justify-content:space-evenly;gap:2px}
 .ggm-lineup .pitch-player{position:relative}
+.ggm-lu-actions{display:flex;gap:8px}
+.ggm-lu-actions .btn{flex:1;min-width:0}
+.ggm-lu-hint{font-size:11.5px;font-weight:800;color:var(--mu);text-align:center}
+.lu-card{border:0;background:none;padding:0;border-radius:14px}
+.ggm-sheet [data-ggm-slot]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ggm-lu-bench{flex:0 0 auto;min-height:calc(var(--luw,58px) * 1.345 + 24px);touch-action:pan-x;display:flex;gap:8px;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:none;--card-w:var(--luw,58px)}
+.ggm-lu-bench::-webkit-scrollbar{display:none}
+.ggm-bn{flex:0 0 var(--luw,58px);width:var(--luw,58px);display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;border-radius:10px;position:relative}
+.ggm-lu-bench .ggm-bn .fc{width:var(--luw,58px);height:calc(var(--luw,58px) * 1.345);min-height:0;flex:0 0 auto;margin:0;position:relative;overflow:visible}
+.ggm-lu-bench .ggm-bn{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible}
+.ggm-bn small{font-size:8.5px;font-weight:900;color:var(--mu);white-space:nowrap}
+.ggm-bn.used{opacity:.35;filter:grayscale(1)}
+.ggm-bn.lu-sel{outline:2px solid var(--ac);outline-offset:3px}
+.ggm-bench-note b{color:var(--ac)}
+.lu-card.lu-sel{outline:2px solid var(--ac);outline-offset:3px}
+.formation-option[disabled]{opacity:.35}
+/* كارت الإنذار/الطرد جنب تقييم اللاعب في الملعب */
+.ggm-cards{position:absolute;top:-6px;left:50%;transform:translateX(16px);z-index:4;display:flex;gap:2px;align-items:center}
+.ggm-cards i{display:block;width:7px;height:10px;border-radius:1.5px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ggm-cards i.yc{background:#f5c451}
+.ggm-cards i.rc{background:#ff5d5d}
+.match-cards-badge{display:inline-flex;gap:2px;align-items:center;margin-inline-start:5px;vertical-align:middle;z-index:6}
+.match-cards-badge i{display:block;width:7px;height:10px;border-radius:1.5px;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+.match-cards-badge i.yc{background:#f5c451}
+.match-cards-badge i.rc{background:#ff5d5d}
+.match-player-art .match-cards-badge{position:absolute;top:2px;inset-inline-start:4px;margin:0}
 .ggm-rt-badge{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;font:900 10.5px Cairo,sans-serif;padding:1px 6px;border-radius:999px;background:#2ee08a;color:#04150d;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .ggm-rt-badge.mid{background:#f6c453;color:#241a02}
 .ggm-rt-badge.low{background:#ff5d5d;color:#2a0606}
@@ -135,6 +167,11 @@
 .ggm-std{flex:1;color:var(--mu);font-size:11px;font-weight:700}
 .ggm-lbl{flex:0 0 104px;font-size:12px;font-weight:800;padding:0 8px}
 .ggm-sheet{position:fixed;inset:0;z-index:99998;background:rgba(3,10,7,.74);display:flex;align-items:flex-end;justify-content:center}
+.ggm-sheet-in.t1 .ggm-st-row{padding:3px 4px}.ggm-sheet-in.t1 .ggm-st-head{padding:6px 8px}.ggm-sheet-in.t1{gap:6px}
+.ggm-sheet-in.t2 .ggm-st-row{padding:1px 4px}.ggm-sheet-in.t2 .ggm-st-row span{font-size:11px}.ggm-sheet-in.t2 .ggm-st-row b{font-size:12px}.ggm-sheet-in.t2 .ggm-st-head{padding:4px 8px}.ggm-sheet-in.t2 .ggm-crest{width:26px;height:26px;font-size:12px}.ggm-sheet-in.t2 .ggm-st-score b{font-size:20px}.ggm-sheet-in.t2{gap:4px;padding-top:8px}
+.ggm-sheet-in.t3 .ggm-st-row{padding:0 4px}.ggm-sheet-in.t3 .ggm-st-row span,.ggm-sheet-in.t3 .ggm-st-row b{font-size:10.5px}.ggm-sheet-in.t3 .ggm-st-team small{display:none}.ggm-sheet-in.t3 .btn{min-height:38px;padding-top:6px;padding-bottom:6px}
+.ggm-sheet-in.ggm-lu-sheet{max-height:calc(100dvh - 6px);max-height:calc(100vh - 6px);gap:6px;padding-top:10px}
+.ggm-sheet-in.ggm-lu-sheet .ggm-lu-hint{font-size:11px}
 .ggm-sheet-in{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;gap:10px;max-height:88vh;overflow:auto}
 .ggm-sheet-title{font-size:14px;font-weight:900}
 .ggm-sheet-note{font-size:11.5px;font-weight:700;color:var(--mu);line-height:1.5}
@@ -256,6 +293,10 @@
 .ggm-round{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);font:900 13px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ggm-pill{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:900 12.5px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 .ggm-pill b{color:var(--ac)}
+.ggm-round.off{opacity:.35}
+.ggm-remote{position:fixed;top:10px;left:0;right:0;z-index:99997;display:flex;justify-content:center;pointer-events:none}
+.ggm-remote span{background:rgba(8,20,14,.96);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:900 13px Cairo,sans-serif;color:var(--tx)}
+.ggm-style{display:flex;flex-direction:column;gap:8px}
 .ggm-pop{position:fixed;left:0;right:0;bottom:66px;z-index:99996;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
 .ggm-pop-in{width:100%;max-width:400px;background:rgba(8,20,14,.97);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:overlay-in .16s ease both}
 .ggm-pop-ico i{width:12px;height:16px;border-radius:2px;display:block}
@@ -355,6 +396,13 @@
   const PEN_CHANCE = 0.34;      /* احتمال إن الخطأ في المنطقة يبقى ركلة جزاء */
   const PEN_BASE = 0.76;        /* نسبة التسجيل الأساسية */
 
+  /* أونلاين: الضيف بيشغّل نفس المحاكاة بالاتجاه المعاكس، فكل مفتاح عشوائي بيتحدد بالجهة "القانونية" (المضيف = أنا) عشان النتيجة تطلع واحدة عند الطرفين */
+  function cm(mine) { return CG.guest ? !mine : !!mine; }
+  function oppPlayers() {
+    const o = CG.opp || {};
+    if (CG.online && Array.isArray(o.players) && o.players.length && o.players.every(Boolean)) return o.players.slice();
+    return (o.names || []).map(name => findPlayer(name));
+  }
   function hashRoll(seed, minute, salt) {
     let h = (seed ^ Math.imul(minute + 1, 0x9E3779B1) ^ Math.imul(salt, 0x85EBCA6B)) | 0;
     h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D);
@@ -713,18 +761,18 @@
     const seed = CG.seed;
     const letterOf = mine => (mine ? (result.mine ? "A" : "B") : (result.mine ? "B" : "A"));
     let out = incidents.slice();
-    [true, false].forEach(mine => {
+    (CG.guest ? [false, true] : [true, false]).forEach(mine => {
       const tactics = mine ? CG.tactics : CG.oppTactics;
       const level = tactics && tactics.aggr === "hard" ? 1 : tactics && tactics.aggr === "soft" ? -1 : 0;
       if (!level) return;
       const kA = intK(tactics, "aggr");
-      const salt = mine ? 0 : 50;
+      const salt = cm(mine) ? 0 : 50;
       const letter = letterOf(mine);
       if (level < 0) {
         out = out.filter(event => !(event.type === "yellow" && event.s === letter && hashRoll(seed, event.m, 950 + salt) < Math.min(0.8, 0.4 * kA)));
         return;
       }
-      const players = mine ? CG.players : ((CG.opp && CG.opp.names) || []).map(name => findPlayer(name));
+      const players = mine ? CG.players : oppPlayers();
       const slots = mine ? CG.slots : ((CG.opp && CG.opp.slots) || formationSlots(CG.opp && CG.opp.formation));
       const yellowed = new Set(out.filter(event => event.type === "yellow" && event.s === letter).map(event => event.who));
       const gone = new Set(out.filter(event => event.type === "red" && event.s === letter).map(event => event.who));
@@ -762,6 +810,31 @@
         }
       }
     });
+    /* نسبة الإنذارات بتقل للاعب الأعلى تقييمًا: التقييم بيحدد احتمال إن الكارت يفضل.
+       السحب من نفس الـseed والاسم، فالجهازين بيشوفوا نفس الكروت. */
+    const eventMine = event => (event.s === "A") === result.mine;
+    const ratingOfEvent = event => {
+      const list = eventMine(event) ? (CG.players || []) : (oppPlayers() || []);
+      const found = list.find(player => player && player.n === event.who);
+      return found ? (found.r || 80) : 80;
+    };
+    out = out.filter(event => {
+      if (event.type !== "yellow" && event.type !== "red") return true;
+      /* الإيقاع العالي والضغط العالي بيزوّدوا الأخطاء والكروت */
+      const tempoSide = ev => {
+        const tactics = eventMine(ev) ? (CG.tactics || {}) : (CG.oppTactics || {});
+        const aggr = tactics.aggr === "hard" ? 0.28 : tactics.aggr === "soft" ? -0.22 : 0;
+        const press = tactics.press === "high" ? 0.18 : tactics.press === "low" ? -0.12 : 0;
+        const line = tactics.line === "high" ? 0.08 : 0;
+        return clampNum(0.55, 1.7, 1 + aggr + press + line);
+      };
+      const keep = clampNum(0.45, 1.35, (1.12 - (ratingOfEvent(event) - 70) * 0.018) * tempoSide(event));
+      return hashRoll(seed, event.m, "cardrate" + (event.who || "") + (event.s || "")) < keep;
+    });
+    /* سبب الكارت بيتحسب مع الحدث نفسه عشان يظهر في المباشر والسجل */
+    out = out.map(event => (event.type === "yellow" || event.type === "red")
+      ? Object.assign({}, event, { reason: cardReason(event.m, event.who, event.type) })
+      : event);
     return out;
   }
 
@@ -770,27 +843,31 @@
     const hasOpp = !!(CG.opp && CG.opp.names && CG.opp.names.length && CG.oppTactics);
     const oppTactics = hasOpp ? CG.oppTactics : NEUTRAL_TACTICS;
     const oppProfile = hasOpp
-      ? sideProfile(CG.opp.names.map(name => findPlayer(name)), CG.opp.slots || formationSlots(CG.opp.formation), formationRoleSlots(CG.opp.formation))
+      ? sideProfile(oppPlayers(), CG.opp.slots || formationSlots(CG.opp.formation), formationRoleSlots(CG.opp.formation))
       : mineProfile;
     const mine = tacticFx(CG.tactics || NEUTRAL_TACTICS, oppTactics, mineProfile, oppProfile);
     const opp = tacticFx(oppTactics, CG.tactics || NEUTRAL_TACTICS, oppProfile, mineProfile);
     return { me: mixFx(mine, opp), opp: mixFx(opp, mine) };
   }
 
-  function teamSplit() {
-    const roles = formationRoleSlots(CG.formation);
-    const lines = lineAverages(CG.players, CG.slots, roles);
-    const baseRating = lineupBaseRating(CG.players, CG.formation);
-    const base = baseRating === null ? Math.round(CG.players.reduce((sum, player) => sum + player.r, 0) / 11) : baseRating;
-    const coachBonus = coachAdjustedPower(base, CG.coach) - base;
-    const breakdown = tacticsBreakdown(CG.players, CG.slots, CG.tactics);
-    const parts = tacticSplit(breakdown, CG.tactics);
-    const avgSpot = CG.players.reduce((sum, player, index) => sum + (player ? spotOf(player, index).y : 45), 0) / Math.max(1, CG.players.length);
-    const baseSpot = CG.players.reduce((sum, player, index) => sum + defaultSpot(index).y, 0) / Math.max(1, CG.players.length);
+  /* حساب قوة الهجوم والدفاع لأي فريق (أنا أو الخصم الأونلاين) بنفس المعادلة بالظبط، عشان النتيجة تطلع واحدة عند الطرفين */
+  function splitOf(players, slots, formation, coach, tactics, fx) {
+    const roles = formationRoleSlots(formation);
+    const lines = lineAverages(players, slots, roles);
+    const baseRating = lineupBaseRating(players, formation);
+    const base = baseRating === null ? Math.round(players.reduce((sum, player) => sum + player.r, 0) / 11) : baseRating;
+    const coachBonus = coachAdjustedPower(base, coach) - base;
+    const breakdown = tacticsBreakdown(players, slots, tactics);
+    const parts = tacticSplit(breakdown, tactics);
+    const spots = (tactics && tactics.spots) || {};
+    /* البقعة الافتراضية بتتحسب من خطة الفريق نفسه (formation) مش من خطتي أنا،
+       وإلا كل جهاز كان بيحسب فريق الخصم بخطة مختلفة والنتيجة تفترق أونلاين. */
+    const spotY = index => { const saved = spots[index]; return saved && Number.isFinite(saved.x) && Number.isFinite(saved.y) ? saved.y : defaultSpot(index, formation).y; };
+    const avgSpot = players.reduce((sum, player, index) => sum + (player ? spotY(index) : 45), 0) / Math.max(1, players.length);
+    const baseSpot = players.reduce((sum, player, index) => sum + defaultSpot(index, formation).y, 0) / Math.max(1, players.length);
     const advance = clampNum(-2, 2, (baseSpot - avgSpot) * 0.25);
-    const fx = matchFx().me;
-    const midBase = sideProfile(CG.players, CG.slots, roles).mid;
-    const midDelta = tacticMid(CG.tactics);
+    const midBase = sideProfile(players, slots, roles).mid;
+    const midDelta = tacticMid(tactics);
     return {
       att: lines.att + coachBonus + parts.att + advance + fx.att,
       def: lines.def + coachBonus + parts.def - advance + fx.def,
@@ -802,11 +879,18 @@
     };
   }
 
+  function teamSplit() {
+    return splitOf(CG.players, CG.slots, CG.formation, CG.coach, CG.tactics, matchFx().me);
+  }
+
   function oppSplit() {
     const opp = CG.opp || {};
+    if (CG.online && CG.oppTactics && CG.oppTactics.roles) {
+      return splitOf(oppPlayers(), opp.slots || formationSlots(opp.formation), opp.formation, opp.coach, CG.oppTactics, matchFx().opp);
+    }
     const slots = opp.slots || formationSlots(opp.formation);
     const roles = formationRoleSlots(opp.formation);
-    const players = (opp.names || []).map(name => findPlayer(name));
+    const players = oppPlayers();
     const lines = lineAverages(players, slots, roles);
     const coachBonus = Number.isFinite(opp.avg) && Number.isFinite(opp.baseAvg) ? opp.avg - opp.baseAvg : 0;
     const fx = matchFx().opp;
@@ -830,7 +914,7 @@
   }
 
   function goalPool(mine, sentOff) {
-    const players = mine ? CG.players : ((CG.opp && CG.opp.names) || []).map(name => findPlayer(name));
+    const players = mine ? CG.players : oppPlayers();
     const slots = mine ? CG.slots : ((CG.opp && CG.opp.slots) || formationSlots(CG.opp && CG.opp.formation));
     return (players || []).map((player, index) => {
       if (!player || sentOff.has(player.n)) return null;
@@ -841,21 +925,37 @@
   }
 
   function goalAt(minute, mine, seed, sentOff) {
+    /* هدف عكسي (طلب تارق): نادر جدًا، وبيزيد كل ما حارس الفريق اللي بيتلغي عليه الهدف أضعف */
+    const keeper = keeperRating(!mine);
+    const ownChance = clampNum(0.003, 0.02, OWN_GOAL_BASE * (1 + (88 - keeper) / 25));
+    if (hashRoll(seed, minute, cm(mine) ? 707 : 808) < ownChance) {
+      const ownPool = ownGoalPool(!mine, sentOff);
+      if (ownPool.length) {
+        const ownTotal = ownPool.reduce((sum, entry) => sum + entry.weight, 0);
+        let ownRoll = hashRoll(seed, minute, cm(mine) ? 717 : 818) * ownTotal;
+        let ownScorer = ownPool[ownPool.length - 1];
+        for (let index = 0; index < ownPool.length; index++) {
+          ownRoll -= ownPool[index].weight;
+          if (ownRoll <= 0) { ownScorer = ownPool[index]; break; }
+        }
+        return { m: minute, type: "goal", who: ownScorer.name, own: true, me: mine };
+      }
+    }
     const pool = goalPool(mine, sentOff);
     if (!pool.length) return { m: minute, type: "goal", who: mine ? CG.myName : CG.oppName, me: mine };
     const total = pool.reduce((sum, entry) => sum + entry.weight, 0);
-    let roll = hashRoll(seed, minute, mine ? 101 : 202) * total;
+    let roll = hashRoll(seed, minute, cm(mine) ? 101 : 202) * total;
     let scorer = pool[pool.length - 1];
     for (let index = 0; index < pool.length; index++) {
       roll -= pool[index].weight;
       if (roll <= 0) { scorer = pool[index]; break; }
     }
     let assist = null;
-    if (hashRoll(seed, minute, mine ? 303 : 404) < 0.66) {
+    if (hashRoll(seed, minute, cm(mine) ? 303 : 404) < 0.66) {
       const others = pool.filter(entry => entry.name !== scorer.name);
       const rest = others.reduce((sum, entry) => sum + entry.weight, 0);
       if (rest > 0) {
-        let roll2 = hashRoll(seed, minute, mine ? 505 : 606) * rest;
+        let roll2 = hashRoll(seed, minute, cm(mine) ? 505 : 606) * rest;
         for (let index = 0; index < others.length; index++) {
           roll2 -= others[index].weight;
           if (roll2 <= 0) { assist = others[index].name; break; }
@@ -881,12 +981,11 @@
         splitMe.att + fadeMe.att - RED_ATT * redsMe * decay, splitMe.def + fadeMe.def - RED_DEF * redsMe * decay,
         splitOpp.att + fadeOpp.att - RED_ATT * redsOpp * decay, splitOpp.def + fadeOpp.def - RED_DEF * redsOpp * decay
       );
-      if (hashRoll(seed, minute, 11) < xg.xgMe / 90) {
-        out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who))));
-      }
-      if (hashRoll(seed, minute, 23) < xg.xgOpp / 90) {
-        out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who))));
-      }
+      const goalMe = hashRoll(seed, minute, CG.guest ? 23 : 11) < xg.xgMe / 90;
+      const goalOpp = hashRoll(seed, minute, CG.guest ? 11 : 23) < xg.xgOpp / 90;
+      const addMe = () => { if (goalMe) out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who)))); };
+      const addOpp = () => { if (goalOpp) out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who)))); };
+      if (CG.guest) { addOpp(); addMe(); } else { addMe(); addOpp(); }
     }
     return out;
   }
@@ -912,7 +1011,8 @@
       formation: CG.formation,
       slots: CG.slots,
       coach: CG.coach,
-      seed: CG.seed
+      /* أونلاين: المحاكي بيرتّب الفريقين بمفتاح فيه الـseed. لو الفريقين متطابقين (نفس اللاعبين) كل جهاز كان بيعتبر نفسه الأول فبيشوفوا نفس النتيجة. فالضيف seed بتاعه +1 عشان الترتيب يبقى ثابت عند الاتنين. */
+      seed: CG.online && CG.guest ? ((CG.seed + 1) >>> 0) : CG.seed
     };
   }
 
@@ -927,8 +1027,32 @@
     CG.oppSplit = oppSplit();
     /* المحاكي بيستخدم للإنذارات والطرد بس؛ الأهداف بتيجي من موديل الهجوم/الدفاع فوق */
     const incidents = aggressionIncidents(result.ev.filter(event => event.type !== "goal"), result);
+    /* خروج اللاعبين (طرد/تبديل) بيتحدد قبل حساب الأفعال، عشان إحصائياته تقف عند الخروج.
+       المفتاح فريق + اسم، فنيمار عندي غير نيمار عند الخصم */
+    CG.offAt = {};
+    const incMine = event => (event.s === "A") === result.mine;
+    const noteStatOff = (name, mine, minute) => {
+      if (!name) return;
+      const key = sk(mine, name);
+      if (CG.offAt[key] === undefined || CG.offAt[key] > minute) CG.offAt[key] = minute;
+    };
+    CG.feed.forEach(event => {
+      if ((event.type === "red" || event.type === "sub") && event.who) noteStatOff(event.who, evMine(event), event.m);
+    });
+    const yellowSeen = {};
+    incidents.slice().sort((a, b) => a.m - b.m).forEach(event => {
+      if (!event.who) return;
+      const mineSide = incMine(event);
+      if (event.type === "red") noteStatOff(event.who, mineSide, event.m);
+      if (event.type === "yellow") {
+        const key = sk(mineSide, event.who);
+        yellowSeen[key] = (yellowSeen[key] || 0) + 1;
+        if (yellowSeen[key] >= 2) noteStatOff(event.who, mineSide, event.m);
+      }
+    });
     const goals = goalEvents(CG.split, CG.oppSplit, incidents, result);
-    buildActions(goals);
+    const extra = buildActions(goals);
+    if (extra && extra.length) Array.prototype.push.apply(goals, extra);
     CG.future = incidents.concat(goals, newsOnly(CG.commentary || []))
       .filter(event => event.m > fromMinute)
       .sort((a, b) => a.m - b.m)
@@ -940,6 +1064,43 @@
         if (out.type === "sub") { const incoming = out.who, outgoing = out.for; out.who = outgoing; out.for = incoming; }
         return out;
       });
+    /* اللاعب اللي خرج من الملعب (طرد أو تبديل) مينفعش يظهر في أي حدث بعد خروجه،
+       ومينفعش يتطرد مرتين، ومينفعش يرجع تاني. المفتاح فريق + اسم. */
+    CG.off = {};
+    const noteOff = (map, name, mine, minute, why) => {
+      if (!name) return;
+      const key = sk(mine, name);
+      const info = map[key];
+      if (!info || info.m > minute) map[key] = { m: minute, why: why };
+    };
+    CG.feed.forEach(event => {
+      if ((event.type === "red" || event.type === "sub") && event.who) noteOff(CG.off, event.who, evMine(event), event.m, event.type);
+    });
+    const futureOff = Object.assign({}, CG.off);
+    /* التبديل والطرد المنتظرين في الطابور بيقفلوا اللاعب من دقيقتهم */
+    CG.future.forEach(event => {
+      if ((event.type === "red" || event.type === "sub") && event.who) noteOff(futureOff, event.who, evMine(event), event.m, event.type);
+    });
+    /* إنذارين لنفس اللاعب (في نفس الفريق بس) = خروج عند التاني */
+    const yellowCount = {};
+    CG.feed.forEach(event => { if (event.type === "yellow" && event.who) { const key = sk(evMine(event), event.who); yellowCount[key] = (yellowCount[key] || 0) + 1; } });
+    CG.future.slice().sort((a, b) => a.m - b.m).forEach(event => {
+      if (event.type !== "yellow" || !event.who) return;
+      const key = sk(evMine(event), event.who);
+      yellowCount[key] = (yellowCount[key] || 0) + 1;
+      if (yellowCount[key] >= 2) noteOff(futureOff, event.who, evMine(event), event.m, "red");
+    });
+    CG.future = CG.future.filter(event => {
+      if (event.type === "sub") return true;
+      if (event.type === "red") {
+        const info = futureOff[sk(evMine(event), event.who)];
+        return !info || event.m <= info.m;              /* طرد تاني لنفس اللاعب يتشال */
+      }
+      return !evPairs(event).some(pair => { const info = futureOff[sk(pair[1], pair[0])]; return info && event.m > info.m; });
+    });
+    Object.keys(CG.off).forEach(key => { CG.offAt[key] = CG.off[key].m; });
+    Object.keys(futureOff).forEach(key => { if (CG.offAt[key] === undefined) CG.offAt[key] = futureOff[key].m; });
+    CG.sentOff = Object.keys(CG.off).filter(key => key.indexOf("m:") === 0 && CG.off[key].why === "red").map(key => key.slice(2));
   }
 
   /* الأخبار المعروضة أقل من الأفعال المحسوبة: كل فعل بيتحسب في الإحصائيات،
@@ -961,7 +1122,7 @@
     const now = performance.now();
     const dt = now - CG.lastTs;
     CG.lastTs = now;
-    if (!CG.running || CG.paused || CG.halftime || CG.subOpen || CG.penOpen) { paintClock(); return; }
+    if (!CG.running || CG.paused || CG.halftime || CG.subOpen || CG.penOpen || (CG.remote && (CG.remote.pause || CG.remote.sub))) { paintClock(); return; }
     if (CG.holdUntil && now < CG.holdUntil) { paintClock(); return; }
     CG.elapsed += dt;
     if (CG.elapsed >= HALF_MS) {
@@ -974,7 +1135,7 @@
     paintClock();
   }
 
-  function advanceTo(minute, force) {
+  function rawAdvance(minute, force) {
     CG.minute = minute;
     while (CG.future.length && CG.future[0].m <= minute) {
       if (!force && CG.holdUntil && performance.now() < CG.holdUntil) break;
@@ -982,11 +1143,70 @@
     }
   }
 
+  /* أونلاين: التغييرات (تبديل/تكتيك) بتتنفذ عند الجهازين في نفس الدقيقة بنفس الترتيب،
+     وبعد ما كل أحداث الدقيقة دي تتعرض، عشان النتيجة تفضل واحدة */
+  function advanceTo(minute, force) {
+    for (;;) {
+      const next = CG.pending && CG.pending[0];
+      if (!next || next.E > minute) break;
+      rawAdvance(next.E, force);
+      if (CG.future.length && CG.future[0].m <= next.E) return;
+      CG.pending.shift();
+      applyChange(next);
+    }
+    rawAdvance(minute, force);
+  }
+
+  /* أسباب ركلة الجزاء: بتتسحب من نفس الحدث بنفس الـseed على الجهازين،
+     فالسبب بيبقى واحد عند الاتنين مهما كان مين اللي بيسدد. */
+  const PEN_REASONS = [
+    { name: "عرقلة", weight: 30 },
+    { name: "لمسة يد", weight: 22 },
+    { name: "دفع", weight: 16 },
+    { name: "إعاقة", weight: 14 },
+    { name: "تدخل متأخر", weight: 12 },
+    { name: "عرقلة الحارس", weight: 6 }
+  ];
+  const CARD_REASONS = [
+    { name: "عرقلة", weight: 34 },
+    { name: "دفع", weight: 20 },
+    { name: "إعاقة", weight: 18 },
+    { name: "تدخل متأخر", weight: 16 },
+    { name: "لمسة يد", weight: 12 }
+  ];
+  const RED_REASONS = [
+    { name: "تدخل عنيف", weight: 46 },
+    { name: "إعاقة واضحة", weight: 24 },
+    { name: "لمسة يد متعمدة", weight: 18 },
+    { name: "إهانة الحكم", weight: 12 }
+  ];
+  function cardReason(minute, who, type) {
+    const table = type === "red" ? RED_REASONS : CARD_REASONS;
+    const total = table.reduce((sum, item) => sum + item.weight, 0);
+    let roll = hashRoll(CG.seed, minute, "cardreason" + (who || "") + type) * total;
+    for (let index = 0; index < table.length; index++) {
+      roll -= table[index].weight;
+      if (roll <= 0) return table[index].name;
+    }
+    return table[table.length - 1].name;
+  }
+
+  function penaltyReason(minute, who, type) {
+    const table = type === "red" ? PEN_REASONS.filter(r => r.name !== "لمسة يد") : PEN_REASONS;
+    const total = table.reduce((sum, item) => sum + item.weight, 0);
+    let roll = hashRoll(CG.seed, minute, "penreason" + (who || "")) * total;
+    for (let index = 0; index < table.length; index++) {
+      roll -= table[index].weight;
+      if (roll <= 0) return table[index].name;
+    }
+    return table[table.length - 1].name;
+  }
+
   /* هل الخطأ ده جوه المنطقة؟ المدافع اللي بيوقف هجمة من النص أكتر احتمال،
      وكمان لو هجوم الخصم أعلى من دفاعك. */
   function penaltyFromFoul(event, mine) {
     if (!(event.type === "yellow" || event.type === "red")) return false;
-    const fouler = mine ? findPlayer(event.who) : null;
+    const fouler = CG.online ? ((mine ? (CG.players || []) : oppPlayers()).find(p => p && p.n === event.who) || null) : (mine ? findPlayer(event.who) : null);
     const group = fouler && fouler.p ? fouler.p : "M";
     let chance = PEN_CHANCE;
     if (group === "D") chance += 0.1;
@@ -1002,11 +1222,11 @@
       chance += (theirAtt - myDef) * 0.006;
     }
     chance = clampNum(0.12, 0.6, chance);
-    return hashRoll(CG.seed, event.m, "pencheck" + (event.who || "") + (mine ? "m" : "o")) < chance;
+    return hashRoll(CG.seed, event.m, "pencheck" + (event.who || "") + (cm(mine) ? "m" : "o")) < chance;
   }
 
   function penTakers(mine) {
-    const players = mine ? CG.players.slice() : ((CG.opp && CG.opp.names) || []).map(name => findPlayer(name)).filter(Boolean);
+    const players = mine ? CG.players.slice() : oppPlayers().filter(Boolean);
     const slotGroups = mine ? CG.slots : (((CG.opp || {}).slots) || formationSlots((CG.opp || {}).formation));
     return players
       .map((player, index) => {
@@ -1020,9 +1240,26 @@
       .slice(0, 5);
   }
 
+  function keeperName(mine) {
+    const gk = (mine ? CG.players : oppPlayers()).filter(player => player && player.p === "G");
+    return gk.length ? gk[0].n : "";
+  }
+
+  /* مين ممكن يسجل في مرماه: مدافعين ووسط، مش الحارس ومش المهاجمين */
+  function ownGoalPool(mine, sentOff) {
+    const players = mine ? CG.players : oppPlayers();
+    const slots = mine ? CG.slots : ((CG.opp && CG.opp.slots) || formationSlots(CG.opp && CG.opp.formation));
+    return (players || []).map((player, index) => {
+      if (!player || (sentOff && sentOff.has(player.n))) return null;
+      const raw = slots && slots[index];
+      const group = typeof raw === "string" ? raw : (raw && raw.group) || player.p || "M";
+      const weight = group === "D" ? 5 : group === "M" ? 2 : group === "F" ? 0.4 : 0;
+      return weight > 0 ? { name: player.n, weight: weight } : null;
+    }).filter(Boolean);
+  }
+
   function keeperRating(mine) {
-    const names = mine ? CG.players.map(player => player.n) : ((CG.opp && CG.opp.names) || []);
-    const gk = names.map(findPlayer).filter(player => player && player.p === "G");
+    const gk = (mine ? CG.players : oppPlayers()).filter(player => player && player.p === "G");
     if (gk.length) return gk[0].r;
     return 88;
   }
@@ -1033,11 +1270,18 @@
     return clampNum(0.5, 0.93, p);
   }
 
-  function startPenalty(mine, fouler) {
+  function startPenalty(mine, fouler, reason) {
     if (CG.penOpen) return;
     CG.penMine = !!mine;
     CG.penFoul = fouler || "";
-    if (!mine) { resolvePenalty(penTakers(false)[0].player, false); return; }
+    if (reason) CG.penReason = reason;
+    if (!mine || CG.online) {
+      /* الوقت بيقف شوية عند الفريقين قبل الضربة، وبعدها اللي هيشوط بيتحدد تلقائيًا */
+      const taker = penTakers(!!mine)[0].player;
+      CG.holdUntil = Math.max(CG.holdUntil || 0, performance.now() + PEN_HOLD_MS);
+      setTimeout(() => resolvePenalty(taker, !!mine), PEN_HOLD_MS);
+      return;
+    }
     CG.penOpen = true;
     CG.penLeft = 10;
     const takers = penTakers(true);
@@ -1047,7 +1291,7 @@
     sheet.innerHTML = `<div class="ggm-sheet-in">
       <div class="ggm-timer"><i id="ggm-penbar" style="width:100%"></i></div>
       <div class="ggm-sheet-title">ركلة جزاء · الوقت المتبقي: <span id="ggm-penleft">10</span> ثوانٍ</div>
-      <div class="ggm-sheet-note">${esc(CG.penFoul || "")} ارتكب خطأً داخل منطقة الجزاء. اختر اللاعب الذي سيسدد الركلة، وإن لم تختر فسيُختار الأنسب تلقائيًا.</div>
+      <div class="ggm-sheet-note">${esc(CG.penFoul || "")} · ${esc(CG.penReason || "")} داخل منطقة الجزاء. اختر اللاعب الذي سيسدد الركلة، وإن لم تختر فسيُختار الأنسب تلقائيًا.</div>
       <div class="ggm-plist" id="ggm-pen-list">
         ${takers.map(item => `<div class="ggm-p${item.player.n === takers[0].player.n ? " sel" : ""}" data-pen="${esc(item.player.n)}">
           <span>${esc(item.player.n)}</span><small>${esc(item.player.role || "")} · ${item.player.r}</small>
@@ -1091,25 +1335,47 @@
   function resolvePenalty(taker, mine) {
     if (!taker) return;
     const chance = penaltyGoalChance(taker, mine);
-    const roll = hashRoll(CG.seed, CG.minute, "penkick" + taker.n + (mine ? "m" : "o"));
+    const roll = hashRoll(CG.seed, CG.online ? CG.penMinute : CG.minute, "penkick" + taker.n + (cm(mine) ? "m" : "o"));
     if (roll < chance) {
-      showEvent({ m: CG.minute, type: "goal", me: mine, who: taker.n, pen: true });
+      showEvent({ m: CG.online ? CG.penMinute : CG.minute, type: "goal", me: mine, who: taker.n, pen: true, reason: CG.penReason });
       toast(`ركلة جزاء · ${taker.n} سجّلها`);
     } else {
-      showEvent({ m: CG.minute, type: "penmiss", me: mine, who: taker.n });
-      toast(`ركلة جزاء · ${taker.n} أهدرها`);
+      /* التصدي مش إهدار: الحارس هو اللي بياخد الحدث، واحتماله متأثر بتقييمه عبر penaltyGoalChance */
+      const keeper = keeperName(!mine);
+      if (keeper) {
+        showEvent({ m: CG.online ? CG.penMinute : CG.minute, type: "act", kind: "save", pen: true, me: !mine, who: keeper, by: taker.n, reason: CG.penReason });
+        toast(`ركلة جزاء · ${keeper} صدّها`);
+      } else {
+        showEvent({ m: CG.online ? CG.penMinute : CG.minute, type: "penmiss", me: mine, who: taker.n, reason: CG.penReason });
+        toast(`ركلة جزاء · ${taker.n} أهدرها`);
+      }
     }
   }
 
   function showEvent(event) {
+    /* لاعب خرج من المباراة (طرد أو تبديل) ممنوع يظهر في أي حدث بعد خروجه */
+    if (event.type !== "sub" && event.type !== "red" && evPairs(event).some(pair => isOff(pair[0], pair[1], event.m))) return;
+    if (event.type === "red" && isOff(event.who, evMine(event))) return;   /* مفيش طرد تاني لنفس اللاعب */
     const mine = !!event.me;
     if (event.type === "goal") { if (mine) CG.scoreMe++; else CG.scoreOpp++; }
-    if (event.type === "red" && mine && event.who && CG.sentOff.indexOf(event.who) < 0) CG.sentOff.push(event.who);
     const penaltyMine = !mine;                       /* خطأ من فريقي = ركلة جزاء للخصم */
     const penaltyForMe = mine === false;             /* خطأ من الخصم = ركلة جزاء ليا */
     const foulPenalty = penaltyFromFoul(event, mine);
+    /* سبب الجزاء بيتحسب هنا مرة واحدة، وبيتخزن عشان شيت التسديد والسجل يستخدموه */
+    if (foulPenalty) CG.penReason = penaltyReason(event.m, event.who, event.type);
     const shown = Object.assign({}, event, { mine: mine, m: event.m });
     CG.feed.push(shown);
+    if (event.type === "red" && event.who) markOff(event.who, mine, event.m, "red");
+    if (foulPenalty) CG.feed.push({ m: event.m, type: "pen", mine: !mine, me: !mine, who: event.who, reason: CG.penReason });
+    /* إنذارين = طرد: الإنذار التاني بيتحول لطرد واللاعب بيخرج */
+    if (event.type === "yellow") {
+      const yellows = CG.feed.filter(item => item.type === "yellow" && item.who === event.who && evMine(item) === mine).length;
+      const alreadyOff = CG.feed.some(item => item.type === "red" && item.who === event.who && evMine(item) === mine);
+      if (yellows >= 2 && !alreadyOff) {
+        CG.feed.push({ m: event.m, type: "red", mine: mine, me: mine, who: event.who, second: true });
+        markOff(event.who, mine, event.m, "red");
+      }
+    }
     paintScore();
     paintCoaches();
     renderFeed();
@@ -1120,25 +1386,35 @@
     paintBars();
     showNews(shown);
     CG.holdUntil = performance.now() + NEWS_MS;
-    if (foulPenalty) setTimeout(() => startPenalty(penaltyForMe, event.who), 900);
+    if (foulPenalty) {
+      CG.penMinute = event.m;
+      /* الوقت بيقف عند الفريقين لحد ما يتحدد اللي هيشوط */
+      CG.holdUntil = Math.max(CG.holdUntil || 0, performance.now() + PEN_HOLD_MS);
+      setTimeout(() => startPenalty(penaltyForMe, event.who, CG.penReason), 900);
+    }
   }
 
   const iconOf = (type, kind) => type === "goal" ? "⚽"
+    : type === "pen" ? "🎯"
     : type === "penmiss" ? "🎯"
     : type === "yellow" ? '<i class="yc"></i>'
     : type === "red" ? '<i class="rc"></i>'
     : type === "act" ? `<i class="ac ${kind}"></i>`
     : "⇄";
   function textOf(event) {
-    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" : ""}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
+    if (event.type === "goal" && event.own) return `${esc(event.who)} · هدف عكسي`;
+    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" + (event.reason ? " (" + esc(event.reason) + ")" : "") : ""}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
+    if (event.type === "pen") return `ركلة جزاء · ${esc(event.reason || "")} · ${esc(event.who)}`;
     if (event.type === "penmiss") return `إهدار ركلة جزاء · ${esc(event.who)}`;
     if (event.type === "sub") return `${esc(event.for)} ↑ · ${esc(event.who)} ↓`;
-    if (event.type === "yellow") return `إنذار · ${esc(event.who)}`;
-    if (event.type === "red") return `طرد · ${esc(event.who)}`;
+    if (event.type === "swap") return `تبديل مركز · ${esc(event.who)} ↔ ${esc(event.for)}`;
+    if (event.type === "formation") return `تغيير الخطة إلى ${esc(event.who)}`;
+    if (event.type === "yellow") return `إنذار · ${esc(event.who)}${event.reason ? " · " + esc(event.reason) : ""}`;
+    if (event.type === "red") return `طرد · ${esc(event.who)}${event.second ? " (إنذارين)" : ""}${event.reason ? " · " + esc(event.reason) : ""}`;
     if (event.type === "act") {
       if (event.kind === "tackle") return `تدخل ناجح · ${esc(event.who)}`;
       if (event.kind === "keypass") return `تمريرة مفتاحية ضائعة · ${esc(event.who)}`;
-      if (event.kind === "save") return `تصدٍّ · ${esc(event.who)}`;
+      if (event.kind === "save") return event.pen ? `تصدي ركلة جزاء · ${esc(event.who)}` : `تصدٍّ · ${esc(event.who)}`;
       if (event.kind === "error") return `خطأ في التمرير · ${esc(event.who)}`;
       if (event.kind === "combo") return `${esc(event.who)} ➜ ${esc(event.to)} · تمريرة بين الخطوط`;
     }
@@ -1148,14 +1424,15 @@
   let newsTimer = null;
   let fsTimer = null;
   function newsTitle(event) {
-    if (event.type === "goal") return event.pen ? "هدف من ركلة جزاء" : "هدف";
+    if (event.type === "goal") return event.own ? "هدف عكسي" : event.pen ? "هدف من ركلة جزاء" : "هدف";
+    if (event.type === "pen") return "ركلة جزاء";
     if (event.type === "penmiss") return "إهدار ركلة جزاء";
     if (event.type === "yellow") return "إنذار";
     if (event.type === "red") return "طرد";
     if (event.type === "sub") return "تبديل";
     if (event.type === "act") {
       if (event.kind === "tackle") return "تدخل ناجح";
-      if (event.kind === "save") return "تصدٍّ";
+      if (event.kind === "save") return event.pen ? "تصدي ركلة جزاء" : "تصدٍّ";
       if (event.kind === "keypass") return "تمريرة مفتاحية";
       if (event.kind === "error") return "خطأ في التمرير";
       if (event.kind === "combo") return "تمريرة بين الخطوط";
@@ -1174,9 +1451,14 @@
     if (event.type === "sub") return `${esc(event.for || "")} ↑ · ${esc(event.who || "")} ↓`;
     if (event.type === "act" && event.kind === "combo") return `${esc(event.who)} ➜ ${esc(event.to)}`;
     if (event.type === "act" && event.kind === "tackle" && event.with) return `${esc(event.who)} تدخّل على ${esc(event.with)}`;
+    if (event.type === "act" && event.kind === "save" && event.by && event.pen) return `ركلة جزاء ${esc(event.by)} · تصدّى لها ${esc(event.who)}`;
     if (event.type === "act" && event.kind === "save" && event.by) return `تسديدة ${esc(event.by)} · تصدّى لها ${esc(event.who)}`;
     if (event.type === "act" && event.kind === "keypass" && event.with) return `${esc(event.who)} ➜ ${esc(event.with)}`;
-    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" : ""}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
+    if (event.type === "yellow") return `${esc(event.who)}${event.reason ? " · " + esc(event.reason) : ""}`;
+    if (event.type === "red") return `${esc(event.who)}${event.second ? " · إنذارين" : ""}${event.reason ? " · " + esc(event.reason) : ""}`;
+    if (event.type === "pen") return `${esc(event.who)} · ${esc(event.reason || "")} داخل المنطقة`;
+    if (event.type === "goal" && event.own) return `${esc(event.who)} · هدف عكسي`;
+    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" + (event.reason ? " (" + esc(event.reason) + ")" : "") : ""}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
     return esc(event.who || "");
   }
 
@@ -1186,6 +1468,7 @@
     if (event.type === "goal" && event.assist) return [event.who, event.assist, "هدف", "أسيست"];
     if (event.type === "act" && event.kind === "combo" && event.to) return [event.who, event.to, "تمريرة", "استلام"];
     if (event.type === "act" && event.kind === "tackle" && event.with) return [event.who, event.with, "تدخل", "فقد الكرة"];
+    if (event.type === "act" && event.kind === "save" && event.by && event.pen) return [event.by, event.who, "ركلة جزاء", "تصدٍّ"];
     if (event.type === "act" && event.kind === "save" && event.by) return [event.by, event.who, "تسديدة", "تصدٍّ"];
     if (event.type === "act" && event.kind === "keypass" && event.with) return [event.who, event.with, "تمريرة مفتاحية", "تسديدة"];
     return null;
@@ -1279,10 +1562,12 @@
       });
     });
     CG.feed.forEach(event => {
-      if (!!event.mine !== mine) return;
+      /* اللاعب صاحب الحدث بيتحدد بفريقه: الهدف العكسي وخطأ الجزاء لاعبهم من الفريق التاني */
+      const whoMine = (event.type === "goal" && event.own) || event.type === "pen" ? !evMine(event) : evMine(event);
+      if (whoMine !== mine) return;
       const row = rows.get(event.who);
       if (!row) return;
-      if (event.type === "goal") {
+      if (event.type === "goal" && !event.own) {
         row.goals++;
         row.stats.goals = (row.stats.goals || 0) + 1;
         if (event.assist && rows.has(event.assist)) {
@@ -1327,7 +1612,6 @@
     </div>
     <div class="ggm-dock">
       <button class="ggm-round" id="ggm-exit" type="button" aria-label="خروج">✕</button>
-      <button class="ggm-pill" id="ggm-sub" type="button">تبديلات <b id="ggm-subs">${CG.subsLeft}</b></button>
       <button class="ggm-pill" id="ggm-rating" type="button">التشكيلة</button>
       <button class="ggm-pill" id="ggm-stats" type="button">إحصائيات</button>
       <button class="ggm-pill" id="ggm-tactic-pill" type="button">${esc(labelOf(PRESS_OPTIONS, CG.tactics.press))}</button>
@@ -1335,11 +1619,11 @@
     </div>
   </div>`;
     el("ggm-exit").onclick = askExit;
-    el("ggm-pause").onclick = openPause;
-    el("ggm-sub").onclick = openSubSheet;
+    el("ggm-pause").onclick = CG.online ? onlinePause : openPause;
+    if (CG.online && CG.pauseLeft <= 0) el("ggm-pause").classList.add("off");
     el("ggm-rating").onclick = openLineup;
     el("ggm-stats").onclick = openStats;
-    el("ggm-tactic-pill").onclick = openPause;
+    el("ggm-tactic-pill").onclick = openStyleSheet;
     renderFeed();
     paintScore();
     paintClock();
@@ -1549,12 +1833,13 @@
     box.innerHTML = CG.players.map(player => {
       const row = order.get(player.n) || { rating: 6, goals: 0, assists: 0 };
       const extra = `${row.goals ? ` · ${row.goals} هدف` : ""}${row.assists ? ` · ${row.assists} تمريرة حاسمة` : ""}`;
-      return `<div class="ggm-p"><span>${esc(player.n)}</span><small>${esc(player.role || "")} · ${row.rating.toFixed(1)}${extra}</small></div>`;
+      return `<div class="ggm-p"><span>${esc(player.n)}${window.matchCardsBadgeHTML(player.n, true)}</span><small>${esc(player.role || "")} · ${row.rating.toFixed(1)}${extra}</small></div>`;
     }).join("");
   }
 
   function askExit() {
     if (!confirm("هل تريد ترك المباراة والعودة إلى الرئيسية؟")) return;
+    if (CG.online) { onlineLeave(true); return; }
     teardown();
     screenHome();
   }
@@ -1646,7 +1931,8 @@
       attacks: Math.round(totals.attacks || 0),
       offsides: Math.round(totals.offsides || 0),
       dangerous: Math.round(totals.dangerous || 0),
-      corners: corners, fouls: yellow + red + Math.round(tackles * 0.5),
+      /* الأخطاء: كل كارت تقريبًا بيجي بعد ٣-٤ أخطاء، والجزاء بيضيف خطأ */
+      corners: corners, fouls: Math.round(yellow * 3.4 + red * 4.2),
       yellow: yellow, red: red
     };
   }
@@ -1683,11 +1969,22 @@
       }).join("")}</div>`;
   }
 
+  /* يضغط الشيت تدريجيًا لحد ما يدخل في الشاشة من غير سكرول */
+  function fitTight(sheet) {
+    const box = sheet && sheet.querySelector(".ggm-sheet-in");
+    if (!box) return;
+    box.style.maxHeight = "calc(100dvh - 6px)";
+    for (let level = 0; level <= 3; level++) {
+      box.classList.remove("t1", "t2", "t3");
+      if (level) box.classList.add("t" + level);
+      if (box.scrollHeight <= box.clientHeight + 1) break;
+    }
+  }
+
   function openStats() {
     if (!CG.live) return;
-    closeSheet();
     const wasPaused = CG.paused;
-    CG.paused = true;
+    closeSheet();
     const mine = teamStats(true);
     const opp = teamStats(false);
     const sheet = document.createElement("div");
@@ -1697,6 +1994,7 @@
       <button class="btn w" id="ggm-st-close" type="button">العودة إلى المباراة</button>
     </div>`;
     document.body.appendChild(sheet);
+    fitTight(sheet);
     const resume = () => { closeSheet(); CG.paused = wasPaused; CG.lastTs = performance.now(); };
     sheet.querySelector("#ggm-st-close").onclick = resume;
     sheet.onclick = event => { if (event.target === sheet) resume(); };
@@ -1723,6 +2021,7 @@
         const short = (typeof POS_SHORT !== "undefined" && POS_SHORT[role]) || role;
         return `<div class="pitch-player squad-slot has-player-card" data-role="${role}">
           <span class="ggm-rt-badge ${cls}" dir="ltr">${rating.toFixed(1)}</span>
+          ${cardBadgeHTML(player.n)}
           ${cardHTML(player, "squad-player-card", "", role)}
           <span class="match-role-tag" dir="ltr"><i>${short}</i><b>◆</b></span>
         </div>`;
@@ -1739,12 +2038,12 @@
     return map;
   }
 
-  function lineupPitchHTML(team, formation, ratings, mvpName) {
+  function lineupPitchHTML(team, formation, ratings, mvpName, isMine) {
     const shape = (typeof formationById === "function" ? formationById(formation) : null) || { id: formation || "4-3-3", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] };
     const rows = Math.max(1, shape.lines.length);
     const cols = Math.max.apply(null, shape.lines.map(line => line[1]));
     if (typeof matchFormationRows === "function" && team && team.length) {
-      return `<div class="match-pitch single fut-pitch" style="--match-pitch-max:${rows * 150}px;--match-row-count:${rows};--cols:${cols}">${matchFormationRows(team, shape.id, ratings || {}, mvpName || null, false, true)}</div>`;
+      return `<div class="match-pitch single fut-pitch" style="--match-pitch-max:${rows * 150}px;--match-row-count:${rows};--cols:${cols}">${matchFormationRows(team, shape.id, ratings || {}, mvpName || null, false, true, isMine !== false)}</div>`;
     }
     return `<div class="pitch squad-pitch fut-pitch ggm-lineup" style="--rows:${rows};--cols:${cols}">${lineupRowsHTML()}</div>`;
   }
@@ -1759,11 +2058,11 @@
     return `<div class="match-lineup" data-view="mine">
       <div class="match-lineup-view" data-lineup="mine">
         <div class="match-formation-label">${mine.label} · <b dir="ltr">${esc(mine.formation)}</b>${ovrBadge(mine.ovr)}</div>
-        ${lineupPitchHTML(mine.team, mine.formation, mine.ratings, mine.mvp)}
+        ${lineupPitchHTML(mine.team, mine.formation, mine.ratings, mine.mvp, true)}
       </div>
       <div class="match-lineup-view" data-lineup="opp" hidden>
         <div class="match-formation-label">${opp.label} · <b dir="ltr">${esc(opp.formation)}</b>${ovrBadge(opp.ovr)}</div>
-        ${lineupPitchHTML(opp.team, opp.formation, opp.ratings, opp.mvp)}
+        ${lineupPitchHTML(opp.team, opp.formation, opp.ratings, opp.mvp, false)}
       </div>
       <div class="match-pitch-tools" dir="ltr">
         <button type="button" class="match-view-btn active" data-match-view="mine" aria-pressed="true" aria-label="تشكيلتي" title="تشكيلتي">${PITCH_ICON}</button>
@@ -1791,29 +2090,237 @@
   }
 
   function oppTeam() {
-    return ((CG.opp && CG.opp.names) || []).map(findPlayer).filter(Boolean);
+    return oppPlayers().filter(Boolean);
+  }
+
+  /* ---------- ملعب التشكيلة أثناء المباراة (اضغط لاعبين وبدّل مراكزهم) ---------- */
+  /* كروت اللاعب بتتقرأ من سجل المباراة نفسه: إنذار، وإنذارين = طرد */
+  function cardsOf(name, mine) {
+    const side = mine !== false;
+    const events = (CG.feed || []).filter(event => event.who === name && evMine(event) === side && (event.type === "yellow" || event.type === "red"));
+    const yellows = events.filter(event => event.type === "yellow").length;
+    const red = events.some(event => event.type === "red");
+    return { yellows: yellows, red: red || yellows >= 2 };
+  }
+  function cardBadgeHTML(name, mine) {
+    const cards = cardsOf(name, mine);
+    if (!cards.yellows && !cards.red) return "";
+    return `<span class="ggm-cards" aria-hidden="true">${cards.yellows ? `<i class="yc"></i>` : ""}${cards.red ? `<i class="rc"></i>` : ""}</span>`;
+  }
+  /* كروت اللاعب متاحة لأي شاشة بتعرض تقييمه (شيت التبديل، شاشة نهاية المباراة) */
+  window.matchCardsOf = function (name, mine) {
+    try { return cardsOf(name, mine); } catch (err) { return { yellows: 0, red: false }; }
+  };
+  window.matchCardsBadgeHTML = function (name, mine) {
+    try {
+      const cards = window.matchCardsOf(name, mine);
+      if (!cards || (!cards.yellows && !cards.red)) return "";
+      const yellows = Math.min(2, cards.yellows || 0);
+      return `<span class="match-cards-badge" aria-hidden="true">${Array.from({ length: yellows }, () => `<i class="yc"></i>`).join("")}${cards.red ? `<i class="rc"></i>` : ""}</span>`;
+    } catch (err) { return ""; }
+  };
+
+  function luBenchHTML(pick) {
+    const cells = CG.benchSlots.map((player, index) => {
+      if (!player) return "";
+      const blocked = usedName(player.n) || isOff(player.n, true) || CG.pendIn.indexOf(player.n) >= 0;
+      const role = player.role || player.p || "";
+      return `<button type="button" class="ggm-bn${pick === index ? " lu-sel" : ""}${blocked ? " used" : ""}" data-lu-bench="${index}" data-ggm-slot="bench" data-index="${index}" aria-label="${esc(player.n)}">
+        ${cardHTML(player, "squad-player-card", "", role)}
+        <small>${esc(role)} · ${player.r}</small>
+      </button>`;
+    }).join("");
+    return cells || `<span class="ggm-sheet-note">لا يوجد بدلاء</span>`;
+  }
+
+  function luPitchHTML() {
+    const shape = (typeof formationById === "function" ? formationById(CG.formation) : null) || { lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] };
+    const slots = formationSlots(CG.formation);
+    const roleSlots = (typeof formationRoleSlots === "function" ? formationRoleSlots(CG.formation) : []) || [];
+    const table = new Map(liveTable(CG.names, true).map(row => [row.name, row]));
+    const offsets = { G: 0, D: 1, M: 1 + slots.filter(position => position === "D").length, F: 1 + slots.filter(position => position === "D").length + slots.filter(position => position === "M").length };
+    const used = { G: 0, D: 0, M: 0, F: 0 };
+    return shape.lines.map(([position, count]) => {
+      const cells = Array.from({ length: count }, () => {
+        const index = offsets[position] + used[position]++;
+        const player = CG.players[index];
+        if (!player) return `<div class="pitch-player squad-slot empty"></div>`;
+        const row = table.get(player.n);
+        const rating = row ? row.rating : 6;
+        const cls = rating >= 7.2 ? "" : rating >= 6.2 ? "mid" : "low";
+        const role = roleSlots[index] || slots[index] || "";
+        const short = (typeof POS_SHORT !== "undefined" && POS_SHORT[role]) || role;
+        return `<button type="button" class="pitch-player squad-slot has-player-card lu-card${CG.swapPick === index ? " lu-sel" : ""}" data-lu-index="${index}" data-ggm-slot="starter" data-index="${index}" aria-label="${esc(player.n)}">
+          <span class="ggm-rt-badge ${cls}" dir="ltr">${rating.toFixed(1)}</span>
+          ${cardBadgeHTML(player.n, true)}
+          ${cardHTML(player, "squad-player-card", "", role)}
+          <span class="match-role-tag" dir="ltr"><i>${short}</i><b>◆</b></span>
+        </button>`;
+      }).join("");
+      return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;
+    }).join("");
   }
 
   function openLineup() {
     if (!CG.live) return;
-    closeSheet();
     const wasPaused = CG.paused;
-    CG.paused = true;
+    closeSheet();
+    CG.swapPick = -1;
     const table = liveTable(CG.names, true);
     const avg = table.length ? table.reduce((sum, row) => sum + row.rating, 0) / table.length : 6;
+    const shape = (typeof formationById === "function" ? formationById(CG.formation) : null) || { lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] };
+    const rows = Math.max(1, shape.lines.length);
+    const cols = Math.max.apply(null, shape.lines.map(line => line[1]));
+    const oppFormation = (CG.opp && CG.opp.formation) || "4-3-3";
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
-    sheet.innerHTML = `<div class="ggm-sheet-in">
+    sheet.innerHTML = `<div class="ggm-sheet-in ggm-lu-sheet">
       <div class="ggm-lineup-head"><span>التشكيلة والتقييمات · ${CG.minute}'</span><small>متوسط التقييم <b dir="ltr">${avg.toFixed(1)}</b></small></div>
-      ${lineupTabsHTML(
-        { label: "تشكيلتك", formation: CG.formation, team: CG.players, ratings: ratingsObject(table), mvp: null, ovr: teamOverall(CG.players, CG.formation) },
-        { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: oppTeam(), ratings: ratingsObject(liveTable((CG.opp && CG.opp.names) || [], false)), mvp: null, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3") }
-      )}
-      <button class="btn w" id="ggm-lu-close" type="button">العودة إلى المباراة</button>
+      <div class="match-lineup" data-view="mine">
+        <div class="match-lineup-view" data-lineup="mine">
+          <div class="match-formation-label">تشكيلتك · <b dir="ltr">${esc(CG.formation)}</b>${ovrBadge(teamOverall(CG.players, CG.formation))}</div>
+          <div class="pitch squad-pitch fut-pitch ggm-lineup" id="ggm-lu-pitch" style="--rows:${rows};--cols:${cols}">${luPitchHTML()}</div>
+        </div>
+        <div class="match-lineup-view" data-lineup="opp" hidden>
+          <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(oppFormation)}</b>${ovrBadge(teamOverall(oppTeam(), oppFormation))}</div>
+          ${lineupPitchHTML(oppTeam(), oppFormation, ratingsObject(liveTable((CG.opp && CG.opp.names) || [], false)), null, false)}
+        </div>
+        <div class="match-pitch-tools" dir="ltr">
+          <button type="button" class="match-view-btn active" data-match-view="mine" aria-pressed="true" aria-label="تشكيلتي" title="تشكيلتي">${PITCH_ICON}</button>
+          <button type="button" class="match-view-btn" data-match-view="opp" aria-pressed="false" aria-label="تشكيلة الخصم" title="تشكيلة الخصم">${PITCH_ICON}</button>
+        </div>
+      </div>
+      <div class="ggm-sheet-note ggm-bench-note">الدكة · التبديلات <b dir="ltr" id="ggm-lu-subs">${CG.subsLeft}/${MAX_SUBS}</b></div>
+      <div class="ggm-lu-bench" id="ggm-lu-bench">${luBenchHTML(-1)}</div>
+      <div class="ggm-lu-hint" id="ggm-lu-hint">اسحب اللاعب (اضغط شوية وبعدين اسحب) على لاعب تاني أو على الدكة عشان تبدّله</div>
+            <button class="btn w" id="ggm-lu-close" type="button">العودة إلى المباراة</button>
     </div>`;
     document.body.appendChild(sheet);
     wireLineupTabs(sheet);
-    const resume = () => { closeSheet(); CG.paused = wasPaused; CG.lastTs = performance.now(); };
+    const resume = () => { closeSheet(); CG.swapPick = -1; CG.paused = wasPaused; CG.lastTs = performance.now(); };
+    let bpick = -1;
+    const paintLu = () => {
+      const box = sheet.querySelector("#ggm-lu-pitch");
+      if (box) box.innerHTML = luPitchHTML();
+      const bench = sheet.querySelector("#ggm-lu-bench");
+      if (bench) bench.innerHTML = luBenchHTML(bpick);
+      const subs = sheet.querySelector("#ggm-lu-subs");
+      if (subs) subs.textContent = `${CG.subsLeft}/${MAX_SUBS}`;
+      wireCards();
+      if (typeof fitSheet === "function") fitSheet();
+      const hint = sheet.querySelector("#ggm-lu-hint");
+      if (hint) {
+        const picked = CG.swapPick >= 0 ? CG.players[CG.swapPick] : null;
+        const bp = bpick >= 0 ? CG.benchSlots[bpick] : null;
+        hint.textContent = bp ? `دوس على اللاعب اللي هيطلع ويدخل ${bp.n} مكانه` : picked ? `دوس على اللاعب اللي هياخد مكان ${picked.n} (أو على بديل من الدكة)` : "اسحب اللاعب (اضغط شوية وبعدين اسحب) على لاعب تاني أو على الدكة عشان تبدّله";
+      }
+    };
+    const trySub = (bi, pi) => {
+      const incoming = CG.benchSlots[bi], outgoing = CG.players[pi];
+      bpick = -1; CG.swapPick = -1;
+      if (!incoming || !outgoing) return;
+      if (CG.halftime) return toast("التبديل مش متاح دلوقتي");
+      if (CG.subsLeft <= 0) return toast("استنفدت التبديلات الأربعة");
+      if (usedName(incoming.n) || isOff(incoming.n, true) || CG.pendIn.indexOf(incoming.n) >= 0) return toast("هذا اللاعب خرج نهائيًا ولا يمكن إعادته");
+      if (isOff(outgoing.n, true)) return toast("لا يمكن تبديل اللاعب المطرود");
+      if (usedName(outgoing.n)) return toast("هذا اللاعب خرج نهائيًا");
+      if (!canDropAt(incoming, pi)) return toast("هذا اللاعب لا يجيد اللعب في هذا المركز");
+      applySub(bi, pi);
+    };
+    function wireCards() {
+      sheet.querySelectorAll("[data-lu-index]").forEach(node => {
+        node.onclick = () => {
+          if (CG.suppressClick) { CG.suppressClick = false; return; }
+          const index = Number(node.dataset.luIndex);
+          if (bpick >= 0) { trySub(bpick, index); paintLu(); return; }
+          if (CG.swapPick < 0) { CG.swapPick = index; paintLu(); return; }
+          if (CG.swapPick === index) { CG.swapPick = -1; paintLu(); return; }
+          const first = CG.swapPick;
+          CG.swapPick = -1;
+          requestSwap(first, index);
+          paintLu();
+        };
+      });
+      sheet.querySelectorAll("[data-lu-bench]").forEach(node => {
+        node.onclick = () => {
+          const bi = Number(node.dataset.luBench);
+          const player = CG.benchSlots[bi];
+          if (!player) return;
+          if (usedName(player.n) || isOff(player.n, true) || CG.pendIn.indexOf(player.n) >= 0) return toast("هذا اللاعب خرج نهائيًا ولا يمكن إعادته");
+          if (CG.swapPick >= 0) { trySub(bi, CG.swapPick); paintLu(); return; }
+          bpick = bpick === bi ? -1 : bi;
+          paintLu();
+        };
+      });
+    }
+    wireCards();
+    /* سحب اللاعب: نفس محرك التشكيلة الأساسية (ضغطة مطوّلة ثم سحب). ملعب↔ملعب = تبديل مراكز، دكة↔ملعب = تبديل لاعب */
+    const slotInfo = element => {
+      const area = element && element.dataset ? element.dataset.ggmSlot : null;
+      const index = Number(element && element.dataset ? element.dataset.index : NaN);
+      return (area === "starter" || area === "bench") && Number.isInteger(index) ? { area, index } : null;
+    };
+    const benchBlocked = player => !player || usedName(player.n) || isOff(player.n, true) || CG.pendIn.indexOf(player.n) >= 0;
+    const dragOk = (src, dst) => {
+      if (!src || !dst || (src.area === dst.area && src.index === dst.index)) return false;
+      if (src.area === "starter" && dst.area === "starter") {
+        const a = CG.players[src.index], b = CG.players[dst.index];
+        if (!a || !b || usedName(a.n) || usedName(b.n) || isOff(a.n, true) || isOff(b.n, true)) return false;
+        return canSwapPitch(src.index, dst.index);
+      }
+      if (src.area === "bench" && dst.area === "bench") return false;
+      const bi = src.area === "bench" ? src.index : dst.index;
+      const pi = src.area === "starter" ? src.index : dst.index;
+      const incoming = CG.benchSlots[bi], outgoing = CG.players[pi];
+      if (CG.halftime || CG.subsLeft <= 0 || benchBlocked(incoming) || !outgoing) return false;
+      if (usedName(outgoing.n) || isOff(outgoing.n, true)) return false;
+      return canDropAt(incoming, pi);
+    };
+    if (window.ggDragSwap) {
+      window.ggDragSwap.attach({
+        root: sheet,
+        slotSelector: ".ggm-sheet [data-ggm-slot]",
+        isSource: element => {
+          const info = slotInfo(element);
+          if (!info) return false;
+          const player = info.area === "starter" ? CG.players[info.index] : CG.benchSlots[info.index];
+          if (!player) return false;
+          return info.area === "starter" ? !(usedName(player.n) || isOff(player.n, true)) : !benchBlocked(player);
+        },
+        parse: slotInfo,
+        canDrop: dragOk,
+        onDrop: (src, dst) => {
+          bpick = -1; CG.swapPick = -1;
+          if (src.area === "starter" && dst.area === "starter") requestSwap(src.index, dst.index);
+          else trySub(src.area === "bench" ? src.index : dst.index, src.area === "starter" ? src.index : dst.index);
+          paintLu();
+        },
+        onInvalid: () => toast("مش ينفع تبدّل هنا")
+      });
+    }
+    /* الشيت يكبّر/يصغّر الكروت على قد الشاشة، من غير سكرول */
+    const fitSheet = () => {
+      const box = sheet.querySelector(".ggm-lu-sheet");
+      if (!box || document.documentElement.classList.contains("gg-dragging")) return;
+      let w = 58;
+      box.style.setProperty("--luw", w + "px");
+      while (box.scrollHeight > box.clientHeight + 1 && w > 28) { w -= 2; box.style.setProperty("--luw", w + "px"); }
+    };
+    fitSheet();
+    window.addEventListener("resize", fitSheet);
+    sheet.querySelectorAll("[data-match-view]").forEach(btn => btn.addEventListener("click", () => setTimeout(fitSheet, 30)));
+    /* المباراة شغالة وانت في التشكيلة: نحدّث الملعب والدكة كل ثانية ونص (إلا وقت السحب أو لمس الكارت) */
+    let touching = false;
+    sheet.addEventListener("pointerdown", () => { touching = true; }, true);
+    ["pointerup", "pointercancel"].forEach(type => window.addEventListener(type, () => { touching = false; }, true));
+    const refreshTimer = setInterval(() => {
+      if (!sheet.isConnected) { clearInterval(refreshTimer); window.removeEventListener("resize", fitSheet); return; }
+      if (touching || document.documentElement.classList.contains("gg-dragging")) return;
+      const head = sheet.querySelector(".ggm-lineup-head span");
+      if (head) head.textContent = `التشكيلة والتقييمات · ${CG.minute}'`;
+      paintLu();
+      fitSheet();
+    }, 1500);
     sheet.querySelector("#ggm-lu-close").onclick = resume;
     sheet.onclick = event => { if (event.target === sheet) resume(); };
   }
@@ -1823,9 +2330,8 @@
      التبديل بيقفل الرقم اللي اتعمل على الملعب، واللي دخل بيبدأ من جديد. */
   function openRatings() {
     if (!CG.live) return;
-    closeSheet();
     const wasPaused = CG.paused;
-    CG.paused = true;
+    closeSheet();
     const rows = liveTable(CG.names, true);
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
@@ -1867,7 +2373,7 @@
     document.body.appendChild(sheet);
     const resume = () => { closeSheet(); CG.paused = false; CG.lastTs = performance.now(); };
     sheet.querySelector("#ggm-resume").onclick = resume;
-    sheet.querySelector("#ggm-pause-sub").onclick = () => { closeSheet(); CG.paused = false; openSubSheet(); };
+    sheet.querySelector("#ggm-pause-sub").onclick = () => { closeSheet(); CG.paused = false; openLineup(); };
     sheet.querySelector("#ggm-pause-exit").onclick = () => { closeSheet(); CG.paused = false; askExit(); };
     sheet.onclick = event => { if (event.target === sheet) resume(); };
   }
@@ -1880,11 +2386,34 @@
      4) اللي دخل وخرج بعد كده برضه بيتقفل، فمفيش رجوع لأي حد. */
   const usedName = name => CG.used.indexOf(name) >= 0;
   const sentOff = name => CG.sentOff.indexOf(name) >= 0;
+  /* اللي خرج من المباراة (طرد أو تبديل) بيتقفل نهائيًا: مفيش حدث بعد كده ولا رجوع */
+  const offInfo = (name, mine) => (name && CG.off ? CG.off[sk(mine !== false, name)] : null);
+  const isOff = (name, mine, minute) => {
+    const info = offInfo(name, mine);
+    if (!info) return false;
+    return minute === undefined ? true : minute >= info.m;
+  };
+  const markOff = (name, mine, minute, why) => {
+    if (!name) return;
+    const key = sk(mine !== false, name);
+    const info = CG.off[key];
+    if (!info || info.m > minute) CG.off[key] = { m: minute, why: why };
+    CG.offAt[key] = Math.min(CG.offAt[key] === undefined ? minute : CG.offAt[key], minute);
+    if (why === "red" && mine !== false && CG.sentOff.indexOf(name) < 0) CG.sentOff.push(name);
+    /* أي حدث متحسب للاعب ده (هو بالذات، فريقه + اسمه) بعد خروجه بيتشال من الطابور */
+    if (Array.isArray(CG.future)) {
+      CG.future = CG.future.filter(event => {
+        if (event.type === "sub") return true;
+        if (event.type === "red" && event.who === name && evMine(event) === (mine !== false)) return event.m <= minute;
+        return !evPairs(event).some(pair => pair[0] === name && pair[1] === (mine !== false) && event.m > minute);
+      });
+    }
+  };
 
   function benchOptions() {
     return CG.benchSlots
       .map((player, index) => ({ player: player, index: index }))
-      .filter(item => !!item.player && !usedName(item.player.n));
+      .filter(item => !!item.player && !usedName(item.player.n) && !isOff(item.player.n, true) && CG.pendIn.indexOf(item.player.n) < 0);
   }
 
   function slotGroup(index) {
@@ -1899,116 +2428,43 @@
     return playsGroup(incoming, group);
   }
 
-  function openSubSheet() {
-    if (!CG.live || CG.halftime) return;
-    if (CG.subsLeft <= 0) return toast("استنفدت التبديلات الأربعة");
-    const bench = benchOptions();
-    if (!bench.length) return toast("لا يوجد بدلاء على مقاعد البدلاء");
-    closeSheet();
-    CG.subOpen = true;
-    CG.subIn = -1;
-    CG.subOut = -1;
-    const sheet = document.createElement("div");
-    sheet.className = "ggm-sheet";
-    sheet.innerHTML = `<div class="ggm-sheet-in">
-      <div class="ggm-timer"><i id="ggm-subbar"></i></div>
-      <div class="ggm-sheet-title">تبديل · الوقت المتبقي: <span id="ggm-subleft">10</span> ثوانٍ</div>
-      <div class="ggm-sheet-note">اختر اللاعب الذي سيدخل من مقاعد البدلاء ثم اللاعب الذي سيخرج. الساعة متوقفة.</div>
-      <div class="ggm-sheet-note">مقاعد البدلاء:</div>
-      <div class="ggm-plist" id="ggm-bench-list"></div>
-      <div class="ggm-sheet-note">الملعب:</div>
-      <div class="ggm-plist" id="ggm-pitch-list"></div>
-      <button class="btn w" id="ggm-sub-ok" type="button" disabled>أكد التبديل</button>
-      <button class="btn g" id="ggm-sub-cancel" type="button">إلغاء</button>
-    </div>`;
-    document.body.appendChild(sheet);
-    const okButton = sheet.querySelector("#ggm-sub-ok");
+  function openSubSheet() { openLineup(); }
 
-    const paint = () => {
-      const incoming = CG.subIn >= 0 ? CG.benchSlots[CG.subIn] : null;
-      sheet.querySelector("#ggm-bench-list").innerHTML = CG.benchSlots.map((player, index) => {
-        if (!player) return "";
-        const blocked = usedName(player.n);
-        return `<div class="ggm-p${CG.subIn === index ? " sel" : ""}${blocked ? " used" : ""}" data-bench="${index}">
-          <span>${esc(player.n)}</span><small>${blocked ? "خرج نهائيًا · لا يمكن إعادته" : `${esc(player.role || "")} · ${player.r}`}</small>
-        </div>`;
-      }).join("");
-      sheet.querySelector("#ggm-pitch-list").innerHTML = CG.players.map((player, index) => {
-        const allowed = !incoming || canDropAt(incoming, index);
-        return `<div class="ggm-p${CG.subOut === index ? " sel" : ""}${allowed ? "" : " off"}" data-pitch="${index}">
-          <span>${esc(player.n)}</span><small>${esc(player.role || "")} · ${player.r}</small>
-        </div>`;
-      }).join("");
-      sheet.querySelectorAll("[data-bench]").forEach(node => {
-        node.onclick = () => {
-          const index = Number(node.dataset.bench);
-          const player = CG.benchSlots[index];
-          if (!player) return;
-          if (usedName(player.n)) return toast("هذا اللاعب خرج نهائيًا ولا يمكن إعادته");
-          CG.subIn = index; CG.subOut = -1; paint();
-        };
-      });
-      sheet.querySelectorAll("[data-pitch]").forEach(node => {
-        node.onclick = () => {
-          const index = Number(node.dataset.pitch);
-          const picked = CG.subIn >= 0 ? CG.benchSlots[CG.subIn] : null;
-          if (!picked) return toast("اختر لاعبًا من مقاعد البدلاء أولًا");
-          if (sentOff(CG.players[index].n)) return toast("لا يمكن تبديل اللاعب المطرود");
-          if (usedName(CG.players[index].n)) return toast("هذا اللاعب خرج نهائيًا");
-          if (!canDropAt(picked, index)) return toast("هذا اللاعب لا يجيد اللعب في هذا المركز");
-          CG.subOut = index;
-          paint();
-        };
-      });
-      okButton.disabled = !(CG.subIn >= 0 && CG.subOut >= 0);
-    };
-    paint();
-
-    const closeSub = () => {
-      clearInterval(CG.subTimer);
-      CG.subTimer = null;
-      CG.subOpen = false;
-      CG.subIn = -1;
-      CG.subOut = -1;
-      closeSheet();
-      CG.lastTs = performance.now();
-    };
-
-    okButton.onclick = () => {
-      if (CG.subIn < 0 || CG.subOut < 0) return;
-      applySub(CG.subIn, CG.subOut);
-      closeSub();
-    };
-    sheet.querySelector("#ggm-sub-cancel").onclick = () => { closeSub(); toast("أُلغي التبديل"); };
-
-    const startedAt = performance.now();
-    CG.subTimer = setInterval(() => {
-      const left = Math.max(0, SUB_WINDOW_MS - (performance.now() - startedAt));
-      const bar = el("ggm-subbar"), label = el("ggm-subleft");
-      if (bar) bar.style.width = `${(left / SUB_WINDOW_MS) * 100}%`;
-      if (label) label.textContent = Math.ceil(left / 1000);
-      if (left <= 0) {
-        closeSub();
-        toast("انتهى الوقت — أُلغي التبديل");
-      }
-    }, 100);
-  }
-
+  /* الطلب: بيتحقق، بيقفل اللاعبين فورًا (عشان ماينفعش يتبدلوا تاني)، وبعدين التنفيذ:
+     أوفلاين فورًا، وأونلاين في دقيقة متفق عليها عند الجهازين. */
   function applySub(benchIndex, pitchIndex) {
     const incoming = CG.benchSlots[benchIndex];
     const outgoing = CG.players[pitchIndex];
     if (!incoming || !outgoing) return;
-    if (usedName(incoming.n) || usedName(outgoing.n)) return toast("هذا اللاعب خرج نهائيًا ولا يمكن إعادته");
-    if (sentOff(outgoing.n)) return toast("لا يمكن تبديل اللاعب المطرود");
+    if (usedName(incoming.n) || usedName(outgoing.n) || CG.pendIn.indexOf(incoming.n) >= 0) return toast("هذا اللاعب خرج نهائيًا ولا يمكن إعادته");
+    if (isOff(outgoing.n, true)) return toast("لا يمكن تبديل اللاعب المطرود");
+    if (CG.subsLeft <= 0) return toast("استنفدت التبديلات الأربعة");
     CG.used.push(outgoing.n);
+    CG.subsLeft--;
+    if (CG.online) {
+      CG.pendIn.push(incoming.n);
+      requestChange({ k: "sub", out: outgoing.n, inn: JSON.parse(JSON.stringify(Object.assign({}, incoming, { alt: Array.isArray(incoming.alt) ? incoming.alt.slice() : [] }))) });
+      toast(`${incoming.n} بدلًا من ${outgoing.n}`);
+      return;
+    }
+    swapOwn(outgoing.n, incoming.n);
+    toast(`${incoming.n} دخل بدلًا من ${outgoing.n}`);
+  }
+
+  function swapOwn(outName, inName) {
+    const pitchIndex = CG.players.findIndex(player => player && player.n === outName);
+    const benchIndex = CG.benchSlots.findIndex(player => player && player.n === inName);
+    if (pitchIndex < 0 || benchIndex < 0) return;
+    const incoming = CG.benchSlots[benchIndex];
+    const outgoing = CG.players[pitchIndex];
     CG.players[pitchIndex] = incoming;
     CG.names[pitchIndex] = incoming.n;
     CG.benchSlots[benchIndex] = outgoing;
     CG.benchNames[benchIndex] = outgoing.n;
-    CG.subsLeft--;
-    const counter = el("ggm-subs");
-    if (counter) counter.textContent = String(CG.subsLeft);
+    CG.pendIn = CG.pendIn.filter(name => name !== incoming.n);
+    ensureTactics();
     CG.feed.push({ m: CG.minute, type: "sub", mine: true, who: outgoing.n, for: incoming.n });
+    markOff(outgoing.n, true, CG.minute, "sub");
     renderFeed();
     renderPitchList();
     buildField();
@@ -2018,7 +2474,250 @@
     paintCoaches();
     const line = el("ggm-tactic-line");
     if (line) line.textContent = tacticLineText();
-    toast(`${incoming.n} دخل بدلًا من ${outgoing.n}`);
+  }
+
+  /* تبديل الخصم (أونلاين): اللاعب الداخل جاي كامل من الشبكة */
+  function oppRecalc() {
+    const o = CG.opp;
+    const base0 = lineupBaseRating(o.players, o.formation);
+    const base = base0 === null ? Math.round(o.players.reduce((sum, player) => sum + player.r, 0) / 11) : base0;
+    o.baseAvg = base;
+    o.avg = Math.min(99, Math.max(1, Math.round(coachAdjustedPower(base, o.coach) + tacticsBreakdown(o.players, o.slots, CG.oppTactics).total)));
+  }
+
+  function swapOpp(outName, incoming) {
+    const o = CG.opp;
+    const index = o.names.indexOf(outName);
+    if (index < 0) return;
+    o.players[index] = incoming;
+    o.names[index] = incoming.n;
+    CG.oppTactics = normalizeTactics(Object.assign({}, CG.oppTactics), o.players, o.slots);
+    oppRecalc();
+    CG.feed.push({ m: CG.minute, type: "sub", mine: false, who: outName, for: incoming.n });
+    markOff(outName, false, CG.minute, "sub");
+    renderFeed();
+    showNews({ type: "sub", mine: false, who: outName, for: incoming.n, m: CG.minute });
+    paintBars();
+  }
+
+  /* ---------- تبديل المراكز وتغيير الخطة أثناء المباراة ----------
+     التبديل بين لاعبين على الملعب مابيكلفش تبديل من الأربعة، وبيتحقق بنفس قاعدة
+     الجهازين (كل لاعب لازم يلعب في مجموعة مركز اللاعب التاني) عشان مايحصلش افتراق. */
+  function slotGroupOf(slots, index) {
+    const slot = slots && slots[index];
+    return (typeof slot === "string" ? slot : (slot && slot.group)) || "M";
+  }
+
+  function fitsSlotIn(slots, player, index) {
+    if (!player) return false;
+    const group = slotGroupOf(slots, index);
+    if (group === "G") return player.p === "G" || playsGroup(player, "G");
+    if (player.p === "G") return false;
+    return playsGroup(player, group);
+  }
+
+  function canSwapPitch(a, b) {
+    if (a === b) return false;
+    const pa = CG.players[a], pb = CG.players[b];
+    if (!pa || !pb) return false;
+    return fitsSlotIn(CG.slots, pa, b) && fitsSlotIn(CG.slots, pb, a);
+  }
+
+  /* التبديل بيتنفذ بالاسم عشان يشتغل في نفس اللحظة عند الجهازين */
+  function swapPitch(aName, bName) {
+    const i = CG.names.indexOf(aName), j = CG.names.indexOf(bName);
+    if (i < 0 || j < 0 || i === j) return false;
+    const pa = CG.players[i], pb = CG.players[j];
+    if (!pa || !pb) return false;
+    if (!fitsSlotIn(CG.slots, pa, j) || !fitsSlotIn(CG.slots, pb, i)) return false;
+    CG.players[i] = pb; CG.players[j] = pa;
+    CG.names[i] = pb.n; CG.names[j] = pa.n;
+    ensureTactics();
+    CG.feed.push({ m: CG.minute, type: "swap", mine: true, who: pa.n, for: pb.n });
+    renderFeed();
+    renderPitchList();
+    buildField();
+    paintBars();
+    recompute(CG.minute);
+    paintCoaches();
+    const line = el("ggm-tactic-line");
+    if (line) line.textContent = tacticLineText();
+    return true;
+  }
+
+  function swapOppPitch(aName, bName) {
+    const o = CG.opp;
+    if (!o || !Array.isArray(o.players)) return false;
+    const i = o.names.indexOf(aName), j = o.names.indexOf(bName);
+    if (i < 0 || j < 0 || i === j) return false;
+    const pa = o.players[i], pb = o.players[j];
+    if (!pa || !pb) return false;
+    if (!fitsSlotIn(o.slots, pa, j) || !fitsSlotIn(o.slots, pb, i)) return false;
+    o.players[i] = pb; o.players[j] = pa;
+    o.names[i] = pb.n; o.names[j] = pa.n;
+    CG.oppTactics = normalizeTactics(Object.assign({}, CG.oppTactics), o.players, o.slots);
+    oppRecalc();
+    CG.feed.push({ m: CG.minute, type: "swap", mine: false, who: pa.n, for: pb.n });
+    renderFeed();
+    paintBars();
+    return true;
+  }
+
+  function requestSwap(a, b) {
+    if (!CG.live || !canSwapPitch(a, b)) return toast("اللاعب مش مناسب لمركز اللاعب التاني");
+    const pa = CG.players[a], pb = CG.players[b];
+    if (CG.online) {
+      requestChange({ k: "swap", a: pa.n, b: pb.n });
+      toast(`تبديل المركزين بعد ${CHANGE_LEAD} دقايق`);
+      return;
+    }
+    if (swapPitch(pa.n, pb.n)) toast(`${pa.n} ↔ ${pb.n}`);
+  }
+
+  /* ---------- تغييرات أونلاين المتزامنة ---------- */
+  function halfEndMinute() { return CG.half === 1 ? 45 : 90; }
+
+  function queueChange(change) {
+    CG.pending.push(change);
+    CG.pending.sort((a, b) => a.E - b.E || (a.host === b.host ? a.seq - b.seq : (a.host ? -1 : 1)));
+  }
+
+  function requestChange(body) {
+    const change = Object.assign({ E: Math.min(CG.minute + CHANGE_LEAD, halfEndMinute()), host: !CG.guest, seq: ++CG.seq, own: true }, body);
+    queueChange(change);
+    onlineSend({ t: "coach-chg", c: Object.assign({}, body, { E: change.E, seq: change.seq }) });
+  }
+
+  function onlineOnChange(raw) {
+    if (!CG.live || !raw || typeof raw !== "object") return;
+    const E = clampNum(Number.isFinite(raw.E) ? Math.round(raw.E) : CG.minute, CG.minute, halfEndMinute());
+    const seq = Number.isSafeInteger(raw.seq) ? raw.seq : 0;
+    const base = { E: E, host: !!CG.guest, seq: seq, own: false };
+    if (raw.k === "tac") {
+      if (!PRESS_OPTIONS.some(pair => pair[0] === raw.v)) return;
+      return queueChange(Object.assign(base, { k: "tac", v: raw.v }));
+    }
+    if (raw.k === "sub") {
+      const o = CG.opp;
+      const inn = raw.inn;
+      if (typeof raw.out !== "string" || !inn || !validNetworkPlayer(inn)) return;
+      if (CG.oppSubsReq >= MAX_SUBS) return;
+      const index = o.names.indexOf(raw.out);
+      if (index < 0 || o.names.indexOf(inn.n) >= 0) return;
+      if (!playsGroup(inn, o.slots[index])) return;
+      CG.oppSubsReq++;
+      return queueChange(Object.assign(base, { k: "sub", out: raw.out, inn: Object.assign({}, inn, { alt: Array.isArray(inn.alt) ? inn.alt.slice() : [] }) }));
+    }
+    if (raw.k === "swap") {
+      const o = CG.opp;
+      if (typeof raw.a !== "string" || typeof raw.b !== "string" || raw.a === raw.b) return;
+      const i = (o.names || []).indexOf(raw.a), j = (o.names || []).indexOf(raw.b);
+      if (i < 0 || j < 0) return;
+      if (!fitsSlotIn(o.slots, o.players[i], j) || !fitsSlotIn(o.slots, o.players[j], i)) return;
+      return queueChange(Object.assign(base, { k: "swap", a: raw.a, b: raw.b }));
+    }
+    if (raw.k === "fm") return;
+  }
+
+  function applyChange(change) {
+    if (change.k === "tac") {
+      if (change.own) CG.tactics.press = change.v;
+      else { CG.oppTactics.press = change.v; oppRecalc(); }
+      const pill = el("ggm-tactic-pill");
+      if (pill) pill.textContent = labelOf(PRESS_OPTIONS, CG.tactics.press);
+      recompute(CG.minute);
+      paintCoaches();
+      return;
+    }
+    if (change.k === "sub") {
+      if (change.own) swapOwn(change.out, change.inn.n);
+      else { swapOpp(change.out, change.inn); recompute(CG.minute); paintCoaches(); }
+      return;
+    }
+    if (change.k === "swap") {
+      if (change.own) swapPitch(change.a, change.b);
+      else { swapOppPitch(change.a, change.b); recompute(CG.minute); paintCoaches(); }
+      return;
+    }
+  }
+
+  /* ---------- الأسلوب الدفاعي أثناء المباراة ---------- */
+  function openStyleSheet() {
+    if (!CG.live) return;
+    closeSheet();
+    const sheet = document.createElement("div");
+    sheet.className = "ggm-sheet";
+    const current = CG.tactics.press;
+    sheet.innerHTML = `<div class="ggm-sheet-in"><div class="ggm-style">
+      ${PRESS_OPTIONS.map(pair => `<button class="btn ${pair[0] === current ? "w" : "g"}" data-press="${pair[0]}" type="button">${pair[1]}</button>`).join("")}
+    </div></div>`;
+    document.body.appendChild(sheet);
+    sheet.onclick = event => { if (event.target === sheet) closeSheet(); };
+    sheet.querySelectorAll("[data-press]").forEach(button => {
+      button.onclick = () => {
+        const value = button.dataset.press;
+        closeSheet();
+        if (value === CG.tactics.press) return;
+        if (CG.online) return requestChange({ k: "tac", v: value });
+        CG.tactics.press = value;
+        const pill = el("ggm-tactic-pill");
+        if (pill) pill.textContent = labelOf(PRESS_OPTIONS, value);
+        recompute(CG.minute);
+        paintCoaches();
+        toast(labelOf(PRESS_OPTIONS, value));
+      };
+    });
+  }
+
+  /* ---------- إيقاف أونلاين: 20 ثانية للاعب في المباراة كلها ---------- */
+  function onlinePause() {
+    if (!CG.live || CG.halftime || CG.paused) return;
+    if (CG.pauseLeft <= 0) return toast("انتهى وقت الإيقاف");
+    closeSheet();
+    CG.paused = true;
+    onlineSend({ t: "coach-hold", k: "pause", on: true, left: Math.round(CG.pauseLeft) });
+    const sheet = document.createElement("div");
+    sheet.className = "ggm-sheet";
+    sheet.innerHTML = `<div class="ggm-sheet-in">
+      <div class="ggm-timer"><i id="ggm-pbar"></i></div>
+      <div class="ggm-sheet-title"><span id="ggm-pleft">${Math.ceil(CG.pauseLeft / 1000)}</span></div>
+      <button class="btn w" id="ggm-presume" type="button">استئناف</button>
+    </div>`;
+    document.body.appendChild(sheet);
+    let last = performance.now();
+    const resume = () => {
+      clearInterval(CG.pauseTimer);
+      CG.pauseTimer = null;
+      closeSheet();
+      CG.paused = false;
+      CG.lastTs = performance.now();
+      onlineSend({ t: "coach-hold", k: "pause", on: false });
+      if (CG.pauseLeft <= 0) { const button = el("ggm-pause"); if (button) button.classList.add("off"); }
+    };
+    sheet.querySelector("#ggm-presume").onclick = resume;
+    CG.pauseTimer = setInterval(() => {
+      const now = performance.now();
+      CG.pauseLeft = Math.max(0, CG.pauseLeft - (now - last));
+      last = now;
+      const bar = el("ggm-pbar"), label = el("ggm-pleft");
+      if (bar) bar.style.width = `${(CG.pauseLeft / PAUSE_BUDGET_MS) * 100}%`;
+      if (label) label.textContent = Math.ceil(CG.pauseLeft / 1000);
+      if (CG.pauseLeft <= 0) resume();
+    }, 100);
+  }
+
+  /* الطرف التاني وقف/بدّل: ساعتنا بتقف معاه */
+  function setRemoteHold(kind, on, left) {
+    if (kind !== "pause" && kind !== "sub") return;
+    CG.remote[kind] = !!on;
+    clearTimeout(CG.remoteT[kind]);
+    if (on) CG.remoteT[kind] = setTimeout(() => setRemoteHold(kind, false), kind === "pause" ? Math.min(Math.max(Number(left) || 0, 0), PAUSE_BUDGET_MS) + 2000 : 13000);
+    CG.lastTs = performance.now();
+    let node = el("ggm-remote");
+    if (CG.remote.pause || CG.remote.sub) {
+      if (!node) { node = document.createElement("div"); node.id = "ggm-remote"; node.className = "ggm-remote"; document.body.appendChild(node); }
+      node.innerHTML = `<span>${CG.remote.pause ? "الخصم أوقف المباراة" : "الخصم بيبدّل"}</span>`;
+    } else if (node) node.remove();
   }
 
   function finalStatsRowsHTML() {
@@ -2042,6 +2741,7 @@
       <button class="btn w" id="ggm-fs-close" type="button">عرض التقييمات</button>
     </div>`;
     document.body.appendChild(sheet);
+    fitTight(sheet);
     const close = () => { clearTimeout(fsTimer); fsTimer = null; sheet.remove(); };
     sheet.querySelector("#ggm-fs-close").onclick = close;
     sheet.onclick = event => { if (event.target === sheet) close(); };
@@ -2069,27 +2769,35 @@
     gameLive = false;
     sfxWhistle();
     const table = finalTable();
-    const all = [...table.mine, ...table.opp].sort((a, b) => b.rating - a.rating || b.goals - a.goals);
+    const all = (CG.guest ? [...table.opp, ...table.mine] : [...table.mine, ...table.opp]).sort((a, b) => b.rating - a.rating || b.goals - a.goals);
     const mvp = all[0] || null;
     CG.finalRatings = new Map(table.mine.map(row => [row.name, row.rating]));
     CG.finalOppRatings = new Map(table.opp.map(row => [row.name, row.rating]));
     CG.finalMvp = mvp ? mvp.name : null;
+    /* نجم واحد بس في المباراة كلها: على صاحب أفضل تقييم، وفي فريقه هو بس.
+       لو الفريقين نفس اللاعبين (زي تابين لنفس الكلوب) النجم مايتكررش عند الاتنين. */
+    CG.finalMvpSide = mvp ? mvp.side : null;
     const result = CG.scoreMe > CG.scoreOpp ? "فوز" : CG.scoreMe === CG.scoreOpp ? "تعادل" : "خسارة";
     const scorers = CG.feed.filter(event => event.type === "goal" && event.mine).map(event => event.who);
     const goalsMine = CG.feed.filter(event => event.type === "goal" && event.mine).sort((a, b) => a.m - b.m);
     const goalsOpp = CG.feed.filter(event => event.type === "goal" && !event.mine).sort((a, b) => a.m - b.m);
     const scoreRows = Math.max(goalsMine.length, goalsOpp.length);
+    /* الهدف العكسي بيتكتب جنبه (عكسي) عشان يبان إنه مش من لاعب الفريق اللي سجّل */
+    const goalName = goal => esc(goal.who) + (goal.own ? " (عكسي)" : "");
     const scorersHTML = scoreRows ? `<div class="ggm-scorers">${Array.from({ length: scoreRows }, (_, index) => {
       const mineGoal = goalsMine[index], oppGoal = goalsOpp[index];
       return `<div class="ggm-sc-row">
-        <span class="mine" dir="auto">${mineGoal ? `${esc(mineGoal.who)} <b>${mineGoal.m}'</b>` : ""}</span>
+        <span class="mine" dir="auto">${mineGoal ? `${goalName(mineGoal)} <b>${mineGoal.m}'</b>` : ""}</span>
         <i>⚽</i>
-        <span class="opp" dir="auto">${oppGoal ? `<b>${oppGoal.m}'</b> ${esc(oppGoal.who)}` : ""}</span>
+        <span class="opp" dir="auto">${oppGoal ? `<b>${oppGoal.m}'</b> ${goalName(oppGoal)}` : ""}</span>
       </div>`;
     }).join("")}</div>` : "";
     const scorerText = (() => {
       const counts = {};
-      scorers.forEach(name => { counts[name] = (counts[name] || 0) + 1; });
+      CG.feed.filter(event => event.type === "goal" && event.mine).forEach(event => {
+        const name = event.who + (event.own ? " (عكسي)" : "");
+        counts[name] = (counts[name] || 0) + 1;
+      });
       return Object.keys(counts).map(name => esc(name) + (counts[name] > 1 ? ` <span dir="ltr">×${counts[name]}</span>` : "")).join(" · ");
     })();
     app.innerHTML = `
@@ -2103,8 +2811,8 @@
     </div>
     <div class="ggm-lineup-head"><span>تقييمات اللاعبين</span></div>
     ${lineupTabsHTML(
-      { label: "تشكيلتك", formation: CG.formation, team: CG.players, ratings: ratingsObject(table.mine), mvp: CG.finalMvp, ovr: teamOverall(CG.players, CG.formation) },
-      { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: oppTeam(), ratings: ratingsObject(table.opp), mvp: CG.finalMvp, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3") }
+      { label: "تشكيلتك", formation: CG.formation, team: CG.players, ratings: ratingsObject(table.mine), mvp: CG.finalMvpSide === "mine" ? CG.finalMvp : null, ovr: teamOverall(CG.players, CG.formation) },
+      { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: oppTeam(), ratings: ratingsObject(table.opp), mvp: CG.finalMvpSide === "opp" ? CG.finalMvp : null, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3") }
     )}
     <div class="ggm-result-actions">
       <button class="btn w" id="ggm-again" type="button">مباراة أخرى</button>
@@ -2113,9 +2821,9 @@
     </div>
   </div>`;
     wireLineupTabs(app);
-    el("ggm-again").onclick = () => startMatch(CG.level);
+    el("ggm-again").onclick = () => { if (CG.online) onlineLeave(false); else screenCoachTactics(CG.level); };
     el("ggm-showstats").onclick = () => openFinalStats(false);
-    el("ggm-home").onclick = () => { teardown(); screenHome(); };
+    el("ggm-home").onclick = () => { if (CG.online) { onlineLeave(false, true); return; } teardown(); screenHome(); };
     clearTimeout(fsTimer);
     fsTimer = setTimeout(() => { if (document.querySelector(".ggm-result")) openFinalStats(true); }, 450);
   }
@@ -2135,10 +2843,30 @@
 
   /* هوامش واقعية لمباراة ٩٠ دقيقة: ~٤٠ هجمة، ~٤٥٠ تمريرة، ~١٠ تسديدات لكل فريق */
   const ATTACK_RATE = 0.45, SHOT_RATE = 0.30, PASS_BASE = 450;
+  const PEN_HOLD_MS = 2200;      /* الوقت بيقف قبل ضربة الجزاء لحد ما يتحدد اللي هيشوط */
+  const OWN_GOAL_BASE = 0.008;   /* هدف عكسي: نادر جدًا، وبيتأثر بتقييم الحارس */
   const VOL_BASE_XG = 1.3, VOL_EXP = 0.85, VOL_MIN = 0.3, VOL_MAX = 1.5;
 
   /* مفتاح إحصائيات اللاعب بيشمل الفريق: لو لاعب بنفس الاسم في الفريقين أرقامهم ما تتخلطش */
   const sk = (mine, name) => (mine ? "m:" : "o:") + name;
+  /* كل لاعب بيتميز بالفريق + الاسم. نفس الاسم في الفريقين (نيمار عندي ونيمار عند الخصم)
+     لاعبين مختلفين: الخروج والكروت والإحصائيات كلها مربوطة بالمفتاح ده مش بالاسم لوحده. */
+  const evMine = event => (typeof event.mine === "boolean" ? event.mine : !!event.me);
+  /* فريق كل اسم جوه الحدث: صاحب الحدث غالبًا من فريق الحدث، والاستثناءات: الهدف العكسي وخطأ الجزاء
+     (اللاعب من الفريق التاني)، والتدخل والتسديدة المتصدى لها (الطرف التاني) */
+  function evPairs(event) {
+    const base = evMine(event);
+    const out = [];
+    const add = (name, mine) => { if (name) out.push([name, mine]); };
+    const crossTeamWho = (event.type === "goal" && event.own) || event.type === "pen";
+    add(event.who, crossTeamWho ? !base : base);
+    if (event.with) add(event.with, typeof event.wm === "boolean" ? event.wm : (event.type === "act" && event.kind === "tackle" ? !base : base));
+    add(event.to, base);
+    add(event.assist, base);
+    add(event.for, base);
+    if (event.by) add(event.by, !base);
+    return out;
+  }
 
   function emptyStats() {
     return { mins: {}, passes: 0, passesOk: 0, tackles: 0, tacklesWon: 0, errors: 0, saves: 0, blocks: 0,
@@ -2149,6 +2877,9 @@
      اللي حصل لحد الدقيقة دي بالظبط، وفي آخر المباراة تبقى نفس الإجمالي. */
   function addStat(row, minute, key, amount) {
     if (!row) return;
+    /* اللاعب اللي خرج (طرد/تبديل) مابيتسجلوش أي فعل بعد دقيقة خروجه */
+    const off = (row.name && CG.offAt) ? CG.offAt[sk(!!row.mine, row.name)] : undefined;
+    if (off !== undefined && minute >= off) return;
     const bucket = row.mins[minute] || (row.mins[minute] = {});
     bucket[key] = (bucket[key] || 0) + (amount || 1);
     row[key] = (row[key] || 0) + (amount || 1);
@@ -2166,19 +2897,58 @@
     return out;
   }
 
+  /* كل لاعب ومعاه مكانه في الخطة (x يمين/شمال، y عمق) عشان التدخلات والاعتراضات
+     تحصل بين لاعبين متقابلين فعلًا مش أي حد مع أي حد. */
   function sidePlayers(mine) {
     if (mine) {
-      return (CG.players || []).map((player, index) => player
-        ? { name: player.n, group: CG.slots[index] || player.p || "M", r: player.r }
-        : null);
+      return (CG.players || []).map((player, index) => {
+        if (!player) return null;
+        const roles = formationRoleSlots(CG.formation);
+        return { name: player.n, group: CG.slots[index] || player.p || "M", r: player.r, role: roles[index] || (CG.slots[index] || "M") };
+      });
     }
     const names = (CG.opp && CG.opp.names) || [];
     const slots = (CG.opp && CG.opp.slots) || [];
+    const oppList = oppPlayers();
+    const oppSpots = (CG.opp && CG.opp.spots) || {};
+    const formation = (CG.opp && CG.opp.formation) || CG.formation;
     return names.map((name, index) => {
       if (!name) return null;
-      const player = findPlayer(name);
-      return { name: name, group: slots[index] || "M", r: player ? player.r : 80 };
+      const player = oppList[index];
+      const roles = formationRoleSlots(formation);
+      return { name: name, group: slots[index] || "M", r: player ? player.r : 80, role: roles[index] || (slots[index] || "M") };
     });
+  }
+
+  /* التمريرة بين الخطوط (طلب تارق): صاحبها غالبًا صانع لعب من الوسط، ونادر جدًا مدافع،
+     ومفيش حارس خالص. المستقبل غالبًا مهاجم/جناح، والجناح بيمرر للجناح التاني أو لمهاجم أو لصانع لعب.
+     الأجنحة هنا هي أطراف خط الوسط والهجوم في الخطة، فبتتحدد بالخطة نفسها. */
+  const THROUGH_PASSER = { M: 7.4, F: 2.0, D: 0.6, G: 0 };
+  const THROUGH_TARGET = {
+    M: { F: 7.0, M: 2.6, D: 0.4, G: 0 },
+    F: { F: 5.5, M: 4.2, D: 0.3, G: 0 },
+    D: { M: 6.0, F: 3.4, D: 0.6, G: 0 }
+  };
+  function throughBall(list, seed, minute, salt) {
+    const pickWeighted = (weights, roll, skip) => {
+      const entries = list
+        .filter(player => player && player !== skip && player.group !== "G")
+        .map(player => ({ player: player, weight: weights[player.group] || 0 }))
+        .filter(entry => entry.weight > 0);
+      const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
+      if (!total) return null;
+      let rest = roll * total;
+      for (let index = 0; index < entries.length; index++) {
+        rest -= entries[index].weight;
+        if (rest <= 0) return entries[index].player;
+      }
+      return entries[entries.length - 1].player;
+    };
+    const passer = pickWeighted(THROUGH_PASSER, hashRoll(seed, minute, salt), null);
+    if (!passer) return null;
+    const target = pickWeighted(THROUGH_TARGET[passer.group] || THROUGH_TARGET.M, hashRoll(seed, minute, salt + 9), passer);
+    if (!target) return null;
+    return { who: passer.name, to: target.name };
   }
 
   /* الباص بيروح للاعب قريب في نفس الخط أو الخط اللي جنبه، مش لأي حد عشوائي */
@@ -2189,7 +2959,7 @@
     const base = lineOf(from.group);
     const options = list
       .map((player, index) => ({ player: player, index: index }))
-      .filter(entry => entry.player && entry.index !== fromIndex)
+      .filter(entry => entry.player && entry.index !== fromIndex && entry.player.group !== "G")
       .map(entry => {
         const gap = Math.abs(lineOf(entry.player.group) - base);
         const weight = gap === 0 ? 4 : gap === 1 ? 2.2 : 0.35;
@@ -2207,17 +2977,20 @@
 
   function buildActions(goals) {
     const seed = CG.seed;
+    /* أهداف مش من موديل الأهداف المتوقعة: هدف عكسي أو هدية من تمريرة مدافع خاطئة */
+    const extraGoals = [];
     const stats = new Map();
     const commentary = [];
     const sides = [
-      { mine: true, list: sidePlayers(true), salt: 0, fx: (CG.fx || matchFx()).me },
-      { mine: false, list: sidePlayers(false), salt: 500, fx: (CG.fx || matchFx()).opp }
+      { mine: true, list: sidePlayers(true), salt: cm(true) ? 0 : 500, fx: (CG.fx || matchFx()).me },
+      { mine: false, list: sidePlayers(false), salt: cm(false) ? 0 : 500, fx: (CG.fx || matchFx()).opp }
     ];
+    if (CG.guest) sides.reverse();
     const sideOf = {};
     sides.forEach(side => {
       sideOf[side.mine ? "mine" : "opp"] = side;
       side.list.forEach(player => {
-        if (player) stats.set(sk(side.mine, player.name), Object.assign({ name: player.name, group: player.group }, emptyStats()));
+        if (player) stats.set(sk(side.mine, player.name), Object.assign({ name: player.name, group: player.group, mine: side.mine }, emptyStats()));
       });
     });
     const keeperOf = side => {
@@ -2245,10 +3018,12 @@
       }
       return entries[entries.length - 1].name;
     };
-    const passWeight = player => (player.group === "G" ? 0.6 : player.group === "D" ? 2.2 : player.group === "M" ? 3.2 : 1.4);
+    /* الحارس مش بيمرر ومش بيستقبل تمرير: وزنه صفر في التمرير والاستلام (طلب تارق) */
+    const passWeight = player => (player.group === "G" ? 0 : player.group === "D" ? 2.2 : player.group === "M" ? 3.2 : 1.4);
     const shotWeight = player => (player.group === "F" ? 4.5 : player.group === "M" ? 1.6 : player.group === "D" ? 0.35 : 0);
     const crossWeight = player => (player.group === "D" ? 1.2 : player.group === "F" ? 1.6 : player.group === "M" ? 1.0 : 0);
-    const interceptWeight = player => (player.group === "D" ? 3 : player.group === "M" ? 2.5 : player.group === "F" ? 0.8 : 0.2);
+    /* الحارس مش بيدخل ولا بيعترض — بيصد بس */
+    const interceptWeight = player => (player.group === "D" ? 3 : player.group === "M" ? 2.5 : player.group === "F" ? 0.8 : 0);
     const skillOf = player => Math.max(0.55, Math.min(0.97, 0.62 + ((player.r || 80) - 70) * 0.012));
     const playerByName = (side, name) => side.list.find(player => player && player.name === name) || null;
 
@@ -2317,83 +3092,237 @@
         const ok = hashRoll(seed, minute, 130 + side.salt + idx * 17) < clampNum(skillOf(playerByName(side, passerName)) + fx.acc, 0.4, 0.98);
         if (ok) { addStat(row, minute, "passesOk", 1); return { name: passerName, ok: true }; }
         addStat(row, minute, "errors", 1);
+        /* تمريرة المدافع الخاطئة (طلب تارق): يا مدافع تاني يقطعها ويسترجع،
+           يا هجمة خطيرة والحارس يتصدى، أو نادرًا جدًا هدف للخصم. */
+        const passerPlayer = playerByName(side, passerName);
+        if (passerPlayer && passerPlayer.group === "D") {
+          const chain = hashRoll(seed, minute, 620 + side.salt + idx * 37);
+          if (chain < 0.004 && !goalMinutes[key][minute] && (totals.chainGoals || 0) < 1) {
+            const taker = pickPlayer(rival, hashRoll(seed, minute, 630 + side.salt + idx * 41), shotWeight);
+            if (taker) {
+              goalMinutes[key][minute] = (goalMinutes[key][minute] || 0) + 1;
+              totals.chainGoals = (totals.chainGoals || 0) + 1;
+              extraGoals.push({ m: minute, type: "goal", who: taker, me: !side.mine, fromError: passerName });
+            }
+          } else if (chain < 0.34) {
+            const recover = pickPlayer(side, hashRoll(seed, minute, 640 + side.salt + idx * 43),
+              player => interceptWeight(player) * (player === passerPlayer ? 0 : 1));
+            const rrow = recover ? stats.get(sk(side.mine, recover)) : null;
+            if (rrow) { addStat(rrow, minute, "tackles", 1); addStat(rrow, minute, "tacklesWon", 1); }
+            if (recover) commentary.push({ m: minute, type: "act", kind: "tackle", who: recover, with: passerName, me: side.mine, wm: side.mine });
+          } else if (chain < 0.68) {
+            const keeper = keeperOf(side);
+            const taker = pickPlayer(rival, hashRoll(seed, minute, 650 + side.salt + idx * 47), shotWeight);
+            if (keeper && taker) {
+              const takerRow = stats.get(sk(!side.mine, taker));
+              if (takerRow) { addStat(takerRow, minute, "shots", 1); addStat(takerRow, minute, "onTarget", 1); }
+              addStat(keeper, minute, "saves", 1);
+              commentary.push({ m: minute, type: "act", kind: "save", who: keeper.name, by: taker, me: side.mine });
+            }
+          }
+        }
         if (hashRoll(seed, minute, 420 + side.salt + idx * 29) < clampNum(0.15 * rival.fx.interceptMul, 0.06, 0.4)) {
-          const picker = pickPlayer(rival, hashRoll(seed, minute, 430 + side.salt + idx * 31), interceptWeight);
+          const passerSpot = playerByName(side, passerName);
+          const picker = pickPlayer(rival, hashRoll(seed, minute, 430 + side.salt + idx * 31),
+            player => interceptWeight(player) * duelFit(player, passerSpot));
           const irow = picker ? stats.get(sk(!side.mine, picker)) : null;
           if (irow) addStat(irow, minute, "interceptions", 1);
         }
         return { name: passerName, ok: false };
       };
 
-      /* الهجمة: حيازة في دقيقة، جواها باصات بتتحسب واحدة واحدة، وممكن تنتهي بتسديدة */
-      for (let minute = 1; minute <= 90; minute++) {
-        if (hashRoll(seed, minute, 100 + side.salt) > ATTACK_RATE * Math.min(fx.attackMul, 1.3) * Math.sqrt(side.vol) && !goalMinutes[key][minute]) continue;
-        totals.attacks++;
-        totals.minutes = totals.minutes || {};
-        { const a = (totals.minutes[minute] || (totals.minutes[minute] = {})); a.attacks = (a.attacks || 0) + 1; }
-        let chainAlive = true;
-        let lastPasser = null;
-        const passCount = 4 + Math.floor(hashRoll(seed, minute, 110 + side.salt) * 6);
-        for (let pass = 0; pass < passCount && chainAlive; pass++) {
-          const res = makePass(minute, pass);
-          if (!res) break;
-          chainPasses++;
-          lastPasser = res.ok ? res.name : null;     /* الفاشلة: الكرة اتدوّرت تاني والهجمة كمّلت */
+      /* ===== الهجمة بقت سلسلة مترابطة زي الكورة الحقيقية =====
+         استلام من الدفاع → تمريرات بتعدّي الخطوط → تدخل أو تسديدة → تصدي أو هدف.
+         كل خطوة بتختار اللاعب من مركزه في الخطة، والتكتيك (بناء اللعب/الضغط/العرض/الأسلوب)
+         بيغيّر احتمال كل خطوة، والحارس مش داخل في أي تمريرة. */
+      const lineRank = group => (group === "G" ? 0 : group === "D" ? 1 : group === "M" ? 2 : 3);
+      const rivalPress = clampNum(0.85, 1.3, (rival.fx && rival.fx.interceptMul) || 1);
+      const buildTactic = clampNum(0.7, 1.3, fx.passMul || 1);
+      const weightPick = (list, weightOf, roll) => {
+        const entries = (list || []).filter(Boolean).map(player => ({ player: player, weight: weightOf(player) })).filter(entry => entry.weight > 0);
+        const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
+        if (!total) return null;
+        let rest = roll * total;
+        for (let index = 0; index < entries.length; index++) {
+          rest -= entries[index].weight;
+          if (rest <= 0) return entries[index].player;
         }
-        if (hashRoll(seed, minute, 450 + side.salt) < 0.045) addCorner(minute);
+        return entries[entries.length - 1].player;
+      };
+      /* مين يقدر يدخل على مين: التقابل بالمركز والجهة.
+         الظهير على الجناح في جهته، قلبي الدفاع على المهاجم، الوسط على الوسط،
+         والمهاجم بيدخل على المدافعين وقت الضغط. الحارس مش بيدخل خالص. */
+      const WIDE_ROLES = /^(LB|RB|LWB|RWB|LM|RM|LW|RW)$/;
+      const WIDE_DEF = /^(LB|RB|LWB|RWB)$/;
+      const CENTER_BACK = /^(CB|SW)$/;
+      const MID_ROLES = /^(CM|CDM|CAM)$/;
+      const WIDE_ATT = /^(LM|RM|LW|RW)$/;
+      const CENTER_ATT = /^(ST|CF)$/;
+      const wingSide = role => (/^(RB|RWB|RM|RW)$/.test(role) ? "R" : /^(LB|LWB|LM|LW)$/.test(role) ? "L" : "");
+      /* مين يقدر يدخل على مين: التقابل بالمركز والجهة.
+         الظهير/الجناح على الجناح في نفس الجهة، قلبي الدفاع على المهاجم، الوسط على الوسط،
+         والمدافع اللي طالع بالكرة بيتضغط من مهاجم/وسط الخصم. الحارس مش بيدخل خالص. */
+      const duelFit = (defender, attacker) => {
+        if (!defender || !attacker || defender.group === "G" || attacker.group === "G") return 0;
+        const dr = defender.role || "", ar = attacker.role || "";
+        const defWide = WIDE_ROLES.test(dr), defCB = CENTER_BACK.test(dr), defMid = MID_ROLES.test(dr), defAtt = defender.group === "F";
+        const attCB = CENTER_BACK.test(ar), attFB = WIDE_DEF.test(ar), attWide = WIDE_ATT.test(ar), attMid = MID_ROLES.test(ar), attST = CENTER_ATT.test(ar);
+        const sameSide = wingSide(dr) && wingSide(dr) === wingSide(ar);
+        /* الكرة مع مدافع (بناء لعب): الضغط بييجي من مهاجم/جناح، وبعده الوسط */
+        if (attCB || attFB) {
+          if (attFB && sameSide) return 1;
+          if (defAtt) return 0.9;
+          if (defMid) return 0.85;
+          if (defWide) return 0.3;
+          return 0.05;
+        }
+        if (attST) return defCB ? 1 : defMid ? 0.7 : defWide ? 0.4 : 0.2;
+        if (attWide) {
+          if (defWide) return sameSide ? 1 : 0.55;
+          if (defMid) return 0.8;
+          if (defCB) return 0.3;
+          return 0.2;
+        }
+        if (attMid) {
+          if (defMid) return 1;
+          if (defAtt) return 0.5;
+          if (defCB) return 0.45;
+          if (defWide) return 0.3;
+          return 0.3;
+        }
+        return 0.3;
+      };
+      const addMinute = (bucketName, minute) => { totals.minutes = totals.minutes || {}; const b = (totals.minutes[minute] || (totals.minutes[minute] = {})); b[bucketName] = (b[bucketName] || 0) + 1; };
+
+      /* هجمة واحدة كاملة */
+      /* هجمة واحدة كاملة. بترجع تتنادى تاني كمرتدة أو استرجاع بعد التدخل،
+         فالكرة مش بتوقف عند أول قطع. */
+      const playChain = (minute, wantGoal, curSide, oppSide, startCarrier, depth) => {
+        const cur = curSide || side, opp = oppSide || rival;
+        const level = depth || 0;
+        const salt = 300 + cur.salt + level * 31;
+        const press = clampNum(0.85, 1.3, (opp.fx && opp.fx.interceptMul) || 1);
+        const ownFx = cur.fx || fx;
+        const oppKeeper = keeperOf(opp);
+        const homeTeam = cur.mine === side.mine;
+        /* ١) البداية: من الدفاع في الهجمة العادية، أو من اللاعب اللي قطع الكرة في المرتدة */
+        let carrier = startCarrier || weightPick(cur.list.filter(player => player && player.group === "D"), player => 1 + Math.max(0, player.r - 80) * 0.02, hashRoll(seed, minute, salt));
+        if (!carrier) return;
+        if (homeTeam) { totals.attacks++; addMinute("attacks", minute); }
+        let lastPasser = null;
+        const steps = (level ? 2 : 3) + Math.floor(hashRoll(seed, minute, salt + 1) * (level ? 3 : 5) * buildTactic);
+        for (let step = 0; step < steps; step++) {
+          const from = carrier;
+          const fromRank = lineRank(from.group);
+          /* ٢) التمريرة: مستقبل قدامه في نفس الخط أو الخط اللي بعده، والحارس مش مستقبل */
+          const receiver = weightPick(cur.list, player => {
+            if (!player || player === from || player.group === "G") return 0;
+            const gap = lineRank(player.group) - fromRank;
+            const base = gap === 0 ? 3 : gap === 1 ? 5 : gap === 2 ? 1.2 : 0.15;
+            return base * (1 + Math.max(0, player.r - 80) * 0.01);
+          }, hashRoll(seed, minute, salt + 10 + step * 7));
+          if (!receiver) break;
+          addStat(stats.get(sk(cur.mine, from.name)), minute, "passes", 1);
+          if (homeTeam) chainPasses++;
+          const passOk = hashRoll(seed, minute, salt + 20 + step * 11) < clampNum(0.6, 0.97, skillOf(from) + ownFx.acc + 0.12 - (press - 1) * 0.4);
+          if (!passOk) {
+            addStat(stats.get(sk(cur.mine, from.name)), minute, "errors", 1);
+            /* الكرة اتدوّرت: اعتراض أو تدخل من الخصم في نفس المنطقة */
+            let winner = null;
+            if (hashRoll(seed, minute, salt + 30 + step * 13) < 0.55) {
+              const interceptor = weightPick(opp.list, player => (player.group === "D" ? 3 : player.group === "M" ? 2.4 : player.group === "F" ? 0.8 : 0) * duelFit(player, from), hashRoll(seed, minute, salt + 40 + step * 17));
+              const irow = interceptor ? stats.get(sk(!cur.mine, interceptor.name)) : null;
+              if (irow) addStat(irow, minute, "interceptions", 1);
+              winner = interceptor;
+            } else {
+              const tackler = weightPick(opp.list, player => (player.group === "D" ? 3.2 : player.group === "M" ? 2.6 : player.group === "F" ? 0.6 : 0) * duelFit(player, from), hashRoll(seed, minute, salt + 60 + step * 19));
+              const trow = tackler ? stats.get(sk(!cur.mine, tackler.name)) : null;
+              if (trow) { addStat(trow, minute, "tackles", 1); addStat(trow, minute, "tacklesWon", 1); }
+              if (tackler && hashRoll(seed, minute, salt + 65) < 0.35) commentary.push({ m: minute, type: "act", kind: "tackle", who: tackler.name, with: from.name, me: !cur.mine });
+              winner = tackler;
+            }
+            /* الهدف المحسوب لازم يتم: الكرة بترتد لفريقنا بدل ما الهجمة تضيع */
+            if (wantGoal) {
+              const recoverer = weightPick(cur.list, player => (!player || player === from ? 0 : (player.group === "M" ? 2.4 : player.group === "F" ? 1.8 : 1.4)), hashRoll(seed, minute, salt + 67 + step * 13));
+              if (!recoverer) return;
+              const rrow = stats.get(sk(cur.mine, recoverer.name));
+              if (rrow) { addStat(rrow, minute, "tackles", 1); addStat(rrow, minute, "tacklesWon", 1); }
+              carrier = recoverer;
+              continue;
+            }
+            /* بعد التدخل الكرة بتكمل: مرتدة من اللي قطع، أو استرجاع فوري، أو الهجمة تضيع */
+            const cont = hashRoll(seed, minute, salt + 69 + step * 29);
+            if (!winner || level >= 2 || cont >= 0.7) return;
+            if (cont < 0.4) {
+              playChain(minute, false, opp, cur, winner, level + 1);       /* مرتدة: فريقه بيهجم من مكان القطع */
+            } else {
+              const recoverer = weightPick(cur.list, player => (!player || player === from ? 0 : (player.group === "M" ? 2.4 : player.group === "F" ? 2 : player.group === "D" ? 1.6 : 0) * duelFit(player, winner)), hashRoll(seed, minute, salt + 71 + step * 17));
+              if (!recoverer) return;
+              const rrow = stats.get(sk(cur.mine, recoverer.name));
+              if (rrow) { addStat(rrow, minute, "tackles", 1); addStat(rrow, minute, "tacklesWon", 1); }
+              commentary.push({ m: minute, type: "act", kind: "tackle", who: recoverer.name, with: winner.name, me: cur.mine });
+              playChain(minute, false, cur, opp, recoverer, level + 1);    /* استرجاع: نفس الهجمة تكمل من اللاعب التاني */
+            }
+            return;
+          }
+          addStat(stats.get(sk(cur.mine, from.name)), minute, "passesOk", 1);
+          lastPasser = from.name;
+          carrier = receiver;
+          if (lineRank(receiver.group) === 3) break;  /* وصل لخط الهجوم */
+        }
+        /* ٣) القرار النهائي: تسديدة أو عرضية أو تمريرة بين الخطوط */
+        const carrierRank = lineRank(carrier.group);
+        const counterBoost = level ? 1.7 : 1;          /* المرتدة أخطر من الهجمة العادية */
+        const shotChance = clampNum(0.04, 0.8, (carrierRank === 3 ? 0.3 : carrierRank === 2 ? 0.12 : 0.04) * ownFx.shotMul * counterBoost * (wantGoal ? 5 : 1));
+        if (wantGoal || hashRoll(seed, minute, salt + 70) < shotChance) {
+          const shooter = carrierRank >= 2 ? carrier : (weightPick(cur.list, player => (player.group === "F" ? 4 : player.group === "M" ? 2 : 0.3), hashRoll(seed, minute, salt + 80)) || carrier);
+          if (homeTeam) { totals.dangerous++; addMinute("dangerous", minute); }
+          addStat(stats.get(sk(cur.mine, shooter.name)), minute, "shots", 1);
+          if (wantGoal) { goalMinutes[key][minute] = Math.max(0, (goalMinutes[key][minute] || 0) - 1); return; }
+          const outcome = hashRoll(seed, minute, salt + 90);
+          if (outcome < 0.34 + ownFx.ontarget) {
+            addStat(stats.get(sk(cur.mine, shooter.name)), minute, "onTarget", 1);
+            if (oppKeeper) addStat(oppKeeper, minute, "saves", 1);
+            if (lastPasser && lastPasser !== shooter.name) { const creator = stats.get(sk(cur.mine, lastPasser)); if (creator) addStat(creator, minute, "keyPasses", 1); }
+            if (oppKeeper && hashRoll(seed, minute, salt + 95) < 0.3) commentary.push({ m: minute, type: "act", kind: "save", who: oppKeeper.name, by: shooter.name, me: !cur.mine });
+          } else if (outcome < 0.55 + ownFx.ontarget) {
+            if (homeTeam) { totals.blocks += 1; addMinute("blocks", minute); }
+            if (homeTeam && hashRoll(seed, minute, salt + 96) < 0.4) addCorner(minute);
+            const blocker = weightPick(opp.list, player => (player.group === "D" ? 3 : player.group === "M" ? 1.2 : 0.2), hashRoll(seed, minute, salt + 97));
+            if (blocker) { const brow = stats.get(sk(!cur.mine, blocker.name)); if (brow) addStat(brow, minute, "blocks", 1); }
+          } else if (lastPasser && lastPasser !== shooter.name) {
+            const creator = stats.get(sk(cur.mine, lastPasser));
+            if (creator) addStat(creator, minute, "keyMissed", 1);
+            commentary.push({ m: minute, type: "act", kind: "keypass", who: lastPasser, with: shooter.name, me: cur.mine });
+          }
+          return;
+        }
+        if (hashRoll(seed, minute, salt + 100) < 0.4 * (ownFx.crossMul || 1)) {
+          addStat(stats.get(sk(cur.mine, carrier.name)), minute, "passes", 1);
+          addStat(stats.get(sk(cur.mine, carrier.name)), minute, "crosses", 1);
+          if (homeTeam) { chainPasses++; if (hashRoll(seed, minute, salt + 110) < 0.28) addCorner(minute); }
+        } else if (hashRoll(seed, minute, salt + 120) < 0.5) {
+          const ball = throughBall(cur.list, seed, minute, salt + 130);
+          if (ball) commentary.push({ m: minute, type: "act", kind: "combo", who: ball.who, to: ball.to, me: cur.mine });
+        }
+      };
+
+      /* مين اللي بيملك الكرة الدقيقة دي: بيتبع نصيب الاستحواذ والتكتيك */
+      const possShare = clampNum(0.3, 0.7, side.passTarget / Math.max(1, side.passTarget + rival.passTarget));
+      for (let minute = 1; minute <= 90; minute++) {
         const goalsHere = goalMinutes[key][minute] || 0;
-        /* التسلل: بيوقف الهجمة قبل التسديدة (إلا لو هي هدف محسوب) */
+        const hasBall = goalsHere > 0 || hashRoll(seed, minute, 100 + side.salt) < ATTACK_RATE * Math.min(fx.attackMul, 1.3) * Math.sqrt(side.vol) * (possShare / 0.5);
+        if (!hasBall) continue;
+        /* التسلل: بيلغي الهجمة قبل التسديدة (إلا لو هي هدف محسوب) */
         if (goalsHere === 0 && hashRoll(seed, minute, 190 + side.salt) < fx.offsideRate) {
           totals.offsides++;
-          totals.minutes = totals.minutes || {};
-          { const o = (totals.minutes[minute] || (totals.minutes[minute] = {})); o.offsides = (o.offsides || 0) + 1; }
+          addMinute("offsides", minute);
           continue;
         }
-        const wantsShot = goalsHere > 0 || hashRoll(seed, minute, 140 + side.salt) < SHOT_RATE * Math.min(fx.shotMul, 1.4) * Math.sqrt(side.vol);
-        if (!wantsShot) continue;
-        const shooterName = pickPlayer(side, hashRoll(seed, minute, 150 + side.salt), shotWeight) || (attackers[0] && attackers[0].name);
-        if (!shooterName) continue;
-        const shooterRow = stats.get(sk(side.mine, shooterName));
-        const shooter = playerByName(side, shooterName);
-        totals.dangerous++;
-        addStat(shooterRow, minute, "shots", 1);
-        totals.minutes = totals.minutes || {};
-        { const d = (totals.minutes[minute] || (totals.minutes[minute] = {})); d.dangerous = (d.dangerous || 0) + 1; }
-        if (goalsHere > 0) {
-          goalMinutes[key][minute] = goalsHere - 1;
-          continue;                       /* التسديدة دي هي الهدف نفسه */
-        }
-        const outcome = hashRoll(seed, minute, 160 + side.salt);
-        if (outcome < 0.30 + fx.ontarget) {
-          if (hashRoll(seed, minute, 470 + side.salt) < 0.2) addCorner(minute);
-          addStat(shooterRow, minute, "onTarget", 1);
-          if (rivalKeeper) addStat(rivalKeeper, minute, "saves", 1);
-          if (lastPasser && lastPasser !== shooterName) {
-            const creator = stats.get(sk(side.mine, lastPasser));
-            if (creator) addStat(creator, minute, "keyPasses", 1);
-          }
-          if (rivalKeeper && hashRoll(seed, minute, 165 + side.salt) < 0.22) commentary.push({ m: minute, type: "act", kind: "save", who: rivalKeeper.name, by: shooterName, me: !side.mine });
-        } else if (outcome < 0.52 + fx.ontarget) {
-          totals.blocks += 1;
-          if (hashRoll(seed, minute, 480 + side.salt) < 0.45) addCorner(minute);
-          { const b = (totals.minutes[minute] || (totals.minutes[minute] = {})); b.blocks = (b.blocks || 0) + 1; }
-          const blockerName = pickPlayer(rival, hashRoll(seed, minute, 170 + side.salt), player => (player.group === "D" ? 3 : player.group === "M" ? 1.2 : 0.2));
-          if (blockerName) {
-            const blocker = stats.get(sk(!side.mine, blockerName));
-            if (blocker) addStat(blocker, minute, "blocks", 1);
-          }
-          if (lastPasser && lastPasser !== shooterName) {
-            const creator = stats.get(sk(side.mine, lastPasser));
-            if (creator) addStat(creator, minute, "keyPasses", 1);
-          }
-        } else if (lastPasser && lastPasser !== shooterName && hashRoll(seed, minute, 175 + side.salt) < 0.5) {
-          const creator = stats.get(sk(side.mine, lastPasser));
-          if (creator) addStat(creator, minute, "keyMissed", 1);
-          commentary.push({ m: minute, type: "act", kind: "keypass", who: lastPasser, with: shooterName, me: side.mine });
-        }
+        playChain(minute, goalsHere > 0);
       }
 
-      /* تمريرات التدوير (بناء اللعب من غير هجمة): بتكمّل الإجمالي لحد هدف التمريرات */
+      /* تمريرات التدوير: بتكمّل إجمالي التمريرات للنسبة الواقعية */
       {
         const extra = Math.max(0, Math.round(side.passTarget - chainPasses));
         const basePerMin = Math.floor(extra / 90), frac = extra / 90 - basePerMin;
@@ -2403,28 +3332,11 @@
         }
       }
 
-      /* التعليق: تدخلات وأخطاء وتمريرة بين الخطوط */
-      for (let minute = 1; minute <= 90; minute++) {
-        if (hashRoll(seed, minute, 810 + side.salt) > 0.13) continue;
-        const kindRoll = hashRoll(seed, minute, 820 + side.salt);
-        if (kindRoll < 0.34) {
-          const tacklers = defenders.length ? defenders : attackers;
-          const who = tacklers[Math.floor(hashRoll(seed, minute, 830 + side.salt) * tacklers.length)];
-          /* التدخل لاعبين: اللي دخل واللي فقد الكرة */
-          const lost = pickPlayer(rival, hashRoll(seed, minute, 860 + side.salt), passWeight);
-          if (who) commentary.push({ m: minute, type: "act", kind: "tackle", who: who.name, with: lost, me: side.mine });
-        } else if (kindRoll < 0.6) {
-          const who = pickPlayer(side, hashRoll(seed, minute, 840 + side.salt), passWeight);
-          if (who) commentary.push({ m: minute, type: "act", kind: "combo", who: who, to: passTarget(side.list, side.list.findIndex(player => player && player.name === who), seed, minute, 870 + side.salt), me: side.mine });
-        } else {
-          const who = pickPlayer(side, hashRoll(seed, minute, 850 + side.salt), passWeight);
-          if (who) commentary.push({ m: minute, type: "act", kind: "error", who: who, me: side.mine });
-        }
-      }
       CG.teamTotals[key] = totals;
     });
     CG.stats = stats;
     CG.commentary = commentary.filter(event => event.who);
+    return extraGoals;
   }
 
   function statLine(row) {
@@ -2456,6 +3368,12 @@
     clearInterval(CG.subTimer);
     CG.timer = null;
     CG.subTimer = null;
+    clearInterval(CG.pauseTimer);
+    CG.pauseTimer = null;
+    if (CG.remoteT) { clearTimeout(CG.remoteT.pause); clearTimeout(CG.remoteT.sub); }
+    CG.remote = { pause: false, sub: false };
+    CG.pending = [];
+    const remoteNode = el("ggm-remote"); if (remoteNode) remoteNode.remove();
     CG.oppTactics = null;
     closeSheet();
     closePenaltySheet();
@@ -2470,11 +3388,12 @@
     CG.finalRatings = null;
     CG.finalOppRatings = null;
     CG.finalMvp = null;
+    CG.finalMvpSide = null;
     clearTimeout(fsTimer);
     gameLive = false;
   }
 
-  function startMatch(levelId) {
+  function startMatch(levelId, online) {
     const setup = getClubMatchSetup();
     if (!setup) return;
     const preparedLineup = CG.preMatchReady ? {
@@ -2487,10 +3406,19 @@
     }
     const level = COMPUTER_DIFFICULTIES.find(item => item.id === levelId) || COMPUTER_DIFFICULTIES[1];
     teardown();
-    CG.level = level.id;
-    CG.opp = aiClubTeam(level);
-    CG.oppName = "الخصم";
-    CG.compLabel = `ضد الخصم · ${level.name || ""}`;
+    CG.online = !!online;
+    CG.guest = !!(online && online.guest);
+    if (online) {
+      CG.level = "online";
+      CG.opp = online.opp;
+      CG.oppName = online.oppName || "الخصم";
+      CG.compLabel = "أونلاين";
+    } else {
+      CG.level = level.id;
+      CG.opp = aiClubTeam(level);
+      CG.oppName = "الخصم";
+      CG.compLabel = `ضد الخصم · ${level.name || ""}`;
+    }
     const pickedFormation = preparedLineup ? preparedLineup.formation : pickedFormationFor(setup);
     CG.players = preparedLineup ? preparedLineup.players : playersForFormation(setup, pickedFormation);
     CG.names = CG.players.map(player => player.n);
@@ -2505,8 +3433,13 @@
     ensureTactics();
     CG.tacticsView = "lineup";
     CG.benchVisible = false;
-    CG.seed = Math.floor(Math.random() * 0x100000000);
-    CG.oppTactics = oppTacticsFor(CG.seed);
+    if (online) {
+      CG.seed = online.seed;
+      CG.oppTactics = online.oppTactics;
+    } else {
+      CG.seed = Math.floor(Math.random() * 0x100000000);
+      CG.oppTactics = oppTacticsFor(CG.seed);
+    }
     CG.half = 1;
     CG.elapsed = 0;
     CG.minute = 1;
@@ -2520,9 +3453,19 @@
     CG.subOpen = false;
     CG.used = [];
     CG.sentOff = [];
+    CG.off = {};
+    CG.offAt = {};
+    CG.swapPick = -1;
+    CG.pending = []; CG.pendIn = []; CG.oppSubsReq = 0; CG.seq = 0;
+    CG.pauseLeft = PAUSE_BUDGET_MS;
+    CG.remote = { pause: false, sub: false };
+    CG.remoteT = {};
+    clearInterval(CG.pauseTimer); CG.pauseTimer = null;
+    const staleRemote = el("ggm-remote"); if (staleRemote) staleRemote.remove();
     CG.finalRatings = null;
     CG.finalOppRatings = null;
     CG.finalMvp = null;
+    CG.finalMvpSide = null;
     clearTimeout(fsTimer);
     clearNews();
     CG.openCard = -1;
@@ -2575,19 +3518,237 @@
     return formationFits(setup.team, formationId) ? alignTeamToFormation(setup.team.slice(), formationId) : setup.team.slice();
   }
 
+
+  /* ================= أونلاين (تجريبي، مباراة ودّية) =================
+     الاتصال مباشر بين الجهازين (PeerJS) بنفس غرف وضع تشكيلتي. الاتنين بيختاروا الخطة والتكتيك
+     في سرّية، ولما الاتنين يدوسوا "جاهز" المضيف بيبعت الـseed، والمباراة بتتحسب عند الجهازين
+     بنفس الأرقام (المحاكاة مفتاحها العشوائي بالجهة القانونية: المضيف = أنا). مفيش تبديلات ولا
+     إيقاف، وركلات الجزاء أوتوماتيك. */
+  const ONLINE_PICK_SECONDS = 75;
+  const ONLINE_LOBBY_MS = 20000;
+  const ONLINE_WAIT_AFTER_MS = 30;
+
+  function onlineSend(obj) {
+    try { if (conn && conn.open) { conn.send(obj); return true; } } catch (error) { /* الاتصال اتقفل */ }
+    return false;
+  }
+
+  function onlineStopTimers() {
+    clearInterval(CG.onlineTimer);
+    CG.onlineTimer = null;
+    clearTimeout(CG.lobbyTimer);
+    CG.lobbyTimer = null;
+  }
+
+  function onlineQuick() {
+    if (!getClubMatchSetup()) return;
+    hostRoom("coach-lobby", true, "coach");
+    clearTimeout(CG.lobbyTimer);
+    CG.lobbyTimer = setTimeout(() => {
+      if (conn && conn.open) return;
+      killNet();
+      toast("مفيش لاعب متاح دلوقتي");
+      screenCoachHome();
+    }, ONLINE_LOBBY_MS);
+  }
+
+  function onlineLeave(notify, toHome) {
+    onlineStopTimers();
+    if (notify) onlineSend({ t: CG.live ? "coach-quit" : "coach-bye" });
+    else onlineSend({ t: "coach-bye" });
+    killNet();
+    resetOpponent();
+    CG.online = false; CG.guest = false;
+    teardown();
+    if (toHome) screenHome(); else screenCoachHome();
+  }
+
+  function onlineOnClosed(message) {
+    onlineStopTimers();
+    if (CG.live) {
+      teardown();
+      CG.online = false; CG.guest = false;
+      toast(message || "انقطع اتصال الخصم، انتهت المباراة");
+      screenCoachHome();
+    } else if (CG.online && !CG.onlineStarted) {
+      teardown();
+      CG.online = false; CG.guest = false;
+      toast(message || "انقطع اتصال الخصم");
+      screenCoachHome();
+    }
+  }
+
+  function onlineLinked(isHost) {
+    const setup = getClubMatchSetup();
+    if (!setup) return;
+    onlineStopTimers();
+    screenCoachTactics("online");
+    CG.online = true;
+    CG.guest = !isHost;
+    CG.pendingOpp = null;
+    CG.onlineReady = false;
+    CG.onlineStarted = false;
+    CG.onlineLeft = ONLINE_PICK_SECONDS;
+    renderTactics();
+    CG.onlineTimer = setInterval(() => {
+      if (CG.onlineStarted) return;
+      CG.onlineLeft--;
+      const node = el("ggm-onl-timer");
+      if (node) node.textContent = Math.max(0, CG.onlineLeft);
+      if (CG.onlineLeft <= 0 && !CG.onlineReady) { closeSheet(); onlineMarkReady(); }
+      if (CG.onlineLeft <= -ONLINE_WAIT_AFTER_MS && !CG.onlineStarted) {
+        toast("الخصم لم يجهز");
+        onlineLeave(true);
+      }
+    }, 1000);
+  }
+
+  function onlineTeamPayload() {
+    const pay = myPayload();
+    const identity = typeof loadTeamIdentity === "function" ? loadTeamIdentity() : null;
+    return {
+      names: CG.names.slice(),
+      players: CG.players.map(player => Object.assign({}, player, { alt: Array.isArray(player.alt) ? player.alt.slice() : [] })),
+      formation: CG.formation,
+      coachName: CG.coach && CG.coach.n,
+      tactics: JSON.parse(JSON.stringify(CG.tactics)),
+      avg: pay.avg,
+      baseAvg: pay.baseAvg,
+      identity: identity || null
+    };
+  }
+
+  function onlineMarkReady() {
+    if (!CG.online || CG.onlineReady || CG.onlineStarted) return;
+    if (CG.players.length !== 11 || CG.players.some(player => !player)) return toast("كمّل الـ11 لاعب الأساسيين");
+    CG.onlineReady = true;
+    onlineSend({ t: "coach-ready", team: onlineTeamPayload() });
+    app.innerHTML = `<div class="center" style="padding-top:40px"><div class="spin"></div><h2 style="font-size:20px;font-weight:900">جاهز</h2><button class="btn g w" id="ggm-onl-x" type="button" style="margin-top:24px">إلغاء</button></div>`;
+    el("ggm-onl-x").onclick = () => onlineLeave(true);
+    onlineTryStart();
+  }
+
+  /* بيانات الخصم جاية من الشبكة: بنتحقق من كل حاجة ونحسب القوة بنفسنا */
+  function onlineValidTeam(raw) {
+    try {
+      if (!raw || typeof raw !== "object") return null;
+      const coach = COACHES.find(item => item.n === raw.coachName);
+      const formation = FORMATIONS.find(item => item.id === raw.formation);
+      if (!coach || !formation) return null;
+      const players = Array.isArray(raw.players) ? raw.players : null;
+      if (!players || players.length !== 11 || !players.every(validNetworkPlayer)) return null;
+      if (new Set(players.map(player => player.n)).size !== 11) return null;
+      const slots = formationSlots(formation.id);
+      if (!players.every((player, index) => playsGroup(player, slots[index]))) return null;
+      const team = players.map(player => ({ ...player, alt: Array.isArray(player.alt) ? player.alt.slice() : [] }));
+      const input = raw.tactics && typeof raw.tactics === "object" ? raw.tactics : {};
+      const spots = {};
+      if (input.spots && typeof input.spots === "object") {
+        for (let index = 0; index < 11; index++) {
+          const spot = input.spots[index];
+          if (spot && Number.isFinite(spot.x) && Number.isFinite(spot.y)) spots[index] = { x: clampNum(spot.x, 0, 100), y: clampNum(spot.y, 0, 100) };
+        }
+      }
+      const tactics = normalizeTactics(Object.assign({}, input, { spots: spots }), team, slots);
+      const baseRating = lineupBaseRating(team, formation.id);
+      const base = baseRating === null ? Math.round(team.reduce((sum, player) => sum + player.r, 0) / 11) : baseRating;
+      const power = Math.min(99, Math.max(1, Math.round(coachAdjustedPower(base, coach) + tacticsBreakdown(team, slots, tactics).total)));
+      const identity = typeof sanitizeTeamIdentity === "function" ? sanitizeTeamIdentity(raw.identity) : null;
+      return {
+        names: team.map(player => player.n), players: team, formation: formation.id, slots: slots, coach: coach,
+        tactics: tactics, avg: power, baseAvg: base, name: identity && identity.name ? identity.name : "الخصم"
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function onlineBegin(seed) {
+    if (CG.onlineStarted || !CG.pendingOpp) return;
+    CG.onlineStarted = true;
+    onlineStopTimers();
+    const o = CG.pendingOpp;
+    const opp = {
+      avg: o.avg, baseAvg: o.baseAvg, names: o.names, players: o.players, benchNames: null, benchPlayers: null,
+      formation: o.formation, slots: o.slots, coach: o.coach, seed: CG.guest ? seed : ((seed + 1) >>> 0)
+    };
+    startMatch(null, { seed: seed, opp: opp, oppTactics: o.tactics, oppName: o.name, guest: CG.guest });
+    CG.onlineStarted = true;
+  }
+
+  function onlineTryStart() {
+    if (CG.guest || CG.onlineStarted || !CG.onlineReady || !CG.pendingOpp) return;
+    const bytes = new Uint32Array(1);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes); else bytes[0] = Math.floor(Math.random() * 0x100000000);
+    const seed = bytes[0];
+    if (!onlineSend({ t: "coach-go", seed: seed })) return onlineOnClosed();
+    onlineBegin(seed);
+  }
+
+  function onlineOnNet(d, isHost) {
+    if (!d || typeof d.t !== "string") return;
+    if (d.t === "coach-link") return onlineLinked(!!isHost);
+    if (!CG.online) return;
+    if (d.t === "coach-ready") {
+      const team = onlineValidTeam(d.team);
+      if (!team) { toast("بيانات الخصم غير صالحة"); return onlineLeave(true); }
+      CG.pendingOpp = team;
+      return onlineTryStart();
+    }
+    if (d.t === "coach-go") {
+      if (!CG.guest || !CG.onlineReady || !CG.pendingOpp) return;
+      if (!Number.isSafeInteger(d.seed) || d.seed < 0 || d.seed >= 0x100000000) return;
+      return onlineBegin(d.seed);
+    }
+    if (d.t === "coach-hold") { if (CG.live) setRemoteHold(d.k, d.on === true, d.left); return; }
+    if (d.t === "coach-chg") return onlineOnChange(d.c);
+    if (d.t === "coach-quit") {
+      if (CG.live) onlineOnClosed("الخصم انسحب من المباراة");
+      else if (!CG.onlineStarted) onlineOnClosed("الخصم غادر");
+    }
+  }
+
   function screenCoachHome() {
     const setup = getClubMatchSetup();
     if (!setup) return;
     teardown();
+    CG.online = false; CG.guest = false;
     _origPush(screenCoachHome);
     app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">وضع المدرب</span></div><button class="btn g sm" id="ggm-bk" type="button">رجوع</button></div>
-  <div class="rows rows-text"><div class="row"><span class="n">مدة المباراة دقيقة واحدة: شوطان مدة كل منهما ٣٠ ثانية. لديك ٤ تبديلات و١٠ ثوانٍ لكل تبديل، وتتوقف الساعة أثناء الاختيار.</span></div></div>
-  <div class="ggm-card-title">مستوى الخصم</div>
-  <div class="formation-grid">
-    ${COMPUTER_DIFFICULTIES.map(level => `<button class="formation-option" data-ggm-level="${level.id}" type="button"><b>${level.name}</b><small>ضد الخصم</small></button>`).join("")}
-  </div>`;
+  <button class="mode primary" id="ggm-online" type="button">
+    <div class="ic">🌐</div>
+    <div class="tx"><b>أونلاين</b></div>
+    <div class="arw">‹</div>
+  </button>
+  <button class="mode" id="ggm-friend" type="button">
+    <div class="ic">👥</div>
+    <div class="tx"><b>العب مع صاحبك</b></div>
+    <div class="arw">‹</div>
+  </button>
+  <button class="mode" id="ggm-cpu" type="button">
+    <div class="ic">🖥️</div>
+    <div class="tx"><b>الكمبيوتر</b></div>
+    <div class="arw">‹</div>
+  </button>`;
     el("ggm-bk").onclick = screenHome;
+    el("ggm-cpu").onclick = screenCoachLevels;
+    el("ggm-online").onclick = onlineQuick;
+    el("ggm-friend").onclick = () => screenRoom("coach");
+  }
+
+  function screenCoachLevels() {
+    const setup = getClubMatchSetup();
+    if (!setup) return;
+    teardown();
+    CG.online = false; CG.guest = false;
+    _origPush(screenCoachLevels);
+    app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">الكمبيوتر</span></div><button class="btn g sm" id="ggm-bk" type="button">رجوع</button></div>
+  <div class="formation-grid">
+    ${COMPUTER_DIFFICULTIES.map(level => `<button class="formation-option" data-ggm-level="${level.id}" type="button"><b>${level.name}</b></button>`).join("")}
+  </div>`;
+    el("ggm-bk").onclick = screenCoachHome;
     app.querySelectorAll("[data-ggm-level]").forEach(button => {
       button.onclick = () => screenCoachTactics(button.dataset.ggmLevel);
     });
@@ -2668,17 +3829,19 @@
     }
     return out;
   }
-  function ensureTactics() {
-    const base = CG.tactics || { build: "short", press: "mid", line: 50, tempo: "mid", width: "mid", trap: "off", counter: "off", cpress: "off", final: "mid", shoot: "mid", aggr: "mid", sweeper: "off", setpiece: "mid", fbrole: "mid", playmaker: "off", target: "off", compact: "mid", int: {}, roles: {}, focus: {}, spots: {} };
+  function normalizeTactics(input, players, slots) {
+    const base = input || { build: "short", press: "mid", line: 50, tempo: "mid", width: "mid", trap: "off", counter: "off", cpress: "off", final: "mid", shoot: "mid", aggr: "mid", sweeper: "off", setpiece: "mid", fbrole: "mid", playmaker: "off", target: "off", compact: "mid", int: {}, roles: {}, focus: {}, spots: {} };
     if (!base.spots) base.spots = {};
     const roles = {}, focus = {};
-    CG.players.forEach((player, index) => {
-      const group = slotGroup(index);
-      const roleId = base.roles[player.n];
+    const baseRoles = base.roles && typeof base.roles === "object" ? base.roles : {};
+    const baseFocus = base.focus && typeof base.focus === "object" ? base.focus : {};
+    players.forEach((player, index) => {
+      const group = slots[index] || (player ? player.p : "M");
+      const roleId = baseRoles[player.n];
       roles[player.n] = ROLE_LABEL[roleId] ? roleId : naturalRoleId(player, group);
-      focus[player.n] = ["att", "bal", "def"].includes(base.focus[player.n]) ? base.focus[player.n] : "bal";
+      focus[player.n] = ["att", "bal", "def"].includes(baseFocus[player.n]) ? baseFocus[player.n] : "bal";
     });
-    CG.tactics = {
+    return {
       build: BUILD_OPTIONS.some(pair => pair[0] === base.build) ? base.build : "short",
       press: PRESS_OPTIONS.some(pair => pair[0] === base.press) ? base.press : "mid",
       line: Number.isFinite(base.line) ? clampNum(Math.round(base.line), 0, 100) : 50,
@@ -2701,6 +3864,10 @@
       focus: focus,
       spots: base.spots || {}
     };
+  }
+
+  function ensureTactics() {
+    CG.tactics = normalizeTactics(CG.tactics, CG.players, CG.slots);
   }
 
   function groupAvg(players, slots, groups) {
@@ -2767,7 +3934,9 @@
     const setup = getClubMatchSetup();
     if (!setup) return;
     teardown();
-    CG.level = levelId;
+    /* دخول جديد (مباراة جديدة) = تكتيكات من الصفر. الرجوع من محرر التكتيكات بيستدعي الشاشة من غير مستوى، فبنحافظ على اللي اتختار. */
+    if (levelId !== undefined) CG.tactics = null;
+    CG.level = levelId !== undefined ? levelId : CG.level;
     const picked = pickedFormationFor(setup);
     CG.players = playersForFormation(setup, picked);
     CG.names = CG.players.map(player => player.n);
@@ -2853,11 +4022,11 @@
       </div>
     </div>
     <div class="setup-confirmation">
-      <div class="setup-info"><b>ضد الخصم · ${esc(level ? level.name : "")}</b><span>تأثير التكتيك ${signed(power.breakdown.total)}</span></div>
-      <button class="btn w" id="ggm-tactic-start" type="button">ابدأ المباراة</button>
+      <div class="setup-info">${CG.online ? `<b id="ggm-onl-timer" dir="ltr">${Math.max(0, CG.onlineLeft)}</b>` : `<b>ضد الخصم · ${esc(level ? level.name : "")}</b>`}<span>تأثير التكتيك ${signed(power.breakdown.total)}</span></div>
+      <button class="btn w" id="ggm-tactic-start" type="button">${CG.online ? "جاهز" : "ابدأ المباراة"}</button>
     </div>
   </div>`;
-    el("ggm-t-bk").onclick = screenCoachHome;
+    el("ggm-t-bk").onclick = () => { if (CG.online) onlineLeave(true); else screenCoachHome(); };
     el("ggt-tactics-btn").onclick = () => {
       _origPush(renderTacticsEditor);
       renderTacticsEditor();
@@ -2893,7 +4062,7 @@
       };
     });
     attachCoachLineupDrag();
-    el("ggm-tactic-start").onclick = () => startMatch(CG.level);
+    el("ggm-tactic-start").onclick = () => { if (CG.online) onlineMarkReady(); else startMatch(CG.level); };
   }
 
   function tacticRowsHTML(group) {
@@ -2929,7 +4098,7 @@
     <div class="ggm-summary ggm-sticky" id="ggm-tactic-summary"></div>
     ${TACTIC_SECTIONS.map(sec => tacticSectionHTML(sec)).join("")}
     <div class="ggm-tactics-foot">
-      <button class="btn w" id="ggm-tactic-start" type="button">ابدأ المباراة</button>
+      <button class="btn w" id="ggm-tactic-start" type="button">${CG.online ? "جاهز" : "ابدأ المباراة"}</button>
     </div>
   </div>`;
     el("ggm-t-bk").onclick = renderTactics;
@@ -2964,7 +4133,7 @@
       CG.tactics.line = Number(slider.value);
       paintTactics();
     };
-    el("ggm-tactic-start").onclick = () => startMatch(CG.level);
+    el("ggm-tactic-start").onclick = () => { if (CG.online) onlineMarkReady(); else startMatch(CG.level); };
     paintTactics();
   }
 
@@ -3111,8 +4280,8 @@
   /* مكان الكارت الافتراضي: من مركز الدور نفسه (نفس خريطة المناطق فوق)،
      مش من ترتيب صفوف الخطة. كده أي خطة — حتى اللي فيها أكتر من صف في نفس الخط
      زي ٣-١-٤-٢ — بتطلع بشكل سليم، ومفيش كروت فوق بعض ولا لاعب واقف بين الخطوط. */
-  function defaultSpot(index) {
-    const roles = formationRoleSlots(CG.formation);
+  function defaultSpot(index, formationId) {
+    const roles = formationRoleSlots(formationId || CG.formation);
     const code = roles[index] || "CM";
     const cell = ZONE_CELLS.find(item => item.code === code) || { x: 50, y: 45 };
     const same = roles.filter(role => role === code).length;
@@ -3538,5 +4707,5 @@
     if (typeof previousQuit === "function") previousQuit();
   };
 
-  window.ggCoach = { open: screenCoachHome, start: startMatch, state: CG };
+  window.ggCoach = { open: screenCoachHome, home: screenCoachHome, start: startMatch, state: CG, onNet: onlineOnNet, onNetClosed: onlineOnClosed, lobby: onlineQuick, linked: onlineLinked };
 })();

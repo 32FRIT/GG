@@ -400,8 +400,8 @@
       { id: "r80", label: "80+", min: 80, max: 82, price: 50000 },
       { id: "r82", label: "82+", min: 82, max: 85, price: 150000 },
       { id: "r85", label: "85+", min: 85, max: 88, price: 500000 },
-      { id: "r90", label: "90+", min: 90, max: 91, price: 2000000 },
-      { id: "r92", label: "92+", min: 92, max: 99, price: 3000000 }
+      { id: "r90", label: "90+", min: 90, max: 91, price: 3000000 },
+      { id: "r92", label: "92+", min: 92, max: 93, price: 10000000 }
     ];
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* ----------------------------------------- */
@@ -989,7 +989,7 @@
         setBadge("home-gifts", giftsCount());
         /* تحديث عداد فرص الحزم في زرار الرئيسية لو الشاشة الرئيسية مفتوحة */
         const packsBtn = $("home-packs");
-        if (packsBtn) packsBtn.innerHTML = `🎁 <span>حزم· ${freePackChances}</span>`;
+        if (packsBtn) packsBtn.innerHTML = typeof HP_ICONS !== "undefined" ? `<span class="hp-sc-ic">${HP_ICONS.pack}</span><span>حزم</span><small>${freePackChances}</small>` : `🎁 <span>حزم· ${freePackChances}</span>`;
       }
       window.ggRefreshHeaderBadges = refreshHeaderBadges;
 

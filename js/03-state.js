@@ -93,6 +93,7 @@
     function handleOpponentDisconnect(connection) {
       if (conn !== connection) return;
       const inGame = !!S;
+      const coachRoom = activeRoomType === "coach";
       const returnScreen = activeRoomType === "club" || (S && S.entry === "club")
         ? screenClubModes
         : screenModes;
@@ -101,6 +102,10 @@
       S = null;
       killNet();
       resetOpponent();
+      if (coachRoom) {
+        if (window.ggCoach && window.ggCoach.onNetClosed) window.ggCoach.onNetClosed();
+        return;
+      }
       toast(inGame ? "انقطع اتصال الخصم، انتهت المباراة" : "انقطع اتصال الخصم");
       returnScreen();
     }
