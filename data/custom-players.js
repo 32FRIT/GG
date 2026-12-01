@@ -682,5 +682,128 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-roberto-baggio-ombhyl.webp",
     "isCustom": true
+  },
+  {
+    "n": "Rodri",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 91,
+    "price": 1500000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rodri-1tzajbr.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Cha Bum Kun",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Korea Republic",
+    "era": "L",
+    "r": 86,
+    "price": 700000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-cha-bum-kun-yb4e7n.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Pepe",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "L",
+    "r": 90,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-pepe-1gffh4t.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Thibaut Courtois",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 91,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-thibaut-courtois-cpgdbc.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Manuel Neuer",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 89,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-manuel-neuer-1qz0jrc.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Roberto Carlos",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 91,
+    "price": 1500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-roberto-carlos-nyxoma.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Ruud Gullit",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CB",
+      "CDM",
+      "CM",
+      "ST"
+    ],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 91,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ruud-gullit-1crkqti.webp",
+    "isCustom": true
   }
 ];

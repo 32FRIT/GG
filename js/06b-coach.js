@@ -60,6 +60,19 @@
 .ggm-lineup-head{display:flex;align-items:center;justify-content:space-between;font:900 12px Cairo,sans-serif;color:var(--tx)}
 .ggm-lineup-head small{color:var(--mu);font-weight:700}
 .ggm-stats{display:flex;flex-direction:column;gap:8px}
+.ggm-st-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:rgba(46,224,138,.07);border:1px solid rgba(46,224,138,.22);border-radius:14px;padding:10px 8px}
+.ggm-st-team{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.ggm-st-team small{font:800 11px Cairo,sans-serif;color:var(--tx);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ggm-st-score{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ggm-st-score b{font:900 24px Cairo,sans-serif;color:var(--tx)}
+.ggm-st-sc{display:flex;gap:8px;align-items:center}.ggm-st-sc em,.ggm-st-sc i{font-style:normal}
+.ggm-st-score span{font:800 11px Cairo,sans-serif;color:var(--mu)}
+.ggm-stats-c{gap:0}
+.ggm-st-row{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ggm-st-row span{text-align:center;font:800 12px Cairo,sans-serif;color:var(--mu)}
+.ggm-st-row b{text-align:center;font:900 13px Cairo,sans-serif;color:var(--tx)}
+.ggm-st-row b.hi{color:var(--ac)}
+.ggm-st-row b.hi.opp{color:#ff9a7f}
 .ggm-stat-row{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:8px}
 .ggm-stat-row b{font:900 12px Cairo,sans-serif;text-align:center}
 .ggm-stat-mid{display:flex;flex-direction:column;gap:3px}
@@ -96,6 +109,30 @@
 .ggm-summary-row{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800}
 .ggm-summary-row b{font-size:15px;color:var(--ac)}
 .ggm-summary-note{color:var(--mu);font-size:11px;font-weight:700}
+.ggm-summary.ggm-sticky{position:sticky;top:0;z-index:20;flex-direction:row;gap:10px;background:#0b1f15;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.ggm-sum-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:800}
+.ggm-sum-col b{font-size:20px;color:var(--ac);line-height:1}
+.ggm-sum-col small{font-size:11px;color:var(--mu);font-weight:800}
+.ggm-sum-bar{width:100%;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ggm-sum-bar i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .15s}
+.ggm-sec{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
+.ggm-sec-h{width:100%;display:flex;align-items:center;gap:8px;padding:12px 14px;background:none;border:0;color:var(--tx);font:900 14px Cairo,sans-serif;cursor:pointer;text-align:start}
+.ggm-sec-h span{flex:1}
+.ggm-sec-h em{font-style:normal;min-width:20px;height:20px;border-radius:99px;background:rgba(46,224,138,.18);color:var(--ac);font-size:11px;line-height:20px;text-align:center}
+.ggm-sec-h em:empty{display:none}
+.ggm-sec-h i{font-style:normal;transition:transform .15s;transform:rotate(90deg)}
+.ggm-sec-h.open i{transform:rotate(-90deg)}
+.ggm-sec-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+.ggm-sec-b[hidden]{display:none}
+.ggm-grp{display:flex;flex-direction:column;gap:4px}
+.ggm-opt{display:flex;align-items:center;gap:8px}
+.ggm-opt .ggm-chip{flex:0 0 104px;padding:6px 8px;text-align:center}
+.ggm-opt .ggm-range{flex:1;min-width:0;opacity:.35}
+.ggm-opt.on .ggm-range{opacity:1}
+.ggm-opt b{flex:0 0 26px;text-align:center;font-size:12px;color:var(--mu)}
+.ggm-opt.on b{color:var(--ac)}
+.ggm-std{flex:1;color:var(--mu);font-size:11px;font-weight:700}
+.ggm-lbl{flex:0 0 104px;font-size:12px;font-weight:800;padding:0 8px}
 .ggm-sheet{position:fixed;inset:0;z-index:99998;background:rgba(3,10,7,.74);display:flex;align-items:flex-end;justify-content:center}
 .ggm-sheet-in{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;gap:10px;max-height:88vh;overflow:auto}
 .ggm-sheet-title{font-size:14px;font-weight:900}
@@ -353,19 +390,390 @@
 
   /* تكتيك المدرب بيتقسم على الهجوم والدفاع بدل ما يبقى رقم واحد.
      جزء من القسمة جاي من شكل التكتيك نفسه (اللي اخترته)، وجزء من مدى موافقته للاعيبتك. */
+  /* شدة كل اختيار (٠-١٠٠، الافتراضي ٥٠). التحويل: تحت ٥٠ أخف، فوق ٥٠ أقوى (لحد ١.٨٥×) بس تمنه بيزيد أسرع من مكسبه */
+  const intKey = (g, v) => g + ":" + v;
+  const scOf = i => { i = Number.isFinite(i) ? i : 50; return i <= 50 ? i / 50 : 1 + (i - 50) / 50 * 0.85; };
+  const intK = (t, g) => scOf(t && t.int && t.int[intKey(g, t[g])] !== undefined ? t.int[intKey(g, t[g])] : 50);
   function tacticSplit(breakdown, tactics) {
     const height = (tactics.line - 50) / 50;
-    const shapeAtt = (tactics.build === "direct" ? 0.8 : tactics.build === "wings" ? 0.6 : -0.3)
-      + (tactics.press === "high" ? 1.0 : tactics.press === "low" ? -0.9 : 0)
+    const kb = intK(tactics, "build"), kp = intK(tactics, "press");
+    const gain = Math.pow(kb, 0.9), gp = Math.pow(kp, 0.9);
+    const shapeAtt = (tactics.build === "direct" ? 0.8 * gain : tactics.build === "wings" ? 0.6 * gain : tactics.build === "short" ? -0.3 * gain : 0)
+      + (tactics.press === "high" ? 1.0 * gp : tactics.press === "low" ? -0.9 * gp : 0)
       + 1.2 * height;
-    const shapeDef = (tactics.build === "short" ? 0.3 : tactics.build === "wings" ? -0.1 : -0.2)
-      + (tactics.press === "low" ? 1.0 : tactics.press === "high" ? -0.8 : 0)
+    const shapeDef = (tactics.build === "short" ? 0.3 * gain : tactics.build === "wings" ? -0.1 * gain : tactics.build === "direct" ? -0.2 * gain : 0)
+      + (tactics.press === "low" ? 1.0 * gp : tactics.press === "high" ? -0.8 * Math.pow(kp, 1.25) : 0)
       - 1.0 * height;
     const fitAtt = 0.5 * (0.75 * breakdown.build + 0.45 * breakdown.press + 0.45 * breakdown.line);
     const fitDef = 0.5 * (0.30 * breakdown.press + 0.80 * breakdown.line);
     const att = shapeAtt + fitAtt + (breakdown.playersAtt || 0);
     const def = shapeDef + fitDef + (breakdown.playersDef || 0);
     return { att: clampNum(att, -3, 3), def: clampNum(def, -3, 3) };
+  }
+
+  /* أثر التكتيك على خط الوسط (للعرض وللسيطرة على الكرة والتمرير فقط) */
+  function tacticMid(t) {
+    const k = g => Math.pow(intK(t, g), 0.9);
+    let m = 0;
+    if (t.build === "short") m += 0.5 * k("build"); else if (t.build === "direct") m -= 0.5 * k("build");
+    if (t.press === "high") m += 0.3 * k("press");
+    if (t.cpress === "on") m += 0.4 * k("cpress");
+    if (t.playmaker === "on") m += 0.8 * k("playmaker");
+    if (t.target === "on") m -= 0.2 * k("target");
+    if (t.compact === "compact") m += 0.4 * k("compact"); else if (t.compact === "spread") m -= 0.4 * k("compact");
+    if (t.width === "narrow") m += 0.3 * k("width"); else if (t.width === "wide") m -= 0.3 * k("width");
+    if (t.fbrole === "attack") m -= 0.3 * k("fbrole"); else if (t.fbrole === "defend") m += 0.2 * k("fbrole");
+    return m;
+  }
+
+  /* ================= أثر التكتيك في المباراة نفسها =================
+     كل اختيار هنا بيغيّر أرقام فعلية في المحاكاة، مش مجرد نقاط قوة:
+     الهجوم والدفاع (اللي منهم بتتحسب الأهداف المتوقعة دقيقة بدقيقة)، عدد الهجمات،
+     عدد التمريرات ودقتها، عدد التسديدات وجودتها، التدخلات، التسلل، والإرهاق في الشوط الثاني.
+     ولكل اختيار ثمن: السريع بيتعب، العريض بيتكشف، المصيدة بتخسّرك لو الخط واطي.
+     والخصم ليه تكتيكه (بيتحدد مع بداية المباراة)، فالنتيجة بتتأثر بتقابل التكتيكين. */
+  const WIDE_CODES = { LB: 1, RB: 1, LM: 1, RM: 1, LW: 1, RW: 1 };
+  const CENTRAL_CODES = { CM: 1, CAM: 1, CDM: 1, ST: 1 };
+  const PRESS_LEVEL = { high: 1, mid: 0, low: -1 };
+  const TEMPO_LEVEL = { fast: 1, mid: 0, slow: -1 };
+  const WIDTH_LEVEL = { wide: 1, mid: 0, narrow: -1 };
+
+  function sideProfile(players, slots, roles) {
+    const all = [], wide = [], central = [], back = [], front = [], keeper = [], midl = [], pm = [], st = [];
+    (players || []).forEach((player, index) => {
+      if (!player) return;
+      const group = (slots && slots[index]) || player.p || "M";
+      const role = roles ? roles[index] : null;
+      const value = typeof slotEffectiveRating === "function" ? slotEffectiveRating(player, role, group) : player.r;
+      const rating = Number.isFinite(value) ? value : player.r;
+      all.push(rating);
+      if (WIDE_CODES[role]) wide.push(rating);
+      if (CENTRAL_CODES[role]) central.push(rating);
+      if (group === "D" || group === "G") back.push(rating);
+      if (group === "F") front.push(rating);
+      if (group === "G") keeper.push(rating);
+      if (group === "M") midl.push(rating);
+      if (role === "CM" || role === "CAM" || role === "CDM") pm.push(rating);
+      if (role === "ST" || role === "CF" || group === "F") st.push(rating);
+    });
+    const mean = list => list.reduce((sum, value) => sum + value, 0) / list.length;
+    const team = all.length ? mean(all) : 0;
+    return {
+      team: team,
+      wide: wide.length ? mean(wide) : team,
+      central: central.length ? mean(central) : team,
+      back: back.length ? mean(back) : team,
+      front: front.length ? mean(front) : team,
+      gk: keeper.length ? mean(keeper) : team,
+      mid: midl.length ? mean(midl) : team,
+      playmaker: pm.length ? Math.max.apply(null, pm) : team,
+      striker: st.length ? Math.max.apply(null, st) : team,
+      wideShare: wide.length / Math.max(1, all.length - 1)
+    };
+  }
+
+  /* تكتيك الخصم: بيتحدد من الـseed مرة واحدة مع بداية المباراة (مش بيتغيّر بعد كده) */
+  function oppTacticsFor(seed) {
+    const pick = (salt, list) => list[Math.floor(hashRoll(seed, 0, salt) * list.length)];
+    const t = {
+      build: pick(901, ["short", "direct", "wings"]),
+      press: pick(902, ["high", "mid", "mid", "low"]),
+      line: Math.round(35 + hashRoll(seed, 0, 903) * 35),
+      tempo: pick(904, ["slow", "mid", "mid", "fast"]),
+      width: pick(905, ["narrow", "mid", "mid", "wide"]),
+      trap: hashRoll(seed, 0, 906) < 0.3 ? "on" : "off",
+      counter: hashRoll(seed, 0, 907) < 0.25 ? "on" : "off",
+      cpress: hashRoll(seed, 0, 908) < 0.3 ? "on" : "off",
+      final: pick(909, ["cross", "mid", "mid", "through"]),
+      shoot: pick(910, ["long", "mid", "mid", "patient"]),
+      aggr: pick(911, ["soft", "mid", "mid", "hard"]),
+      sweeper: hashRoll(seed, 0, 912) < 0.2 ? "on" : "off",
+      setpiece: pick(913, ["att", "mid", "mid", "def"]),
+      fbrole: pick(914, ["attack", "mid", "mid", "defend"]),
+      playmaker: hashRoll(seed, 0, 915) < 0.3 ? "on" : "off",
+      target: hashRoll(seed, 0, 916) < 0.25 ? "on" : "off",
+      compact: pick(917, ["spread", "mid", "mid", "compact"])
+    };
+    const intn = {};
+    TACTIC_GROUPS.forEach((g, n) => { if (t[g] !== NEUTRAL_FOR[g]) intn[intKey(g, t[g])] = Math.round(35 + hashRoll(seed, 0, 930 + n) * 50); });
+    t.int = intn;
+    return t;
+  }
+
+  const TACTIC_WEIGHT = 1.6;   /* قوة أثر التكتيك على الهجوم والدفاع (كلها اتظبطت بمحاكاة آلاف المباريات) */
+  const fitQ = (a, b) => clampNum((a - b) / 3, -1, 1);
+
+  /* t = تكتيك الفريق، o = تكتيك المنافس، P/Q = بروفايل الفريق والمنافس.
+     الأرقام att/def بنقاط تقييم (نفس مقياس الهجوم والدفاع)، والباقي معاملات ضرب أو فروق نِسب. */
+  function trapQuality(t, o, P, Q) {
+    const L = (t.line - 50) / 50, oT = TEMPO_LEVEL[o.tempo] || 0;
+    return clampNum(0.3 + 0.8 * L + 0.7 * clampNum((P.back - Q.front) / 4, -1, 1)
+      - 0.35 * (o.build === "direct" ? 1 : 0) + 0.2 * (o.build === "short" ? 1 : 0) - 0.2 * Math.max(oT, 0), -1, 1);
+  }
+
+  function tacticFxRaw(t, o, P, Q) {
+    const pr = PRESS_LEVEL[t.press] || 0, opr = PRESS_LEVEL[o.press] || 0;
+    const T = TEMPO_LEVEL[t.tempo] || 0, oT = TEMPO_LEVEL[o.tempo] || 0;
+    const W = WIDTH_LEVEL[t.width] || 0;
+    const L = (t.line - 50) / 50, oL = (o.line - 50) / 50;
+    const wideQ = fitQ(P.wide, P.team), cenQ = fitQ(P.central, P.team), fwdQ = fitQ(P.front, P.team), backQ = fitQ(P.back, P.team);
+    const fx = { att: 0, def: 0, attackMul: 1, passMul: 1, acc: 0, shotMul: 1, ontarget: 0, tackleMul: 1, tackleWin: 0, offsideAdd: 0, oppAtt: 0, oppAcc: 0, trapQ: 0, crossMul: 1, interceptMul: 1 };
+    /* أسلوب البناء: بيتقابل مع ضغط الخصم */
+    if (t.build === "short") {
+      fx.att += 0.55 * cenQ - 0.7 * opr; fx.def += 0.3;
+      fx.attackMul *= 0.94; fx.passMul *= 1.3; fx.acc += 0.04; fx.ontarget += 0.03;
+    } else if (t.build === "direct") {
+      fx.att += 0.55 * fwdQ + 0.7 * opr - 1.0; fx.def -= 0.7;
+      fx.attackMul *= 1.08; fx.passMul *= 0.6; fx.acc -= 0.06; fx.shotMul *= 1.12; fx.ontarget -= 0.03;
+    } else if (t.build === "wings") {
+      fx.att += 0.45 * wideQ + 0.35 * W - 0.4; fx.passMul *= 0.9; fx.acc -= 0.01;
+    }
+    /* الإيقاع: السريع بيفتح المباراة وبيزوّد الهجمات، ودقته أقل وبيتعب */
+    fx.att += 0.9 * T; fx.def -= 0.7 * T;
+    fx.attackMul *= 1 + 0.14 * T; fx.passMul *= 1 + 0.10 * T; fx.acc -= 0.03 * T; fx.shotMul *= 1 + 0.05 * T;
+    /* العرض: العريض أحسن ضد خصم ضيّق، والضيّق أحسن ضد خصم كتير أطراف */
+    const cover = clampNum((Q.wideShare - 0.4) * 4, -0.6, 0.6);
+    if (W > 0) { fx.att += 0.7 + 0.8 * wideQ - 1.0 * cover; fx.def -= 0.8 - 0.3 * backQ; fx.shotMul *= 1.05; fx.ontarget -= 0.03; }
+    else if (W < 0) { fx.att += 0.0 + 0.8 * cenQ + 1.0 * cover; fx.def += 0.3; fx.ontarget += 0.03; }
+    /* الضغط: بيزوّد التدخلات وبيخرّب دقة تمرير الخصم، وبيتعب */
+    fx.tackleMul *= 1 + 0.3 * pr;
+    /* ضغط عالي بيسرق الكرة من اللي بيبني من الخلف، وبيتكشف قدام الكرات المباشرة */
+    if (pr > 0) { fx.att += o.build === "short" ? 0.7 : 0; fx.def -= o.build === "direct" ? 0.6 : 0; }
+    fx.oppAcc += -0.04 * Math.max(pr, 0) + 0.01 * Math.max(-pr, 0);
+    /* الخط العالي مكشوف قدّام الكرات المباشرة والإيقاع السريع */
+    fx.def -= 0.9 * L * (o.build === "direct" ? 1 : 0) + 0.4 * L * Math.max(oT, 0);
+    /* مصيدة التسلل: بتنجح بخط عالي ومدافعين أقوى من مهاجمي الخصم، وبتفشل بخط واطي أو ضد الكرات المباشرة */
+    if (t.trap === "on") {
+      const q = trapQuality(t, o, P, Q);
+      fx.trapQ = q; fx.def -= 0.5;
+      fx.oppAtt += q >= 0 ? -1.3 * q : -1.7 * q;
+    }
+    /* ---------- الدفعة الثانية ---------- */
+    const oL1 = Math.max(oL, 0), oLow = Math.max(-oL, 0), oprHi = Math.max(opr, 0), oprLo = Math.max(-opr, 0);
+    const oTrapQ = o.trap === "on" ? trapQuality(o, t, Q, P) : 0;
+    const oBackQ = clampNum((Q.back - P.front) / 4, -1, 1);
+    const gkQ = fitQ(Q.gk, Q.team);
+    /* هجمة مرتدة: بتنجح ضد فريق خطه عالي أو بيضغط، وبتفشل ضد دفاع منخفض */
+    if (t.counter === "on") {
+      fx.att += (1.4 * oL1 + 0.6 * oprHi) * (1 + 0.4 * fwdQ) - 0.9 * oLow - 0.4 * oprLo - 0.4 * Math.max(-T, 0) - 1.1;
+      fx.def += 0.3; fx.attackMul *= 0.88; fx.passMul *= 0.85; fx.ontarget += 0.04; fx.shotMul *= 0.95;
+    }
+    /* المنافس بيعمل هجمة مرتدة: خطك العالي وضغطك بيتحاسبوا */
+    if (o.counter === "on") {
+      fx.def -= (0.9 * Math.max(L, 0) + 0.5 * Math.max(pr, 0) + 0.3 * Math.max(T, 0)) * (1 - 0.3 * backQ);
+    }
+    /* الضغط بعد فقدان الكرة: بيسترد الكرة بسرعة بس بيسيب فراغات وبيتعب */
+    if (t.cpress === "on") {
+      fx.att += 0.8 + (o.build === "short" ? 0.4 : 0); fx.tackleMul *= 1.15; fx.oppAcc -= 0.02;
+      fx.def -= 0.4 + (o.counter === "on" ? 0.8 : 0);
+    }
+    /* الكرة الأخيرة: العرضيات بتتخطى المصيدة، والبينيات بتقع فيها */
+    if (t.final === "cross") {
+      fx.att += 0.5 * wideQ + 0.4 * Math.max(W, 0) - 0.5 * Math.max(-W, 0) - 0.7 * Math.max(oBackQ, 0) + 0.4 * Math.max(-oBackQ, 0) + 0.5 * Math.max(oTrapQ, 0);
+      fx.shotMul *= 1.1; fx.ontarget -= 0.04; fx.offsideAdd -= 0.02;
+    } else if (t.final === "through") {
+      fx.att += -0.4 + 0.6 * fwdQ + 0.3 * cenQ + 0.4 * oL1 + 0.2 * Math.max(-W, 0) - 1.1 * Math.max(oTrapQ, 0) + 0.8 * Math.max(-oTrapQ, 0);
+      fx.shotMul *= 0.92; fx.ontarget += 0.04; fx.passMul *= 1.05; fx.acc -= 0.02; fx.offsideAdd += 0.04;
+    }
+    /* سياسة التسديد: من بعيد بتنفع ضد دفاع منخفض وحارس ضعيف، والصبر بيحتاج مهاجمين أقوياء */
+    if (t.shoot === "long") {
+      fx.att += -0.4 - 0.7 * gkQ + 0.8 * oLow + 0.4 * oprLo;
+      fx.shotMul *= 1.35; fx.ontarget -= 0.07;
+    } else if (t.shoot === "patient") {
+      fx.att += -0.4 + 0.4 * fwdQ - 0.7 * oLow + 0.3 * oL1;
+      fx.shotMul *= 0.8; fx.ontarget += 0.05;
+    }
+    /* عنف المدافعين: أقوى في الدفاع وأكتر كروت، والأعنف بيدي الخصم ضربات حرة */
+    const A = t.aggr === "hard" ? 1 : t.aggr === "soft" ? -1 : 0;
+    if (A !== 0) {
+      fx.tackleMul *= 1 + 0.25 * A; fx.tackleWin += 0.05 * A;
+      fx.def += 0.5 * A; if (A < 0) fx.att += 0.25;
+      fx.oppAtt += 0.4 * Math.max(A, 0);
+      fx.oppAcc -= 0.02 * Math.max(A, 0) * (o.build === "short" ? 1 : 0);
+    }
+    /* العرضيات والاعتراضات: أرقام حقيقية بتتعد في المحاكاة */
+    if (t.final === "cross") fx.crossMul *= 2.0; else if (t.final === "through") fx.crossMul *= 0.6;
+    if (t.build === "wings") fx.crossMul *= 1.6; else if (t.build === "short") fx.crossMul *= 0.8; else if (t.build === "direct") fx.crossMul *= 0.85;
+    if (t.width === "wide") fx.crossMul *= 1.35; else if (t.width === "narrow") fx.crossMul *= 0.7;
+    if (t.fbrole === "attack") fx.crossMul *= 1.4; else if (t.fbrole === "defend") fx.crossMul *= 0.8;
+    if (t.target === "on") fx.crossMul *= 1.2;
+    if (t.press === "high") fx.interceptMul *= 1.25; else if (t.press === "low") fx.interceptMul *= 0.85;
+    if (t.compact === "compact") fx.interceptMul *= 1.2; else if (t.compact === "spread") fx.interceptMul *= 0.85;
+    if (t.sweeper === "on") fx.interceptMul *= 1.1;
+    if (t.cpress === "on") fx.interceptMul *= 1.15;
+    if (t.aggr === "hard") fx.interceptMul *= 1.1;
+    /* ---------- الدفعة الثالثة ---------- */
+    const strongBack = clampNum((Q.back - P.striker) / 4, -1, 1);
+    const pmQ = clampNum((P.playmaker - P.team) / 4, -1, 1);
+    if (t.sweeper === "on") {
+      fx.def += 0.5 + 0.8 * fitQ(P.gk, P.team) + 0.5 * (o.build === "direct" ? 1 : 0) + 0.3 * (o.final === "through" ? 1 : 0) + 0.3 * Math.max(L, 0);
+      fx.def -= 0.5 * (o.shoot === "long" ? 1 : 0);
+      fx.att -= 0.15; fx.passMul *= 1.03;
+    }
+    if (t.setpiece === "att") { fx.att += 0.3 + 0.4 * fwdQ; fx.def -= 0.5; fx.shotMul *= 1.04; }
+    else if (t.setpiece === "def") { fx.def += 0.4 + 0.3 * backQ; fx.att -= 0.4; }
+    if (t.fbrole === "attack") {
+      fx.att += 0.45 + 0.5 * wideQ + 0.3 * Math.max(W, 0);
+      fx.def -= 0.6 + (o.counter === "on" ? 0.8 : 0) - 0.3 * backQ;
+    } else if (t.fbrole === "defend") { fx.def += 0.45 + 0.2 * backQ; fx.att -= 0.4; }
+    if (t.playmaker === "on") {
+      fx.att += -0.05 + 0.7 * pmQ - 0.7 * oprHi + 0.3 * oprLo; fx.def -= 0.3; fx.passMul *= 1.1;
+    }
+    if (t.target === "on") {
+      fx.att += -0.9 + 0.3 * (t.build === "direct" ? 1 : 0) + 0.3 * (t.final === "cross" ? 1 : 0) + 0.3 * fwdQ - 0.7 * Math.max(strongBack, 0) + 0.4 * Math.max(-strongBack, 0);
+      fx.def -= 0.2; fx.shotMul *= 1.05; fx.ontarget += 0.02; fx.passMul *= 0.97;
+    }
+    if (t.compact === "compact") {
+      fx.def += 0.6 + 0.6 * (o.final === "through" ? 1 : 0) + 0.4 * (o.width === "narrow" ? 1 : 0) - 0.7 * (o.width === "wide" ? 1 : 0) - 0.7 * (o.final === "cross" ? 1 : 0);
+      fx.att -= 0.3;
+    } else if (t.compact === "spread") {
+      fx.def += -0.4 + 0.7 * (o.width === "wide" ? 1 : 0) + 0.7 * (o.final === "cross" ? 1 : 0) - 0.6 * (o.final === "through" ? 1 : 0);
+      fx.att += 0.3; fx.tackleMul *= 1.05;
+    }
+    /* الإرهاق: بعد الدقيقة ٥٠ بيزيد الحمل (سريع/ضغط عالي/خط عالي) وبينقص الهجوم والدفاع.
+       الفريق الأضعف بيتعب أسرع. الإيقاع البطيء والدفاع المنخفض بيحافظوا على الطاقة. */
+    const load = Math.max(T, 0) + Math.max(pr, 0) + 0.5 * Math.max(L, 0) + (t.cpress === "on" ? 0.8 : 0);
+    const fresh = -(Math.min(T, 0) + Math.min(pr, 0)) + (t.counter === "on" ? 0.4 : 0);
+    const stamina = clampNum(1.25 - (P.team - 75) / 40, 0.7, 1.4);
+    fx.fade = minute => {
+      const r = clampNum((minute - 50) / 40, 0, 1);
+      return { att: -2.6 * r * load * stamina + 0.4 * r * fresh, def: -2.2 * r * load * stamina + 0.3 * r * fresh };
+    };
+    return fx;
+  }
+
+
+  const TACTIC_GROUPS = ["build", "press", "tempo", "width", "trap", "counter", "cpress", "final", "shoot", "aggr", "sweeper", "setpiece", "fbrole", "playmaker", "target", "compact"];
+  const NEUTRAL_FOR = { build: "none", press: "mid", tempo: "mid", width: "mid", trap: "off", counter: "off", cpress: "off", final: "mid", shoot: "mid", aggr: "mid", sweeper: "off", setpiece: "mid", fbrole: "mid", playmaker: "off", target: "off", compact: "mid" };
+  const FX_ADD = ["att", "def", "acc", "ontarget", "tackleWin", "offsideAdd", "oppAtt", "oppAcc", "trapQ"];
+  const FX_MUL = ["attackMul", "passMul", "shotMul", "tackleMul", "crossMul", "interceptMul"];
+  /* الشدة: كل اختيار بنحسب مساهمته الفعلية (الفرق بين وجوده وغيابه) وبنكبّرها أو نصغّرها حسب الشدة.
+     المكسب بيزيد بأس ٠.٩ والتمن بأس ١.٢٥، فالشدة العالية أقوى بس أغلى. */
+  function tacticFx(t, o, P, Q) {
+    const full = tacticFxRaw(t, o, P, Q);
+    const res = Object.assign({}, full);
+    const fades = [];
+    const apply = (k, g, w, own) => {
+      FX_ADD.forEach(key => {
+        const d = full[key] - w[key];
+        if (!d) return;
+        let scale = k;
+        if (own && (key === "att" || key === "def" || key === "oppAtt")) {
+          const good = key === "oppAtt" ? d < 0 : d > 0;
+          scale = Math.pow(k, good ? 0.9 : 1.25);
+        }
+        res[key] += (scale - 1) * d;
+      });
+      FX_MUL.forEach(key => {
+        const ratio = full[key] / w[key];
+        if (ratio > 0 && ratio !== 1) res[key] *= Math.pow(ratio, k - 1);
+      });
+      fades.push({ k: k, w: w.fade });
+    };
+    /* أثر تكتيكك أنت (بيتكبّر أو بيتصغّر بشدتك) */
+    TACTIC_GROUPS.forEach(g => {
+      const k = intK(t, g);
+      if (Math.abs(k - 1) < 1e-6 || t[g] === NEUTRAL_FOR[g] || t[g] === undefined) return;
+      apply(k, g, tacticFxRaw(Object.assign({}, t, { [g]: NEUTRAL_FOR[g] }), o, P, Q), true);
+    });
+    /* أثر تكتيك المنافس عليك (بيتكبّر أو بيتصغّر بشدة المنافس نفسه) */
+    TACTIC_GROUPS.forEach(g => {
+      const k = intK(o, g);
+      if (Math.abs(k - 1) < 1e-6 || o[g] === NEUTRAL_FOR[g] || o[g] === undefined) return;
+      apply(Math.min(k, 1.25), g, tacticFxRaw(t, Object.assign({}, o, { [g]: NEUTRAL_FOR[g] }), P, Q), false);
+    });
+    res.fade = minute => {
+      const b = full.fade(minute), out = { att: b.att, def: b.def };
+      fades.forEach(f => { const x = f.w(minute); out.att += (f.k - 1) * (b.att - x.att); out.def += (f.k - 1) * (b.def - x.def); });
+      return out;
+    };
+    /* سيطرة الوسط: فرق تقييم الوسط (مع أثر التكتيك) بتأثر على عدد الهجمات والتمرير بس */
+    const e = (P.mid + tacticMid(t)) - (Q.mid + tacticMid(o));
+    res.attackMul *= clampNum(1 + 0.012 * e, 0.85, 1.15);
+    res.passMul *= clampNum(1 + 0.02 * e, 0.8, 1.2);
+    return res;
+  }
+
+  function mixFx(own, other) {
+    const out = Object.assign({}, own);
+    out.att = own.att + other.oppAtt;
+    out.acc = own.acc + other.oppAcc;
+    out.offsideRate = Math.max(0.02, 0.06 + 0.09 * Math.max(0, other.trapQ) + own.offsideAdd);
+    out.shotMul = own.shotMul * (other.trapQ < 0 ? 1 - 0.25 * other.trapQ : 1);
+    out.att = clampNum(out.att * TACTIC_WEIGHT, -5, 5);
+    out.def = clampNum(out.def * TACTIC_WEIGHT, -5, 5);
+    return out;
+  }
+
+
+  /* عنف المدافعين بيغيّر عدد الكروت: العنيف بيزوّد إنذارات (وطرد أحيانًا)، والناعم بيقلّلها.
+     الكروت دي بتتحسب من نفس الـseed، والطرد بيأثر على الأهداف من الدقيقة اللي بعده. */
+  function aggressionIncidents(incidents, result) {
+    const seed = CG.seed;
+    const letterOf = mine => (mine ? (result.mine ? "A" : "B") : (result.mine ? "B" : "A"));
+    let out = incidents.slice();
+    [true, false].forEach(mine => {
+      const tactics = mine ? CG.tactics : CG.oppTactics;
+      const level = tactics && tactics.aggr === "hard" ? 1 : tactics && tactics.aggr === "soft" ? -1 : 0;
+      if (!level) return;
+      const kA = intK(tactics, "aggr");
+      const salt = mine ? 0 : 50;
+      const letter = letterOf(mine);
+      if (level < 0) {
+        out = out.filter(event => !(event.type === "yellow" && event.s === letter && hashRoll(seed, event.m, 950 + salt) < Math.min(0.8, 0.4 * kA)));
+        return;
+      }
+      const players = mine ? CG.players : ((CG.opp && CG.opp.names) || []).map(name => findPlayer(name));
+      const slots = mine ? CG.slots : ((CG.opp && CG.opp.slots) || formationSlots(CG.opp && CG.opp.formation));
+      const yellowed = new Set(out.filter(event => event.type === "yellow" && event.s === letter).map(event => event.who));
+      const gone = new Set(out.filter(event => event.type === "red" && event.s === letter).map(event => event.who));
+      const eligible = () => (players || []).map((player, index) => player ? { n: player.n, g: slots[index] || player.p || "M" } : null)
+        .filter(entry => entry && entry.g !== "G" && !gone.has(entry.n));
+      for (let minute = 10; minute <= 88; minute++) {
+        const yellowRoll = hashRoll(seed, minute, 960 + salt), redRoll = hashRoll(seed, minute, 970 + salt);
+        if (yellowRoll >= 0.0165 * kA && redRoll >= 0.0008 * kA * kA) continue;
+        const list = eligible();
+        if (!list.length) break;
+        const weigh = entry => (entry.g === "D" ? 3 : entry.g === "M" ? 2 : 0.5);
+        const pickWho = pool => {
+          const total = pool.reduce((sum, entry) => sum + weigh(entry), 0);
+          let roll = hashRoll(seed, minute, 980 + salt) * total;
+          for (const entry of pool) { roll -= weigh(entry); if (roll <= 0) return entry.n; }
+          return pool[pool.length - 1].n;
+        };
+        if (redRoll < 0.0008 * kA * kA) {
+          const who = pickWho(list);
+          out.push({ m: minute, s: letter, type: "red", who: who });
+          gone.add(who);
+          continue;
+        }
+        const carded = list.filter(entry => yellowed.has(entry.n));
+        if (carded.length && hashRoll(seed, minute, 990 + salt) < 0.2) {
+          const who = pickWho(carded);
+          out.push({ m: minute, s: letter, type: "red", who: who, secondYellow: true });
+          gone.add(who);
+        } else {
+          const fresh = list.filter(entry => !yellowed.has(entry.n));
+          if (!fresh.length) continue;
+          const who = pickWho(fresh);
+          out.push({ m: minute, s: letter, type: "yellow", who: who });
+          yellowed.add(who);
+        }
+      }
+    });
+    return out;
+  }
+
+  function matchFx() {
+    const mineProfile = sideProfile(CG.players, CG.slots, formationRoleSlots(CG.formation));
+    const hasOpp = !!(CG.opp && CG.opp.names && CG.opp.names.length && CG.oppTactics);
+    const oppTactics = hasOpp ? CG.oppTactics : NEUTRAL_TACTICS;
+    const oppProfile = hasOpp
+      ? sideProfile(CG.opp.names.map(name => findPlayer(name)), CG.opp.slots || formationSlots(CG.opp.formation), formationRoleSlots(CG.opp.formation))
+      : mineProfile;
+    const mine = tacticFx(CG.tactics || NEUTRAL_TACTICS, oppTactics, mineProfile, oppProfile);
+    const opp = tacticFx(oppTactics, CG.tactics || NEUTRAL_TACTICS, oppProfile, mineProfile);
+    return { me: mixFx(mine, opp), opp: mixFx(opp, mine) };
   }
 
   function teamSplit() {
@@ -379,9 +787,14 @@
     const avgSpot = CG.players.reduce((sum, player, index) => sum + (player ? spotOf(player, index).y : 45), 0) / Math.max(1, CG.players.length);
     const baseSpot = CG.players.reduce((sum, player, index) => sum + defaultSpot(index).y, 0) / Math.max(1, CG.players.length);
     const advance = clampNum(-2, 2, (baseSpot - avgSpot) * 0.25);
+    const fx = matchFx().me;
+    const midBase = sideProfile(CG.players, CG.slots, roles).mid;
+    const midDelta = tacticMid(CG.tactics);
     return {
-      att: lines.att + coachBonus + parts.att + advance,
-      def: lines.def + coachBonus + parts.def - advance,
+      att: lines.att + coachBonus + parts.att + advance + fx.att,
+      def: lines.def + coachBonus + parts.def - advance + fx.def,
+      fade: fx.fade,
+      mid: midBase + coachBonus + midDelta, midDelta: midDelta, fxAtt: fx.att, fxDef: fx.def,
       advance: advance,
       lineAtt: lines.att, lineDef: lines.def, coachBonus: coachBonus,
       parts: parts, breakdown: breakdown
@@ -395,7 +808,11 @@
     const players = (opp.names || []).map(name => findPlayer(name));
     const lines = lineAverages(players, slots, roles);
     const coachBonus = Number.isFinite(opp.avg) && Number.isFinite(opp.baseAvg) ? opp.avg - opp.baseAvg : 0;
-    return { att: lines.att + coachBonus, def: lines.def + coachBonus, lineAtt: lines.att, lineDef: lines.def };
+    const fx = matchFx().opp;
+    const shape = CG.oppTactics
+      ? tacticSplit({ build: 0, press: 0, line: 0, playersAtt: 0, playersDef: 0 }, CG.oppTactics)
+      : { att: 0, def: 0 };
+    return { att: lines.att + coachBonus + shape.att + fx.att, def: lines.def + coachBonus + shape.def + fx.def, fade: fx.fade, lineAtt: lines.att, lineDef: lines.def };
   }
 
   /* أهداف متوقعة من رقمين لكل فريق بدل رقم واحد:
@@ -457,9 +874,11 @@
       const redsMe = before.filter(mineOf).length;
       const redsOpp = before.filter(event => !mineOf(event)).length;
       const decay = (90 - minute) / 90;
+      const fadeMe = splitMe.fade ? splitMe.fade(minute) : { att: 0, def: 0 };
+      const fadeOpp = splitOpp.fade ? splitOpp.fade(minute) : { att: 0, def: 0 };
       const xg = expectedGoals(
-        splitMe.att - RED_ATT * redsMe * decay, splitMe.def - RED_DEF * redsMe * decay,
-        splitOpp.att - RED_ATT * redsOpp * decay, splitOpp.def - RED_DEF * redsOpp * decay
+        splitMe.att + fadeMe.att - RED_ATT * redsMe * decay, splitMe.def + fadeMe.def - RED_DEF * redsMe * decay,
+        splitOpp.att + fadeOpp.att - RED_ATT * redsOpp * decay, splitOpp.def + fadeOpp.def - RED_DEF * redsOpp * decay
       );
       if (hashRoll(seed, minute, 11) < xg.xgMe / 90) {
         out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who))));
@@ -502,10 +921,11 @@
   function recompute(fromMinute) {
     const result = simulate(myPayload(), CG.opp);
     CG.mine = result.mine;
+    CG.fx = matchFx();
     CG.split = teamSplit();
     CG.oppSplit = oppSplit();
     /* المحاكي بيستخدم للإنذارات والطرد بس؛ الأهداف بتيجي من موديل الهجوم/الدفاع فوق */
-    const incidents = result.ev.filter(event => event.type !== "goal");
+    const incidents = aggressionIncidents(result.ev.filter(event => event.type !== "goal"), result);
     const goals = goalEvents(CG.split, CG.oppSplit, incidents, result);
     buildActions(goals);
     CG.future = incidents.concat(goals, newsOnly(CG.commentary || []))
@@ -846,7 +1266,7 @@
     const rows = new Map();
     names.forEach(name => {
       if (!name) return;
-      const stat = CG.stats && CG.stats.get(name);
+      const stat = CG.stats && CG.stats.get(sk(mine, name));
       rows.set(name, {
         name: name,
         group: stat ? stat.group : "M",
@@ -954,6 +1374,9 @@
   function possession() {
     const mine = CG.split, opp = CG.oppSplit;
     if (!mine || !opp) return 50;
+    /* الاستحواذ من التمريرات اللي حصلت فعلًا لحد الدقيقة دي (مش رقم ثابت من التقييم) */
+    const a = teamStats(true).passes, b = teamStats(false).passes;
+    if (a + b >= 20) return Math.max(25, Math.min(75, Math.round(a / (a + b) * 100)));
     const gap = (mine.att + mine.def) - (opp.att + opp.def);
     return Math.max(28, Math.min(72, Math.round(50 + gap * 2.2)));
   }
@@ -1175,10 +1598,10 @@
      ومن الأحداث اللي ظهرت في الشريط (أهداف، كروت)، مش أرقام عشوائية. */
   function teamStats(mine) {
     const names = mine ? CG.names : ((CG.opp && CG.opp.names) || []);
-    const rows = (names || []).map(name => statsUpTo(CG.stats && CG.stats.get(name), CG.minute));
+    const rows = (names || []).map(name => statsUpTo(CG.stats && CG.stats.get(sk(mine, name)), CG.minute));
     const sum = key => rows.reduce((total, row) => total + (row[key] || 0), 0);
     const rawTotals = (CG.teamTotals && (mine ? CG.teamTotals.mine : CG.teamTotals.opp)) || {};
-    const totals = { attacks: 0, dangerous: 0, blocks: 0 };
+    const totals = { attacks: 0, dangerous: 0, blocks: 0, offsides: 0 };
     const buckets = rawTotals.minutes || {};
     for (let minute = 1; minute <= Math.max(0, Math.min(90, CG.minute)); minute++) {
       const bucket = buckets[minute];
@@ -1186,6 +1609,7 @@
       totals.attacks += bucket.attacks || 0;
       totals.dangerous += bucket.dangerous || 0;
       totals.blocks += bucket.blocks || 0;
+      totals.offsides += bucket.offsides || 0;
     }
     const mineEvents = CG.feed.filter(event => !!event.mine === mine);
     const goals = mineEvents.filter(event => event.type === "goal").length;
@@ -1200,31 +1624,59 @@
     const blocks = Math.round(totals.blocks || 0);
     const corners = blocks;                                  /* كل تسديدة متبلوكة بتطلع ركنية */
     const tackles = Math.round(sum("tacklesWon"));
+    const foulsOf = side => {
+      const rs = ((side ? CG.names : ((CG.opp && CG.opp.names) || [])) || []).map(name => statsUpTo(CG.stats && CG.stats.get(sk(side, name)), CG.minute));
+      const tk = Math.round(rs.reduce((t, row) => t + (row.tacklesWon || 0), 0));
+      const cards = CG.feed.filter(event => !!event.mine === side && (event.type === "yellow" || event.type === "red")).length;
+      return cards + Math.round(tk * 0.32);
+    };
     return {
+      crosses: Math.round(sum("crosses")), interceptions: Math.round(sum("interceptions")),
+      freeKicks: foulsOf(!mine),
       passes: passes, passesOk: passesOk,
       accuracy: passes ? Math.round((passesOk / passes) * 100) : 0,
       shots: shots, onTarget: onTarget, goals: goals, saves: saves,
       blocks: blocks, keyPasses: Math.round(sum("keyPasses")),
       tackles: tackles, errors: Math.round(sum("errors")),
       attacks: Math.round(totals.attacks || 0),
+      offsides: Math.round(totals.offsides || 0),
       dangerous: Math.round(totals.dangerous || 0),
-      corners: corners, fouls: yellow + red + Math.round(tackles * 0.16),
+      corners: corners, fouls: yellow + red + Math.round(tackles * 0.32),
       yellow: yellow, red: red
     };
   }
 
+  /* ترتيب الصفوف زي شاشة نهاية المباراة المرجعية */
   const STAT_ROWS = [
-    { key: "attacks", label: "هجمات" },
-    { key: "dangerous", label: "هجمات خطيرة" },
-    { key: "shots", label: "تسديدات" },
-    { key: "onTarget", label: "على المرمى" },
-    { key: "passes", label: "تمريرات" },
-    { key: "accuracy", label: "دقة التمرير", suffix: "%" },
-    { key: "tackles", label: "تدخلات ناجحة" },
-    { key: "saves", label: "تصديات" },
-    { key: "corners", label: "ركنيات" },
-    { key: "fouls", label: "أخطاء" }
+    { key: "poss", label: "الاستحواذ", suffix: "%" },
+    { key: "shots", label: "التسديدات" },
+    { key: "onTarget", label: "التسديدات على المرمى" },
+    { key: "fouls", label: "الأخطاء" },
+    { key: "offsides", label: "التسلل" },
+    { key: "corners", label: "الركنيات" },
+    { key: "freeKicks", label: "الركلات الحرة" },
+    { key: "passes", label: "التمريرات" },
+    { key: "passesOk", label: "التمريرات الناجحة" },
+    { key: "crosses", label: "العرضيات" },
+    { key: "interceptions", label: "الاعتراضات" },
+    { key: "tackles", label: "التدخلات" },
+    { key: "saves", label: "التصديات" }
   ];
+
+  function statsBodyHTML(label) {
+    const mine = teamStats(true), opp = teamStats(false);
+    const pm = possession();
+    mine.poss = pm; opp.poss = 100 - pm;
+    return `<div class="ggm-st-head">
+        <div class="ggm-st-team"><div class="ggm-crest">${esc(initialOf(CG.myName))}</div><small>${esc(CG.myName)}</small></div>
+        <div class="ggm-st-score"><b dir="rtl" class="ggm-st-sc"><em>${CG.scoreMe}</em><i>-</i><em>${CG.scoreOpp}</em></b><span>${label}</span></div>
+        <div class="ggm-st-team"><div class="ggm-crest opp">${esc(initialOf(CG.oppName))}</div><small>${esc(CG.oppName)}</small></div>
+      </div>
+      <div class="ggm-stats ggm-stats-c">${STAT_ROWS.map(row => {
+        const a = mine[row.key] || 0, b = opp[row.key] || 0, suffix = row.suffix || "";
+        return `<div class="ggm-st-row"><b dir="ltr" class="${a > b ? "hi" : ""}">${a}${suffix}</b><span>${row.label}</span><b dir="ltr" class="${b > a ? "hi opp" : ""}">${b}${suffix}</b></div>`;
+      }).join("")}</div>`;
+  }
 
   function openStats() {
     if (!CG.live) return;
@@ -1236,24 +1688,7 @@
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
     sheet.innerHTML = `<div class="ggm-sheet-in">
-      <div class="ggm-sheet-title">إحصائيات المباراة · ${CG.minute}'</div>
-      <div class="ggm-sheet-note">${esc(CG.myName)} × ${esc(CG.oppName)} · كل رقم متجمع من أحداث المباراة.</div>
-      <div class="ggm-stats">
-        ${STAT_ROWS.map(row => {
-          const a = mine[row.key] || 0, b = opp[row.key] || 0;
-          const total = a + b || 1;
-          const suffix = row.suffix || "";
-          return `<div class="ggm-stat-row">
-            <b dir="ltr">${a}${suffix}</b>
-            <div class="ggm-stat-mid">
-              <span>${row.label}</span>
-              <div class="ggm-stat-bar"><i style="width:${Math.round(a / total * 100)}%"></i><i class="opp" style="width:${Math.round(b / total * 100)}%"></i></div>
-            </div>
-            <b dir="ltr">${b}${suffix}</b>
-          </div>`;
-        }).join("")}
-      </div>
-      <div class="ggm-sheet-note">البطاقات: ${mine.yellow + mine.red} لفريقك · ${opp.yellow + opp.red} للخصم</div>
+      ${statsBodyHTML(CG.minute + "'")}
       <button class="btn w" id="ggm-st-close" type="button">العودة إلى المباراة</button>
     </div>`;
     document.body.appendChild(sheet);
@@ -1583,7 +2018,7 @@
 
   function finalStatsRowsHTML() {
     const mine = teamStats(true), opp = teamStats(false);
-    const rows = [["هجمات", mine.attacks, opp.attacks], ["تسديدات", mine.shots, opp.shots], ["على المرمى", mine.onTarget, opp.onTarget], ["تمريرات", mine.passes, opp.passes], ["دقة التمرير", mine.accuracy + "%", opp.accuracy + "%"], ["تصديات", mine.saves, opp.saves]];
+    const rows = [["تسديدات", mine.shots, opp.shots], ["على المرمى", mine.onTarget, opp.onTarget], ["تمريرات", mine.passes, opp.passes], ["دقة التمرير", mine.accuracy + "%", opp.accuracy + "%"], ["تصديات", mine.saves, opp.saves], ["تسلل", mine.offsides, opp.offsides]];
     return rows.map(([label, a, b]) => {
       const na = parseFloat(a) || 0, nb = parseFloat(b) || 0;
       const total = na + nb || 1;
@@ -1593,14 +2028,12 @@
 
   /* إحصائيات المباراة: بتظهر لوحدها أول ما المباراة تخلص، وتختفي بعد شوية،
      وترجع تفتحها من الزرار اللي في النص تحت. */
-  function openFinalStats() {
+  function openFinalStats(auto) {
     closeSheet();
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
     sheet.innerHTML = `<div class="ggm-sheet-in">
-      <div class="ggm-sheet-title">إحصائيات المباراة</div>
-      <div class="ggm-sheet-note">${esc(CG.myName)} × ${esc(CG.oppName)} · كل رقم متجمع من أحداث المباراة.</div>
-      <div class="ggm-stats">${finalStatsRowsHTML()}</div>
+      ${statsBodyHTML("نهاية المباراة")}
       <button class="btn w" id="ggm-fs-close" type="button">عرض التقييمات</button>
     </div>`;
     document.body.appendChild(sheet);
@@ -1608,7 +2041,7 @@
     sheet.querySelector("#ggm-fs-close").onclick = close;
     sheet.onclick = event => { if (event.target === sheet) close(); };
     clearTimeout(fsTimer);
-    fsTimer = setTimeout(close, 4800);
+    if (auto) fsTimer = setTimeout(close, 4800);
   }
 
   /* ---------- نهاية المباراة ---------- */
@@ -1663,8 +2096,7 @@
       ${scorersHTML}
       <small>${esc(CG.myName)} × ${esc(CG.oppName)} · ${CG.level ? esc((COMPUTER_DIFFICULTIES.find(l => l.id === CG.level) || {}).name || "") : ""}</small>
     </div>
-    ${mvp ? `<div class="ggm-mvp">أفضل لاعب: ${esc(mvp.name)} · تقييم ${mvp.rating.toFixed(1)}</div>` : ""}
-    <div class="ggm-lineup-head"><span>تقييمات اللاعبين</span><small>الملعب الصغير تحت للتبديل</small></div>
+    <div class="ggm-lineup-head"><span>تقييمات اللاعبين</span></div>
     ${lineupTabsHTML(
       { label: "تشكيلتك", formation: CG.formation, team: CG.players, ratings: ratingsObject(table.mine), mvp: CG.finalMvp, ovr: teamOverall(CG.players, CG.formation) },
       { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: oppTeam(), ratings: ratingsObject(table.opp), mvp: CG.finalMvp, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3") }
@@ -1677,10 +2109,10 @@
   </div>`;
     wireLineupTabs(app);
     el("ggm-again").onclick = () => startMatch(CG.level);
-    el("ggm-showstats").onclick = () => openFinalStats();
+    el("ggm-showstats").onclick = () => openFinalStats(false);
     el("ggm-home").onclick = () => { teardown(); screenHome(); };
     clearTimeout(fsTimer);
-    fsTimer = setTimeout(() => { if (document.querySelector(".ggm-result")) openFinalStats(); }, 450);
+    fsTimer = setTimeout(() => { if (document.querySelector(".ggm-result")) openFinalStats(true); }, 450);
   }
 
   /* ---------- تقييمات اللاعبين من أفعال حقيقية ----------
@@ -1691,17 +2123,21 @@
      فمعدل الهجمات والتمريرات والتسديدات بيتظبط من الأرقام دي مش من الشاشة. */
   const ACTION_RATE = {
     passes:  { G: 0.10, D: 0.55, M: 0.80, F: 0.34 },
-    tackles: { G: 0.00, D: 0.070, M: 0.055, F: 0.020 },
+    tackles: { G: 0.00, D: 0.035, M: 0.028, F: 0.010 },
     key:     { G: 0.00, D: 0.020, M: 0.045, F: 0.050 },
     shots:   { G: 0.00, D: 0.005, M: 0.020, F: 0.045 }
   };
 
   /* هوامش واقعية لمباراة ٩٠ دقيقة: ~٤٠ هجمة، ~٤٥٠ تمريرة، ~١٠ تسديدات لكل فريق */
   const ATTACK_RATE = 0.45, SHOT_RATE = 0.32;
+  const VOL_BASE_XG = 1.3, VOL_EXP = 0.85, VOL_MIN = 0.3, VOL_MAX = 1.5;
+
+  /* مفتاح إحصائيات اللاعب بيشمل الفريق: لو لاعب بنفس الاسم في الفريقين أرقامهم ما تتخلطش */
+  const sk = (mine, name) => (mine ? "m:" : "o:") + name;
 
   function emptyStats() {
     return { mins: {}, passes: 0, passesOk: 0, tackles: 0, tacklesWon: 0, errors: 0, saves: 0, blocks: 0,
-             shots: 0, onTarget: 0, keyPasses: 0, keyMissed: 0, goals: 0, assists: 0 };
+             shots: 0, onTarget: 0, keyPasses: 0, keyMissed: 0, goals: 0, assists: 0, crosses: 0, interceptions: 0 };
   }
 
   /* كل فعل بيتسجل في الدقيقة اللي حصل فيها، عشان الإحصائيات الحية تبقى
@@ -1769,19 +2205,19 @@
     const stats = new Map();
     const commentary = [];
     const sides = [
-      { mine: true, list: sidePlayers(true), salt: 0 },
-      { mine: false, list: sidePlayers(false), salt: 500 }
+      { mine: true, list: sidePlayers(true), salt: 0, fx: (CG.fx || matchFx()).me },
+      { mine: false, list: sidePlayers(false), salt: 500, fx: (CG.fx || matchFx()).opp }
     ];
     const sideOf = {};
     sides.forEach(side => {
       sideOf[side.mine ? "mine" : "opp"] = side;
       side.list.forEach(player => {
-        if (player) stats.set(player.name, Object.assign({ name: player.name, group: player.group }, emptyStats()));
+        if (player) stats.set(sk(side.mine, player.name), Object.assign({ name: player.name, group: player.group }, emptyStats()));
       });
     });
     const keeperOf = side => {
       const keeper = side.list.find(player => player && player.group === "G");
-      return keeper ? stats.get(keeper.name) : null;
+      return keeper ? stats.get(sk(side.mine, keeper.name)) : null;
     };
     /* الأهداف اللي اتولدت فوق هي تسديدات اتحولت لهدف، مش رقم لوحده */
     const goalMinutes = { mine: {}, opp: {} };
@@ -1806,60 +2242,90 @@
     };
     const passWeight = player => (player.group === "G" ? 0.6 : player.group === "D" ? 2.2 : player.group === "M" ? 3.2 : 1.4);
     const shotWeight = player => (player.group === "F" ? 4.5 : player.group === "M" ? 1.6 : player.group === "D" ? 0.35 : 0);
+    const crossWeight = player => (player.group === "D" ? 1.2 : player.group === "F" ? 1.6 : player.group === "M" ? 1.0 : 0);
+    const interceptWeight = player => (player.group === "D" ? 3 : player.group === "M" ? 2.5 : player.group === "F" ? 0.8 : 0.2);
     const skillOf = player => Math.max(0.55, Math.min(0.97, 0.62 + ((player.r || 80) - 70) * 0.012));
     const playerByName = (side, name) => side.list.find(player => player && player.name === name) || null;
 
+    /* حجم الهجمات والتسديدات بيتبع قوة الفريق قصاد دفاع الخصم (نفس موديل الأهداف المتوقعة):
+       فريق أقوى بفرق واضح بيهاجم ويسدد أكتر بكتير، والأضعف نادرًا يعدّي ١٠-١٢ تسديدة. */
+    let volMine = 1, volOpp = 1;
+    if (CG.split && CG.oppSplit) {
+      const xgAll = expectedGoals(CG.split.att, CG.split.def, CG.oppSplit.att, CG.oppSplit.def);
+      volMine = clampNum(Math.pow(xgAll.xgMe / VOL_BASE_XG, VOL_EXP), VOL_MIN, VOL_MAX);
+      volOpp = clampNum(Math.pow(xgAll.xgOpp / VOL_BASE_XG, VOL_EXP), VOL_MIN, VOL_MAX);
+    }
+    sides.forEach(side => { side.vol = side.mine ? volMine : volOpp; });
     CG.teamTotals = {};
     sides.forEach(side => {
       const key = side.mine ? "mine" : "opp";
       const rival = sideOf[side.mine ? "opp" : "mine"];
       const rivalKeeper = keeperOf(rival);
-      const totals = { attacks: 0, dangerous: 0, blocks: 0 };
+      const totals = { attacks: 0, dangerous: 0, blocks: 0, offsides: 0 };
       const attackers = side.list.filter(Boolean);
+      const fx = side.fx;
       const defenders = side.list.filter(player => player && (player.group === "D" || player.group === "M"));
 
       /* التدخلات: فعل دفاعي محسوب دقيقة بدقيقة (ناجح أو فاشل) */
       side.list.forEach(player => {
         if (!player) return;
-        const row = stats.get(player.name);
+        const row = stats.get(sk(side.mine, player.name));
         const rate = ACTION_RATE.tackles[player.group] || 0;
         const skill = skillOf(player);
         const salt = side.salt + player.name.length * 3;
+        const tackleRate = rate * side.fx.tackleMul;
         for (let minute = 1; minute <= 90; minute++) {
-          if (hashRoll(seed, minute, 300 + salt) > rate) continue;
+          if (hashRoll(seed, minute, 300 + salt) > tackleRate) continue;
           addStat(row, minute, "tackles", 1);
-          if (hashRoll(seed, minute, 310 + salt) < skill - 0.05) addStat(row, minute, "tacklesWon", 1);
+          if (hashRoll(seed, minute, 310 + salt) < skill - 0.05 + side.fx.tackleWin) addStat(row, minute, "tacklesWon", 1);
         }
       });
 
       /* الهجمة: حيازة في دقيقة، جواها باصات بتتحسب واحدة واحدة، وممكن تنتهي بتسديدة */
       for (let minute = 1; minute <= 90; minute++) {
-        if (hashRoll(seed, minute, 100 + side.salt) > ATTACK_RATE) continue;
+        if (hashRoll(seed, minute, 100 + side.salt) > ATTACK_RATE * Math.min(fx.attackMul, 1.3) * Math.sqrt(side.vol) && !goalMinutes[key][minute]) continue;
         totals.attacks++;
         totals.minutes = totals.minutes || {};
         { const a = (totals.minutes[minute] || (totals.minutes[minute] = {})); a.attacks = (a.attacks || 0) + 1; }
         let chainAlive = true;
         let lastPasser = null;
-        const passCount = 7 + Math.floor(hashRoll(seed, minute, 110 + side.salt) * 8);
+        const passCount = Math.max(2, Math.round((7 + Math.floor(hashRoll(seed, minute, 110 + side.salt) * 8)) * fx.passMul));
         for (let pass = 0; pass < passCount && chainAlive; pass++) {
-          const passerName = pickPlayer(side, hashRoll(seed, minute, 120 + side.salt + pass * 13), passWeight);
+          let passerName = pickPlayer(side, hashRoll(seed, minute, 120 + side.salt + pass * 13), passWeight);
           if (!passerName) break;
-          const row = stats.get(passerName);
+          /* العرضية تمريرة من لاعب طرف، وبتتعد في التمريرات */
+          const isCross = hashRoll(seed, minute, 400 + side.salt + pass * 19) < 0.012 * fx.crossMul;
+          if (isCross) passerName = pickPlayer(side, hashRoll(seed, minute, 410 + side.salt + pass * 23), crossWeight) || passerName;
+          const row = stats.get(sk(side.mine, passerName));
           addStat(row, minute, "passes", 1);
-          if (hashRoll(seed, minute, 130 + side.salt + pass * 17) < skillOf(playerByName(side, passerName))) {
+          if (isCross) addStat(row, minute, "crosses", 1);
+          if (hashRoll(seed, minute, 130 + side.salt + pass * 17) < clampNum(skillOf(playerByName(side, passerName)) + fx.acc, 0.4, 0.98)) {
             addStat(row, minute, "passesOk", 1);
             lastPasser = passerName;
           } else {
             addStat(row, minute, "errors", 1);
+            /* التمريرة الفاشلة ممكن تكون اعتراض من لاعب الخصم */
+            if (hashRoll(seed, minute, 420 + side.salt + pass * 29) < clampNum(0.5 * rival.fx.interceptMul, 0.2, 0.9)) {
+              const picker = pickPlayer(rival, hashRoll(seed, minute, 430 + side.salt + pass * 31), interceptWeight);
+              const irow = picker ? stats.get(sk(!side.mine, picker)) : null;
+              if (irow) addStat(irow, minute, "interceptions", 1);
+            }
             lastPasser = null;              /* الكرة اتدوّرت تاني، الهجمة كمّلت */
           }
         }
         const goalsHere = goalMinutes[key][minute] || 0;
-        const wantsShot = goalsHere > 0 || hashRoll(seed, minute, 140 + side.salt) < SHOT_RATE;
+        /* التسلل: بيوقف الهجمة قبل التسديدة (إلا لو هي هدف محسوب) */
+        if (goalsHere === 0 && hashRoll(seed, minute, 190 + side.salt) < fx.offsideRate) {
+          totals.offsides++;
+          totals.minutes = totals.minutes || {};
+          { const o = (totals.minutes[minute] || (totals.minutes[minute] = {})); o.offsides = (o.offsides || 0) + 1; }
+          continue;
+        }
+        const wantsShot = goalsHere > 0 || hashRoll(seed, minute, 140 + side.salt) < SHOT_RATE * Math.min(fx.shotMul, 1.4) * Math.sqrt(side.vol);
         if (!wantsShot) continue;
         const shooterName = pickPlayer(side, hashRoll(seed, minute, 150 + side.salt), shotWeight) || (attackers[0] && attackers[0].name);
         if (!shooterName) continue;
-        const shooterRow = stats.get(shooterName);
+        const shooterRow = stats.get(sk(side.mine, shooterName));
         const shooter = playerByName(side, shooterName);
         totals.dangerous++;
         addStat(shooterRow, minute, "shots", 1);
@@ -1870,28 +2336,28 @@
           continue;                       /* التسديدة دي هي الهدف نفسه */
         }
         const outcome = hashRoll(seed, minute, 160 + side.salt);
-        if (outcome < 0.20) {
+        if (outcome < 0.20 + fx.ontarget) {
           addStat(shooterRow, minute, "onTarget", 1);
           if (rivalKeeper) addStat(rivalKeeper, minute, "saves", 1);
           if (lastPasser && lastPasser !== shooterName) {
-            const creator = stats.get(lastPasser);
+            const creator = stats.get(sk(side.mine, lastPasser));
             if (creator) addStat(creator, minute, "keyPasses", 1);
           }
           if (rivalKeeper && hashRoll(seed, minute, 165 + side.salt) < 0.22) commentary.push({ m: minute, type: "act", kind: "save", who: rivalKeeper.name, by: shooterName, me: !side.mine });
-        } else if (outcome < 0.60) {
+        } else if (outcome < 0.60 + fx.ontarget) {
           totals.blocks += 1;
           { const b = (totals.minutes[minute] || (totals.minutes[minute] = {})); b.blocks = (b.blocks || 0) + 1; }
           const blockerName = pickPlayer(rival, hashRoll(seed, minute, 170 + side.salt), player => (player.group === "D" ? 3 : player.group === "M" ? 1.2 : 0.2));
           if (blockerName) {
-            const blocker = stats.get(blockerName);
+            const blocker = stats.get(sk(!side.mine, blockerName));
             if (blocker) addStat(blocker, minute, "blocks", 1);
           }
           if (lastPasser && lastPasser !== shooterName) {
-            const creator = stats.get(lastPasser);
+            const creator = stats.get(sk(side.mine, lastPasser));
             if (creator) addStat(creator, minute, "keyPasses", 1);
           }
         } else if (lastPasser && lastPasser !== shooterName && hashRoll(seed, minute, 175 + side.salt) < 0.5) {
-          const creator = stats.get(lastPasser);
+          const creator = stats.get(sk(side.mine, lastPasser));
           if (creator) addStat(creator, minute, "keyMissed", 1);
           commentary.push({ m: minute, type: "act", kind: "keypass", who: lastPasser, with: shooterName, me: side.mine });
         }
@@ -1938,7 +2404,7 @@
     raw += (s.goals || 0) * 1.15 + (s.assists || 0) * 0.7;
     raw += (s.passesOk || 0) * 0.006 + (s.keyPasses || 0) * 0.06;
     raw -= (s.errors || 0) * 0.12;
-    raw += (s.tacklesWon || 0) * 0.12 - ((s.tackles || 0) - (s.tacklesWon || 0)) * 0.06;
+    raw += (s.tacklesWon || 0) * 0.24 - ((s.tackles || 0) - (s.tacklesWon || 0)) * 0.12;
     raw += (s.saves || 0) * 0.18 + (s.onTarget || 0) * 0.12 + (s.blocks || 0) * 0.10;
     raw -= (row.yellow || 0) * 0.25 + (row.red || 0) * 1.1;
     return Math.round(Math.max(4, Math.min(10, raw)) * 10) / 10;
@@ -1950,6 +2416,7 @@
     clearInterval(CG.subTimer);
     CG.timer = null;
     CG.subTimer = null;
+    CG.oppTactics = null;
     closeSheet();
     closePenaltySheet();
     clearPopup();
@@ -1999,6 +2466,7 @@
     CG.tacticsView = "lineup";
     CG.benchVisible = false;
     CG.seed = Math.floor(Math.random() * 0x100000000);
+    CG.oppTactics = oppTacticsFor(CG.seed);
     CG.half = 1;
     CG.elapsed = 0;
     CG.minute = 1;
@@ -2102,6 +2570,40 @@
   const BUILD_OPTIONS = [["short", "من الخلف"], ["direct", "مباشر"], ["wings", "على الأطراف"]];
   const PRESS_OPTIONS = [["high", "ضغط عالي"], ["mid", "متوسط"], ["low", "دفاع منخفض"]];
   const FOCUS_OPTIONS = [["att", "هجوم"], ["bal", "توازن"], ["def", "دفاع"]];
+  const TEMPO_OPTIONS = [["slow", "بطيء"], ["mid", "متوازن"], ["fast", "سريع"]];
+  const WIDTH_OPTIONS = [["narrow", "ضيّق"], ["mid", "متوازن"], ["wide", "عريض"]];
+  const TRAP_OPTIONS = [["off", "إيقاف"], ["on", "تشغيل"]];
+  const FINAL_OPTIONS = [["cross", "عرضيات"], ["mid", "متوازن"], ["through", "كرات بينية"]];
+  const SHOOT_OPTIONS = [["long", "من بعيد"], ["mid", "متوازن"], ["patient", "بصبر"]];
+  const AGGR_OPTIONS = [["soft", "ناعم"], ["mid", "متوازن"], ["hard", "عنيف"]];
+  const SETPIECE_OPTIONS = [["att", "هجومية"], ["mid", "متوازنة"], ["def", "دفاعية"]];
+  const FBROLE_OPTIONS = [["attack", "متقدمون"], ["mid", "متوازن"], ["defend", "ثابتون"]];
+  const COMPACT_OPTIONS = [["spread", "مفتوح"], ["mid", "متوازن"], ["compact", "متراص"]];
+  /* تقسيم الشاشة: ٣ أقسام قابلة للطي، ولكل اختيار صف فيه شريط شدته */
+  const TACTIC_SECTIONS = [
+    { id: "s1", title: "البناء والهجوم", groups: ["build", "tempo", "width", "final", "shoot", "counter"] },
+    { id: "s2", title: "الدفاع", groups: ["press", "line", "trap", "cpress", "aggr", "compact"] },
+    { id: "s3", title: "اللاعبون والكرات الثابتة", groups: ["playmaker", "target", "fbrole", "sweeper", "setpiece"] }
+  ];
+  const GROUP_META = {
+    build: { title: "أسلوب البناء", opts: BUILD_OPTIONS },
+    tempo: { title: "إيقاع اللعب", opts: TEMPO_OPTIONS },
+    width: { title: "عرض الهجوم", opts: WIDTH_OPTIONS },
+    final: { title: "الكرة الأخيرة", opts: FINAL_OPTIONS },
+    shoot: { title: "سياسة التسديد", opts: SHOOT_OPTIONS },
+    counter: { title: "هجمة مرتدة", toggle: true },
+    press: { title: "الأسلوب الدفاعي", opts: PRESS_OPTIONS },
+    trap: { title: "مصيدة التسلل", toggle: true },
+    cpress: { title: "الضغط بعد فقدان الكرة", toggle: true },
+    aggr: { title: "عنف المدافعين", opts: AGGR_OPTIONS },
+    compact: { title: "تراصّ الخطوط", opts: COMPACT_OPTIONS },
+    playmaker: { title: "التركيز على صانع الألعاب", toggle: true },
+    target: { title: "رأس حربة صريح", toggle: true },
+    fbrole: { title: "دور الأظهرة", opts: FBROLE_OPTIONS },
+    sweeper: { title: "حارس مرمى مكنّس", toggle: true },
+    setpiece: { title: "الكرات الثابتة", opts: SETPIECE_OPTIONS }
+  };
+  const NEUTRAL_TACTICS = { build: "short", press: "mid", line: 50, tempo: "mid", width: "mid", trap: "off", counter: "off", cpress: "off", final: "mid", shoot: "mid", aggr: "mid", sweeper: "off", setpiece: "mid", fbrole: "mid", playmaker: "off", target: "off", compact: "mid", int: {} };
   const ROLE_LABEL = {};
   Object.keys(TACTIC_ROLES).forEach(group => TACTIC_ROLES[group].forEach(pair => { ROLE_LABEL[pair[0]] = pair[1]; }));
   const clampNum = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -2116,8 +2618,18 @@
   }
 
   /* التكتيك الافتراضي لكل مباراة: طبيعي ومتوازن، والمدرب هو اللي يغيّره. */
+  function sanitizeInt(raw) {
+    const out = {};
+    if (raw && typeof raw === "object") {
+      Object.keys(raw).forEach(key => {
+        const v = Number(raw[key]);
+        if (Number.isFinite(v) && key.indexOf(":") > 0) out[key] = clampNum(Math.round(v / 5) * 5, 0, 100);
+      });
+    }
+    return out;
+  }
   function ensureTactics() {
-    const base = CG.tactics || { build: "short", press: "mid", line: 50, roles: {}, focus: {}, spots: {} };
+    const base = CG.tactics || { build: "short", press: "mid", line: 50, tempo: "mid", width: "mid", trap: "off", counter: "off", cpress: "off", final: "mid", shoot: "mid", aggr: "mid", sweeper: "off", setpiece: "mid", fbrole: "mid", playmaker: "off", target: "off", compact: "mid", int: {}, roles: {}, focus: {}, spots: {} };
     if (!base.spots) base.spots = {};
     const roles = {}, focus = {};
     CG.players.forEach((player, index) => {
@@ -2130,6 +2642,21 @@
       build: BUILD_OPTIONS.some(pair => pair[0] === base.build) ? base.build : "short",
       press: PRESS_OPTIONS.some(pair => pair[0] === base.press) ? base.press : "mid",
       line: Number.isFinite(base.line) ? clampNum(Math.round(base.line), 0, 100) : 50,
+      tempo: TEMPO_OPTIONS.some(pair => pair[0] === base.tempo) ? base.tempo : "mid",
+      width: WIDTH_OPTIONS.some(pair => pair[0] === base.width) ? base.width : "mid",
+      trap: TRAP_OPTIONS.some(pair => pair[0] === base.trap) ? base.trap : "off",
+      counter: TRAP_OPTIONS.some(pair => pair[0] === base.counter) ? base.counter : "off",
+      cpress: TRAP_OPTIONS.some(pair => pair[0] === base.cpress) ? base.cpress : "off",
+      final: FINAL_OPTIONS.some(pair => pair[0] === base.final) ? base.final : "mid",
+      shoot: SHOOT_OPTIONS.some(pair => pair[0] === base.shoot) ? base.shoot : "mid",
+      aggr: AGGR_OPTIONS.some(pair => pair[0] === base.aggr) ? base.aggr : "mid",
+      sweeper: TRAP_OPTIONS.some(pair => pair[0] === base.sweeper) ? base.sweeper : "off",
+      setpiece: SETPIECE_OPTIONS.some(pair => pair[0] === base.setpiece) ? base.setpiece : "mid",
+      fbrole: FBROLE_OPTIONS.some(pair => pair[0] === base.fbrole) ? base.fbrole : "mid",
+      playmaker: TRAP_OPTIONS.some(pair => pair[0] === base.playmaker) ? base.playmaker : "off",
+      target: TRAP_OPTIONS.some(pair => pair[0] === base.target) ? base.target : "off",
+      compact: COMPACT_OPTIONS.some(pair => pair[0] === base.compact) ? base.compact : "mid",
+      int: sanitizeInt(base.int),
       roles: roles,
       focus: focus,
       spots: base.spots || {}
@@ -2150,12 +2677,12 @@
     const midAvg = groupAvg(players, slots, ["M"]);
     const attAvg = groupAvg(players, slots, ["F"]);
     const fit = avg => clampNum((avg - teamAvg) / 3, -1, 1);
-    const build = tactics.build === "short" ? 1.5 * fit(defAvg)
+    const build = Math.pow(intK(tactics, "build"), 0.9) * (tactics.build === "short" ? 1.5 * fit(defAvg)
       : tactics.build === "direct" ? 1.5 * fit(attAvg)
-        : 1.5 * fit(midAvg);
-    const press = tactics.press === "high" ? 1.5 * fit(midAvg)
+        : tactics.build === "wings" ? 1.5 * fit(midAvg) : 0);
+    const press = Math.pow(intK(tactics, "press"), 0.9) * (tactics.press === "high" ? 1.5 * fit(midAvg)
       : tactics.press === "low" ? 1.5 * fit(defAvg)
-        : 0;
+        : 0);
     /* الخط العالي محتاج مدافعين أقوى من متوسط فريقك: أمثل ارتفاع = 50 + الفرق × 8 */
     const optimal = clampNum(50 + (defAvg - teamAvg) * 8, 20, 80);
     const line = 0.9 - 1.4 * Math.abs(tactics.line - optimal) / 60;
@@ -2329,6 +2856,29 @@
     el("ggm-tactic-start").onclick = () => startMatch(CG.level);
   }
 
+  function tacticRowsHTML(group) {
+    const meta = GROUP_META[group], tactics = CG.tactics;
+    const row = (value, label, neutral) => {
+      const on = tactics[group] === value;
+      const iv = tactics.int[intKey(group, value)];
+      const v = iv === undefined ? 50 : iv;
+      return `<div class="ggm-opt${on ? " on" : ""}" data-opt-row="${group}:${value}">
+        ${chipHTML(group, value, label, on)}
+        ${neutral ? '<span class="ggm-std">قياسي</span>' : `<input type="range" min="0" max="100" step="5" value="${v}" class="ggm-range" data-int-group="${group}" data-int-value="${value}" aria-label="${esc(label)}"><b class="ggm-iv" data-iv="${group}:${value}">${v}</b>`}
+      </div>`;
+    };
+    if (group === "line") {
+      return `<div class="ggm-opt on"><span class="ggm-lbl">ارتفاع الخط</span><input type="range" min="0" max="100" step="5" value="${tactics.line}" id="ggm-line" class="ggm-range" aria-label="ارتفاع الخط"><b id="ggm-line-val">${tactics.line}</b></div>`;
+    }
+    if (meta.toggle) return `<div class="ggm-grp">${row("on", meta.title, false)}</div>`;
+    return `<div class="ggm-grp"><div class="ggm-card-title">${meta.title}</div>${meta.opts.map(pair => row(pair[0], pair[1], pair[0] === NEUTRAL_FOR[group])).join("")}</div>`;
+  }
+  function tacticSectionHTML(sec) {
+    if (!CG.tacticOpen) CG.tacticOpen = { s1: true, s2: false, s3: false };
+    const open = !!CG.tacticOpen[sec.id];
+    return `<div class="ggm-sec"><button type="button" class="ggm-sec-h${open ? " open" : ""}" data-sec="${sec.id}"><span>${sec.title}</span><em data-sec-count="${sec.id}"></em><i>›</i></button>
+      <div class="ggm-sec-b" data-sec-body="${sec.id}"${open ? "" : " hidden"}>${sec.groups.map(tacticRowsHTML).join("")}</div></div>`;
+  }
   function renderTacticsEditor() {
     injectStyles();
     CG.tacticsView = "editor";
@@ -2336,24 +2886,36 @@
     app.innerHTML = `
   <div class="ggm-wrap ggm-tactics-only">
     <div class="hdr"><div class="l"><span class="pos">التكتيكات</span></div><button class="btn g sm" id="ggm-t-bk" type="button">رجوع</button></div>
-    <div class="ggm-card">
-    <div class="ggm-card-title">أسلوب البناء</div>
-    <div class="ggm-chips">${BUILD_OPTIONS.map(pair => chipHTML("build", pair[0], pair[1], tactics.build === pair[0])).join("")}</div>
-    <div class="ggm-card-title">الأسلوب الدفاعي</div>
-    <div class="ggm-chips">${PRESS_OPTIONS.map(pair => chipHTML("press", pair[0], pair[1], tactics.press === pair[0])).join("")}</div>
-    <div class="ggm-card-title">ارتفاع الخط · <b id="ggm-line-val">${tactics.line}</b></div>
-    <input type="range" min="0" max="100" step="5" value="${tactics.line}" id="ggm-line" class="ggm-range" aria-label="ارتفاع الخط">
-    </div>
+    <div class="ggm-summary ggm-sticky" id="ggm-tactic-summary"></div>
+    ${TACTIC_SECTIONS.map(sec => tacticSectionHTML(sec)).join("")}
     <div class="ggm-tactics-foot">
-      <div class="ggm-summary" id="ggm-tactic-summary"></div>
       <button class="btn w" id="ggm-tactic-start" type="button">ابدأ المباراة</button>
     </div>
   </div>`;
     el("ggm-t-bk").onclick = renderTactics;
+    app.querySelectorAll("[data-sec]").forEach(head => {
+      head.onclick = () => {
+        const id = head.dataset.sec;
+        CG.tacticOpen[id] = !CG.tacticOpen[id];
+        head.classList.toggle("open", !!CG.tacticOpen[id]);
+        const body = app.querySelector('[data-sec-body="' + id + '"]');
+        if (body) body.hidden = !CG.tacticOpen[id];
+      };
+    });
     app.querySelectorAll("[data-tactic-group]").forEach(chip => {
       chip.onclick = () => {
-        const group = chip.dataset.tacticGroup;
-        if (group === "build" || group === "press") CG.tactics[group] = chip.dataset.tacticValue;
+        const group = chip.dataset.tacticGroup, value = chip.dataset.tacticValue;
+        if (!GROUP_META[group]) return;
+        if (GROUP_META[group].toggle && CG.tactics[group] === value) CG.tactics[group] = "off";
+        else CG.tactics[group] = value;
+        paintTactics();
+      };
+    });
+    app.querySelectorAll("[data-int-group]").forEach(range => {
+      range.oninput = () => {
+        const group = range.dataset.intGroup, value = range.dataset.intValue;
+        CG.tactics[group] = value;
+        CG.tactics.int[intKey(group, value)] = Number(range.value);
         paintTactics();
       };
     });
@@ -2800,6 +3362,20 @@
     });
     const lineVal = el("ggm-line-val");
     if (lineVal) lineVal.textContent = tactics.line;
+    app.querySelectorAll("[data-opt-row]").forEach(row => {
+      const parts = row.dataset.optRow.split(":");
+      row.classList.toggle("on", tactics[parts[0]] === parts[1]);
+    });
+    app.querySelectorAll("[data-iv]").forEach(node => {
+      const v = tactics.int[node.dataset.iv];
+      node.textContent = v === undefined ? 50 : v;
+    });
+    TACTIC_SECTIONS.forEach(sec => {
+      const node = app.querySelector('[data-sec-count="' + sec.id + '"]');
+      if (!node) return;
+      const n = sec.groups.filter(g => g === "line" ? tactics.line !== 50 : g !== "build" && tactics[g] !== NEUTRAL_FOR[g]).length;
+      node.textContent = n ? n : "";
+    });
     const cards = el("ggt-cards");
     if (cards) {
       cards.innerHTML = pitchCardsHTML();
@@ -2862,10 +3438,11 @@
     if (summary) {
       const split = teamSplit();
       const breakdown = split.breakdown;
-      summary.innerHTML = `
-        <div class="ggm-summary-row"><span>الهجوم</span><b dir="ltr">${Math.round(split.att)} · ${signed(split.parts.att)}</b></div>
-        <div class="ggm-summary-row"><span>الدفاع</span><b dir="ltr">${Math.round(split.def)} · ${signed(split.parts.def)}</b></div>
-        <div class="ggm-summary-note">بناء ${iso(breakdown.build)} · ضغط ${iso(breakdown.press)} · خط ${iso(breakdown.line)} · اللاعبون ${iso(breakdown.players)}</div>`;
+      const col = (label, value, delta) => {
+        const pct = clampNum((value - 40) / 60 * 100, 4, 100);
+        return `<div class="ggm-sum-col"><span>${label}</span><b dir="ltr">${Math.round(value)}</b><div class="ggm-sum-bar"><i style="width:${pct.toFixed(0)}%"></i></div><small dir="ltr">${signed(delta)}</small></div>`;
+      };
+      summary.innerHTML = col("الهجوم", split.att, split.parts.att + split.fxAtt) + col("الوسط", split.mid, split.midDelta) + col("الدفاع", split.def, split.parts.def + split.fxDef);
     }
   }
 

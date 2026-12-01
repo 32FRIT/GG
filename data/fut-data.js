@@ -3,36 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Ruud Gullit",
-      "p": "M",
-      "nat": "Netherlands",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 3200000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 214100,
-      "id": 214100,
-      "role": "CAM"
-    },
-    {
-      "n": "Thierry Henry",
-      "p": "F",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 3500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 1625,
-      "id": 1625,
-      "role": "ST"
-    },
-    {
       "n": "Xavi",
       "p": "M",
       "nat": "Spain",
@@ -301,36 +271,6 @@ var FUT_DATA = {
       "eaId": 191190,
       "id": 191190,
       "role": "CAM"
-    },
-    {
-      "n": "Roberto Carlos",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 90,
-      "price": 2000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 238430,
-      "id": 238430,
-      "role": "LB"
-    },
-    {
-      "n": "Thibaut Courtois",
-      "p": "G",
-      "nat": "Belgium",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 90,
-      "price": 450000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 192119,
-      "id": 192119,
-      "role": "GK"
     },
     {
       "n": "Toni Kroos",
@@ -792,21 +732,6 @@ var FUT_DATA = {
       "role": "LM"
     },
     {
-      "n": "Pepe",
-      "p": "D",
-      "nat": "Portugal",
-      "club": "ICON",
-      "era": "L",
-      "r": 89,
-      "price": 900000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 120533,
-      "id": 120533,
-      "role": "CB"
-    },
-    {
       "n": "Peter Schmeichel",
       "p": "G",
       "nat": "Denmark",
@@ -1024,21 +949,6 @@ var FUT_DATA = {
       "eaId": 121944,
       "id": 121944,
       "role": "CM"
-    },
-    {
-      "n": "Cha Bum Kun",
-      "p": "F",
-      "nat": "Korea Republic",
-      "club": "ICON",
-      "era": "L",
-      "r": 86,
-      "price": 700000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 191208,
-      "id": 191208,
-      "role": "ST"
     },
     {
       "n": "Claude Makélélé",
@@ -5096,21 +5006,6 @@ var FUT_DATA = {
       "eaId": 223959,
       "id": 223959,
       "role": "CDM"
-    },
-    {
-      "n": "Manuel Neuer",
-      "p": "G",
-      "nat": "Germany",
-      "club": "FC Bayern München",
-      "era": "2020s",
-      "r": 90,
-      "price": 310000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 167495,
-      "id": 167495,
-      "role": "GK"
     },
     {
       "n": "Marcel Sabitzer",
