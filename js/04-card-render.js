@@ -125,6 +125,15 @@
           out.alts = found;
         }
       } catch (e) { console.warn("alt positions detect failed", e) }
+      /* لو الكشف التلقائي فشل (صورة زحمة ورا المربعات): نستخدم مكان القالب الثابت للكارت */
+      try {
+        const sx = W / 700, sy = H / 854, ink = "rgb(255,238,222)";
+        if (!out.main) out.main = { cx: 124 * sx, cy: 227 * sy, cap: 28 * sy, color: ink, maxW: W * 0.2, cover: [90 * sx, 209 * sy, 70 * sx, 38 * sy] };
+        if (altCount && out.alts.length < altCount) {
+          out.alts = [];
+          for (let i = 0; i < altCount; i++) out.alts.push({ cx: 625 * sx, cy: (136 + 49 * i) * sy, cap: 16 * sy, color: ink, maxW: 76 * sx, cover: [591 * sx, (124 + 49 * i) * sy, 68 * sx, 24 * sy] });
+        }
+      } catch (e) { console.warn("fallback layout failed", e) }
       return out;
     }
     function renderSwappedCard(x, role) {
