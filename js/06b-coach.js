@@ -8,6 +8,7 @@
   const HALF_MS = 30000;          /* 30 ثانية لكل شوط */
   const HALF_MINUTES = 45;        /* 45 دقيقة مباراة لكل شوط */
   const TICK_MS = 100;
+  const NEWS_MS = 2000;   /* الحدث بيظهر ثانيتين، وعداد المباراة واقف طول المدة دي */
   const MAX_SUBS = 4;             /* أقصى عدد تبديلات في المباراة */
   const SUB_WINDOW_MS = 10000;    /* 10 ثواني لاختيار التبديل والساعة واقفة */
 
@@ -961,10 +962,11 @@
     const dt = now - CG.lastTs;
     CG.lastTs = now;
     if (!CG.running || CG.paused || CG.halftime || CG.subOpen || CG.penOpen) { paintClock(); return; }
+    if (CG.holdUntil && now < CG.holdUntil) { paintClock(); return; }
     CG.elapsed += dt;
     if (CG.elapsed >= HALF_MS) {
       CG.elapsed = HALF_MS;
-      advanceTo(CG.half === 1 ? 45 : 90);
+      advanceTo(CG.half === 1 ? 45 : 90, true);
       if (CG.half === 1) endHalf(); else finishMatch();
       return;
     }
@@ -972,9 +974,10 @@
     paintClock();
   }
 
-  function advanceTo(minute) {
+  function advanceTo(minute, force) {
     CG.minute = minute;
     while (CG.future.length && CG.future[0].m <= minute) {
+      if (!force && CG.holdUntil && performance.now() < CG.holdUntil) break;
       showEvent(CG.future.shift());
     }
   }
@@ -1116,6 +1119,7 @@
     else if (event.type === "yellow") buzz(18);
     paintBars();
     showNews(shown);
+    CG.holdUntil = performance.now() + NEWS_MS;
     if (foulPenalty) setTimeout(() => startPenalty(penaltyForMe, event.who), 900);
   }
 
@@ -1203,7 +1207,7 @@
           ${outgoing ? `<div class="ggm-news-card">${cardHTML(outgoing, "pick")}<span class="down">▼</span></div>` : ""}
         </div>
       </div>`;
-      newsTimer = setTimeout(() => { const node = el("ggm-news"); if (node) node.innerHTML = ""; }, 4200);
+      newsTimer = setTimeout(() => { const node = el("ggm-news"); if (node) node.innerHTML = ""; }, NEWS_MS);
       return;
     }
     const pair = newsPair(event);
@@ -1219,7 +1223,7 @@
             <div class="ggm-news-card">${cardHTML(second, "pick")}<span class="tag">${esc(pair[3] || "")}</span></div>
           </div>
         </div>`;
-        newsTimer = setTimeout(() => { const node = el("ggm-news"); if (node) node.innerHTML = ""; }, 4600);
+        newsTimer = setTimeout(() => { const node = el("ggm-news"); if (node) node.innerHTML = ""; }, NEWS_MS);
         return;
       }
     }
@@ -1232,7 +1236,7 @@
       <div class="ggm-news-sub">${newsSub(event)}</div>
       ${player ? `<div class="ggm-news-card">${cardHTML(player, "pick")}</div>` : ""}
     </div>`;
-    newsTimer = setTimeout(() => { const node = el("ggm-news"); if (node) node.innerHTML = ""; }, 4200);
+    newsTimer = setTimeout(() => { const node = el("ggm-news"); if (node) node.innerHTML = ""; }, NEWS_MS);
   }
 
   function renderFeed() {
@@ -1376,7 +1380,7 @@
     if (!mine || !opp) return 50;
     /* الاستحواذ من التمريرات اللي حصلت فعلًا لحد الدقيقة دي (مش رقم ثابت من التقييم) */
     const a = teamStats(true).passes, b = teamStats(false).passes;
-    if (a + b >= 20) return Math.max(25, Math.min(75, Math.round(a / (a + b) * 100)));
+    if (a + b >= 20) return Math.max(30, Math.min(70, Math.round(a / (a + b) * 100)));
     const gap = (mine.att + mine.def) - (opp.att + opp.def);
     return Math.max(28, Math.min(72, Math.round(50 + gap * 2.2)));
   }
@@ -1533,7 +1537,7 @@
       <div class="ggm-pop-cards">${info.cards}</div>
     </div>`;
     document.body.appendChild(node);
-    popTimer = setTimeout(clearPopup, 2400);
+    popTimer = setTimeout(clearPopup, NEWS_MS);
   }
 
   /* لاعيبة الملعب مع التقييم الحي (بيتحدث مع كل حدث وكل تبديل) */
@@ -1601,7 +1605,7 @@
     const rows = (names || []).map(name => statsUpTo(CG.stats && CG.stats.get(sk(mine, name)), CG.minute));
     const sum = key => rows.reduce((total, row) => total + (row[key] || 0), 0);
     const rawTotals = (CG.teamTotals && (mine ? CG.teamTotals.mine : CG.teamTotals.opp)) || {};
-    const totals = { attacks: 0, dangerous: 0, blocks: 0, offsides: 0 };
+    const totals = { attacks: 0, dangerous: 0, blocks: 0, offsides: 0, corners: 0 };
     const buckets = rawTotals.minutes || {};
     for (let minute = 1; minute <= Math.max(0, Math.min(90, CG.minute)); minute++) {
       const bucket = buckets[minute];
@@ -1610,6 +1614,7 @@
       totals.dangerous += bucket.dangerous || 0;
       totals.blocks += bucket.blocks || 0;
       totals.offsides += bucket.offsides || 0;
+      totals.corners += bucket.corners || 0;
     }
     const mineEvents = CG.feed.filter(event => !!event.mine === mine);
     const goals = mineEvents.filter(event => event.type === "goal").length;
@@ -1622,13 +1627,13 @@
     /* على المرمى = التسديدات اللي اتصدت (حارس الخصم) + الأهداف، وكلها من نفس التسديدات */
     const onTarget = Math.min(shots, Math.round(sum("onTarget")) + goals);
     const blocks = Math.round(totals.blocks || 0);
-    const corners = blocks;                                  /* كل تسديدة متبلوكة بتطلع ركنية */
+    const corners = Math.round(totals.corners || 0);          /* ركنيات من تسديدات متبلوكة/متصدية وعرضيات وضغط */
     const tackles = Math.round(sum("tacklesWon"));
     const foulsOf = side => {
       const rs = ((side ? CG.names : ((CG.opp && CG.opp.names) || [])) || []).map(name => statsUpTo(CG.stats && CG.stats.get(sk(side, name)), CG.minute));
       const tk = Math.round(rs.reduce((t, row) => t + (row.tacklesWon || 0), 0));
       const cards = CG.feed.filter(event => !!event.mine === side && (event.type === "yellow" || event.type === "red")).length;
-      return cards + Math.round(tk * 0.32);
+      return cards + Math.round(tk * 0.5);
     };
     return {
       crosses: Math.round(sum("crosses")), interceptions: Math.round(sum("interceptions")),
@@ -1641,7 +1646,7 @@
       attacks: Math.round(totals.attacks || 0),
       offsides: Math.round(totals.offsides || 0),
       dangerous: Math.round(totals.dangerous || 0),
-      corners: corners, fouls: yellow + red + Math.round(tackles * 0.32),
+      corners: corners, fouls: yellow + red + Math.round(tackles * 0.5),
       yellow: yellow, red: red
     };
   }
@@ -2123,13 +2128,13 @@
      فمعدل الهجمات والتمريرات والتسديدات بيتظبط من الأرقام دي مش من الشاشة. */
   const ACTION_RATE = {
     passes:  { G: 0.10, D: 0.55, M: 0.80, F: 0.34 },
-    tackles: { G: 0.00, D: 0.035, M: 0.028, F: 0.010 },
+    tackles: { G: 0.00, D: 0.032, M: 0.025, F: 0.009 },
     key:     { G: 0.00, D: 0.020, M: 0.045, F: 0.050 },
     shots:   { G: 0.00, D: 0.005, M: 0.020, F: 0.045 }
   };
 
   /* هوامش واقعية لمباراة ٩٠ دقيقة: ~٤٠ هجمة، ~٤٥٠ تمريرة، ~١٠ تسديدات لكل فريق */
-  const ATTACK_RATE = 0.45, SHOT_RATE = 0.32;
+  const ATTACK_RATE = 0.45, SHOT_RATE = 0.30, PASS_BASE = 450;
   const VOL_BASE_XG = 1.3, VOL_EXP = 0.85, VOL_MIN = 0.3, VOL_MAX = 1.5;
 
   /* مفتاح إحصائيات اللاعب بيشمل الفريق: لو لاعب بنفس الاسم في الفريقين أرقامهم ما تتخلطش */
@@ -2256,6 +2261,16 @@
       volOpp = clampNum(Math.pow(xgAll.xgOpp / VOL_BASE_XG, VOL_EXP), VOL_MIN, VOL_MAX);
     }
     sides.forEach(side => { side.vol = side.mine ? volMine : volOpp; });
+    /* التمريرات: مجموع واقعي (~٣٠٠-٦٠٠ للفريق). الاستحواذ بيتحدد من تقسيمها، وبيتأثر بوسط الملعب (من تكتيك الأسلوب وفرق الوسط)
+       وبفرق القوة بشكل محدود، فمفيش ٩٠٠ قصاد ١١٠. */
+    if (CG.split && CG.oppSplit) {
+      const gapAll = (CG.split.att + CG.split.def) - (CG.oppSplit.att + CG.oppSplit.def);
+      const dom = clampNum(0.2 * gapAll, -12, 12) / 40;
+      sides.forEach(side => {
+        const tf = Math.pow(clampNum(side.fx.passMul, 0.7, 1.3), 0.6);
+        side.passTarget = clampNum(PASS_BASE * (1 + (side.mine ? dom : -dom)) * tf, 250, 650);
+      });
+    } else sides.forEach(side => { side.passTarget = PASS_BASE; });
     CG.teamTotals = {};
     sides.forEach(side => {
       const key = side.mine ? "mine" : "opp";
@@ -2281,6 +2296,35 @@
         }
       });
 
+      let chainPasses = 0;
+      const addCorner = minute => {
+        totals.corners = (totals.corners || 0) + 1;
+        totals.minutes = totals.minutes || {};
+        { const c = (totals.minutes[minute] || (totals.minutes[minute] = {})); c.corners = (c.corners || 0) + 1; }
+      };
+      /* تمريرة واحدة: ناجحة أو لا، والفاشلة ممكن تبقى اعتراض من الخصم، والعرضية تمريرة من لاعب طرف */
+      const makePass = (minute, idx) => {
+        let passerName = pickPlayer(side, hashRoll(seed, minute, 120 + side.salt + idx * 13), passWeight);
+        if (!passerName) return null;
+        const isCross = hashRoll(seed, minute, 400 + side.salt + idx * 19) < 0.012 * fx.crossMul;
+        if (isCross) passerName = pickPlayer(side, hashRoll(seed, minute, 410 + side.salt + idx * 23), crossWeight) || passerName;
+        const row = stats.get(sk(side.mine, passerName));
+        addStat(row, minute, "passes", 1);
+        if (isCross) {
+          addStat(row, minute, "crosses", 1);
+          if (hashRoll(seed, minute, 440 + side.salt + idx * 5) < 0.22) addCorner(minute);
+        }
+        const ok = hashRoll(seed, minute, 130 + side.salt + idx * 17) < clampNum(skillOf(playerByName(side, passerName)) + fx.acc, 0.4, 0.98);
+        if (ok) { addStat(row, minute, "passesOk", 1); return { name: passerName, ok: true }; }
+        addStat(row, minute, "errors", 1);
+        if (hashRoll(seed, minute, 420 + side.salt + idx * 29) < clampNum(0.15 * rival.fx.interceptMul, 0.06, 0.4)) {
+          const picker = pickPlayer(rival, hashRoll(seed, minute, 430 + side.salt + idx * 31), interceptWeight);
+          const irow = picker ? stats.get(sk(!side.mine, picker)) : null;
+          if (irow) addStat(irow, minute, "interceptions", 1);
+        }
+        return { name: passerName, ok: false };
+      };
+
       /* الهجمة: حيازة في دقيقة، جواها باصات بتتحسب واحدة واحدة، وممكن تنتهي بتسديدة */
       for (let minute = 1; minute <= 90; minute++) {
         if (hashRoll(seed, minute, 100 + side.salt) > ATTACK_RATE * Math.min(fx.attackMul, 1.3) * Math.sqrt(side.vol) && !goalMinutes[key][minute]) continue;
@@ -2289,30 +2333,14 @@
         { const a = (totals.minutes[minute] || (totals.minutes[minute] = {})); a.attacks = (a.attacks || 0) + 1; }
         let chainAlive = true;
         let lastPasser = null;
-        const passCount = Math.max(2, Math.round((7 + Math.floor(hashRoll(seed, minute, 110 + side.salt) * 8)) * fx.passMul));
+        const passCount = 4 + Math.floor(hashRoll(seed, minute, 110 + side.salt) * 6);
         for (let pass = 0; pass < passCount && chainAlive; pass++) {
-          let passerName = pickPlayer(side, hashRoll(seed, minute, 120 + side.salt + pass * 13), passWeight);
-          if (!passerName) break;
-          /* العرضية تمريرة من لاعب طرف، وبتتعد في التمريرات */
-          const isCross = hashRoll(seed, minute, 400 + side.salt + pass * 19) < 0.012 * fx.crossMul;
-          if (isCross) passerName = pickPlayer(side, hashRoll(seed, minute, 410 + side.salt + pass * 23), crossWeight) || passerName;
-          const row = stats.get(sk(side.mine, passerName));
-          addStat(row, minute, "passes", 1);
-          if (isCross) addStat(row, minute, "crosses", 1);
-          if (hashRoll(seed, minute, 130 + side.salt + pass * 17) < clampNum(skillOf(playerByName(side, passerName)) + fx.acc, 0.4, 0.98)) {
-            addStat(row, minute, "passesOk", 1);
-            lastPasser = passerName;
-          } else {
-            addStat(row, minute, "errors", 1);
-            /* التمريرة الفاشلة ممكن تكون اعتراض من لاعب الخصم */
-            if (hashRoll(seed, minute, 420 + side.salt + pass * 29) < clampNum(0.5 * rival.fx.interceptMul, 0.2, 0.9)) {
-              const picker = pickPlayer(rival, hashRoll(seed, minute, 430 + side.salt + pass * 31), interceptWeight);
-              const irow = picker ? stats.get(sk(!side.mine, picker)) : null;
-              if (irow) addStat(irow, minute, "interceptions", 1);
-            }
-            lastPasser = null;              /* الكرة اتدوّرت تاني، الهجمة كمّلت */
-          }
+          const res = makePass(minute, pass);
+          if (!res) break;
+          chainPasses++;
+          lastPasser = res.ok ? res.name : null;     /* الفاشلة: الكرة اتدوّرت تاني والهجمة كمّلت */
         }
+        if (hashRoll(seed, minute, 450 + side.salt) < 0.045) addCorner(minute);
         const goalsHere = goalMinutes[key][minute] || 0;
         /* التسلل: بيوقف الهجمة قبل التسديدة (إلا لو هي هدف محسوب) */
         if (goalsHere === 0 && hashRoll(seed, minute, 190 + side.salt) < fx.offsideRate) {
@@ -2336,7 +2364,8 @@
           continue;                       /* التسديدة دي هي الهدف نفسه */
         }
         const outcome = hashRoll(seed, minute, 160 + side.salt);
-        if (outcome < 0.20 + fx.ontarget) {
+        if (outcome < 0.30 + fx.ontarget) {
+          if (hashRoll(seed, minute, 470 + side.salt) < 0.2) addCorner(minute);
           addStat(shooterRow, minute, "onTarget", 1);
           if (rivalKeeper) addStat(rivalKeeper, minute, "saves", 1);
           if (lastPasser && lastPasser !== shooterName) {
@@ -2344,8 +2373,9 @@
             if (creator) addStat(creator, minute, "keyPasses", 1);
           }
           if (rivalKeeper && hashRoll(seed, minute, 165 + side.salt) < 0.22) commentary.push({ m: minute, type: "act", kind: "save", who: rivalKeeper.name, by: shooterName, me: !side.mine });
-        } else if (outcome < 0.60 + fx.ontarget) {
+        } else if (outcome < 0.52 + fx.ontarget) {
           totals.blocks += 1;
+          if (hashRoll(seed, minute, 480 + side.salt) < 0.45) addCorner(minute);
           { const b = (totals.minutes[minute] || (totals.minutes[minute] = {})); b.blocks = (b.blocks || 0) + 1; }
           const blockerName = pickPlayer(rival, hashRoll(seed, minute, 170 + side.salt), player => (player.group === "D" ? 3 : player.group === "M" ? 1.2 : 0.2));
           if (blockerName) {
@@ -2360,6 +2390,16 @@
           const creator = stats.get(sk(side.mine, lastPasser));
           if (creator) addStat(creator, minute, "keyMissed", 1);
           commentary.push({ m: minute, type: "act", kind: "keypass", who: lastPasser, with: shooterName, me: side.mine });
+        }
+      }
+
+      /* تمريرات التدوير (بناء اللعب من غير هجمة): بتكمّل الإجمالي لحد هدف التمريرات */
+      {
+        const extra = Math.max(0, Math.round(side.passTarget - chainPasses));
+        const basePerMin = Math.floor(extra / 90), frac = extra / 90 - basePerMin;
+        for (let minute = 1; minute <= 90; minute++) {
+          const n = basePerMin + (hashRoll(seed, minute, 460 + side.salt) < frac ? 1 : 0);
+          for (let k = 0; k < n; k++) makePass(minute, 50 + k);
         }
       }
 
