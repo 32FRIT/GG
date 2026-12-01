@@ -369,23 +369,6 @@
       $("go").onclick = screenModes;
     }
 
-    function screenModes() {
-      gameLive = false;
-      cancelGameTimers(); killNet();
-      _origPush(screenModes);
-      app.innerHTML = `
-  <main class="play-menu">
-    <header class="hdr"><div class="l"><span class="pos">اختار طريقة اللعب</span></div><button class="btn g sm" id="bk">رجوع</button></header>
-    <button class="play-club-card" id="mClub"><span class="play-mode-icon">🏟️</span><span class="play-mode-copy"><b>مباريات تشكيلتي</b></span><span class="play-mode-arrow">‹</span></button>
-    <button class="play-club-card secondary" id="mDraft"><span class="play-mode-icon">🃏</span><span class="play-mode-copy"><b>دريفت الكروت</b></span><span class="play-mode-arrow">‹</span></button>
-    <button class="play-club-card secondary" id="mEvents"><span class="play-mode-icon">🏆</span><span class="play-mode-copy"><b>الأحداث والبطولات</b></span><span class="play-mode-arrow">‹</span></button>
-  </main>`;
-      $("bk").onclick = screenHome;
-      $("mClub").onclick = screenClubModes;
-      $("mDraft").onclick = screenDraftModes;
-      $("mEvents").onclick = screenEvents;
-    }
-
 /* ================= حزم المراكز (جديد) ================= */
     /* 1) هدايا البداية: 4 خانات (حراسة/دفاع/وسط/هجوم). كل خانة بتتكشف بحظ عشوائي لفئة (ضعيفة/متوسطة/عالية/أسطورية)،
           وبعدين تفتح الحزمة وتطلع لاعبين المركز ده بعدد خانات التشكيلة (4-3-3 = حارس + 4 دفاع + 3 وسط + 3 هجوم).

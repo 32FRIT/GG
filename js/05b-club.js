@@ -436,6 +436,7 @@
       if (squadPitchEl) squadPitchEl.addEventListener("click", event => {
         if (event.target instanceof Element && event.target.closest(".pitch-player.has-player-card")) event.stopPropagation();
       });
+      attachSquadDrag();
     }
 
     function openClubSetupConfirmation() {
@@ -781,6 +782,10 @@
 .gg-card-cards{display:grid;gap:8px;justify-items:center;margin:8px 0}
 .gg-card-cards>*{width:100%;max-width:200px}
 .card-dialog-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gg-dialog-swap{margin-top:12px;text-align:right}
+.gg-dialog-swap-title{font-size:11.5px;font-weight:900;color:var(--mu);margin:0 0 6px}
+.row.swap-opt-row.gg-bench-swap{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:7px 9px;box-sizing:border-box;text-align:right;justify-content:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px}
+.row.swap-opt-row.gg-bench-swap:active{transform:scale(.985)}
 `;
       document.head.appendChild(style);
     }
@@ -796,7 +801,7 @@
     }
 
     /* نافذة كارت في نص الشاشة (نفس شكل كشف الحزمة): الكارت كبير وتحته أزرار الإجراءات */
-    function openCenteredCardDialog({ title, cardMarkup, note, buttons }) {
+    function openCenteredCardDialog({ title, cardMarkup, note, buttons, extraMarkup, bind }) {
       ensureStoreStyle();
       document.getElementById("gg-card-dialog")?.remove();
       const overlay = document.createElement("div");
@@ -806,6 +811,7 @@
         <div class="gg-card-title">${title}</div>
         <div class="gg-card-cards" style="grid-template-columns:1fr">${cardMarkup}</div>
         ${note ? `<p class="gg-card-note">${note}</p>` : ""}
+        ${extraMarkup || ""}
         <div class="card-dialog-actions">${buttons.map(button => button.html).join("")}</div>
         <button class="btn g w mt-s" type="button" data-dialog-close>إغلاق</button>
       </div>`;
@@ -817,6 +823,7 @@
       const handleKeydown = event => { if (event.key === "Escape") close(); };
       overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
       overlay.querySelector("[data-dialog-close]").onclick = close;
+      if (typeof bind === "function") bind(overlay, close);
       overlay.querySelectorAll("[data-dialog-act]").forEach(element => {
         const action = buttons.find(button => button.act === element.dataset.dialogAct);
         if (!action || typeof action.run !== "function") return;
@@ -862,11 +869,33 @@
         html: `<button class="btn sell w" type="button" data-dialog-act="sell" ${salePrice ? "" : "disabled"}>بيع${salePrice ? ` · ${formatCoins(salePrice)} 🪙` : ""}</button>`,
         run: () => openCardSaleDialog(player, price => storeSellPlayer(entry, price))
       });
+      /* بدّل مع الاحتياطي على طول من نفس النافذة: اللاعب ده ياخد مكان الاحتياطي، والاحتياطي ينزل أضافي */
+      const benchRows = club ? club.bench.map((name, index) => {
+        if (!name || name === player.n) return null;
+        const benchPlayer = findPlayer(name);
+        if (!benchPlayer || !canPlayerUseSlot(player.n, { area: "bench", index })) return null;
+        if (pendingUnpaidSlot(club, name)) return null;
+        return { index, player: benchPlayer };
+      }).filter(Boolean) : [];
+      let extraMarkup = "";
+      if (benchRows.length) {
+        ensureSwapCardStyle();
+        extraMarkup = `<div class="gg-dialog-swap"><div class="gg-dialog-swap-title">بدّل مع الاحتياطي</div>` +
+          benchRows.map((row, i) => `<button class="row swap-opt-row gg-bench-swap" type="button" data-bench-swap="${i}">${swapThumbHTML(row.player)}<span class="swap-info"><span class="nm">${esc(row.player.n)}</span><span class="mt">${row.player.r} · ${esc(playerPosLabel(row.player))}</span></span><span class="swap-place bench">احتياطي</span></button>`).join("") +
+          `</div>`;
+      }
       openCenteredCardDialog({
         title: `${esc(player.n)} · ${player.r}`,
         cardMarkup: cardHTML(player, "market-player-card"),
         note: `${entry.place === "bench" ? "احتياطي" : "أضافي"} · ${esc(playerPosLabel(player))} · القيمة ${formatCoins(value)} 🪙`,
-        buttons
+        buttons,
+        extraMarkup,
+        bind: overlay => {
+          overlay.querySelectorAll("[data-bench-swap]").forEach(button => button.onclick = () => {
+            const row = benchRows[Number(button.dataset.benchSwap)];
+            if (row) storeSwapPlayer(entry, { area: "bench", index: row.index, player: row.player }, overlay, "store");
+          });
+        }
       });
     }
 
@@ -1488,36 +1517,12 @@
       });
     }
 
-    /* الضغط على خانة فاضية يفتح الاحتياطي وأضافي بدل السوق.
-       تاب واحدة على لاعب: تحديد بس. دبل-تاب على نفس اللاعب: يفتح كارته في نص الشاشة. */
-    let lastSquadSlotTap = { key: null, time: 0 };
+    /* تاب قصيرة على لاعب موجود = كارته وإجراءاته على طول (نقل/استبدال/بيع/أضافي).
+       الضغط المطوّل هو اللي بيظهر الاحتياطي ويبدأ السحب.
+       تاب على خانة فاضية = اختيار من الاحتياطي وأضافي، أو نقل اللاعب المحدد لو فيه حد محدد. */
     function handleSquadSlotTap(area, index, position) {
       const target = { area, index };
-      if (squadSlotPlayer(target)) {
-        const key = `${area}:${index}`;
-        const now = Date.now();
-        const isDoubleTap = lastSquadSlotTap.key === key && now - lastSquadSlotTap.time < 400;
-        lastSquadSlotTap = { key, time: now };
-        if (isDoubleTap) {
-          lastSquadSlotTap = { key: null, time: 0 };
-          return squadPlayerActionsDialog(target);
-        }
-        /* تاب تاني على نفس اللاعب المحدد = إلغاء التحديد وقفل الاحتياطي */
-        if (selectedSquadSlot && selectedSquadSlot.area === area && selectedSquadSlot.index === index) {
-          selectedSquadSlot = null;
-          showBench = false;
-          lastSquadSlotTap = { key: null, time: 0 };
-          return screenMyTeam();
-        }
-        if (!selectedSquadSlot) {
-          /* تاب واحدة على لاعب موجود = تحديده وفتح الاحتياطي على طول */
-          selectedSquadSlot = target;
-          showBench = true;
-          return screenMyTeam();
-        }
-        return moveSelectedSquadPlayer(target);
-      }
-      lastSquadSlotTap = { key: null, time: 0 };
+      if (squadSlotPlayer(target)) return squadPlayerActionsDialog(target);
       if (!selectedSquadSlot) return screenReserveChoices(target);
       moveSelectedSquadPlayer(target);
     }
@@ -1570,3 +1575,231 @@
       };
     })();
 
+
+/* ================= سحب اللاعب على الملعب ================= */
+    /* محرك واحد للشاشتين: التشكيلة الأساسية والدريفت.
+       ضغط مطوّل على كارت لاعب → الكارت يتشال ويتبع صباعك، وصف الاحتياطي يظهر،
+       والخانات اللي ينفع يتحط فيها تتلوّن. تسيبه على خانة = تبديل، تسيبه برة = رجوع من غير تغيير. */
+    (function () {
+      const HOLD_MS = 300;
+      const TOL = 12;
+      let drag = null;
+      let pending = null;
+
+      function ensureStyle() {
+        if (document.getElementById("gg-drag-style")) return;
+        const st = document.createElement("style");
+        st.id = "gg-drag-style";
+        st.textContent = `
+.squad-screen .squad-slot,.squad-screen .bench-slot,.choice-draft-screen .pitch-player,.choice-draft-screen .bench-slot{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* صف الاحتياطي بيتسحب بالصباع عادي؛ السحب بيقفل التمرير وقت السحب بس */
+.squad-sheet .bench-grid,.choice-bench-sheet .bench-grid{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.gg-drag-src{opacity:.3;filter:saturate(.45)}
+.gg-drag-ghost{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;will-change:transform;filter:drop-shadow(0 14px 26px rgba(0,0,0,.72))}
+.gg-drag-ghost .fc{width:100%;margin:0}
+.gg-drop-ok{outline:2px dashed rgba(46,224,138,.5);outline-offset:2px;border-radius:12px}
+.gg-drop-hover{outline:2px solid var(--ac);outline-offset:2px;border-radius:12px;background:rgba(46,224,138,.14)}
+.gg-drop-bad{outline:2px solid rgba(255,93,93,.55);outline-offset:2px;border-radius:12px}
+html.gg-dragging,html.gg-dragging body{overflow:hidden}
+`;
+        document.head.appendChild(st);
+      }
+
+      function paintTargets() {
+        if (!drag) return;
+        document.querySelectorAll(drag.cfg.slotSelector).forEach(el => {
+          const info = drag.cfg.parse(el);
+          if (!info) return;
+          const same = info.area === drag.info.area && info.index === drag.info.index;
+          el.classList.toggle("gg-drag-src", same);
+          el.classList.toggle("gg-drop-ok", !same && drag.cfg.canDrop(drag.info, info));
+        });
+      }
+
+      function placeGhost(x, y) {
+        const w = drag.w;
+        const h = w * 1.36;
+        drag.ghost.style.transform = "translate3d(" + Math.round(x - w / 2) + "px," + Math.round(y - h * .66) + "px,0)";
+      }
+
+      function begin(cfg, el, info, x, y) {
+        const rect = el.getBoundingClientRect();
+        const w = Math.min(112, Math.max(66, Math.round(rect.width * 1.3)));
+        const ghost = document.createElement("div");
+        ghost.className = "gg-drag-ghost";
+        ghost.style.width = w + "px";
+        const art = el.querySelector(".fc");
+        if (art) {
+          const clone = art.cloneNode(true);
+          clone.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
+          ghost.appendChild(clone);
+        } else {
+          ghost.textContent = info.label || "";
+        }
+        document.body.appendChild(ghost);
+        el.classList.add("gg-drag-src");
+        document.documentElement.classList.add("gg-dragging");
+        drag = { cfg, el, info, ghost, w, x, y, hover: null };
+        placeGhost(x, y);
+        if (typeof buzz === "function") buzz(8);
+        window.addEventListener("pointermove", onMove, true);
+        window.addEventListener("pointerup", onUp, true);
+        window.addEventListener("pointercancel", onCancel, true);
+        document.addEventListener("contextmenu", blockMenu, true);
+        document.addEventListener("touchmove", blockScroll, { passive: false, capture: true });
+        paintTargets();
+        if (typeof cfg.onActivate === "function") {
+          try { cfg.onActivate(info); } catch (error) { console.error("GG drag activate:", error); }
+        }
+        paintTargets();
+      }
+
+      function onMove(ev) {
+        if (!drag) return;
+        drag.x = ev.clientX;
+        drag.y = ev.clientY;
+        placeGhost(drag.x, drag.y);
+        const under = document.elementFromPoint(drag.x, drag.y);
+        const targetEl = under instanceof Element ? under.closest(drag.cfg.slotSelector) : null;
+        let info = targetEl ? drag.cfg.parse(targetEl) : null;
+        if (info && info.area === drag.info.area && info.index === drag.info.index) info = null;
+        if (drag.hover && drag.hover.el !== targetEl) {
+          drag.hover.el.classList.remove("gg-drop-hover", "gg-drop-bad");
+          drag.hover = null;
+        }
+        if (targetEl && info) {
+          const ok = drag.cfg.canDrop(drag.info, info);
+          targetEl.classList.toggle("gg-drop-hover", ok);
+          targetEl.classList.toggle("gg-drop-bad", !ok);
+          drag.hover = { el: targetEl, info, ok };
+        }
+      }
+
+      function onUp() {
+        if (!drag) return;
+        const d = drag;
+        const hover = d.hover;
+        finish();
+        if (hover && hover.ok && typeof d.cfg.onDrop === "function") {
+          try { d.cfg.onDrop(d.info, hover.info); } catch (error) { console.error("GG drag drop:", error); }
+          return;
+        }
+        if (hover && !hover.ok && typeof d.cfg.onInvalid === "function") {
+          try { d.cfg.onInvalid(d.info, hover.info); } catch (error) { console.error("GG drag invalid:", error); }
+        }
+        if (typeof d.cfg.onCancel === "function") {
+          try { d.cfg.onCancel(d.info); } catch (error) { console.error("GG drag cancel:", error); }
+        }
+      }
+
+      function onCancel() {
+        if (!drag) return;
+        const d = drag;
+        finish();
+        if (typeof d.cfg.onCancel === "function") {
+          try { d.cfg.onCancel(d.info); } catch (error) { console.error("GG drag cancel:", error); }
+        }
+      }
+
+      function blockMenu(ev) { ev.preventDefault(); }
+      /* وقت السحب بس: نمنع تمرير الصف/الصفحة عشان اللاعب يفضل في إيدك */
+      function blockScroll(ev) { if (ev.cancelable) ev.preventDefault(); }
+
+      function finish() {
+        const d = drag;
+        drag = null;
+        window.removeEventListener("pointermove", onMove, true);
+        window.removeEventListener("pointerup", onUp, true);
+        window.removeEventListener("pointercancel", onCancel, true);
+        document.removeEventListener("contextmenu", blockMenu, true);
+        document.removeEventListener("touchmove", blockScroll, true);
+        if (d) {
+          if (d.el && d.el.isConnected) d.el.classList.remove("gg-drag-src");
+          if (d.ghost && d.ghost.parentNode) d.ghost.remove();
+        }
+        document.documentElement.classList.remove("gg-dragging");
+        document.querySelectorAll(".gg-drop-ok,.gg-drop-hover,.gg-drop-bad,.gg-drag-src").forEach(el =>
+          el.classList.remove("gg-drop-ok", "gg-drop-hover", "gg-drop-bad", "gg-drag-src"));
+        /* نمنع الضغطة اللي بتيجي بعد ما تسيب اللاعب إنها تفتح حاجة */
+        const block = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener("click", block, true); };
+        document.addEventListener("click", block, true);
+        setTimeout(() => document.removeEventListener("click", block, true), 700);
+      }
+
+      function attach(cfg) {
+        const root = cfg && cfg.root;
+        if (!root || root.dataset.ggDragBound) return;
+        ensureStyle();
+        root.dataset.ggDragBound = "1";
+        const clearPending = () => {
+          if (!pending) return;
+          clearTimeout(pending.timer);
+          pending = null;
+        };
+        root.addEventListener("pointerdown", ev => {
+          if (drag || pending) return;
+          if (ev.pointerType === "mouse" && ev.button !== 0) return;
+          const el = ev.target instanceof Element ? ev.target.closest(cfg.slotSelector) : null;
+          if (!el || !root.contains(el) || !cfg.isSource(el)) return;
+          const x = ev.clientX;
+          const y = ev.clientY;
+          pending = {
+            el, x, y, timer: setTimeout(() => {
+              const p = pending;
+              pending = null;
+              if (!p || !p.el.isConnected) return;
+              const info = cfg.parse(p.el);
+              if (info) begin(cfg, p.el, info, p.x, p.y);
+            }, HOLD_MS)
+          };
+        });
+        root.addEventListener("pointermove", ev => {
+          if (!pending) return;
+          if (Math.abs(ev.clientX - pending.x) > TOL || Math.abs(ev.clientY - pending.y) > TOL) clearPending();
+        }, true);
+        ["pointerup", "pointercancel", "pointerleave"].forEach(type => root.addEventListener(type, clearPending, true));
+      }
+
+      window.ggDragSwap = { attach };
+    })();
+
+    /* --- سحب اللاعب على ملعب التشكيلة الأساسية --- */
+    function squadDragSlot(el) {
+      if (!el || !el.dataset || el.dataset.squadSlot === undefined) return null;
+      const index = Number(el.dataset.index);
+      if (!Number.isInteger(index)) return null;
+      return { area: el.dataset.squadSlot, index };
+    }
+
+    function squadDragPlayer(info) {
+      const club = guestProgress.club;
+      if (!club || !info) return null;
+      return club[info.area === "starter" ? "starters" : "bench"][info.index] || null;
+    }
+
+    function squadDragCanDrop(src, dst) {
+      const club = guestProgress.club;
+      if (!club || !src || !dst) return false;
+      if (src.area === dst.area && src.index === dst.index) return false;
+      const name = squadDragPlayer(src);
+      if (!name || !canPlayerUseSlot(name, dst)) return false;
+      const other = squadDragPlayer(dst);
+      if (other && !canPlayerUseSlot(other, src)) return false;
+      return true;
+    }
+
+    function attachSquadDrag() {
+      const root = app.querySelector(".squad-screen");
+      if (!root || !window.ggDragSwap) return;
+      window.ggDragSwap.attach({
+        root,
+        slotSelector: ".squad-screen [data-squad-slot]",
+        isSource: el => !!squadDragPlayer(squadDragSlot(el)),
+        parse: squadDragSlot,
+        canDrop: squadDragCanDrop,
+        onActivate: () => { if (!showBench) { showBench = true; screenMyTeam(); } },
+        onDrop: (src, dst) => { selectedSquadSlot = { ...src }; moveSelectedSquadPlayer(dst); },
+        onInvalid: () => toast("اللاعب مش مناسب للمكان ده"),
+        onCancel: () => screenMyTeam()
+      });
+    }

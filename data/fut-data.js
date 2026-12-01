@@ -3,36 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Oliver Kahn",
-      "p": "G",
-      "nat": "Germany",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2300000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 488,
-      "id": 488,
-      "role": "GK"
-    },
-    {
-      "n": "Roberto Baggio",
-      "p": "M",
-      "nat": "Italy",
-      "club": "ICON",
-      "era": "L",
-      "r": 91,
-      "price": 2900000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 1114,
-      "id": 1114,
-      "role": "CAM"
-    },
-    {
       "n": "Ruud Gullit",
       "p": "M",
       "nat": "Netherlands",
@@ -288,55 +258,6 @@ var FUT_DATA = {
       "role": "RW"
     },
     {
-      "n": "Michael Olise",
-      "p": "M",
-      "nat": "France",
-      "club": "FC Bayern München",
-      "era": "2020s",
-      "r": 91,
-      "price": 380000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 247827,
-      "id": 247827,
-      "role": "CAM"
-    },
-    {
-      "n": "Ousmane Dembélé",
-      "p": "F",
-      "nat": "France",
-      "club": "PSG",
-      "era": "2020s",
-      "r": 91,
-      "price": 420000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 231443,
-      "id": 231443,
-      "role": "ST",
-      "alt": [
-        "LW",
-        "CAM"
-      ]
-    },
-    {
-      "n": "Pedri",
-      "p": "M",
-      "nat": "Spain",
-      "club": "FC Barcelona",
-      "era": "2020s",
-      "r": 91,
-      "price": 500000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 251854,
-      "id": 251854,
-      "role": "CM"
-    },
-    {
       "n": "Raúl",
       "p": "F",
       "nat": "Spain",
@@ -395,21 +316,6 @@ var FUT_DATA = {
       "eaId": 238430,
       "id": 238430,
       "role": "LB"
-    },
-    {
-      "n": "Rodri",
-      "p": "M",
-      "nat": "Spain",
-      "club": "Manchester City",
-      "era": "2020s",
-      "r": 90,
-      "price": 450000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 231866,
-      "id": 231866,
-      "role": "CDM"
     },
     {
       "n": "Thibaut Courtois",
@@ -485,21 +391,6 @@ var FUT_DATA = {
       "eaId": 51,
       "id": 51,
       "role": "ST"
-    },
-    {
-      "n": "Alessandro Nesta",
-      "p": "D",
-      "nat": "Italy",
-      "club": "ICON",
-      "era": "L",
-      "r": 89,
-      "price": 800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 1088,
-      "id": 1088,
-      "role": "CB"
     },
     {
       "n": "Andriy Shevchenko",
@@ -1986,25 +1877,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Mohamed Salah",
-      "p": "M",
-      "nat": "Egypt",
-      "club": "Trabzonspor",
-      "era": "2020s",
-      "r": 91,
-      "price": 850000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 209331,
-      "id": 209331,
-      "role": "RM",
-      "alt": [
-        "RW",
-        "ST"
-      ]
-    },
-    {
       "n": "Nico Schlotterbeck",
       "p": "D",
       "nat": "Germany",
@@ -2304,21 +2176,6 @@ var FUT_DATA = {
       "eaId": 256079,
       "id": 256079,
       "role": "CDM"
-    },
-    {
-      "n": "Pau Cubarsí",
-      "p": "D",
-      "nat": "Spain",
-      "club": "FC Barcelona",
-      "era": "2020s",
-      "r": 91,
-      "price": 380000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 278046,
-      "id": 278046,
-      "role": "CB"
     },
     {
       "n": "Rayan Cherki",
@@ -3646,21 +3503,6 @@ var FUT_DATA = {
       "eaId": 210514,
       "id": 210514,
       "role": "RB"
-    },
-    {
-      "n": "John McGinn",
-      "p": "M",
-      "nat": "Scotland",
-      "club": "Aston Villa",
-      "era": "2020s",
-      "r": 81,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 210881,
-      "id": 210881,
-      "role": "LM"
     },
     {
       "n": "Kim Min Jae",

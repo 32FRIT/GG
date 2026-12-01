@@ -49,7 +49,8 @@
         const x0 = Math.round(W * 0.06), x1 = Math.round(W * 0.24), y0 = Math.round(H * 0.04), y1 = Math.round(H * 0.45);
         const bg = med(x0, y0, x1, y1);
         const runs = runsOf(x0, y0, x1, y1, bg, 2, 3).filter(r => r.y1 - r.y0 >= H * 0.012);
-        let t = 0; runs.forEach((r, i) => { if (r.y1 - r.y0 > runs[t].y1 - runs[t].y0) t = i });
+        /* رقم التقييم هو أطول سطر في أول 30% من الكارت: ذراع/جسم اللاعب ممكن يدخل المنطقة تحت ويطلع أطول من الرقم */
+        let t = 0; runs.forEach((r, i) => { if (r.y0 < H * 0.3 && r.y1 - r.y0 > runs[t].y1 - runs[t].y0) t = i });
         const r = runs[t + 1];
         if (runs.length && r) {
           const bb = bboxOf(x0, r.y0, x1, r.y1 + 1, bg);
@@ -172,22 +173,39 @@
         img.src = x.art;
       });
     }
+    /* رسم الكروت بمركز متغير: طابور واحد بدل ما نرسم كل كروت اللعبة مرة واحدة.
+       المحاولة الفاشلة بتتشال من الطابور عشان الكارت يتحاول تاني لما يظهر على الشاشة،
+       وبعد محاولتين بنسيبها عشان ما نفضلش نعيد نفس المحاولة كل رسمة. */
+    const swappedCardAttempts = new Map();
+    const redrawQueue = [];
+    let redrawBusy = false;
     function requestSwappedCard(x, role) {
       const key = x.art + "|" + role;
       if (swappedCardCache.has(key) || swappedCardPending.has(key)) return;
+      if ((swappedCardAttempts.get(key) || 0) >= 2) return;
       swappedCardPending.add(key);
-      renderSwappedCard(x, role).then(url => {
-        swappedCardCache.set(key, url);
-        document.querySelectorAll("img[data-swap-key]").forEach(el => {
-          if (el.dataset.swapKey === key) { el.src = url; el.removeAttribute("data-swap-key") }
-        });
-      }).catch(error => console.warn("Could not redraw card position.", error));
+      swappedCardAttempts.set(key, (swappedCardAttempts.get(key) || 0) + 1);
+      redrawQueue.push({ key: key, x: x, role: role });
+      pumpRedrawQueue();
     }
-    setTimeout(() => {
-      (typeof P !== "undefined" ? P : []).forEach(x => {
-        if (x.isCustom && x.art) (x.alt || []).forEach(role => requestSwappedCard(x, role));
+    function pumpRedrawQueue() {
+      if (redrawBusy) return;
+      const job = redrawQueue.shift();
+      if (!job) return;
+      redrawBusy = true;
+      renderSwappedCard(job.x, job.role).then(url => {
+        swappedCardCache.set(job.key, url);
+        document.querySelectorAll("img[data-swap-key]").forEach(el => {
+          if (el.dataset.swapKey === job.key) { el.src = url; el.removeAttribute("data-swap-key") }
+        });
+      }).catch(error => {
+        console.warn("Could not redraw card position.", error);
+      }).then(() => {
+        swappedCardPending.delete(job.key);
+        redrawBusy = false;
+        pumpRedrawQueue();
       });
-    }, 1200);
+    }
 
     function tier(x) {
       if (x.era === "L") return "t-icon";
@@ -206,7 +224,7 @@
       const cardContent = cardArt
         ? `<img class="fc-card-art" ${swapAttr} src="${cardArt}" alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" fetchpriority="low"><span class="sr">${esc(x.n)}</span>`
         : `
-    <div class="fc-top"><b>${x.r}</b><i>${POS_SHORT[x.role] || POS_SHORT[x.p] || ""}</i></div>
+    <div class="fc-top"><b>${x.r}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
     <div class="fc-era">${x.era === "L" ? "ICON" : esc(x.era)}</div>
     <div class="fc-mono">${esc(x.n.charAt(0))}</div>
     <div class="fc-player-silhouette" aria-hidden="true"></div>

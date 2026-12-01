@@ -209,6 +209,124 @@
       return BENCH_SLOT_POSITIONS[index] || null;
     }
 
+    /* --- سحب اللاعب في الدريفت: نفس محرك السحب اللي في التشكيلة --- */
+    function draftDragSlot(el) {
+      if (!el || !el.dataset) return null;
+      if (el.dataset.choiceBenchSlot !== undefined) {
+        const benchIndex = Number(el.dataset.choiceBenchSlot);
+        return Number.isInteger(benchIndex) ? { area: "bench", index: benchIndex } : null;
+      }
+      const raw = el.dataset.choiceEdit !== undefined ? el.dataset.choiceEdit : el.dataset.choiceIndex;
+      if (raw === undefined) return null;
+      const index = Number(raw);
+      return Number.isInteger(index) ? { area: "starter", index } : null;
+    }
+
+    function draftDragPlayer(info) {
+      if (!S || !info) return null;
+      return (info.area === "starter" ? S.starters[info.index] : S.bench[info.index]) || null;
+    }
+
+    function draftDragCanDrop(src, dst) {
+      if (!S || !src || !dst) return false;
+      if (src.area === dst.area && src.index === dst.index) return false;
+      const srcPlayer = draftDragPlayer(src);
+      if (!srcPlayer) return false;
+      if (dst.area === "bench") {
+        const group = choiceBenchGroup(dst.index);
+        if (group && !choicePlayerFitsGroup(srcPlayer, group)) return false;
+      } else if (!choicePlayerFitsRole(srcPlayer, S.roles[dst.index])) return false;
+      const dstPlayer = draftDragPlayer(dst);
+      if (dstPlayer) {
+        if (src.area === "bench") {
+          /* الأساسي اللي بيروح مكان الاحتياطي لازم يناسب مجموعة مكان الاحتياطي نفسه */
+          const benchGroup = choiceBenchGroup(src.index);
+          if (benchGroup && !choicePlayerFitsGroup(dstPlayer, benchGroup)) return false;
+        } else if (dst.area === "bench") {
+          const group = choiceBenchGroup(src.index);
+          if (group && !choicePlayerFitsGroup(dstPlayer, group)) return false;
+        } else if (!choicePlayerFitsRole(dstPlayer, S.roles[src.index])) return false;
+      }
+      return true;
+    }
+
+    function draftDragDrop(src, dst) {
+      if (!S || !src || !dst) return;
+      const srcPlayer = draftDragPlayer(src);
+      const dstPlayer = draftDragPlayer(dst);
+      if (!srcPlayer) return;
+      if (src.area === "starter" && dst.area === "starter") {
+        S.starters[dst.index] = srcPlayer;
+        S.starters[src.index] = dstPlayer || null;
+      } else if (src.area === "starter" && dst.area === "bench") {
+        S.bench[dst.index] = srcPlayer;
+        S.starters[src.index] = dstPlayer || null;
+      } else if (src.area === "bench" && dst.area === "starter") {
+        S.starters[dst.index] = srcPlayer;
+        const group = choiceBenchGroup(src.index);
+        S.bench[src.index] = dstPlayer && (!group || choicePlayerFitsGroup(dstPlayer, group)) ? dstPlayer : null;
+      } else {
+        S.bench[dst.index] = srcPlayer;
+        S.bench[src.index] = dstPlayer || null;
+      }
+      S.choiceSelectedIndex = null;
+      S.choiceBenchSelectedIndex = null;
+      S.team = S.starters.filter(Boolean);
+      if (choiceReadyLocal) {
+        choiceReadyLocal = false;
+        if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) { }
+      }
+      buzz(8);
+      drawChoiceLineup(true);
+    }
+
+    /* تبديل الاحتياطي المحدد بالأساسي اللي اتلمس — يكمل التاب-بعد-تاب بدل ما يفتح الكارت وخلاص */
+    function swapDraftBenchWithStarter(starterIndex) {
+      if (!S || !Number.isInteger(starterIndex)) return;
+      const benchIndex = S.choiceBenchSelectedIndex;
+      S.choiceBenchSelectedIndex = null;
+      if (!Number.isInteger(benchIndex)) return drawChoiceLineup();
+      const benchPlayer = S.bench[benchIndex];
+      const starterPlayer = S.starters[starterIndex];
+      if (!benchPlayer) return drawChoiceLineup();
+      const role = S.roles[starterIndex];
+      if (!choicePlayerFitsRole(benchPlayer, role)) {
+        toast(`الاحتياطي ده لا يناسب مركز ${POS_NAME[role] || role}`);
+        return drawChoiceLineup();
+      }
+      const group = choiceBenchGroup(benchIndex);
+      if (starterPlayer && group && !choicePlayerFitsGroup(starterPlayer, group)) {
+        toast("اللاعب لا يناسب مكان الاحتياطي");
+        return drawChoiceLineup();
+      }
+      S.starters[starterIndex] = benchPlayer;
+      S.bench[benchIndex] = starterPlayer || null;
+      S.team = S.starters.filter(Boolean);
+      if (choiceReadyLocal) {
+        choiceReadyLocal = false;
+        if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+      }
+      buzz(6);
+      drawChoiceLineup(true);
+    }
+
+    function attachDraftDrag() {
+      const root = app.querySelector(".choice-draft-screen");
+      if (!root || !window.ggDragSwap) return;
+      window.ggDragSwap.attach({
+        root,
+        slotSelector: ".choice-draft-screen [data-choice-edit], .choice-draft-screen [data-choice-index], .choice-draft-screen [data-choice-bench-slot]",
+        isSource: el => !!draftDragPlayer(draftDragSlot(el)),
+        parse: draftDragSlot,
+        canDrop: draftDragCanDrop,
+        onActivate: () => { if (!S.choiceBenchVisible) { S.choiceBenchVisible = true; drawChoiceLineup(true); } },
+        onDrop: (src, dst) => draftDragDrop(src, dst),
+        onInvalid: () => toast("اللاعب مش مناسب للمكان ده"),
+        onCancel: () => drawChoiceLineup(true)
+      });
+    }
+
+
     function choicePool(poolSize, role) {
       const used = new Set(S && S.used ? S.used : []);
       if (S && S.captain) used.add(S.captain.n);
@@ -312,6 +430,13 @@
     }
 
     /* بناء زر خانة اللاعب الأساسي — مشترك بين الرسم الكامل والتحديث الجزئي */
+    /* الكارت بيطبع مركز اللاعب نفسه، فلازم نسيب له مركز المكان اللي واقف فيه
+       (أو مركزه البديل لو هو ده اللي بيغطيه) عشان الرقم على الكارت يتغير مع الحركة */
+    function slotCard(player, role) {
+      /* المركز بيتطبع من الخانة، واللاعب بيفضل زي ما هو عشان رسمة الكارت تتحدث */
+      return player;
+    }
+
     function choicePitchSlotHTML(index, role, player) {
       if (!player) return `<button class="pitch-player squad-slot empty" data-choice-role="${role}" data-choice-index="${index}" type="button" aria-label="اختار لاعب ${POS_NAME[role]}">
                 ${emptySlotCardHTML(role)}
@@ -319,7 +444,7 @@
       const isCaptain = player.n === (S.captain && S.captain.n);
       const label = isCaptain ? `الكابتن ${esc(player.n)}` : `تبديل ${esc(player.n)} في مركز ${POS_NAME[role]}`;
       return `<button class="pitch-player squad-slot has-player-card ${S.choiceSelectedIndex === index ? "selected" : ""}" data-choice-edit="${index}" data-choice-role="${role}" data-role="${role || ""}" type="button" aria-label="${label}">
-                ${cardHTML(player, "squad-player-card", "", role)}
+                ${cardHTML(slotCard(player, role), "squad-player-card", "", role)}
                 ${role ? `<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span>` : ""}
               </button>`;
     }
@@ -338,6 +463,41 @@
       const t = document.createElement("template");
       t.innerHTML = html.trim();
       node.replaceWith(t.content.firstChild);
+    }
+
+    /* تاب قصيرة على لاعب في الدريفت = كارته وإجراءاته.
+       الضغط المطوّل هو اللي بيبدأ السحب ويظهر الاحتياطي. */
+    function openDraftPlayerDialog(index) {
+      if (!S || !Number.isInteger(index)) return;
+      const player = S.starters[index];
+      if (!player) return;
+      const role = S.roles[index];
+      openCenteredCardDialog({
+        title: `${esc(player.n)} · ${player.r}`,
+        cardMarkup: cardHTML(player, "market-player-card", "", role),
+        note: `أساسي · ${POS_NAME[role] || esc(player.p)} · التقييم ${player.r}`,
+        buttons: [
+          {
+            act: "bench",
+            html: `<button class="btn w" type="button" data-dialog-act="bench">بدّل مع الاحتياطي</button>`,
+            run: () => {
+              S.choiceSelectedIndex = index;
+              S.choiceBenchVisible = true;
+              drawChoiceLineup();
+              toast("دوس على مكان الاحتياطي");
+            }
+          },
+          {
+            act: "swap",
+            html: `<button class="btn g w" type="button" data-dialog-act="swap">بدّل مع أساسي تاني</button>`,
+            run: () => {
+              S.choiceSelectedIndex = index;
+              drawChoiceLineup();
+              toast("دوس على اللاعب التاني");
+            }
+          }
+        ]
+      });
     }
 
     function drawChoiceLineup(full) {
@@ -446,62 +606,9 @@
       app.querySelectorAll("[data-choice-edit]").forEach(button => {
         button.onclick = () => {
           const index = +button.dataset.choiceEdit;
-          if (Number.isInteger(S.choiceBenchSelectedIndex)) {
-            const benchIndex = S.choiceBenchSelectedIndex;
-            const benchPlayer = S.bench[benchIndex];
-            const role = S.roles[index];
-            if (!benchPlayer || !choicePlayerFitsRole(benchPlayer, role)) {
-              toast("الاحتياطي لا يناسب هذا المركز");
-              S.choiceBenchSelectedIndex = null;
-              drawChoiceLineup();
-              return;
-            }
-            const oldStarter = S.starters[index];
-            S.starters[index] = benchPlayer;
-            const benchGroup = choiceBenchGroup(benchIndex);
-            S.bench[benchIndex] = oldStarter && (!benchGroup || choicePlayerFitsGroup(oldStarter, benchGroup)) ? oldStarter : null;
-            S.choiceBenchSelectedIndex = null;
-            S.team = S.starters.filter(Boolean);
-            drawChoiceLineup();
-            return;
-          }
-          if (S.choiceSelectedIndex === index) {
-            /* تاب تاني على نفس اللاعب = إلغاء التحديد وقفل الاحتياطي */
-            S.choiceSelectedIndex = null;
-            S.choiceBenchVisible = false;
-            drawChoiceLineup();
-            return;
-          }
-          if (!Number.isInteger(S.choiceSelectedIndex)) {
-            /* تاب واحدة على لاعب موجود = تحديده وفتح الاحتياطي على طول */
-            S.choiceSelectedIndex = index;
-            S.choiceBenchVisible = true;
-            buzz(6);
-            drawChoiceLineup();
-            return;
-          }
-          const sourceIndex = S.choiceSelectedIndex;
-          const sourcePlayer = S.starters[sourceIndex];
-          const targetPlayer = S.starters[index];
-          const sourceRole = S.roles[sourceIndex];
-          const targetRole = S.roles[index];
-          const sourceFitsTarget = sourcePlayer && targetRole && choicePlayerFitsRole(sourcePlayer, targetRole);
-          const targetFitsSource = targetPlayer && sourceRole && choicePlayerFitsRole(targetPlayer, sourceRole);
-          if (!sourceFitsTarget || !targetFitsSource) {
-            toast("التبديل غير مناسب للمركزين");
-            S.choiceSelectedIndex = null;
-            drawChoiceLineup();
-            return;
-          }
-          [S.starters[sourceIndex], S.starters[index]] = [S.starters[index], S.starters[sourceIndex]];
-          S.choiceSelectedIndex = null;
-          S.team = S.starters.filter(Boolean);
-          if (choiceReadyLocal) {
-            choiceReadyLocal = false;
-            if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
-          }
-          buzz(8);
-          drawChoiceLineup();
+          /* لو فيه احتياطي متحدد قبله، التاب على الأساسي بيكمّل التبديل على طول */
+          if (Number.isInteger(S.choiceBenchSelectedIndex)) return swapDraftBenchWithStarter(index);
+          openDraftPlayerDialog(index);
         };
       });
       if ($("choice-bench-inline")) $("choice-bench-inline").onclick = () => {
@@ -565,6 +672,7 @@
         };
       });
       if ($("choice-ready-inline")) $("choice-ready-inline").onclick = () => markChoiceReady();
+      attachDraftDrag();
     }
 
     function drawChoicePlayerRound(role, slotIndex) {
@@ -575,7 +683,7 @@
       S.pool = choicePool(6, role);
       S.pool = S.pool.filter(player => player.n !== S.captain.n).slice(0, 6);
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">${role} · ${POS_NAME[role] || role}</span><span class="cnt">الأساسيات ${S.team.length} من 11</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
-        <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-player="${index}" aria-label="اختار ${esc(player.n)}">${cardHTML(player, "pick")}</button>`).join("")}</div>`;
+        <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-player="${index}" aria-label="اختار ${esc(player.n)}">${cardHTML(player, "pick", "", role)}</button>`).join("")}</div>`;
       bindQuitButton();
       app.querySelectorAll("[data-choice-player]").forEach(button => {
         button.onclick = () => keepChoicePlayer(+button.dataset.choicePlayer);
@@ -632,7 +740,7 @@
           const role = S.roles[index];
           const player = S.starters[index];
           return player
-            ? `<div class="pitch-player squad-slot has-player-card" data-role="${role || ""}">${cardHTML(player, "squad-player-card", "", role)}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
+            ? `<div class="pitch-player squad-slot has-player-card" data-role="${role || ""}">${cardHTML(slotCard(player, role), "squad-player-card", "", role)}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
             : `<div class="pitch-player squad-slot empty" data-role="${role || ""}">${emptySlotCardHTML(role)}</div>`;
         }).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;
@@ -672,7 +780,7 @@
       app.innerHTML = `<div class="choice-draft-screen">
         <div class="hdr"><div class="l"><span class="pos">${POS_NAME[position]}</span><span class="cnt">الاحتياطي ${benchIndex + 1} من 4</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="choice-draft-top"><span dir="ltr">${role}</span></div>
-        <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-bench="${index}" aria-label="اختار احتياطي ${esc(player.n)}">${cardHTML(player, "pick")}</button>`).join("")}</div>
+        <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-bench="${index}" aria-label="اختار احتياطي ${esc(player.n)}">${cardHTML(player, "pick", "", role)}</button>`).join("")}</div>
         <button class="btn g w mt" id="bench-change-slot">تغيير المركز</button>
       </div>`;
       bindQuitButton();
