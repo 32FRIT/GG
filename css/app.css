@@ -3318,16 +3318,16 @@ html, body { overflow-x: clip }
 
 /* ===== GG squad screen: spacing pass (top row clears the buttons, GK clears the bench row) ===== */
 .squad-screen .squad-pitch.fut-pitch {
-  --gg-top-pad: 120px;
-  --gg-bot-pad: 74px;
+  --gg-top-pad: 124px;
+  --gg-bot-pad: 68px;
   padding-top: var(--gg-top-pad) !important;
   padding-bottom: var(--gg-bot-pad) !important;
-  --row-h: calc((100cqh - (var(--rows) - 1) * 4px) / var(--rows));
-  --card-w: min(19.4cqw, calc(88cqw / var(--cols)), calc((var(--row-h) - 26px) * .7407));
+  --row-h: calc(100cqh / var(--rows));
+  --card-w: min(22cqw, calc(88cqw / var(--cols)), calc((var(--row-h) - 12px) * .7407));
 }
 .squad-screen .squad-coach-card { right: 10px; bottom: 50px; width: calc(var(--card-w) * 1) }
 .squad-screen .squad-coach-card .fc-coach-spine { width: 30%; padding: 2px 2px 2px 0; gap: 1px }
-.squad-screen .squad-coach-card .fc-coach-rating { font-size: 12px; line-height: 1.05 }
+.squad-screen .squad-coach-card .fc-coach-rating { font-size: 13px; line-height: 1.05 }
 .squad-screen .squad-coach-card .fc-coach-effect { font-size: 6.5px; letter-spacing: -.04em }
 .squad-screen .squad-coach-card .scc-label { font-size: 12px }
 

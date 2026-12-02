@@ -18,10 +18,12 @@
   var SESSION_KEY = "ggcloud_session_v1";   /* مش بيبدأ بـ gg_ فزرار "مسح البيانات" مابيمسحوش */
   var META_KEY = "ggcloud_meta_v1";
   var DEVICE_KEY = "ggcloud_device_v1";
+  var LAST_USER_KEY = "ggcloud_last_user_v1";   /* آخر اسم مستخدم دخل، عشان شاشة الدخول تملّيه لوحدها */
   var SKIP = {
     "ggcloud_session_v1": 1, "ggcloud_meta_v1": 1, "ggcloud_device_v1": 1,
     "gg_asset_hashes_v1": 1, "gg_assets_v1": 1   /* كاش صور على الجهاز، مش تقدم */
   };
+  var LOCK_KEY = "ggcloud_refresh_lock_v1";   /* عشان تابين مايجدّدوش بنفس التوكن في نفس اللحظة */
   var POLL_MS = 4000;
   var PUSH_DELAY = 1200;
   var MAX_BYTES = 600000;
@@ -31,12 +33,18 @@
     ready: false,       /* true بعد أول مزامنة ناجحة مع السحابة */
     busy: false,        /* عملية سحب/مقارنة شغالة */
     syncing: false,     /* رفع شغال */
+    refreshing: null,   /* وعد تجديد الجلسة الشغال (عشان مايتعملش مرتين) */
     paused: false,      /* بنكتب بيانات السحابة على الجهاز */
     pushedSig: "",
     timer: null,
     pushTimer: null,
     lastError: "",
-    lastSyncAt: 0
+    lastSyncAt: 0,
+    needsRelogin: false,   /* الجلسة بقت ميتة (توكن اتلغى) — بنحاول لوحدنا وبنعرض "دخول تاني" */
+    deadSince: 0,
+    retryTimer: null,      /* محاولة إنقاذ بطيئة بعد ما الجلسة تموت */
+    retryDelay: 0,
+    lockId: Math.random().toString(36).slice(2) + Date.now().toString(36)   /* قفل تجديد مشترك بين التابات */
   };
 
   /* ---------- أدوات صغيرة ---------- */
@@ -173,21 +181,107 @@
       });
   }
 
-  function refreshSession() {
-    var s = state.session;
-    if (!s || !s.refresh_token) return Promise.reject(new Error("no_session"));
+  function delay(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+
+  /* تاب تاني على نفس الجهاز ممكن يكون جدّد الجلسة: ناخد الجديدة بدل ما نستخدم توكن مستعمل */
+  function adoptStored() {
+    var stored = readSession();
+    if (!stored || !stored.refresh_token) return null;
+    if (!state.session) return null;
+    if (stored.refresh_token === state.session.refresh_token) return null;
+    if (stored.expires_at && state.session.expires_at && stored.expires_at < state.session.expires_at) return null;
+    state.session = stored;
+    state.needsRelogin = false;
+    state.deadSince = 0;
+    state.retryDelay = 0;
+    state.lastError = "";
+    paintBadge("ok");
+    return stored;
+  }
+
+  function readLock() {
+    try { return JSON.parse(localStorage.getItem(LOCK_KEY) || "null"); } catch (e) { return null; }
+  }
+  function takeLock() {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify({ id: state.lockId, ts: Date.now() })); } catch (e) { }
+  }
+  function dropLock() {
+    try {
+      var l = readLock();
+      if (!l || l.id === state.lockId) localStorage.removeItem(LOCK_KEY);
+    } catch (e) { }
+  }
+
+  function attemptRefresh(s) {
     return api("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: s.refresh_token } })
       .then(function (json) {
         var next = sessionFrom(json, s.username);
-        if (!next) throw new Error("refresh_failed");
+        if (!next) { var e = new Error("refresh_failed"); e.code = "refresh_failed"; throw e; }
+        if (!next.user_id) next.user_id = s.user_id;
         saveSession(next);
         return next;
       });
   }
 
+  /* تجديد الجلسة: بيجرّب بسرعة قبل ما يستسلم.
+     مهم: سوبابيز بتقبل نفس التوكن القديم لمدة ~10 ثواني بعد التدوير،
+     فلو الرد ضاع في الشبكة والتوكن اتجدّد على السيرفر، المحاولة السريعة بتنقذ الجلسة. */
+  function refreshSession() {
+    if (state.refreshing) return state.refreshing;
+    var adopted = adoptStored();
+    if (adopted) return Promise.resolve(adopted);
+    var s = state.session;
+    if (!s || !s.refresh_token) return Promise.reject(new Error("no_session"));
+
+    state.refreshing = (function () {
+      var attempt = 0;
+      function go() {
+        attempt++;
+        var cur = state.session || s;
+        var lock = readLock();
+        var busyOther = !!(lock && lock.id !== state.lockId && (Date.now() - (lock.ts || 0)) < 7000);
+        return (busyOther ? delay(1300) : Promise.resolve()).then(function () {
+          var other = adoptStored();
+          if (other) return other;
+          takeLock();
+          return attemptRefresh(cur).then(function (next) { dropLock(); return next; }, function (err) {
+            dropLock();
+            var other2 = adoptStored();          /* تاب تاني جدّد في نفس اللحظة */
+            if (other2) return other2;
+            if (isDeadSession(err)) {
+              /* ممكن التوكن اتستخدم قبل لحظة في تاب تاني: محاولة تانية واحدة */
+              if (attempt < 2) return delay(450).then(go);
+              throw err;
+            }
+            /* مشكلة نت أو سيرفر: نجرّب تاني بسرعة (جوه الـ10 ثواني) */
+            if (attempt < 4) return delay([900, 1800, 3000][attempt - 1] || 3000).then(go);
+            throw err;
+          });
+        });
+      }
+      return go().then(function (next) {
+        state.refreshing = null;
+        state.needsRelogin = false;
+        state.deadSince = 0;
+        state.retryDelay = 0;
+        state.lastError = "";
+        state.ready = true;
+        paintBadge("ok");
+        return next;
+      }, function (err) {
+        state.refreshing = null;
+        if (isDeadSession(err)) markNeedsRelogin(err);
+        else { state.lastError = authErrorText(err); paintBadge("bad"); }
+        throw err;
+      });
+    })();
+    return state.refreshing;
+  }
+
   function ensureToken() {
     var s = state.session;
     if (!s) return Promise.reject(new Error("no_session"));
+    if (state.needsRelogin) { var e = new Error("needs_relogin"); e.code = "needs_relogin"; return Promise.reject(e); }
     if (s.expires_at && s.expires_at > Date.now() + 30000) return Promise.resolve(s);
     return refreshSession();
   }
@@ -251,6 +345,7 @@
   function pushNow(opts) {
     opts = opts || {};
     if (!state.session) return Promise.resolve(false);
+    if (state.needsRelogin) return Promise.resolve(false);   /* الجلسة ميتة: منحاولش نرفع كل 4 ثواني */
     if (state.syncing) return Promise.resolve(false);
     if (!state.ready && !opts.force) return Promise.resolve(false);
     var data = snapshot();
@@ -282,7 +377,7 @@
       return true;
     }).catch(function (err) {
       state.syncing = false;
-      state.lastError = err && err.message ? err.message : "خطأ";
+      state.lastError = authErrorText(err);
       paintBadge("bad");
       handleAuthError(err);
       return false;
@@ -296,19 +391,94 @@
 
   function tick() {
     if (!state.session || !state.ready || state.paused || state.busy || state.syncing) return;
+    if (state.needsRelogin) return;
     if (sigOf(snapshot()) === state.pushedSig) return;
     paintBadge("pending");
     schedulePush();
   }
 
-  function handleAuthError(err) {
+  function isAuthError(err) {
     var code = (err && err.code) || "";
-    if (code === "PGRST301" || (err && err.status === 401)) {
-      /* التوكن انتهى أو الجلسة اتلغت */
-      if (state.session && state.session.refresh_token) {
-        refreshSession().then(function () { state.ready = true; }).catch(function () { clearSession(); paintBadge("guest"); });
-      }
-    }
+    return code === "PGRST301" || (err && err.status === 401);
+  }
+
+  /* خطأ معناه إن الجلسة نفسها انتهت (مش مشكلة نت) */
+  function isDeadSession(err) {
+    var code = String((err && (err.code || (err.payload && (err.payload.error_code || err.payload.error)))) || "");
+    var msg = String((err && err.message) || "");
+    var all = code + " " + msg;
+    return /invalid_grant|refresh_token_not_found|refresh_token_already_used|session_not_found|Invalid Refresh Token|Invalid JWT|refresh token/i.test(all) &&
+      !/Failed to fetch|NetworkError|Load failed|network error|timeout/i.test(msg);
+  }
+
+  /* الجلسة ميتة نهائيًا: منمسحش حاجة، ومنطلبش من اللاعب يعمل logout.
+     بنفضل نحاول في الخلفية بهدوء (ممكن تاب/جهاز تاني يجدّد)،
+     وبنعرض زرار "دخول تاني" واحد في شاشة الحساب. */
+  function markNeedsRelogin(err) {
+    if (!state.session) return;
+    state.needsRelogin = true;
+    if (!state.deadSince) state.deadSince = Date.now();
+    state.lastError = authErrorText(err);
+    paintBadge("warn");
+    scheduleRecovery();
+  }
+
+  function scheduleRecovery() {
+    if (state.retryTimer || !state.session) return;
+    state.retryDelay = state.retryDelay ? Math.min(state.retryDelay * 2, 300000) : 60000;
+    state.retryTimer = setTimeout(function () {
+      state.retryTimer = null;
+      if (!state.session || !state.needsRelogin) return;
+      refreshSession().then(function () { ggAccountScreen(); }, function () { });
+    }, state.retryDelay);
+  }
+
+  function handleAuthError(err) {
+    if (!state.session || !state.session.refresh_token) return;
+    if (!isAuthError(err) && !isDeadSession(err)) return;
+    refreshSession().then(function () { state.ready = true; paintBadge("ok"); }, function () { });
+  }
+
+
+  function ownerMarker(data) {
+    var raw = data && data["gg_owner_edit_v1"];
+    if (typeof raw !== "string") return null;
+    try {
+      var m = JSON.parse(raw);
+      return m && typeof m.ts === "number" ? m : null;
+    } catch (e) { return null; }
+  }
+
+  /* لو المالك زوّد كوينز من اللوحة، بندمج الزيادة على تقدم اللاعب بدل حوار التعارض */
+  function applyOwnerGrant(cloudData, localData) {
+    var cloud = ownerMarker(cloudData);
+    if (!cloud) return false;
+    var local = ownerMarker(localData);
+    if (local && local.ts >= cloud.ts) return false;      /* الشحن ده اتطبق قبل كده */
+    var progress = null;
+    try { progress = JSON.parse(localData["gg_guest_progress_v1"] || "null"); } catch (e) { progress = null; }
+    if (!progress || typeof progress !== "object") return false;
+    var coins = Number(progress.coins);
+    if (!isFinite(coins)) coins = 0;
+    var next = typeof cloud.set === "number" ? cloud.set : coins + (Number(cloud.delta) || 0);
+    if (!(next >= 0)) next = coins;
+    progress.coins = Math.min(Math.round(next), Number.MAX_SAFE_INTEGER);
+    var merged = {};
+    Object.keys(localData).forEach(function (k) { merged[k] = localData[k]; });
+    merged["gg_guest_progress_v1"] = JSON.stringify(progress);
+    merged["gg_owner_edit_v1"] = cloudData["gg_owner_edit_v1"];
+    applyData(merged);
+    var meta = getMeta();
+    meta.pushedSig = "";
+    saveMeta(meta);
+    state.pushedSig = "";
+    state.ready = true;
+    state.lastError = "";
+    paintBadge("ok");
+    safeToast("تم تحديث رصيدك: " + progress.coins);
+    pushNow({ force: true });
+    setTimeout(function () { location.reload(); }, 1400);
+    return true;
   }
 
   /* ---------- المزامنة الكاملة (وقت الفتح أو بزرار) ---------- */
@@ -344,6 +514,8 @@
       }
       if (progressEmpty(localData)) { adoptCloud(row, cloudData); return; }
       if (progressEmpty(cloudData)) { return pushNow({ force: true }); }
+      /* المالك شحن كوينز من لوحة التحكم: ندمج الشحن بدل ما نسأل اللاعب */
+      if (cloudChanged && applyOwnerGrant(cloudData, localData)) { return; }
       /* الجهاز ده لسه ماشافش الحساب ده قبل كده: تقدمين مختلفين = اسأل */
       if (!seen) { askConflict(row, cloudData); return; }
       if (cloudChanged && localChanged) { askConflict(row, cloudData); return; }
@@ -351,7 +523,7 @@
       return pushNow({ force: true });
     }).catch(function (err) {
       state.busy = false;
-      state.lastError = (err && err.message) || "خطأ";
+      state.lastError = authErrorText(err);
       paintBadge("bad");
       handleAuthError(err);
       if (reason === "manual") throw err;
@@ -486,11 +658,16 @@
         '<button class="btn w mt" id="ggc-login">تسجيل الدخول</button>' +
         '<button class="btn g w mt" id="ggc-signup">إنشاء حساب جديد</button>' +
         '<div class="ggc-note">الاسم بحروف إنجليزي أو أرقام أو _ ، من 3 لـ 20 حرف، وبيتحوّل لحروف صغيرة. الباسورد 6 حروف على الأقل. متكتبش باسورد بتاع حساب مهم عندك.</div>';
+      var lastUser = "";
+      try { lastUser = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { }
+      var userField = document.getElementById("ggc-user");
+      if (userField && lastUser) userField.value = lastUser;
       bindGuestScreen();
       return;
     }
     var meta = getMeta();
-    var statusText = state.syncing || state.busy ? "بيزامن..." :
+    var statusText = state.needsRelogin ? "الجلسة محتاجة دخول تاني" :
+      state.syncing || state.busy ? "بيزامن..." :
       state.lastError ? "مشكلة في المزامنة" :
         (state.pushedSig && sigOf(snapshot()) !== state.pushedSig ? "بيترفع..." : "متزامن");
     host.innerHTML = '' +
@@ -505,10 +682,163 @@
       '<div class="row"><span class="n">الحالة</span><span class="v">' + esc(statusText) + "</span></div>" +
       "</div>" +
       '<div class="ggc-err" id="ggc-err" hidden></div>' +
+      (state.needsRelogin ? '<div class="ggc-note">الجلسة بقت قديمة والسحابة مش بتقبلها. اكتب الباسورد مرة واحدة بس في "دخول تاني" وهترجع المزامنة زي الأول. تقدمك على الجهاز مش هيضيع.</div>' +
+        '<button class="btn w mt" id="ggc-relogin">دخول تاني</button>' : "") +
       '<button class="btn w mt" id="ggc-sync">مزامنة الآن</button>' +
       '<button class="btn g w mt" id="ggc-passwd">تغيير الباسورد</button>' +
       '<button class="btn g w mt" id="ggc-logout">تسجيل خروج</button>';
     bindUserScreen();
+  }
+
+  /* دخول تاني من غير ما نمسح أي حاجة: الباسورد بس */
+  function reloginDialog() {
+    var user = (state.session && state.session.username) || "";
+    if (!user) { try { user = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { } }
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-dialog", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      "<h2>دخول تاني</h2>" +
+      '<p>الجلسة القديمة بقت مش مقبولة من السحابة. اكتب الباسورد بس، وتقدمك على الجهاز هيتزامن زي ما هو.</p>' +
+      '<div class="ggc-field"><label for="ggc-rl-user">اسم المستخدم</label><input class="ggc-input" id="ggc-rl-user" dir="ltr" maxlength="20" value="' + esc(user) + '" readonly></div>' +
+      '<div class="ggc-field"><label for="ggc-rl-pass">الباسورد</label><input class="ggc-input" id="ggc-rl-pass" type="password" dir="ltr" autocomplete="current-password" maxlength="64"></div>' +
+      '<div class="ggc-err" id="ggc-rl-err" hidden></div>' +
+      '<div class="pick-actions"><button type="button" class="btn w" id="ggc-rl-go">دخول</button>' +
+      '<button type="button" class="btn g" id="ggc-rl-cancel">إلغاء</button></div></div>';
+    document.body.appendChild(overlay);
+    var err = overlay.querySelector("#ggc-rl-err");
+    overlay.querySelector("#ggc-rl-cancel").onclick = function () { overlay.remove(); };
+    overlay.querySelector("#ggc-rl-go").onclick = function () {
+      var pass = (overlay.querySelector("#ggc-rl-pass").value || "");
+      if (pass.length < 6) { err.hidden = false; err.textContent = "الباسورد لازم 6 حروف على الأقل"; return; }
+      err.hidden = true;
+      signIn(user, pass).then(function (next) {
+        saveSession(next);
+        state.session = next;
+        state.needsRelogin = false;
+        state.deadSince = 0;
+        state.retryDelay = 0;
+        if (state.retryTimer) { clearTimeout(state.retryTimer); state.retryTimer = null; }
+        try { localStorage.setItem(LAST_USER_KEY, next.username || user); } catch (e) { }
+        overlay.remove();
+        paintBadge("syncing");
+        syncFromCloud("manual").then(function () { ggAccountScreen(); }, function () { ggAccountScreen(); });
+      }, function (e2) { err.hidden = false; err.textContent = authErrorText(e2); });
+    };
+    var field = overlay.querySelector("#ggc-rl-pass");
+    if (field) field.focus();
+  }
+
+  /* ---------- بوب تسجيل الدخول أول ما اللعبة تفتح ---------- */
+  /* الترتيب المطلوب: اللعبة تحمّل التحديث/الداتا الأول، وبعدها يظهر البوب.
+     فبنستنى لحد ما الرئيسية تكون جاهزة ومفيش نافذة تحميل أو ترحيب شغالة. */
+  var POPUP_KEY = "ggcloud_popup_v1";   /* sessionStorage: مرة واحدة كل فتحة */
+
+  function popupSeen() {
+    try { return sessionStorage.getItem(POPUP_KEY) === "1"; } catch (e) { return true; }
+  }
+  function markPopupSeen() {
+    try { sessionStorage.setItem(POPUP_KEY, "1"); } catch (e) { }
+  }
+
+  function busyOverlay() {
+    return !!(document.querySelector("[data-asset-progress]") ||
+      document.querySelector("[data-asset-prompt]") ||
+      document.querySelector("[data-welcome-guide]") ||
+      document.querySelector("[data-ggc-login]"));
+  }
+
+  function maybeLoginPopup() {
+    if (state.session || popupSeen()) return;
+    var started = Date.now();
+    var timer = setInterval(function () {
+      if (state.session) { clearInterval(timer); return; }
+      var app = appEl();
+      if (!app || !app.childElementCount) return;            /* الشاشة لسه بتتبني */
+      if (!document.querySelector(".start-screen")) return;   /* الرئيسية لسه */
+      if (busyOverlay()) return;                              /* التحديث/الداتا أو نافذة تانية */
+      if (Date.now() - started < 1000) return;
+      clearInterval(timer);
+      showLoginPopup();
+    }, 300);
+    setTimeout(function () { clearInterval(timer); }, 120000);
+  }
+
+  function showLoginPopup() {
+    if (state.session || document.querySelector("[data-ggc-login]")) return;
+    var lastUser = "";
+    try { lastUser = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { }
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-login", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      '<span class="welcome-kicker">GG FOOTBALL</span>' +
+      "<h2>سجّل دخولك</h2>" +
+      '<p class="note">سجّل عشان تقدمك يتحفظ على السحابة وتلعب مع أصحابك. مش دلوقتي؟ كمّل كضيف وهتلاقي تقدمك زي ما هو.</p>' +
+      '<div class="ggc-field"><label for="ggc-lp-user">اسم المستخدم</label>' +
+      '<input class="ggc-input" id="ggc-lp-user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="tarik10" value="' + esc(lastUser) + '"></div>' +
+      '<div class="ggc-field"><label for="ggc-lp-pass">الباسورد</label>' +
+      '<input class="ggc-input" id="ggc-lp-pass" type="password" dir="ltr" autocomplete="current-password" maxlength="64" placeholder="••••••"></div>' +
+      '<div class="ggc-err" id="ggc-lp-err" hidden></div>' +
+      '<div class="pick-actions">' +
+      '<button type="button" class="btn w" id="ggc-lp-login">تسجيل الدخول</button>' +
+      '<button type="button" class="btn g" id="ggc-lp-signup">حساب جديد</button>' +
+      '<button type="button" class="btn g" id="ggc-lp-guest">كمّل كضيف</button>' +
+      "</div></div>";
+    document.body.appendChild(overlay);
+
+    var errBox = overlay.querySelector("#ggc-lp-err");
+    var loginBtn = overlay.querySelector("#ggc-lp-login");
+    var signupBtn = overlay.querySelector("#ggc-lp-signup");
+
+    function showPopupError(msg) {
+      if (!errBox) return;
+      errBox.hidden = false;
+      errBox.textContent = msg;
+    }
+    function values() {
+      var u = normalizeUsername((overlay.querySelector("#ggc-lp-user") || {}).value);
+      var pass = (overlay.querySelector("#ggc-lp-pass") || {}).value || "";
+      if (!/^[a-z0-9_]{3,20}$/.test(u)) { showPopupError("اسم المستخدم لازم يكون من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _"); return null; }
+      if (pass.length < 6) { showPopupError("الباسورد لازم 6 حروف على الأقل"); return null; }
+      return { user: u, pass: pass };
+    }
+    function busy(on) {
+      [loginBtn, signupBtn].forEach(function (b) { if (b) b.disabled = !!on; });
+      if (loginBtn) loginBtn.textContent = on ? "لحظة..." : "تسجيل الدخول";
+      if (signupBtn) signupBtn.textContent = on ? "لحظة..." : "حساب جديد";
+    }
+    function run(isNew) {
+      if (errBox) errBox.hidden = true;
+      var form = values();
+      if (!form) return;
+      busy(true);
+      var call = isNew ? signUp(form.user, form.pass) : signIn(form.user, form.pass);
+      call.then(function (session) {
+        busy(false);
+        markPopupSeen();
+        overlay.remove();
+        saveSession(session);
+        try { localStorage.setItem(LAST_USER_KEY, session.username || ""); } catch (e) { }
+        state.needsRelogin = false;
+        state.deadSince = 0;
+        state.retryDelay = 0;
+        if (state.retryTimer) { clearTimeout(state.retryTimer); state.retryTimer = null; }
+        paintBadge("syncing");
+        safeToast(isNew ? "أهلاً بيك يا @" + session.username : "أهلاً بيك تاني يا @" + session.username);
+        syncFromCloud("manual").then(function () { }, function () { });
+      }).catch(function (err) {
+        busy(false);
+        showPopupError(authErrorText(err));
+      });
+    }
+
+    if (loginBtn) loginBtn.onclick = function () { run(false); };
+    if (signupBtn) signupBtn.onclick = function () { run(true); };
+    var guestBtn = overlay.querySelector("#ggc-lp-guest");
+    if (guestBtn) guestBtn.onclick = function () { markPopupSeen(); overlay.remove(); };
+    var passField = overlay.querySelector("#ggc-lp-pass");
+    if (passField) passField.addEventListener("keydown", function (e) { if (e.key === "Enter") run(false); });
   }
 
   function showError(msg) {
@@ -531,6 +861,14 @@
     if (/signup_disabled/i.test(all)) return "التسجيل مقفول في إعدادات المشروع.";
     if (/Failed to fetch|NetworkError|Load failed|network error/i.test(msg)) return "مفيش اتصال بالإنترنت. جرّب تاني لما الشبكة ترجع.";
     if (code === "no_session") return "الحساب اتعمل بس مفيش جلسة. اتأكد إن تأكيد الإيميل مقفول في إعدادات سوبابيز.";
+    if (code === "needs_relogin") return "الجلسة محتاجة دخول تاني. اضغط \"دخول تاني\" واكتب الباسورد، وتقدمك مش هيضيع.";
+    if (/invalid_grant|refresh_token|refresh token|Invalid JWT|Session from session_id claim|session_not_found/i.test(all) ||
+      (/validation_failed/i.test(all) && /token/i.test(all))) {
+      return "الجلسة محتاجة تتجدّد. بنحاول لوحدنا، ولو مافيش فايدة اضغط \"دخول تاني\" واكتب الباسورد. تقدمك على الجهاز زي ما هو.";
+    }
+    if (/Failed to fetch|NetworkError|Load failed|network error/i.test(msg)) return "مفيش اتصال بالإنترنت. جرّب تاني لما الشبكة ترجع.";
+    /* ممنوع نعرض رسالة سوبابيز الإنجليزي على اللاعب */
+    if (code || (err && err.status)) return "حصلت مشكلة في الاتصال بالسحابة. جرّب تاني بعد شوية.";
     return msg || "حصل خطأ، جرّب تاني.";
   }
 
@@ -552,6 +890,8 @@
 
   function afterAuth(session, isNew) {
     saveSession(session);
+    markPopupSeen();
+    try { localStorage.setItem(LAST_USER_KEY, session.username || ""); } catch (e) { }
     paintBadge("ok");
     state.ready = false;
     syncFromCloud("manual").then(function () {
@@ -612,6 +952,9 @@
         showError(authErrorText(err));
       });
     };
+
+    var reloginBtn = document.getElementById("ggc-relogin");
+    if (reloginBtn) reloginBtn.onclick = reloginDialog;
 
     var passBtn = document.getElementById("ggc-passwd");
     if (passBtn) passBtn.onclick = function () {
@@ -712,7 +1055,24 @@
   /* ---------- متابعة التغييرات ---------- */
   function startPolling() {
     if (state.timer) return;
-    state.timer = setInterval(tick, POLL_MS);
+    state.timer = setInterval(function () {
+      /* نجدّد الجلسة قبل ما تنتهي بدقيقتين، مش وقت الرفع بالظبط */
+      if (state.session && state.session.expires_at && state.session.expires_at - Date.now() < 120000) {
+        refreshSession().catch(function () { });
+      }
+      tick();
+    }, POLL_MS);
+    window.addEventListener("storage", function (event) {
+      if (!event || event.key !== SESSION_KEY) return;
+      var stored = readSession();
+      if (stored) {
+        state.session = stored; state.ready = true;
+        state.needsRelogin = false; state.deadSince = 0; state.retryDelay = 0;
+        if (state.retryTimer) { clearTimeout(state.retryTimer); state.retryTimer = null; }
+        paintBadge("ok");
+      }
+      else if (state.session) { state.session = null; state.ready = false; paintBadge("guest"); }
+    });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { if (state.session && state.ready) pushNow(); }
       else tick();
@@ -750,15 +1110,17 @@
     state.session = readSession();
     if (state.session) saveSession(state.session);
     state.pushedSig = getMeta().pushedSig || "";
-    if (!state.session) { paintBadge("guest"); startPolling(); return; }
+    if (!state.session) { paintBadge("guest"); startPolling(); maybeLoginPopup(); return; }
     var meta = getMeta();
     if (meta.pendingReset && Date.now() - meta.pendingReset < 20 * 60 * 1000) {
       paintBadge("ok");
       setTimeout(askReset, 900);
       startPolling();
+      maybeLoginPopup();
       return;
     }
     syncFromCloud("boot").then(startPolling, function () { startPolling(); });
+    maybeLoginPopup();
   }
 
   window.ggCloud = {
@@ -766,7 +1128,7 @@
     sync: function () { return syncFromCloud("manual"); },
     signOut: function () { clearSession(); paintBadge("guest"); },
     session: function () { return state.session; },
-    status: function () { return { ready: state.ready, syncing: state.syncing, error: state.lastError, lastSyncAt: state.lastSyncAt }; }
+    status: function () { return { ready: state.ready, syncing: state.syncing, needsRelogin: state.needsRelogin, error: state.lastError, lastSyncAt: state.lastSyncAt }; }
   };
 
   if (document.readyState === "loading") {
@@ -775,3 +1137,4 @@
     boot();
   }
 })();
+

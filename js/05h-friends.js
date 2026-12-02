@@ -1,0 +1,839 @@
+/* ================= GG FRIENDS · js/05h-friends.js ================= */
+/* الأصدقاء: إضافة باسم المستخدم، تشوف فريقه، تتحداه في ماتش، شات،
+   ونقطة خضرا/رمادي جنب الاسم (أونلاين/أوفلاين).
+   كل اللي بيتخزن بره اللعبة: اسمك وفريقك وآخر ظهور + الرسايل.
+   الكوينز والكروت مش بتطلع من حسابك لأي حد. */
+(function () {
+  "use strict";
+
+  /* نفس مشروع اللعبة (المفتاح العام، مش سر) */
+  var CFG = {
+    url: "https://mprpjjfqmhfxrpgrsqai.supabase.co",
+    key: "sb_publishable_5p3wbH0gcfU8qXVwETOlDw_AHzqhegH"
+  };
+
+  var READ_KEY = "gg_friends_read_v1";   /* آخر رسالة مقروءة لكل صاحب */
+  var POLL_MS = 3000;                    /* كل قد إيه بنسأل على رسايل جديدة */
+  var HEARTBEAT_MS = 45000;              /* كل قد إيه بنقول "أنا أونلاين" */
+  var ONLINE_MS = 150000;                /* لو آخر ظهور أقدم من كده = أوفلاين */
+  var INVITE_MS = 180000;                /* الدعوة بتنتهي بعد 3 دقايق */
+  var STYLE_ID = "ggf-style";
+
+  var state = {
+    friends: [],
+    requests: [],
+    unread: {},
+    error: "",
+    info: "",
+    busy: false,
+    chat: null,          /* صاحب الشات المفتوح */
+    chatFrom: "",        /* الشات اتفتح منين */
+    team: null,          /* صاحب شاشة الفريق */
+    chatTimer: null,
+    messages: [],
+    lastId: 0,
+    heartbeat: null
+  };
+
+  /* ---------- أدوات ---------- */
+  function appEl() { return document.getElementById("app"); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toastSafe(msg) { try { if (typeof toast === "function") toast(msg); } catch (e) { } }
+  function session() {
+    try { return window.ggCloud && typeof window.ggCloud.session === "function" ? window.ggCloud.session() : null; }
+    catch (e) { return null; }
+  }
+  function myId() { var s = session(); return s ? s.user_id : ""; }
+  function readMarks() {
+    try { var v = JSON.parse(localStorage.getItem(READ_KEY) || "{}"); return v && typeof v === "object" ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function setMark(friendId, id) {
+    try {
+      var m = readMarks();
+      m[friendId] = id;
+      localStorage.setItem(READ_KEY, JSON.stringify(m));
+    } catch (e) { }
+  }
+  function onlineOf(seen) {
+    if (!seen) return false;
+    var t = new Date(seen).getTime();
+    return Number.isFinite(t) && (Date.now() - t) < ONLINE_MS;
+  }
+  function agoText(seen) {
+    if (!seen) return "لسه مظهرش";
+    var d = Date.now() - new Date(seen).getTime();
+    if (!Number.isFinite(d)) return "—";
+    if (d < 60000) return "دلوقتي";
+    var m = Math.floor(d / 60000);
+    if (m < 60) return "من " + m + " دقيقة";
+    var h = Math.floor(m / 60);
+    if (h < 24) return "من " + h + " ساعة";
+    return "من " + Math.floor(h / 24) + " يوم";
+  }
+
+  /* ---------- الشبكة ---------- */
+  function api(path, opts, retried) {
+    var s = session();
+    if (!s || !s.access_token) return Promise.reject(new Error("no_session"));
+    opts = opts || {};
+    var headers = {
+      apikey: CFG.key,
+      Authorization: "Bearer " + s.access_token,
+      Accept: "application/json"
+    };
+    if (opts.headers) {
+      for (var k in opts.headers) if (Object.prototype.hasOwnProperty.call(opts.headers, k)) headers[k] = opts.headers[k];
+    }
+    if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+    return fetch(CFG.url + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      cache: "no-store",
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var json = null;
+        try { json = text ? JSON.parse(text) : null; } catch (e) { json = null; }
+        if (!res.ok) {
+          var m = (json && (json.message || json.hint || json.error_description || json.error)) || ("HTTP " + res.status);
+          var err = new Error(m);
+          err.status = res.status;
+          err.payload = json;
+          throw err;
+        }
+        return json;
+      });
+    }).catch(function (err) {
+      var auth = err && (err.status === 401 || err.status === 403);
+      if (!retried && auth && window.ggCloud && typeof window.ggCloud.sync === "function") {
+        return window.ggCloud.sync().then(function () { return api(path, opts, true); });
+      }
+      throw err;
+    });
+  }
+
+  function errorText(err) {
+    var s = String((err && err.message) || "");
+    if (err && err.message === "no_session") return "لازم تسجّل دخول الأول من زرار الحساب.";
+    if (/relation .* does not exist|Could not find the function|schema cache/i.test(s)) return "قاعدة بيانات الأصدقاء لسه مش متظبطة. لازم تشغّل ملف gg-friends.sql في سوبابيس.";
+    if (/permission denied|JWT|Invalid API key/i.test(s)) return "مشكلة صلاحيات. اتأكد إنك مسجّل دخول.";
+    if (/Failed to fetch|NetworkError|Load failed/i.test(s)) return "مفيش نت. جرّب تاني.";
+    return s || "حصل خطأ";
+  }
+
+  /* ---------- فريق اللاعب (اللي بيشوفه صاحبه) ---------- */
+  function teamSnapshot() {
+    var p = (typeof guestProgress !== "undefined" && guestProgress) ? guestProgress : null;
+    var club = p && p.club ? p.club : null;
+    var last = p && p.lastTeam ? p.lastTeam : null;
+    var names = [];
+    if (club && Array.isArray(club.starters)) names = club.starters.slice(0, 11);
+    if (!names.length && last && Array.isArray(last.names)) names = last.names.slice();
+    var formation = (club && club.formation) || (last && last.formation) || "";
+    var coach = (club && club.coach) || (last && last.coach) || "";
+    var rating = 0;
+    try {
+      if (names.length && typeof findPlayer === "function") {
+        var players = names.map(function (n) { return findPlayer(n); }).filter(Boolean);
+        if (players.length) {
+          var base = Math.round(players.reduce(function (sum, pl) { return sum + pl.r; }, 0) / players.length);
+          rating = (coach && typeof coachAdjustedPower === "function") ? coachAdjustedPower(base, coach) : base;
+        }
+      }
+    } catch (e) { }
+    var identity = null;
+    try { identity = window.GGTeamIdentity && window.GGTeamIdentity.load ? window.GGTeamIdentity.load() : null; } catch (e) { }
+    var team = {
+      name: (identity && identity.name) || "",
+      identity: identity || null,
+      rating: rating,
+      formation: formation,
+      coach: coach,
+      xi: normStarters(names)
+    };
+    try { if (JSON.stringify(team).length > 1800) delete team.identity; } catch (e) { }
+    return team;
+  }
+
+  /* ---------- الحضور ---------- */
+  function heartbeat() {
+    var s = session();
+    if (!s) return Promise.resolve();
+    return api("/rest/v1/gg_public", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: [{ user_id: s.user_id, username: s.username || "", team: teamSnapshot(), seen_at: new Date().toISOString() }]
+    }).catch(function () { });
+  }
+
+  /* ---------- قراءة ---------- */
+  function loadFriends() {
+    return Promise.all([
+      api("/rest/v1/rpc/gg_my_friends", { method: "POST", body: {} }),
+      api("/rest/v1/rpc/gg_pending_requests", { method: "POST", body: {} })
+    ]).then(function (res) {
+      state.friends = Array.isArray(res[0]) ? res[0] : [];
+      state.requests = Array.isArray(res[1]) ? res[1] : [];
+      state.error = "";
+    }).catch(function (err) {
+      state.error = errorText(err);
+    });
+  }
+
+  function loadUnread() {
+    var me = myId();
+    if (!me) return Promise.resolve();
+    return api("/rest/v1/gg_messages?select=id,from_id&to_id=eq." + encodeURIComponent(me) + "&order=id.desc&limit=300")
+      .then(function (rows) {
+        var marks = readMarks();
+        var counts = {};
+        (rows || []).forEach(function (r) {
+          if (Number(r.id) > Number(marks[r.from_id] || 0)) counts[r.from_id] = (counts[r.from_id] || 0) + 1;
+        });
+        state.unread = counts;
+        paintBadge();
+      }).catch(function () { });
+  }
+
+  function loadMessages(friend) {
+    var me = myId();
+    var q = "/rest/v1/gg_messages?select=id,from_id,to_id,kind,body,created_at" +
+      "&or=(and(from_id.eq." + encodeURIComponent(me) + ",to_id.eq." + encodeURIComponent(friend.user_id) + ")," +
+      "and(from_id.eq." + encodeURIComponent(friend.user_id) + ",to_id.eq." + encodeURIComponent(me) + "))" +
+      "&order=id.asc&limit=200";
+    return api(q).then(function (rows) { return Array.isArray(rows) ? rows : []; });
+  }
+
+  /* ---------- أفعال ---------- */
+  function addFriend(name) {
+    var v = String(name || "").trim();
+    if (v.length < 3) { state.info = ""; state.error = "اكتب اسم المستخدم (3 حروف على الأقل)."; renderFriends(); return; }
+    state.busy = true; state.error = ""; state.info = "بندوّر على الاسم...";
+    renderFriends();
+    api("/rest/v1/rpc/gg_add_friend", { method: "POST", body: { p_username: v } })
+      .then(function (res) {
+        state.busy = false;
+        var code = String(res || "").replace(/^"|"$/g, "");
+        var msg = {
+          sent: "تم إرسال طلب صداقة لـ " + v + ".",
+          accepted: "تمام، " + v + " كان باعتلك طلب، بقيتم أصحاب.",
+          already: v + " صاحبك أصلًا.",
+          self: "ده اسمك انت.",
+          not_found: "مفيش لاعب بالاسم ده.",
+          bad_name: "الاسم قصير أوي.",
+          no_auth: "لازم تسجّل دخول الأول."
+        }[code] || ("نتيجة غير معروفة: " + code);
+        if (code === "sent" || code === "accepted") { state.info = msg; state.error = ""; }
+        else { state.error = msg; state.info = ""; }
+        return loadFriends();
+      })
+      .then(function () { renderFriends(); })
+      .catch(function (err) { state.busy = false; state.error = errorText(err); state.info = ""; renderFriends(); });
+  }
+
+  function acceptRequest(id) {
+    state.busy = true; renderFriends();
+    api("/rest/v1/rpc/gg_accept_friend", { method: "POST", body: { p_id: id } })
+      .then(function () { return loadFriends(); })
+      .then(function () { state.busy = false; state.info = "بقيتم أصحاب."; renderFriends(); })
+      .catch(function (err) { state.busy = false; state.error = errorText(err); renderFriends(); });
+  }
+
+  function declineRequest(id) {
+    state.busy = true; renderFriends();
+    api("/rest/v1/rpc/gg_decline_friend", { method: "POST", body: { p_id: id } })
+      .then(function () { return loadFriends(); })
+      .then(function () { state.busy = false; renderFriends(); })
+      .catch(function (err) { state.busy = false; state.error = errorText(err); renderFriends(); });
+  }
+
+  function removeFriend(friend) {
+    if (!confirm("تشيل " + friend.username + " من أصحابك؟")) return;
+    closeSheet();
+    state.busy = true; renderFriends();
+    api("/rest/v1/rpc/gg_remove_friend", { method: "POST", body: { p_user: friend.user_id } })
+      .then(function () { return loadFriends(); })
+      .then(function () { state.busy = false; state.info = "اتشال من أصحابك."; renderFriends(); })
+      .catch(function (err) { state.busy = false; state.error = errorText(err); renderFriends(); });
+  }
+
+  function sendMessage(friend, kind, body) {
+    var me = myId();
+    return api("/rest/v1/gg_messages", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: [{ from_id: me, to_id: friend.user_id, kind: kind, body: body }]
+    });
+  }
+
+  function randomCode() {
+    var alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+    var out = "";
+    for (var i = 0; i < 6; i++) out += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+    return out;
+  }
+
+  function challenge(friend, gameType) {
+    closeSheet();
+    var code = (typeof newRoomCode === "function") ? newRoomCode() : randomCode();
+    var payload = JSON.stringify({ code: code, game: gameType, ts: Date.now() });
+    state.busy = true;
+    sendMessage(friend, "invite", payload).then(function () {
+      state.busy = false;
+      stopChatPolling();
+      if (typeof hostRoom === "function") {
+        hostRoom(code, false, gameType);
+      } else {
+        toastSafe("مش قادر أفتح الغرفة");
+      }
+    }).catch(function (err) {
+      state.busy = false;
+      state.error = errorText(err);
+      renderFriends();
+    });
+  }
+
+  function joinInvite(friend, raw) {
+    var data = null;
+    try { data = JSON.parse(raw); } catch (e) { data = null; }
+    if (!data || !data.code) { toastSafe("الدعوة مش صالحة"); return; }
+    stopChatPolling();
+    if (typeof joinRoom === "function") joinRoom(data.code, data.game || "draft");
+    else toastSafe("مش قادر أدخل الغرفة");
+  }
+
+  /* ---------- ستايل ---------- */
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = [
+      ".ggf-wrap{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(16px + var(--sab,0px))}",
+      ".ggf-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}",
+      ".ggf-add{display:flex;gap:8px}",
+      ".ggf-input{flex:1;min-width:0;padding:12px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--card2,#143322);color:var(--tx);font:inherit;font-size:14px;font-weight:700}",
+      ".ggf-input:focus{outline:none;border-color:var(--ac)}",
+      ".ggf-btn{border:0;border-radius:13px;padding:11px 15px;font:800 13.5px Cairo,sans-serif;background:var(--ac);color:#04150d;cursor:pointer;min-height:44px}",
+      ".ggf-btn:disabled{opacity:.45;cursor:not-allowed}",
+      ".ggf-btn.g{background:transparent;border:1.5px solid var(--line);color:var(--tx)}",
+      ".ggf-btn.sm{padding:8px 11px;font-size:12px;border-radius:11px;min-height:36px}",
+      ".ggf-btn.d{background:transparent;border:1.5px solid rgba(255,93,93,.45);color:#ffb3b3}",
+      ".ggf-msg{margin-top:10px;font-size:12.5px;font-weight:700;line-height:1.7}",
+      ".ggf-msg.err{color:#ffb3b3}",
+      ".ggf-msg.ok{color:#9bf7c6}",
+      ".ggf-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}",
+      ".ggf-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line)}",
+      ".ggf-row:last-child{border-bottom:0}",
+      ".ggf-row:active{background:var(--card2,#143322)}",
+      ".ggf-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--tx);text-align:right;font:inherit;cursor:pointer;padding:0}",
+      ".ggf-dot{width:10px;height:10px;border-radius:50%;background:#5d6f66;flex:0 0 auto;box-shadow:0 0 0 2px rgba(0,0,0,.28)}",
+      ".ggf-dot.on{background:var(--ac);box-shadow:0 0 9px rgba(46,224,138,.8)}",
+      ".ggf-nm{display:block;font-weight:800;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ggf-sub{display:block;color:var(--mu);font-size:11.5px;font-weight:700;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ggf-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}",
+      ".ggf-badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--ac);color:#04150d;font-size:11px;font-weight:900;line-height:20px;text-align:center;flex:0 0 auto}",
+      ".ggf-empty{padding:18px 14px;text-align:center;color:var(--mu);font-size:12.5px;font-weight:700;line-height:1.9}",
+      ".ggf-h{font-size:12px;font-weight:900;color:var(--mu);margin:2px 2px 6px}",
+      ".ggf-crest{width:34px;height:34px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05);display:grid;place-items:center}",
+      ".ggf-msgs{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:200px;max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}",
+      ".ggf-chat{min-height:calc(100vh - 120px)}",
+      ".ggf-chat .ggf-msgs{flex:1 1 auto;max-height:none;min-height:160px}",
+      ".ggf-b{max-width:80%;padding:9px 12px;border-radius:15px;font-size:13.5px;line-height:1.65;word-break:break-word}",
+      ".ggf-b.me{align-self:flex-end;background:rgba(46,224,138,.14);border:1px solid rgba(46,224,138,.34)}",
+      ".ggf-b.them{align-self:flex-start;background:var(--card2,#143322);border:1px solid var(--line)}",
+      ".ggf-b .t{display:block;margin-top:3px;color:var(--mu);font-size:10.5px;font-weight:700}",
+      ".ggf-invite{display:flex;flex-direction:column;gap:7px;align-items:flex-start}",
+      ".ggf-invite b{font-size:13px}",
+      ".ggf-send{display:flex;gap:8px}",
+      ".ggf-sheet{display:flex;flex-direction:column;gap:10px;text-align:right}",
+      ".ggf-sheet-h{display:flex;align-items:center;gap:10px}",
+      ".ggf-xi{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}",
+      ".ggf-chip{font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:9px;background:var(--card2,#143322);border:1px solid var(--line)}",
+      ".ggf-ro{pointer-events:none}",
+      "#ggf-team-del{color:#ffc2c2 !important}",
+      ".ggf-who{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:54%;font-size:11.5px;font-weight:800;color:#d6efe4;text-shadow:0 1px 6px rgba(0,0,0,.85);overflow:hidden;white-space:nowrap}",
+      ".ggf-who .ggf-dot{width:8px;height:8px;box-shadow:0 0 8px rgba(46,224,138,.85)}",
+      ".ggf-who-t{color:#9ec6b3;font-weight:700;overflow:hidden;text-overflow:ellipsis}"
+    ].join("\n");
+    var el = document.createElement("style");
+    el.id = STYLE_ID;
+    el.textContent = css;
+    (document.head || document.documentElement).appendChild(el);
+  }
+
+  /* ---------- زرار الأصدقاء في الرئيسية ---------- */
+  function paintBadge() {
+    var badge = document.querySelector("[data-ggf-badge]");
+    if (!badge) return;
+    var n = (state.requests ? state.requests.length : 0);
+    for (var k in state.unread) if (Object.prototype.hasOwnProperty.call(state.unread, k)) n += state.unread[k];
+    if (!n) { badge.hidden = true; badge.textContent = ""; return; }
+    badge.hidden = false;
+    badge.textContent = n > 9 ? "9+" : String(n);
+  }
+
+  function injectHomeButton() {
+    var host = document.querySelector("#app .start-head-icons");
+    if (!host) return;
+    if (!host.querySelector("[data-ggf-btn]")) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "start-icon-btn";
+      btn.setAttribute("data-ggf-btn", "");
+      btn.setAttribute("aria-label", "الأصدقاء");
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#7ef0b8"><circle cx="9" cy="8.6" r="3.2"/><path d="M3.6 19c.6-3.3 3-5.1 5.4-5.1s4.8 1.8 5.4 5.1"/><path d="M16.2 6.4a3 3 0 0 1 0 5.5"/><path d="M17.8 14.5c1.7.8 2.8 2.4 3.1 4.5"/></svg><span class="start-icon-badge" data-ggf-badge hidden></span>';
+      btn.addEventListener("click", screenFriends);
+      var profileBtn = host.querySelector("[data-ggc-btn]");
+      if (profileBtn) host.insertBefore(btn, profileBtn);
+      else host.appendChild(btn);
+    }
+    paintBadge();
+  }
+
+  /* ---------- شاشة الأصدقاء ---------- */
+  function screenFriends() {
+    stopChatPolling();
+    injectStyle();
+    if (typeof _origPush === "function") _origPush(screenFriends);
+    var app = appEl();
+    if (!app) return;
+    state.chat = null;
+    state.team = null;
+    state.chatFrom = "";
+    app.innerHTML = friendsHTML();
+    bindFriends();
+    if (session()) {
+      loadFriends().then(function () { renderFriends(); });
+      loadUnread();
+      heartbeat();
+    }
+  }
+
+  function renderFriends() {
+    var app = appEl();
+    if (!app || state.chat || state.team) return;
+    app.innerHTML = friendsHTML();
+    bindFriends();
+  }
+
+  function friendsHTML() {
+    var s = session();
+    if (!s) {
+      return '<main class="ggf-wrap">' +
+        '<header class="hdr"><div class="l"><span class="pos">الأصدقاء</span></div>' +
+        '<button class="btn g sm" id="ggf-back">رجوع</button></header>' +
+        '<div class="ggf-card"><div class="ggf-empty">الأصدقاء بيحتاجوا حساب.<br>سجّل دخول من زرار الحساب في الرئيسية وبعدها ارجع هنا.</div>' +
+        '<button class="ggf-btn" id="ggf-login" style="width:100%;margin-top:10px">تسجيل الدخول</button></div></main>';
+    }
+
+    var requests = state.requests || [];
+    var friends = state.friends || [];
+    var unread = state.unread || {};
+
+    var reqHTML = requests.length ? (
+      '<div class="ggf-h">طلبات صداقة (' + requests.length + ')</div>' +
+      '<div class="ggf-list">' + requests.map(function (r) {
+        return '<div class="ggf-row">' +
+          '<div class="ggf-dot"></div>' +
+          '<div class="ggf-col"><span class="ggf-nm" dir="ltr">@' + esc(r.username) + '</span>' +
+          '<span class="ggf-sub">عايز يبقى صاحبك</span></div>' +
+          '<button class="ggf-btn sm" data-accept="' + esc(r.id) + '">قبول</button>' +
+          '<button class="ggf-btn sm g" data-decline="' + esc(r.id) + '">رفض</button>' +
+          '</div>';
+      }).join("") + '</div>'
+    ) : "";
+
+    var listHTML = friends.length ? (
+      '<div class="ggf-h">أصحابك (' + friends.length + ')</div>' +
+      '<div class="ggf-list">' + friends.map(function (f) {
+        var team = f.team || {};
+        var on = onlineOf(f.seen_at);
+        var n = unread[f.user_id] || 0;
+        var sub = [team.name, team.formation, team.rating ? ("OVR " + team.rating) : ""].filter(Boolean).join(" · ") || "لسه مفتحش اللعبة بالنسخة الجديدة";
+        return '<div class="ggf-row">' +
+          '<button class="ggf-main" data-open="' + esc(f.user_id) + '">' +
+          '<span class="ggf-dot' + (on ? " on" : "") + '"></span>' +
+          '<span class="ggf-col"><span class="ggf-nm" dir="ltr">@' + esc(f.username) + '</span>' +
+          '<span class="ggf-sub">' + esc(sub) + '</span></span>' +
+          '</button>' +
+          (n ? '<span class="ggf-badge">' + (n > 9 ? "9+" : n) + '</span>' : "") +
+          '<button class="ggf-btn sm" data-chat="' + esc(f.user_id) + '">شات</button>' +
+          '</div>';
+      }).join("") + '</div>'
+    ) : '<div class="ggf-list"><div class="ggf-empty">لسه مفيش أصحاب.<br>اكتب اسم صاحبك فوق وابعتهوله طلب.</div></div>';
+
+    return '<main class="ggf-wrap">' +
+      '<header class="hdr"><div class="l"><span class="pos">الأصدقاء</span></div>' +
+      '<button class="btn g sm" id="ggf-back">رجوع</button></header>' +
+      '<div class="ggf-card">' +
+      '<div class="ggf-add">' +
+      '<input class="ggf-input" id="ggf-name" placeholder="اسم المستخدم" dir="ltr" autocomplete="off" spellcheck="false" maxlength="20">' +
+      '<button class="ggf-btn" id="ggf-add">إضافة</button>' +
+      '</div>' +
+      (state.error ? '<div class="ggf-msg err">' + esc(state.error) + '</div>' : "") +
+      (state.info ? '<div class="ggf-msg ok">' + esc(state.info) + '</div>' : "") +
+      '</div>' +
+      reqHTML +
+      listHTML +
+      '</main>';
+  }
+
+  function bindFriends() {
+    var app = appEl();
+    if (!app) return;
+    var back = document.getElementById("ggf-back");
+    if (back) back.onclick = function () {
+      stopChatPolling();
+      if (typeof screenHome === "function") screenHome();
+    };
+    var login = document.getElementById("ggf-login");
+    if (login) login.onclick = function () {
+      if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open();
+    };
+    var addBtn = document.getElementById("ggf-add");
+    if (addBtn) addBtn.onclick = function () { addFriend(document.getElementById("ggf-name").value); };
+    var nameInput = document.getElementById("ggf-name");
+    if (nameInput) nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addBtn.click(); });
+
+    Array.prototype.forEach.call(app.querySelectorAll("[data-accept]"), function (b) {
+      b.onclick = function () { acceptRequest(b.getAttribute("data-accept")); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-decline]"), function (b) {
+      b.onclick = function () { declineRequest(b.getAttribute("data-decline")); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-chat]"), function (b) {
+      b.onclick = function () { openChat(findFriend(b.getAttribute("data-chat"))); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-open]"), function (b) {
+      b.onclick = function () { openTeam(findFriend(b.getAttribute("data-open"))); };
+    });
+  }
+
+  function findFriend(id) {
+    var list = state.friends || [];
+    for (var i = 0; i < list.length; i++) if (list[i].user_id === id) return list[i];
+    return null;
+  }
+
+  /* ---------- فريق الصاحب (نفس شاشة تشكيلتي) ---------- */
+  function closeSheet() {
+    var d = document.querySelector("[data-ggf-sheet]");
+    if (d) d.remove();
+  }
+
+  function normStarters(xi) {
+    var src = Array.isArray(xi) ? xi : [];
+    var out = [];
+    for (var i = 0; i < 11; i++) out.push(src[i] ? String(src[i]) : null);
+    return out;
+  }
+
+  function clubFor(team) {
+    team = team || {};
+    var formation = "";
+    try {
+      if (team.formation && typeof formationById === "function") formation = (formationById(team.formation) || {}).id || "";
+    } catch (e) { formation = ""; }
+    return {
+      starters: normStarters(team.xi),
+      formation: formation || "4-3-3",
+      coach: team.coach || "",
+      confirmed: true
+    };
+  }
+
+  function overallOf(club, team) {
+    try {
+      if (typeof squadOverallInfo === "function") {
+        var info = squadOverallInfo(club);
+        if (info && info.overall !== null && info.overall !== undefined) return { ovr: info.overall, details: info.details || "" };
+      }
+    } catch (e) { }
+    return { ovr: (team && team.rating) || "—", details: "" };
+  }
+
+  function identityChip(team) {
+    var identity = (team && team.identity) || null;
+    var name = (team && team.name) || "";
+    var crest = "";
+    try {
+      if (identity && window.GGTeamIdentity && typeof window.GGTeamIdentity.crestSVG === "function") {
+        crest = window.GGTeamIdentity.crestSVG(identity, 26);
+      }
+    } catch (e) { crest = ""; }
+    if (!crest && !name) return "";
+    return '<button type="button" class="gg-ti-chip" tabindex="-1" aria-disabled="true" style="pointer-events:none">' +
+      crest + '<span class="gg-ti-chip-name">' + esc(name || "فريق") + '</span></button>';
+  }
+
+  function openTeam(friend) {
+    if (!friend) return;
+    stopChatPolling();
+    state.chat = null;
+    state.team = friend;
+    if (typeof _origPush === "function") _origPush(openTeam, "ggf-team-" + friend.user_id);
+    renderTeam();
+  }
+
+  function renderTeam() {
+    var app = appEl();
+    var friend = state.team;
+    if (!app || !friend) return;
+    app.innerHTML = teamHTML(friend);
+    bindTeam(friend);
+  }
+
+  function teamHTML(friend) {
+    var team = friend.team || {};
+    var club = clubFor(team);
+    var ovr = overallOf(club, team);
+    var on = onlineOf(friend.seen_at);
+    var coachObj = null;
+    try {
+      if (club.coach && typeof COACHES !== "undefined") {
+        for (var i = 0; i < COACHES.length; i++) if (COACHES[i].n === club.coach) { coachObj = COACHES[i]; break; }
+      }
+    } catch (e) { coachObj = null; }
+
+    var coachHTML = "";
+    if (coachObj && typeof coachCardHTML === "function") {
+      try {
+        coachHTML = '<div class="squad-coach-card" aria-label="مدرب ' + esc(coachObj.n) + '">' + coachCardHTML(coachObj, "squad-coach") + '</div>';
+      } catch (e) { coachHTML = ""; }
+    }
+
+    var overlay =
+      '<div class="squad-topline">' +
+        '<button class="squad-back" id="ggf-team-back" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
+        '<div class="squad-overall" title="' + esc(ovr.details) + '" aria-label="التقييم الكلي OVR: ' + esc(ovr.ovr) + '"><b>' + esc(ovr.ovr) + '</b><span>OVR</span></div>' +
+        (identityChip(team) || '<span aria-hidden="true"></span>') +
+      '</div>' +
+      '<div class="squad-substrip">' +
+        '<span class="ggf-who"><span class="ggf-dot' + (on ? " on" : "") + '"></span>' +
+        '<span dir="ltr">@' + esc(friend.username) + '</span>' +
+        '<span class="ggf-who-t">' + (on ? "أونلاين" : "آخر ظهور " + esc(agoText(friend.seen_at))) + '</span></span>' +
+        '<span class="btn g sm ggf-ro" aria-disabled="true">الخطة · <span dir="ltr">' + esc(club.formation) + '</span></span>' +
+      '</div>' +
+      coachHTML +
+      '<div class="squad-pitch-actions">' +
+        '<button class="btn g sm" id="ggf-team-chat" type="button">شات</button>' +
+        '<button class="btn g sm" id="ggf-team-chal" type="button">تحديه في ماتش</button>' +
+        '<button class="btn g sm" id="ggf-team-del" type="button">شيله</button>' +
+      '</div>';
+
+    var pitch = "";
+    try {
+      if (typeof squadPitchHTML === "function") pitch = squadPitchHTML(club, overlay);
+    } catch (e) { pitch = ""; }
+    if (pitch) return '<div class="squad-screen ggf-team">' + pitch + '</div>';
+
+    /* لو النسخة القديمة مفيهاش ملعب، نعرض الأسماء */
+    var names = club.starters.filter(Boolean).map(function (n) { return '<span class="ggf-chip">' + esc(n) + '</span>'; }).join("");
+    return '<main class="ggf-wrap">' +
+      '<header class="hdr"><div class="l"><span class="pos" dir="ltr">@' + esc(friend.username) + '</span></div>' +
+      '<button class="btn g sm" id="ggf-team-back">رجوع</button></header>' +
+      '<div class="ggf-card"><div class="ggf-sub">' + esc([team.name, club.formation, "OVR " + ovr.ovr].filter(Boolean).join(" · ")) + '</div>' +
+      '<div class="ggf-xi">' + (names || '<span class="ggf-sub">لسه مفيش فريق</span>') + '</div></div></main>';
+  }
+
+  function bindTeam(friend) {
+    var back = document.getElementById("ggf-team-back");
+    if (back) back.onclick = function () { state.team = null; screenFriends(); };
+    var chat = document.getElementById("ggf-team-chat");
+    if (chat) chat.onclick = function () { state.chatFrom = "team"; openChat(friend); };
+    var chal = document.getElementById("ggf-team-chal");
+    if (chal) chal.onclick = function () { chooseChallenge(friend); };
+    var del = document.getElementById("ggf-team-del");
+    if (del) del.onclick = function () { removeFriend(friend); };
+  }
+
+  function chooseChallenge(friend) {
+    closeSheet();
+    var hasClub = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club);
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggf-sheet", "");
+    overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
+      '<div class="ggf-nm">تحدي <span dir="ltr">@' + esc(friend.username) + '</span></div>' +
+      '<div class="ggf-sub">اختار نوع الماتش. صاحبك هيوصله إشعار في الشات.</div>' +
+      '<button class="ggf-btn" id="ggf-c-draft">درافت كروت</button>' +
+      (hasClub ? '<button class="ggf-btn g" id="ggf-c-club">بتشكيلتي</button>' : '') +
+      '<button class="ggf-btn g" id="ggf-c-cancel">إلغاء</button>' +
+      '</div></div>';
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
+    document.body.appendChild(overlay);
+    document.getElementById("ggf-c-cancel").onclick = function () { overlay.remove(); };
+    document.getElementById("ggf-c-draft").onclick = function () { overlay.remove(); challenge(friend, "draft"); };
+    var club = document.getElementById("ggf-c-club");
+    if (club) club.onclick = function () { overlay.remove(); challenge(friend, "club"); };
+  }
+
+  /* ---------- الشات ---------- */
+  function stopChatPolling() {
+    if (state.chatTimer) { clearInterval(state.chatTimer); state.chatTimer = null; }
+  }
+
+  function openChat(friend) {
+    if (!friend) return;
+    stopChatPolling();
+    state.chat = friend;
+    state.messages = [];
+    state.lastId = 0;
+    if (typeof _origPush === "function") _origPush(openChat, "ggf-chat-" + friend.user_id);
+    renderChat();
+    refreshChat(true);
+    state.chatTimer = setInterval(function () {
+      if (document.hidden) return;
+      refreshChat(false);
+    }, POLL_MS);
+  }
+
+  function chatHeader(friend) {
+    var on = onlineOf(friend.seen_at);
+    return '<header class="hdr">' +
+      '<div class="l"><span class="pos" dir="ltr" style="display:inline">@' + esc(friend.username) + '</span>' +
+      '<span class="ggf-sub" style="display:block"><span class="ggf-dot' + (on ? " on" : "") + '" style="display:inline-block;vertical-align:middle;margin-inline-end:6px"></span>' +
+      (on ? "أونلاين" : "آخر ظهور " + esc(agoText(friend.seen_at))) + '</span></div>' +
+      '<div style="display:flex;gap:8px">' +
+      '<button class="btn g sm" id="ggf-chal">تحدي</button>' +
+      '<button class="btn g sm" id="ggf-back">رجوع</button>' +
+      '</div></header>';
+  }
+
+  function renderChat() {
+    var app = appEl();
+    var friend = state.chat;
+    if (!app || !friend) return;
+    app.innerHTML = '<main class="ggf-wrap ggf-chat">' + chatHeader(friend) +
+      '<div class="ggf-msgs" id="ggf-msgs"></div>' +
+      '<div class="ggf-send">' +
+      '<input class="ggf-input" id="ggf-text" placeholder="اكتب رسالة" maxlength="400">' +
+      '<button class="ggf-btn" id="ggf-send">إرسال</button>' +
+      '</div></main>';
+    document.getElementById("ggf-back").onclick = function () {
+      stopChatPolling();
+      state.chat = null;
+      if (state.chatFrom === "team" && state.team) { state.chatFrom = ""; renderTeam(); return; }
+      state.chatFrom = "";
+      screenFriends();
+    };
+    document.getElementById("ggf-chal").onclick = function () { chooseChallenge(friend); };
+    var send = document.getElementById("ggf-send");
+    send.onclick = sendChatText;
+    document.getElementById("ggf-text").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); sendChatText(); }
+    });
+    paintMessages();
+  }
+
+  function sendChatText() {
+    var friend = state.chat;
+    var input = document.getElementById("ggf-text");
+    if (!friend || !input) return;
+    var text = String(input.value || "").trim();
+    if (!text) return;
+    input.value = "";
+    sendMessage(friend, "text", text).then(function () {
+      return refreshChat(false);
+    }).catch(function (err) {
+      toastSafe(errorText(err));
+      input.value = text;
+    });
+  }
+
+  function refreshChat(first) {
+    var friend = state.chat;
+    if (!friend) return;
+    loadMessages(friend).then(function (rows) {
+      if (state.chat !== friend) return;
+      var last = rows.length ? Number(rows[rows.length - 1].id) : state.lastId;
+      state.messages = rows;
+      if (last > state.lastId) {
+        state.lastId = last;
+        setMark(friend.user_id, last);
+        paintBadge();
+      }
+      if (first) paintMessages(); else paintMessages(true);
+    }).catch(function (err) {
+      if (first) {
+        var box = document.getElementById("ggf-msgs");
+        if (box) box.innerHTML = '<div class="ggf-empty">' + esc(errorText(err)) + '</div>';
+      }
+    });
+  }
+
+  function bubble(m) {
+    var mine = m.from_id === myId();
+    var time = "";
+    try {
+      time = new Date(m.created_at).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) { time = ""; }
+    if (m.kind === "invite") {
+      var data = null;
+      try { data = JSON.parse(m.body); } catch (e) { data = null; }
+      var fresh = data && data.ts && (Date.now() - Number(data.ts) < INVITE_MS);
+      var label = data && data.game === "club" ? "ماتش بتشكيلتي" : "درافت كروت";
+      return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' +
+        '<div class="ggf-invite"><b>دعوة ' + esc(label) + '</b>' +
+        (fresh && !mine ? '<button class="ggf-btn sm" data-join="' + esc(m.id) + '">انضم</button>' : '<span class="ggf-sub">' + (mine ? "مستني صاحبك ينضم" : "الدعوة انتهت") + '</span>') +
+        '</div><span class="t">' + esc(time) + '</span></div>';
+    }
+    return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' + esc(m.body) + '<span class="t">' + esc(time) + '</span></div>';
+  }
+
+  function paintMessages(scroll) {
+    var box = document.getElementById("ggf-msgs");
+    if (!box) return;
+    var msgs = state.messages || [];
+    box.innerHTML = msgs.length
+      ? msgs.map(bubble).join("")
+      : '<div class="ggf-empty">ابدأ الكلام. لو عايز تتحداه، اضغط "تحدي" فوق.</div>';
+    Array.prototype.forEach.call(box.querySelectorAll("[data-join]"), function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute("data-join");
+        var m = null;
+        for (var i = 0; i < msgs.length; i++) if (String(msgs[i].id) === String(id)) m = msgs[i];
+        if (m) joinInvite(state.chat, m.body);
+      };
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function boot() {
+    injectStyle();
+    injectHomeButton();
+    try {
+      var app = appEl();
+      if (app && window.MutationObserver) {
+        new MutationObserver(function () { injectHomeButton(); }).observe(app, { childList: true });
+      }
+    } catch (e) { }
+    var s = session();
+    if (s) { heartbeat(); loadUnread(); }
+    if (!state.heartbeat) {
+      state.heartbeat = setInterval(function () {
+        if (document.hidden) return;
+        if (!session()) return;
+        heartbeat();
+        loadUnread();
+      }, HEARTBEAT_MS);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && session()) { heartbeat(); loadUnread(); }
+    });
+  }
+
+  window.GGFriends = {
+    open: screenFriends,
+    chat: openChat,
+    refresh: function () { loadUnread(); return loadFriends(); },
+    state: state
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
