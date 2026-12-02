@@ -1,6 +1,7 @@
 /* ================= GG FRIENDS · js/05h-friends.js ================= */
-/* الأصدقاء: إضافة باسم المستخدم، تشوف فريقه، تتحداه في ماتش، شات،
-   ونقطة خضرا/رمادي جنب الاسم (أونلاين/أوفلاين).
+/* الأصدقاء: إضافة باسم المستخدم، تشوف فريقه، تتحداه في ماتش (درافت / بتشكيلتي /
+   وضع المدرب)، شات، ونقطة خضرا/رمادي جنب الاسم (من غير كلام).
+   التحدي بيوصله بوب قبول/رفض، ولو رفض بيرجعلك إشعار بده.
    كل اللي بيتخزن بره اللعبة: اسمك وفريقك وآخر ظهور + الرسايل.
    الكوينز والكروت مش بتطلع من حسابك لأي حد. */
 (function () {
@@ -14,8 +15,11 @@
 
   var READ_KEY = "gg_friends_read_v1";   /* آخر رسالة مقروءة لكل صاحب */
   var POLL_MS = 3000;                    /* كل قد إيه بنسأل على رسايل جديدة */
-  var HEARTBEAT_MS = 45000;              /* كل قد إيه بنقول "أنا أونلاين" */
-  var ONLINE_MS = 150000;                /* لو آخر ظهور أقدم من كده = أوفلاين */
+  var HEARTBEAT_MS = 30000;              /* كل قد إيه بنقول "أنا موجود" */
+  var ONLINE_MS = 75000;                 /* أقدم من كده = أوفلاين (حتى لو التاب اتقفل فجأة) */
+  var INVITE_POLL_MS = 6000;             /* كل قد إيه بنسأل: في تحدي جديد؟ */
+  var INV_SEEN_KEY = "gg_friends_inv_seen_v1";   /* آخر تحدي اتشاف، عشان مايتكررش */
+  var PENDING_KEY = "gg_friends_pending_v1";     /* تحدي بعته ولسه مستني رد */
   var INVITE_MS = 180000;                /* الدعوة بتنتهي بعد 3 دقايق */
   var STYLE_ID = "ggf-style";
 
@@ -32,7 +36,10 @@
     chatTimer: null,
     messages: [],
     lastId: 0,
-    heartbeat: null
+    heartbeat: null,
+    inviteTimer: null,
+    pendingInvite: null,     /* التحدي اللي بعته ولسه مستني رد */
+    hostingInvite: null      /* تحدي قبلته وفتحت غرفته */
   };
 
   /* ---------- أدوات ---------- */
@@ -74,6 +81,16 @@
     var h = Math.floor(m / 60);
     if (h < 24) return "من " + h + " ساعة";
     return "من " + Math.floor(h / 24) + " يوم";
+  }
+
+  /* النقطة لوحدها كفاية: مفيش كلمة "أونلاين"، وبنكتب آخر ظهور بس لو مش موجود */
+  function presenceText(on, seen) {
+    return on ? "" : "آخر ظهور " + agoText(seen);
+  }
+  function gameBusy() {
+    try { if (typeof gameInProgress === "function" && gameInProgress()) return true; } catch (e) { }
+    try { if (window.ggCoach && window.ggCoach.state && window.ggCoach.state.online) return true; } catch (e) { }
+    return false;
   }
 
   /* ---------- الشبكة ---------- */
@@ -142,7 +159,9 @@
         var players = names.map(function (n) { return findPlayer(n); }).filter(Boolean);
         if (players.length) {
           var base = Math.round(players.reduce(function (sum, pl) { return sum + pl.r; }, 0) / players.length);
-          rating = (coach && typeof coachAdjustedPower === "function") ? coachAdjustedPower(base, coach) : base;
+          var adj = (coach && typeof coachAdjustedPower === "function") ? coachAdjustedPower(base, coach) : base;
+          /* لو المدرب مش معروف للدالة، بنبعت تقييم اللاعبين نفسه بدل ما نبعت رقم بايظ */
+          rating = (typeof adj === "number" && isFinite(adj) && adj > 0) ? Math.round(adj) : base;
         }
       }
     } catch (e) { }
@@ -169,6 +188,26 @@
       headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
       body: [{ user_id: s.user_id, username: s.username || "", team: teamSnapshot(), seen_at: new Date().toISOString() }]
     }).catch(function () { });
+  }
+
+  /* لما يقفل اللعبة: بنقول للسحابة "خرجت" فورًا بدل ما يستنى انتهاء المهلة.
+     keepalive عشان الطلب يكمّل حتى لو الصفحة بتتقفل. */
+  function goOffline() {
+    var s = session();
+    if (!s || !s.access_token) return;
+    try {
+      fetch(CFG.url + "/rest/v1/gg_public", {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          apikey: CFG.key,
+          Authorization: "Bearer " + s.access_token,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify([{ user_id: s.user_id, username: s.username || "", team: teamSnapshot(), seen_at: "2000-01-01T00:00:00.000Z" }])
+      });
+    } catch (e) { }
   }
 
   /* ---------- قراءة ---------- */
@@ -212,7 +251,8 @@
   /* ---------- أفعال ---------- */
   function addFriend(name) {
     var v = String(name || "").trim();
-    if (v.length < 3) { state.info = ""; state.error = "اكتب اسم المستخدم (3 حروف على الأقل)."; renderFriends(); return; }
+    if (v.length < 3) { state.info = ""; state.error = "اكتب اسم المستخدم أو الـ ID (3 حروف على الأقل)."; renderFriends(); return; }
+    /* الـ ID شكله GG-XXXXXX، بنبعته زي ما هو عشان السيرفر يدوّر بالاتنين */
     state.busy = true; state.error = ""; state.info = "بندوّر على الاسم...";
     renderFriends();
     api("/rest/v1/rpc/gg_add_friend", { method: "POST", body: { p_username: v } })
@@ -278,24 +318,55 @@
     return out;
   }
 
+  /* بنبعت الطلب وبنمشي: مفيش غرفة بتتفتح غير لما صاحبك يقبل */
   function challenge(friend, gameType) {
     closeSheet();
     var code = (typeof newRoomCode === "function") ? newRoomCode() : randomCode();
-    var payload = JSON.stringify({ code: code, game: gameType, ts: Date.now() });
+    var payload = JSON.stringify({ code: code, game: gameType, ts: Date.now(), t: "ch" });
+    var pending = { code: code, game: gameType, id: friend.user_id, name: friend.username || "", ts: Date.now() };
+    state.pendingInvite = pending;
+    savePending(pending);
+    setTimeout(function () {
+      if (state.pendingInvite && state.pendingInvite.code === code) { state.pendingInvite = null; clearPending(); }
+    }, INVITE_MS);
     state.busy = true;
     sendMessage(friend, "invite", payload).then(function () {
       state.busy = false;
       stopChatPolling();
-      if (typeof hostRoom === "function") {
-        hostRoom(code, false, gameType);
-      } else {
-        toastSafe("مش قادر أفتح الغرفة");
-      }
+      sentSheet(friend, gameType);
     }).catch(function (err) {
       state.busy = false;
+      state.pendingInvite = null;
+      clearPending();
       state.error = errorText(err);
       renderFriends();
     });
+  }
+
+  function savePending(p) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch (e) { } }
+  function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (e) { } }
+  function readPending() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PENDING_KEY) || "null");
+      if (p && p.code && p.ts && (Date.now() - p.ts) < INVITE_MS) return p;
+      localStorage.removeItem(PENDING_KEY);
+    } catch (e) { }
+    return null;
+  }
+
+  /* "تم إرسال التحدي" — ويقدر يقفل ويكمل اللي هو فيه */
+  function sentSheet(friend, gameType) {
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggf-sent", "");
+    overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
+      '<div class="ggf-nm">تم إرسال التحدي</div>' +
+      '<div class="ggf-sub">@' + esc(friend.username) + ' هيجيله بوب بـ' + esc(inviteLabel(gameType)) +
+      '. أول ما يقبل هتخشوا الماتش على طول، وتقدر تكمّل عادي لحد ما يرد.</div>' +
+      '<button class="ggf-btn" id="ggf-sent-ok">تمام</button>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    document.getElementById("ggf-sent-ok").onclick = function () { overlay.remove(); };
   }
 
   function joinInvite(friend, raw) {
@@ -305,6 +376,189 @@
     stopChatPolling();
     if (typeof joinRoom === "function") joinRoom(data.code, data.game || "draft");
     else toastSafe("مش قادر أدخل الغرفة");
+  }
+
+  /* ---------- التحديات: بوب قبول/رفض + إشعار الرفض ---------- */
+  function friendById(id) {
+    var list = state.friends || [];
+    for (var i = 0; i < list.length; i++) if (list[i].user_id === id) return list[i];
+    return null;
+  }
+  function nameOf(id) {
+    var f = friendById(id);
+    if (f && f.username) return Promise.resolve(f.username);
+    return api("/rest/v1/gg_public?select=user_id,username&user_id=eq." + encodeURIComponent(id))
+      .then(function (rows) { return (rows && rows[0] && rows[0].username) || "صاحبك"; })
+      .catch(function () { return "صاحبك"; });
+  }
+  function inviteLabel(game) {
+    return game === "coach" ? "وضع المدرب" : game === "club" ? "ماتش بتشكيلتي" : "درافت كروت";
+  }
+  function hasClub() {
+    return !!(typeof guestProgress !== "undefined" && guestProgress && guestProgress.club);
+  }
+  function sendInviteReply(friendId, data, answer) {
+    var me = myId();
+    if (!me) return Promise.resolve();
+    return api("/rest/v1/gg_messages", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: [{ from_id: me, to_id: friendId, kind: "invite", body: JSON.stringify({ code: data.code, game: data.game, ts: data.ts, t: answer }) }]
+    }).catch(function () { });
+  }
+
+  function showInvitePopup(fromId, username, data) {
+    if (document.querySelector("[data-ggf-invite]") || document.querySelector("[data-ggc-login]")) return;
+    var label = inviteLabel(data.game);
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggf-invite", "");
+    overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
+      '<div class="ggf-nm">@' + esc(username) + ' بيتحداك</div>' +
+      '<div class="ggf-sub">' + esc(label) + '</div>' +
+      '<button class="ggf-btn" id="ggf-inv-yes">قبول</button>' +
+      '<button class="ggf-btn g" id="ggf-inv-no">رفض</button>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    document.getElementById("ggf-inv-no").onclick = function () {
+      overlay.remove();
+      sendInviteReply(fromId, data, "no");
+      toastSafe("رفضت التحدي");
+    };
+    document.getElementById("ggf-inv-yes").onclick = function () {
+      if ((data.game === "coach" || data.game === "club") && !hasClub()) {
+        toastSafe("محتاج تشكيلة الأول عشان تلعب " + label);
+        return;
+      }
+      overlay.remove();
+      /* بنقوله "قبلت" وبعدين بنفتح الغرفة إحنا، وهو بيدخل علينا */
+      sendInviteReply(fromId, data, "yes");
+      state.hostingInvite = data.code;
+      setTimeout(function () { if (state.hostingInvite === data.code) state.hostingInvite = null; }, INVITE_MS);
+      if (typeof hostRoom === "function") {
+        toastSafe("بنجهز الغرفة، استنى صاحبك ثانية");
+        hostQuiet(data.code, data.game || "draft");
+      } else toastSafe("مش قادر أفتح الغرفة");
+    };
+  }
+
+  /* بنفتح الغرفة إحنا (إحنا اللي قبلنا التحدي) من غير شاشة كود:
+     شاشة الانتظار بتاعة hostRoom بتقول "ابعت الكود لصاحبك" ودي مش مكانها هنا. */
+  function hostQuiet(code, gameType) {
+    var orig = window.screenWait;
+    var done = false;
+    function restore() { if (window.screenWait === wrapped) window.screenWait = orig; }
+    function wrapped(title, sub, roomCode, cancel) {
+      if (!roomCode) return orig.apply(null, arguments);
+      done = true;
+      restore();
+      return orig("بندخل الماتش", "بنتوصل بصاحبك...", undefined, cancel);
+    }
+    window.screenWait = wrapped;
+    setTimeout(function () { if (!done) restore(); }, 12000);
+    hostRoom(code, false, gameType);
+  }
+
+  function showDeclined(username) {
+    if (document.querySelector("[data-ggf-declined]")) return;
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggf-declined", "");
+    overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
+      '<div class="ggf-nm">@' + esc(username || "صاحبك") + ' رفض التحدي</div>' +
+      '<div class="ggf-sub">تقدر تجرّب تحديه تاني في أي وقت.</div>' +
+      '<button class="ggf-btn" id="ggf-dec-ok">تمام</button>' +
+      '<button class="ggf-btn g" id="ggf-dec-home">رجوع للرئيسية</button>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    document.getElementById("ggf-dec-ok").onclick = function () { overlay.remove(); };
+    document.getElementById("ggf-dec-home").onclick = function () {
+      overlay.remove();
+      if (typeof screenHome === "function") screenHome();
+    };
+  }
+
+  /* صاحبك في ماتش: نطلعه من شاشة الانتظار ونقوله */
+  function showBusyNotice() {
+    if (document.querySelector("[data-ggf-busy]")) return;
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggf-busy", "");
+    overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
+      '<div class="ggf-nm">صاحبك في جيم دلوقتي</div>' +
+      '<div class="ggf-sub">قبل التحدي بس هو بيلعب حالًا. جرّب تبعتهوله تاني بعد شوية.</div>' +
+      '<button class="ggf-btn" id="ggf-busy-ok">تمام</button>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+    document.getElementById("ggf-busy-ok").onclick = function () {
+      overlay.remove();
+      if (typeof screenHome === "function") screenHome();
+    };
+  }
+
+  function handleInviteMessage(m) {
+    var data = null;
+    try { data = JSON.parse(m.body); } catch (e) { return; }
+    if (!data || !data.code) return;
+    if (data.t === "no") {
+      var p = state.pendingInvite;
+      if (p && p.code === data.code) {
+        state.pendingInvite = null;
+        clearPending();
+        showDeclined(p.name);
+      }
+      return;
+    }
+    if (data.t === "yes") {
+      var q = state.pendingInvite;
+      if (!q || q.code !== data.code) return;
+      state.pendingInvite = null;
+      clearPending();
+      if (gameBusy()) {
+        /* أنا في ماتش: أقولّه وأكمّل أنا */
+        sendInviteReply(m.from_id, data, "busy");
+        toastSafe("@" + (q.name || "") + " قبل التحدي، بس إنت في ماتش دلوقتي");
+        return;
+      }
+      toastSafe("@" + (q.name || "") + " قبل! بندخل الماتش");
+      if (typeof joinRoom === "function") joinRoom(data.code, data.game || "draft");
+      else toastSafe("مش قادر أدخل الغرفة");
+      return;
+    }
+    if (data.t === "busy") {
+      if (state.hostingInvite && state.hostingInvite === data.code) {
+        state.hostingInvite = null;
+        showBusyNotice();
+      }
+      return;
+    }
+    if (!data.ts || (Date.now() - Number(data.ts)) > INVITE_MS) return;
+    if (gameBusy()) return;                     /* في ماتش شغال: منقاطعوش */
+    nameOf(m.from_id).then(function (n) { showInvitePopup(m.from_id, n, data); });
+  }
+
+  function seenInviteId() {
+    try { return Number(localStorage.getItem(INV_SEEN_KEY) || 0); } catch (e) { return 0; }
+  }
+  function markInviteSeen(id) {
+    try { localStorage.setItem(INV_SEEN_KEY, String(id)); } catch (e) { }
+  }
+
+  /* بنسأل كل 6 ثواني: في تحدي جديد أو رد على تحدي بعته؟ */
+  function pollInvites() {
+    var me = myId();
+    if (!me) return Promise.resolve();
+    return api("/rest/v1/gg_messages?select=id,from_id,kind,body,created_at&to_id=eq." +
+      encodeURIComponent(me) + "&kind=eq.invite&order=id.desc&limit=20")
+      .then(function (rows) {
+        var list = Array.isArray(rows) ? rows : [];
+        if (!list.length) return;
+        var seen = seenInviteId();
+        var fresh = list.filter(function (r) { return Number(r.id) > seen; }).reverse();
+        if (!fresh.length) return;
+        markInviteSeen(Number(list[0].id));
+        fresh.forEach(handleInviteMessage);
+      }).catch(function () { });
   }
 
   /* ---------- ستايل ---------- */
@@ -332,6 +586,7 @@
       ".ggf-dot{width:10px;height:10px;border-radius:50%;background:#5d6f66;flex:0 0 auto;box-shadow:0 0 0 2px rgba(0,0,0,.28)}",
       ".ggf-dot.on{background:var(--ac);box-shadow:0 0 9px rgba(46,224,138,.8)}",
       ".ggf-nm{display:block;font-weight:800;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ggf-pid{font:800 10.5px Cairo,sans-serif;letter-spacing:.6px;color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}",
       ".ggf-sub{display:block;color:var(--mu);font-size:11.5px;font-weight:700;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".ggf-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}",
       ".ggf-badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--ac);color:#04150d;font-size:11px;font-weight:900;line-height:20px;text-align:center;flex:0 0 auto}",
@@ -348,7 +603,9 @@
       ".ggf-invite{display:flex;flex-direction:column;gap:7px;align-items:flex-start}",
       ".ggf-invite b{font-size:13px}",
       ".ggf-send{display:flex;gap:8px}",
-      ".ggf-sheet{display:flex;flex-direction:column;gap:10px;text-align:right}",
+      ".ggf-sheet{display:flex;flex-direction:column;gap:10px;text-align:right;max-width:min(92vw,420px);margin:0 auto;box-sizing:border-box}",
+      ".ggf-sheet .ggf-nm,.ggf-sheet .ggf-sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.7}",
+      ".ggf-sheet .ggf-sub{font-size:12.5px}",
       ".ggf-sheet-h{display:flex;align-items:center;gap:10px}",
       ".ggf-xi{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}",
       ".ggf-chip{font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:9px;background:var(--card2,#143322);border:1px solid var(--line)}",
@@ -452,7 +709,7 @@
         var team = f.team || {};
         var on = onlineOf(f.seen_at);
         var n = unread[f.user_id] || 0;
-        var sub = [team.name, team.formation, team.rating ? ("OVR " + team.rating) : ""].filter(Boolean).join(" · ") || "لسه مفتحش اللعبة بالنسخة الجديدة";
+        var sub = [f.player_id, team.name, team.formation, team.rating ? ("OVR " + team.rating) : ""].filter(Boolean).join(" · ") || "لسه مفتحش اللعبة بالنسخة الجديدة";
         return '<div class="ggf-row">' +
           '<button class="ggf-main" data-open="' + esc(f.user_id) + '">' +
           '<span class="ggf-dot' + (on ? " on" : "") + '"></span>' +
@@ -470,7 +727,7 @@
       '<button class="btn g sm" id="ggf-back">رجوع</button></header>' +
       '<div class="ggf-card">' +
       '<div class="ggf-add">' +
-      '<input class="ggf-input" id="ggf-name" placeholder="اسم المستخدم" dir="ltr" autocomplete="off" spellcheck="false" maxlength="20">' +
+      '<input class="ggf-input" id="ggf-name" placeholder="اسم المستخدم أو الـ ID" dir="ltr" autocomplete="off" spellcheck="false" maxlength="20">' +
       '<button class="ggf-btn" id="ggf-add">إضافة</button>' +
       '</div>' +
       (state.error ? '<div class="ggf-msg err">' + esc(state.error) + '</div>' : "") +
@@ -614,7 +871,8 @@
       '<div class="squad-substrip">' +
         '<span class="ggf-who"><span class="ggf-dot' + (on ? " on" : "") + '"></span>' +
         '<span dir="ltr">@' + esc(friend.username) + '</span>' +
-        '<span class="ggf-who-t">' + (on ? "أونلاين" : "آخر ظهور " + esc(agoText(friend.seen_at))) + '</span></span>' +
+        (friend.player_id ? '<span class="ggf-pid" dir="ltr">' + esc(friend.player_id) + '</span>' : '') +
+        '<span class="ggf-who-t">' + esc(presenceText(on, friend.seen_at)) + '</span></span>' +
         '<span class="btn g sm ggf-ro" aria-disabled="true">الخطة · <span dir="ltr">' + esc(club.formation) + '</span></span>' +
       '</div>' +
       coachHTML +
@@ -658,9 +916,10 @@
     overlay.setAttribute("data-ggf-sheet", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">تحدي <span dir="ltr">@' + esc(friend.username) + '</span></div>' +
-      '<div class="ggf-sub">اختار نوع الماتش. صاحبك هيوصله إشعار في الشات.</div>' +
+      '<div class="ggf-sub">اختار نوع الماتش. صاحبك هيجيله بوب قبول أو رفض.</div>' +
       '<button class="ggf-btn" id="ggf-c-draft">درافت كروت</button>' +
       (hasClub ? '<button class="ggf-btn g" id="ggf-c-club">بتشكيلتي</button>' : '') +
+      (hasClub ? '<button class="ggf-btn g" id="ggf-c-coach">وضع المدرب</button>' : '') +
       '<button class="ggf-btn g" id="ggf-c-cancel">إلغاء</button>' +
       '</div></div>';
     overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
@@ -669,6 +928,8 @@
     document.getElementById("ggf-c-draft").onclick = function () { overlay.remove(); challenge(friend, "draft"); };
     var club = document.getElementById("ggf-c-club");
     if (club) club.onclick = function () { overlay.remove(); challenge(friend, "club"); };
+    var coachBtn = document.getElementById("ggf-c-coach");
+    if (coachBtn) coachBtn.onclick = function () { overlay.remove(); challenge(friend, "coach"); };
   }
 
   /* ---------- الشات ---------- */
@@ -696,7 +957,7 @@
     return '<header class="hdr">' +
       '<div class="l"><span class="pos" dir="ltr" style="display:inline">@' + esc(friend.username) + '</span>' +
       '<span class="ggf-sub" style="display:block"><span class="ggf-dot' + (on ? " on" : "") + '" style="display:inline-block;vertical-align:middle;margin-inline-end:6px"></span>' +
-      (on ? "أونلاين" : "آخر ظهور " + esc(agoText(friend.seen_at))) + '</span></div>' +
+      esc(presenceText(on, friend.seen_at)) + '</span></div>' +
       '<div style="display:flex;gap:8px">' +
       '<button class="btn g sm" id="ggf-chal">تحدي</button>' +
       '<button class="btn g sm" id="ggf-back">رجوع</button>' +
@@ -775,7 +1036,13 @@
       var data = null;
       try { data = JSON.parse(m.body); } catch (e) { data = null; }
       var fresh = data && data.ts && (Date.now() - Number(data.ts) < INVITE_MS);
-      var label = data && data.game === "club" ? "ماتش بتشكيلتي" : "درافت كروت";
+      var label = inviteLabel(data && data.game);
+      if (data && (data.t === "no" || data.t === "yes" || data.t === "busy")) {
+        var note = data.t === "no" ? "رفض الدعوة" : data.t === "yes" ? "قبل الدعوة" : "كان في ماتش";
+        return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' +
+          '<div class="ggf-invite"><span class="ggf-sub">' + esc(note) + '</span></div>' +
+          '<span class="t">' + esc(time) + '</span></div>';
+      }
       return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' +
         '<div class="ggf-invite"><b>دعوة ' + esc(label) + '</b>' +
         (fresh && !mine ? '<button class="ggf-btn sm" data-join="' + esc(m.id) + '">انضم</button>' : '<span class="ggf-sub">' + (mine ? "مستني صاحبك ينضم" : "الدعوة انتهت") + '</span>') +
@@ -814,6 +1081,7 @@
     } catch (e) { }
     var s = session();
     if (s) { heartbeat(); loadUnread(); }
+    if (!state.pendingInvite) state.pendingInvite = readPending();
     if (!state.heartbeat) {
       state.heartbeat = setInterval(function () {
         if (document.hidden) return;
@@ -823,8 +1091,18 @@
       }, HEARTBEAT_MS);
     }
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && session()) { heartbeat(); loadUnread(); }
+      if (!document.hidden && session()) { heartbeat(); loadUnread(); pollInvites(); }
     });
+    /* قفل اللعبة = أوفلاين على طول */
+    window.addEventListener("pagehide", goOffline);
+    window.addEventListener("beforeunload", goOffline);
+    if (!state.inviteTimer) {
+      state.inviteTimer = setInterval(function () {
+        if (document.hidden) return;
+        if (!session()) return;
+        pollInvites();
+      }, INVITE_POLL_MS);
+    }
   }
 
   window.GGFriends = {

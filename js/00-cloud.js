@@ -9,8 +9,9 @@
   var CFG = {
     url: "https://mprpjjfqmhfxrpgrsqai.supabase.co",
     key: "sb_publishable_5p3wbH0gcfU8qXVwETOlDw_AHzqhegH",
-    /* اسم المستخدم بيتحوّل لإيميل وهمي: <username>@32frit.github.io
-       سوبابيز بترفض الدومينات الوهمية زي .local، والدومين ده بتاعك ومقبول. */
+    /* الحسابات الجديدة بتتسجل بإيميلها الحقيقي والدخول بيها.
+       الحسابات القديمة لسه على إيميل داخلي <username>@32frit.github.io
+       (سوبابيز بترفض الدومينات الوهمية زي .local، والدومين ده بتاعك ومقبول). */
     domain: "32frit.github.io",
     table: "gg_profiles"
   };
@@ -18,7 +19,7 @@
   var SESSION_KEY = "ggcloud_session_v1";   /* مش بيبدأ بـ gg_ فزرار "مسح البيانات" مابيمسحوش */
   var META_KEY = "ggcloud_meta_v1";
   var DEVICE_KEY = "ggcloud_device_v1";
-  var LAST_USER_KEY = "ggcloud_last_user_v1";   /* آخر اسم مستخدم دخل، عشان شاشة الدخول تملّيه لوحدها */
+  var LAST_USER_KEY = "ggcloud_last_user_v1";   /* آخر إيميل/اسم دخل، عشان شاشة الدخول تملّيه لوحدها */
   var SKIP = {
     "ggcloud_session_v1": 1, "ggcloud_meta_v1": 1, "ggcloud_device_v1": 1,
     "gg_asset_hashes_v1": 1, "gg_assets_v1": 1   /* كاش صور على الجهاز، مش تقدم */
@@ -40,6 +41,8 @@
     pushTimer: null,
     lastError: "",
     lastSyncAt: 0,
+    account: null,        /* {username, player_id, email} */
+    accountTried: false,
     needsRelogin: false,   /* الجلسة بقت ميتة (توكن اتلغى) — بنحاول لوحدنا وبنعرض "دخول تاني" */
     deadSince: 0,
     retryTimer: null,      /* محاولة إنقاذ بطيئة بعد ما الجلسة تموت */
@@ -163,22 +166,112 @@
     };
   }
 
-  function signUp(username, password) {
-    return api("/auth/v1/signup", { method: "POST", body: { email: emailFor(username), password: password } })
+  function isEmail(v) {
+    return /^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(String(v || "").trim());
+  }
+
+  /* الحساب الجديد: سوبابيز بتاخد الإيميل الحقيقي، فالدخول بعد كده بالإيميل.
+     اسم المستخدم بيتخزن في صف الحساب ومش بيتكرر (وبيتحجز قبل إنشاء الحساب). */
+  function signUp(username, email, password) {
+    var mail = String(email || "").trim().toLowerCase();
+    if (!isEmail(mail)) { var e0 = new Error("bad_email"); e0.code = "bad_email"; return Promise.reject(e0); }
+    return api("/rest/v1/rpc/gg_email_available", { method: "POST", body: { p_email: mail } })
+      .then(function (free) {
+        if (free === false) { var e1 = new Error("email_taken"); e1.code = "email_taken"; throw e1; }
+        return api("/rest/v1/rpc/gg_username_available", { method: "POST", body: { p_username: username } });
+      })
+      .then(function (free) {
+        if (free === false) { var e2 = new Error("username_taken"); e2.code = "username_taken"; throw e2; }
+        return api("/auth/v1/signup", {
+          method: "POST",
+          body: { email: mail, password: password, data: { username: username } }
+        });
+      })
       .then(function (json) {
         var s = sessionFrom(json, username);
+        if (!s) { var e = new Error("no_session"); e.code = "no_session"; throw e; }
+        return claimAccount(s, username, mail).then(function () { return s; }, function (err) {
+          /* الاسم اتاخد في نفس اللحظة: بنقفل الجلسة عشان مايفضلش حساب من غير ملف */
+          if (String((err && err.code) || "") === "username_taken") {
+            try { api("/auth/v1/logout", { method: "POST", token: s.access_token }); } catch (e3) { }
+            clearSession();
+          }
+          throw err;
+        });
+      });
+  }
+
+  /* بيثبّت صف الحساب: اسم + إيميل + ID. وبيعمل ID لأي حساب قديم لسه ماعندوش. */
+  function claimAccount(session, username, email) {
+    if (!session || !session.access_token) return Promise.resolve(null);
+    return api("/rest/v1/rpc/gg_claim_account", {
+      method: "POST",
+      token: session.access_token,
+      body: { p_username: username || null, p_email: email || null }
+    }).then(function (res) {
+      var row = Array.isArray(res) ? res[0] : res;
+      if (row && row.player_id) {
+        state.account = { username: row.username || "", player_id: row.player_id, email: row.email || "" };
+        state.accountTried = true;
+      }
+      return row;
+    });
+  }
+
+  /* مرة واحدة كل جلسة: نتأكد إن الحساب عنده ID */
+  function ensureAccount() {
+    var s = state.session;
+    if (!s || !s.access_token || state.accountTried) return Promise.resolve();
+    state.accountTried = true;
+    return claimAccount(s, s.username || null, null).catch(function () { });
+  }
+
+  function loadAccount() {
+    var s = state.session;
+    if (!s || !s.access_token) return Promise.resolve();
+    return api("/rest/v1/" + CFG.table + "?user_id=eq." + encodeURIComponent(s.user_id) + "&select=username,player_id,email", { token: s.access_token })
+      .then(function (rows) {
+        var r = rows && rows[0];
+        if (!r) return;
+        state.account = { username: r.username || "", player_id: r.player_id || "", email: r.email || "" };
+        /* الدخول بالإيميل مش بيرجّع اسم المستخدم، فبناخده من صف الحساب */
+        if (r.username && state.session && state.session.username !== r.username) {
+          state.session.username = r.username;
+          saveSession(state.session);
+        }
+      }).catch(function () { });
+  }
+
+  function passwordLogin(mail, password) {
+    return api("/auth/v1/token?grant_type=password", { method: "POST", body: { email: mail, password: password } })
+      .then(function (json) {
+        var s = sessionFrom(json, "");
         if (!s) { var e = new Error("no_session"); e.code = "no_session"; throw e; }
         return s;
       });
   }
 
-  function signIn(username, password) {
-    return api("/auth/v1/token?grant_type=password", { method: "POST", body: { email: emailFor(username), password: password } })
-      .then(function (json) {
-        var s = sessionFrom(json, username);
-        if (!s) { var e = new Error("no_session"); e.code = "no_session"; throw e; }
-        return s;
-      });
+  /* الدخول: إيميل الحساب، أو اسم المستخدم للحسابات القديمة.
+     الحسابات القديمة اللي ضافت إيميل لسه إيميل الدخول بتاعها داخلي،
+     فلو الدخول المباشر بالإيميل فشل بنسأل السحابة عن الاسم اللي وراه وندخل بيه. */
+  function signIn(identifier, password) {
+    var id = String(identifier || "").trim();
+    if (!id) { var e0 = new Error("bad_login"); e0.code = "bad_login"; return Promise.reject(e0); }
+    var asEmail = id.indexOf("@") >= 0;
+    var first = asEmail ? id.toLowerCase() : emailFor(normalizeUsername(id));
+    return passwordLogin(first, password).catch(function (err) {
+      if (String((err && err.code) || "") !== "invalid_credentials") throw err;
+      if (!asEmail) {
+        var e1 = new Error("legacy_fail"); e1.code = "legacy_fail"; throw e1;
+      }
+      return api("/rest/v1/rpc/gg_login_for_email", { method: "POST", body: { p_email: id.toLowerCase() } })
+        .then(function (login) {
+          if (!login || String(login).toLowerCase() === first) {
+            var e2 = new Error("invalid_credentials"); e2.code = "invalid_credentials"; throw e2;
+          }
+          return passwordLogin(String(login), password);
+        });
+    });
   }
 
   function delay(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
@@ -552,6 +645,12 @@
       ".ggc-dialog .pick-actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}",
       ".ggc-dialog .pick-actions .btn{width:100%}",
       ".ggc-acc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}",
+      ".ggc-idcard{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}",
+      ".ggc-idrow{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line)}",
+      ".ggc-idrow:last-child{border-bottom:0}",
+      ".ggc-idrow .n{font-size:12.5px;font-weight:800;color:var(--mu);min-width:52px}",
+      ".ggc-idrow .v{flex:1;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ggc-mini{border:1.5px solid var(--line);background:transparent;color:var(--tx);border-radius:10px;padding:6px 10px;font:800 11.5px Cairo,sans-serif;cursor:pointer}",
       ".ggc-acc-user{display:flex;align-items:center;gap:10px}",
       ".ggc-avatar{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,#123a26,#0d2418);border:1px solid rgba(46,224,138,.35);font-size:19px;font-weight:900;color:var(--ac)}",
       ".ggc-acc-name{font-size:16px;font-weight:900;direction:ltr;text-align:right}",
@@ -622,6 +721,9 @@
   function openAccount() {
     try { if (typeof _origPush === "function") _origPush(ggAccountScreen); } catch (e) { }
     ggAccountScreen();
+    loadAccount().then(function () {
+      if (document.getElementById("ggc-back")) ggAccountScreen();
+    });
   }
 
   function esc(s) {
@@ -650,22 +752,26 @@
     if (!session) {
       host.innerHTML = '' +
         '<div class="hdr"><div class="l"><span class="pos">الحساب</span></div>' + back + "</div>" +
-        '<div class="ggc-field"><label for="ggc-user">اسم المستخدم</label>' +
+        '<div class="ggc-field" id="ggc-user-wrap" hidden><label for="ggc-user">اسم المستخدم</label>' +
         '<input class="ggc-input" id="ggc-user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="tarik10"></div>' +
+        '<div class="ggc-field"><label for="ggc-email">الإيميل</label>' +
+        '<input class="ggc-input" id="ggc-email" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="name@example.com"></div>' +
         '<div class="ggc-field"><label for="ggc-pass">الباسورد</label>' +
         '<input class="ggc-input" id="ggc-pass" type="password" dir="ltr" autocomplete="current-password" maxlength="64" placeholder="••••••"></div>' +
         '<div class="ggc-err" id="ggc-err" hidden></div>' +
         '<button class="btn w mt" id="ggc-login">تسجيل الدخول</button>' +
         '<button class="btn g w mt" id="ggc-signup">إنشاء حساب جديد</button>' +
-        '<div class="ggc-note">الاسم بحروف إنجليزي أو أرقام أو _ ، من 3 لـ 20 حرف، وبيتحوّل لحروف صغيرة. الباسورد 6 حروف على الأقل. متكتبش باسورد بتاع حساب مهم عندك.</div>';
-      var lastUser = "";
-      try { lastUser = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { }
-      var userField = document.getElementById("ggc-user");
-      if (userField && lastUser) userField.value = lastUser;
+        '<button class="btn g w mt" id="ggc-forgot">نسيت الباسورد؟</button>' +
+        '<div class="ggc-note">الدخول بالإيميل والباسورد. الحساب القديم اللي لسه ماعندوش إيميل يكتب اسم المستخدم في خانة الإيميل. اسم المستخدم الجديد بحروف إنجليزي أو أرقام أو _ ، من 3 لـ 20 حرف. الباسورد 6 حروف على الأقل، ومتكتبش باسورد بتاع حساب مهم عندك.</div>';
+      var lastId = "";
+      try { lastId = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { }
+      var mailField = document.getElementById("ggc-email");
+      if (mailField && lastId) mailField.value = lastId;
       bindGuestScreen();
       return;
     }
     var meta = getMeta();
+    var acc = state.account || {};
     var statusText = state.needsRelogin ? "الجلسة محتاجة دخول تاني" :
       state.syncing || state.busy ? "بيزامن..." :
       state.lastError ? "مشكلة في المزامنة" :
@@ -676,6 +782,15 @@
       '<div class="ggc-acc-user"><div class="ggc-avatar">' + esc(String(session.username || "?").charAt(0).toUpperCase()) + '</div>' +
       '<div><div class="ggc-acc-name">@' + esc(session.username || "—") + "</div>" +
       '<div class="ggc-acc-sub">تقدمك محفوظ على السحابة</div></div></div>' +
+      "</div>" +
+      '<div class="ggc-idcard" id="ggc-idcard">' +
+      '<div class="ggc-idrow"><span class="n">الـ ID</span>' +
+      '<b class="v" dir="ltr" id="ggc-pid">' + esc(acc.player_id || "…") + "</b>" +
+      '<button class="ggc-mini" id="ggc-copy" type="button">نسخ</button>' +
+      '<button class="ggc-mini" id="ggc-share" type="button">مشاركة</button></div>' +
+      '<div class="ggc-idrow"><span class="n">الإيميل</span>' +
+      '<b class="v" dir="ltr">' + esc(acc.email || "—") + "</b>" +
+      '<button class="ggc-mini" id="ggc-editmail" type="button">' + (acc.email ? "تغيير" : "إضافة") + "</button></div>" +
       "</div>" +
       '<div class="rows">' +
       '<div class="row"><span class="n">آخر مزامنة</span><span class="v">' + esc(timeAgo(state.lastSyncAt || meta.lastPushAt)) + "</span></div>" +
@@ -692,7 +807,7 @@
 
   /* دخول تاني من غير ما نمسح أي حاجة: الباسورد بس */
   function reloginDialog() {
-    var user = (state.session && state.session.username) || "";
+    var user = (state.account && state.account.email) || (state.session && state.session.username) || "";
     if (!user) { try { user = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { } }
     var overlay = document.createElement("div");
     overlay.className = "pick-overlay";
@@ -775,14 +890,17 @@
       '<span class="welcome-kicker">GG FOOTBALL</span>' +
       "<h2>سجّل دخولك</h2>" +
       '<p class="note">سجّل عشان تقدمك يتحفظ على السحابة وتلعب مع أصحابك. مش دلوقتي؟ كمّل كضيف وهتلاقي تقدمك زي ما هو.</p>' +
-      '<div class="ggc-field"><label for="ggc-lp-user">اسم المستخدم</label>' +
-      '<input class="ggc-input" id="ggc-lp-user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="tarik10" value="' + esc(lastUser) + '"></div>' +
+      '<div class="ggc-field" id="ggc-lp-name-wrap" hidden><label for="ggc-lp-user">اسم المستخدم</label>' +
+      '<input class="ggc-input" id="ggc-lp-user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="tarik10"></div>' +
+      '<div class="ggc-field"><label for="ggc-lp-email">الإيميل</label>' +
+      '<input class="ggc-input" id="ggc-lp-email" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="name@example.com" value="' + esc(lastUser) + '"></div>' +
       '<div class="ggc-field"><label for="ggc-lp-pass">الباسورد</label>' +
       '<input class="ggc-input" id="ggc-lp-pass" type="password" dir="ltr" autocomplete="current-password" maxlength="64" placeholder="••••••"></div>' +
       '<div class="ggc-err" id="ggc-lp-err" hidden></div>' +
       '<div class="pick-actions">' +
       '<button type="button" class="btn w" id="ggc-lp-login">تسجيل الدخول</button>' +
       '<button type="button" class="btn g" id="ggc-lp-signup">حساب جديد</button>' +
+      '<button type="button" class="btn g" id="ggc-lp-forgot">نسيت الباسورد؟</button>' +
       '<button type="button" class="btn g" id="ggc-lp-guest">كمّل كضيف</button>' +
       "</div></div>";
     document.body.appendChild(overlay);
@@ -796,12 +914,19 @@
       errBox.hidden = false;
       errBox.textContent = msg;
     }
-    function values() {
+    function values(isNew) {
       var u = normalizeUsername((overlay.querySelector("#ggc-lp-user") || {}).value);
       var pass = (overlay.querySelector("#ggc-lp-pass") || {}).value || "";
-      if (!/^[a-z0-9_]{3,20}$/.test(u)) { showPopupError("اسم المستخدم لازم يكون من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _"); return null; }
+      var mail = ((overlay.querySelector("#ggc-lp-email") || {}).value || "").trim();
       if (pass.length < 6) { showPopupError("الباسورد لازم 6 حروف على الأقل"); return null; }
-      return { user: u, pass: pass };
+      if (isNew) {
+        if (!/^[a-z0-9_]{3,20}$/.test(u)) { showPopupError("اسم المستخدم لازم يكون من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _"); return null; }
+        if (!isEmail(mail)) { showPopupError("اكتب إيميل صح بالشكل ده: name@example.com"); return null; }
+      } else if (mail.indexOf("@") >= 0 ? !isEmail(mail) : !/^[a-z0-9_]{3,20}$/.test(normalizeUsername(mail))) {
+        showPopupError("اكتب إيميل صح بالشكل ده: name@example.com");
+        return null;
+      }
+      return { user: u, pass: pass, email: mail };
     }
     function busy(on) {
       [loginBtn, signupBtn].forEach(function (b) { if (b) b.disabled = !!on; });
@@ -810,23 +935,29 @@
     }
     function run(isNew) {
       if (errBox) errBox.hidden = true;
-      var form = values();
+      var form = values(isNew);
       if (!form) return;
       busy(true);
-      var call = isNew ? signUp(form.user, form.pass) : signIn(form.user, form.pass);
+      var call = isNew ? signUp(form.user, form.email, form.pass) : signIn(form.email, form.pass);
       call.then(function (session) {
         busy(false);
         markPopupSeen();
         overlay.remove();
         saveSession(session);
-        try { localStorage.setItem(LAST_USER_KEY, session.username || ""); } catch (e) { }
         state.needsRelogin = false;
         state.deadSince = 0;
         state.retryDelay = 0;
         if (state.retryTimer) { clearTimeout(state.retryTimer); state.retryTimer = null; }
         paintBadge("syncing");
-        safeToast(isNew ? "أهلاً بيك يا @" + session.username : "أهلاً بيك تاني يا @" + session.username);
-        syncFromCloud("manual").then(function () { }, function () { });
+        loadAccount().then(function () {
+          var nm = (state.account && state.account.username) || session.username || "";
+          try {
+            var acc = state.account || {};
+            localStorage.setItem(LAST_USER_KEY, acc.email || acc.username || form.email || "");
+          } catch (e) { }
+          safeToast((isNew ? "أهلاً بيك يا @" : "أهلاً بيك تاني يا @") + nm);
+          syncFromCloud("manual").then(function () { }, function () { });
+        });
       }).catch(function (err) {
         busy(false);
         showPopupError(authErrorText(err));
@@ -834,11 +965,169 @@
     }
 
     if (loginBtn) loginBtn.onclick = function () { run(false); };
-    if (signupBtn) signupBtn.onclick = function () { run(true); };
+    if (signupBtn) signupBtn.onclick = function () {
+      var wrap = overlay.querySelector("#ggc-lp-name-wrap");
+      if (wrap && wrap.hidden) {
+        wrap.hidden = false;
+        signupBtn.textContent = "إنشاء الحساب";
+        var f = overlay.querySelector("#ggc-lp-user");
+        if (f) f.focus();
+        return;
+      }
+      run(true);
+    };
+    var forgotBtn = overlay.querySelector("#ggc-lp-forgot");
+    if (forgotBtn) forgotBtn.onclick = function () {
+      forgotDialog((overlay.querySelector("#ggc-lp-email") || {}).value || "");
+    };
     var guestBtn = overlay.querySelector("#ggc-lp-guest");
     if (guestBtn) guestBtn.onclick = function () { markPopupSeen(); overlay.remove(); };
     var passField = overlay.querySelector("#ggc-lp-pass");
     if (passField) passField.addEventListener("keydown", function (e) { if (e.key === "Enter") run(false); });
+  }
+
+  /* إضافة/تغيير الإيميل من شاشة الحساب.
+     بيتسجل على صف الحساب على طول (والدخول بيه يشتغل)، وبنسأل سوبابيز كمان
+     تغيّر إيميل الدخول نفسه — دي بتبعت رسالة تأكيد على الإيميل الجديد. */
+  function emailDialog() {
+    var current = (state.account && state.account.email) || "";
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-dialog", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      "<h2>إيميل الحساب</h2>" +
+      '<p>الإيميل ده هو اللي هتدخل بيه، وهو اللي بيتبعت عليه لينك الباسورد لو نسيته. اكتب إيميل بتاعك إنت، ومتكتبش إيميل حد تاني.</p>' +
+      '<div class="ggc-field"><label for="ggc-em">الإيميل</label>' +
+      '<input class="ggc-input" id="ggc-em" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="name@example.com" value="' + esc(current) + '"></div>' +
+      '<div class="ggc-err" id="ggc-em-err" hidden></div>' +
+      '<div class="pick-actions"><button type="button" class="btn w" id="ggc-em-save">حفظ</button>' +
+      '<button type="button" class="btn g" id="ggc-em-cancel">إلغاء</button></div></div>';
+    document.body.appendChild(overlay);
+    var err = overlay.querySelector("#ggc-em-err");
+    overlay.querySelector("#ggc-em-cancel").onclick = function () { overlay.remove(); };
+    overlay.querySelector("#ggc-em-save").onclick = function () {
+      var v = (overlay.querySelector("#ggc-em").value || "").trim().toLowerCase();
+      if (!isEmail(v)) { err.hidden = false; err.textContent = "اكتب إيميل صح بالشكل ده: name@example.com"; return; }
+      err.hidden = true;
+      claimAccount(state.session, null, v).then(function () {
+        var token = (state.session && state.session.access_token) || "";
+        return api("/auth/v1/user", { method: "PUT", token: token, body: { email: v } })
+          .then(function () { return "sent"; }, function () { return "stored"; });
+      }).then(function (how) {
+        overlay.remove();
+        safeToast(how === "sent"
+          ? "الإيميل اتسجل. هيجيلك لينك تأكيد عليه، وبعد ما تأكده الدخول هيبقى بيه."
+          : "الإيميل اتسجل، والدخول بيه شغال من دلوقتي.");
+        loadAccount().then(function () { ggAccountScreen(); }, function () { ggAccountScreen(); });
+      }, function (e2) { err.hidden = false; err.textContent = authErrorText(e2); });
+    };
+  }
+
+  /* ---------- نسيت الباسورد ---------- */
+  function gameUrl() {
+    try { return location.origin + location.pathname; } catch (e) { return ""; }
+  }
+
+  function forgotDialog(prefill) {
+    if (document.querySelector("[data-ggc-forgot]")) return;
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-forgot", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      "<h2>نسيت الباسورد؟</h2>" +
+      "<p>اكتب إيميل حسابك، وهيبعتلك لينك تغيّر منه الباسورد. الحساب القديم اللي لسه ماغيّرش إيميل الدخول: يدخل باسم المستخدم الأول ويضيف إيميله من شاشة الحساب.</p>" +
+      '<div class="ggc-field"><label for="ggc-fp-email">الإيميل</label>' +
+      '<input class="ggc-input" id="ggc-fp-email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="name@example.com" value="' + esc(prefill || "") + '"></div>' +
+      '<div class="ggc-err" id="ggc-fp-err" hidden></div>' +
+      '<div class="pick-actions"><button type="button" class="btn w" id="ggc-fp-go">ابعت اللينك</button>' +
+      '<button type="button" class="btn g" id="ggc-fp-cancel">إلغاء</button></div></div>';
+    document.body.appendChild(overlay);
+    var err = overlay.querySelector("#ggc-fp-err");
+    overlay.querySelector("#ggc-fp-cancel").onclick = function () { overlay.remove(); };
+    overlay.querySelector("#ggc-fp-go").onclick = function () {
+      var v = (overlay.querySelector("#ggc-fp-email").value || "").trim().toLowerCase();
+      if (!isEmail(v)) { err.hidden = false; err.textContent = "اكتب إيميل صح بالشكل ده: name@example.com"; return; }
+      err.hidden = true;
+      var body = { email: v };
+      var back = gameUrl();
+      if (back) body.redirect_to = back;
+      api("/auth/v1/recover", { method: "POST", body: body }).then(function () {
+        overlay.remove();
+        dialog("شوف إيميلك", ["لو الإيميل ده على حساب عندنا، هيجيلك لينك خلال دقيقة. لو ماجالكش، بص في الـ Spam أو كلّم صاحب اللعبة."], [{ label: "تمام", kind: "w" }]);
+      }, function (e2) { err.hidden = false; err.textContent = authErrorText(e2); });
+    };
+  }
+
+  /* ---------- لينك الباسورد اللي راجع من الإيميل ---------- */
+  function recoveryFromHash() {
+    var h = "";
+    try { h = String(location.hash || ""); } catch (e) { return false; }
+    if (h.indexOf("access_token=") < 0 || h.indexOf("type=recovery") < 0) return false;
+    var q = {};
+    h.replace(/^#/, "").split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
+    });
+    if (!q.access_token) return false;
+    /* الـ user_id من جوه التوكن نفسه، عشان الجلسة تبقى كاملة من غير شبكة */
+    var uid = "";
+    try {
+      var parts = String(q.access_token).split(".");
+      if (parts.length > 2) {
+        var b = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b.length % 4) b += "=";
+        var payload = JSON.parse(atob(b));
+        uid = payload.sub || "";
+      }
+    } catch (e) { }
+    var s = {
+      access_token: q.access_token,
+      refresh_token: q.refresh_token || "",
+      expires_at: Date.now() + 3000000,
+      user_id: uid,
+      username: ""
+    };
+    state.session = s;
+    saveSession(s);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { }
+    api("/auth/v1/user", { token: s.access_token }).then(function (u) {
+      if (u && u.id) { s.user_id = u.id; saveSession(s); }
+    }).catch(function () { });
+    setTimeout(newPasswordDialog, 1200);
+    return true;
+  }
+
+  function newPasswordDialog() {
+    if (document.querySelector("[data-ggc-newpass]")) return;
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-newpass", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      "<h2>باسورد جديد</h2>" +
+      "<p>اكتب الباسورد الجديد لحسابك. هيتغير على طول، وهتدخل بيه من أي جهاز.</p>" +
+      '<div class="ggc-field"><label for="ggc-np1">الباسورد الجديد</label>' +
+      '<input class="ggc-input" id="ggc-np1" type="password" dir="ltr" autocomplete="new-password" maxlength="64"></div>' +
+      '<div class="ggc-field"><label for="ggc-np2">تأكيد الباسورد</label>' +
+      '<input class="ggc-input" id="ggc-np2" type="password" dir="ltr" autocomplete="new-password" maxlength="64"></div>' +
+      '<div class="ggc-err" id="ggc-np-err" hidden></div>' +
+      '<div class="pick-actions"><button type="button" class="btn w" id="ggc-np-save">حفظ</button>' +
+      '<button type="button" class="btn g" id="ggc-np-later">بعدين</button></div></div>';
+    document.body.appendChild(overlay);
+    var err = overlay.querySelector("#ggc-np-err");
+    overlay.querySelector("#ggc-np-later").onclick = function () { overlay.remove(); };
+    overlay.querySelector("#ggc-np-save").onclick = function () {
+      var p1 = overlay.querySelector("#ggc-np1").value || "";
+      var p2 = overlay.querySelector("#ggc-np2").value || "";
+      if (p1.length < 6) { err.hidden = false; err.textContent = "الباسورد لازم 6 حروف على الأقل"; return; }
+      if (p1 !== p2) { err.hidden = false; err.textContent = "الباسوردين مش زي بعض"; return; }
+      err.hidden = true;
+      var token = (state.session && state.session.access_token) || "";
+      api("/auth/v1/user", { method: "PUT", token: token, body: { password: p1 } }).then(function () {
+        overlay.remove();
+        safeToast("الباسورد اتغير. بندخّلك على حسابك...");
+        setTimeout(function () { try { location.reload(); } catch (e) { } }, 800);
+      }, function (e2) { err.hidden = false; err.textContent = authErrorText(e2); });
+    };
   }
 
   function showError(msg) {
@@ -852,8 +1141,11 @@
     var code = String((err && err.code) || "");
     var msg = String((err && err.message) || "");
     var all = code + " " + msg;
-    if (/user_already_exists|already registered|already been registered/i.test(all)) return "الاسم ده محجوز، جرّب اسم تاني.";
-    if (/invalid_credentials|Invalid login credentials/i.test(all)) return "الاسم أو الباسورد غلط.";
+    if (/user_already_exists|already registered|already been registered/i.test(all)) return "الإيميل ده معمول بيه حساب قبل كده. اضغط \"تسجيل الدخول\" بدل حساب جديد.";
+    if (/legacy_fail/i.test(code)) return "اسم المستخدم أو الباسورد غلط. لو حسابك بقى على إيميل، اكتب الإيميل في الخانة بدل الاسم.";
+    if (/invalid_credentials|Invalid login credentials/i.test(all)) return "الإيميل أو الباسورد غلط. لو إنت حساب قديم ولسه مضفتش إيميل، اكتب اسم المستخدم في خانة الإيميل.";
+    if (/email_address_invalid/i.test(all)) return "الإيميل ده مش مقبول. جرّب إيميل حقيقي (Gmail مثلاً) — سوبابيز بترفض example.com.";
+    if (/bad_login/i.test(code)) return "اكتب الإيميل والباسورد.";
     if (/email_not_confirmed/i.test(all)) return "الحساب اتعمل بس محتاج تأكيد البريد. لازم تقفل خيار تأكيد الإيميل في إعدادات سوبابيز (Authentication ← Sign In / Providers ← Email ← Confirm email) وبعدين جرّب تدخل تاني.";
     if (/email_address_invalid/i.test(all)) return "اسم المستخدم مش مقبول. جرّب حروف إنجليزي وأرقام بس.";
     if (/weak_password|Password should be at least|password_too_short/i.test(all)) return "الباسورد ضعيف، لازم 6 حروف على الأقل.";
@@ -861,6 +1153,9 @@
     if (/signup_disabled/i.test(all)) return "التسجيل مقفول في إعدادات المشروع.";
     if (/Failed to fetch|NetworkError|Load failed|network error/i.test(msg)) return "مفيش اتصال بالإنترنت. جرّب تاني لما الشبكة ترجع.";
     if (code === "no_session") return "الحساب اتعمل بس مفيش جلسة. اتأكد إن تأكيد الإيميل مقفول في إعدادات سوبابيز.";
+    if (/bad_email/i.test(code)) return "الإيميل مش مظبوط. اكتبه بالشكل ده: name@example.com";
+    if (/email_taken/i.test(code + " " + msg)) return "الإيميل ده مستخدم في حساب تاني. جرّب إيميل تاني.";
+    if (/username_taken/i.test(code + " " + msg)) return "اسم المستخدم ده محجوز. جرّب اسم تاني.";
     if (code === "needs_relogin") return "الجلسة محتاجة دخول تاني. اضغط \"دخول تاني\" واكتب الباسورد، وتقدمك مش هيضيع.";
     if (/invalid_grant|refresh_token|refresh token|Invalid JWT|Session from session_id claim|session_not_found/i.test(all) ||
       (/validation_failed/i.test(all) && /token/i.test(all))) {
@@ -877,24 +1172,38 @@
     return u;
   }
 
-  function readForm() {
+  function readForm(isNew) {
     var user = normalizeUsername((document.getElementById("ggc-user") || {}).value);
     var pass = (document.getElementById("ggc-pass") || {}).value || "";
-    if (!/^[a-z0-9_]{3,20}$/.test(user)) {
-      showError("اسم المستخدم لازم يكون من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _");
+    var email = ((document.getElementById("ggc-email") || {}).value || "").trim();
+    if (isNew) {
+      if (!/^[a-z0-9_]{3,20}$/.test(user)) {
+        showError("اسم المستخدم لازم يكون من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _");
+        return null;
+      }
+      if (!isEmail(email)) { showError("اكتب إيميل صح بالشكل ده: name@example.com"); return null; }
+    } else if (email.indexOf("@") >= 0 ? !isEmail(email) : !/^[a-z0-9_]{3,20}$/.test(normalizeUsername(email))) {
+      showError("اكتب إيميل صح بالشكل ده: name@example.com");
       return null;
     }
     if (pass.length < 6) { showError("الباسورد لازم 6 حروف على الأقل"); return null; }
-    return { user: user, pass: pass };
+    return { user: user, pass: pass, email: email };
   }
 
   function afterAuth(session, isNew) {
     saveSession(session);
     markPopupSeen();
+    ensureAccount();
     try { localStorage.setItem(LAST_USER_KEY, session.username || ""); } catch (e) { }
     paintBadge("ok");
     state.ready = false;
-    syncFromCloud("manual").then(function () {
+    loadAccount().then(function () {
+      try {
+        var acc = state.account || {};
+        localStorage.setItem(LAST_USER_KEY, acc.email || acc.username || session.username || "");
+      } catch (e) { }
+      return syncFromCloud("manual");
+    }).then(function () {
       if (isNew) safeToast("تم إنشاء الحساب");
       if (document.getElementById("ggc-back")) ggAccountScreen();
     }).catch(function (err) {
@@ -916,10 +1225,10 @@
     }
     function run(isNew) {
       if (errBox) errBox.hidden = true;
-      var form = readForm();
+      var form = readForm(isNew);
       if (!form) return;
       busy(true);
-      var call = isNew ? signUp(form.user, form.pass) : signIn(form.user, form.pass);
+      var call = isNew ? signUp(form.user, form.email, form.pass) : signIn(form.email, form.pass);
       call.then(function (session) {
         busy(false);
         afterAuth(session, isNew);
@@ -928,8 +1237,23 @@
         showError(authErrorText(err));
       });
     }
-    if (signupBtn) signupBtn.onclick = function () { run(true); };
+    var nameWrap = document.getElementById("ggc-user-wrap");
+    if (signupBtn) signupBtn.onclick = function () {
+      /* أول ضغطة بتفتح خانة اسم المستخدم، والتانية بتنشئ الحساب */
+      if (nameWrap && nameWrap.hidden) {
+        nameWrap.hidden = false;
+        signupBtn.textContent = "إنشاء الحساب";
+        var f = document.getElementById("ggc-user");
+        if (f) f.focus();
+        return;
+      }
+      run(true);
+    };
     if (loginBtn) loginBtn.onclick = function () { run(false); };
+    var forgotBtn = document.getElementById("ggc-forgot");
+    if (forgotBtn) forgotBtn.onclick = function () {
+      forgotDialog((document.getElementById("ggc-email") || {}).value || "");
+    };
     var pass = document.getElementById("ggc-pass");
     if (pass) pass.addEventListener("keydown", function (e) { if (e.key === "Enter") run(false); });
   }
@@ -952,6 +1276,34 @@
         showError(authErrorText(err));
       });
     };
+
+    var copyBtn = document.getElementById("ggc-copy");
+    if (copyBtn) copyBtn.onclick = function () {
+      var id = (state.account && state.account.player_id) || "";
+      if (!id) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id);
+        else {
+          var ta = document.createElement("textarea");
+          ta.value = id; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }
+        safeToast("الـ ID اتنسخ");
+      } catch (e) { safeToast("مش قادر أنسخ، اكتبه بإيدك: " + id); }
+    };
+    var shareBtn = document.getElementById("ggc-share");
+    if (shareBtn) shareBtn.onclick = function () {
+      var id = (state.account && state.account.player_id) || "";
+      if (!id) return;
+      var text = "الـ ID بتاعي في GG: " + id;
+      try {
+        if (navigator.share) { navigator.share({ text: text }).catch(function () { }); return; }
+      } catch (e) { }
+      if (copyBtn) copyBtn.click();
+      else safeToast(text);
+    };
+    var mailBtn = document.getElementById("ggc-editmail");
+    if (mailBtn) mailBtn.onclick = emailDialog;
 
     var reloginBtn = document.getElementById("ggc-relogin");
     if (reloginBtn) reloginBtn.onclick = reloginDialog;
@@ -1100,6 +1452,7 @@
   /* ---------- التشغيل ---------- */
   function boot() {
     injectStyle();
+    recoveryFromHash();
     injectHomeButton();
     try {
       var appNode = appEl();
@@ -1109,6 +1462,7 @@
     } catch (e) { }
     state.session = readSession();
     if (state.session) saveSession(state.session);
+    if (state.session) ensureAccount();
     state.pushedSig = getMeta().pushedSig || "";
     if (!state.session) { paintBadge("guest"); startPolling(); maybeLoginPopup(); return; }
     var meta = getMeta();
