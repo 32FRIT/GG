@@ -31,27 +31,22 @@
       return (info.area === "starter" ? S.starters[info.index] : S.bench[info.index]) || null;
     }
 
+    /* أي لاعب في أي خانة (نفس قاعدة التشكيلة) */
     function draftDragCanDrop(src, dst) {
       if (!S || !src || !dst) return false;
       if (src.area === dst.area && src.index === dst.index) return false;
-      const srcPlayer = draftDragPlayer(src);
-      if (!srcPlayer) return false;
+      return !!draftDragPlayer(src);
+    }
+
+    /* الخانة المناسبة للاعب = الحلقة الخضرا وقت السحب */
+    function draftDragSuits(src, dst) {
+      const player = draftDragPlayer(src);
+      if (!player || !dst) return false;
       if (dst.area === "bench") {
         const group = choiceBenchGroup(dst.index);
-        if (group && !choicePlayerFitsGroup(srcPlayer, group)) return false;
-      } else if (!choicePlayerFitsRole(srcPlayer, S.roles[dst.index])) return false;
-      const dstPlayer = draftDragPlayer(dst);
-      if (dstPlayer) {
-        if (src.area === "bench") {
-          /* الأساسي اللي بيروح مكان الاحتياطي لازم يناسب مجموعة مكان الاحتياطي نفسه */
-          const benchGroup = choiceBenchGroup(src.index);
-          if (benchGroup && !choicePlayerFitsGroup(dstPlayer, benchGroup)) return false;
-        } else if (dst.area === "bench") {
-          const group = choiceBenchGroup(src.index);
-          if (group && !choicePlayerFitsGroup(dstPlayer, group)) return false;
-        } else if (!choicePlayerFitsRole(dstPlayer, S.roles[src.index])) return false;
+        return !group || choicePlayerFitsGroup(player, group);
       }
-      return true;
+      return choicePlayerFitsRole(player, S.roles[dst.index]);
     }
 
     function draftDragDrop(src, dst) {
@@ -67,8 +62,7 @@
         S.starters[src.index] = dstPlayer || null;
       } else if (src.area === "bench" && dst.area === "starter") {
         S.starters[dst.index] = srcPlayer;
-        const group = choiceBenchGroup(src.index);
-        S.bench[src.index] = dstPlayer && (!group || choicePlayerFitsGroup(dstPlayer, group)) ? dstPlayer : null;
+        S.bench[src.index] = dstPlayer || null;
       } else {
         S.bench[dst.index] = srcPlayer;
         S.bench[src.index] = dstPlayer || null;
@@ -93,16 +87,6 @@
       const benchPlayer = S.bench[benchIndex];
       const starterPlayer = S.starters[starterIndex];
       if (!benchPlayer) return drawChoiceLineup();
-      const role = S.roles[starterIndex];
-      if (!choicePlayerFitsRole(benchPlayer, role)) {
-        toast(`الاحتياطي ده لا يناسب مركز ${POS_NAME[role] || role}`);
-        return drawChoiceLineup();
-      }
-      const group = choiceBenchGroup(benchIndex);
-      if (starterPlayer && group && !choicePlayerFitsGroup(starterPlayer, group)) {
-        toast("اللاعب لا يناسب مكان الاحتياطي");
-        return drawChoiceLineup();
-      }
       S.starters[starterIndex] = benchPlayer;
       S.bench[benchIndex] = starterPlayer || null;
       S.team = S.starters.filter(Boolean);
@@ -123,6 +107,7 @@
         isSource: el => !!draftDragPlayer(draftDragSlot(el)),
         parse: draftDragSlot,
         canDrop: draftDragCanDrop,
+        highlight: draftDragSuits,
         onActivate: () => { if (!S.choiceBenchVisible) { S.choiceBenchVisible = true; drawChoiceLineup(true); } },
         onDrop: (src, dst) => draftDragDrop(src, dst),
         onInvalid: () => toast("اللاعب مش مناسب للمكان ده"),
@@ -385,9 +370,7 @@
           if (Number.isInteger(S.choiceSelectedIndex)) {
             const sourceIndex = S.choiceSelectedIndex;
             const sourcePlayer = S.starters[sourceIndex];
-            const targetRole = S.roles[targetIndex];
-            if (!sourcePlayer || !choicePlayerFitsRole(sourcePlayer, targetRole)) {
-              toast(`هذا اللاعب لا يلائم مركز ${POS_NAME[targetRole] || targetRole}`);
+            if (!sourcePlayer) {
               S.choiceSelectedIndex = null;
               drawChoiceLineup();
               return;
@@ -427,17 +410,9 @@
           if (Number.isInteger(S.choiceSelectedIndex)) {
             const starterIndex = S.choiceSelectedIndex;
             const starterPlayer = S.starters[starterIndex];
-            const benchGroup = choiceBenchGroup(index);
-            if (!starterPlayer || (benchGroup && !choicePlayerFitsGroup(starterPlayer, benchGroup))) {
-              toast("اللاعب لا يناسب مكان الاحتياطي");
-              return;
-            }
+            if (!starterPlayer) return;
             /* تبديل حقيقي: الاحتياطي الموجود بيروح مكان اللاعب بدل ما يتمسح */
             const benchPlayer = S.bench[index] || null;
-            if (benchPlayer && !choicePlayerFitsRole(benchPlayer, S.roles[starterIndex])) {
-              toast("الاحتياطي ده لا يناسب مركز اللاعب");
-              return;
-            }
             S.bench[index] = starterPlayer;
             S.starters[starterIndex] = benchPlayer;
             S.choiceSelectedIndex = null;
@@ -461,10 +436,6 @@
             if (!sourcePlayer) {
               S.choiceBenchSelectedIndex = null;
               return drawChoiceLineup();
-            }
-            if (choiceBenchGroup(index) && !choicePlayerFitsGroup(sourcePlayer, choiceBenchGroup(index))) {
-              toast("اللاعب لا يناسب مكان الاحتياطي");
-              return;
             }
             S.bench[index] = sourcePlayer;
             S.bench[sourceIndex] = null;

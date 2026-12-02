@@ -71,15 +71,29 @@
       const starterRoles = formationRoleSlots(formationId);
       const starterGroups = formationSlots(formationId);
       const starters = starterGroups.map(() => null);
-      /* 1) main role  2) extra role  3) same group */
-      [(item, role) => item.role === role, (item, role) => playsRole(item, role)].forEach(match => {
+      /* 1) main role  2) extra role  3) same line. أي حد لسه ملوش مكان بينزل
+         في أول خانة فاضية، عشان تغيير الخطة مايتلغيش أبدًا. */
+      [
+        (item, role) => item.role === role,
+        (item, role) => playsRole(item, role),
+        (item, role, group) => playsGroup(item, group)
+      ].forEach(match => {
         starterRoles.forEach((role, i) => {
           if (starters[i] !== null) return;
-          const found = inventory.find(item => remaining.has(item.n) && match(item, role));
+          const found = inventory.find(item => remaining.has(item.n) && match(item, role, starterGroups[i]));
           if (found) { remaining.delete(found.n); starters[i] = found.n; }
         });
       });
-      /* مفيش تعبئة بالخط: اللاعب مايتحطش غير في مركزه أو مركز بديل ليه */
+      /* لسه فيه خانة أساسية فاضية؟ بنكمّلها بأقوى الباقي قبل ما ننزل بالباقي للبنش */
+      inventory.filter(player => remaining.has(player.n))
+        .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
+        .forEach(player => {
+          if (!remaining.has(player.n)) return;
+          const starterIndex = starters.findIndex(name => name === null);
+          if (starterIndex === -1) return;
+          starters[starterIndex] = player.n;
+          remaining.delete(player.n);
+        });
       const bench = Array(BENCH_SLOT_POSITIONS.length).fill(null);
       fixedBench.forEach((name, index) => {
         if (name) bench[index] = name;
@@ -94,10 +108,17 @@
           remaining.delete(player.n);
         }
       });
+      /* الباقي: أي خانة فاضية في الاحتياطي، وبعدها أي خانة فاضية في الأساسي */
       inventory.filter(player => remaining.has(player.n))
         .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
-        .slice(0, BENCH_SLOT_POSITIONS.length - fixedCount)
-        .forEach((player, index) => { bench[fixedCount + index] = player.n; });
+        .forEach(player => {
+          if (!remaining.has(player.n)) return;
+          let index = bench.findIndex((name, i) => name === null && BENCH_SLOT_POSITIONS[i] === null);
+          if (index === -1) index = bench.findIndex(name => name === null);
+          if (index !== -1) { bench[index] = player.n; remaining.delete(player.n); return; }
+          const starterIndex = starters.findIndex(name => name === null);
+          if (starterIndex !== -1) { starters[starterIndex] = player.n; remaining.delete(player.n); }
+        });
 
       return { starters, bench };
     }
@@ -110,22 +131,19 @@
       if (club.formation === formationId) return screenMyTeam();
 
       const previous = snapshotClubProgress();
+      const before = [...club.starters, ...club.bench].filter(Boolean);
       const lineup = arrangeClubForFormation(club, formationId);
-      const ownedCount = [...club.starters, ...club.bench].filter(Boolean).length;
-      const placedCount = [...lineup.starters, ...lineup.bench].filter(Boolean).length;
-      if (placedCount < ownedCount) {
-        const placedNames = new Set([...lineup.starters, ...lineup.bench].filter(Boolean));
-        const left = [...club.starters, ...club.bench].filter(name => name && !placedNames.has(name)).map(name => findPlayer(name)).filter(Boolean);
-        const need = left.map(player => `${player.n} (${POS_SHORT[player.role] || player.role})`).join("، ");
-        return toast(`التشكيلة دي مش مناسبة للاعبينك: ${need} ملهمش مركز فيها. اللاعب بيلعب بس في مركزه أو مراكزه البديلة`);
-      }
+      const seated = new Set([...lineup.starters, ...lineup.bench].filter(Boolean));
+      const left = before.filter(name => !seated.has(name));
       club.formation = formationId;
       club.starters = lineup.starters;
       club.bench = lineup.bench;
       selectedSquadSlot = null;
       showBench = false;
       if (!commitClubProgress(previous)) return screenMyTeam();
-      toast(`تم تغيير التشكيلة إلى ${formationId}`);
+      toast(left.length
+        ? `تم تغيير التشكيلة إلى ${formationId} · ${left.length} لاعب مالهمش مكان`
+        : `تم تغيير التشكيلة إلى ${formationId}`);
       screenMyTeam();
     }
 
@@ -141,15 +159,10 @@
       club.ownedFormations[freeIndex] = formationId;
       delete club.assetCosts.formations[oldFreeFormation];
       club.assetCosts.formations[formationId] = 0;
+      const before = [...club.starters, ...club.bench].filter(Boolean);
       const lineup = arrangeClubForFormation(club, formationId);
-      const ownedCount = [...club.starters, ...club.bench].filter(Boolean).length;
-      const placedCount = [...lineup.starters, ...lineup.bench].filter(Boolean).length;
-      if (placedCount < ownedCount) {
-        const placedNames = new Set([...lineup.starters, ...lineup.bench].filter(Boolean));
-        const left = [...club.starters, ...club.bench].filter(name => name && !placedNames.has(name)).map(name => findPlayer(name)).filter(Boolean);
-        const need = left.map(player => `${player.n} (${POS_SHORT[player.role] || player.role})`).join("، ");
-        return toast(`التشكيلة دي مش مناسبة للاعبينك: ${need} ملهمش مركز فيها. اللاعب بيلعب بس في مركزه أو مراكزه البديلة`);
-      }
+      const seated = new Set([...lineup.starters, ...lineup.bench].filter(Boolean));
+      const left = before.filter(name => !seated.has(name));
       club.formation = formationId;
       club.starters = lineup.starters;
       club.bench = lineup.bench;
@@ -264,7 +277,14 @@
         : null;
     }
 
-    function canPlayerUseSlot(playerName, slot) {
+    /* أي لاعب ينفع في أي خانة: أساسي أو احتياطي، والحارس كمان. المركز الغلط
+       بيتعلّم عليه بعلامة حمرا وبيخصم من تقييمه، بس مابيمنعش الوضع. */
+    function canPlayerUseSlot(playerName) {
+      return !!findPlayer(playerName);
+    }
+
+    /* نفس القاعدة القديمة، بقت للتنبيه بس: الخانة دي مناسبة للاعب؟ (الحلقة الخضرا) */
+    function slotSuitsPlayer(playerName, slot) {
       const requiredPosition = squadSlotPosition(slot);
       const requiredRole = squadSlotRole(slot);
       const player = findPlayer(playerName);
@@ -296,16 +316,7 @@
       }
       const sourceName = squadSlotPlayer(source);
       const targetName = squadSlotPlayer(target);
-      if (!sourceName || !canPlayerUseSlot(sourceName, target)) {
-        const targetRole = squadSlotRole(target) || squadSlotPosition(target);
-        toast(`${sourceName || "اللاعب"} مش ينفع يلعب في مركز ${POS_NAME[targetRole] || "ده"}`);
-        return;
-      }
-      if (targetName && !canPlayerUseSlot(targetName, source)) {
-        const sourceRole = squadSlotRole(source) || squadSlotPosition(source);
-        toast(`${targetName} مش ينفع يلعب في مركز ${POS_NAME[sourceRole] || "ده"} — انقله للاحتياطي الأول`);
-        return;
-      }
+      if (!sourceName) return;
 
       const sourceKey = source.area === "starter" ? "starters" : "bench";
       const targetKey = target.area === "starter" ? "starters" : "bench";
@@ -345,6 +356,157 @@
       screenMyTeam();
     }
 
+    /* ================= أفضل تشكيلة ================= */
+    let bestXIPreview = null;
+
+    /* كل لاعب متاح: الأساسي والاحتياطي الأول (وهما صاحب النسخة الأصلية)، وبعدهم
+       نسخ أضافي اللاعبين — نسخة واحدة لكل لاعب. */
+    function bestXIPool(club) {
+      const seen = new Set();
+      const pool = [];
+      const add = (name, from) => {
+        const player = findPlayer(name);
+        if (!player || seen.has(player.pid)) return;
+        seen.add(player.pid);
+        pool.push({ name: player.n, player, from });
+      };
+      [...club.starters, ...club.bench].filter(Boolean).forEach(name => add(name, "squad"));
+      loadClubStore().forEach(name => add(name, "store"));
+      return pool;
+    }
+
+    /* أقوى ١١ للخطة الحالية: أعلى تقييم فعلي لكل خانة (بعد خصم المركز الغلط)،
+       وبعدهم أقوى الباقي على البنش. */
+    function bestXILineup(formationId) {
+      const club = guestProgress.club;
+      if (!club) return null;
+      const roles = formationRoleSlots(formationId);
+      const groups = formationSlots(formationId);
+      const pool = bestXIPool(club);
+      const starters = Array(roles.length).fill(null);
+      const used = new Set();
+      const pairs = [];
+      pool.forEach(candidate => roles.forEach((role, index) => {
+        pairs.push({
+          name: candidate.name,
+          index,
+          value: slotEffectiveRating(candidate.player, role, groups[index]),
+          rating: candidate.player.r
+        });
+      }));
+      pairs.sort((a, b) => b.value - a.value || b.rating - a.rating || a.index - b.index);
+      pairs.forEach(pair => {
+        if (starters[pair.index] !== null || used.has(pair.name)) return;
+        starters[pair.index] = pair.name;
+        used.add(pair.name);
+      });
+      const rest = pool.filter(candidate => !used.has(candidate.name))
+        .sort((a, b) => b.player.r - a.player.r || a.name.localeCompare(b.name));
+      const bench = Array(BENCH_SLOT_POSITIONS.length).fill(null);
+      BENCH_SLOT_POSITIONS.forEach((position, index) => {
+        if (!position) return;
+        const pick = rest.find(candidate => !used.has(candidate.name) && playsGroup(candidate.player, position));
+        if (pick) { bench[index] = pick.name; used.add(pick.name); }
+      });
+      for (let index = 0; index < bench.length; index++) {
+        if (bench[index] !== null) continue;
+        const pick = rest.find(candidate => !used.has(candidate.name));
+        if (!pick) break;
+        bench[index] = pick.name;
+        used.add(pick.name);
+      }
+      const fromStore = pool
+        .filter(candidate => candidate.from === "store" && used.has(candidate.name))
+        .map(candidate => candidate.name);
+      const chosen = starters.map(name => name && findPlayer(name)).filter(Boolean);
+      const base = chosen.length === 11 ? lineupBaseRating(chosen, formationId) : null;
+      const coach = COACHES.find(item => item.n === club.coach);
+      return {
+        formation: formationId,
+        starters,
+        bench,
+        fromStore,
+        overall: base === null ? null : coach ? coachAdjustedPower(base, coach) : base
+      };
+    }
+
+    function openBestXIPreview() {
+      const club = guestProgress.club;
+      if (!club) return;
+      const lineup = bestXILineup(club.formation);
+      if (!lineup) return;
+      bestXIPreview = lineup;
+      selectedSquadSlot = null;
+      screenMyTeam();
+    }
+
+    function closeBestXIPreview() {
+      if (!bestXIPreview) return;
+      bestXIPreview = null;
+      screenMyTeam();
+    }
+
+    function bestXIBarHTML(preview, currentOverall) {
+      const before = currentOverall === null ? "—" : currentOverall;
+      const after = preview.overall === null ? "—" : preview.overall;
+      return `<div class="best-xi-bar" role="status">
+      <div class="best-xi-info">
+        <b>أفضل تشكيلة · <span dir="ltr">${esc(preview.formation)}</span></b>
+        <span>OVR <b dir="ltr">${after}</b> بدل <span dir="ltr">${before}</span>${preview.fromStore.length ? ` · ${preview.fromStore.length} من الأضافي` : ""}</span>
+      </div>
+      <div class="best-xi-actions">
+        <button class="btn w sm" id="best-xi-apply" type="button">طبّق</button>
+        <button class="btn g sm" id="best-xi-cancel" type="button">إلغاء</button>
+      </div>
+    </div>`;
+    }
+
+    function ensureBestXIStyle() {
+      if (document.getElementById("gg-best-xi-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-best-xi-style";
+      style.textContent = `
+.best-xi-bar{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:16px;border:1px solid rgba(46,224,138,.55);background:rgba(6,12,20,.94);
+  box-shadow:0 14px 30px rgba(0,0,0,.5);color:#eaf3ff}
+.best-xi-info{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.35}
+.best-xi-info b{font-size:13px}
+.best-xi-info span{opacity:.85}
+.best-xi-info span b{color:#2ee08a;font-size:13px}
+.best-xi-actions{display:flex;gap:6px;flex:0 0 auto}
+`;
+      document.head.appendChild(style);
+    }
+
+    /* التطبيق: نسخ الأضافي بتدخل بالتشكيلة، واللي خرج من التشكيلة بيرجع للأضافي،
+       وجدول الأسعار بيتظبط عشان اللعبة مايعتبرش التشكيلة غلط. */
+    function applyBestXIPreview() {
+      const preview = bestXIPreview;
+      const club = guestProgress.club;
+      if (!preview || !club) return;
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const before = [...club.starters, ...club.bench].filter(Boolean);
+      const seated = new Set([...preview.starters, ...preview.bench].filter(Boolean));
+      const displaced = before.filter(name => !seated.has(name));
+      let nextStore = previousStore.slice();
+      preview.fromStore.forEach(name => { nextStore = removeOneClubStoreCopy(nextStore, name); });
+      nextStore = nextStore.concat(displaced);
+      Object.keys(club.assetCosts.players).forEach(name => {
+        if (!seated.has(name)) delete club.assetCosts.players[name];
+      });
+      preview.fromStore.forEach(name => { club.assetCosts.players[name] = 0; });
+      club.starters = preview.starters.slice();
+      club.bench = preview.bench.slice();
+      bestXIPreview = null;
+      if (!saveClubStore(nextStore)) { restoreClubProgress(previous); return screenMyTeam(); }
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return screenMyTeam(); }
+      toast(preview.fromStore.length
+        ? `تم ترتيب أفضل تشكيلة · دخل ${preview.fromStore.length} من الأضافي`
+        : "تم ترتيب أفضل تشكيلة");
+      screenMyTeam();
+    }
+
     function screenMyTeam() {
       if (!guestProgress.club) return screenClubFormations();
       processPendingStarKeeperPlayers();
@@ -353,12 +515,18 @@
       if (selectedSquadSlot && selectedSquadSlot.area === "bench") showBench = true;
       _origPush(screenMyTeam);
       const club = guestProgress.club;
+      if (bestXIPreview && bestXIPreview.formation !== club.formation) bestXIPreview = null;
+      const preview = bestXIPreview;
+      const viewClub = preview
+        ? Object.assign({}, club, { starters: preview.starters, bench: preview.bench })
+        : club;
       const setupCost = club.confirmed ? null : clubSetupCostBreakdown(club);
       const { overall, details: ratingDetails } = squadOverallInfo(club);
-      const selectionHTML = squadSelectionHTML();
+      if (preview) ensureBestXIStyle();
+      const selectionHTML = preview ? "" : squadSelectionHTML();
       const benchHTML = showBench ? `<div class="bench-grid">
     ${BENCH_SLOT_POSITIONS.map((position, index) => {
-        const name = club.bench[index];
+        const name = viewClub.bench[index];
         const player = name && findPlayer(name);
         const label = position ? `بديل ${POS_NAME[position]}` : "احتياطي مرن";
         const selected = selectedSquadSlot && selectedSquadSlot.area === "bench" && selectedSquadSlot.index === index;
@@ -378,6 +546,7 @@
     <div class="squad-substrip">
       <button class="btn g sm" id="team-market"><svg class="sq-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 4h3l2.2 11h10.3l2-8H6.6"/><circle cx="9.5" cy="19.2" r="1.5"/><circle cx="17" cy="19.2" r="1.5"/></svg><span>السوق</span></button>
       <button class="btn g sm" id="change-club-formation">الخطة · <span dir="ltr">${formationById(club.formation).id}</span></button>
+      <button class="btn g sm" id="best-xi" type="button">أفضل تشكيلة</button>
     </div>
     <div class="squad-pitch-actions">
       <button class="btn g sm" id="bench-toggle" aria-expanded="${showBench}"><svg class="sq-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 4L3 7l2 4.5 2.5-1V20h9V10.5l2.5 1L21 7l-5.5-3c-.6 1.3-1.8 2-3.5 2s-2.9-.7-3.5-2z"/></svg><span>${showBench ? "إخفاء الاحتياطي" : "الاحتياطي · 12"}</span></button>
@@ -390,7 +559,8 @@
     ${selectionHTML || benchHTML ? `<div class="squad-sheet">${selectionHTML}${benchHTML}</div>` : ""}`;
       app.innerHTML = `<div class="squad-screen">
   ${rematchContext ? `<button class="btn w" id="start-rematch-edit">${rematchContext.online ? "جاهز بعد التعديل · ابدأ مع صاحبك" : "ابدأ المباراة بالتشكيلة دي"}</button>` : ""}
-  ${squadPitchHTML(club, pitchOverlay)}
+  ${squadPitchHTML(viewClub, pitchOverlay)}
+  ${preview ? bestXIBarHTML(preview, overall) : ""}
   ${setupCost ? `<div class="setup-confirmation">
     <div class="setup-info">
       <b>تجهيز مجاني قبل التأكيد</b>
@@ -414,6 +584,9 @@
         }
       };
       $("bench-toggle").onclick = () => { showBench = !showBench; screenMyTeam() };
+      if ($("best-xi")) $("best-xi").onclick = openBestXIPreview;
+      if ($("best-xi-apply")) $("best-xi-apply").onclick = applyBestXIPreview;
+      if ($("best-xi-cancel")) $("best-xi-cancel").onclick = closeBestXIPreview;
       const selectedBenchSlot = app.querySelector(".squad-sheet .bench-slot.selected");
       if (selectedBenchSlot) selectedBenchSlot.scrollIntoView({ inline: "center", block: "nearest" });
       if ($("cancel-squad-selection")) {
@@ -432,11 +605,14 @@
       if ($("confirm-club-setup")) $("confirm-club-setup").onclick = openClubSetupConfirmation;
       $("team-market").onclick = () => openMarket("ALL", null, "team");
       app.querySelectorAll("[data-squad-slot]").forEach(button => {
-        button.onclick = () => handleSquadSlotTap(
+        button.onclick = () => {
+        if (bestXIPreview) return;
+        return handleSquadSlotTap(
           button.dataset.squadSlot,
           Number(button.dataset.index),
           button.dataset.position === "ANY" ? null : button.dataset.position
         );
+        };
       });
       /* تاب على لاعب موجود بيفتح الاحتياطي، وميخلّيش المستمع العام يقفله في نفس التاب */
       const squadPitchEl = app.querySelector(".squad-pitch");
@@ -508,6 +684,7 @@
     function emptyGroupIndex(player, positions, occupied) {
       let index = positions.findIndex((position, i) => position === player.p && occupied[i] === null);
       if (index === -1) index = positions.findIndex((position, i) => position && playsGroup(player, position) && occupied[i] === null);
+      if (index === -1) index = positions.findIndex((position, i) => occupied[i] === null);
       return index;
     }
 
@@ -516,6 +693,7 @@
       const roles = formationRoleSlots(formationId);
       let index = roles.findIndex((role, i) => role === player.role && occupied[i] === null);
       if (index === -1) index = roles.findIndex((role, i) => playsRole(player, role) && occupied[i] === null);
+      if (index === -1) index = occupied.findIndex(name => name === null);
       return index;
     }
 
@@ -530,10 +708,6 @@
         const replacing = target.replaceName && slots[index] === target.replaceName;
         if (!Number.isInteger(index) || index < 0 || index >= slots.length ||
           (slots[index] !== null && !replacing)) return null;
-        const required = key === "starters" ? positions[index] : BENCH_SLOT_POSITIONS[index];
-        const requiredRole = key === "starters" ? formationRoleSlots(club.formation)[index] : null;
-        if (required && !playsGroup(player, required)) return null;
-        if (requiredRole && !playsRole(player, requiredRole)) return null;
         return { key, index };
       }
 

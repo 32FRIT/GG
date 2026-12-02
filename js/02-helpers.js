@@ -186,12 +186,11 @@
           const names = saved.tournamentTeam.names, formation = FORMATIONS.find(item => item.id === saved.tournamentTeam.formation);
           const coach = COACHES.find(item => item.n === saved.tournamentTeam.coach);
           if (!Array.isArray(names) || names.length !== 11 || new Set(names).size !== 11 || !formation || !coach) throw new Error("Invalid tournament team");
-          const team = names.map(name => findPlayer(name)), slots = formationSlots(formation.id);
-          if (team.some((player, index) => !player || !playsGroup(player, slots[index]))) throw new Error("Invalid starters");
+          const team = names.map(name => findPlayer(name));
+          if (team.some(player => !player)) throw new Error("Invalid starters");
           const benchNames = Array.isArray(saved.tournamentTeam.benchNames) ? saved.tournamentTeam.benchNames : Array(12).fill(null);
-          const validBench = benchNames.length === BENCH_SLOT_POSITIONS.length && benchNames.every((name, index) =>
-            name === null || typeof name === "string" && !!findPlayer(name) &&
-            (!BENCH_SLOT_POSITIONS[index] || playsGroup(findPlayer(name), BENCH_SLOT_POSITIONS[index]))) &&
+          const validBench = benchNames.length === BENCH_SLOT_POSITIONS.length && benchNames.every(name =>
+            name === null || typeof name === "string" && !!findPlayer(name)) &&
             new Set([...names, ...benchNames.filter(Boolean)]).size === names.length + benchNames.filter(Boolean).length;
           if (!validBench) throw new Error("Invalid bench");
           restoredTeam = { team, bench: benchNames.map(name => name ? findPlayer(name) : null), formation: formation.id, coach };
@@ -399,10 +398,9 @@
         !validCostTable(costs.players, names) ||
         !validCostTable(costs.coaches, club.coaches) ||
         !validCostTable(costs.formations, club.ownedFormations)) return false;
-      if (club.starters.some((name, index) => name !== null &&
-        !playsGroup(findPlayer(name), starters[index]))) return false;
-      return club.bench.every((name, index) => name === null || BENCH_SLOT_POSITIONS[index] === null ||
-        playsGroup(findPlayer(name), BENCH_SLOT_POSITIONS[index]));
+      /* أي لاعب ينفع في أي خانة (بما فيها الحارس): اللعبة بتعلّم الخانة الغلط
+         بعلامة حمرا وبتخصم من التقييم، بس ممنعتش الوضع. فمفيش فحص مركز هنا. */
+      return true;
     }
 
     /* Saves written before the catalog encoding fix hold names like "PelÃ©".
@@ -445,18 +443,31 @@
       };
 
       const positions = formationSlots(club.formation);
-      const candidates = [...new Set([...club.starters, ...club.bench]
-        .filter(name => typeof name === "string" && !!findPlayer(name)))];
-      const takePlayer = requiredPosition => {
-        const index = candidates.findIndex(name =>
-          !requiredPosition || playsGroup(findPlayer(name), requiredPosition));
-        return index < 0 ? null : candidates.splice(index, 1)[0];
-      };
-      const starters = positions.map(takePlayer);
-      const bench = BENCH_SLOT_POSITIONS.map(position => position ? takePlayer(position) : null);
-      BENCH_SLOT_POSITIONS.forEach((position, index) => {
-        if (position === null && candidates.length) bench[index] = candidates.shift();
-      });
+      const resolved = names => Array.isArray(names) && names.every(name =>
+        name === null || typeof name === "string" && !!findPlayer(name));
+      const unique = names => new Set(names.filter(Boolean)).size === names.filter(Boolean).length;
+      let starters, bench;
+      if (resolved(club.starters) && resolved(club.bench) &&
+        unique([...club.starters, ...club.bench])) {
+        /* التشكيلة سليمة زي ما هي: بنسيب ترتيب اللاعب زي ما حفظه، أي خانة كانت.
+           (إعادة التوزيع بالمركز بتلغي اختياره وبتضيّع أي لاعب مالوش خانة) */
+        starters = club.starters.slice();
+        bench = club.bench.slice();
+      } else {
+        const candidates = [...new Set([...club.starters, ...club.bench]
+          .filter(name => typeof name === "string" && !!findPlayer(name)))];
+        const takePlayer = requiredPosition => {
+          let index = candidates.findIndex(name =>
+            !requiredPosition || playsGroup(findPlayer(name), requiredPosition));
+          if (index === -1) index = 0; /* مفيش حد مناسب للخانة: أي حد أحسن من إنه يضيع */
+          return index < 0 ? null : candidates.splice(index, 1)[0];
+        };
+        starters = positions.map(takePlayer);
+        bench = BENCH_SLOT_POSITIONS.map(position => position ? takePlayer(position) : null);
+        BENCH_SLOT_POSITIONS.forEach((position, index) => {
+          if (position === null && candidates.length) bench[index] = candidates.shift();
+        });
+      }
       const ownedFormations = Array.isArray(club.ownedFormations)
         ? [...new Set(club.ownedFormations.filter(id => FORMATIONS.some(formation => formation.id === id)))]
         : [];

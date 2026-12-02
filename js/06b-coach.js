@@ -2487,12 +2487,9 @@
     return CG.slots[index] || (CG.players[index] ? CG.players[index].p : "M");
   }
 
-  function canDropAt(incoming, index) {
-    if (!incoming) return false;
-    const group = slotGroup(index);
-    if (group === "G") return incoming.p === "G" || playsGroup(incoming, "G");
-    if (incoming.p === "G") return false;
-    return playsGroup(incoming, group);
+  /* أي لاعب ينزل مكان أي لاعب — المركز الغلط بيخصم من تقييمه بس */
+  function canDropAt(incoming) {
+    return !!incoming;
   }
 
   function openSubSheet() { openLineup(); }
@@ -2580,12 +2577,9 @@
     return (typeof slot === "string" ? slot : (slot && slot.group)) || "M";
   }
 
-  function fitsSlotIn(slots, player, index) {
-    if (!player) return false;
-    const group = slotGroupOf(slots, index);
-    if (group === "G") return player.p === "G" || playsGroup(player, "G");
-    if (player.p === "G") return false;
-    return playsGroup(player, group);
+  /* أي لاعب ينفع في أي خانة (نفس قاعدة شاشة التشكيلة) */
+  function fitsSlotIn(slots, player) {
+    return !!player;
   }
 
   function canSwapPitch(a, b) {
@@ -2676,7 +2670,7 @@
       if (CG.oppSubsReq >= MAX_SUBS) return;
       const index = o.names.indexOf(raw.out);
       if (index < 0 || o.names.indexOf(inn.n) >= 0) return;
-      if (!playsGroup(inn, o.slots[index])) return;
+      if (!inn) return;
       CG.oppSubsReq++;
       return queueChange(Object.assign(base, { k: "sub", out: raw.out, inn: Object.assign({}, inn, { alt: Array.isArray(inn.alt) ? inn.alt.slice() : [] }) }));
     }
@@ -3770,7 +3764,6 @@
       if (!players || players.length !== 11 || !players.every(validNetworkPlayer)) return null;
       if (new Set(players.map(player => player.n)).size !== 11) return null;
       const slots = formationSlots(formation.id);
-      if (!players.every((player, index) => playsGroup(player, slots[index]))) return null;
       const team = players.map(player => ({ ...player, alt: Array.isArray(player.alt) ? player.alt.slice() : [] }));
       const input = raw.tactics && typeof raw.tactics === "object" ? raw.tactics : {};
       const spots = {};
@@ -4597,7 +4590,8 @@
     return (slot.area === "starter" ? CG.players : CG.benchSlots)[slot.index] || null;
   }
 
-  function coachPlayerFitsSlot(player, slot) {
+  /* أي لاعب في أي خانة — نفس قاعدة شاشة التشكيلة. دي بقت للتنبيه بس (الحلقة الخضرا) */
+  function coachPlayerSuitsSlot(player, slot) {
     if (!player || !slot) return false;
     if (slot.area === "bench") {
       const position = BENCH_SLOT_POSITIONS[slot.index];
@@ -4609,11 +4603,7 @@
 
   function coachLineupCanDrop(source, target) {
     if (!source || !target || (source.area === target.area && source.index === target.index)) return false;
-    const player = coachLineupPlayer(source);
-    const targetPlayer = coachLineupPlayer(target);
-    if (!player || !coachPlayerFitsSlot(player, target)) return false;
-    if (source.area === "starter" && target.area === "bench" && !targetPlayer) return false;
-    return !targetPlayer || coachPlayerFitsSlot(targetPlayer, source);
+    return !!coachLineupPlayer(source);
   }
 
   function coachLineupDrop(source, target) {
@@ -4638,6 +4628,10 @@
       isSource: element => !!coachLineupPlayer(coachLineupSlot(element)),
       parse: coachLineupSlot,
       canDrop: coachLineupCanDrop,
+      highlight: (source, target) => {
+        const player = coachLineupPlayer(source);
+        return !!player && coachPlayerSuitsSlot(player, target);
+      },
       onDrop: coachLineupDrop,
       onInvalid: () => toast("اللاعب مش مناسب للمكان ده")
     });

@@ -98,8 +98,14 @@
     return club.starters.concat(club.bench).filter(function (n) { return !!n; });
   }
 
-  function squadNames(club) {
-    return club.starters.concat(club.bench).filter(function (n) { return !!n; });
+  /* اللاعب موجود في أضافي اللاعبين على الجهاز؟ (نفس مفتاح اللعبة) */
+  function inStore(name) {
+    if (!name) return false;
+    try { if (typeof loadClubStore === "function") return loadClubStore().indexOf(name) >= 0; } catch (e) { }
+    try {
+      var arr = JSON.parse(localStorage.getItem("gg_club_store_v1") || "[]");
+      return Array.isArray(arr) && arr.indexOf(name) >= 0;
+    } catch (e) { return false; }
   }
 
   /* أول خانة فاضية تناسب اللاعب في نسخة من التشكيلة (من غير ما نلمس اللعبة) */
@@ -118,7 +124,7 @@
 
   /* ---------- خطة الاستلام: بنحسب كل حاجة الأول، ولو حاجة مش هتنفع مبنستهلكش الهدية ---------- */
   function plan(gift) {
-    var out = { coins: 0, players: [], blocked: "", notes: [] };
+    var out = { coins: 0, players: [], store: [], blocked: "", notes: [], dups: [], extra: [], unknown: [] };
     var coins = Number(gift && gift.coins);
     out.coins = isFinite(coins) && coins > 0 ? Math.round(coins) : 0;
     var cards = gift && Array.isArray(gift.cards) ? gift.cards : [];
@@ -140,16 +146,21 @@
     var taken = squadNames(club);
     cards.forEach(function (card) {
       var player = resolvePlayer(card);
-      if (!player) { out.notes.push("لاعب مش معروف: " + ((card && card.n) || "?")); return; }
-      if (taken.indexOf(player.n) >= 0) { out.notes.push(player.n + " عندك بالفعل"); return; }
-      var slot = freeSlot(starters, bench, groups, player);
-      if (!slot) {
-        if (!out.blocked) out.blocked = "مفيش خانة فاضية تناسب " + player.n + ". بع لاعب من الدكة أو غيّر الخطة واستلم الهدية بعد كده.";
+      if (!player) { out.unknown.push((card && card.n) || "?"); return; }
+      /* عنده نسخة من اللاعب في التشكيلة (نفس الشخص بأي نسخة)؟ يبقى الزيادة بتروح أضافي */
+      var inSquad = taken.indexOf(player.n) >= 0 ||
+        (typeof clubHasOtherVersion === "function" && clubHasOtherVersion(club, player, null));
+      var slot = inSquad ? null : freeSlot(starters, bench, groups, player);
+      if (slot) {
+        if (slot.area === "starters") starters[slot.index] = player.n; else bench[slot.index] = player.n;
+        taken.push(player.n);
+        out.players.push({ name: player.n, area: slot.area, index: slot.index });
         return;
       }
-      if (slot.area === "starters") starters[slot.index] = player.n; else bench[slot.index] = player.n;
-      taken.push(player.n);
-      out.players.push({ name: player.n, area: slot.area, index: slot.index });
+      /* التشكيلة كاملة أو عنده نسخة بالفعل: بتتحفظ في أضافي اللاعبين كنسخة زيادة (زي اللعبة) */
+      out.store.push(player.n);
+      if (inSquad) out.dups.push(player.n);
+      else if (inStore(player.n)) out.extra.push(player.n);
     });
     return out;
   }
@@ -162,10 +173,26 @@
     var before = typeof snapshotClubProgress === "function" ? snapshotClubProgress() : null;
     var p = plan(gift);
     if (p.blocked) { toast(p.blocked); return Promise.resolve(null); }
+    /* نسخ أضافي اللاعبين بتتحفظ الأول (محلية وقابلة للتراجع) قبل ما نستهلك الهدية على السيرفر */
+    var storeBefore = typeof loadClubStore === "function" ? loadClubStore() : null;
+    if (p.store.length) {
+      if (storeBefore === null || typeof saveClubStore !== "function") {
+        toast("مش قادر أوصل لأضافي اللاعبين على الجهاز");
+        return Promise.resolve(null);
+      }
+      if (!saveClubStore(storeBefore.concat(p.store))) {
+        toast("مش قادر أحفظ على الجهاز");
+        return Promise.resolve(null);
+      }
+    }
+    var rollbackStore = function () {
+      if (p.store.length && storeBefore !== null && typeof saveClubStore === "function") saveClubStore(storeBefore);
+    };
     /* الخطة حجزت الخانات في التشكيلة فعلاً — نكمل عليها */
     return rpc("gg_claim_gift", { p_id: id }).then(function (rows) {
       var row = Array.isArray(rows) && rows[0] ? rows[0] : null;
       if (!row) {
+        rollbackStore();
         if (before && typeof restoreClubProgress === "function") restoreClubProgress(before);
         toast("الهدية دي اتستلمت قبل كده");
         cache.list = cache.list.filter(function (g) { return g.id !== id; });
@@ -185,6 +212,7 @@
       if (before && typeof commitClubProgress === "function") ok = commitClubProgress(before);
       else if (typeof saveGuestProgress === "function") ok = saveGuestProgress();
       if (!ok) {
+        rollbackStore();
         if (before && typeof restoreClubProgress === "function") restoreClubProgress(before);
         toast("مش قادر أحفظ على الجهاز");
         return null;
@@ -192,28 +220,115 @@
       cache.list = cache.list.filter(function (g) { return g.id !== id; });
       paintBadges();
       try { if (window.ggCloud && typeof window.ggCloud.sync === "function") window.ggCloud.sync(); } catch (e) { }
-      reveal(row, p);
-      return row;
+      /* كارت لكل لاعب بنفس أنيميشن فتح الحزمة، وبعد آخر كارت: ملخص الهدية.
+         الـ promise مبيخلصش غير لما المستخدم يقفل الملخص: نافذة الهدايا في اللعبة
+         بتستناه وبعدها بتفتح نفسها تاني، ولو خلصناه بدري النافذة بتترسم فوق الكارت. */
+      return new Promise(function (resolve) {
+        var finished = false;
+        var finish = function () { if (finished) return; finished = true; resolve(row); };
+        try {
+          revealCards(row, p, function (shown) {
+            /* الكروت اتعرضت خلاص، مفيش صندوق ملخص بعدها. الصندوق البسيط للحالات اللي مفيش فيها كارت. */
+            if (shown) finish(); else reveal(row, p, finish);
+          });
+        } catch (e) { finish(); }
+      });
     }).catch(function (err) {
+      rollbackStore();
       if (before && typeof restoreClubProgress === "function") restoreClubProgress(before);
       toast("مش قادر أستلم الهدية: " + String((err && err.message) || err || ""));
       return null;
     });
   }
 
-  function reveal(row, p) {
+  function escNote(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  /* كشف كل لاعب في الهدية بكارت زي فتح الحزمة في اللعبة:
+     بنستخدم صندوق التسليم بتاع اللعبة نفسه (علامة استفهام بتلف وبعدها الكارت)
+     وكارت اللعبة الحقيقي cardHTML، كارت واحد لكل لاعب. مفيش صندوق ملخص بعد الكروت:
+     أي كلام زيادة (مكان اللاعب، النسخة الزيادة، الكوينز) بيتكتب تحت الكارت نفسه. */
+  var REVEAL_STYLE = "<style>" +
+    ".sp-tier-big{border:0!important;padding:0!important;font-size:0!important;margin:0!important;background:none!important}" +
+    ".gg-card-note{margin:12px 0 2px;font-size:12.5px;font-weight:700;line-height:1.8;color:#d6efe0;text-align:center}" +
+    "</style>";
+
+  function revealCards(row, p, done) {
+    var packs = typeof SlotPacks !== "undefined" ? SlotPacks : null;
+    var canCard = !!(packs && typeof packs.showDelivery === "function" && typeof cardHTML === "function" && typeof findPlayer === "function");
+    if (!canCard) { done(false); return; }
+    var dups = p.dups || [], extra = p.extra || [], unknown = (p.unknown || []).map(escNote);
+    var items = [];
+    p.players.forEach(function (item) {
+      items.push({ name: item.name, note: item.area === "starters" ? "اتضاف للأساسي · خانة " + (item.index + 1) : "اتضاف للدكة" });
+    });
+    (p.store || []).forEach(function (name) {
+      var inSquad = dups.indexOf(name) >= 0, inStore = extra.indexOf(name) >= 0;
+      items.push({ name: name, note: inSquad ? "عندك نسخة منه في التشكيلة · اتضافت نسخة زيادة في أضافي اللاعبين"
+        : inStore ? "عندك نسخة في أضافي اللاعبين · اتضافت نسخة زيادة"
+          : "اتحفظ في أضافي اللاعبين" });
+    });
+    /* بنفلتر الأول علشان آخر كارت حقيقي هو اللي ياخد زرار "تم" */
+    var cards = [];
+    items.forEach(function (item) {
+      var player = null;
+      try { player = findPlayer(item.name); } catch (e) { player = null; }
+      if (player) cards.push({ item: item, player: player });
+    });
+    if (!cards.length) { done(false); return; }
+    var coinLine = p.coins > 0 ? "+" + (typeof formatCoins === "function" ? formatCoins(p.coins) : p.coins) + " 🪙" : "";
+    var k = 0;
+    function step() {
+      if (k >= cards.length) { done(true); return; }
+      var c = cards[k++], last = k >= cards.length, lines = [];
+      if (k === 1 && coinLine) lines.push(coinLine);
+      if (c.item.note) lines.push(c.item.note);
+      if (last && unknown.length) lines.push("مش في بيانات اللعبة: " + unknown.join(" · "));
+      var noteHTML = lines.length ? '<p class="gg-card-note">' + lines.join("<br>") + "</p>" : "";
+      var tierName = "";
+      try {
+        var tierId = packs._t && typeof packs._t.tierOf === "function" ? packs._t.tierOf(Number(c.player.r) || 0) : "";
+        tierName = tierId && packs.SP_TIERS && packs.SP_TIERS[tierId] ? packs.SP_TIERS[tierId].name : "";
+      } catch (e) { }
+      var card = "";
+      try { card = cardHTML(c.player, "pack-player-card"); } catch (e) { card = ""; }
+      var big = REVEAL_STYLE + (card ? '<div class="sp-cards n1">' + card + '</div>' : "") + noteHTML;
+      var title = ((row && row.title) || "هدية من الإدارة") + (tierName ? " · " + tierName : "");
+      try {
+        packs.showDelivery({ icon: "🎁", title: title, big: big, btn: last ? "تم" : "التالي" }, function () { step(); });
+      } catch (e) { done(true); }
+    }
+    step();
+  }
+
+  function reveal(row, p, done) {
     var big = [];
     if (p.coins > 0) big.push("+" + (typeof formatCoins === "function" ? formatCoins(p.coins) : p.coins) + " 🪙");
-    p.players.forEach(function (item) { big.push("+" + item.name); });
+    p.players.forEach(function (item) {
+      big.push("+" + item.name + (item.area === "starters" ? " · الأساسي" : " · الدكة"));
+    });
+    (p.store || []).forEach(function (name) { big.push("+" + name + " · أضافي"); });
+    var dups = (p.dups || []).map(escNote), extra = (p.extra || []).map(escNote), unknown = (p.unknown || []).map(escNote), lines = [];
+    if (dups.length) lines.push("عندك نسخة من " + dups.join(" · ") + " في التشكيلة، فالنسخة الجديدة اتحفظت في أضافي اللاعبين كنسخة زيادة.");
+    if (extra.length) lines.push("عندك نسخة من " + extra.join(" · ") + " في أضافي اللاعبين، والنسخة الجديدة اتضافت جنبها كنسخة زيادة.");
+    if (unknown.length) lines.push("لاعب مش في بيانات اللعبة: " + unknown.join(" · "));
+    if (!big.length) {
+      if (!unknown.length) lines.push("الهدية دي مافيهاش حاجة تتضاف.");
+    }
     var text = big.length ? big.join(" · ") : "هدية";
+    var note = lines.join("<br>");
     var title = (row && row.title) || "هدية من الإدارة";
     try {
       if (typeof SlotPacks !== "undefined" && SlotPacks && typeof SlotPacks.showDelivery === "function") {
-        SlotPacks.showDelivery({ icon: "🎁", title: title, big: text, btn: "تمام" }, function () { });
+        SlotPacks.showDelivery({ icon: "🎁", title: title, big: text, note: note || null, btn: "تمام" }, function () {
+          if (typeof done === "function") done();
+        });
         return;
       }
     } catch (e) { }
-    toast(title + " · " + text);
+    toast(title + " · " + text + (note ? " — " + note.replace(/<br>/g, " ") : ""));
+    if (typeof done === "function") done();
   }
 
   /* ---------- التشغيل ---------- */
@@ -221,7 +336,20 @@
     if (document.hidden) return;
     refresh();
   }
+  /* نافذة الهدايا في اللعبة ونافذة الكشف بنفس الـ z-index (9999)، فبنرفع الكشف فوقها
+     علشان لو أي نافذة اتفتحت وهو بيكشف، الكارت يفضل ظاهر. */
+  function ensureTopStyle() {
+    try {
+      if (document.getElementById("gg-owner-gifts-top")) return;
+      var st = document.createElement("style");
+      st.id = "gg-owner-gifts-top";
+      st.textContent = "#sp-overlay{z-index:10050!important}";
+      (document.head || document.body).appendChild(st);
+    } catch (e) { }
+  }
+
   function start() {
+    ensureTopStyle();
     if (cache.timer) return;
     cache.timer = setInterval(tick, POLL_MS);
     refresh();

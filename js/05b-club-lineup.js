@@ -604,7 +604,10 @@ html.gg-dragging,html.gg-dragging body{overflow:hidden}
           if (!info) return;
           const same = info.area === drag.info.area && info.index === drag.info.index;
           el.classList.toggle("gg-drag-src", same);
-          el.classList.toggle("gg-drop-ok", !same && drag.cfg.canDrop(drag.info, info));
+          const suits = typeof drag.cfg.highlight === "function"
+            ? drag.cfg.highlight(drag.info, info)
+            : drag.cfg.canDrop(drag.info, info);
+          el.classList.toggle("gg-drop-ok", !same && suits);
         });
       }
 
@@ -769,26 +772,31 @@ html.gg-dragging,html.gg-dragging body{overflow:hidden}
       return club[info.area === "starter" ? "starters" : "bench"][info.index] || null;
     }
 
+    /* أي خانة بتقبل أي لاعب (حارس كمان)؛ المركز الغلط بيتعلّم بعلامة حمرا */
     function squadDragCanDrop(src, dst) {
       const club = guestProgress.club;
       if (!club || !src || !dst) return false;
       if (src.area === dst.area && src.index === dst.index) return false;
+      return !!squadDragPlayer(src);
+    }
+
+    /* الخانة المناسبة للاعب = الحلقة الخضرا وقت السحب */
+    function squadDragSuits(src, dst) {
       const name = squadDragPlayer(src);
-      if (!name || !canPlayerUseSlot(name, dst)) return false;
-      const other = squadDragPlayer(dst);
-      if (other && !canPlayerUseSlot(other, src)) return false;
-      return true;
+      return !!name && slotSuitsPlayer(name, dst);
     }
 
     function attachSquadDrag() {
       const root = app.querySelector(".squad-screen");
       if (!root || !window.ggDragSwap) return;
+      if (bestXIPreview) return;
       window.ggDragSwap.attach({
         root,
         slotSelector: ".squad-screen [data-squad-slot]",
         isSource: el => !!squadDragPlayer(squadDragSlot(el)),
         parse: squadDragSlot,
         canDrop: squadDragCanDrop,
+        highlight: squadDragSuits,
         onActivate: () => { if (!showBench) { showBench = true; screenMyTeam(); } },
         onDrop: (src, dst) => { selectedSquadSlot = { ...src }; moveSelectedSquadPlayer(dst); },
         onInvalid: () => toast("اللاعب مش مناسب للمكان ده"),
