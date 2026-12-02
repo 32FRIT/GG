@@ -113,6 +113,295 @@
       });
       add("التشكيلات متوازنة (11 مركز)", formationIssues.length === 0, formationIssues.slice(0, 5).join(", "));
 
+      const reserveUsedPids = new Set();
+      const reserveFixedPlayers = ["D", "M", "F"].map(group => {
+        const player = P.filter(item => playsGroup(item, group) && !playsGroup(item, "G"))
+          .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
+          .find(item => !reserveUsedPids.has(item.pid));
+        if (player) reserveUsedPids.add(player.pid);
+        return player;
+      });
+      const reserveKeepers = P.filter(player => playsGroup(player, "G"))
+        .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
+        .filter(player => !reserveUsedPids.has(player.pid));
+      const storedKeeper = reserveKeepers[0];
+      const flexibleKeeper = reserveKeepers[1];
+      const lowerKeeper = reserveKeepers[2];
+      if (storedKeeper) reserveUsedPids.add(storedKeeper.pid);
+      if (flexibleKeeper) reserveUsedPids.add(flexibleKeeper.pid);
+      if (lowerKeeper) reserveUsedPids.add(lowerKeeper.pid);
+      const flexibleExtras = P.filter(player => !playsGroup(player, "G") && !reserveUsedPids.has(player.pid))
+        .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
+        .slice(0, 2);
+      flexibleExtras.forEach(player => reserveUsedPids.add(player.pid));
+      const reserveFixtureReady = reserveFixedPlayers.every(Boolean) && flexibleKeeper && lowerKeeper &&
+        flexibleExtras.length === 2 && storedKeeper;
+      let reservePlan = null, storagePlan = null, reserveSorted = false;
+      let duplicateStoragePlan = null;
+      let storageBenchForCommit = [];
+      if (reserveFixtureReady) {
+        const reserveBench = [null, ...reserveFixedPlayers.map(player => player.n),
+          lowerKeeper.n, flexibleExtras[1].n, flexibleKeeper.n, flexibleExtras[0].n, null, null, null, null];
+        const reserveClub = {
+          starters: Array(11).fill(null),
+          bench: reserveBench,
+          assetCosts: { players: {} }
+        };
+        reservePlan = planClubBenchArrangement(reserveClub, [storedKeeper.n]);
+        const remainingFlexible = reservePlan.bench.slice(4).filter(Boolean);
+        const expectedFlexible = remainingFlexible.slice().sort((a, b) =>
+          findPlayer(b).r - findPlayer(a).r || a.localeCompare(b));
+        reserveSorted = JSON.stringify(remainingFlexible) === JSON.stringify(expectedFlexible);
+
+        storageBenchForCommit = [null, ...reserveFixedPlayers.map(player => player.n),
+          ...flexibleExtras.map(player => player.n), null, null, null, null, null, null];
+        storagePlan = planClubBenchArrangement({
+          starters: Array(11).fill(null),
+          bench: storageBenchForCommit,
+          assetCosts: { players: {} }
+        }, [storedKeeper.n]);
+        duplicateStoragePlan = planClubBenchArrangement({
+          starters: Array(11).fill(null),
+          bench: storageBenchForCommit,
+          assetCosts: { players: {} }
+        }, [storedKeeper.n, storedKeeper.n]);
+      }
+      add("الاحتياطي الثابت يختار أقوى لاعب مناسب ويحافظ على الخانات المحجوزة",
+        !!reservePlan && reservePlan.bench[0] === flexibleKeeper.n &&
+          reserveFixedPlayers.every((player, index) => reservePlan.bench[index + 1] === player.n),
+        reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      add("الاحتياطي المرن له أولوية على أضافي اللاعبين",
+        !!reservePlan && reservePlan.bench[0] !== storedKeeper.n,
+        reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      add("الاحتياطي المرن يرتب التقييمات تنازليًا", reserveSorted,
+        reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      const formationTestPids = new Set();
+      const formationTestStarters = formationRoleSlots("4-3-3").map(role => {
+        const player = P.filter(item => item.role === role || playsRole(item, role))
+          .sort((a, b) => (a.role === role ? -1 : 0) - (b.role === role ? -1 : 0) ||
+            b.r - a.r || a.n.localeCompare(b.n))
+          .find(item => !formationTestPids.has(item.pid));
+        if (player) formationTestPids.add(player.pid);
+        return player;
+      });
+      const formationFixedPlayers = ["D", "M", "F"].map(group => {
+        const player = P.filter(item => playsGroup(item, group) && !playsGroup(item, "G"))
+          .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
+          .find(item => !formationTestPids.has(item.pid));
+        if (player) formationTestPids.add(player.pid);
+        return player;
+      });
+      const formationKeepers = P.filter(player => playsGroup(player, "G"))
+        .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
+        .filter(player => !formationTestPids.has(player.pid));
+      const formationFixtureReady = formationTestStarters.every(Boolean) &&
+        formationFixedPlayers.every(Boolean) && formationKeepers.length >= 2;
+      let formationBenchPreserved = false;
+      if (formationFixtureReady) {
+        const formationBench = [null, ...formationFixedPlayers.map(player => player.n),
+          formationKeepers[1].n, formationKeepers[0].n, null, null, null, null, null, null];
+        const rearranged = arrangeClubForFormation({
+          starters: formationTestStarters.map(player => player.n),
+          bench: formationBench
+        }, "4-3-3");
+        formationBenchPreserved = rearranged.bench[0] === formationKeepers[0].n &&
+          formationFixedPlayers.every((player, index) => rearranged.bench[index + 1] === player.n);
+      }
+      add("تغيير الخطة يحافظ على الاحتياطي الثابت ويملأ الفاضي بالأقوى",
+        formationBenchPreserved, formationFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      add("أضافي اللاعبين يملأ المركز الناقص عند عدم وجود بديل مرن",
+        !!storagePlan && storagePlan.bench[0] === storedKeeper.n &&
+          !storagePlan.storeNames.includes(storedKeeper.n),
+        reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      add("ملء الاحتياطي يستهلك نسخة واحدة فقط من الإضافي",
+        !!duplicateStoragePlan && duplicateStoragePlan.bench[0] === storedKeeper.n &&
+          duplicateStoragePlan.storeNames.length === 1 && duplicateStoragePlan.storeNames[0] === storedKeeper.n,
+        reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      let clickedSlotChoicesSorted = false;
+      if (reserveFixtureReady) {
+        const originalClub = guestProgress.club;
+        const originalLoadClubStore = loadClubStore;
+        try {
+          guestProgress.club = {
+            formation: "4-3-3",
+            starters: Array(11).fill(null),
+            bench: Array(12).fill(null)
+          };
+          loadClubStore = () => [lowerKeeper.n, storedKeeper.n];
+          const choices = reservePlayersForSlot({ area: "bench", index: 0 });
+          clickedSlotChoicesSorted = choices.length === 2 &&
+            choices[0].player.n === storedKeeper.n &&
+            choices[1].player.n === lowerKeeper.n;
+        } finally {
+          guestProgress.club = originalClub;
+          loadClubStore = originalLoadClubStore;
+        }
+      }
+      add("اختيارات الخانة الفاضية مرتبة من الأقوى للأضعف",
+        clickedSlotChoicesSorted, reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      let reserveCommitSucceeded = false, reserveCommitRolledBack = false;
+      if (reserveFixtureReady) {
+        const originalClub = guestProgress.club;
+        const originalCoins = guestProgress.coins;
+        const originalLoadClubStore = loadClubStore;
+        const originalSaveClubStore = saveClubStore;
+        const originalSaveGuestProgress = saveGuestProgress;
+        const makeClub = () => ({
+          formation: "4-3-3",
+          confirmed: true,
+          ownedFormations: ["4-3-3"],
+          starters: Array(11).fill(null),
+          bench: storageBenchForCommit.slice(),
+          coaches: [],
+          coach: null,
+          assetCosts: { players: {}, coaches: {}, formations: { "4-3-3": 0 } }
+        });
+        let testStore = [storedKeeper.n];
+        try {
+          loadClubStore = () => testStore.slice();
+          saveClubStore = names => { testStore = names.slice(); return true; };
+          saveGuestProgress = () => true;
+          guestProgress.club = makeClub();
+          const commitSnapshot = snapshotClubProgress();
+          reserveCommitSucceeded = commitClubProgress(commitSnapshot) &&
+            guestProgress.club.bench[0] === storedKeeper.n &&
+            !testStore.includes(storedKeeper.n) &&
+            guestProgress.club.assetCosts.players[storedKeeper.n] === 0;
+
+          testStore = [storedKeeper.n];
+          saveGuestProgress = () => false;
+          guestProgress.club = makeClub();
+          const rollbackSnapshot = snapshotClubProgress();
+          reserveCommitRolledBack = !commitClubProgress(rollbackSnapshot) &&
+            guestProgress.club.bench[0] === null &&
+            testStore.includes(storedKeeper.n);
+        } finally {
+          guestProgress.club = originalClub;
+          guestProgress.coins = originalCoins;
+          loadClubStore = originalLoadClubStore;
+          saveClubStore = originalSaveClubStore;
+          saveGuestProgress = originalSaveGuestProgress;
+        }
+      }
+      add("حفظ ترتيب الاحتياطي ينقل اللاعب من الإضافي ويحفظ تكلفته مجانًا",
+        reserveCommitSucceeded, reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+      add("فشل الحفظ يرجّع التشكيلة ومخزن اللاعبين لحالتهما السابقة",
+        reserveCommitRolledBack, reserveFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
+
+      const marketCopyPlayer = P.find(player => Number.isSafeInteger(player.price) && player.price > 0 &&
+        player.price <= Math.floor((Number.MAX_SAFE_INTEGER - 100) / 3));
+      let marketCopiesPurchased = false, marketCopiesSoldOneAtATime = false;
+      if (marketCopyPlayer) {
+        const originalClub = guestProgress.club;
+        const originalCoins = guestProgress.coins;
+        const originalLoadClubStore = loadClubStore;
+        const originalSaveClubStore = saveClubStore;
+        const originalSaveGuestProgress = saveGuestProgress;
+        const originalToast = toast;
+        const originalScreenMarket = screenMarket;
+        const originalScreenClubStore = screenClubStore;
+        const originalTarget = marketContext.target;
+        const startingCoins = marketCopyPlayer.price * 3 + 100;
+        let testStore = [];
+        try {
+          loadClubStore = () => testStore.slice();
+          saveClubStore = names => { testStore = names.slice(); return true; };
+          saveGuestProgress = () => true;
+          toast = () => {};
+          screenMarket = () => {};
+          screenClubStore = () => {};
+          marketContext.target = null;
+          guestProgress.coins = startingCoins;
+          guestProgress.club = {
+            formation: "4-3-3",
+            confirmed: true,
+            ownedFormations: ["4-3-3"],
+            starters: [marketCopyPlayer.n, ...Array(10).fill(null)],
+            bench: Array(12).fill(null),
+            coaches: [],
+            coach: null,
+            assetCosts: {
+              players: { [marketCopyPlayer.n]: marketCopyPlayer.price },
+              coaches: {},
+              formations: { "4-3-3": 0 }
+            }
+          };
+          buyMarketPlayer(marketCopyPlayer);
+          buyMarketPlayer(marketCopyPlayer);
+          const visibleCopies = clubStoreEntries().filter(entry => entry.player.n === marketCopyPlayer.n).length;
+          const activeCopies = [...guestProgress.club.starters, ...guestProgress.club.bench]
+            .filter(name => name && pidOfName(name) === marketCopyPlayer.pid).length;
+          marketCopiesPurchased = testStore.filter(name => name === marketCopyPlayer.n).length === 2 &&
+            visibleCopies === 2 && activeCopies === 1 &&
+            guestProgress.coins === startingCoins - marketCopyPlayer.price * 2;
+
+          storeSellPlayer({ player: marketCopyPlayer, place: "store" }, 1);
+          marketCopiesSoldOneAtATime =
+            testStore.filter(name => name === marketCopyPlayer.n).length === 1 &&
+            clubStoreEntries().filter(entry => entry.player.n === marketCopyPlayer.n).length === 1;
+        } finally {
+          guestProgress.club = originalClub;
+          guestProgress.coins = originalCoins;
+          loadClubStore = originalLoadClubStore;
+          saveClubStore = originalSaveClubStore;
+          saveGuestProgress = originalSaveGuestProgress;
+          toast = originalToast;
+          screenMarket = originalScreenMarket;
+          screenClubStore = originalScreenClubStore;
+          marketContext.target = originalTarget;
+        }
+      }
+      add("السوق يسمح بشراء نسخ متعددة دون تكرارها في التشكيلة",
+        marketCopiesPurchased, marketCopyPlayer ? "" : "لا يوجد لاعب بسعر صالح للاختبار");
+      add("بيع نسخة واحدة يبقي النسخ الأخرى في أضافي اللاعبين",
+        marketCopiesSoldOneAtATime, marketCopyPlayer ? "" : "لا يوجد لاعب بسعر صالح للاختبار");
+      const swapPreviewPlayer = marketCopyPlayer &&
+        P.find(player => player.pid !== marketCopyPlayer.pid && player.r !== undefined);
+      let swapPreviewShowsBothCards = false;
+      if (marketCopyPlayer && swapPreviewPlayer) {
+        const previewOverlay = document.createElement("div");
+        try {
+          showStoreSwapPreview(
+            { player: marketCopyPlayer, place: "store" },
+            { area: "bench", index: 0, player: swapPreviewPlayer },
+            previewOverlay,
+            false,
+            () => {}
+          );
+          swapPreviewShowsBothCards = previewOverlay.querySelectorAll(".gg-store-swap-side .swap-thumb").length === 2 &&
+            !!previewOverlay.querySelector(".gg-store-swap-arrow.red") &&
+            !!previewOverlay.querySelector(".gg-store-swap-arrow.green") &&
+            previewOverlay.textContent.includes("داخل من أضافي اللاعبين") &&
+            previewOverlay.textContent.includes("خارج من الاحتياطي");
+        } finally {
+          previewOverlay.remove();
+        }
+      }
+      add("معاينة تبديل الاحتياطي تعرض الكارتين والسهمين المتعاكسين",
+        swapPreviewShowsBothCards, marketCopyPlayer && swapPreviewPlayer ? "" : "لا يوجد لاعبان لإنشاء الاختبار");
+      const variantPlayer = P.find(player => P.some(other =>
+        other.pid === player.pid && other.n !== player.n));
+      const activeVariant = variantPlayer && P.find(player =>
+        player.pid === variantPlayer.pid && player.n !== variantPlayer.n);
+      let activeVariantSwapSlotFound = false;
+      if (variantPlayer && activeVariant) {
+        const benchIndex = BENCH_SLOT_POSITIONS.findIndex((_, index) =>
+          canPlayerUseSlot(variantPlayer.n, { area: "bench", index }) &&
+          canPlayerUseSlot(activeVariant.n, { area: "bench", index }));
+        if (benchIndex !== -1) {
+          const variantClub = {
+            starters: Array(11).fill(null),
+            bench: Array(12).fill(null)
+          };
+          variantClub.bench[benchIndex] = activeVariant.n;
+          const slot = activeVersionSlotFor(variantClub, variantPlayer);
+          activeVariantSwapSlotFound = !!slot && slot.area === "bench" &&
+            slot.index === benchIndex && slot.player.n === activeVariant.n;
+        }
+      }
+      add("نسخة اللاعب في التشكيلة تتيح معاينة استبدالها بنسخة الإضافي",
+        activeVariantSwapSlotFound, variantPlayer && activeVariant ? "" : "لا توجد نسخ مختلفة للاعب واحد");
+
       const thinRoles = [];
       [...new Set(FORMATIONS.flatMap(f => formationRoleSlots(f.id)))].forEach(role => {
         const count = P.filter(p => playsRole(p, role) || playsGroup(p, POSITION_GROUP[role])).length;

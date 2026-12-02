@@ -753,7 +753,7 @@
       host.innerHTML = '' +
         '<div class="hdr"><div class="l"><span class="pos">الحساب</span></div>' + back + "</div>" +
         '<div class="ggc-field" id="ggc-user-wrap" hidden><label for="ggc-user">اسم المستخدم</label>' +
-        '<input class="ggc-input" id="ggc-user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="tarik10"></div>' +
+        '<input class="ggc-input" id="ggc-user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="اسم المستخدم"></div>' +
         '<div class="ggc-field"><label for="ggc-email">الإيميل</label>' +
         '<input class="ggc-input" id="ggc-email" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="name@example.com"></div>' +
         '<div class="ggc-field"><label for="ggc-pass">الباسورد</label>' +

@@ -534,6 +534,7 @@
     }
 
     let guestProgress = loadGuestProgress();
+    let clubProgressCommitHook = null;
 
     function saveGuestProgress() {
       try {
@@ -570,9 +571,17 @@
       guestProgress.club = snapshot.club;
     }
 
-    function commitClubProgress(snapshot) {
+    function commitClubProgress(snapshot, options) {
+      const rollbackHook = typeof clubProgressCommitHook === "function"
+        ? clubProgressCommitHook(snapshot, options || {})
+        : null;
+      if (rollbackHook === false) {
+        restoreClubProgress(snapshot);
+        return false;
+      }
       if (saveGuestProgress()) return true;
       restoreClubProgress(snapshot);
+      if (typeof rollbackHook === "function") rollbackHook();
       return false;
     }
 
