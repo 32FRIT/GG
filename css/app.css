@@ -3269,9 +3269,9 @@ html, body { overflow-x: clip }
   box-shadow: none !important;
 }
 .squad-screen .pitch.squad-pitch.fut-pitch::before, .squad-screen .pitch.squad-pitch.fut-pitch::after { display: none }
-.squad-screen .squad-topline { filter: drop-shadow(0 0 10px rgba(255,196,70,.55)) }
+.squad-screen .squad-topline { top: 8px; filter: drop-shadow(0 0 10px rgba(255,196,70,.55)) }
 .squad-screen .squad-overall {
-  position: relative; isolation: isolate; width: 72px; height: 78px; border: 0; padding: 0 0 8px; border-radius: 0;
+  position: relative; isolation: isolate; width: 68px; height: 68px; border: 0; padding: 0 0 6px; border-radius: 0;
   background: linear-gradient(160deg, #fff2b0, #f5c451 35%, #b9791a 75%, #ffe08a) !important;
   clip-path: polygon(10% 0, 90% 0, 100% 12%, 100% 66%, 50% 100%, 0 66%, 0 12%);
   box-shadow: none !important;
@@ -3281,9 +3281,15 @@ html, body { overflow-x: clip }
   clip-path: polygon(10% 0, 90% 0, 100% 12%, 100% 66%, 50% 100%, 0 66%, 0 12%);
   background: radial-gradient(ellipse at 50% 20%, #8a6218, #3d2a07 70%, #261a04);
 }
-.squad-screen .squad-overall b { font-size: 28px !important; line-height: 1; background: linear-gradient(180deg,#fff7cf,#f5c451); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none }
+.squad-screen .squad-overall b { font-size: 26px !important; line-height: 1; background: linear-gradient(180deg,#fff7cf,#f5c451); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none }
 .squad-screen .squad-overall span { font-size: 11px; font-weight: 900; letter-spacing: 1px; color: #ffe9a8 }
-.squad-screen .squad-substrip { top: 66px }
+.squad-screen .squad-substrip { top: 88px }
+.squad-screen .squad-substrip .btn {
+  min-width: 0;
+  min-height: 38px;
+  padding-inline: 9px;
+  white-space: nowrap;
+}
 .squad-screen #team-market, .squad-screen #bench-toggle { display: inline-flex; align-items: center; gap: 6px }
 .squad-screen .sq-ic { width: 18px; height: 18px; flex: none }
 
@@ -3318,7 +3324,7 @@ html, body { overflow-x: clip }
 
 /* ===== GG squad screen: spacing pass (top row clears the buttons, GK clears the bench row) ===== */
 .squad-screen .squad-pitch.fut-pitch {
-  --gg-top-pad: 124px;
+  --gg-top-pad: 142px;
   --gg-bot-pad: 68px;
   padding-top: var(--gg-top-pad) !important;
   padding-bottom: var(--gg-bot-pad) !important;

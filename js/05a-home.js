@@ -73,6 +73,60 @@
 .hp-modal-btns button { min-height: 44px; border: 0; border-radius: 14px; font-size: 14px; font-weight: 900; color: #fff; cursor: pointer }
 .hp-m-cancel { background: rgba(255,255,255,.10) }
 .hp-m-ok { background: linear-gradient(135deg,#f43f5e,#be123c); box-shadow: 0 6px 18px rgba(244,63,94,.3) }
+
+/* ===== شاشة البداية: تخطيط زي الموكاب ===== */
+#app .start-screen .start-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+#app .start-screen .start-head-icons { display: flex; align-items: center; gap: 9px; flex-wrap: nowrap }
+#app .start-screen .hp-stats { display: grid; grid-template-columns: 92px minmax(0,1fr); align-items: stretch; border-radius: 20px; border: 1px solid rgba(126,240,184,.2); background: linear-gradient(160deg, rgba(20,60,40,.85), rgba(9,26,18,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden }
+#app .start-screen .hp-stats .start-team-summary { border: 0; border-radius: 0; box-shadow: none; background: none; padding: 11px 10px; min-height: 0; gap: 5px }
+#app .start-screen .hp-stats .start-summary-title { flex: 0 0 auto; min-width: 0; overflow: visible; white-space: nowrap; text-overflow: clip }
+#app .start-screen .hp-stats .start-summary-value { min-width: 0; padding: 6px 5px }
+#app .start-screen .hp-stats .start-summary-value b { font-size: 14.5px }
+#app .start-screen .start-hero { flex: 0 0 auto; min-height: 0; height: clamp(190px, 33vh, 290px) }
+#app .start-screen .hp-players { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; border-left: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.035); color: #dff7ec; font-family: inherit; cursor: pointer }
+#app .start-screen .hp-players .hp-pl-ic { width: 22px; height: 22px; color: #7ef0b8 }
+#app .start-screen .hp-players b { font-size: 11.5px; font-weight: 900 }
+#app .start-screen .hp-players small { font-size: 13px; font-weight: 900; color: #f5c451; line-height: 1 }
+#app .start-screen { display: flex; flex-direction: column; height: 100dvh; max-height: 100dvh; overflow: hidden; box-sizing: border-box }
+#app .start-screen > * { flex: 0 0 auto }
+#app .start-screen .start-head { order: 0 }
+#app .start-screen .hp-stats { order: 1 }
+#app .start-screen .start-hero { order: 2 }
+#app .start-screen .start-actions { order: 3 }
+#app .start-screen .start-shortcuts { order: 4 }
+#app .start-screen #asset-slot { order: 5 }
+#app .start-screen #asset-slot { flex: 0 1 auto; min-height: 0 }
+#app .start-screen .start-hero { flex: 1 1 auto; min-height: 96px; height: auto }
+#app .start-screen .hp-stats { display: flex; align-items: center; gap: 0; width: 100%; padding: 0 10px 0 6px; border-radius: 18px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.08); background: linear-gradient(165deg,#11271d,#0a1712); box-shadow: 0 14px 30px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06) }
+#app .start-screen .hp-stats .hp-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 11px 4px }
+#app .start-screen .hp-stats .hp-stat + .hp-stat { border-right: 1px solid rgba(255,255,255,.07) }
+#app .start-screen .hp-stats .hp-stat b { font: 900 15px/1 Cairo, sans-serif; color: #eafff6 }
+#app .start-screen .hp-stats .hp-stat-r { font-size: 20px !important; color: #ffd97a !important }
+#app .start-screen .hp-stats .hp-stat small { font: 700 9.5px/1 Cairo, sans-serif; color: #7f9b8d }
+#app .start-screen .hp-stats .hp-players-chip { display: flex; align-items: center; gap: 5px; margin-right: 6px; padding: 7px 10px; border-radius: 12px; background: rgba(46,224,138,.1); border: 1px solid rgba(46,224,138,.22) }
+#app .start-screen .hp-stats .hp-players-chip .hp-pl-ic { width: 17px; height: 17px; color: #7ef0b8 }
+#app .start-screen .hp-stats .hp-players-chip b { font: 900 13px/1 Cairo, sans-serif; color: #9df7c6 }
+#app .start-screen .hp-stats .hp-stat-go { width: 16px; height: 16px; flex: none; color: #7f9b8d }
+/* الزراير بترجع لأحجامها وأبعادها الأصلية: الصورة هي اللي بتكبر بس */
+#app .start-screen .start-actions .start-play, #app .start-screen .start-actions .start-pass { min-height: 64px; border-radius: 20px }
+#app .start-screen .start-shortcut { min-height: 54px; border-radius: 18px }
+
+#app .start-screen .hp-stats .start-team-row { display: flex !important; align-items: stretch !important; min-width: 0 !important; gap: 0 !important; grid-template-columns: none !important }
+#app .start-screen .hp-stats .start-team-row .start-team-summary { flex: 1 1 auto !important; min-width: 0 !important }
+#app .start-screen .hp-stats .start-club-store { display: none !important }
+#app .start-screen .start-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#app .start-screen .start-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#app .start-screen .start-actions .start-play, #app .start-screen .start-actions .start-pass { min-height: 58px; font-size: 16px }
+#app .start-screen .start-shortcut { justify-content: center }
+#app .start-screen .start-shortcut small { order: -1 }
+/* إعدادات اللعبة جوّه شاشة الحساب */
+#app .hp-account-actions { margin-top: 16px; display: grid; gap: 8px }
+#app .hp-account-actions .hp-aa-title { padding: 2px 4px; color: #9fb8ab; font-size: 12px; font-weight: 900 }
+#app .hp-account-actions button { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #eafff6; font: 900 13.5px/1.2 Cairo, sans-serif; text-align: right; cursor: pointer }
+#app .hp-account-actions button .hp-aa-ic { width: 20px; height: 20px; flex: none; color: #7ef0b8 }
+#app .hp-account-actions #hp-aa-reset { color: #fb7185; border-color: rgba(251,113,133,.3) }
+#app .hp-account-actions #hp-aa-reset .hp-aa-ic { color: #fb7185 }
 `;
     function hpInjectStyle() {
       let st = document.getElementById("gg-home-pro");
@@ -178,23 +232,27 @@
         ? Math.round(homeStarters.reduce((sum, player) => sum + player.r, 0) / homeStarters.length)
         : null;
       const homeRating = homeBaseRating === null ? "—" : homeCoach ? coachAdjustedPower(homeBaseRating, homeCoach) : homeBaseRating;
+      let homeStoreCount = 0;
+      try { const st = loadClubStore(); homeStoreCount = Array.isArray(st) ? st.length : 0; } catch (_) { homeStoreCount = 0; }
+      const homeBenchCount = homeClub && Array.isArray(homeClub.bench) ? homeClub.bench.filter(Boolean).length : 0;
+      const ownedCount = homeStarters.length + homeBenchCount + homeStoreCount;
       hpInjectStyle();
       app.innerHTML = `
   <main class="start-screen" aria-label="شاشة بداية GG">
     <header class="start-head">
-      <div class="start-brand"><div class="start-head-icons"><button type="button" class="start-icon-btn" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button><button type="button" class="start-icon-btn is-gift" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button></div></div>
+      <div class="start-head-icons"><button type="button" class="start-icon-btn" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button><button type="button" class="start-icon-btn is-gift" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button></div>
       <div class="wallet-badge brand-wallet" aria-label="رصيد الكوينز"><span class="hp-coin">${HP_ICONS.ball}</span><b>${formatCoins(guestProgress.coins)}</b></div>
     </header>
     <section class="start-hero" aria-label="ابدأ رحلتك الكروية">
       <div class="start-pitch" aria-hidden="true"><span class="start-goal top"></span><span class="start-goal bottom"></span></div>
       <h1 class="start-title">ابني فريق أحلامك</h1>
     </section>
-    <button class="start-team-summary" id="home-team-summary" aria-label="عرض ملخص تشكيلتي">
-      <span class="start-summary-title"><b>${homeClub ? "تشكيلتي" : "كوّن تشكيلتك"}</b></span>
-      <span class="start-summary-value"><b>${homeStarters.length}/11</b><small>لاعب</small></span>
-      <span class="start-summary-value"><b dir="ltr">${homeClub ? esc(formationById(homeClub.formation).id) : "—"}</b><small>الخطة</small></span>
-      <span class="start-summary-value start-summary-rating"><b>${homeRating}</b><small>التقييم</small></span>
-      <span class="start-summary-arrow" aria-hidden="true">${HP_ICONS.chev}</span>
+    <button class="hp-stats" id="home-team-summary" type="button" aria-label="افتح تشكيلتي">
+      <span class="hp-stat"><b class="hp-stat-r">${homeRating}</b><small>التقييم</small></span>
+      <span class="hp-stat"><b dir="ltr">${homeClub ? esc(formationById(homeClub.formation).id) : "—"}</b><small>الخطة</small></span>
+      <span class="hp-stat"><b>${homeStarters.length}/11</b><small>لاعب</small></span>
+      <span class="hp-players-chip"><span class="hp-pl-ic">${HP_ICONS.users}</span><b>${ownedCount}</b></span>
+      <span class="hp-stat-go" aria-hidden="true">${HP_ICONS.chev}</span>
     </button>
     <div class="start-actions">
       <button class="start-play" id="go"><span>ابدأ اللعب</span><span class="hp-play-ic" aria-hidden="true">${HP_ICONS.play}</span></button>
@@ -205,12 +263,8 @@
       <button class="start-shortcut" id="home-packs"><span class="hp-sc-ic">${HP_ICONS.pack}</span><span>حزم</span><small>${freePackChances}</small></button>
     </nav>
     <div class="asset-slot" id="asset-slot"></div>
-    <footer class="start-bottom"><button id="record"><span class="hp-nav-ic">${HP_ICONS.history}</span>سجل المباريات</button><button id="how"><span class="hp-nav-ic">${HP_ICONS.how}</span>طريقة اللعب</button><button id="reset-game-data"><span class="hp-nav-ic">${HP_ICONS.trash}</span>مسح البيانات</button></footer>
   </main>`;
       $("go").onclick = () => { buzz(8); screenModes() };
-      $("record").onclick = screenRecord;
-      $("how").onclick = screenHow;
-      $("reset-game-data").onclick = resetGameData;
       $("home-team-summary").onclick = screenMyTeam;
       $("home-market").onclick = () => openMarket("ALL", null, "home");
       $("home-packs").onclick = () => screenPacks(false);
@@ -219,7 +273,35 @@
       const homeGiftsBtn = $("home-gifts");
       if (homeGiftsBtn) homeGiftsBtn.onclick = () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); };
       if (typeof window.renderAssetPanel === "function") window.renderAssetPanel();
+      hpMountAccountActions();
       showWelcomeGuide();
+    }
+
+
+    /* ===== إعدادات اللعبة جوّه شاشة الحساب (أيقونة الشخص) ===== */
+    function hpMountAccountActions() {
+      const host = document.getElementById("app");
+      if (!host) return;
+      const mount = () => {
+        if (!document.getElementById("ggc-back")) return;
+        if (host.querySelector(".hp-account-actions")) return;
+        const box = document.createElement("div");
+        box.className = "hp-account-actions";
+        box.innerHTML = `<div class="hp-aa-title">إعدادات اللعبة</div>
+          <button type="button" id="hp-aa-record"><span class="hp-aa-ic">${HP_ICONS.history}</span>سجل المباريات</button>
+          <button type="button" id="hp-aa-how"><span class="hp-aa-ic">${HP_ICONS.how}</span>طريقة اللعب</button>
+          <button type="button" id="hp-aa-reset"><span class="hp-aa-ic">${HP_ICONS.trash}</span>مسح البيانات</button>`;
+        host.appendChild(box);
+        box.querySelector("#hp-aa-record").onclick = screenRecord;
+        box.querySelector("#hp-aa-how").onclick = screenHow;
+        box.querySelector("#hp-aa-reset").onclick = resetGameData;
+      };
+      if (!window.__hpAccountObserver) {
+        const obs = new MutationObserver(mount);
+        obs.observe(host, { childList: true });
+        window.__hpAccountObserver = obs;
+      }
+      mount();
     }
 
     function showWelcomeGuide() {
