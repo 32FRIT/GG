@@ -401,7 +401,7 @@
       { id: "r82", label: "82+", min: 82, max: 85, price: 150000 },
       { id: "r85", label: "85+", min: 85, max: 88, price: 500000 },
       { id: "r90", label: "90+", min: 90, max: 91, price: 3000000 },
-      { id: "r92", label: "92+", min: 92, max: 93, price: 10000000 }
+      { id: "r92", label: "92+", min: 92, max: 93, price: 5000000 }
     ];
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* ----------------------------------------- */
