@@ -10,6 +10,7 @@
   const TICK_MS = 100;
   const NEWS_MS = 2000;   /* الحدث بيظهر ثانيتين، وعداد المباراة واقف طول المدة دي */
   const MAX_SUBS = 4;             /* أقصى عدد تبديلات في المباراة */
+  const MAX_TAC = 3;              /* أقصى عدد تغييرات تكتيك (أي خيار) في المباراة، لكل فريق */
   const PAUSE_BUDGET_MS = 20000;  /* أونلاين: 20 ثانية إيقاف للاعب في المباراة كلها */
   const CHANGE_LEAD = 5;          /* أونلاين: التبديل/التكتيك بيتنفذ عند الجهازين بعد ٥ دقايق مباراة من لحظة الطلب */
   const SUB_WINDOW_MS = 10000;    /* 10 ثواني لاختيار التبديل والساعة واقفة */
@@ -19,7 +20,7 @@
     names: [], players: [], benchSlots: [], benchNames: [], slots: [], formation: null, ownedFormations: [], coach: null, seed: 0,
     half: 1, elapsed: 0, minute: 1, running: false, paused: false, halftime: false,
     scoreMe: 0, scoreOpp: 0, feed: [], future: [], mine: true,
-    subsLeft: MAX_SUBS, subOpen: false, subIn: -1, subOut: -1, subTimer: null,
+    subsLeft: MAX_SUBS, tacLeft: MAX_TAC, subOpen: false, subIn: -1, subOut: -1, subTimer: null,
     timer: null, lastTs: 0, myName: "فريقي", oppName: "الخصم",
     tactics: null, tacticsBreakdown: null, split: null, oppSplit: null,
     used: [], sentOff: [], off: {}, offAt: {}, openCard: -1,
@@ -303,6 +304,13 @@
 .ggm-remote{position:fixed;top:10px;left:0;right:0;z-index:99997;display:flex;justify-content:center;pointer-events:none}
 .ggm-remote span{background:rgba(8,20,14,.96);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:900 13px Cairo,sans-serif;color:var(--tx)}
 .ggm-style{display:flex;flex-direction:column;gap:8px}
+.ggm-tac-note{font:800 12px Cairo,sans-serif;color:var(--mu);text-align:center}
+.ggm-tac-note b{color:var(--ac)}
+.ggm-tac-list{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:62vh;padding-bottom:2px}
+.ggm-tac-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ggm-tac-row>span{font:900 12.5px Cairo,sans-serif;flex:1 1 auto;min-width:0}
+.ggm-tac-row>div{display:flex;gap:5px;flex:0 0 auto}
+.ggm-tac-row .btn{min-height:36px;padding:0 10px;font-size:11.5px}
 .ggm-pop{position:fixed;left:0;right:0;bottom:66px;z-index:99996;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
 .ggm-pop-in{width:100%;max-width:400px;background:rgba(8,20,14,.97);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:overlay-in .16s ease both}
 .ggm-pop-ico i{width:12px;height:16px;border-radius:2px;display:block}
@@ -625,7 +633,7 @@
     fx.att += 0.9 * T; fx.def -= 0.7 * T;
     fx.attackMul *= 1 + 0.14 * T; fx.passMul *= 1 + 0.10 * T; fx.acc -= 0.03 * T; fx.shotMul *= 1 + 0.05 * T;
     /* العرض: العريض أحسن ضد خصم ضيّق، والضيّق أحسن ضد خصم كتير أطراف */
-    const cover = clampNum((Q.wideShare - 0.4) * 4, -0.6, 0.6);
+    const cover = clampNum((Q.wideShare - 0.4) * 4, -1.5, 1.5);
     if (W > 0) { fx.att += 0.7 + 0.8 * wideQ - 1.0 * cover; fx.def -= 0.8 - 0.3 * backQ; fx.shotMul *= 1.05; fx.ontarget -= 0.03; }
     else if (W < 0) { fx.att += 0.0 + 0.8 * cenQ + 1.0 * cover; fx.def += 0.3; fx.ontarget += 0.03; }
     /* الضغط: بيزوّد التدخلات وبيخرّب دقة تمرير الخصم، وبيتعب */
@@ -897,6 +905,66 @@
     return out;
   }
 
+  /* ---------- شكل الخطة (مين بيكسب مين) ----------
+     كل خطة ليها شكل: عدد قلوب الدفاع (cb) والأظهرة (wb) والوسط المركزي (cm) والأجنحة والمهاجمين.
+     الأثر دايمًا في مواجهة خطة المنافس، مش لوحده:
+     - الوسط: اللي عنده وسط مركزي أكتر بياخد الكرة التانية، هجومًا ودفاعًا.
+     - الهجوم قدام الدفاع: مهاجمين وأجنحة أكتر من قلوب الدفاع والأظهرة اللي قدامهم = فرص أكتر. وخمسة خلفيين بيحتاجوا مهاجمين أقل.
+     - الدفاع: قلوب وأظهرة أكتر من مهاجمين وأجنحة المنافس = دفاع أصلب.
+     الأثر متوسطه صفر على كل الخطط (كل خطة بتكسب خطط وبتخسر خطط، مفيش خطة أحسن من التانية بالمطلق)،
+     وأقصاه ±١.٥ نقطة على الهجوم والدفاع، يعني أصغر من أثر أي تكتيك واحد. */
+  function shapeCounts(formation) {
+    const c = { cb: 0, wb: 0, cm: 0, wm: 0, wa: 0, st: 0 };
+    formationRoleSlots(formation).forEach(role => {
+      if (role === "CB") c.cb++;
+      else if (/^(LB|RB|LWB|RWB)$/.test(role)) c.wb++;
+      else if (/^(CM|CDM|CAM)$/.test(role)) c.cm++;
+      else if (/^(LM|RM)$/.test(role)) c.wm++;
+      else if (/^(LW|RW)$/.test(role)) c.wa++;
+      else if (/^(ST|CF)$/.test(role)) c.st++;
+    });
+    return c;
+  }
+  /* ثلاث محاور: العرض (W: أجنحة وأظهرة متقدمة)، الوسط (C: وسط مركزي)، العمق (D: خلفيين). متمركزين ومتوحدين على كل الخطط.
+     دايرة: العرض بيكسب الوسط (العرضيات من الأطراف)، الوسط بيكسب العمق (بيسيطر على الكرة قدام دفاع واقف)،
+     والعمق بيكسب العرض (بيغطي الأطراف ويضرب في المساحة). فمفيش خطة بتكسب الكل. */
+  let SHAPE_AXES = null;
+  function shapeAxes(c) { return [c.wa + c.wm + 0.5 * c.wb, c.cm, c.cb + 0.5 * c.wb]; }
+  function shapeVec(formation) {
+    if (!SHAPE_AXES) {
+      const raw = FORMATIONS.map(f => shapeAxes(shapeCounts(f.id)));
+      const mean = [0, 1, 2].map(k => raw.reduce((s, v) => s + v[k], 0) / raw.length);
+      const sd = [0, 1, 2].map(k => Math.sqrt(raw.reduce((s, v) => s + (v[k] - mean[k]) * (v[k] - mean[k]), 0) / raw.length) || 1);
+      SHAPE_AXES = { mean: mean, sd: sd };
+    }
+    const v = shapeAxes(shapeCounts(formation));
+    return v.map((x, k) => (x - SHAPE_AXES.mean[k]) / SHAPE_AXES.sd[k]);
+  }
+  const SHAPE_CYC = 0.08;
+  function shapeRaw(x, y, fx, fy) {
+    const mid = 0.06 * (x.cm - y.cm);
+    const xAtt = x.st + 0.6 * x.wa + 0.4 * x.wm, yAtt = y.st + 0.6 * y.wa + 0.4 * y.wm;
+    const xDef = x.cb + 0.5 * x.wb, yDef = y.cb + 0.5 * y.wb;
+    const a = fx, b = fy;
+    const cyc = SHAPE_CYC * ((a[0] * b[1] - a[1] * b[0]) + (a[1] * b[2] - a[2] * b[1]) + (a[2] * b[0] - a[0] * b[2])) / 2;
+    return { att: mid + 0.15 * (xAtt - 0.8 * yDef) + cyc, def: mid + 0.15 * (xDef - 0.8 * yAtt) + cyc };
+  }
+  const SHAPE_CACHE = {};
+  function shapeBias(formation) {
+    if (SHAPE_CACHE[formation]) return SHAPE_CACHE[formation];
+    const x = shapeCounts(formation);
+    let a = 0, d = 0;
+    const vx = shapeVec(formation);
+    FORMATIONS.forEach(f => { const r = shapeRaw(x, shapeCounts(f.id), vx, shapeVec(f.id)); a += r.att; d += r.def; });
+    const n = FORMATIONS.length;
+    return (SHAPE_CACHE[formation] = (a + d) / (2 * n));
+  }
+  function shapeFx(formation, oppFormation) {
+    if (!formation || !oppFormation) return { att: 0, def: 0 };
+    const r = shapeRaw(shapeCounts(formation), shapeCounts(oppFormation), shapeVec(formation), shapeVec(oppFormation)), m = shapeBias(formation);
+    return { att: clampNum(r.att - m, -1.5, 1.5), def: clampNum(r.def - m, -1.5, 1.5) };
+  }
+
   function matchFx() {
     const mineProfile = sideProfile(CG.players, CG.slots, formationRoleSlots(CG.formation));
     const hasOpp = !!(CG.opp && CG.opp.names && CG.opp.names.length && CG.oppTactics);
@@ -906,7 +974,12 @@
       : mineProfile;
     const mine = tacticFx(CG.tactics || NEUTRAL_TACTICS, oppTactics, mineProfile, oppProfile);
     const opp = tacticFx(oppTactics, CG.tactics || NEUTRAL_TACTICS, oppProfile, mineProfile);
-    return { me: mixFx(mine, opp), opp: mixFx(opp, mine) };
+    const me = mixFx(mine, opp), op = mixFx(opp, mine);
+    if (hasOpp) {
+      const a = shapeFx(CG.formation, CG.opp.formation), b = shapeFx(CG.opp.formation, CG.formation);
+      me.att += a.att; me.def += a.def; op.att += b.att; op.def += b.def;
+    }
+    return { me: me, opp: op };
   }
 
 
@@ -2765,7 +2838,7 @@
       const want = diff < 0 && minute >= 60 ? "high" : (diff >= 1 && minute >= 75 ? "low" : null);
       if (want && press !== want && hashRoll(seed, minute, 9300) < 0.5) {
         o.aiPressAt = minute;
-        queueChange({ E: minute, host: !CG.guest, seq: ++CG.seq, own: false, k: "tac", v: want });
+        queueChange({ E: minute, host: !CG.guest, seq: ++CG.seq, own: false, k: "tac", g: "press", v: want });
       }
     }
     /* التبديل */
@@ -2883,8 +2956,12 @@
     const seq = Number.isSafeInteger(raw.seq) ? raw.seq : 0;
     const base = { E: E, host: !!CG.guest, seq: seq, own: false };
     if (raw.k === "tac") {
-      if (!PRESS_OPTIONS.some(pair => pair[0] === raw.v)) return;
-      return queueChange(Object.assign(base, { k: "tac", v: raw.v }));
+      const g = typeof raw.g === "string" ? raw.g : "press";
+      const opts = TAC_LIVE.indexOf(g) >= 0 ? inMatchOpts(g) : null;
+      if (!opts || !opts.some(pair => pair[0] === raw.v)) return;
+      if (CG.oppTacReq >= MAX_TAC) return;
+      CG.oppTacReq++;
+      return queueChange(Object.assign(base, { k: "tac", g: g, v: raw.v }));
     }
     if (raw.k === "sub") {
       const o = CG.opp;
@@ -2910,10 +2987,11 @@
 
   function applyChange(change) {
     if (change.k === "tac") {
-      if (change.own) CG.tactics.press = change.v;
-      else { CG.oppTactics.press = change.v; oppRecalc(); }
-      const pill = el("ggm-tactic-pill");
-      if (pill) pill.textContent = labelOf(PRESS_OPTIONS, CG.tactics.press);
+      const g = change.g || "press";
+      if (change.own) applyOwnTactic(g, change.v);
+      else { CG.oppTactics = normalizeTactics(Object.assign({}, CG.oppTactics, { [g]: change.v }), oppPlayers(), (CG.opp && CG.opp.slots) || formationSlots(CG.opp.formation)); oppRecalc(); }
+      const line = el("ggm-tactic-line");
+      if (line) line.textContent = tacticLineText();
       recompute(CG.minute);
       paintCoaches();
       return;
@@ -2931,31 +3009,49 @@
   }
 
   /* ---------- الأسلوب الدفاعي أثناء المباراة ---------- */
+  /* أي خيار تكتيكي ينفع يتغيّر أثناء المباراة، بس بتمن: ٣ تغييرات بس في المباراة كلها (زي حد التبديلات).
+     أونلاين بيتنفذ عند الجهازين بعد CHANGE_LEAD دقايق بنفس الترتيب. */
+  const inMatchOpts = g => { const m = GROUP_META[g]; return m ? (m.opts || (m.toggle ? TRAP_OPTIONS : null)) : null; };
+  const TAC_LIVE = ["press", "build", "tempo", "width", "final", "shoot", "compact", "aggr", "fbrole", "setpiece", "counter", "trap", "cpress", "playmaker", "target", "sweeper"];
+  function applyOwnTactic(g, value) {
+    CG.tactics = normalizeTactics(Object.assign({}, CG.tactics, { [g]: value }), CG.players, CG.slots);
+    const pill = el("ggm-tactic-pill");
+    if (pill && g === "press") pill.textContent = labelOf(PRESS_OPTIONS, value);
+  }
   function openStyleSheet() {
     if (!CG.live) return;
     closeSheet();
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
-    const current = CG.tactics.press;
-    sheet.innerHTML = `<div class="ggm-sheet-in"><div class="ggm-style">
-      ${PRESS_OPTIONS.map(pair => `<button class="btn ${pair[0] === current ? "w" : "g"}" data-press="${pair[0]}" type="button">${pair[1]}</button>`).join("")}
-    </div></div>`;
+    const rows = () => TAC_LIVE.filter(inMatchOpts).map(g => {
+      const meta = GROUP_META[g], opts = inMatchOpts(g), cur = CG.tactics[g];
+      return `<div class="ggm-tac-row"><span>${meta.title}</span><div>${opts.map(pair => `<button class="btn ${pair[0] === cur ? "w" : "g"}" data-tg="${g}" data-tv="${pair[0]}" type="button">${pair[1]}</button>`).join("")}</div></div>`;
+    }).join("");
+    const paint = () => {
+      sheet.innerHTML = `<div class="ggm-sheet-in"><div class="ggm-style">
+        <div class="ggm-tac-note">تغييرات التكتيك الباقية <b dir="ltr">${CG.tacLeft}/${MAX_TAC}</b>${CG.online ? ` · التنفيذ بعد ${CHANGE_LEAD} دقايق` : ""}</div>
+        <div class="ggm-tac-list">${rows()}</div>
+      </div></div>`;
+      sheet.querySelectorAll("[data-tg]").forEach(button => {
+        button.onclick = () => {
+          const g = button.dataset.tg, value = button.dataset.tv;
+          if (value === CG.tactics[g]) return;
+          if (CG.tacLeft <= 0) return toast("استنفدت تغييرات التكتيك الثلاثة");
+          CG.tacLeft--;
+          if (CG.online) { requestChange({ k: "tac", g: g, v: value }); closeSheet(); return toast(`${GROUP_META[g].title}: ${labelOf(inMatchOpts(g), value)}`); }
+          applyOwnTactic(g, value);
+          recompute(CG.minute);
+          paintCoaches();
+          const line = el("ggm-tactic-line");
+          if (line) line.textContent = tacticLineText();
+          toast(`${GROUP_META[g].title}: ${labelOf(inMatchOpts(g), value)}`);
+          paint();
+        };
+      });
+    };
+    paint();
     document.body.appendChild(sheet);
     sheet.onclick = event => { if (event.target === sheet) closeSheet(); };
-    sheet.querySelectorAll("[data-press]").forEach(button => {
-      button.onclick = () => {
-        const value = button.dataset.press;
-        closeSheet();
-        if (value === CG.tactics.press) return;
-        if (CG.online) return requestChange({ k: "tac", v: value });
-        CG.tactics.press = value;
-        const pill = el("ggm-tactic-pill");
-        if (pill) pill.textContent = labelOf(PRESS_OPTIONS, value);
-        recompute(CG.minute);
-        paintCoaches();
-        toast(labelOf(PRESS_OPTIONS, value));
-      };
-    });
   }
 
   /* ---------- إيقاف أونلاين: 20 ثانية للاعب في المباراة كلها ---------- */
@@ -3742,6 +3838,7 @@
     CG.scoreOpp = 0;
     CG.feed = [];
     CG.subsLeft = MAX_SUBS;
+    CG.tacLeft = MAX_TAC; CG.oppTacReq = 0;
     CG.subOpen = false;
     CG.used = [];
     CG.sentOff = [];

@@ -10,13 +10,10 @@
       const DAILY_KEY = "gg_daily_v1";
       const SEASON_KEY = "gg_season_v1";
       const PLAYER_ID_KEY = "gg_player_id";
-      const REDEEMED_KEY = "gg_redeemed_v1";
 
       /* ================= إعدادات الشحن (عدّل من هنا بس) ================= */
       const TOPUP_WALLET = "01122841726";          /* رقم المحفظة اللي اللاعب بيحوّل عليها الفلوس */
       const TOPUP_WHATSAPP = "201122841726";       /* رقم الواتساب اللي بتوصله طلبات الشحن (بكود الدولة من غير +) */
-      const OWNER_PIN = "01153220901";                    /* الرقم السري لدخول لوحة مالك اللعبة — غيّره لرقم تعرفه */
-      const OWNER_SECRET = "gg-2026-owner-secret"; /* كلمة بتدخل في توليد أكواد التفعيل — غيّرها لأي كلام طويل */
       const SEASON_PRO_PRICE = "75 ج.م";           /* سعر ⁦GG plus+⁩ للموسم */
       const TOPUP_PACKS = [                        /* باقات الكوينز: عدّل الأرقام والأسعار براحتك */
         { id: "coins_100k", coins: 100000, price: "25 ج.م" },
@@ -178,7 +175,7 @@
 
       /* ---------- كود حساب اللاعب + أكواد التفعيل ---------- */
       /* مفيش حسابات في اللعبة، فكل موبايل بيولّد لنفسه كود ثابت (GG-XXXX-XXXX).
-         اللاعب يبعته مع طلب الشحن، ومالك اللعبة يولّد منه كود تفعيل مخصوص للجهاز ده بس. */
+         اللاعب يبعته مع طلب الشحن، والمالك بيضيف الرصيد يدويًا بس. */
       const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
       function playerId() {
         let id = null;
@@ -190,34 +187,7 @@
         return id;
       }
       const normalizeCode = value => String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-      function fnv1a(str, seed) {
-        let h = seed >>> 0;
-        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-        return h >>> 0;
-      }
-      /* كود التفعيل: 10 حروف = رقم الشراء (01-99) + 8 حروف بتتولّد من كود اللاعب + الباقة + رقم الشراء + كلمة السر.
-         رقم الشراء بيخلي كل عملية شراء ليها كود مختلف، حتى لو نفس اللاعب اشترى نفس الباقة مرتين.
-         أي جهاز يقدر يتحقق من الكود لوحده. */
-      function activationCode(playerCode, packId, serial) {
-        const norm = normalizeCode(playerCode);
-        const s = String(serial).padStart(2, "0").slice(-2);
-        const h1 = fnv1a(`GG1|${norm}|${packId}|${s}|${OWNER_SECRET}`, 2166136261);
-        const h2 = fnv1a(`GG2|${packId}|${s}|${norm}|${OWNER_SECRET}`, 4025233613);
-        let out = "";
-        for (let i = 0; i < 8; i++) {
-          const byte = (i < 4 ? h1 >>> (i * 8) : h2 >>> ((i - 4) * 8)) & 255;
-          out += CODE_ALPHABET[byte % CODE_ALPHABET.length];
-        }
-        return s + out;
-      }
-      /* 0123456789 → 01-2345-6789 */
-      const fmtActivation = c => `${c.slice(0, 2)}-${c.slice(2, 6)}-${c.slice(6)}`;
       const topupItems = () => TOPUP_PACKS.concat([PRO_PACK]);
-      const readRedeemed = () => {
-        try { const v = JSON.parse(localStorage.getItem(REDEEMED_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => typeof x === "string") : []; }
-        catch (_) { return []; }
-      };
-
       /* ---------- شاشة GG ---------- */
       function screenSeason() {
         _origPush(screenSeason);
@@ -310,7 +280,7 @@
       <div class="gg-topup-steps">
         <div class="gg-topup-step"><span>1</span><p>حوّل <b>${esc(item.price)}</b> على رقم المحفظة <b dir="ltr">${esc(TOPUP_WALLET)}</b></p></div>
         <div class="gg-topup-step"><span>2</span><p>ابعت طلبك على واتساب مع صورة التحويل. كود حسابك: <b dir="ltr">${id}</b></p></div>
-        <div class="gg-topup-step"><span>3</span><p>بعد ما نتأكد من التحويل هيوصلك <b>كود تفعيل</b>، تدخله في شاشة الشحن ويوصلك الشحن فورًا</p></div>
+        <div class="gg-topup-step"><span>3</span><p>بعد ما نتأكد من التحويل بنضيف الرصيد لحسابك وهيوصلك إشعار</p></div>
       </div>
       <div class="pick-actions">
         <button class="btn w" id="gg-topup-wa" type="button">إرسال الطلب واتساب 💬</button>
@@ -325,98 +295,6 @@
         overlay.querySelector("#gg-topup-wa").onclick = () => window.open(waUrl, "_blank");
       }
 
-      function grantTopupItem(item) {
-        if (item.id === PRO_PACK.id) {
-          const s = seasonState();
-          if (s.pro) { toast("⁦GG plus+⁩ مفعّل أصلاً للموسم ده"); return false; }
-          s.pro = true;
-          writeJSON(SEASON_KEY, s);
-          toast("مبروك! ⁦GG plus+⁩ اتفعّل 👑");
-          ggBell("⁦GG plus+⁩ اتفعّل 👑 · جوايز المسار الذهبي مفتوحة");
-          return true;
-        }
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - item.coins) { toast("رصيدك وصل للحد الأقصى للكوينز"); return false; }
-        const before = guestProgress.coins;
-        guestProgress.coins += item.coins;
-        if (!saveGuestProgress()) { guestProgress.coins = before; return false; }
-        toast(`اتشحن حسابك: +${formatCoins(item.coins)} 🪙`);
-        ggBell(`شحن كوينز: +${formatCoins(item.coins)} 🪙`);
-        return true;
-      }
-
-      function redeemTopupCode(raw) {
-        let code = normalizeCode(raw);
-        if (code.length === 9) code = "0" + code; /* لو رقم الشراء اتكتب خانة واحدة: 1-XXXX-XXXX */
-        if (code.length !== 10) return toast("الكود مش صحيح، تأكد من الأرقام والحروف");
-        const redeemed = readRedeemed();
-        if (redeemed.includes(code)) return toast("الكود ده اتستخدم قبل كده");
-        const id = playerId();
-        const serial = code.slice(0, 2);
-        const item = topupItems().find(it => activationCode(id, it.id, serial) === code);
-        if (!item) return toast("الكود مش صحيح لحسابك");
-        if (!grantTopupItem(item)) return;
-        redeemed.push(code);
-        writeJSON(REDEEMED_KEY, redeemed);
-        screenTopup();
-      }
-
-      /* لوحة مالك اللعبة: بعد ما يتأكد من تحويل اللاعب، يولّد من هنا كود التفعيل ويبعته له */
-      function openOwnerConsole() {
-        ensureStyle();
-        document.getElementById("gg-topup-overlay")?.remove();
-        const overlay = document.createElement("div");
-        overlay.id = "gg-topup-overlay";
-        overlay.className = "pick-overlay sale-overlay";
-        overlay.innerHTML = `<div class="pick-dialog gg-topup-dialog" role="dialog" aria-modal="true">
-      <h2 class="gg-topup-title">🔐 لوحة مالك اللعبة</h2>
-      <div class="gg-owner-pin">
-        <input id="gg-owner-pin-input" type="password" inputmode="numeric" dir="ltr" placeholder="الرقم السري" autocomplete="off">
-        <button class="btn" id="gg-owner-enter" type="button">دخول</button>
-      </div>
-      <div class="gg-owner-box" id="gg-owner-box" hidden>
-        <label class="gg-owner-label">كود حساب اللاعب</label>
-        <input id="gg-owner-player" dir="ltr" placeholder="GG-XXXX-XXXX" autocomplete="off">
-        <label class="gg-owner-label">رقم الشراء (01 · 02 · 03 ...)</label>
-        <input id="gg-owner-serial" dir="ltr" inputmode="numeric" maxlength="2" placeholder="01" autocomplete="off">
-        <label class="gg-owner-label">الباقة</label>
-        <select id="gg-owner-pack">${topupItems().map(it => `<option value="${esc(it.id)}">${esc(it.name || formatCoins(it.coins) + " 🪙")} · ${esc(it.price)}</option>`).join("")}</select>
-        <button class="btn w" id="gg-owner-gen" type="button">توليد كود التفعيل</button>
-        <div class="gg-owner-result" id="gg-owner-result" hidden>
-          <small>ابعت الكود ده للاعب · كل شراء جديد بياخد رقم أعلى</small>
-          <b dir="ltr" id="gg-owner-code"></b>
-          <button class="btn g sm" id="gg-owner-copy" type="button">نسخ الكود</button>
-        </div>
-      </div>
-      <div class="pick-actions"><button class="btn g w" id="gg-topup-close" type="button">إغلاق</button></div>
-    </div>`;
-        overlay.addEventListener("click", e => { if (e.target === overlay) overlay.remove(); });
-        document.body.appendChild(overlay);
-        overlay.querySelector("#gg-topup-close").onclick = () => overlay.remove();
-        overlay.querySelector("#gg-owner-enter").onclick = () => {
-          const pin = overlay.querySelector("#gg-owner-pin-input").value.trim();
-          if (pin !== OWNER_PIN) return toast("الرقم السري غلط");
-          overlay.querySelector(".gg-owner-pin").hidden = true;
-          overlay.querySelector("#gg-owner-box").hidden = false;
-        };
-        overlay.querySelector("#gg-owner-gen").onclick = () => {
-          const code = normalizeCode(overlay.querySelector("#gg-owner-player").value);
-          if (!/^GG[A-Z0-9]{8}$/.test(code)) return toast("اكتب كود اللاعب صح: GG-XXXX-XXXX");
-          const serialBox = overlay.querySelector("#gg-owner-serial");
-          const serialRaw = normalizeCode(serialBox.value || "01");
-          if (!/^[0-9]{1,2}$/.test(serialRaw)) return toast("رقم الشراء أرقام بس، من 1 لـ 99");
-          const serial = parseInt(serialRaw, 10);
-          if (serial < 1 || serial > 99) return toast("رقم الشراء من 1 لـ 99");
-          const packId = overlay.querySelector("#gg-owner-pack").value;
-          const activation = activationCode(code, packId, serial);
-          const shown = fmtActivation(activation);
-          const result = overlay.querySelector("#gg-owner-result");
-          result.hidden = false;
-          overlay.querySelector("#gg-owner-code").textContent = shown;
-          overlay.querySelector("#gg-owner-copy").onclick = () => copyText(shown, "كود التفعيل اتنسخ ✓");
-          if (serial < 99) serialBox.value = String(serial + 1).padStart(2, "0");
-        };
-      }
-
       function screenTopup() {
         _origPush(screenTopup);
         ensureStyle();
@@ -429,10 +307,7 @@
   <div class="sec-title">باقات الكوينز</div>
   <div class="gg-topup-grid">${TOPUP_PACKS.map(p => `<button type="button" class="gg-topup-pack" data-topup-pack="${esc(p.id)}">${p.badge ? `<span class="gg-topup-badge">${esc(p.badge)}</span>` : ""}<span class="gg-topup-coins">🪙</span><b>${formatCoins(p.coins)}</b><span class="gg-topup-price">${esc(p.price)}</span></button>`).join("")}</div>
   <button type="button" class="gg-topup-pass" id="topup-pass"><span class="gg-pass-hero-icon" aria-hidden="true">👑</span><div><b>⁦GG plus+⁩</b><small>جوايز أكبر في GG PASS · موسم كامل</small></div><span class="gg-topup-price">${esc(SEASON_PRO_PRICE)}</span></button>
-  <div class="sec-title">عندك كود تفعيل؟</div>
-  <div class="gg-redeem"><input id="redeem-input" dir="ltr" placeholder="00-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="14"><button class="btn" id="redeem-btn" type="button">تفعيل</button></div>
-  <p class="note">الشحن يدوي: بتحوّل على المحفظة وتبعت طلبك واتساب، وبعد التأكيد بيوصلك كود تفعيل تدخله هنا.</p>
-  <button class="gg-owner-link" id="topup-owner" type="button">🔐 مالك اللعبة</button>`;
+  <p class="note">الشحن يدوي: بتحوّل على المحفظة وتبعت طلبك واتساب، وبعد ما نتأكد من التحويل بنضيف الرصيد لحسابك. الشحن بالأكواد اتقفل مؤقتًا لحد ما ننقله على السيرفر.</p>`;
         $("bk").onclick = screenHome;
         $("topup-copy-id").onclick = () => copyText(id, "كود حسابك اتنسخ ✓");
         app.querySelectorAll("[data-topup-pack]").forEach(b => b.onclick = () => {
@@ -440,9 +315,6 @@
           if (pack) showTopupDialog(pack);
         });
         $("topup-pass").onclick = () => showTopupDialog(PRO_PACK);
-        $("redeem-btn").onclick = () => redeemTopupCode($("redeem-input").value);
-        $("redeem-input").addEventListener("keydown", e => { if (e.key === "Enter") redeemTopupCode($("redeem-input").value); });
-        $("topup-owner").onclick = openOwnerConsole;
       }
       window.screenTopup = screenTopup;
 
@@ -518,10 +390,6 @@
 .gg-topup-pass b{font-size:14px;font-weight:900;color:#ffe9a8}
 .gg-topup-pass small{font-size:11px;color:rgba(255,244,214,.75)}
 .gg-topup-pass .gg-topup-price{color:#3a2a00;background:linear-gradient(135deg,#ffe08a,#f0b72e)}
-.gg-redeem{display:flex;gap:8px;margin:6px 0 10px}
-.gg-redeem input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:900;letter-spacing:2px;text-align:center}
-.gg-redeem input:focus{outline:none;border-color:var(--ac)}
-.gg-owner-link{display:block;margin:14px auto 4px;background:none;border:none;color:var(--mu);font:inherit;font-size:11px;cursor:pointer;opacity:.7}
 .gg-topup-dialog{max-width:360px;max-height:92vh;overflow:auto}
 .gg-topup-dialog [hidden]{display:none!important}
 .gg-topup-title{font-size:16px;font-weight:900;margin:0 0 10px;text-align:center}
@@ -529,15 +397,6 @@
 .gg-topup-step{display:flex;gap:10px;align-items:flex-start}
 .gg-topup-step span{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(46,224,138,.15);color:var(--ac);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .gg-topup-step p{margin:0;font-size:12.5px;line-height:1.8;color:var(--tx)}
-.gg-owner-pin{display:flex;gap:8px;margin:8px 0}
-.gg-owner-pin input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;text-align:center;letter-spacing:3px}
-.gg-owner-box{display:flex;flex-direction:column;gap:8px;margin:6px 0}
-.gg-owner-label{font-size:11px;color:var(--mu);font-weight:800}
-.gg-owner-box input,.gg-owner-box select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
-.gg-owner-box input{text-align:center;letter-spacing:2px;font-weight:900}
-.gg-owner-result{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px dashed rgba(46,224,138,.4);border-radius:14px;background:rgba(46,224,138,.05)}
-.gg-owner-result small{font-size:11px;color:var(--mu)}
-.gg-owner-result b{font-size:20px;font-weight:900;letter-spacing:2px;color:var(--ac)}
 `;
         document.head.appendChild(st);
       }
@@ -568,4 +427,5 @@
         };
       }
     })();
+
 
