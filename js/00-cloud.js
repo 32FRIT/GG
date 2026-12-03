@@ -1499,6 +1499,12 @@
     sync: function () { return syncFromCloud("manual"); },
     signOut: function () { clearSession(); paintBadge("guest"); },
     session: function () { return state.session; },
+    /* نداء دالة على السيرفر بتوكن اللاعب (للمكافآت والباس). بيرفض لو مفيش تسجيل دخول. */
+    rpc: function (name, body) {
+      return ensureToken().then(function (s) {
+        return api("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", token: s.access_token, body: body || {} });
+      });
+    },
     status: function () { return { ready: state.ready, syncing: state.syncing, needsRelogin: state.needsRelogin, error: state.lastError, lastSyncAt: state.lastSyncAt }; }
   };
 

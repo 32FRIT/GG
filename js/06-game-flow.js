@@ -17,7 +17,7 @@
       /* reset عند كل جولة — عشان restart متورث بيانات قديمة */
       S.multiSeen = new Set();
       S.pool = mkPool(S.roles[S.i], new Set([...S.used, ...S.multiSeen]));
-      S.pool.forEach(x => { if (x.alt.length) S.multiSeen.add(x.n); });
+      S.pool.forEach(x => { if (x.alt.length) personMark(S.multiSeen, x); });
       S.shown = new Set();
       S.sw = 1;
       S.phase = "pick";
@@ -37,11 +37,12 @@
     }
 
     function mkPool(role, used) {
-      const exact = P.filter(player => playsRole(player, role) && !used.has(player.n));
+      /* الحجب بشخص اللاعب (pid) مش باسم الكارت: أي نسخة تانية للاعب اتاخد بتتشال من السحب */
+      const exact = P.filter(player => playsRole(player, role) && !personUsed(used, player));
       /* بس اللي مركزه أو مركزه البديل = المركز ده. لو الكل اتشاف، نتجاهل قائمة "اتشاف" بس (مش المختارين) */
       let av = exact;
-      if (!av.length) av = P.filter(player => playsRole(player, role) && !(S && S.used && S.used.has(player.n)));
-      if (!av.length) av = P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !used.has(player.n));
+      if (!av.length) av = P.filter(player => playsRole(player, role) && !(S && S.used && personUsed(S.used, player)));
+      if (!av.length) av = P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !personUsed(used, player));
       const st = shuffle(av.filter(x => x.r >= 88));
       const md = shuffle(av.filter(x => x.r >= 75 && x.r < 88));
       const wk = shuffle(av.filter(x => x.r < 75));
@@ -330,7 +331,7 @@
       S.phase = "reveal";
       stopTimer();
       S.team.push(x);
-      S.used.add(x.n);
+      personMark(S.used, x);
       if (conn && conn.open) {
         try { conn.send({ t: "pick", i: S.i, n: x.n, s: [...S.shown][0] || null, p: S.pool.map(y => y.n) }) } catch (e) { }
       }

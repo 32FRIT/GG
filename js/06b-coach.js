@@ -139,6 +139,9 @@
 .ggm-chips{display:flex;flex-wrap:wrap;gap:6px}
 .ggm-chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--tx);border-radius:999px;padding:8px 12px;font:800 12px Cairo,sans-serif;cursor:pointer}
 .ggm-chip.on{border-color:var(--ac);background:rgba(46,224,138,.16);color:var(--ac)}
+.ggm-sp-b{position:absolute;left:3px;bottom:22%;z-index:5;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.ggm-sp-b i{font:900 8px/1 Cairo,sans-serif;font-style:normal;color:#fff;background:rgba(6,22,36,.92);border:1px solid #35d8ff;border-radius:4px;padding:1px 3px}
+.ggm-sp-b i.captain{background:#f2c14e;color:#241a00;border-color:#f2c14e;border-radius:50%;width:15px;height:15px;display:flex;align-items:center;justify-content:center;padding:0;font-size:9px}
 .ggm-range{width:100%;accent-color:var(--ac);height:26px}
 .ggm-tactics-foot{position:static;display:flex;flex-direction:column;gap:8px;padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 4px);background:linear-gradient(to top,var(--bg) 78%,rgba(7,19,13,0))}
 .ggm-summary{display:flex;flex-direction:column;gap:4px;background:rgba(46,224,138,.06);border:1px solid rgba(46,224,138,.25);border-radius:13px;padding:10px 12px}
@@ -965,6 +968,104 @@
     return { att: clampNum(r.att - m, -1.5, 1.5), def: clampNum(r.def - m, -1.5, 1.5) };
   }
 
+  /* ---------- الكابتن والكرات الثابتة (ركلات الجزاء، الحرة، الركنيات) ----------
+     كل واحد منهم بيتحدد تلقائيًا من التقييم والمركز، واللاعب يقدر يختار غيره. الفاضي = تلقائي.
+     لو اللاعب المختار خرج من الملعب (تبديل) الاختيار بيتمسح والتلقائي بياخد مكانه.
+     نفس الدالة للفريقين: الخصم (كمبيوتر أو أونلاين) بيتحسب بتشكيلته هو. */
+  const SP_KEYS = ["captain", "pen", "fk", "corner"];
+  const SP_TITLE = { captain: "الكابتن", pen: "ركلات الجزاء", fk: "الركلات الحرة", corner: "الركنيات" };
+  function spScore(key, player, group, role) {
+    const r = player.r;
+    if (group === "G") return r - 30;
+    if (key === "captain") return r + (group === "D" ? 1.5 : group === "M" ? 1 : 0.3);
+    if (key === "pen") return r + (group === "F" ? 4 : group === "M" ? 1.5 : 0);
+    if (key === "fk") return r + (group === "M" ? 3 : group === "F" ? 1 : -2);
+    return r + (/^(LM|RM|LW|RW|CAM|CM)$/.test(role || "") ? 3 : group === "M" ? 2 : group === "F" ? 0.5 : -1);
+  }
+  function spRanked(key, players, slots, roles) {
+    return (players || []).map((player, index) => {
+      if (!player) return null;
+      const raw = slots && slots[index];
+      const group = (typeof raw === "string" ? raw : (raw && raw.group)) || player.p || "M";
+      return { player: player, score: spScore(key, player, group, roles && roles[index]), index: index };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || a.index - b.index);
+  }
+  function spPick(key, tactics, players, slots, roles) {
+    const list = spRanked(key, players, slots, roles);
+    if (!list.length) return null;
+    const want = tactics && typeof tactics[key] === "string" ? tactics[key] : "";
+    const chosen = want ? list.find(item => item.player.n === want) : null;
+    return { player: (chosen || list[0]).player, auto: !chosen };
+  }
+  function spFx(tactics, players, slots, roles) {
+    const fx = { att: 0, def: 0, shotMul: 1, ontarget: 0 };
+    const list = (players || []).filter(Boolean);
+    if (!list.length) return fx;
+    const avg = list.reduce((sum, player) => sum + player.r, 0) / list.length;
+    const groupOf = player => { const i = players.indexOf(player); const raw = slots && slots[i]; return (typeof raw === "string" ? raw : (raw && raw.group)) || player.p || "M"; };
+    const cap = spPick("captain", tactics, players, slots, roles);
+    if (cap) {
+      /* حضور الكابتن: الأقوى من متوسط الفريق بيدي أكتر. مدافع/حارس بيقوّي الدفاع، مهاجم بيقوّي الهجوم، والتمن إن الجهة التانية بتخسر شوية. الوسط متوازن وأضعف */
+      const q = clampNum((cap.player.r - avg) / 6, -1, 1);
+      const b = 0.3 + 0.3 * q, g = groupOf(cap.player);
+      if (g === "F") { fx.att += b; fx.def -= 0.25 * b; }
+      else if (g === "M") { fx.att += 0.4 * b; fx.def += 0.4 * b; }
+      else { fx.def += b; fx.att -= 0.25 * b; }
+    }
+    /* الكرات الثابتة بتتضاعف مع خطة الكرات الثابتة الهجومية وبتقل مع الدفاعية */
+    const mult = tactics && tactics.setpiece === "att" ? 1.5 : tactics && tactics.setpiece === "def" ? 0.6 : 1;
+    const fk = spPick("fk", tactics, players, slots, roles);
+    if (fk) { const q = clampNum((fk.player.r - avg) / 8, -1, 1) * mult; fx.shotMul *= 1 + 0.03 * q; fx.ontarget += 0.01 * q; }
+    const ck = spPick("corner", tactics, players, slots, roles);
+    if (ck) { const q = clampNum((ck.player.r - avg) / 8, -1, 1) * mult; fx.att += 0.15 * q; }
+    return fx;
+  }
+  function spAdd(own, add) { own.att += add.att; own.def += add.def; own.shotMul *= add.shotMul; own.ontarget += add.ontarget; }
+  function spBadgesHTML(name) {
+    if (!CG.tactics || !CG.players) return "";
+    const roles = formationRoleSlots(CG.formation);
+    const tags = [["captain", "C"], ["pen", "P"], ["fk", "FK"], ["corner", "CK"]].filter(pair => { const pick = spPick(pair[0], CG.tactics, CG.players, CG.slots, roles); return pick && pick.player.n === name; });
+    return tags.length ? `<span class="ggm-sp-b" dir="ltr" aria-hidden="true">${tags.map(pair => `<i class="${pair[0]}">${pair[1]}</i>`).join("")}</span>` : "";
+  }
+  function openSetPieceSheet() {
+    const live = !!CG.live;
+    if (live) closeSheet();
+    const sheet = document.createElement("div");
+    sheet.className = "ggm-sheet";
+    const roles = formationRoleSlots(CG.formation);
+    const paint = () => {
+      sheet.innerHTML = `<div class="ggm-sheet-in"><div class="ggm-sheet-title">الكابتن والكرات الثابتة</div>
+        ${SP_KEYS.map(key => {
+          const cur = spPick(key, CG.tactics, CG.players, CG.slots, roles);
+          const top = spRanked(key, CG.players, CG.slots, roles).slice(0, 6).map(item => item.player);
+          if (cur && !cur.auto && !top.includes(cur.player)) top.push(cur.player);
+          return `<div class="ggm-sheet-note">${SP_TITLE[key]} · <b>${cur ? esc(cur.player.n) : "-"}</b>${cur && cur.auto ? " (تلقائي)" : ""}</div>
+          <div class="ggm-chips"><button type="button" class="ggm-chip${cur && cur.auto ? " on" : ""}" data-sp="${key}" data-spv="">تلقائي</button>${top.map(player => `<button type="button" class="ggm-chip${cur && !cur.auto && cur.player === player ? " on" : ""}" data-sp="${key}" data-spv="${esc(player.n)}">${esc(shortName(player.n))} · ${player.r}</button>`).join("")}</div>`;
+        }).join("")}
+        ${CG.online && live ? `<div class="ggm-sheet-note">التغيير بيتنفذ بعد ${CHANGE_LEAD} دقايق عند الجهازين. مش بيستهلك من تغييرات التكتيك.</div>` : ""}
+        <button class="btn g" id="ggm-sp-close" type="button">تم</button></div>`;
+      sheet.querySelectorAll("[data-sp]").forEach(button => {
+        button.onclick = () => {
+          const key = button.dataset.sp, value = button.dataset.spv;
+          if (live) {
+            if (CG.online) { requestChange({ k: "tac", g: key, v: value }); toast(`${SP_TITLE[key]}: ${value || "تلقائي"}`); paint(); return; }
+            applyOwnTactic(key, value);
+            recompute(CG.minute);
+            paintCoaches();
+          } else {
+            CG.tactics = normalizeTactics(Object.assign({}, CG.tactics, { [key]: value }), CG.players, CG.slots);
+          }
+          paint();
+        };
+      });
+      const done = () => { sheet.remove(); if (!live && CG.tacticsView === "lineup") renderTactics(); };
+      sheet.querySelector("#ggm-sp-close").onclick = done;
+      sheet.onclick = event => { if (event.target === sheet) done(); };
+    };
+    paint();
+    document.body.appendChild(sheet);
+  }
+
   function matchFx() {
     const mineProfile = sideProfile(CG.players, CG.slots, formationRoleSlots(CG.formation));
     const hasOpp = !!(CG.opp && CG.opp.names && CG.opp.names.length && CG.oppTactics);
@@ -974,6 +1075,8 @@
       : mineProfile;
     const mine = tacticFx(CG.tactics || NEUTRAL_TACTICS, oppTactics, mineProfile, oppProfile);
     const opp = tacticFx(oppTactics, CG.tactics || NEUTRAL_TACTICS, oppProfile, mineProfile);
+    spAdd(mine, spFx(CG.tactics || NEUTRAL_TACTICS, CG.players, CG.slots, formationRoleSlots(CG.formation)));
+    if (hasOpp) spAdd(opp, spFx(oppTactics, oppPlayers(), CG.opp.slots || formationSlots(CG.opp.formation), formationRoleSlots(CG.opp.formation)));
     const me = mixFx(mine, opp), op = mixFx(opp, mine);
     if (hasOpp) {
       const a = shapeFx(CG.formation, CG.opp.formation), b = shapeFx(CG.opp.formation, CG.formation);
@@ -1439,7 +1542,7 @@
   function penTakers(mine) {
     const players = mine ? CG.players.slice() : oppPlayers().filter(Boolean);
     const slotGroups = mine ? CG.slots : (((CG.opp || {}).slots) || formationSlots((CG.opp || {}).formation));
-    return players
+    const ranked = players
       .map((player, index) => {
         const slot = slotGroups[index];
         const group = (typeof slot === "string" ? slot : (slot && slot.group)) || player.p || "M";
@@ -1449,6 +1552,10 @@
       .filter(item => !!item.player)
       .sort((a, b) => b.score - a.score)
       .slice(0, 5);
+    /* اللي اتحدد لركلات الجزاء بيبقى الأول، وبعده الباقي بالترتيب التلقائي */
+    const pick = spPick("pen", mine ? CG.tactics : CG.oppTactics, players, slotGroups, formationRoleSlots(mine ? CG.formation : (CG.opp || {}).formation));
+    if (!pick || pick.auto) return ranked;
+    return [{ player: pick.player, score: 999 }].concat(ranked.filter(item => item.player.n !== pick.player.n)).slice(0, 5);
   }
 
   function keeperName(mine) {
@@ -2234,6 +2341,7 @@
           <span class="ggm-rt-badge ${cls}" dir="ltr">${rating.toFixed(1)}</span>
           ${cardBadgeHTML(player.n)}
           ${cardHTML(player, "squad-player-card", "", role)}
+          ${spBadgesHTML(player.n)}
           <span class="match-role-tag" dir="ltr"><i>${short}</i><b>◆</b></span>
         </div>`;
       }).join("");
@@ -2373,6 +2481,7 @@
           <span class="ggm-rt-badge ${cls}" dir="ltr">${rating.toFixed(1)}</span>
           ${cardBadgeHTML(player.n, true)}
           ${cardHTML(player, "squad-player-card", "", role)}
+          ${spBadgesHTML(player.n)}
           <span class="match-role-tag" dir="ltr"><i>${short}</i><b>◆</b></span>
           ${tireBarHTML(player)}
         </button>`;
@@ -2955,6 +3064,11 @@
     const E = clampNum(Number.isFinite(raw.E) ? Math.round(raw.E) : CG.minute, CG.minute, halfEndMinute());
     const seq = Number.isSafeInteger(raw.seq) ? raw.seq : 0;
     const base = { E: E, host: !!CG.guest, seq: seq, own: false };
+    if (raw.k === "tac" && SP_KEYS.indexOf(raw.g) >= 0) {
+      /* الكابتن والكرات الثابتة: اسم لاعب في تشكيلة الخصم أو فاضي للتلقائي، ومش بيستهلك من تغييرات التكتيك */
+      if (typeof raw.v !== "string" || (raw.v && (CG.opp.names || []).indexOf(raw.v) < 0)) return;
+      return queueChange(Object.assign(base, { k: "tac", g: raw.g, v: raw.v }));
+    }
     if (raw.k === "tac") {
       const g = typeof raw.g === "string" ? raw.g : "press";
       const opts = TAC_LIVE.indexOf(g) >= 0 ? inMatchOpts(g) : null;
@@ -3031,7 +3145,9 @@
       sheet.innerHTML = `<div class="ggm-sheet-in"><div class="ggm-style">
         <div class="ggm-tac-note">تغييرات التكتيك الباقية <b dir="ltr">${CG.tacLeft}/${MAX_TAC}</b>${CG.online ? ` · التنفيذ بعد ${CHANGE_LEAD} دقايق` : ""}</div>
         <div class="ggm-tac-list">${rows()}</div>
+        <button class="btn g" id="ggm-sp-open" type="button">الكابتن والكرات الثابتة</button>
       </div></div>`;
+      sheet.querySelector("#ggm-sp-open").onclick = openSetPieceSheet;
       sheet.querySelectorAll("[data-tg]").forEach(button => {
         button.onclick = () => {
           const g = button.dataset.tg, value = button.dataset.tv;
@@ -4306,7 +4422,10 @@
       roles[player.n] = ROLE_LABEL[roleId] ? roleId : naturalRoleId(player, group);
       focus[player.n] = ["att", "bal", "def"].includes(baseFocus[player.n]) ? baseFocus[player.n] : "bal";
     });
-    return {
+    const spNames = new Set(players.filter(Boolean).map(player => player.n));
+    const sp = {};
+    SP_KEYS.forEach(key => { sp[key] = typeof base[key] === "string" && spNames.has(base[key]) ? base[key] : ""; });
+    return Object.assign(sp, {
       build: BUILD_OPTIONS.some(pair => pair[0] === base.build) ? base.build : "short",
       press: PRESS_OPTIONS.some(pair => pair[0] === base.press) ? base.press : "mid",
       line: Number.isFinite(base.line) ? clampNum(Math.round(base.line), 0, 100) : 50,
@@ -4328,7 +4447,7 @@
       roles: roles,
       focus: focus,
       spots: base.spots || {}
-    };
+    });
   }
 
   function ensureTactics() {
@@ -4474,6 +4593,7 @@
         const showEffective = effective !== null && effective !== player.r;
         return `<button type="button" class="pitch-player squad-slot has-player-card" data-role="${esc(role)}" data-ggt-lineup-player="${index}" data-ggm-slot="starter" data-index="${index}" aria-label="تكتيكات ${esc(player.n)}">
           ${cardHTML(player, "squad-player-card", "", role)}
+          ${spBadgesHTML(player.n)}
           ${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}
           ${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييم المركز ${effective} بدل ${player.r}">${effective}</span>` : ""}
         </button>`;
@@ -4505,6 +4625,7 @@
       ${CG.benchVisible ? `<div class="squad-sheet ggm-bench-sheet"><div class="ggm-card-title">مقاعد البدلاء</div>${benchRowHTML()}</div>` : ""}
       ${coachFormationRowsHTML()}
       <div class="squad-pitch-actions">
+        <button class="btn g sm" id="ggt-sp-btn" type="button">الكابتن</button>
         <button class="btn g sm" id="ggt-bench-toggle" type="button" aria-expanded="${CG.benchVisible}">${CG.benchVisible ? "إخفاء الاحتياطي" : `الاحتياطي · ${benchCount}`}</button>
         <button class="btn g sm" id="club-coach" type="button">${esc(coachName())}</button>
       </div>
@@ -4521,6 +4642,7 @@
     };
     el("ggt-formation-btn").onclick = openCoachFormationSheet;
     el("ggt-opp-btn").onclick = openOppPreview;
+    el("ggt-sp-btn").onclick = openSetPieceSheet;
     const openCoachPicker = () => {
       if (typeof screenClubCoaches === "function") screenClubCoaches();
       else toast("تغيير المدرب من شاشة تشكيلتي");

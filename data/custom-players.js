@@ -1728,5 +1728,213 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-l-cio-yht6zw.webp",
     "isCustom": true
+  },
+  {
+    "n": "Marcelo",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 90,
+    "price": 2200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-marcelo-rlctju.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Nuno Mendes",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 89,
+    "price": 2200000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-nuno-mendes-5qelpx.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Marcel Desailly",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "L",
+    "r": 88,
+    "price": 1200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-marcel-desailly-mf7ir2.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Peter Schmeichel",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "L",
+    "r": 92,
+    "price": 1200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-peter-schmeichel-1cm0u8e.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Paul Scholes",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "L",
+    "r": 90,
+    "price": 1200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-paul-scholes-ogobee.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Pavel Nedvěd",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Czech Republic",
+    "era": "L",
+    "r": 89,
+    "price": 1200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-pavel-nedv-d-1or9yuz.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Philipp Lahm",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Germany",
+    "era": "L",
+    "r": 91,
+    "price": 2200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-philipp-lahm-3bmw95.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Ruud van Nistelrooy",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 90,
+    "price": 1800000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ruud-van-nistelrooy-lbca4g.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Samuel Eto'o",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Cameroon",
+    "era": "L",
+    "r": 90,
+    "price": 1800000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-samuel-eto-o-lh8o06.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Sergio Agüero",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "L",
+    "r": 89,
+    "price": 1800000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-sergio-ag-ero-lzy4xa.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Sócrates",
+    "p": "M",
+    "role": "CAM",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 89,
+    "price": 1800000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-s-crates-1pk6wkj.webp",
+    "isCustom": true
+  },
+  {
+    "n": ".Vini Jr",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "ST"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 89,
+    "price": 1800000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-vini-jr-dof6xj.webp",
+    "isCustom": true
   }
 ];

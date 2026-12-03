@@ -63,6 +63,28 @@
       const safeInt = v => Number.isSafeInteger(v) && v >= 0 ? v : 0;
       const safeList = v => Array.isArray(v) ? v.filter(Number.isSafeInteger) : [];
 
+      /* ---------- السيرفر (لو اللاعب مسجّل دخول) ----------
+         الهدية اليومية ونقط GG والمكافآت اليومية بيقررها السيرفر. اللاعب الضيف بيفضل محلي زي ما هو. */
+      const srv = () => {
+        try {
+          const c = window.ggCloud;
+          if (!c || typeof c.rpc !== "function" || typeof c.session !== "function" || !c.session()) return null;
+          if (typeof c.status === "function" && c.status().needsRelogin) return null;
+          return c;
+        } catch (_) { return null; }
+      };
+      const srvDown = () => toast("تعذر الاتصال بالسيرفر، جرّب تاني");
+      function applySeasonFromServer(st) {
+        if (!st || !Number.isSafeInteger(st.season)) return;
+        const prev = seasonState();
+        writeJSON(SEASON_KEY, {
+          season: st.season, points: safeInt(st.points), played: safeInt(st.played), wins: safeInt(st.wins),
+          claimedFree: safeList(st.claimedFree), claimedPro: safeList(st.claimedPro), pro: st.pro === true,
+          prevPoints: prev.season === st.season ? prev.prevPoints : prev.points
+        });
+      }
+      const refreshBadges = () => { if (typeof window.ggRefreshHeaderBadges === "function") window.ggRefreshHeaderBadges(); };
+
       /* ---------- الهدية اليومية ---------- */
       const DAILY_REWARDS = [20000, 30000, 40000, 50000, 60000, 80000, 250000];
       function dailyState() {
@@ -75,9 +97,34 @@
         const nextStreak = canClaim ? (s.last === yesterday() ? (s.streak % 7) + 1 : 1) : s.streak;
         return { canClaim, nextStreak, reward: DAILY_REWARDS[nextStreak - 1], state: s };
       }
+      let dailyBusy = false;
+      function claimDailyServer(c, after) {
+        if (dailyBusy) return;
+        dailyBusy = true;
+        c.rpc("gg_claim_daily", {}).then(r => {
+          dailyBusy = false;
+          if (!r) return srvDown();
+          if (!r.ok) {
+            if (r.reason === "already") { writeJSON(DAILY_KEY, { last: String(r.last || ""), streak: safeInt(r.streak) }); toast("استلمت هدية النهاردة، تعالى بكرة"); refreshBadges(); }
+            return;
+          }
+          if (!r.locked) {
+            if (guestProgress.coins > Number.MAX_SAFE_INTEGER - r.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
+            const before = guestProgress.coins;
+            guestProgress.coins += r.reward;
+            if (!saveGuestProgress()) { guestProgress.coins = before; return; }
+          }
+          writeJSON(DAILY_KEY, { last: String(r.last), streak: r.streak });
+          toast(`هدية اليوم ${r.streak}: +${formatCoins(r.reward)} 🪙`);
+          ggBell(`هدية اليوم ${r.streak}: +${formatCoins(r.reward)} 🪙`);
+          (typeof after === "function" ? after : screenHome)();
+        }).catch(() => { dailyBusy = false; srvDown(); });
+      }
       function claimDaily(after) {
         const info = dailyInfo();
         if (!info.canClaim) return toast("استلمت هدية النهاردة، تعالى بكرة");
+        const c = srv();
+        if (c) return claimDailyServer(c, after);
         if (guestProgress.coins > Number.MAX_SAFE_INTEGER - info.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
         const before = guestProgress.coins;
         guestProgress.coins += info.reward;
@@ -137,7 +184,29 @@
         if (typeof window.ggRefreshHeaderBadges === "function") window.ggRefreshHeaderBadges();
         return true;
       }
+      let tierBusy = false;
+      function claimSeasonTierServer(c, track, index) {
+        if (tierBusy) return;
+        tierBusy = true;
+        c.rpc("gg_claim_tier", { p_track: track, p_idx: index }).then(r => {
+          tierBusy = false;
+          if (!r) return srvDown();
+          if (r.state) applySeasonFromServer(r.state);
+          if (!r.ok) {
+            const why = { not_reached: "لسه ماوصلتش المستوى ده", not_pro: "الجايزة دي لـ GG plus+", already: "الجايزة اتستلمت قبل كده" }[r.reason];
+            if (why) toast(why);
+            return screenSeason(true);
+          }
+          const reward = track === "pro" ? SEASON_TIERS[index].pro : SEASON_TIERS[index].free;
+          if (!grantReward({ coins: r.locked ? 0 : (r.coins || 0), packs: r.packs || 0 })) return;
+          toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}`);
+          ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}`);
+          screenSeason(true);
+        }).catch(() => { tierBusy = false; srvDown(); });
+      }
       function claimSeasonTier(track, index) {
+        const c = srv();
+        if (c) return claimSeasonTierServer(c, track, index);
         const s = seasonState();
         const tier = SEASON_TIERS[index];
         if (!tier || s.points < tier.pts) return;
@@ -155,19 +224,41 @@
 
       /* كل مباراة (عادية أو أونلاين) بتضيف نقط للباس: فوز 3، تعادل 1، خسارة 0 */
       const baseRecord = typeof recordGuestMatch === "function" ? recordGuestMatch : null;
+      function addLocalSeasonPoints(goalsFor, goalsAgainst) {
+        const s = seasonState();
+        const before = claimableCount(s);
+        s.played += 1;
+        if (goalsFor > goalsAgainst) { s.wins += 1; s.points += 3; }
+        else if (goalsFor === goalsAgainst) s.points += 1;
+        writeJSON(SEASON_KEY, s);
+        if (claimableCount(s) > before) ggBell("GG PASS: مستوى جديد اتفتح، استلم جايزتك ⭐");
+      }
       if (baseRecord) {
         recordGuestMatch = function (match, goalsFor, goalsAgainst) {
+          const counts = !!(match && (match.mode === "ai" || match.mode === "online"));
+          const c = counts ? srv() : null;
+          const coinsBefore = guestProgress.coins;
           const result = baseRecord.apply(this, arguments);
           try {
-            if (match && (match.mode === "ai" || match.mode === "online")) {
-              const s = seasonState();
-              const before = claimableCount(s);
-              s.played += 1;
-              if (goalsFor > goalsAgainst) { s.wins += 1; s.points += 3; }
-              else if (goalsFor === goalsAgainst) s.points += 1;
-              writeJSON(SEASON_KEY, s);
-              if (claimableCount(s) > before) ggBell("GG PASS: مستوى جديد اتفتح، استلم جايزتك ⭐");
-            }
+            if (!counts) return result;
+            if (!c) { addLocalSeasonPoints(goalsFor, goalsAgainst); return result; }
+            /* اللاعب مسجّل دخول: المكافأة ونقط الباس بيعتمدها السيرفر (حد يومي). بنشيل المكافأة المحلية ونستنى رده. */
+            const localReward = guestProgress.coins - coinsBefore;
+            if (localReward > 0) { guestProgress.coins = coinsBefore; saveGuestProgress(); }
+            const outcome = goalsFor > goalsAgainst ? "win" : goalsFor === goalsAgainst ? "draw" : "loss";
+            c.rpc("gg_report_match", { p_mode: match.mode, p_result: outcome }).then(r => {
+              if (!r || !r.ok) throw new Error("report_failed");
+              if (r.state) applySeasonFromServer(r.state);
+              if (!r.locked && r.reward > 0) { guestProgress.coins += r.reward; saveGuestProgress(); }
+              if (r.capped) toast("وصلت الحد اليومي لمكافآت المباريات، المباراة دي من غير مكافأة");
+              else if (r.reward !== localReward) toast(`المكافأة المعتمدة: +${r.reward.toLocaleString("en-US")} 🪙`);
+              refreshBadges();
+            }).catch(() => {
+              /* السيرفر مش متاح: بنرجّع المكافأة المحلية زي ما كانت */
+              if (localReward > 0) { guestProgress.coins += localReward; saveGuestProgress(); }
+              addLocalSeasonPoints(goalsFor, goalsAgainst);
+              refreshBadges();
+            });
           } catch (error) { console.error("GG season:", error); }
           return result;
         };
@@ -189,8 +280,8 @@
       const normalizeCode = value => String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
       const topupItems = () => TOPUP_PACKS.concat([PRO_PACK]);
       /* ---------- شاشة GG ---------- */
-      function screenSeason() {
-        _origPush(screenSeason);
+      function screenSeason(noPush) {
+        if (noPush !== true) _origPush(screenSeason);
         ensureStyle();
         const s = seasonState();
         const info = seasonInfo();
@@ -245,6 +336,15 @@
           const parts = b.dataset.seasonClaim.split(":");
           claimSeasonTier(parts[0], Number(parts[1]));
         });
+        if (noPush !== true) {
+          const c = srv();
+          if (c) c.rpc("gg_season_state", {}).then(st => {
+            if (!st) return;
+            const before = JSON.stringify(seasonState());
+            applySeasonFromServer(st);
+            if (JSON.stringify(seasonState()) !== before && $("season-play")) screenSeason(true);
+          }).catch(() => { });
+        }
       }
       window.screenSeason = screenSeason;
 

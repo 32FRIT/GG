@@ -596,6 +596,10 @@
 .gg-drop-hover{outline:2px solid var(--ac);outline-offset:2px;border-radius:12px;background:rgba(46,224,138,.14)}
 .gg-drop-bad{outline:2px solid rgba(255,93,93,.55);outline-offset:2px;border-radius:12px}
 html.gg-dragging,html.gg-dragging body{overflow:hidden}
+/* وقت السحب: صف الاحتياطي بينزل كصف ثابت في آخر الملعب بدل ما يطفو فوق خانة الحارس،
+   عشان الحارس وكل خانة تفضل ظاهرة والصف يفضل موجود. الرسمة بترجع تطفو تاني أول ما السحب يخلص. */
+html.gg-dragging .squad-screen .squad-sheet{position:static;order:1;flex:0 0 auto;left:auto;right:auto;bottom:auto;z-index:auto;animation:none}
+html.gg-dragging .squad-screen .squad-pitch{--card-w:max(50px, min(21cqw, calc(92cqw / var(--cols)), calc((var(--row-h) - 52px) * .7407)))}
 `;
         document.head.appendChild(st);
       }

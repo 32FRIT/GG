@@ -118,8 +118,9 @@
 
     function choicePool(poolSize, role) {
       const used = new Set(S && S.used ? S.used : []);
-      if (S && S.captain) used.add(S.captain.n);
-      let available = P.filter(player => !used.has(player.n));
+      if (S && S.captain) personMark(used, S.captain);
+      /* الحجب بشخص اللاعب (pid) مش باسم الكارت: أي نسخة تانية للاعب اتاخد بتتشال من السحب */
+      let available = P.filter(player => !personUsed(used, player));
       if (role) {
         available = available.filter(player => choicePlayerFitsRole(player, role));
       }
@@ -185,7 +186,7 @@
         button.onclick = () => {
           S.captain = S.captainPool[+button.dataset.choiceCaptain];
           S.team = [S.captain];
-          S.used = new Set([S.captain.n]);
+          S.used = personMark(new Set(), S.captain);
           S.starters = Array(S.roles.length).fill(null);
           let captainIndex = S.roles.findIndex(role => choicePlayerFitsRole(S.captain, role));
           if (captainIndex < 0) captainIndex = -1;
@@ -460,7 +461,7 @@
       S.choiceRole = role;
       S.choiceSlotIndex = slotIndex;
       S.pool = choicePool(6, role);
-      S.pool = S.pool.filter(player => player.n !== S.captain.n).slice(0, 6);
+      S.pool = S.pool.filter(player => player.pid !== (S.captain && S.captain.pid)).slice(0, 6);
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">${role} · ${POS_NAME[role] || role}</span><span class="cnt">الأساسيات ${S.team.length} من 11</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="grid pick-grid choice-grid">${S.pool.map((player, index) => `<button class="fcwrap choice-card" data-choice-player="${index}" aria-label="اختار ${esc(player.n)}">${cardHTML(player, "pick", "", role)}</button>`).join("")}</div>`;
       bindQuitButton();
@@ -480,7 +481,7 @@
         choiceReadyLocal = false;
         if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
       }
-      S.used.add(player.n);
+      personMark(S.used, player);
       if (player.r >= 90) S.choiceStrongCount++;
       buzz(10); sfxGood();
       setTimeout(() => {
@@ -540,17 +541,17 @@
       S.phase = "choice-bench-player";
       if (position === "D") {
         S.pool = shuffle(P.filter(player =>
-          !S.used.has(player.n) &&
+          !personUsed(S.used, player) &&
           ["LB","CB","RB"].some(defenderRole => choicePlayerFitsRole(player, defenderRole))
         )).slice(0,6);
       } else if (position === "M") {
         S.pool = shuffle(P.filter(player =>
-          !S.used.has(player.n) &&
+          !personUsed(S.used, player) &&
           ["CM","CDM","CAM","LM","RM"].some(midRole => choicePlayerFitsRole(player, midRole))
         )).slice(0,6);
       } else if (position === "F") {
         S.pool = shuffle(P.filter(player =>
-          !S.used.has(player.n) &&
+          !personUsed(S.used, player) &&
           ["LW","ST","RW"].some(forwardRole => choicePlayerFitsRole(player, forwardRole))
         )).slice(0,6);
       } else {
@@ -569,7 +570,7 @@
           const player = S.pool[+button.dataset.choiceBench];
           if (!player) return;
           S.bench[benchIndex] = player;
-          S.used.add(player.n);
+          personMark(S.used, player);
           if (choiceReadyLocal) {
             choiceReadyLocal = false;
             if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}

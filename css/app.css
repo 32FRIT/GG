@@ -2775,8 +2775,8 @@
     .toast {
       position: fixed;
       inset-inline: 0;
-      bottom: calc(22px + var(--sab));
-      z-index: 99;
+      top: calc(12px + var(--sat, 0px));
+      z-index: 9999;
       display: flex;
       justify-content: center;
       pointer-events: none;
@@ -2799,7 +2799,7 @@
 
     @keyframes tin {
       from {
-        transform: translateY(10px);
+        transform: translateY(-10px);
         opacity: 0
       }
 
@@ -3387,10 +3387,15 @@ html, body { overflow-x: clip }
 body.gg-bar-on #app:has(.squad-screen) { padding-bottom: calc(10px + var(--gg-bar-h) + var(--gg-bar-gap) + var(--sab,0px)) !important }
 body.gg-bar-on .squad-screen { height: max(calc(100vh - 18px - var(--gg-bar-h) - var(--gg-bar-gap) - var(--sat,0px) - var(--sab,0px)), 700px) !important; height: max(calc(100dvh - 18px - var(--gg-bar-h) - var(--gg-bar-gap) - var(--sat,0px) - var(--sab,0px)), 700px) !important }
 .squad-screen .squad-substrip .btn { flex: 1 1 0 !important }
-.squad-screen .squad-pitch.fut-pitch { padding: 130px 0 40px !important; --row-h: calc((100cqh - 100px) / var(--rows)) !important }
+.squad-screen .squad-pitch.fut-pitch { padding: 130px 0 40px !important; --row-h: calc(100cqh / var(--rows)) !important }
 .fut-pitch .pitch-row[data-line="F"][data-count="3"] > :nth-child(2) { translate: 0 calc(var(--card-w) * -.04) !important }
 
 /* market: top section (title, balance, filter, tabs) stays fixed while scrolling */
 .market-sticky { position: sticky; top: 0; z-index: 15; margin: calc(-14px - var(--sat)) 0 0; padding: calc(14px + var(--sat)) 0 6px; background: var(--bg); max-height: 100dvh; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain }
 .market-sticky::-webkit-scrollbar { display: none }
 .market-sticky .market-filter-wrap { margin-bottom: 4px }
+
+/* 6-line formations (4-1-2-1-2): role tag sits on the card's bottom edge, so a line only needs the card height */
+.squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(6)) { --card-w: min(22cqw, calc(88cqw / var(--cols)), calc(var(--row-h) * .8)) !important }
+.squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(6)) .squad-slot { position: relative }
+.squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(6)) .squad-slot > .match-role-tag { position: absolute; left: 50%; bottom: -7px; margin: 0; translate: -50% 0; z-index: 6 }

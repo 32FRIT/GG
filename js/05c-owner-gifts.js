@@ -208,6 +208,7 @@
         guestProgress.club[item.area][item.index] = item.name;
         guestProgress.club.assetCosts.players[item.name] = 0;
       });
+      window.__ggAuditNextTag = "gift"; /* علامة للتقرير فقط */
       var ok = true;
       if (before && typeof commitClubProgress === "function") ok = commitClubProgress(before);
       else if (typeof saveGuestProgress === "function") ok = saveGuestProgress();
@@ -367,3 +368,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+s

@@ -518,14 +518,16 @@
     function bestXIBarHTML(preview, currentOverall) {
       const before = currentOverall === null ? "—" : currentOverall;
       const after = preview.overall === null ? "—" : preview.overall;
-      return `<div class="best-xi-bar" role="status">
-      <div class="best-xi-info">
-        <b>أفضل تشكيلة · <span dir="ltr">${esc(preview.formation)}</span></b>
-        <span>OVR <b dir="ltr">${after}</b> بدل <span dir="ltr">${before}</span>${preview.fromStore.length ? ` · ${preview.fromStore.length} من الأضافي` : ""}</span>
-      </div>
-      <div class="best-xi-actions">
-        <button class="btn w sm" id="best-xi-apply" type="button">طبّق</button>
-        <button class="btn g sm" id="best-xi-cancel" type="button">إلغاء</button>
+      return `<div class="best-xi-modal" id="best-xi-modal" role="dialog" aria-modal="true">
+      <div class="best-xi-pop">
+        <div class="best-xi-info">
+          <b>أفضل تشكيلة · <span dir="ltr">${esc(preview.formation)}</span></b>
+          <span>OVR <b dir="ltr">${after}</b> بدل <span dir="ltr">${before}</span>${preview.fromStore.length ? ` · ${preview.fromStore.length} من الأضافي` : ""}</span>
+        </div>
+        <div class="best-xi-actions">
+          <button class="btn w sm" id="best-xi-apply" type="button">طبّق</button>
+          <button class="btn g sm" id="best-xi-cancel" type="button">إلغاء</button>
+        </div>
       </div>
     </div>`;
     }
@@ -535,14 +537,19 @@
       const style = document.createElement("style");
       style.id = "gg-best-xi-style";
       style.textContent = `
-.best-xi-bar{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 10px;border-radius:16px;border:1px solid rgba(46,224,138,.55);background:rgba(6,12,20,.94);
-  box-shadow:0 14px 30px rgba(0,0,0,.5);color:#eaf3ff}
-.best-xi-info{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.35}
-.best-xi-info b{font-size:13px}
+.best-xi-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(0,0,0,.5);animation:bxiFade .18s ease-out}
+.best-xi-pop{width:min(320px,100%);display:flex;flex-direction:column;align-items:stretch;gap:14px;
+  padding:16px;border-radius:18px;border:1px solid rgba(46,224,138,.55);background:rgba(6,12,20,.97);
+  box-shadow:0 18px 40px rgba(0,0,0,.6);color:#eaf3ff;animation:bxiPop .2s ease-out}
+.best-xi-info{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.4;text-align:center}
+.best-xi-info b{font-size:15px}
 .best-xi-info span{opacity:.85}
-.best-xi-info span b{color:#2ee08a;font-size:13px}
-.best-xi-actions{display:flex;gap:6px;flex:0 0 auto}
+.best-xi-info span b{color:#2ee08a;font-size:15px}
+.best-xi-actions{display:flex;gap:8px}
+.best-xi-actions .btn{flex:1}
+@keyframes bxiFade{from{opacity:0}to{opacity:1}}
+@keyframes bxiPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 `;
       document.head.appendChild(style);
     }
@@ -657,6 +664,7 @@
       if ($("best-xi")) $("best-xi").onclick = openBestXIPreview;
       if ($("best-xi-apply")) $("best-xi-apply").onclick = applyBestXIPreview;
       if ($("best-xi-cancel")) $("best-xi-cancel").onclick = closeBestXIPreview;
+      if ($("best-xi-modal")) $("best-xi-modal").onclick = e => { if (e.target.id === "best-xi-modal") closeBestXIPreview(); };
       const selectedBenchSlot = app.querySelector(".squad-sheet .bench-slot.selected");
       if (selectedBenchSlot) selectedBenchSlot.scrollIntoView({ inline: "center", block: "nearest" });
       if ($("cancel-squad-selection")) {
