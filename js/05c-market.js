@@ -266,10 +266,12 @@
           </div>`;
           }).join("");
       app.innerHTML = `
+  <div class="market-sticky">
   <div class="hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <button class="wallet-badge gg-wallet-topup" id="market-wallet" type="button" aria-label="شحن الكوينز · رصيدك ${formatCoins(guestProgress.coins)} كوينز">🪙 <b>${formatCoins(guestProgress.coins)}</b><span class="gg-wallet-plus">+ شحن</span></button>
   ${marketFilterControls}
+  </div>
   ${!guestProgress.club && !isPacksMarket ? `<div class="market-club-prompt">
     <p>اختار خطتك الأول عشان تقدر تضيف لاعبين ومدربين وتشكيلات من السوق.</p>
     <button class="btn w" id="market-create-club" type="button">ابدأ باختيار تشكيلتك</button>
@@ -370,3 +372,4 @@
       $("bk").onclick = screenHome;
       $("go").onclick = screenModes;
     }
+

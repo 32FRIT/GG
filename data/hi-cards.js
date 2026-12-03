@@ -1,13 +1,5 @@
 /* Player card images for all players in fut-data.js */
 var HI_CARD_ART = {
-  166149: "./assets/166149.png",
-  268513: "./assets/268513.png",
-  1041: "./assets/1041.png",
-  167134: "./assets/167134.png",
-  247635: "./assets/247635.png",
-  1615: "./assets/1615.png",
-  266690: "./assets/266690.png",
-  1116: "./assets/1116.png",
   176676: "./assets/176676.png",
   252145: "./assets/252145.webp",
   246: "./assets/246.png",
@@ -49,7 +41,6 @@ var HI_CARD_ART = {
   200389: "./assets/200389.png",
   272834: "./assets/272834.png",
   247515: "./assets/247515.png",
-  212622: "./assets/212622.png",
   23174: "./assets/23174.png",
   238443: "./assets/238443.png",
   241084: "./assets/241084.png",

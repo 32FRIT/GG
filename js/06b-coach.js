@@ -1283,6 +1283,7 @@
   /* أونلاين: التغييرات (تبديل/تكتيك) بتتنفذ عند الجهازين في نفس الدقيقة بنفس الترتيب،
      وبعد ما كل أحداث الدقيقة دي تتعرض، عشان النتيجة تفضل واحدة */
   function advanceTo(minute, force) {
+    aiCoachTick(Math.floor(minute));
     for (;;) {
       const next = CG.pending && CG.pending[0];
       if (!next || next.E > minute) break;
@@ -2321,8 +2322,8 @@
 
   function liveOppBenchHTML() {
     const o = CG.opp || {};
-    if (CG.online && Array.isArray(o.shownBench)) return oppBenchCellsHTML(o.shownBench, o.usedBench);
-    return `<span class="ggm-sheet-note">الكمبيوتر مبيبدّلش لاعبين في المباراة</span>`;
+    if (Array.isArray(o.shownBench)) return oppBenchCellsHTML(o.shownBench, o.usedBench);
+    return `<span class="ggm-sheet-note">لا يوجد بدلاء</span>`;
   }
 
   /* معاينة تشكيلة الخصم قبل المباراة (أوفلاين: فريق الكمبيوتر اللي هتلعب ضده، أونلاين: اللي الخصم بيجهزه دلوقتي). من غير تكتيكات */
@@ -2332,7 +2333,8 @@
       if (CG.online) return CG.oppPre ? { formation: CG.oppPre.formation, team: CG.oppPre.players, bench: CG.oppPre.bench, ai: false } : null;
       const o = CG.preOpp;
       if (!o) return null;
-      return { formation: o.formation, team: (o.names || []).map(name => findPlayer(name)), bench: [], ai: true };
+      aiBenchFor(o);
+      return { formation: o.formation, team: (o.names || []).map(name => findPlayer(name)), bench: o.shownBench || [], ai: false };
     };
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
@@ -2688,30 +2690,106 @@
   /* تبديل الخصم (أونلاين): اللاعب الداخل جاي كامل من الشبكة */
   function oppRecalc() {
     const o = CG.opp;
-    const base0 = lineupBaseRating(o.players, o.formation);
-    const base = base0 === null ? Math.round(o.players.reduce((sum, player) => sum + player.r, 0) / 11) : base0;
+    const list = oppPlayers();
+    const base0 = lineupBaseRating(list, o.formation);
+    const base = base0 === null ? Math.round(list.reduce((sum, player) => sum + player.r, 0) / 11) : base0;
     o.baseAvg = base;
-    o.avg = Math.min(99, Math.max(1, Math.round(coachAdjustedPower(base, o.coach) + tacticsBreakdown(o.players, o.slots, CG.oppTactics).total)));
+    o.avg = Math.min(99, Math.max(1, Math.round(coachAdjustedPower(base, o.coach) + tacticsBreakdown(list, o.slots || formationSlots(o.formation), CG.oppTactics).total)));
   }
 
   function swapOpp(outName, incoming) {
     const o = CG.opp;
     const index = o.names.indexOf(outName);
     if (index < 0) return;
-    const old = o.players[index];
+    const old = oppPlayers()[index];
     if (Array.isArray(o.shownBench) && old) {
       o.shownBench = o.shownBench.map(player => player && player.n === incoming.n ? old : player);
       (o.usedBench = o.usedBench || []).push(old.n);
     }
-    o.players[index] = incoming;
+    if (Array.isArray(o.players)) o.players[index] = incoming;
     o.names[index] = incoming.n;
-    CG.oppTactics = normalizeTactics(Object.assign({}, CG.oppTactics), o.players, o.slots);
+    CG.oppTactics = normalizeTactics(Object.assign({}, CG.oppTactics), oppPlayers(), o.slots || formationSlots(o.formation));
     oppRecalc();
     CG.feed.push({ m: CG.minute, type: "sub", mine: false, who: outName, for: incoming.n });
     markOff(outName, false, CG.minute, "sub");
     renderFeed();
     showNews({ type: "sub", mine: false, who: outName, for: incoming.n, m: CG.minute });
     paintBars();
+  }
+
+
+  /* ---------- مدرب الكمبيوتر (أوفلاين) ----------
+     الكمبيوتر بقى عنده دكة (٧ لاعبين قريبين من مستوى فريقه) وبيبدّل زي اللاعب: نفس حد الأربع تبديلات،
+     ونفس قاعدة "اللي خرج مايرجعش". بيقرر بنفس معادلة التعب بتاعتنا (tiredPct)، مش بالعشوائي:
+     - بيخرّج أتعب لاعب في الملعب لما تعبه يعدّي حدّ شخصي (٣٥-٥٥٪) ومرّ على آخر تبديل ٤ دقايق على الأقل.
+     - لو خسران بعد ٦٠ بيدخّل بديل في نفس الخط بأعلى تقييم، ولو كسبان بعد ٧٠ بيدخّل الأقل تعبًا، وكل ده
+       من نفس مجموعة المركز (حارس/دفاع/وسط/هجوم) فمفيش مدافع بيلعب حارس.
+     - بيغيّر الضغط: خسران بعد ٦٠ = عالي، كسبان بفارق بعد ٧٥ = منخفض (والتغيير بيكلّف تعب زي أي ضغط).
+     أي عشوائية = hashRoll(seed, الدقيقة, salt) فالقرار ثابت للمباراة، وأونلاين مابيشتغلش خالص (الخصم لاعب حقيقي). */
+  const AI_SUB_GAP = 4;
+  function aiBenchFor(o) {
+    if (!o || o.aiBench || CG.online) return;
+    o.aiBench = true;
+    const catalog = typeof P !== "undefined" && Array.isArray(P) ? P : [];
+    const taken = new Set([].concat(o.names || [], CG.names || [], CG.benchNames || []).filter(Boolean));
+    const want = { G: 1, D: 2, M: 2, F: 2 };
+    const base = o.baseAvg || 72;
+    const bench = [];
+    Object.keys(want).forEach(group => {
+      const pool = catalog.filter(player => player && player.p === group && !taken.has(player.n) && player.r >= base - 8 && player.r <= base + 2);
+      const wide = pool.length >= want[group] ? pool : catalog.filter(player => player && player.p === group && !taken.has(player.n))
+        .sort((a, b) => Math.abs(a.r - base) - Math.abs(b.r - base)).slice(0, 12);
+      for (let k = 0; k < want[group] && wide.length; k++) {
+        const pick = wide.splice(Math.floor(Math.random() * wide.length), 1)[0];
+        taken.add(pick.n);
+        bench.push(pick);
+      }
+    });
+    o.bench = bench;
+    o.shownBench = bench.slice();
+    o.usedBench = [];
+  }
+  function aiCoachTick(minute) {
+    const o = CG.opp;
+    if (CG.online || !CG.live || !o || !o.bench || CG.halftime || minute < 55 || minute > 88) return;
+    if (CG.aiLastMin === minute) return;
+    CG.aiLastMin = minute;
+    const seed = CG.seed || 1;
+    const goals = CG.feed.filter(e => e.type === "goal");
+    let mineG = 0, oppG = 0;
+    goals.forEach(e => { if (evMine(e)) mineG++; else oppG++; });
+    const diff = oppG - mineG;
+    /* الضغط */
+    if (!o.aiPressAt || minute - o.aiPressAt >= 10) {
+      const press = CG.oppTactics && CG.oppTactics.press;
+      const want = diff < 0 && minute >= 60 ? "high" : (diff >= 1 && minute >= 75 ? "low" : null);
+      if (want && press !== want && hashRoll(seed, minute, 9300) < 0.5) {
+        o.aiPressAt = minute;
+        queueChange({ E: minute, host: !CG.guest, seq: ++CG.seq, own: false, k: "tac", v: want });
+      }
+    }
+    /* التبديل */
+    const done = CG.feed.filter(e => e.type === "sub" && e.mine === false).length;
+    if (done >= MAX_SUBS || (o.aiSubAt && minute - o.aiSubAt < AI_SUB_GAP)) return;
+    if (hashRoll(seed, minute, 9100) > 0.45) return;
+    const players = oppPlayers();
+    const roles = formationRoleSlots(o.formation);
+    let best = null;
+    players.forEach((player, index) => {
+      if (!player || isOff(player.n, false)) return;
+      const role = roles[index] || player.role;
+      if (tireGroup(role) === "G") return;
+      const t = tiredPct(player, false, minute);
+      const limit = 35 + 20 * hashRoll(seed, 0, 9200 + index);
+      if (t >= limit && (!best || t > best.t)) best = { player, index, t, group: tireGroup(role) };
+    });
+    if (!best) return;
+    const avail = (o.shownBench || []).filter(b => b && !(o.usedBench || []).includes(b.n) && b.p === best.group);
+    if (!avail.length) return;
+    avail.sort((a, b) => b.r - a.r);
+    const pick = diff < 0 ? avail[0] : (diff > 0 && minute >= 70 ? avail[avail.length - 1] : avail[Math.min(avail.length - 1, hashRoll(seed, minute, 9400) < 0.5 ? 0 : 1)]);
+    o.aiSubAt = minute;
+    queueChange({ E: minute, host: !CG.guest, seq: ++CG.seq, own: false, k: "sub", out: best.player.n, inn: Object.assign({}, pick, { alt: Array.isArray(pick.alt) ? pick.alt.slice() : [] }) });
   }
 
   /* ---------- تبديل المراكز وتغيير الخطة أثناء المباراة ----------
@@ -3628,6 +3706,8 @@
       CG.level = level.id;
       CG.opp = CG.preOpp && CG.preOppLevel === level.id ? CG.preOpp : aiClubTeam(level);
       CG.preOpp = null;
+      CG.aiLastMin = 0;
+      CG.opp.aiSubAt = 0; CG.opp.aiPressAt = 0;
       CG.oppName = "الخصم";
       CG.compLabel = `ضد الخصم · ${level.name || ""}`;
     }
@@ -3669,6 +3749,11 @@
     CG.offAt = {};
     CG.swapPick = -1;
     CG.pending = []; CG.pendIn = []; CG.oppSubsReq = 0; CG.seq = 0;
+    if (!CG.online && CG.opp) {
+      const mineSet = new Set([].concat(CG.names || [], CG.benchNames || []).filter(Boolean));
+      if (CG.opp.aiBench && (CG.opp.bench || []).some(player => player && mineSet.has(player.n))) CG.opp.aiBench = false;
+      aiBenchFor(CG.opp);
+    }
     CG.pauseLeft = PAUSE_BUDGET_MS;
     CG.remote = { pause: false, sub: false };
     CG.remoteT = {};

@@ -1583,5 +1583,150 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-raphinha-189auc8.webp",
     "isCustom": true
+  },
+  {
+    "n": "Hugo Sánchez",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Mexico",
+    "era": "L",
+    "r": 89,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-hugo-s-nchez-1082j5y.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Jairzinho",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "ST"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 89,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-jairzinho-13mxyld.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Javier Zanetti",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "CDM"
+    ],
+    "nat": "Argentina",
+    "era": "L",
+    "r": 91,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-javier-zanetti-hhjc8d.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Jean-Pierre Papin",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "L",
+    "r": 89,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-jean-pierre-papin-1br1zrl.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Khvicha Kvaratskhelia",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "RM",
+      "RW",
+      "ST"
+    ],
+    "nat": "Georgia",
+    "era": "C",
+    "r": 89,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-khvicha-kvaratskhelia-s6fjdb.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Lilian Thuram",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "L",
+    "r": 92,
+    "price": 2600000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-lilian-thuram-10nttzz.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Joshua Kimmich",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "RB",
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 89,
+    "price": 850000,
+    "suggestedPrice": null,
+    "rarity": "special",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-joshua-kimmich-1mb2ubd.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Lúcio",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 89,
+    "price": 850000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-l-cio-yht6zw.webp",
+    "isCustom": true
   }
 ];
