@@ -644,17 +644,37 @@
       ".ggc-dialog p{margin:0 0 10px;color:var(--mu);font-size:12.5px;line-height:1.75}",
       ".ggc-dialog .pick-actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}",
       ".ggc-dialog .pick-actions .btn{width:100%}",
-      ".ggc-acc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}",
-      ".ggc-idcard{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}",
-      ".ggc-idrow{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line)}",
-      ".ggc-idrow:last-child{border-bottom:0}",
-      ".ggc-idrow .n{font-size:12.5px;font-weight:800;color:var(--mu);min-width:52px}",
+      ".ggc-acc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}",
+      ".ggc-account-card{margin-top:2px;padding:14px;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.025),var(--card))}",
+      ".ggc-idcard{margin-top:12px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;overflow:visible}",
+      ".ggc-idrow{display:flex;align-items:center;gap:8px;padding:12px 0 0;border-bottom:0}",
+      ".ggc-idrow .n{font-size:12px;font-weight:800;color:var(--mu);min-width:44px}",
       ".ggc-idrow .v{flex:1;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".ggc-mini{border:1.5px solid var(--line);background:transparent;color:var(--tx);border-radius:10px;padding:6px 10px;font:800 11.5px Cairo,sans-serif;cursor:pointer}",
-      ".ggc-acc-user{display:flex;align-items:center;gap:10px}",
+      ".ggc-mini{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--mu);border-radius:10px;padding:6px 10px;font:800 11.5px Cairo,sans-serif;cursor:pointer}",
+      ".ggc-acc-user{display:flex;align-items:center;gap:10px;flex:1;min-width:0}",
+      ".ggc-acc-user>div:last-child{min-width:0}",
       ".ggc-avatar{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,#123a26,#0d2418);border:1px solid rgba(46,224,138,.35);font-size:19px;font-weight:900;color:var(--ac)}",
-      ".ggc-acc-name{font-size:16px;font-weight:900;direction:ltr;text-align:right}",
-      ".ggc-acc-sub{color:var(--mu);font-size:11.5px;font-weight:700;margin-top:2px}"
+      ".ggc-acc-name{font-size:16px;font-weight:900;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ggc-acc-sub{color:var(--mu);font-size:11.5px;font-weight:700;margin-top:2px}",
+      ".ggc-acc-id{display:flex;align-items:center;gap:5px;flex:0 1 54%;min-width:0;max-width:54%;padding:4px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);direction:ltr}",
+      ".ggc-acc-id-label{flex:0 0 auto;color:var(--mu);font-size:10px;font-weight:900}",
+      ".ggc-acc-id-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.2px}",
+      ".ggc-icon-btn{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:1px solid rgba(46,224,138,.55);border-radius:9px;background:rgba(46,224,138,.1);color:var(--ac);cursor:pointer}",
+      ".ggc-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+      ".ggc-icon-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}",
+      ".ggc-sync-card{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(15,38,25,.72)}",
+      ".ggc-sync-head,.ggc-sync-time{display:flex;align-items:center;justify-content:space-between;gap:10px}",
+      ".ggc-sync-label,.ggc-sync-time{font-size:12px;font-weight:700;color:var(--mu)}",
+      ".ggc-status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}",
+      ".ggc-status-pill.ok{background:rgba(46,224,138,.1);color:#9bf0c4}",
+      ".ggc-status-pill.pending{background:rgba(245,196,81,.1);color:#f5d889}",
+      ".ggc-status-pill.bad{background:rgba(255,93,93,.09);color:#ffb3b3}",
+      ".ggc-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}",
+      ".ggc-sync-time b{font-size:12px;font-weight:800;color:var(--tx)}",
+      ".ggc-account-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}",
+      ".ggc-account-actions .btn{width:100%;margin:0}",
+      ".ggc-account-actions .ggc-sync-action{box-shadow:0 4px 14px rgba(46,224,138,.14)}",
+      ".ggc-account-actions .ggc-logout{margin-top:4px}"
     ].join("\n");
     var el = document.createElement("style");
     el.id = STYLE_ID;
@@ -772,36 +792,44 @@
     }
     var meta = getMeta();
     var acc = state.account || {};
+    var pendingUpload = state.pushedSig && sigOf(snapshot()) !== state.pushedSig;
     var statusText = state.needsRelogin ? "الجلسة محتاجة دخول تاني" :
       state.syncing || state.busy ? "بيزامن..." :
       state.lastError ? "مشكلة في المزامنة" :
-        (state.pushedSig && sigOf(snapshot()) !== state.pushedSig ? "بيترفع..." : "متزامن");
+        (pendingUpload ? "بيترفع..." : "متزامن");
+    var statusClass = state.needsRelogin ? "bad" :
+      state.syncing || state.busy ? "pending" :
+      state.lastError ? "bad" :
+        (pendingUpload ? "pending" : "ok");
     host.innerHTML = '' +
       '<div class="hdr"><div class="l"><span class="pos">الحساب</span></div>' + back + "</div>" +
+      '<section class="ggc-account-card">' +
       '<div class="ggc-acc-head">' +
       '<div class="ggc-acc-user"><div class="ggc-avatar">' + esc(String(session.username || "?").charAt(0).toUpperCase()) + '</div>' +
       '<div><div class="ggc-acc-name">@' + esc(session.username || "—") + "</div>" +
       '<div class="ggc-acc-sub">تقدمك محفوظ على السحابة</div></div></div>' +
+      '<div class="ggc-acc-id" dir="ltr"><span class="ggc-acc-id-label">ID</span>' +
+      '<b class="ggc-acc-id-value" id="ggc-pid" dir="ltr" title="' + esc(acc.player_id || "…") + '">' + esc(acc.player_id || "…") + "</b>" +
+      '<button class="ggc-icon-btn" id="ggc-copy" type="button" aria-label="نسخ ID الحساب" title="نسخ ID الحساب"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div>' +
       "</div>" +
       '<div class="ggc-idcard" id="ggc-idcard">' +
-      '<div class="ggc-idrow"><span class="n">الـ ID</span>' +
-      '<b class="v" dir="ltr" id="ggc-pid">' + esc(acc.player_id || "…") + "</b>" +
-      '<button class="ggc-mini" id="ggc-copy" type="button">نسخ</button>' +
-      '<button class="ggc-mini" id="ggc-share" type="button">مشاركة</button></div>' +
       '<div class="ggc-idrow"><span class="n">الإيميل</span>' +
       '<b class="v" dir="ltr">' + esc(acc.email || "—") + "</b>" +
       '<button class="ggc-mini" id="ggc-editmail" type="button">' + (acc.email ? "تغيير" : "إضافة") + "</button></div>" +
       "</div>" +
-      '<div class="rows">' +
-      '<div class="row"><span class="n">آخر مزامنة</span><span class="v">' + esc(timeAgo(state.lastSyncAt || meta.lastPushAt)) + "</span></div>" +
-      '<div class="row"><span class="n">الحالة</span><span class="v">' + esc(statusText) + "</span></div>" +
-      "</div>" +
+      "</section>" +
+      '<section class="ggc-sync-card" aria-label="حالة مزامنة الحساب">' +
+      '<div class="ggc-sync-head"><span class="ggc-sync-label">حالة المزامنة</span>' +
+      '<span class="ggc-status-pill ' + statusClass + '"><span class="ggc-status-dot" aria-hidden="true"></span>' + esc(statusText) + "</span></div>" +
+      '<div class="ggc-sync-time"><span>آخر مزامنة</span><b>' + esc(timeAgo(state.lastSyncAt || meta.lastPushAt)) + "</b></div>" +
+      "</section>" +
       '<div class="ggc-err" id="ggc-err" hidden></div>' +
       (state.needsRelogin ? '<div class="ggc-note">الجلسة بقت قديمة والسحابة مش بتقبلها. اكتب الباسورد مرة واحدة بس في "دخول تاني" وهترجع المزامنة زي الأول. تقدمك على الجهاز مش هيضيع.</div>' +
-        '<button class="btn w mt" id="ggc-relogin">دخول تاني</button>' : "") +
-      '<button class="btn w mt" id="ggc-sync">مزامنة الآن</button>' +
-      '<button class="btn g w mt" id="ggc-passwd">تغيير الباسورد</button>' +
-      '<button class="btn g w mt" id="ggc-logout">تسجيل خروج</button>';
+        '<div class="ggc-account-actions"><button class="btn w" id="ggc-relogin">دخول تاني</button>' : '<div class="ggc-account-actions">') +
+      '<button class="btn w ggc-sync-action" id="ggc-sync">مزامنة الآن</button>' +
+      '<button class="btn g w" id="ggc-passwd">تغيير الباسورد</button>' +
+      '<button class="btn sell w ggc-logout" id="ggc-logout">تسجيل خروج</button>' +
+      '</div>';
     bindUserScreen();
   }
 
@@ -1290,17 +1318,6 @@
         }
         safeToast("الـ ID اتنسخ");
       } catch (e) { safeToast("مش قادر أنسخ، اكتبه بإيدك: " + id); }
-    };
-    var shareBtn = document.getElementById("ggc-share");
-    if (shareBtn) shareBtn.onclick = function () {
-      var id = (state.account && state.account.player_id) || "";
-      if (!id) return;
-      var text = "الـ ID بتاعي في GG: " + id;
-      try {
-        if (navigator.share) { navigator.share({ text: text }).catch(function () { }); return; }
-      } catch (e) { }
-      if (copyBtn) copyBtn.click();
-      else safeToast(text);
     };
     var mailBtn = document.getElementById("ggc-editmail");
     if (mailBtn) mailBtn.onclick = emailDialog;

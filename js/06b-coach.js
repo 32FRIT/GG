@@ -38,6 +38,7 @@
     style.id = "ggm-style";
     style.textContent = `
 .ggm-wrap{display:flex;flex-direction:column;gap:10px}
+.ggm-oop{font-size:11px;font-weight:700;color:#ffb4a8;line-height:1.25;text-align:center;white-space:nowrap;min-width:48px}
 .ggm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ggm-badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;color:var(--mu)}
 .ggm-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px}
@@ -450,10 +451,10 @@
     const gain = Math.pow(kb, 0.9), gp = Math.pow(kp, 0.9);
     const shapeAtt = (tactics.build === "direct" ? 0.8 * gain : tactics.build === "wings" ? 0.6 * gain : tactics.build === "short" ? -0.3 * gain : 0)
       + (tactics.press === "high" ? 1.0 * gp : tactics.press === "low" ? -0.9 * gp : 0)
-      + 1.2 * height;
+      + LINE_W.att * height;
     const shapeDef = (tactics.build === "short" ? 0.3 * gain : tactics.build === "wings" ? -0.1 * gain : tactics.build === "direct" ? -0.2 * gain : 0)
       + (tactics.press === "low" ? 1.0 * gp : tactics.press === "high" ? -0.8 * Math.pow(kp, 1.25) : 0)
-      - 1.0 * height;
+      - LINE_W.def * height;
     const fitAtt = 0.5 * (0.75 * breakdown.build + 0.45 * breakdown.press + 0.45 * breakdown.line);
     const fitDef = 0.5 * (0.30 * breakdown.press + 0.80 * breakdown.line);
     const att = shapeAtt + fitAtt + (breakdown.playersAtt || 0);
@@ -547,8 +548,46 @@
     const intn = {};
     TACTIC_GROUPS.forEach((g, n) => { if (t[g] !== NEUTRAL_FOR[g]) intn[intKey(g, t[g])] = Math.round(35 + hashRoll(seed, 0, 930 + n) * 50); });
     t.int = intn;
+    t.roles = {}; t.focus = {}; t.spots = {};
     return t;
   }
+
+  /* جدول الموازنة: كل اختيار له تمن ثابت (a هجوم، d دفاع) ومعامل m بيكبّر أو بيصغّر أثره حسب الخصم.
+     الأرقام اتظبطت بمحاكاة كل خطة ضد كل خطة عشان مفيش تكتيك يكسب الكل وكل تكتيك له ضد. */
+  /*BAL-START*/
+  const BAL = {
+  "build:short": { a: 0, d: -0.434, m: 0.861 },
+  "build:direct": { a: 0.421, d: 0.087, m: 0.2 },
+  "build:wings": { a: -0.03, d: -0.164, m: 0.888 },
+  "press:high": { a: -0.066, d: -0.166, m: 0.818 },
+  "press:low": { a: 0.071, d: 0.189, m: 0.828 },
+  "tempo:slow": { a: -0.257, d: 0.221, m: 1.147 },
+  "tempo:fast": { a: 0.199, d: -0.049, m: 2.763 },
+  "width:narrow": { a: -0.357, d: -0.05, m: 0.269 },
+  "width:wide": { a: 0.349, d: -0.202, m: 0.759 },
+  "trap:on": { a: 0.075, d: 0.187, m: 1.316 },
+  "counter:on": { a: 0.541, d: 0.064, m: 0.443 },
+  "cpress:on": { a: 0.063, d: -0.153, m: 2.014 },
+  "final:cross": { a: -0.054, d: -0.076, m: 0.811 },
+  "final:through": { a: -0.145, d: 0.111, m: 0.982 },
+  "shoot:long": { a: 0.183, d: 0.111, m: 1.032 },
+  "shoot:patient": { a: 0.367, d: -0.309, m: 3 },
+  "aggr:soft": { a: 0.01, d: 0.123, m: 1.072 },
+  "aggr:hard": { a: -0.154, d: -0.095, m: 1.687 },
+  "sweeper:on": { a: -0.477, d: 0.094, m: 1.278 },
+  "setpiece:att": { a: -0.184, d: 0.063, m: 0.429 },
+  "setpiece:def": { a: 0.02, d: -0.139, m: 1.001 },
+  "fbrole:attack": { a: -0.208, d: 0.235, m: 1.208 },
+  "fbrole:defend": { a: 0.461, d: -0.639, m: 1.521 },
+  "playmaker:on": { a: -0.098, d: 0.285, m: 0.498 },
+  "target:on": { a: 0.433, d: 0.164, m: 0.581 },
+  "compact:spread": { a: 0.218, d: -0.223, m: 2.562 },
+  "compact:compact": { a: -0.238, d: -0.23, m: 0.509 }
+  };
+  const FADE = { att: 3.313, def: 2.543, wT: 0.701, wP: 1.444, wL: 0.2, wC: 0.918 };
+  const LINE_W = { att: 1.217, def: 0.835 };
+  /*BAL-END*/
+  const balOf = (g, v) => BAL[g + ":" + v] || null;
 
   const TACTIC_WEIGHT = 1.6;   /* قوة أثر التكتيك على الهجوم والدفاع (كلها اتظبطت بمحاكاة آلاف المباريات) */
   const fitQ = (a, b) => clampNum((a - b) / 3, -1, 1);
@@ -682,12 +721,12 @@
     }
     /* الإرهاق: بعد الدقيقة ٥٠ بيزيد الحمل (سريع/ضغط عالي/خط عالي) وبينقص الهجوم والدفاع.
        الفريق الأضعف بيتعب أسرع. الإيقاع البطيء والدفاع المنخفض بيحافظوا على الطاقة. */
-    const load = Math.max(T, 0) + Math.max(pr, 0) + 0.5 * Math.max(L, 0) + (t.cpress === "on" ? 0.8 : 0);
+    const load = FADE.wT * Math.max(T, 0) + FADE.wP * Math.max(pr, 0) + FADE.wL * Math.max(L, 0) + (t.cpress === "on" ? FADE.wC : 0);
     const fresh = -(Math.min(T, 0) + Math.min(pr, 0)) + (t.counter === "on" ? 0.4 : 0);
     const stamina = clampNum(1.25 - (P.team - 75) / 40, 0.7, 1.4);
     fx.fade = minute => {
       const r = clampNum((minute - 50) / 40, 0, 1);
-      return { att: -2.6 * r * load * stamina + 0.4 * r * fresh, def: -2.2 * r * load * stamina + 0.3 * r * fresh };
+      return { att: -FADE.att * r * load * stamina + 0.4 * r * fresh, def: -FADE.def * r * load * stamina + 0.3 * r * fresh };
     };
     return fx;
   }
@@ -722,15 +761,30 @@
     };
     /* أثر تكتيكك أنت (بيتكبّر أو بيتصغّر بشدتك) */
     TACTIC_GROUPS.forEach(g => {
+      if (t[g] === NEUTRAL_FOR[g] || t[g] === undefined) return;
       const k = intK(t, g);
-      if (Math.abs(k - 1) < 1e-6 || t[g] === NEUTRAL_FOR[g] || t[g] === undefined) return;
-      apply(k, g, tacticFxRaw(Object.assign({}, t, { [g]: NEUTRAL_FOR[g] }), o, P, Q), true);
+      const b = balOf(g, t[g]);
+      if (Math.abs(k - 1) < 1e-6 && !b) return;
+      const w = tacticFxRaw(Object.assign({}, t, { [g]: NEUTRAL_FOR[g] }), o, P, Q);
+      if (Math.abs(k - 1) >= 1e-6) apply(k, g, w, true);
+      if (b) {
+        const f0 = tacticFxRaw(t, NEUTRAL_TACTICS, P, P), w0 = tacticFxRaw(Object.assign({}, t, { [g]: NEUTRAL_FOR[g] }), NEUTRAL_TACTICS, P, P);
+        ["att", "def"].forEach(key => { res[key] += (b.m - 1) * ((full[key] - w[key]) - (f0[key] - w0[key])) + (key === "att" ? b.a : b.d) * k; });
+      }
     });
     /* أثر تكتيك المنافس عليك (بيتكبّر أو بيتصغّر بشدة المنافس نفسه) */
     TACTIC_GROUPS.forEach(g => {
+      if (o[g] === NEUTRAL_FOR[g] || o[g] === undefined) return;
       const k = intK(o, g);
-      if (Math.abs(k - 1) < 1e-6 || o[g] === NEUTRAL_FOR[g] || o[g] === undefined) return;
-      apply(Math.min(k, 1.25), g, tacticFxRaw(t, Object.assign({}, o, { [g]: NEUTRAL_FOR[g] }), P, Q), false);
+      const b = balOf(g, o[g]);
+      if (Math.abs(k - 1) < 1e-6 && !b) return;
+      const ow = Object.assign({}, o, { [g]: NEUTRAL_FOR[g] });
+      const w = tacticFxRaw(t, ow, P, Q);
+      if (Math.abs(k - 1) >= 1e-6) apply(Math.min(k, 1.25), g, w, false);
+      if (b) {
+        const f0 = tacticFxRaw(NEUTRAL_TACTICS, o, P, Q), w0 = tacticFxRaw(NEUTRAL_TACTICS, ow, P, Q);
+        ["att", "def"].forEach(key => { res[key] += (b.m - 1) * ((full[key] - w[key]) - (f0[key] - w0[key])); });
+      }
     });
     res.fade = minute => {
       const b = full.fade(minute), out = { att: b.att, def: b.def };
@@ -826,10 +880,10 @@
         const tactics = eventMine(ev) ? (CG.tactics || {}) : (CG.oppTactics || {});
         const aggr = tactics.aggr === "hard" ? 0.28 : tactics.aggr === "soft" ? -0.22 : 0;
         const press = tactics.press === "high" ? 0.18 : tactics.press === "low" ? -0.12 : 0;
-        const line = tactics.line === "high" ? 0.08 : 0;
-        return clampNum(0.55, 1.7, 1 + aggr + press + line);
+        const line = Number(tactics.line) > 70 ? 0.08 : 0;
+        return clampNum(1 + aggr + press + line, 0.55, 1.7);
       };
-      const keep = clampNum(0.45, 1.35, (1.12 - (ratingOfEvent(event) - 70) * 0.018) * tempoSide(event));
+      const keep = clampNum((1.12 - (ratingOfEvent(event) - 70) * 0.018) * tempoSide(event), 0.45, 1.35);
       return hashRoll(seed, event.m, "cardrate" + (event.who || "") + (event.s || "")) < keep;
     });
     /* سبب الكارت بيتحسب مع الحدث نفسه عشان يظهر في المباشر والسجل */
@@ -866,7 +920,7 @@
     const spotY = index => { const saved = spots[index]; return saved && Number.isFinite(saved.x) && Number.isFinite(saved.y) ? saved.y : defaultSpot(index, formation).y; };
     const avgSpot = players.reduce((sum, player, index) => sum + (player ? spotY(index) : 45), 0) / Math.max(1, players.length);
     const baseSpot = players.reduce((sum, player, index) => sum + defaultSpot(index, formation).y, 0) / Math.max(1, players.length);
-    const advance = clampNum(-2, 2, (baseSpot - avgSpot) * 0.25);
+    const advance = clampNum((baseSpot - avgSpot) * 0.25, -2, 2);
     const midBase = sideProfile(players, slots, roles).mid;
     const midDelta = tacticMid(tactics);
     return {
@@ -886,7 +940,7 @@
 
   function oppSplit() {
     const opp = CG.opp || {};
-    if (CG.online && CG.oppTactics && CG.oppTactics.roles) {
+    if (CG.oppTactics && CG.oppTactics.roles) {
       return splitOf(oppPlayers(), opp.slots || formationSlots(opp.formation), opp.formation, opp.coach, CG.oppTactics, matchFx().opp);
     }
     const slots = opp.slots || formationSlots(opp.formation);
@@ -928,7 +982,7 @@
   function goalAt(minute, mine, seed, sentOff) {
     /* هدف عكسي (طلب تارق): نادر جدًا، وبيزيد كل ما حارس الفريق اللي بيتلغي عليه الهدف أضعف */
     const keeper = keeperRating(!mine);
-    const ownChance = clampNum(0.003, 0.02, OWN_GOAL_BASE * (1 + (88 - keeper) / 25));
+    const ownChance = clampNum(OWN_GOAL_BASE * (1 + (88 - keeper) / 25), 0.003, 0.02);
     if (hashRoll(seed, minute, cm(mine) ? 707 : 808) < ownChance) {
       const ownPool = ownGoalPool(!mine, sentOff);
       if (ownPool.length) {
@@ -1222,7 +1276,7 @@
       const myDef = (CG.split && CG.split.def) || 90;
       chance += (theirAtt - myDef) * 0.006;
     }
-    chance = clampNum(0.12, 0.6, chance);
+    chance = clampNum(chance, 0.12, 0.6);
     return hashRoll(CG.seed, event.m, "pencheck" + (event.who || "") + (cm(mine) ? "m" : "o")) < chance;
   }
 
@@ -1268,7 +1322,7 @@
   function penaltyGoalChance(taker, mine) {
     const keeper = keeperRating(!mine);
     const p = PEN_BASE + (taker.r - keeper) * 0.02;
-    return clampNum(0.5, 0.93, p);
+    return clampNum(p, 0.5, 0.93);
   }
 
   function startPenalty(mine, fouler, reason) {
@@ -3202,8 +3256,8 @@
          كل خطوة بتختار اللاعب من مركزه في الخطة، والتكتيك (بناء اللعب/الضغط/العرض/الأسلوب)
          بيغيّر احتمال كل خطوة، والحارس مش داخل في أي تمريرة. */
       const lineRank = group => (group === "G" ? 0 : group === "D" ? 1 : group === "M" ? 2 : 3);
-      const rivalPress = clampNum(0.85, 1.3, (rival.fx && rival.fx.interceptMul) || 1);
-      const buildTactic = clampNum(0.7, 1.3, fx.passMul || 1);
+      const rivalPress = clampNum((rival.fx && rival.fx.interceptMul) || 1, 0.85, 1.3);
+      const buildTactic = clampNum(fx.passMul || 1, 0.7, 1.3);
       const weightPick = (list, weightOf, roll) => {
         const entries = (list || []).filter(Boolean).map(player => ({ player: player, weight: weightOf(player) })).filter(entry => entry.weight > 0);
         const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
@@ -3267,7 +3321,7 @@
         const cur = curSide || side, opp = oppSide || rival;
         const level = depth || 0;
         const salt = 300 + cur.salt + level * 31;
-        const press = clampNum(0.85, 1.3, (opp.fx && opp.fx.interceptMul) || 1);
+        const press = clampNum((opp.fx && opp.fx.interceptMul) || 1, 0.85, 1.3);
         const ownFx = cur.fx || fx;
         const oppKeeper = keeperOf(opp);
         const homeTeam = cur.mine === side.mine;
@@ -3290,7 +3344,7 @@
           if (!receiver) break;
           addStat(stats.get(sk(cur.mine, from.name)), minute, "passes", 1);
           if (homeTeam) chainPasses++;
-          const passOk = hashRoll(seed, minute, salt + 20 + step * 11) < clampNum(0.6, 0.97, skillOf(from) + ownFx.acc + 0.12 - (press - 1) * 0.4);
+          const passOk = hashRoll(seed, minute, salt + 20 + step * 11) < clampNum(skillOf(from) + ownFx.acc + 0.12 - (press - 1) * 0.4, 0.6, 0.97);
           if (!passOk) {
             addStat(stats.get(sk(cur.mine, from.name)), minute, "errors", 1);
             /* الكرة اتدوّرت: اعتراض أو تدخل من الخصم في نفس المنطقة */
@@ -3339,7 +3393,7 @@
         /* ٣) القرار النهائي: تسديدة أو عرضية أو تمريرة بين الخطوط */
         const carrierRank = lineRank(carrier.group);
         const counterBoost = level ? 1.7 : 1;          /* المرتدة أخطر من الهجمة العادية */
-        const shotChance = clampNum(0.04, 0.8, (carrierRank === 3 ? 0.3 : carrierRank === 2 ? 0.12 : 0.04) * ownFx.shotMul * counterBoost * (wantGoal ? 5 : 1));
+        const shotChance = clampNum((carrierRank === 3 ? 0.3 : carrierRank === 2 ? 0.12 : 0.04) * ownFx.shotMul * counterBoost * (wantGoal ? 5 : 1), 0.04, 0.8);
         if (wantGoal || hashRoll(seed, minute, salt + 70) < shotChance) {
           const shooter = carrierRank >= 2 ? carrier : (weightPick(cur.list, player => (player.group === "F" ? 4 : player.group === "M" ? 2 : 0.3), hashRoll(seed, minute, salt + 80)) || carrier);
           if (homeTeam) { totals.dangerous++; addMinute("dangerous", minute); }
@@ -3374,7 +3428,7 @@
       };
 
       /* مين اللي بيملك الكرة الدقيقة دي: بيتبع نصيب الاستحواذ والتكتيك */
-      const possShare = clampNum(0.3, 0.7, side.passTarget / Math.max(1, side.passTarget + rival.passTarget));
+      const possShare = clampNum(side.passTarget / Math.max(1, side.passTarget + rival.passTarget), 0.3, 0.7);
       for (let minute = 1; minute <= 90; minute++) {
         const goalsHere = goalMinutes[key][minute] || 0;
         const hasBall = goalsHere > 0 || hashRoll(seed, minute, 100 + side.salt) < ATTACK_RATE * Math.min(fx.attackMul, 1.3) * Math.sqrt(side.vol) * (possShare / 0.5);
@@ -4044,8 +4098,9 @@
         else { playersAtt -= 0.06; playersDef -= 0.06; }
       }
       const focus = tactics.focus[player.n] || "bal";
-      if (focus === "att" && (group === "F" || group === "M")) playersAtt += 0.06;
-      else if (focus === "def" && (group === "D" || group === "M")) playersDef += 0.06;
+      /* التركيز له تمن: هجوم بيزوّد الهجوم ويضعف الدفاع، ودفاع العكس */
+      if (focus === "att" && (group === "F" || group === "M")) { playersAtt += 0.06; playersDef -= 0.045; }
+      else if (focus === "def" && (group === "D" || group === "M")) { playersDef += 0.06; playersAtt -= 0.045; }
     });
     const playersDelta = playersAtt + playersDef;
     const total = clampNum(build + press + line + playersDelta, -3, 3);
@@ -4060,7 +4115,20 @@
     const base = baseRating === null ? Math.round(CG.players.reduce((a, p) => a + p.r, 0) / 11) : baseRating;
     const coachPower = coachAdjustedPower(base, CG.coach);
     const breakdown = tacticsBreakdown(CG.players, CG.slots, CG.tactics);
-    return { coachPower: coachPower, breakdown: breakdown, power: Math.min(99, Math.max(1, Math.round(coachPower + breakdown.total))) };
+    /* الرقم الدقيق من غير تقريب مرتين: كل لاعب بتقييمه في مكانه (نفس slotEffectiveRating اللي المحاكي بيستخدمه)،
+       والتقريب بيحصل مرة واحدة في الآخر، وخصم اللي برّه مركزه بيتحسب لوحده عشان يبان. */
+    let exact = null, oopCost = 0;
+    const list = CG.players || [];
+    if (list.length === 11 && list.every(Boolean) && CG.coach) {
+      const roles = formationRoleSlots(CG.formation);
+      const eff = list.reduce((sum, player, index) => sum + slotEffectiveRating(player, roles[index], CG.slots[index]), 0) / 11;
+      const nat = list.reduce((sum, player) => sum + player.r, 0) / 11;
+      const mult = coachMultiplier(CG.coach);
+      exact = eff * mult + breakdown.total;
+      oopCost = Math.max(0, (nat - eff) * mult);
+    }
+    const raw = exact === null ? coachPower + breakdown.total : Math.min(99, Math.max(1, exact));
+    return { coachPower: coachPower, breakdown: breakdown, raw: raw, oopCost: oopCost, power: Math.min(99, Math.max(1, Math.round(raw))) };
   }
 
   const signed = value => `${value >= 0 ? "+" : ""}${value.toFixed(1)}`;
@@ -4126,12 +4194,12 @@
       const players = Array.from({ length: count }, () => {
         const index = offsets[position] + used[position]++;
         const player = CG.players[index];
-        if (!player) return `<div class="pitch-player squad-slot empty">${emptySlotCardHTML(roles[index] || position)}</div>`;
+        if (!player) return `<div class="pitch-player squad-slot empty" data-role="${esc(roles[index] || "")}">${emptySlotCardHTML(roles[index] || position)}</div>`;
         const role = roles[index] || player.role;
         const roleState = slotRoleState(player, role);
         const effective = slotEffectiveRating(player, role, slots[index]);
         const showEffective = effective !== null && effective !== player.r;
-        return `<button type="button" class="pitch-player squad-slot has-player-card" data-ggt-lineup-player="${index}" data-ggm-slot="starter" data-index="${index}" aria-label="تكتيكات ${esc(player.n)}">
+        return `<button type="button" class="pitch-player squad-slot has-player-card" data-role="${esc(role)}" data-ggt-lineup-player="${index}" data-ggm-slot="starter" data-index="${index}" aria-label="تكتيكات ${esc(player.n)}">
           ${cardHTML(player, "squad-player-card", "", role)}
           ${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}
           ${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييم المركز ${effective} بدل ${player.r}">${effective}</span>` : ""}
@@ -4153,8 +4221,8 @@
     <div class="pitch squad-pitch fut-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">
       <div class="squad-topline">
         <button class="squad-back" id="ggm-t-bk" type="button" aria-label="رجوع" title="رجوع">‹</button>
-        <div class="squad-overall" title="القوة بعد تأثير المدرب والتكتيكات"><b>${power.power}</b><span>OVR</span></div>
-        <span aria-hidden="true"></span>
+        <div class="squad-overall" title="القوة بعد تأثير المدرب والتكتيكات ومراكز اللاعيبة"><b>${power.raw.toFixed(1)}</b><span>OVR</span></div>
+        ${power.oopCost >= 0.05 ? `<small class="ggm-oop" dir="rtl">خارج المركز<br><span dir="ltr">-${power.oopCost.toFixed(1)}</span></small>` : `<span aria-hidden="true"></span>`}
       </div>
       <div class="squad-substrip">
         <button class="btn g sm" id="ggt-tactics-btn" type="button">التكتيكات</button>
@@ -4295,17 +4363,72 @@
   function applyCoachFormation(formationId) {
     if (!formationId || formationId === CG.formation) return;
     const team = CG.players.slice();
-    if (!formationFits(team, formationId)) return toast("التشكيلة الحالية مش بتغطي الخطة دي");
-    const aligned = alignTeamToFormation(team, formationId);
-    if (!aligned || aligned.length !== team.length || aligned.some(player => !player)) {
-      return toast("التشكيلة الحالية مش بتغطي الخطة دي");
-    }
+    /* الخطة بتتطبّق دايمًا: اللي يعرف يلعب المركز بياخده، والباقي بيتحط في أقرب خط.
+       اللي مش في مركزه بيظهر بعلامته (slotRoleState)، والتنبيه بيقول المراكز الناقصة. */
+    let aligned = null;
+    try { aligned = alignTeamToFormation(team.slice(), formationId); } catch (error) { aligned = null; }
+    if (!Array.isArray(aligned) || aligned.length !== team.length) aligned = team.map(() => null);
+    const roles = formationRoleSlots(formationId), groups = formationSlots(formationId);
+    const used = new Set(aligned.filter(Boolean).map(player => player.n));
+    const rest = team.filter(player => player && !used.has(player.n));
+    const LINE_IDX = { G: 0, D: 1, M: 2, F: 3 };
+    const gap = (player, group) => {
+      const own = playerGroups(player).map(g => LINE_IDX[g]).filter(v => v !== undefined);
+      const want = LINE_IDX[group];
+      let d = own.length ? Math.min(...own.map(v => Math.abs(v - want))) : 2;
+      if (own.length === 1 && own[0] === 0 && want !== 0) d += 10;   /* الحارس مش بيلعب في الملعب إلا لو مفيش غيره */
+      if (want === 0 && !own.includes(0)) d += 10;                    /* وماحدش غير الحارس يقف في المرمى إلا لو مفيش */
+      return d;
+    };
+    const missing = [];
+    aligned = aligned.map((player, index) => {
+      if (player) return player;
+      let best = -1, bestKey = Infinity;
+      rest.forEach((cand, i) => {
+        const key = gap(cand, groups[index]) * 1000 - cand.r;
+        if (key < bestKey) { bestKey = key; best = i; }
+      });
+      if (best < 0) return null;
+      const picked = rest.splice(best, 1)[0];
+      missing.push(roles[index]);
+      return picked;
+    });
+    if (aligned.some(player => !player)) return toast("مش قادر أرتّب التشكيلة على الخطة دي");
+    /* الاحتياطي بيكمّل الناقص: لو مركز في الخطة الجديدة اللاعب فيه مش مركزه، بنجيب أحسن بديل
+       بيلعب المركز ده من الدكة، واللاعب اللي خرج بيقعد مكانه في الدكة. */
+    const bench = CG.benchSlots.slice();
+    const swapped = [];
+    const rank = state => (state === "out" ? 0 : state === "group" ? 1 : 2);
+    aligned.map((player, index) => index).sort((x, y) => rank(slotRoleState(aligned[x], roles[x])) - rank(slotRoleState(aligned[y], roles[y]))).forEach(index => {
+      const cur = aligned[index];
+      const curState = slotRoleState(cur, roles[index]);
+      if (curState === "main" || curState === "alt") return;
+      let best = -1, bestScore = slotEffectiveRating(cur, roles[index], groups[index]);
+      bench.forEach((cand, i) => {
+        if (!cand) return;
+        const st = slotRoleState(cand, roles[index]);
+        if (st === "out") return;
+        const score = slotEffectiveRating(cand, roles[index], groups[index]);
+        if (st === "main" || st === "alt" || curState === "out") { if (score > bestScore) { bestScore = score; best = i; } }
+      });
+      if (best < 0) return;
+      const incoming = bench[best];
+      bench[best] = cur;
+      aligned[index] = incoming;
+      swapped.push({ inn: incoming.n, out: cur.n });
+      const mi = missing.indexOf(roles[index]);
+      if (slotRoleState(incoming, roles[index]) !== "group" && mi >= 0) missing.splice(mi, 1);
+    });
+    CG.benchSlots = bench;
+    CG.benchNames = bench.map(player => (player ? player.n : null));
     CG.formation = formationId;
     CG.slots = formationSlots(formationId);
     CG.players = aligned;
     CG.names = aligned.map(player => (player ? player.n : null));
     CG.tactics.spots = {};
     refreshTacticsView();
+    if (swapped.length && !missing.length) toast("الخطة اتطبّقت، وجبت من الدكة: " + swapped.map(item => item.inn).join("، "));
+    else if (missing.length) toast((swapped.length ? "جبت من الدكة " + swapped.length + " و" : "") + "الخطة اتطبّقت. ناقص لاعبين في: " + Array.from(new Set(missing)).map(role => POS_NAME[role] || role).join("، "));
   }
 
   /* ---------- الملعب: كل لاعب في مكانه ودوره على الكارت ---------- */
@@ -4553,10 +4676,7 @@
 
   function canPlace(kind, from, to) {
     const player = kind === "bench" ? CG.benchSlots[from] : CG.players[from];
-    if (!player) return false;
-    const spot = spotOf(CG.players[to] || { n: "__slot" + to }, to) || defaultSpot(to);
-    if (!spot) return true;
-    return playerCodes(player).indexOf(zoneCodeAt(spot.x, spot.y)) >= 0;
+    return !!player;
   }
 
   function applyPlacement(kind, from, to) {
@@ -4606,6 +4726,17 @@
     return !!coachLineupPlayer(source);
   }
 
+  /* لون الخانة وقت السحب: أخضر لو مركز اللاعب الأساسي أو البديل، أحمر لو هيتخصم منه */
+  function coachLineupTone(source, target) {
+    const roles = formationRoleSlots(CG.formation);
+    const costs = (player, slot) => {
+      if (!player || slot.area !== "starter") return false;
+      const st = slotRoleState(player, roles[slot.index]);
+      return st === "group" || st === "out";
+    };
+    return costs(coachLineupPlayer(source), target) || costs(coachLineupPlayer(target), source) ? "warn" : "ok";
+  }
+
   function coachLineupDrop(source, target) {
     const sourcePlayers = source.area === "starter" ? CG.players : CG.benchSlots;
     const targetPlayers = target.area === "starter" ? CG.players : CG.benchSlots;
@@ -4632,6 +4763,7 @@
         const player = coachLineupPlayer(source);
         return !!player && coachPlayerSuitsSlot(player, target);
       },
+      tone: coachLineupTone,
       onDrop: coachLineupDrop,
       onInvalid: () => toast("اللاعب مش مناسب للمكان ده")
     });
@@ -4686,11 +4818,7 @@
       const player = CG.players[index];
       if (!player || !rect) return;
       const point = pct(e.clientX, e.clientY);
-      const zone = zoneCodeAt(point.x, point.y);
-      if (playerCodes(player).indexOf(zone) < 0) {
-        toast("هذا اللاعب لا يلعب في هذه المنطقة");
-        return paintTactics();
-      }
+      /* الكارت بيتحط في أي مكان على الملعب، من غير حدود خط (خصم المركز بيتحسب من خانة التشكيلة زي ما هو) */
       const y = point.y;
       const base = defaultSpot(index);
       if (Math.abs(point.x - base.x) < 4 && Math.abs(y - base.y) < 4) {

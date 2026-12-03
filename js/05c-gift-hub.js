@@ -178,7 +178,7 @@
       window.ggOpenNotifications = openNotifications;
 
       /* نافذة الهدايا: الهدية اليومية + هدايا البداية الأربعة + زرار استلام الكل تحت.
-         الاستلام وكشف الفئة من هنا؛ الفتح يدويًا من تبويب الحزم في السوق، والمستلم بيتشال من النافذة. */
+         استلام هدية البداية يكشف فئتها ويفتحها مباشرة؛ بعد الفتح تتشال من السوق. */
       function openGifts() {
         const state = typeof SlotPacks !== "undefined" && SlotPacks && typeof SlotPacks.giftState === "function" ? SlotPacks.giftState() : null;
         const daily = window.GGDaily && typeof window.GGDaily.info === "function" ? window.GGDaily.info() : null;

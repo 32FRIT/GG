@@ -112,7 +112,7 @@
       return state ? SP_GROUP_ORDER.filter(g => state[g].claimed && !state[g].opened).length : 0;
     }
 
-    /* الاستلام من الشاشة الرئيسية: بيحوّل الهدايا لحزم مستنية الفتح في السوق، من غير كشف ولا فتح */
+    /* دعم تدفق الاستلام القديم؛ التدفق الحالي بيفتح هدايا البداية من نافذة الهدايا */
     function claimAllGifts(after) {
       const state = giftState();
       if (!state) return;
@@ -349,7 +349,7 @@
     }
 
     /* --- نافذة الهدايا (علامة الهدية في هيدر الشاشة الرئيسية) --- */
-    /* استلام هدية واحدة من النافذة: استلام + كشف فئتها على طول؛ الفتح يدويًا من تبويب الحزم في السوق */
+    /* استلام هدية البداية يكشف فئتها ثم يفتحها ويضيف لاعبيها بنفس تدفق فتح الحزم */
     function claimAndReveal(group, after, btnLabel) {
       const done = typeof after === "function" ? after : screenHome;
       const state = giftState();
@@ -358,8 +358,9 @@
         state[group].claimed = true;
         if (!saveGifts(state)) return;
       }
-      if (state[group].tier) return done();
-      revealGift(group, done, btnLabel);
+      const openClaimedGift = () => openGift(group, done);
+      if (state[group].tier) return openClaimedGift();
+      revealGift(group, openClaimedGift, btnLabel);
     }
 
     /* شاشة تسليم هدية واحدة: بتتعرض لوحدها، ووقت "استلام الكل" بتتعرض بالترتيب ورا بعضها */
@@ -492,29 +493,18 @@
     /* --- الواجهة --- */
     function render() {
       ensureStyle();
-      const club = guestProgress.club;
       const state = giftState();
+      const unopenedGifts = state ? SP_GROUP_ORDER.filter(g => !state[g].opened) : [];
       let html = "";
-      if (state && !SP_GROUP_ORDER.every(g => state[g].opened)) {
-        html += `<div class="sp-sec"><div class="sec-title">🎁 هدايا البداية · 4 حزم مجانية</div>
-          <div class="sp-grid">${SP_GROUP_ORDER.map(g => {
+      if (unopenedGifts.length) {
+        html += `<div class="sp-sec"><div class="sec-title">🎁 هدايا البداية · ${unopenedGifts.length} حزم مجانية</div>
+          <div class="sp-grid">${unopenedGifts.map(g => {
             const s = state[g], cfg = SP_GROUPS[g], { empty } = giftSlotCounts(g);
-            if (s.opened) return `<button class="sp-tile sp-done" disabled><span class="sp-ic">${cfg.icon}</span><b>${cfg.name}</b><small>اتفتحت ✓</small></button>`;
             if (!s.claimed) return `<button class="sp-tile sp-locked" disabled><span class="sp-ic">🎁</span><b>${cfg.name}</b><small>استلمها من علامة 🎁 في الرئيسية الأول</small></button>`;
             if (!s.tier) return `<button class="sp-tile" data-sp-reveal="${g}"><span class="sp-ic">🎁</span><b>${cfg.name}</b><small>اضغط لكشف الحزمة</small></button>`;
             return `<button class="sp-tile ${SP_TIERS[s.tier].cls}" data-sp-open="${g}" ${empty ? "" : "disabled"}><span class="sp-ic">${cfg.icon}</span><b>${cfg.name} · ${SP_TIERS[s.tier].name}</b><small>${empty ? `فتح الحزمة · ${empty} لاعب` : "الخانات ممتلئة"}</small></button>`;
           }).join("")}</div></div>`;
       }
-      html += `<div class="sp-sec"><div class="sec-title">⚡ حزمة خانة · ${formatCoins(SLOT_PACK_PRICE)} 🪙</div>
-        <p class="sp-note">${oddsText(SLOT_PACK_ODDS)}.<br>${rangeText()}.</p>
-        <div class="sp-grid">${SP_GROUP_ORDER.map(g => {
-          const cfg = SP_GROUPS[g];
-          const counts = club ? slotCounts(g) : null;
-          const owned = club ? P.filter(p => p.p === g && !spOwned(p)).length : 0;
-          const off = !club || guestProgress.coins < SLOT_PACK_PRICE || !owned;
-          const note = !club ? "اختار تشكيلتك الأول" : !owned ? "جمعت كل لاعبي المركز" : guestProgress.coins < SLOT_PACK_PRICE ? "رصيد غير كافٍ" : `خانات فاضية ${counts.empty}/${counts.total}`;
-          return `<button class="sp-tile" data-sp-buy="${g}" ${off ? "disabled" : ""}><span class="sp-ic">${cfg.icon}</span><b>${cfg.name}</b><span class="sp-price">${formatCoins(SLOT_PACK_PRICE)} 🪙</span><small>${note}</small></button>`;
-        }).join("")}</div></div>`;
       return html;
     }
 
@@ -531,9 +521,11 @@
     }
 
     function bind() {
-      app.querySelectorAll("[data-sp-reveal]").forEach(b => b.onclick = () => revealGift(b.dataset.spReveal));
+      app.querySelectorAll("[data-sp-reveal]").forEach(b => b.onclick = () => {
+        const group = b.dataset.spReveal;
+        revealGift(group, () => openGift(group));
+      });
       app.querySelectorAll("[data-sp-open]").forEach(b => b.onclick = () => openGift(b.dataset.spOpen));
-      app.querySelectorAll("[data-sp-buy]").forEach(b => b.onclick = () => buySlotPack(b.dataset.spBuy));
       app.querySelectorAll("[data-rp-buy]").forEach(b => b.onclick = () => buyRatingPack(b.dataset.rpBuy));
     }
     /* --- هدايا البداية على الشاشة الرئيسية ---

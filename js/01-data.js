@@ -224,11 +224,42 @@
     /* Mini pitch with dots for the formation picker screens */
     const formationThumbHTML = formation => {
       const rows = formation.lines.length;
-      const dots = formation.lines.map(([, count], row) => {
-        const y = 9 + row * (50 / Math.max(rows - 1, 1));
-        const half = 30 + (y / 62) * 16;
-        return Array.from({ length: count }, (_, i) => {
-          const x = 50 - half + (2 * half) * (i + 1) / (count + 1);
+      const slots = formationSlots(formation.id);
+      const roles = formationRoleSlots(formation.id);
+      const offsets = {
+        G: 0,
+        D: 1,
+        M: 1 + slots.filter(position => position === "D").length,
+        F: 1 + slots.filter(position => position === "D").length + slots.filter(position => position === "M").length
+      };
+      const used = { G: 0, D: 0, M: 0, F: 0 };
+      const dots = formation.lines.map(([position, count], row) => {
+        const start = offsets[position] + used[position];
+        used[position] += count;
+        const lineRoles = roles.slice(start, start + count);
+        const leftRoles = ["LB", "LM", "LW", "LWB"];
+        const rightRoles = ["RB", "RM", "RW", "RWB"];
+        const innerRoles = lineRoles.filter(role => !leftRoles.includes(role) && !rightRoles.includes(role));
+        const innerXs = position === "M" && innerRoles.length === 3 && innerRoles.every(role => role === "CAM")
+          ? [20, 50, 80]
+          : innerRoles.length === 1 ? [50]
+            : innerRoles.length === 2 ? [38, 62]
+              : innerRoles.length === 3 ? [28, 50, 72]
+                : innerRoles.length === 4 ? [18, 39, 61, 82]
+                  : innerRoles.map((_, index) => 12 + (76 * (index + 1)) / (innerRoles.length + 1));
+        let innerIndex = 0;
+        const baseY = 9 + row * (50 / Math.max(rows - 1, 1));
+        return lineRoles.map(role => {
+          const depth = role === "CAM" ? -3
+            : role === "CDM" ? 3
+              : role === "LW" || role === "RW" ? 2
+                : role === "LB" || role === "RB" ? -2
+                  : 0;
+          const y = baseY + depth;
+          const leftEdge = 20 - 18 * (y - 2) / 60;
+          const x = leftRoles.includes(role) ? leftEdge + 5
+            : rightRoles.includes(role) ? 95 - leftEdge
+              : Math.min(95 - leftEdge, Math.max(leftEdge + 5, innerXs[innerIndex++]));
           return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7"/>`;
         }).join("");
       }).join("");

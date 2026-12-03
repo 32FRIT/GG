@@ -299,9 +299,11 @@
       const lineupRating = lineupTeam.length === 11
         ? lineupBaseRating(lineupTeam, S.formation)
         : null;
+      const liveExact = lineupRating === null || !window.ggLineupExact ? null : window.ggLineupExact(lineupTeam, S.formation, S.coach);
       const liveOverall = lineupRating === null
         ? "—"
-        : coachAdjustedPower(lineupRating, S.coach);
+        : liveExact ? liveExact.raw.toFixed(1) : coachAdjustedPower(lineupRating, S.coach);
+      const liveCostHTML = liveExact && liveExact.cost >= 0.05 ? ` <small class="ggm-oop" dir="rtl" style="display:inline;min-width:0">خارج المركز <span dir="ltr">-${liveExact.cost.toFixed(1)}</span></small>` : "";
       const formation = formationById(S.formation);
       const slots = formationSlots(S.formation);
       const offsets = {
@@ -331,6 +333,8 @@
         if (cnt) cnt.innerHTML = `الأساسي ${filled} من 11 · <b dir="ltr">${esc(S.formation)}</b>`;
         const ovr = shell.querySelector(".choice-live-ovr b");
         if (ovr) ovr.textContent = String(liveOverall);
+        const ovrBox = shell.querySelector(".choice-live-ovr");
+        if (ovrBox) { const old = ovrBox.querySelector(".ggm-oop"); if (old) old.remove(); if (liveCostHTML) ovrBox.insertAdjacentHTML("beforeend", liveCostHTML); }
         shell.querySelectorAll("[data-choice-edit]").forEach(btn => {
           const index = +btn.dataset.choiceEdit;
           replaceOuterHTMLIfChanged(btn, choicePitchSlotHTML(index, S.roles[index], S.starters[index]));
@@ -353,7 +357,7 @@
         <div class="choice-draft-top">
           <span>مدربك: <b>${esc(S.coach.n)}</b></span>
           <span>كابتن: <b>${esc(S.captain.n)}</b></span>
-          <span class="choice-live-ovr">OVR <b dir="ltr">${liveOverall}</b></span>
+          <span class="choice-live-ovr">OVR <b dir="ltr">${liveOverall}</b>${liveCostHTML}</span>
         </div>
         <div class="pitch squad-pitch fut-pitch choice-draft-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${rows}</div>
         ${sheetHTML}

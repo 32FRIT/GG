@@ -212,6 +212,19 @@
       });
     }
 
+    /* OVR الدقيق: كل لاعب بتقييمه في مكانه (slotEffectiveRating نفس اللي المحاكي بيستخدمه) من غير تقريب،
+       وخصم اللي برّه مركزه بيتحسب لوحده عشان يبان على الشاشة */
+    function lineupExact(players, formationId, coach) {
+      if (!Array.isArray(players) || players.length !== 11 || players.some(p => !p)) return null;
+      const roles = formationRoleSlots(formationId);
+      const slots = formationSlots(formationId);
+      const eff = players.reduce((sum, p, i) => sum + slotEffectiveRating(p, roles[i], slots[i]), 0) / 11;
+      const nat = players.reduce((sum, p) => sum + p.r, 0) / 11;
+      const mult = coach ? coachMultiplier(coach) : 1;
+      return { raw: Math.min(99, Math.max(1, eff * mult)), cost: Math.max(0, (nat - eff) * mult) };
+    }
+    window.ggLineupExact = lineupExact;
+
     function squadOverallInfo(club) {
       const clubPlayers = club.starters.map(name => name && findPlayer(name)).filter(Boolean);
       const coach = COACHES.find(item => item.n === club.coach);
@@ -221,8 +234,11 @@
       const overall = baseRating === null
         ? null
         : coach ? coachAdjustedPower(baseRating, coach) : baseRating;
+      const exact = lineupExact(clubPlayers, club.formation, coach);
       return {
         overall,
+        raw: exact ? exact.raw : null,
+        cost: exact ? exact.cost : 0,
         details: `${clubPlayers.length}/11 لاعبين · ${coach ? `مدرب ${coach.n}` : "بدون مدرب"}`
       };
     }
@@ -377,6 +393,65 @@
 
     /* أقوى ١١ للخطة الحالية: أعلى تقييم فعلي لكل خانة (بعد خصم المركز الغلط)،
        وبعدهم أقوى الباقي على البنش. */
+    /* Optimal one-to-one assignment of players to slots (Hungarian algorithm). */
+    function maximumWeightAssignment(weights) {
+      const rowCount = weights.length;
+      if (!rowCount) return [];
+      const candidateCount = Math.max(...weights.map(row => row.length));
+      const columnCount = Math.max(rowCount, candidateCount);
+      const rowPotential = Array(rowCount + 1).fill(0);
+      const columnPotential = Array(columnCount + 1).fill(0);
+      const matchedRow = Array(columnCount + 1).fill(0);
+      const previousColumn = Array(columnCount + 1).fill(0);
+
+      for (let row = 1; row <= rowCount; row++) {
+        matchedRow[0] = row;
+        let currentColumn = 0;
+        const bestCost = Array(columnCount + 1).fill(Infinity);
+        const visited = Array(columnCount + 1).fill(false);
+        do {
+          visited[currentColumn] = true;
+          const currentRow = matchedRow[currentColumn];
+          let delta = Infinity;
+          let nextColumn = 0;
+          for (let column = 1; column <= columnCount; column++) {
+            if (visited[column]) continue;
+            const weight = column <= candidateCount ? (weights[currentRow - 1][column - 1] || 0) : 0;
+            const cost = 100 - weight - rowPotential[currentRow] - columnPotential[column];
+            if (cost < bestCost[column]) {
+              bestCost[column] = cost;
+              previousColumn[column] = currentColumn;
+            }
+            if (bestCost[column] < delta) {
+              delta = bestCost[column];
+              nextColumn = column;
+            }
+          }
+          for (let column = 0; column <= columnCount; column++) {
+            if (visited[column]) {
+              rowPotential[matchedRow[column]] += delta;
+              columnPotential[column] -= delta;
+            } else {
+              bestCost[column] -= delta;
+            }
+          }
+          currentColumn = nextColumn;
+        } while (matchedRow[currentColumn] !== 0);
+
+        do {
+          const nextColumn = previousColumn[currentColumn];
+          matchedRow[currentColumn] = matchedRow[nextColumn];
+          currentColumn = nextColumn;
+        } while (currentColumn !== 0);
+      }
+
+      const assignment = Array(rowCount).fill(-1);
+      for (let column = 1; column <= candidateCount; column++) {
+        if (matchedRow[column]) assignment[matchedRow[column] - 1] = column - 1;
+      }
+      return assignment;
+    }
+
     function bestXILineup(formationId) {
       const club = guestProgress.club;
       if (!club) return null;
@@ -385,20 +460,14 @@
       const pool = bestXIPool(club);
       const starters = Array(roles.length).fill(null);
       const used = new Set();
-      const pairs = [];
-      pool.forEach(candidate => roles.forEach((role, index) => {
-        pairs.push({
-          name: candidate.name,
-          index,
-          value: slotEffectiveRating(candidate.player, role, groups[index]),
-          rating: candidate.player.r
-        });
-      }));
-      pairs.sort((a, b) => b.value - a.value || b.rating - a.rating || a.index - b.index);
-      pairs.forEach(pair => {
-        if (starters[pair.index] !== null || used.has(pair.name)) return;
-        starters[pair.index] = pair.name;
-        used.add(pair.name);
+      const assignment = maximumWeightAssignment(roles.map((role, index) =>
+        pool.map(candidate => slotEffectiveRating(candidate.player, role, groups[index]))
+      ));
+      assignment.forEach((candidateIndex, slotIndex) => {
+        if (candidateIndex < 0) return;
+        const candidate = pool[candidateIndex];
+        starters[slotIndex] = candidate.name;
+        used.add(candidate.name);
       });
       const rest = pool.filter(candidate => !used.has(candidate.name))
         .sort((a, b) => b.player.r - a.player.r || a.name.localeCompare(b.name));
@@ -426,7 +495,7 @@
         starters,
         bench,
         fromStore,
-        overall: base === null ? null : coach ? coachAdjustedPower(base, coach) : base
+        overall: base === null ? null : (() => { const ex = lineupExact(chosen, formationId, coach); return ex ? ex.raw.toFixed(1) : (coach ? coachAdjustedPower(base, coach) : base); })()
       };
     }
 
@@ -521,7 +590,8 @@
         ? Object.assign({}, club, { starters: preview.starters, bench: preview.bench })
         : club;
       const setupCost = club.confirmed ? null : clubSetupCostBreakdown(club);
-      const { overall, details: ratingDetails } = squadOverallInfo(club);
+      const ovrInfo = squadOverallInfo(club);
+      const { overall, details: ratingDetails } = ovrInfo;
       if (preview) ensureBestXIStyle();
       const selectionHTML = preview ? "" : squadSelectionHTML();
       const benchHTML = showBench ? `<div class="bench-grid">
@@ -539,9 +609,9 @@
       const pitchOverlay = `<div class="squad-topline">
       <button class="squad-back" id="bk" type="button" aria-label="رجوع" title="رجوع">‹</button>
       <div class="squad-overall" title="${esc(ratingDetails)}" aria-label="التقييم الكلي OVR: ${overall === null ? "غير متاح" : overall}">
-        <b>${overall === null ? "—" : overall}</b><span>OVR</span>
+        <b>${overall === null ? "—" : (ovrInfo.raw === null ? overall : ovrInfo.raw.toFixed(1))}</b><span>OVR</span>
       </div>
-      <span aria-hidden="true"></span>
+      ${ovrInfo.cost >= 0.05 ? `<small class="ggm-oop" dir="rtl">خارج المركز<br><span dir="ltr">-${ovrInfo.cost.toFixed(1)}</span></small>` : `<span aria-hidden="true"></span>`}
     </div>
     <div class="squad-substrip">
       <button class="btn g sm" id="team-market"><svg class="sq-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 4h3l2.2 11h10.3l2-8H6.6"/><circle cx="9.5" cy="19.2" r="1.5"/><circle cx="17" cy="19.2" r="1.5"/></svg><span>السوق</span></button>
@@ -560,7 +630,7 @@
       app.innerHTML = `<div class="squad-screen">
   ${rematchContext ? `<button class="btn w" id="start-rematch-edit">${rematchContext.online ? "جاهز بعد التعديل · ابدأ مع صاحبك" : "ابدأ المباراة بالتشكيلة دي"}</button>` : ""}
   ${squadPitchHTML(viewClub, pitchOverlay)}
-  ${preview ? bestXIBarHTML(preview, overall) : ""}
+  ${preview ? bestXIBarHTML(preview, ovrInfo.raw === null ? overall : ovrInfo.raw.toFixed(1)) : ""}
   ${setupCost ? `<div class="setup-confirmation">
     <div class="setup-info">
       <b>تجهيز مجاني قبل التأكيد</b>

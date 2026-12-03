@@ -141,8 +141,9 @@
       ov.setAttribute("data-reset-modal", "");
       ov.innerHTML = `<div class="pick-dialog hp-modal" role="dialog" aria-modal="true" aria-labelledby="hp-reset-t">
         <div class="hp-modal-ic">${HP_ICONS.warn}</div>
-        <h2 id="hp-reset-t">مسح بيانات اللعبة؟</h2>
-        <div class="hp-modal-btns"><button type="button" class="hp-m-cancel">إلغاء</button><button type="button" class="hp-m-ok">امسح</button></div>
+        <h2 id="hp-reset-t">مسح بيانات اللعبة من الجهاز؟</h2>
+        <p class="note">هيمسح الرصيد والتشكيلة والتقدم والهدايا وسجل المباريات المحفوظين على الجهاز الحالي. المسح نهائي ومش هتقدر ترجع البيانات.</p>
+        <div class="hp-modal-btns"><button type="button" class="hp-m-cancel">إلغاء</button><button type="button" class="hp-m-ok">امسح بيانات الجهاز</button></div>
       </div>`;
       document.body.appendChild(ov);
       ov.querySelector(".hp-m-cancel").onclick = () => ov.remove();
@@ -231,7 +232,10 @@
       const homeBaseRating = homeStarters.length === 11
         ? Math.round(homeStarters.reduce((sum, player) => sum + player.r, 0) / homeStarters.length)
         : null;
-      const homeRating = homeBaseRating === null ? "—" : homeCoach ? coachAdjustedPower(homeBaseRating, homeCoach) : homeBaseRating;
+      /* نفس رقم شاشة التشكيلة: تقييم كل لاعب في مكانه بعد خصم خارج المركز، بدل المتوسط العادي */
+      const homeExact = homeStarters.length === 11 && homeClub && window.ggLineupExact ? window.ggLineupExact(homeStarters, homeClub.formation, homeCoach) : null;
+      const homeRating = homeBaseRating === null ? "—" : homeExact ? homeExact.raw.toFixed(1) : homeCoach ? coachAdjustedPower(homeBaseRating, homeCoach) : homeBaseRating;
+      const homeCost = homeExact && homeExact.cost >= 0.05 ? homeExact.cost.toFixed(1) : "";
       let homeStoreCount = 0;
       try { const st = loadClubStore(); homeStoreCount = Array.isArray(st) ? st.length : 0; } catch (_) { homeStoreCount = 0; }
       const homeBenchCount = homeClub && Array.isArray(homeClub.bench) ? homeClub.bench.filter(Boolean).length : 0;
@@ -248,7 +252,7 @@
       <h1 class="start-title">ابني فريق أحلامك</h1>
     </section>
     <button class="hp-stats" id="home-team-summary" type="button" aria-label="افتح تشكيلتي">
-      <span class="hp-stat"><b class="hp-stat-r">${homeRating}</b><small>التقييم</small></span>
+      <span class="hp-stat"><b class="hp-stat-r">${homeRating}</b><small>${homeCost ? `خارج المركز <span dir="ltr" style="color:#ffb4a8">-${homeCost}</span>` : "التقييم"}</small></span>
       <span class="hp-stat"><b dir="ltr">${homeClub ? esc(formationById(homeClub.formation).id) : "—"}</b><small>الخطة</small></span>
       <span class="hp-stat"><b>${homeStarters.length}/11</b><small>لاعب</small></span>
       <span class="hp-players-chip"><span class="hp-pl-ic">${HP_ICONS.users}</span><b>${ownedCount}</b></span>

@@ -112,6 +112,113 @@
         });
       });
       add("التشكيلات متوازنة (11 مركز)", formationIssues.length === 0, formationIssues.slice(0, 5).join(", "));
+      add("رسم الخطة الواسعة يختلف عن الضيقة",
+        formationThumbHTML(formationById("4-1-2-1-2")) !== formationThumbHTML(formationById("4-1-2-1-2 (2)")));
+      const formationThumbIssues = FORMATIONS.filter(formation => {
+        const dots = [...formationThumbHTML(formation).matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="2\.7"\/>/g)];
+        return dots.length !== 11 || dots.some(([, x, y]) => {
+          const leftEdge = 20 - 18 * (+y - 2) / 60;
+          return +x < leftEdge || +x > 100 - leftEdge;
+        });
+      });
+      add("كل نقاط الخطط داخل حدود الملعب", formationThumbIssues.length === 0, formationThumbIssues.map(item => item.id).join(", "));
+      const bestXITrap = maximumWeightAssignment([[10, 9, 0], [10, 4, 0]]);
+      add("أفضل تشكيلة تعظّم مجموع تقييم الخانات",
+        bestXITrap[0] === 1 && bestXITrap[1] === 0, bestXITrap.join(", "));
+
+      let starterPackAutoOpen = false, starterPackTileRemoved = false, slotPackSectionRemoved = false, starterPackError = "";
+      const originalGiftClub = guestProgress.club, originalGiftShowBench = showBench;
+      const originalGiftToast = toast, originalGiftNotify = window.ggNotify;
+      const originalGiftSaveProgress = saveGuestProgress, originalGiftLoadStore = loadClubStore;
+      const originalGiftSaveStore = saveClubStore, originalGiftTimeout = window.setTimeout;
+      const originalGiftStorage = {
+        getItem: Object.getOwnPropertyDescriptor(localStorage, "getItem"),
+        setItem: Object.getOwnPropertyDescriptor(localStorage, "setItem"),
+        removeItem: Object.getOwnPropertyDescriptor(localStorage, "removeItem")
+      };
+      const giftStorage = new Map();
+      const restoreGiftStorageMethod = name => {
+        if (originalGiftStorage[name]) Object.defineProperty(localStorage, name, originalGiftStorage[name]);
+        else delete localStorage[name];
+      };
+      try {
+        localStorage.getItem = key => giftStorage.has(key) ? giftStorage.get(key) : null;
+        localStorage.setItem = (key, value) => giftStorage.set(key, String(value));
+        localStorage.removeItem = key => giftStorage.delete(key);
+        if (localStorage.getItem === Storage.prototype.getItem) throw new Error("تعذر عزل حفظ الاختبار");
+        const starterState = Object.fromEntries(SlotPacks.SP_GROUP_ORDER.map(group =>
+          [group, { tier: null, opened: false, claimed: false }]));
+        giftStorage.set("gg_starter_gifts_v1", JSON.stringify(starterState));
+        window.setTimeout = callback => { callback(); return 0; };
+        toast = () => {};
+        window.ggNotify = () => {};
+        saveGuestProgress = () => true;
+        loadClubStore = () => [];
+        saveClubStore = () => true;
+        guestProgress.club = {
+          formation: "4-3-3", confirmed: false, ownedFormations: ["4-3-3"],
+          starters: Array(11).fill(null), bench: Array(12).fill(null), coaches: [], coach: null,
+          assetCosts: { players: {}, coaches: {}, formations: { "4-3-3": 0 } }
+        };
+        showBench = false;
+        let flowDone = false;
+        SlotPacks.claimAndReveal("G", () => { flowDone = true; });
+        const tierOverlay = document.getElementById("sp-overlay");
+        const tierRevealed = !!tierOverlay && !!tierOverlay.querySelector(".sp-tier-big");
+        if (tierOverlay) tierOverlay.querySelector("#sp-ok")?.click();
+        const playersOverlay = document.getElementById("sp-overlay");
+        const playersRevealed = !!playersOverlay && !!playersOverlay.querySelector(".sp-cards > *");
+        const savedState = JSON.parse(giftStorage.get("gg_starter_gifts_v1") || "null");
+        starterPackAutoOpen = tierRevealed && playersRevealed && savedState.G.opened &&
+          guestProgress.club.starters.filter(Boolean).length === 1;
+        if (playersOverlay) playersOverlay.querySelector("#sp-ok")?.click();
+        const marketHtml = SlotPacks.render();
+        starterPackTileRemoved = flowDone && !marketHtml.includes('data-sp-open="G"') &&
+          !marketHtml.includes('data-sp-reveal="G"') && marketHtml.includes("هدايا البداية · 3 حزم مجانية");
+        const ratingBagsHtml = SlotPacks.renderBags();
+        slotPackSectionRemoved = !marketHtml.includes("data-sp-buy") &&
+          !marketHtml.includes("حزمة خانة") && ratingBagsHtml.includes("data-rp-buy");
+      } catch (error) {
+        starterPackError = error.message;
+      } finally {
+        document.getElementById("sp-overlay")?.remove();
+        guestProgress.club = originalGiftClub;
+        showBench = originalGiftShowBench;
+        toast = originalGiftToast;
+        window.ggNotify = originalGiftNotify;
+        saveGuestProgress = originalGiftSaveProgress;
+        loadClubStore = originalGiftLoadStore;
+        saveClubStore = originalGiftSaveStore;
+        window.setTimeout = originalGiftTimeout;
+        restoreGiftStorageMethod("getItem");
+        restoreGiftStorageMethod("setItem");
+        restoreGiftStorageMethod("removeItem");
+      }
+      add("استلام حزمة البداية يكشفها ويفتحها بنفس حركة الحزم",
+        starterPackAutoOpen, starterPackError);
+      add("الحزمة المفتوحة تختفي فورًا من السوق",
+        starterPackTileRemoved, starterPackError);
+      add("حزم الخانات محذوفة من السوق وباكات التقييم باقية",
+        slotPackSectionRemoved, starterPackError);
+      const originalMarketPosition = marketContext.position;
+      const originalMarketTarget = marketContext.target;
+      let marketCategories = [];
+      let marketWalletPresent = false;
+      try {
+        marketContext.position = "ALL";
+        marketContext.target = null;
+        screenMarket();
+        marketCategories = Array.from(app.querySelectorAll("[data-market-category]"),
+          button => button.dataset.marketCategory);
+        marketWalletPresent = !!app.querySelector("#market-wallet");
+      } finally {
+        marketContext.position = originalMarketPosition;
+        marketContext.target = originalMarketTarget;
+      }
+      add("أزرار الحزم والشحن محذوفة مع بقاء باكات التقييم وزر شحن الرصيد العلوي",
+        !marketCategories.includes("PACKS") && !marketCategories.includes("TOPUP") &&
+        marketCategories.includes("BAGS") && marketWalletPresent,
+        marketCategories.join(", "));
 
       const reserveUsedPids = new Set();
       const reserveFixedPlayers = ["D", "M", "F"].map(group => {

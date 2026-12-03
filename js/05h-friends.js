@@ -30,6 +30,11 @@
     error: "",
     info: "",
     busy: false,
+    searchQuery: "",
+    searchResults: [],
+    searching: false,
+    searchError: "",
+    sentRequests: {},
     chat: null,          /* صاحب الشات المفتوح */
     chatFrom: "",        /* الشات اتفتح منين */
     team: null,          /* صاحب شاشة الفريق */
@@ -268,12 +273,53 @@
           bad_name: "الاسم قصير أوي.",
           no_auth: "لازم تسجّل دخول الأول."
         }[code] || ("نتيجة غير معروفة: " + code);
-        if (code === "sent" || code === "accepted") { state.info = msg; state.error = ""; }
+        if (code === "sent" || code === "accepted") {
+          state.info = msg;
+          state.error = "";
+          state.sentRequests[v.toLowerCase()] = true;
+        }
         else { state.error = msg; state.info = ""; }
         return loadFriends();
       })
       .then(function () { renderFriends(); })
       .catch(function (err) { state.busy = false; state.error = errorText(err); state.info = ""; renderFriends(); });
+  }
+
+  function searchPlayers(query) {
+    var value = String(query || "").trim();
+    state.searchQuery = value;
+    state.searchResults = [];
+    state.searchError = "";
+    if (!value) { renderFriends(); return; }
+    if (/^GG-[A-Z0-9]{6}$/i.test(value)) {
+      state.searchResults = [{ username: value, isId: true }];
+      renderFriends();
+      return;
+    }
+    if (!/^[A-Z0-9_]{3,20}$/i.test(value)) {
+      state.searchError = "اكتب اسم مستخدم من 3 لـ 20 حرف أو ID صحيح.";
+      renderFriends();
+      return;
+    }
+    var me = myId();
+    state.searching = true;
+    renderFriends();
+    api("/rest/v1/gg_public?select=user_id,username,seen_at&username=ilike.*" +
+      encodeURIComponent(value) + "*&user_id=neq." + encodeURIComponent(me) +
+      "&order=username.asc&limit=20")
+      .then(function (rows) {
+        state.searching = false;
+        state.searchResults = (Array.isArray(rows) ? rows : []).filter(function (player) {
+          return player && player.user_id && player.user_id !== me && typeof player.username === "string";
+        });
+        if (!state.searchResults.length) state.searchError = "مفيش لاعب مطابق للبحث.";
+        renderFriends();
+      })
+      .catch(function (err) {
+        state.searching = false;
+        state.searchError = errorText(err);
+        renderFriends();
+      });
   }
 
   function acceptRequest(id) {
@@ -570,6 +616,9 @@
       ".ggf-add{display:flex;gap:8px}",
       ".ggf-input{flex:1;min-width:0;padding:12px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--card2,#143322);color:var(--tx);font:inherit;font-size:14px;font-weight:700}",
       ".ggf-input:focus{outline:none;border-color:var(--ac)}",
+      ".ggf-search-btn{display:grid;place-items:center;flex:0 0 46px;width:46px;min-height:44px;padding:0;border:1.5px solid var(--line);border-radius:13px;background:var(--card2,#143322);color:var(--ac);cursor:pointer}",
+      ".ggf-search-btn:disabled{opacity:.45;cursor:not-allowed}",
+      ".ggf-search-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
       ".ggf-btn{border:0;border-radius:13px;padding:11px 15px;font:800 13.5px Cairo,sans-serif;background:var(--ac);color:#04150d;cursor:pointer;min-height:44px}",
       ".ggf-btn:disabled{opacity:.45;cursor:not-allowed}",
       ".ggf-btn.g{background:transparent;border:1.5px solid var(--line);color:var(--tx)}",
@@ -720,19 +769,50 @@
           '<button class="ggf-btn sm" data-chat="' + esc(f.user_id) + '">شات</button>' +
           '</div>';
       }).join("") + '</div>'
-    ) : '<div class="ggf-list"><div class="ggf-empty">لسه مفيش أصحاب.<br>اكتب اسم صاحبك فوق وابعتهوله طلب.</div></div>';
+    ) : '<div class="ggf-list"><div class="ggf-empty">لسه مفيش أصحاب.<br>ابحث عن صاحبك من فوق وابعتله طلب.</div></div>';
+
+    var searchHTML = "";
+    if (state.searching) {
+      searchHTML = '<div class="ggf-list"><div class="ggf-empty">بندور على اللاعبين...</div></div>';
+    } else if (state.searchQuery) {
+      if (state.searchResults.length) {
+        searchHTML = '<div class="ggf-h">نتائج البحث (' + state.searchResults.length + ')</div>' +
+          '<div class="ggf-list">' + state.searchResults.map(function (player) {
+            var isFriend = !player.isId && friends.some(function (friend) { return friend.user_id === player.user_id; });
+            var requested = !!state.sentRequests[player.username.toLowerCase()];
+            var online = !player.isId && onlineOf(player.seen_at);
+            var disabled = state.busy || isFriend || requested;
+            var label = isFriend ? "صاحبك" : requested ? "تم الإرسال" : state.busy ? "انتظر" : "إضافة";
+            return '<div class="ggf-row">' +
+              '<span class="ggf-dot' + (online ? " on" : "") + '"></span>' +
+              '<span class="ggf-col"><span class="ggf-nm" dir="ltr">' +
+              (player.isId ? esc(player.username) : "@" + esc(player.username)) + '</span>' +
+              '<span class="ggf-sub">' + (player.isId ? "إضافة باستخدام الـ ID" : online ? "متصل الآن" : "لاعب") + '</span></span>' +
+              '<button class="ggf-btn sm" type="button" data-add-friend="' + esc(player.username) + '"' +
+              (disabled ? " disabled" : "") + ' aria-label="إضافة ' + esc(player.username) + '">' + label + '</button>' +
+              '</div>';
+          }).join("") + '</div>';
+      } else {
+        searchHTML = state.searchError
+          ? '<div class="ggf-msg err">' + esc(state.searchError) + '</div>'
+          : '<div class="ggf-list"><div class="ggf-empty">مفيش لاعب مطابق للبحث.</div></div>';
+      }
+    }
 
     return '<main class="ggf-wrap">' +
       '<header class="hdr"><div class="l"><span class="pos">الأصدقاء</span></div>' +
       '<button class="btn g sm" id="ggf-back">رجوع</button></header>' +
       '<div class="ggf-card">' +
       '<div class="ggf-add">' +
-      '<input class="ggf-input" id="ggf-name" placeholder="اسم المستخدم أو الـ ID" dir="ltr" autocomplete="off" spellcheck="false" maxlength="20">' +
-      '<button class="ggf-btn" id="ggf-add">إضافة</button>' +
+      '<input class="ggf-input" id="ggf-name" placeholder="ابحث باسم المستخدم أو الـ ID" dir="ltr" autocomplete="off" spellcheck="false" maxlength="20"' +
+      (state.searching || state.busy ? " disabled" : "") + ' value="' + esc(state.searchQuery) + '">' +
+      '<button class="ggf-search-btn" id="ggf-search" type="button" aria-label="بحث عن لاعب" title="بحث عن لاعب"' +
+      (state.searching || state.busy ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>' +
       '</div>' +
       (state.error ? '<div class="ggf-msg err">' + esc(state.error) + '</div>' : "") +
       (state.info ? '<div class="ggf-msg ok">' + esc(state.info) + '</div>' : "") +
       '</div>' +
+      searchHTML +
       reqHTML +
       listHTML +
       '</main>';
@@ -750,10 +830,16 @@
     if (login) login.onclick = function () {
       if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open();
     };
-    var addBtn = document.getElementById("ggf-add");
-    if (addBtn) addBtn.onclick = function () { addFriend(document.getElementById("ggf-name").value); };
+    var searchBtn = document.getElementById("ggf-search");
+    if (searchBtn) searchBtn.onclick = function () { searchPlayers(document.getElementById("ggf-name").value); };
     var nameInput = document.getElementById("ggf-name");
-    if (nameInput) nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addBtn.click(); });
+    if (nameInput) nameInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); searchBtn.click(); }
+    });
+
+    Array.prototype.forEach.call(app.querySelectorAll("[data-add-friend]"), function (b) {
+      b.onclick = function () { addFriend(b.getAttribute("data-add-friend")); };
+    });
 
     Array.prototype.forEach.call(app.querySelectorAll("[data-accept]"), function (b) {
       b.onclick = function () { acceptRequest(b.getAttribute("data-accept")); };

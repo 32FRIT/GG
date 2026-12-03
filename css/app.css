@@ -300,6 +300,13 @@
       font-weight: 800
     }
 
+    .wallet-badge.gg-wallet-topup {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      cursor: pointer
+    }
+
     .wallet-badge b {
       direction: ltr;
       font-variant-numeric: tabular-nums
@@ -1579,6 +1586,8 @@
     .market-filter-count { display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--ac);color:#082015;font-size:10px }
     .market-filter-panel { display:grid;gap:10px;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card) }
     .market-filter-panel[hidden] { display:none }
+    .market-club-prompt { margin:10px 0 12px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--card) }
+    .market-club-prompt p { margin:0 0 10px; color:var(--mu); font-size:12px; line-height:1.6 }
     .market-filter-categories { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px }
     .market-filter-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px }
     .market-filter-panel label { display:grid;gap:4px;color:var(--mu);font-size:10px;font-weight:700 }
@@ -3042,6 +3051,20 @@
 .fut-pitch .pitch-row[data-line="D"][data-count="5"] > :nth-child(1),
 .fut-pitch .pitch-row[data-line="D"][data-count="5"] > :nth-child(5) { translate: 0 calc(var(--card-w) * -.32) }
 .fut-pitch .pitch-row[data-line="D"][data-count="5"] > :nth-child(3) { translate: 0 calc(var(--card-w) * .22) }
+
+/* Wide roles stay near the touchlines; narrow central roles remain compact. */
+.fut-pitch .pitch-row:has(>[data-role="LM"], >[data-choice-role="LM"]):has(>[data-role="RM"], >[data-choice-role="RM"]) {
+  justify-content: space-between;
+  padding-inline: calc(var(--card-w, 48px) * .16);
+}
+.fut-pitch .pitch-row[data-line="F"]:has(>[data-role="LW"]):has(>[data-role="RW"]) {
+  justify-content: space-between;
+  padding-inline: calc(var(--card-w, 48px) * .16);
+}
+.fut-pitch .pitch-row[data-line="D"]:has(>[data-role="LB"]):has(>[data-role="RB"]) {
+  justify-content: space-between;
+  padding-inline: calc(var(--card-w, 48px) * .16);
+}
 
 /* choose-a-card screens (captain / coach / player): 2x3 grid that always fits the screen height */
 #app > .grid.choice-grid {

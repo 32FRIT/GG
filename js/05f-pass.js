@@ -268,7 +268,7 @@
   ${s.prevPoints ? `<p class="note">نقط الموسم اللي فات: ${s.prevPoints}</p>` : ""}
   <button class="btn w mt" id="season-play">العب مباراة</button>`;
         $("bk").onclick = screenHome;
-        $("season-play").onclick = screenHome;
+        $("season-play").onclick = screenModes;
         const proBuy = $("season-pro-buy");
         if (proBuy) proBuy.onclick = () => showTopupDialog(PRO_PACK);
         app.querySelectorAll("[data-season-claim]").forEach(b => b.onclick = () => {

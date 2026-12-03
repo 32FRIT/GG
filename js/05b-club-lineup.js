@@ -589,7 +589,10 @@
 .gg-drag-src{opacity:.3;filter:saturate(.45)}
 .gg-drag-ghost{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;will-change:transform;filter:drop-shadow(0 14px 26px rgba(0,0,0,.72))}
 .gg-drag-ghost .fc{width:100%;margin:0}
-.gg-drop-ok{outline:2px dashed rgba(46,224,138,.5);outline-offset:2px;border-radius:12px}
+.gg-drop-ok{outline:3px solid rgba(46,224,138,.9);outline-offset:2px;border-radius:12px}
+.gg-drop-warn{outline:3px solid rgba(255,93,93,.95);outline-offset:2px;border-radius:12px}
+.gg-drop-hover-warn{outline:3px solid #ff5d5d;outline-offset:2px;border-radius:12px;background:rgba(255,93,93,.16)}
+.ggm-oop{font-size:11px;font-weight:700;color:#ffb4a8;line-height:1.25;text-align:center;white-space:nowrap;min-width:48px}
 .gg-drop-hover{outline:2px solid var(--ac);outline-offset:2px;border-radius:12px;background:rgba(46,224,138,.14)}
 .gg-drop-bad{outline:2px solid rgba(255,93,93,.55);outline-offset:2px;border-radius:12px}
 html.gg-dragging,html.gg-dragging body{overflow:hidden}
@@ -607,7 +610,10 @@ html.gg-dragging,html.gg-dragging body{overflow:hidden}
           const suits = typeof drag.cfg.highlight === "function"
             ? drag.cfg.highlight(drag.info, info)
             : drag.cfg.canDrop(drag.info, info);
+          const can = !same && drag.cfg.canDrop(drag.info, info);
+          /* أخضر = مركزه الأساسي أو البديل، أحمر = هيتخصم من تقييمه */
           el.classList.toggle("gg-drop-ok", !same && suits);
+          el.classList.toggle("gg-drop-warn", can && !suits);
         });
       }
 
@@ -659,12 +665,14 @@ html.gg-dragging,html.gg-dragging body{overflow:hidden}
         let info = targetEl ? drag.cfg.parse(targetEl) : null;
         if (info && info.area === drag.info.area && info.index === drag.info.index) info = null;
         if (drag.hover && drag.hover.el !== targetEl) {
-          drag.hover.el.classList.remove("gg-drop-hover", "gg-drop-bad");
+          drag.hover.el.classList.remove("gg-drop-hover", "gg-drop-hover-warn", "gg-drop-bad");
           drag.hover = null;
         }
         if (targetEl && info) {
           const ok = drag.cfg.canDrop(drag.info, info);
-          targetEl.classList.toggle("gg-drop-hover", ok);
+          const suitsHere = typeof drag.cfg.highlight === "function" ? drag.cfg.highlight(drag.info, info) : ok;
+          targetEl.classList.toggle("gg-drop-hover", ok && suitsHere);
+          targetEl.classList.toggle("gg-drop-hover-warn", ok && !suitsHere);
           targetEl.classList.toggle("gg-drop-bad", !ok);
           drag.hover = { el: targetEl, info, ok };
         }
@@ -713,8 +721,8 @@ html.gg-dragging,html.gg-dragging body{overflow:hidden}
           if (d.ghost && d.ghost.parentNode) d.ghost.remove();
         }
         document.documentElement.classList.remove("gg-dragging");
-        document.querySelectorAll(".gg-drop-ok,.gg-drop-hover,.gg-drop-bad,.gg-drag-src").forEach(el =>
-          el.classList.remove("gg-drop-ok", "gg-drop-hover", "gg-drop-bad", "gg-drag-src"));
+        document.querySelectorAll(".gg-drop-ok,.gg-drop-warn,.gg-drop-hover,.gg-drop-hover-warn,.gg-drop-bad,.gg-drag-src").forEach(el =>
+          el.classList.remove("gg-drop-ok", "gg-drop-warn", "gg-drop-hover", "gg-drop-hover-warn", "gg-drop-bad", "gg-drag-src"));
         /* نمنع الضغطة اللي بتيجي بعد ما تسيب اللاعب إنها تفتح حاجة */
         const block = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener("click", block, true); };
         document.addEventListener("click", block, true);
