@@ -968,14 +968,31 @@
     return { xgMe: xgMe, xgOpp: xgOpp, level: level, open: open };
   }
 
+  /* الدور والتركيز بيغيّروا مين بيسجّل ومين بيصنع ومين بيمرّر الكرة البينية.
+     مجموع الأهداف بييجي من موديل الأهداف المتوقعة زي ما هو، ده بيوزّع بس. */
+  const SCORE_ROLE = { st: 1.3, w: 1.05, cf: 0.85, cam: 1.25, cm: 1, cdm: 0.55, cb: 0.8, fb: 0.9, afb: 1.8 };
+  const ASSIST_ROLE = { st: 0.8, w: 1.5, cf: 1.3, cam: 1.6, cm: 1.1, cdm: 0.8, cb: 0.6, fb: 1.0, afb: 1.7 };
+  const THROUGH_ROLE = { cam: 1.7, cf: 1.3, cm: 1.0, cdm: 0.8, w: 0.9, st: 0.7, afb: 0.8, fb: 0.6, cb: 0.5 };
+  const FOCUS_SCORE = { att: 1.2, bal: 1, def: 0.75 };
+  function roleMul(table, tactics, name) {
+    const role = tactics && tactics.roles && tactics.roles[name];
+    return (role && table[role]) || 1;
+  }
+  function focusMul(tactics, name) {
+    const focus = tactics && tactics.focus && tactics.focus[name];
+    return FOCUS_SCORE[focus] || 1;
+  }
   function goalPool(mine, sentOff) {
+    const tactics = mine ? CG.tactics : CG.oppTactics;
     const players = mine ? CG.players : oppPlayers();
     const slots = mine ? CG.slots : ((CG.opp && CG.opp.slots) || formationSlots(CG.opp && CG.opp.formation));
     return (players || []).map((player, index) => {
       if (!player || sentOff.has(player.n)) return null;
       const group = slots[index] || player.p || "M";
       const weight = group === "F" ? 10 : group === "M" ? 3.2 : group === "D" ? 0.35 : 0;
-      return weight > 0 ? { name: player.n, weight: weight * (player.r / 90) } : null;
+      if (weight <= 0) return null;
+      const base = weight * (player.r / 90);
+      return { name: player.n, weight: base * roleMul(SCORE_ROLE, tactics, player.n) * focusMul(tactics, player.n), assistWeight: base * roleMul(ASSIST_ROLE, tactics, player.n) };
     }).filter(Boolean);
   }
 
@@ -1008,11 +1025,11 @@
     let assist = null;
     if (hashRoll(seed, minute, cm(mine) ? 303 : 404) < 0.66) {
       const others = pool.filter(entry => entry.name !== scorer.name);
-      const rest = others.reduce((sum, entry) => sum + entry.weight, 0);
+      const rest = others.reduce((sum, entry) => sum + (entry.assistWeight || entry.weight), 0);
       if (rest > 0) {
         let roll2 = hashRoll(seed, minute, cm(mine) ? 505 : 606) * rest;
         for (let index = 0; index < others.length; index++) {
-          roll2 -= others[index].weight;
+          roll2 -= (others[index].assistWeight || others[index].weight);
           if (roll2 <= 0) { assist = others[index].name; break; }
         }
       }
@@ -3049,11 +3066,11 @@
     F: { F: 5.5, M: 4.2, D: 0.3, G: 0 },
     D: { M: 6.0, F: 3.4, D: 0.6, G: 0 }
   };
-  function throughBall(list, seed, minute, salt) {
+  function throughBall(list, seed, minute, salt, tactics) {
     const pickWeighted = (weights, roll, skip) => {
       const entries = list
         .filter(player => player && player !== skip && player.group !== "G")
-        .map(player => ({ player: player, weight: weights[player.group] || 0 }))
+        .map(player => ({ player: player, weight: (weights[player.group] || 0) * roleMul(THROUGH_ROLE, tactics, player.name) }))
         .filter(entry => entry.weight > 0);
       const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
       if (!total) return null;
@@ -3422,7 +3439,7 @@
           addStat(stats.get(sk(cur.mine, carrier.name)), minute, "crosses", 1);
           if (homeTeam) { chainPasses++; if (hashRoll(seed, minute, salt + 110) < 0.28) addCorner(minute); }
         } else if (hashRoll(seed, minute, salt + 120) < 0.5) {
-          const ball = throughBall(cur.list, seed, minute, salt + 130);
+          const ball = throughBall(cur.list, seed, minute, salt + 130, cur.mine ? CG.tactics : CG.oppTactics);
           if (ball) commentary.push({ m: minute, type: "act", kind: "combo", who: ball.who, to: ball.to, me: cur.mine });
         }
       };
