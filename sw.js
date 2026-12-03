@@ -1,11 +1,7 @@
 /* Offline shell for the GG static app. */
 /* SHELL_VERSION بيتحدّث لوحده من: node tools/build-manifest.mjs
    الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
-<<<<<<< HEAD
 const SHELL_VERSION = "07ea0c14";
-=======
-const SHELL_VERSION = "449c717f";
->>>>>>> eeeca5c93732ee995d64f0838f25c7394f26e21a
 const CACHE = "gg-shell-" + SHELL_VERSION;
 const IMAGE_CACHE = "gg-images-v1";
 const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من assetManager وبعدين يتمسح */
