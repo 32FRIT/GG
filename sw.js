@@ -2,7 +2,7 @@
 /* SHELL_VERSION بيتحدّث لوحده من: node tools/build-manifest.mjs
    الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
 <<<<<<< HEAD
-const SHELL_VERSION = "f2a6d9c4";
+const SHELL_VERSION = "33391f3f";
 =======
 const SHELL_VERSION = "3fa08480";
 >>>>>>> fbe05138993062e098e2a86ae4b647f7e7780610
