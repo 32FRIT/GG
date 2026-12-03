@@ -614,9 +614,9 @@
       ${ovrInfo.cost >= 0.05 ? `<small class="ggm-oop" dir="rtl">خارج المركز<br><span dir="ltr">-${ovrInfo.cost.toFixed(1)}</span></small>` : `<span aria-hidden="true"></span>`}
     </div>
     <div class="squad-substrip">
-      <button class="btn g sm" id="team-market"><svg class="sq-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 4h3l2.2 11h10.3l2-8H6.6"/><circle cx="9.5" cy="19.2" r="1.5"/><circle cx="17" cy="19.2" r="1.5"/></svg><span>السوق</span></button>
+      
+<button class="btn g sm" id="best-xi" type="button">أفضل تشكيلة</button>
       <button class="btn g sm" id="change-club-formation">الخطة · <span dir="ltr">${formationById(club.formation).id}</span></button>
-      <button class="btn g sm" id="best-xi" type="button">أفضل تشكيلة</button>
     </div>
     <div class="squad-pitch-actions">
       <button class="btn g sm" id="bench-toggle" aria-expanded="${showBench}"><svg class="sq-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 4L3 7l2 4.5 2.5-1V20h9V10.5l2.5 1L21 7l-5.5-3c-.6 1.3-1.8 2-3.5 2s-2.9-.7-3.5-2z"/></svg><span>${showBench ? "إخفاء الاحتياطي" : "الاحتياطي · 12"}</span></button>
@@ -673,7 +673,6 @@
       if ($("squad-coach-card")) $("squad-coach-card").onclick = screenClubCoaches;
       if ($("change-club-formation")) $("change-club-formation").onclick = screenOwnedClubFormations;
       if ($("confirm-club-setup")) $("confirm-club-setup").onclick = openClubSetupConfirmation;
-      $("team-market").onclick = () => openMarket("ALL", null, "team");
       app.querySelectorAll("[data-squad-slot]").forEach(button => {
         button.onclick = () => {
         if (bestXIPreview) return;

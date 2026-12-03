@@ -127,6 +127,12 @@
 #app .hp-account-actions button .hp-aa-ic { width: 20px; height: 20px; flex: none; color: #7ef0b8 }
 #app .hp-account-actions #hp-aa-reset { color: #fb7185; border-color: rgba(251,113,133,.3) }
 #app .hp-account-actions #hp-aa-reset .hp-aa-ic { color: #fb7185 }
+/* الشريط السفلي بيغطي ابدأ اللعب والسوق والحساب: بيتخفوا هنا، وGG PASS مع الحزم في صف واحد */
+#app .start-screen #go, #app .start-screen #home-market, #app .start-screen [data-ggc-btn], #app .start-screen .start-actions { display: none !important }
+#app .start-screen .start-shortcuts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px }
+#app .start-screen .start-shortcuts #home-season.gg-pass-chip { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 18px; font: 900 15px Cairo, sans-serif; color: #ffe9b0; background: linear-gradient(180deg,rgba(255,200,90,.22),rgba(150,100,20,.18)); border: 1px solid rgba(255,200,90,.5); cursor: pointer; padding: 0 12px }
+#app .start-screen .start-shortcuts #home-season .hp-crown { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: rgba(255,200,90,.16) }
+#app .start-screen .start-shortcuts #home-season .hp-crown svg { width: 20px; height: 20px }
 `;
     function hpInjectStyle() {
       let st = document.getElementById("gg-home-pro");
@@ -260,9 +266,9 @@
     </button>
     <div class="start-actions">
       <button class="start-play" id="go"><span>ابدأ اللعب</span><span class="hp-play-ic" aria-hidden="true">${HP_ICONS.play}</span></button>
-      <button class="start-pass" id="home-season" type="button" aria-label="GG PASS"><span class="hp-crown" aria-hidden="true">${HP_ICONS.crown}</span><b>GG PASS</b></button>
     </div>
     <nav class="start-shortcuts" aria-label="اختصارات اللعبة">
+      <button class="gg-pass-chip" id="home-season" type="button" aria-label="GG PASS"><span class="hp-crown" aria-hidden="true">${HP_ICONS.crown}</span><span>GG PASS</span></button>
       <button class="start-shortcut" id="home-market"><span class="hp-sc-ic">${HP_ICONS.cart}</span><span>السوق</span></button>
       <button class="start-shortcut" id="home-packs"><span class="hp-sc-ic">${HP_ICONS.pack}</span><span>حزم</span><small>${freePackChances}</small></button>
     </nav>

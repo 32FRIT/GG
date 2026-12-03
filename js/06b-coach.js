@@ -227,6 +227,10 @@
 .ggm-mom{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;color:var(--mu)}
 .ggm-mom i{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
 .ggm-mom i b{display:block;height:100%;width:50%;background:linear-gradient(90deg,#6f8bff,#2ee08a);transition:width .3s}
+.ggm-tire{position:absolute;left:10%;right:10%;bottom:-2px;height:4px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;pointer-events:none;z-index:3}
+.ggm-tire::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--t) * 1%);background:#2fe38a}
+.ggm-tire.mid::after{background:#f5c451}
+.ggm-tire.hi::after{background:#ff5a5a}
 .ggm-pitch{position:relative;height:190px;border-radius:14px;overflow:hidden;border:1px solid rgba(46,224,138,.25);background:repeating-linear-gradient(to bottom,#0d2c1d 0 19px,#0b2417 19px 38px)}
 .ggm-pitch .ln{position:absolute;background:rgba(255,255,255,.14)}
 .ggm-pitch .mid{left:0;right:0;top:50%;height:1px}
@@ -905,8 +909,69 @@
     return { me: mixFx(mine, opp), opp: mixFx(opp, mine) };
   }
 
+
+  /* ---------- الإرهاق لكل لاعب ----------
+     كل لاعب عنده إرهاقه: بيبدأ بعد ٥٠ دقيقة من نزوله الملعب (اللاعب الأساسي من الدقيقة ٠،
+     والبديل من دقيقة دخوله) ويوصل أقصاه بعد ٤٠ دقيقة تانية. معدّل التعب بيختلف بالمركز
+     (الجناح والظهير والوسط أسرع، المدافع أبطأ، الحارس أبطأ بكتير) وبفرق ثابت صغير بين لاعب ولاعب.
+     الفرق الثابت مأخوذ من hashRoll بمفتاح فريق + اسم، فالجهازين بيطلعوا بنفس الرقم.
+     التبديل بيرجّع الإرهاق: البديل بيبدأ طازة. من غير تبديلات الناتج بيساوي بالظبط إرهاق الفريق القديم. */
+  const TIRE_ONSET = 50, TIRE_SPAN = 40;
+  const tireSide = mine => (mine !== !!CG.guest) ? "H" : "G";
+  const tireHash = text => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % 9000; };
+  const tireGroup = role => /^(GK|G)$/.test(role) ? "G" : /B$/.test(role) ? "D" : /^(ST|CF|SS|LW|RW|F)$/.test(role) ? "F" : "M";
+  function tireRate(player, role, mine) {
+    const group = tireGroup(role || "");
+    const base = { G: 0.45, D: 0.9, M: 1.1, F: 1 }[group];
+    const wide = /^(LB|RB|LWB|RWB|LM|RM|LW|RW)$/.test(role || "") ? 1.1 : 1;
+    const jitter = 0.85 + 0.3 * hashRoll(CG.seed || 1, 0, 7000 + tireHash(tireSide(mine) + "|" + player.n));
+    return base * wide * jitter;
+  }
+  function tireEnter(name, mine) {
+    let at = 0;
+    (CG.feed || []).forEach(event => {
+      if (event.type !== "sub" || event.for !== name) return;
+      const evMineFlag = typeof event.mine === "boolean" ? event.mine : !!event.me;
+      if (evMineFlag === mine && event.m > at) at = event.m;
+    });
+    return at;
+  }
+  const tireAt = (rate, minutesOn) => clampNum(rate * (minutesOn - TIRE_ONSET) / TIRE_SPAN, 0, 1);
+  /* نسبة تعب لاعب دلوقتي (٠ إلى ١٠٠) للعرض */
+  function tiredPct(player, mine, minute) {
+    if (!player) return 0;
+    const players = mine ? CG.players : oppPlayers();
+    const index = (players || []).findIndex(p => p && p.n === player.n);
+    const formation = mine ? CG.formation : (CG.opp || {}).formation;
+    const role = index >= 0 ? formationRoleSlots(formation)[index] : player.role;
+    return Math.round(100 * tireAt(tireRate(player, role, mine), (minute === undefined ? CG.minute : minute) - tireEnter(player.n, mine)));
+  }
+  /* إرهاق الفريق = الإرهاق القديم × (إرهاق اللاعبين الحاليين ÷ إرهاقهم لو كانوا كلهم من الدقيقة ٠)، موزون بخط الهجوم أو الدفاع */
+  function playerFade(baseFade, players, formation, mine) {
+    if (typeof baseFade !== "function" || mine === undefined) return baseFade;
+    const roles = formationRoleSlots(formation);
+    const WA = { F: 1, M: 0.6, D: 0.15, G: 0 }, WD = { D: 1, M: 0.6, F: 0.15, G: 0.3 };
+    const rows = [];
+    players.forEach((player, index) => {
+      if (!player) return;
+      const role = roles[index] || player.role;
+      const g = tireGroup(role || "");
+      rows.push({ rate: tireRate(player, role, mine), enter: tireEnter(player.n, mine), wa: WA[g], wd: WD[g] });
+    });
+    if (!rows.some(row => row.enter > 0)) return baseFade;
+    return minute => {
+      const b = baseFade(minute);
+      let na = 0, da = 0, nd = 0, dd = 0;
+      rows.forEach(row => {
+        const now = tireAt(row.rate, minute - row.enter), start = tireAt(row.rate, minute);
+        na += row.wa * now; da += row.wa * start; nd += row.wd * now; dd += row.wd * start;
+      });
+      return { att: b.att * (da > 1e-9 ? na / da : 1), def: b.def * (dd > 1e-9 ? nd / dd : 1) };
+    };
+  }
+
   /* حساب قوة الهجوم والدفاع لأي فريق (أنا أو الخصم الأونلاين) بنفس المعادلة بالظبط، عشان النتيجة تطلع واحدة عند الطرفين */
-  function splitOf(players, slots, formation, coach, tactics, fx) {
+  function splitOf(players, slots, formation, coach, tactics, fx, mine) {
     const roles = formationRoleSlots(formation);
     const lines = lineAverages(players, slots, roles);
     const baseRating = lineupBaseRating(players, formation);
@@ -926,7 +991,7 @@
     return {
       att: lines.att + coachBonus + parts.att + advance + fx.att,
       def: lines.def + coachBonus + parts.def - advance + fx.def,
-      fade: fx.fade,
+      fade: playerFade(fx.fade, players, formation, mine),
       mid: midBase + coachBonus + midDelta, midDelta: midDelta, fxAtt: fx.att, fxDef: fx.def,
       advance: advance,
       lineAtt: lines.att, lineDef: lines.def, coachBonus: coachBonus,
@@ -935,13 +1000,13 @@
   }
 
   function teamSplit() {
-    return splitOf(CG.players, CG.slots, CG.formation, CG.coach, CG.tactics, matchFx().me);
+    return splitOf(CG.players, CG.slots, CG.formation, CG.coach, CG.tactics, matchFx().me, true);
   }
 
   function oppSplit() {
     const opp = CG.opp || {};
     if (CG.oppTactics && CG.oppTactics.roles) {
-      return splitOf(oppPlayers(), opp.slots || formationSlots(opp.formation), opp.formation, opp.coach, CG.oppTactics, matchFx().opp);
+      return splitOf(oppPlayers(), opp.slots || formationSlots(opp.formation), opp.formation, opp.coach, CG.oppTactics, matchFx().opp, false);
     }
     const slots = opp.slots || formationSlots(opp.formation);
     const roles = formationRoleSlots(opp.formation);
@@ -952,7 +1017,7 @@
     const shape = CG.oppTactics
       ? tacticSplit({ build: 0, press: 0, line: 0, playersAtt: 0, playersDef: 0 }, CG.oppTactics)
       : { att: 0, def: 0 };
-    return { att: lines.att + coachBonus + shape.att + fx.att, def: lines.def + coachBonus + shape.def + fx.def, fade: fx.fade, lineAtt: lines.att, lineDef: lines.def };
+    return { att: lines.att + coachBonus + shape.att + fx.att, def: lines.def + coachBonus + shape.def + fx.def, fade: playerFade(fx.fade, players, opp.formation, false), lineAtt: lines.att, lineDef: lines.def };
   }
 
   /* أهداف متوقعة من رقمين لكل فريق بدل رقم واحد:
@@ -2205,6 +2270,14 @@
     return cells || `<span class="ggm-sheet-note">لا يوجد بدلاء</span>`;
   }
 
+  /* شريط تعب رفيع تحت كارت اللاعب في شاشة التشكيلة وقت المباراة (بيظهر من ١٠٪) */
+  function tireBarHTML(player) {
+    const pct = tiredPct(player, true);
+    if (pct < 10) return "";
+    const level = pct >= 70 ? "hi" : pct >= 40 ? "mid" : "lo";
+    return `<span class="ggm-tire ${level}" style="--t:${pct}" title="تعب ${pct}%" aria-label="تعب ${pct}%"></span>`;
+  }
+
   function luPitchHTML() {
     const shape = (typeof formationById === "function" ? formationById(CG.formation) : null) || { lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] };
     const slots = formationSlots(CG.formation);
@@ -2227,6 +2300,7 @@
           ${cardBadgeHTML(player.n, true)}
           ${cardHTML(player, "squad-player-card", "", role)}
           <span class="match-role-tag" dir="ltr"><i>${short}</i><b>◆</b></span>
+          ${tireBarHTML(player)}
         </button>`;
       }).join("");
       return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;
