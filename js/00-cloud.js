@@ -9,9 +9,7 @@
   var CFG = {
     url: "https://mprpjjfqmhfxrpgrsqai.supabase.co",
     key: "sb_publishable_5p3wbH0gcfU8qXVwETOlDw_AHzqhegH",
-    /* الحسابات الجديدة بتتسجل بإيميلها الحقيقي والدخول بيها.
-       الحسابات القديمة لسه على إيميل داخلي <username>@32frit.github.io
-       (سوبابيز بترفض الدومينات الوهمية زي .local، والدومين ده بتاعك ومقبول). */
+    /* كل الحسابات بتسجل وتدخل بإيميلها الحقيقي. */
     domain: "32frit.github.io",
     table: "gg_profiles"
   };
@@ -251,27 +249,11 @@
       });
   }
 
-  /* الدخول: إيميل الحساب، أو اسم المستخدم للحسابات القديمة.
-     الحسابات القديمة اللي ضافت إيميل لسه إيميل الدخول بتاعها داخلي،
-     فلو الدخول المباشر بالإيميل فشل بنسأل السحابة عن الاسم اللي وراه وندخل بيه. */
+  /* الدخول بالإيميل والباسورد بس. اسم المستخدم للعرض ومش بيدخل بيه حد. */
   function signIn(identifier, password) {
-    var id = String(identifier || "").trim();
-    if (!id) { var e0 = new Error("bad_login"); e0.code = "bad_login"; return Promise.reject(e0); }
-    var asEmail = id.indexOf("@") >= 0;
-    var first = asEmail ? id.toLowerCase() : emailFor(normalizeUsername(id));
-    return passwordLogin(first, password).catch(function (err) {
-      if (String((err && err.code) || "") !== "invalid_credentials") throw err;
-      if (!asEmail) {
-        var e1 = new Error("legacy_fail"); e1.code = "legacy_fail"; throw e1;
-      }
-      return api("/rest/v1/rpc/gg_login_for_email", { method: "POST", body: { p_email: id.toLowerCase() } })
-        .then(function (login) {
-          if (!login || String(login).toLowerCase() === first) {
-            var e2 = new Error("invalid_credentials"); e2.code = "invalid_credentials"; throw e2;
-          }
-          return passwordLogin(String(login), password);
-        });
-    });
+    var id = String(identifier || "").trim().toLowerCase();
+    if (!id || !isEmail(id)) { var e0 = new Error("bad_login"); e0.code = "bad_login"; return Promise.reject(e0); }
+    return passwordLogin(id, password);
   }
 
   function delay(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
@@ -782,7 +764,7 @@
         '<button class="btn w mt" id="ggc-login">تسجيل الدخول</button>' +
         '<button class="btn g w mt" id="ggc-signup">إنشاء حساب جديد</button>' +
         '<button class="btn g w mt" id="ggc-forgot">نسيت الباسورد؟</button>' +
-        '<div class="ggc-note">الدخول بالإيميل والباسورد. الحساب القديم اللي لسه ماعندوش إيميل يكتب اسم المستخدم في خانة الإيميل. اسم المستخدم الجديد بحروف إنجليزي أو أرقام أو _ ، من 3 لـ 20 حرف. الباسورد 6 حروف على الأقل، ومتكتبش باسورد بتاع حساب مهم عندك.</div>';
+        '<div class="ggc-note">الدخول بالإيميل والباسورد. اسم المستخدم للعرض بس (الحساب الجديد) بحروف إنجليزي أو أرقام أو _ ، من 3 لـ 20 حرف. الباسورد 6 حروف على الأقل، ومتكتبش باسورد بتاع حساب مهم عندك.</div>';
       var lastId = "";
       try { lastId = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { }
       var mailField = document.getElementById("ggc-email");
@@ -843,7 +825,7 @@
     overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
       "<h2>دخول تاني</h2>" +
       '<p>الجلسة القديمة بقت مش مقبولة من السحابة. اكتب الباسورد بس، وتقدمك على الجهاز هيتزامن زي ما هو.</p>' +
-      '<div class="ggc-field"><label for="ggc-rl-user">اسم المستخدم</label><input class="ggc-input" id="ggc-rl-user" dir="ltr" maxlength="20" value="' + esc(user) + '" readonly></div>' +
+      '<div class="ggc-field"><label for="ggc-rl-user">الإيميل</label><input class="ggc-input" id="ggc-rl-user" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" value="' + esc(user.indexOf("@") >= 0 ? user : "") + '"' + (user.indexOf("@") >= 0 ? " readonly" : "") + '></div>' +
       '<div class="ggc-field"><label for="ggc-rl-pass">الباسورد</label><input class="ggc-input" id="ggc-rl-pass" type="password" dir="ltr" autocomplete="current-password" maxlength="64"></div>' +
       '<div class="ggc-err" id="ggc-rl-err" hidden></div>' +
       '<div class="pick-actions"><button type="button" class="btn w" id="ggc-rl-go">دخول</button>' +
@@ -853,6 +835,8 @@
     overlay.querySelector("#ggc-rl-cancel").onclick = function () { overlay.remove(); };
     overlay.querySelector("#ggc-rl-go").onclick = function () {
       var pass = (overlay.querySelector("#ggc-rl-pass").value || "");
+      user = String(overlay.querySelector("#ggc-rl-user").value || "").trim();
+      if (!isEmail(user)) { err.hidden = false; err.textContent = "اكتب إيميل صح بالشكل ده: name@example.com"; return; }
       if (pass.length < 6) { err.hidden = false; err.textContent = "الباسورد لازم 6 حروف على الأقل"; return; }
       err.hidden = true;
       signIn(user, pass).then(function (next) {
@@ -950,7 +934,7 @@
       if (isNew) {
         if (!/^[a-z0-9_]{3,20}$/.test(u)) { showPopupError("اسم المستخدم لازم يكون من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _"); return null; }
         if (!isEmail(mail)) { showPopupError("اكتب إيميل صح بالشكل ده: name@example.com"); return null; }
-      } else if (mail.indexOf("@") >= 0 ? !isEmail(mail) : !/^[a-z0-9_]{3,20}$/.test(normalizeUsername(mail))) {
+      } else if (!isEmail(mail)) {
         showPopupError("اكتب إيميل صح بالشكل ده: name@example.com");
         return null;
       }
@@ -1063,7 +1047,7 @@
     overlay.setAttribute("data-ggc-forgot", "");
     overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
       "<h2>نسيت الباسورد؟</h2>" +
-      "<p>اكتب إيميل حسابك، وهيبعتلك لينك تغيّر منه الباسورد. الحساب القديم اللي لسه ماغيّرش إيميل الدخول: يدخل باسم المستخدم الأول ويضيف إيميله من شاشة الحساب.</p>" +
+      "<p>اكتب إيميل حسابك، وهيبعتلك لينك تغيّر منه الباسورد.</p>" +
       '<div class="ggc-field"><label for="ggc-fp-email">الإيميل</label>' +
       '<input class="ggc-input" id="ggc-fp-email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="name@example.com" value="' + esc(prefill || "") + '"></div>' +
       '<div class="ggc-err" id="ggc-fp-err" hidden></div>' +
@@ -1170,14 +1154,15 @@
     var msg = String((err && err.message) || "");
     var all = code + " " + msg;
     if (/user_already_exists|already registered|already been registered/i.test(all)) return "الإيميل ده معمول بيه حساب قبل كده. اضغط \"تسجيل الدخول\" بدل حساب جديد.";
-    if (/legacy_fail/i.test(code)) return "اسم المستخدم أو الباسورد غلط. لو حسابك بقى على إيميل، اكتب الإيميل في الخانة بدل الاسم.";
-    if (/invalid_credentials|Invalid login credentials/i.test(all)) return "الإيميل أو الباسورد غلط. لو إنت حساب قديم ولسه مضفتش إيميل، اكتب اسم المستخدم في خانة الإيميل.";
+    if (/invalid_credentials|Invalid login credentials/i.test(all)) return "الإيميل أو الباسورد غلط.";
     if (/email_address_invalid/i.test(all)) return "الإيميل ده مش مقبول. جرّب إيميل حقيقي (Gmail مثلاً) — سوبابيز بترفض example.com.";
     if (/bad_login/i.test(code)) return "اكتب الإيميل والباسورد.";
     if (/email_not_confirmed/i.test(all)) return "الحساب اتعمل بس محتاج تأكيد البريد. لازم تقفل خيار تأكيد الإيميل في إعدادات سوبابيز (Authentication ← Sign In / Providers ← Email ← Confirm email) وبعدين جرّب تدخل تاني.";
     if (/email_address_invalid/i.test(all)) return "اسم المستخدم مش مقبول. جرّب حروف إنجليزي وأرقام بس.";
     if (/weak_password|Password should be at least|password_too_short/i.test(all)) return "الباسورد ضعيف، لازم 6 حروف على الأقل.";
-    if (/over_email_send_rate_limit|over_request_rate_limit|rate limit/i.test(all)) return "سوبابيز رفضت الطلب مؤقتًا (حد الإيميلات). استنى شوية وجرّب تاني.";
+    if (/gg_rate_limited/i.test(all)) return "محاولات كتير في وقت قصير. استنى كام دقيقة وجرّب تاني.";
+    if (/gg_rate_limited/i.test(all)) return "محاولات كتير في وقت قصير. استنى كام دقيقة وجرّب تاني.";
+    if (/over_email_send_rate_limit|over_request_rate_limit|rate limit/i.test(all)) return "الطلبات كتير مؤقتًا. استنى شوية وجرّب تاني.";
     if (/signup_disabled/i.test(all)) return "التسجيل مقفول في إعدادات المشروع.";
     if (/Failed to fetch|NetworkError|Load failed|network error/i.test(msg)) return "مفيش اتصال بالإنترنت. جرّب تاني لما الشبكة ترجع.";
     if (code === "no_session") return "الحساب اتعمل بس مفيش جلسة. اتأكد إن تأكيد الإيميل مقفول في إعدادات سوبابيز.";
@@ -1210,7 +1195,7 @@
         return null;
       }
       if (!isEmail(email)) { showError("اكتب إيميل صح بالشكل ده: name@example.com"); return null; }
-    } else if (email.indexOf("@") >= 0 ? !isEmail(email) : !/^[a-z0-9_]{3,20}$/.test(normalizeUsername(email))) {
+    } else if (!isEmail(email)) {
       showError("اكتب إيميل صح بالشكل ده: name@example.com");
       return null;
     }

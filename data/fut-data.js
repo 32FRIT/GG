@@ -61,39 +61,7 @@ var FUT_DATA = {
       "eaId": 256196,
       "id": 256196,
       "role": "CB"
-    },
-    {
-      "n": "Achraf Hakimi",
-      "p": "D",
-      "nat": "Morocco",
-      "club": "PSG",
-      "era": "2020s",
-      "r": 89,
-      "price": 160000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 235212,
-      "id": 235212,
-      "role": "RB"
-    },
-
-    {
-      "n": "Bastian Schweinsteiger",
-      "p": "M",
-      "nat": "Germany",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 900000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 121944,
-      "id": 121944,
-      "role": "CM"
-    },
-    {
+    },    {
       "n": "Claude Makélélé",
       "p": "M",
       "nat": "France",
@@ -742,24 +710,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Bukayo Saka",
-      "p": "F",
-      "nat": "England",
-      "club": "Arsenal",
-      "era": "2020s",
-      "r": 88,
-      "price": 500000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 246669,
-      "id": 246669,
-      "role": "RW",
-      "alt": [
-        "RM"
-      ]
-    },
-    {
       "n": "Dayot Upamecano",
       "p": "D",
       "nat": "France",
@@ -923,21 +873,6 @@ var FUT_DATA = {
       "eaId": 237383,
       "id": 237383,
       "role": "CB"
-    },
-    {
-      "n": "Alexander Isak",
-      "p": "F",
-      "nat": "Sweden",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 88,
-      "price": 41000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 233731,
-      "id": 233731,
-      "role": "ST"
     },
     {
       "n": "Bremer",

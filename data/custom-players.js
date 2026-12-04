@@ -1952,5 +1952,58 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-rio-ferdinand-1dzhbzc.webp",
     "isCustom": true
+  },
+  {
+    "n": "Alexander Isak",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 86,
+    "price": 300000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-alexander-isak-1qk5lbf.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Schweinsteiger",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Germany",
+    "era": "L",
+    "r": 88,
+    "price": 700000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-schweinsteiger-1a5ti8n.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Bukayo Saka",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LM",
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 88,
+    "price": 600000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-bukayo-saka-prs7xo.webp",
+    "isCustom": true
   }
 ];
