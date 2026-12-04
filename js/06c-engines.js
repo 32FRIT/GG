@@ -77,7 +77,7 @@ const BAL = {
   "setpiece:att": { a: -0.184, d: 0.063, m: 0.429 },
   "setpiece:def": { a: 0.02, d: -0.139, m: 1.001 },
   "fbrole:attack": { a: -0.208, d: 0.235, m: 1.208 },
-  "fbrole:defend": { a: 0.461, d: -0.639, m: 1.521 },
+  "fbrole:defend": { a: 0.12, d: -0.14, m: 1.208 },
   "playmaker:on": { a: -0.098, d: 0.285, m: 0.498 },
   "target:on": { a: 0.433, d: 0.164, m: 0.581 },
   "compact:spread": { a: 0.218, d: -0.223, m: 2.562 },
@@ -87,6 +87,10 @@ const BAL = {
 const FADE = { att: 3.313, def: 2.543, wT: 0.701, wP: 1.444, wL: 0.2, wC: 0.918 };
 
 const LINE_W = { att: 1.217, def: 0.835 };
+
+/* جودة الكرات الثابتة: مين مسدد الركنيات والضربات الحرة، مقارنة بمتوسط فريقه.
+   +1 = متخصص، 0 = متوسط، -1 = أضعف واحد في الفريق. */
+const SETPIECE_XG = 0.45;
 
 const balOf = (g, v) => BAL[g + ":" + v] || null;
 
@@ -829,10 +833,18 @@ function spFx(tactics, players, slots, roles) {
     /* الكرات الثابتة بتتضاعف مع خطة الكرات الثابتة الهجومية وبتقل مع الدفاعية */
     const mult = tactics && tactics.setpiece === "att" ? 1.5 : tactics && tactics.setpiece === "def" ? 0.6 : 1;
     const fk = spPick("fk", tactics, players, slots, roles);
-    if (fk) { const q = clampNum((fk.player.r - avg) / 8, -1, 1) * mult; fx.shotMul *= 1 + 0.03 * q; fx.ontarget += 0.01 * q; }
+    if (fk) { const q = clampNum((fk.player.r - avg) / 4, -1, 1) * mult; fx.shotMul *= 1 + 0.10 * q; fx.ontarget += 0.03 * q; }
     const ck = spPick("corner", tactics, players, slots, roles);
-    if (ck) { const q = clampNum((ck.player.r - avg) / 8, -1, 1) * mult; fx.att += 0.15 * q; }
+    if (ck) { const q = clampNum((ck.player.r - avg) / 4, -1, 1) * mult; fx.att += 0.35 * q; }
     return fx;
+  }
+
+function setPieceQuality(tactics, players, slots, roles) {
+    const list = (players || []).filter(Boolean);
+    if (!list.length || !tactics) return 0;
+    const avg = list.reduce((sum, player) => sum + player.r, 0) / list.length;
+    const q = key => { const pick = spPick(key, tactics, players, slots, roles); return pick ? clampNum((pick.player.r - avg) / 4, -1, 1) : 0; };
+    return { q: clampNum((q("corner") + q("fk")) / 2, -1, 1), ck: q("corner"), fk: q("fk") };
   }
 
 function spAdd(own, add) { own.att += add.att; own.def += add.def; own.shotMul *= add.shotMul; own.ontarget += add.ontarget; }
@@ -995,7 +1007,7 @@ function goalPool(mine, sentOff) {
     }).filter(Boolean);
   }
 
-function goalAt(minute, mine, seed, sentOff) {
+function goalAt(minute, mine, seed, sentOff, sp) {
     /* هدف عكسي (طلب تارق): نادر جدًا، وبيزيد كل ما حارس الفريق اللي بيتلغي عليه الهدف أضعف */
     const keeper = keeperRating(!mine);
     const ownChance = clampNum(OWN_GOAL_BASE * (1 + (88 - keeper) / 25), 0.003, 0.02);
@@ -1013,7 +1025,7 @@ function goalAt(minute, mine, seed, sentOff) {
       }
     }
     const pool = goalPool(mine, sentOff);
-    if (!pool.length) return { m: minute, type: "goal", who: mine ? CG.myName : CG.oppName, me: mine };
+    if (!pool.length) return { m: minute, type: "goal", who: mine ? CG.myName : CG.oppName, me: mine, sp: sp || null };
     const total = pool.reduce((sum, entry) => sum + entry.weight, 0);
     let roll = hashRoll(seed, minute, cm(mine) ? 101 : 202) * total;
     let scorer = pool[pool.length - 1];
@@ -1033,13 +1045,19 @@ function goalAt(minute, mine, seed, sentOff) {
         }
       }
     }
-    return { m: minute, type: "goal", who: scorer.name, assist: assist, me: mine };
+    return { m: minute, type: "goal", who: scorer.name, assist: assist, me: mine, sp: sp || null };
   }
 
 function goalEvents(splitMe, splitOpp, events, result) {
     const seed = CG.seed;
     const mineOf = event => (event.s === "A") === result.mine;
     const out = [];
+    /* الكرات الثابتة: مسدد الركنيات/الحرة بيصنع فرق حقيقي في عدد الأهداف من الكرات الثابتة.
+       متخصص (+1) بيضيف لحد 0.45 هدف في المباراة، وأضعف واحد في الفريق مالوش إضافة. */
+    const spMe = setPieceQuality(CG.tactics, CG.players, CG.slots, formationRoleSlots(CG.formation));
+    const oppSlots = (CG.opp && CG.opp.slots) || formationSlots(CG.opp && CG.opp.formation);
+    const spOpp = setPieceQuality(CG.oppTactics, oppPlayers(), oppSlots, formationRoleSlots(CG.opp && CG.opp.formation));
+    const spRate = q => SETPIECE_XG * Math.max(q, 0) / 90;
     for (let minute = 1; minute <= 90; minute++) {
       const before = events.filter(event => event.type === "red" && event.m < minute);
       const redsMe = before.filter(mineOf).length;
@@ -1053,8 +1071,17 @@ function goalEvents(splitMe, splitOpp, events, result) {
       );
       const goalMe = hashRoll(seed, minute, CG.guest ? 23 : 11) < xg.xgMe / 90;
       const goalOpp = hashRoll(seed, minute, CG.guest ? 11 : 23) < xg.xgOpp / 90;
-      const addMe = () => { if (goalMe) out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who)))); };
-      const addOpp = () => { if (goalOpp) out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who)))); };
+      const spMeGoal = hashRoll(seed, minute, CG.guest ? 35 : 15) < spRate(spMe.q);
+      const spOppGoal = hashRoll(seed, minute, CG.guest ? 15 : 35) < spRate(spOpp.q);
+      const spKind = (quality) => (quality.ck >= quality.fk ? "ck" : "fk");
+      const addMe = () => {
+        if (goalMe) out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who))));
+        if (spMeGoal) out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who)), spKind(spMe)));
+      };
+      const addOpp = () => {
+        if (goalOpp) out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who))));
+        if (spOppGoal) out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who)), spKind(spOpp)));
+      };
       if (CG.guest) { addOpp(); addMe(); } else { addMe(); addOpp(); }
     }
     return out;
@@ -1272,7 +1299,7 @@ function penaltyGoalChance(taker, mine) {
 
 function textOf(event) {
     if (event.type === "goal" && event.own) return `${esc(event.who)} · هدف عكسي`;
-    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" + (event.reason ? " (" + esc(event.reason) + ")" : "") : ""}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
+    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" + (event.reason ? " (" + esc(event.reason) + ")" : "") : (!event.sp ? "" : event.sp === "ck" ? " · من ركنية" : " · من ضربة حرة")}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
     if (event.type === "pen") return `ركلة جزاء · ${esc(event.reason || "")} · ${esc(event.who)}`;
     if (event.type === "penmiss") return `إهدار ركلة جزاء · ${esc(event.who)}`;
     if (event.type === "sub") return `${esc(event.for)} ↑ · ${esc(event.who)} ↓`;
@@ -1318,7 +1345,7 @@ function newsSub(event) {
     if (event.type === "red") return `${esc(event.who)}${event.second ? " · إنذارين" : ""}${event.reason ? " · " + esc(event.reason) : ""}`;
     if (event.type === "pen") return `${esc(event.who)} · ${esc(event.reason || "")} داخل المنطقة`;
     if (event.type === "goal" && event.own) return `${esc(event.who)} · هدف عكسي`;
-    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" + (event.reason ? " (" + esc(event.reason) + ")" : "") : ""}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
+    if (event.type === "goal") return `${esc(event.who)}${event.pen ? " · ركلة جزاء" + (event.reason ? " (" + esc(event.reason) + ")" : "") : (!event.sp ? "" : event.sp === "ck" ? " · من ركنية" : " · من ضربة حرة")}${event.assist ? " · تمريرة حاسمة " + esc(event.assist) : ""}`;
     return esc(event.who || "");
   }
 
@@ -1729,7 +1756,43 @@ function aiBenchFor(o) {
     o.usedBench = [];
   }
 
-function aiCoachTick(minute) {
+/* ترتيب الدكة: أول اسم في الدكة هو أول بديل بينزل.
+     لو أساسي خلص طاقته (تعب ٦٠٪ أو أكتر) في الشوط التاني، أول بديل متاح بيلعب نفس المركز بينزل مكانه،
+     مرة واحدة في المباراة وبس لو لسه فيه تبديلات. أونلاين ممنوع (الجهازين لازم يتفقوا على نفس التبديل). */
+  function benchAutoSub(minute) {
+    if (minute < 62) { CG.autoSubAt = 0; return; }
+    if (CG.online || !CG.live || CG.halftime || CG.autoSubAt || CG.subsLeft <= 0) return;
+    if (minute > 86) return;
+    const tired = [];
+    CG.players.forEach((player, index) => {
+      if (!player || isOff(player.n, true)) return;
+      const group = slotGroupOf(CG.slots, index);
+      if (group === "G") return;
+      const t = tiredPct(player, true, minute);
+      if (t >= 60) tired.push({ player: player, group: group, t: t });
+    });
+    if (!tired.length) return;
+    tired.sort((a, b) => b.t - a.t);
+    const outgoing = tired[0];
+    /* أول اسم في ترتيب الدكة: نفس الخط الأول، وبعده الخط الملاصق بس (دفاع↔وسط↔هجوم).
+       مفيش حارس بيدخل مكان لاعب ملعب، ومفيش دفاع بيدخل مكان مهاجم. */
+    const LINE = { G: 0, D: 1, M: 2, F: 3 };
+    const order = (CG.benchSlots || []).map((player, index) => ({ player: player, index: index }))
+      .filter(item => item.player && !usedName(item.player.n) && !isOff(item.player.n, true) && CG.pendIn.indexOf(item.player.n) < 0);
+    const groupOf = item => item.player.p || "M";
+    const near = item => groupOf(item) !== "G" && Math.abs(LINE[groupOf(item)] - LINE[outgoing.group]) <= 1;
+    const pick = order.find(item => groupOf(item) === outgoing.group) || order.find(near);
+    if (!pick) return;
+    CG.autoSubAt = minute;
+    CG.used.push(outgoing.player.n);
+    CG.subsLeft--;
+    CG.pendIn.push(pick.player.n);
+    queueChange({ E: Math.min(minute + 1, 90), host: !CG.guest, seq: ++CG.seq, own: true, k: "sub", out: outgoing.player.n,
+      inn: JSON.parse(JSON.stringify(Object.assign({}, pick.player, { alt: Array.isArray(pick.player.alt) ? pick.player.alt.slice() : [] }))) });
+  }
+
+  function aiCoachTick(minute) {
+    benchAutoSub(minute);
     const o = CG.opp;
     if (CG.online || !CG.live || !o || !o.bench || CG.halftime || minute < 55 || minute > 88) return;
     if (CG.aiLastMin === minute) return;

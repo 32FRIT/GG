@@ -2123,5 +2123,79 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-fernando-hierro-1fqqcyp.webp",
     "isCustom": true
+  },
+  {
+    "n": "Franck Ribéry",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "L",
+    "r": 88,
+    "price": 650000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-franck-rib-ry-tk916h.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Gareth Bale",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LM",
+      "RM",
+      "LW",
+      "ST"
+    ],
+    "nat": "Wales",
+    "era": "L",
+    "r": 88,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-gareth-bale-14lh9fy.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Geoff Hurst",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "L",
+    "r": 88,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-geoff-hurst-10kjjrq.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Gheorghe Hagi",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM"
+    ],
+    "nat": "Romania",
+    "era": "L",
+    "r": 88,
+    "price": 550000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-gheorghe-hagi-1smbk8p.webp",
+    "isCustom": true
   }
 ];

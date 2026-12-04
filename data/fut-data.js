@@ -122,21 +122,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Franck Ribéry",
-      "p": "M",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 1000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 156616,
-      "id": 156616,
-      "role": "LM"
-    },
-    {
       "n": "Frank Rijkaard",
       "p": "M",
       "nat": "Netherlands",
@@ -152,24 +137,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Gareth Bale",
-      "p": "F",
-      "nat": "Wales",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 2000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 71557,
-      "id": 71557,
-      "role": "RW",
-      "alt": [
-        "RM"
-      ]
-    },
-    {
       "n": "Gennaro Gattuso",
       "p": "M",
       "nat": "Italy",
@@ -183,36 +150,6 @@ var FUT_DATA = {
       "eaId": 243030,
       "id": 243030,
       "role": "CDM"
-    },
-    {
-      "n": "Geoff Hurst",
-      "p": "F",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 82094,
-      "id": 82094,
-      "role": "ST"
-    },
-    {
-      "n": "Gheorghe Hagi",
-      "p": "M",
-      "nat": "Romania",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 700000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 166124,
-      "id": 166124,
-      "role": "CAM"
     },
     {
       "n": "Gianluca Zambrotta",

@@ -704,16 +704,23 @@
     CG.penMine = !!mine;
     CG.penFoul = fouler || "";
     if (reason) CG.penReason = reason;
-    if (!mine || CG.online) {
+    /* لو اللاعب محدد له ركلات الجزاء (علامة P) وهو لسه في الملعب، بيسدد على طول من غير شيت اختيار.
+       لو خرج (تبديل أو طرد) الاختيار بيرجع للتلقائي. اللاعب اللي خرج من الملعب مبيتسددش أبدًا. */
+    const penPick = mine ? spPick("pen", CG.tactics, CG.players, CG.slots, formationRoleSlots(CG.formation)) : null;
+    const penFixed = penPick && !penPick.auto && !isOff(penPick.player.n, true) ? penPick.player : null;
+    const penAuto = () => { const list = penTakers(!!mine); const free = list.filter(item => !isOff(item.player.n, !!mine)); return (free[0] || list[0]).player; };
+    if (!mine || CG.online || penFixed) {
       /* الوقت بيقف شوية عند الفريقين قبل الضربة، وبعدها اللي هيشوط بيتحدد تلقائيًا */
-      const taker = penTakers(!!mine)[0].player;
+      const taker = penFixed || penAuto();
       CG.holdUntil = Math.max(CG.holdUntil || 0, performance.now() + PEN_HOLD_MS);
       setTimeout(() => resolvePenalty(taker, !!mine), PEN_HOLD_MS);
       return;
     }
     CG.penOpen = true;
     CG.penLeft = 10;
-    const takers = penTakers(true);
+    const penAll = penTakers(true);
+    const takers = penAll.filter(item => !isOff(item.player.n, true));
+    if (!takers.length) takers.push(penAll[0]);
     const sheet = document.createElement("div");
     sheet.className = "ggm-sheet";
     sheet.id = "ggm-pen-sheet";
