@@ -3,36 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Ronald Koeman",
-      "p": "D",
-      "nat": "Netherlands",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 750000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 167680,
-      "id": 167680,
-      "role": "CB"
-    },
-    {
-      "n": "Roy Keane",
-      "p": "M",
-      "nat": "Republic of Ireland",
-      "club": "ICON",
-      "era": "L",
-      "r": 86,
-      "price": 1100000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 240,
-      "id": 240,
-      "role": "CM"
-    },
-    {
       "n": "Steven Gerrard",
       "p": "M",
       "nat": "England",
@@ -75,21 +45,6 @@ var FUT_DATA = {
       "eaId": 1668,
       "id": 1668,
       "role": "CDM"
-    },
-    {
-      "n": "David Beckham",
-      "p": "M",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 1800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 250,
-      "id": 250,
-      "role": "RM"
     },
     {
       "n": "David Raya",
@@ -137,21 +92,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Edwin van der Sar",
-      "p": "G",
-      "nat": "Netherlands",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 900000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 51539,
-      "id": 51539,
-      "role": "GK"
-    },
-    {
       "n": "Emmanuel Petit",
       "p": "M",
       "nat": "France",
@@ -165,21 +105,6 @@ var FUT_DATA = {
       "eaId": 1620,
       "id": 1620,
       "role": "CDM"
-    },
-    {
-      "n": "Fernando Hierro",
-      "p": "D",
-      "nat": "Spain",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 600000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 161840,
-      "id": 161840,
-      "role": "CB"
     },
     {
       "n": "Fernando Torres",
@@ -905,21 +830,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Cucurella",
-      "p": "D",
-      "nat": "Spain",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 88,
-      "price": 330000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 239231,
-      "id": 239231,
-      "role": "LB"
-    },
-    {
       "n": "Désiré Doué",
       "p": "F",
       "nat": "France",
@@ -1204,21 +1114,6 @@ var FUT_DATA = {
       "eaId": 244176,
       "id": 244176,
       "role": "ST"
-    },
-    {
-      "n": "Emiliano Martínez",
-      "p": "G",
-      "nat": "Argentina",
-      "club": "Chelsea",
-      "era": "2020s",
-      "r": 88,
-      "price": 220000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 50534459,
-      "id": 202811,
-      "role": "GK"
     },
     {
       "n": "Felix Nmecha",
