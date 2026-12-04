@@ -10,7 +10,7 @@
   const TICK_MS = 100;
   const NEWS_MS = 2000;   /* الحدث بيظهر ثانيتين، وعداد المباراة واقف طول المدة دي */
   const MAX_SUBS = 4;             /* أقصى عدد تبديلات في المباراة */
-  const MAX_TAC = 3;              /* أقصى عدد تغييرات تكتيك (أي خيار) في المباراة، لكل فريق */
+  const MAX_TAC = Infinity;       /* مفيش حد لتغييرات التكتيك في المباراة (كان 3) */
   const PAUSE_BUDGET_MS = 20000;  /* أونلاين: 20 ثانية إيقاف للاعب في المباراة كلها */
   const CHANGE_LEAD = 5;          /* أونلاين: التبديل/التكتيك بيتنفذ عند الجهازين بعد ٥ دقايق مباراة من لحظة الطلب */
   const SUB_WINDOW_MS = 10000;    /* 10 ثواني لاختيار التبديل والساعة واقفة */
@@ -1042,7 +1042,7 @@
           return `<div class="ggm-sheet-note">${SP_TITLE[key]} · <b>${cur ? esc(cur.player.n) : "-"}</b>${cur && cur.auto ? " (تلقائي)" : ""}</div>
           <div class="ggm-chips"><button type="button" class="ggm-chip${cur && cur.auto ? " on" : ""}" data-sp="${key}" data-spv="">تلقائي</button>${top.map(player => `<button type="button" class="ggm-chip${cur && !cur.auto && cur.player === player ? " on" : ""}" data-sp="${key}" data-spv="${esc(player.n)}">${esc(shortName(player.n))} · ${player.r}</button>`).join("")}</div>`;
         }).join("")}
-        ${CG.online && live ? `<div class="ggm-sheet-note">التغيير بيتنفذ بعد ${CHANGE_LEAD} دقايق عند الجهازين. مش بيستهلك من تغييرات التكتيك.</div>` : ""}
+        ${CG.online && live ? `<div class="ggm-sheet-note">التغيير بيتنفذ بعد ${CHANGE_LEAD} دقايق عند الجهازين.</div>` : ""}
         <button class="btn g" id="ggm-sp-close" type="button">تم</button></div>`;
       sheet.querySelectorAll("[data-sp]").forEach(button => {
         button.onclick = () => {
@@ -3123,7 +3123,7 @@
   }
 
   /* ---------- الأسلوب الدفاعي أثناء المباراة ---------- */
-  /* أي خيار تكتيكي ينفع يتغيّر أثناء المباراة، بس بتمن: ٣ تغييرات بس في المباراة كلها (زي حد التبديلات).
+  /* أي خيار تكتيكي ينفع يتغيّر أثناء المباراة، من غير حد على عدد التغييرات.
      أونلاين بيتنفذ عند الجهازين بعد CHANGE_LEAD دقايق بنفس الترتيب. */
   const inMatchOpts = g => { const m = GROUP_META[g]; return m ? (m.opts || (m.toggle ? TRAP_OPTIONS : null)) : null; };
   const TAC_LIVE = ["press", "build", "tempo", "width", "final", "shoot", "compact", "aggr", "fbrole", "setpiece", "counter", "trap", "cpress", "playmaker", "target", "sweeper"];
@@ -3143,7 +3143,7 @@
     }).join("");
     const paint = () => {
       sheet.innerHTML = `<div class="ggm-sheet-in"><div class="ggm-style">
-        <div class="ggm-tac-note">تغييرات التكتيك الباقية <b dir="ltr">${CG.tacLeft}/${MAX_TAC}</b>${CG.online ? ` · التنفيذ بعد ${CHANGE_LEAD} دقايق` : ""}</div>
+        ${CG.online ? `<div class="ggm-tac-note">التنفيذ بعد ${CHANGE_LEAD} دقايق</div>` : ""}
         <div class="ggm-tac-list">${rows()}</div>
         <button class="btn g" id="ggm-sp-open" type="button">الكابتن والكرات الثابتة</button>
       </div></div>`;
@@ -3152,8 +3152,6 @@
         button.onclick = () => {
           const g = button.dataset.tg, value = button.dataset.tv;
           if (value === CG.tactics[g]) return;
-          if (CG.tacLeft <= 0) return toast("استنفدت تغييرات التكتيك الثلاثة");
-          CG.tacLeft--;
           if (CG.online) { requestChange({ k: "tac", g: g, v: value }); closeSheet(); return toast(`${GROUP_META[g].title}: ${labelOf(inMatchOpts(g), value)}`); }
           applyOwnTactic(g, value);
           recompute(CG.minute);
