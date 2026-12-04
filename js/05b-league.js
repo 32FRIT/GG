@@ -265,8 +265,7 @@
     </div>
     ${side.form.length ? `<div class="lg-form">${side.form.map(r => `<i class="${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</i>`).join("")}</div>` : ""}
   </section>
-  <button class="btn w" id="lg-play" type="button">العب</button>
-  <button class="btn g" id="lg-friend" type="button">ودية مع صاحبك</button>`;
+  <button class="btn w" id="lg-play" type="button">العب</button>`;
     app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
@@ -278,11 +277,6 @@
     app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
     const play = document.getElementById("lg-play");
     if (play) play.onclick = playOffline;
-    const friend = document.getElementById("lg-friend");
-    if (friend) friend.onclick = () => {
-      if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
-      screenRoom("club");
-    };
   }
 
   /* مستوى الكمبيوتر بتاع الديفيجن بيتحط في ليستة مستويات المدرب نفسه، وبعدها بنادي
@@ -338,10 +332,17 @@
 
   /* الخروج من الماتش: المدرب بيسأل "تترك المباراة؟" — لو قال أيوه بنحسبها خسارة على طول */
   function guardExit() {
-    if (window.__lgConfirmGuard) return;
-    window.__lgConfirmGuard = true;
+    if (!window.__lgClickGuard) {
+      window.__lgClickGuard = true;
+      document.addEventListener("click", function (e) {
+        const t = e.target && e.target.closest ? e.target.closest("#ggm-exit, #ggm-pause-exit") : null;
+        if (!t) return;
+        if (MATCH && MATCH.mode === "on" && !MATCH.done) LEAVING = true;
+      }, true);
+    }
+    if (window.confirm && window.confirm.__lgGuard) return;
     const real = window.confirm;
-    window.confirm = function (q) {
+    const wrapped = function (q) {
       if (MATCH && !MATCH.done && MATCH.mode === "off" && typeof q === "string" && /ترك المباراة/.test(q)) {
         const ok = real.call(window, "لو سبت المباراة هتتحسب خسارة. تكمل الانسحاب؟");
         if (ok) { MATCH.done = true; forfeit({ oppRating: MATCH.oppRating }); toast("المباراة اتحسبت خسارة"); }
@@ -349,12 +350,8 @@
       }
       return real.apply(window, arguments);
     };
-    /* لو أنا اللي دوست خروج في ماتش أونلاين: مانحسبش لنفسي فوز انسحاب */
-    document.addEventListener("click", function (e) {
-      const t = e.target && e.target.closest ? e.target.closest("#ggm-exit, #ggm-pause-exit") : null;
-      if (!t) return;
-      if (MATCH && MATCH.mode === "on" && !MATCH.done) LEAVING = true;
-    }, true);
+    wrapped.__lgGuard = true;
+    window.confirm = wrapped;
   }
 
   /* جاهز أوتوماتيك في ماتش الليج الأونلاين (شاشة التشكيلة بتظهر لثانية وبعدها بنكمّل) */
