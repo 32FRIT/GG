@@ -79,13 +79,12 @@
 .ggm-lineup .pitch-player{position:relative}
 .ggm-lu-actions{display:flex;gap:8px}
 .ggm-lu-actions .btn{flex:1;min-width:0}
-.ggm-lu-hint{font-size:11.5px;font-weight:800;color:var(--mu);text-align:center}
 .lu-card{border:0;background:none;padding:0;border-radius:14px}
 .ggm-sheet [data-ggm-slot]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.ggm-lu-bench{flex:0 0 auto;min-height:calc(var(--luw,58px) * 1.345 + 24px);touch-action:pan-x;display:flex;gap:8px;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:none;--card-w:var(--luw,58px)}
+.ggm-lu-bench{flex:0 0 auto;--luwb:58px;min-height:calc(var(--luwb) * 1.345 + 24px);touch-action:pan-x;display:flex;gap:8px;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:none;--card-w:var(--luwb)}
 .ggm-lu-bench::-webkit-scrollbar{display:none}
-.ggm-bn{flex:0 0 var(--luw,58px);width:var(--luw,58px);display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;border-radius:10px;position:relative}
-.ggm-lu-bench .ggm-bn .fc{width:var(--luw,58px);height:calc(var(--luw,58px) * 1.345);min-height:0;flex:0 0 auto;margin:0;position:relative;overflow:visible}
+.ggm-bn{flex:0 0 var(--luwb,58px);width:var(--luwb,58px);display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;border-radius:10px;position:relative}
+.ggm-lu-bench .ggm-bn .fc{width:var(--luwb,58px);height:calc(var(--luwb,58px) * 1.345);min-height:0;flex:0 0 auto;margin:0;position:relative;overflow:visible}
 .ggm-lu-bench .ggm-bn{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible}
 .ggm-bn small{font-size:8.5px;font-weight:900;color:var(--mu);white-space:nowrap}
 .ggm-bn.used{opacity:.35;filter:grayscale(1)}
@@ -191,7 +190,8 @@
 .ggm-sheet-in.t2 .ggm-st-row{padding:1px 4px}.ggm-sheet-in.t2 .ggm-st-row span{font-size:11px}.ggm-sheet-in.t2 .ggm-st-row b{font-size:12px}.ggm-sheet-in.t2 .ggm-st-head{padding:4px 8px}.ggm-sheet-in.t2 .ggm-crest{width:26px;height:26px;font-size:12px}.ggm-sheet-in.t2 .ggm-st-score b{font-size:20px}.ggm-sheet-in.t2{gap:4px;padding-top:8px}
 .ggm-sheet-in.t3 .ggm-st-row{padding:0 4px}.ggm-sheet-in.t3 .ggm-st-row span,.ggm-sheet-in.t3 .ggm-st-row b{font-size:10.5px}.ggm-sheet-in.t3 .ggm-st-team small{display:none}.ggm-sheet-in.t3 .btn{min-height:38px;padding-top:6px;padding-bottom:6px}
 .ggm-sheet-in.ggm-lu-sheet{max-height:calc(100dvh - 6px);max-height:calc(100vh - 6px);gap:6px;padding-top:10px}
-.ggm-sheet-in.ggm-lu-sheet .ggm-lu-hint{font-size:11px}
+/* على الشاشات الطويلة الشيت بيسيب فراغ فوق زي ما هو، والملعب بياخد المساحة الفاضية */
+@media (min-height: 700px) { .ggm-sheet-in.ggm-lu-sheet{max-height:calc(100dvh - 22px);max-height:calc(100vh - 22px)} }
 .ggm-sheet-in{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;gap:10px;max-height:88vh;overflow:auto}
 .ggm-sheet-title{font-size:14px;font-weight:900}
 .ggm-sheet-note{font-size:11.5px;font-weight:700;color:var(--mu);line-height:1.5}
@@ -1283,6 +1283,13 @@
     sheet.onclick = event => { if (event.target === sheet) close(); };
   }
 
+  /* شكل التشكيلة في شيت المدرب = نفس شكل التشكيلة الأساسية:
+     خانة الملعب تاخد data-role بتاعها، فقواعد الملعب في app.css تحرّكها بنفس النسب (CB أنزل من LB/RB، الجناح أنزل من المهاجم، CAM قدام) */
+  const luSheetHTML = () => {
+    const roles = (typeof formationRoleSlots === "function" && formationRoleSlots(CG.formation)) || [];
+    return luPitchHTML().replace(/data-lu-index="(\d+)"/g, (m, i) => (roles[+i] ? `data-lu-index="${i}" data-role="${roles[+i]}"` : m));
+  };
+
   function openLineup() {
     if (!CG.live) return;
     const wasPaused = CG.paused;
@@ -1301,7 +1308,7 @@
       <div class="match-lineup" data-view="mine">
         <div class="match-lineup-view" data-lineup="mine">
           <div class="match-formation-label">تشكيلتك · <b dir="ltr">${esc(CG.formation)}</b>${ovrBadge(teamOverall(CG.players, CG.formation))}</div>
-          <div class="pitch squad-pitch fut-pitch ggm-lineup" id="ggm-lu-pitch" style="--rows:${rows};--cols:${cols}">${luPitchHTML()}</div>
+          <div class="pitch squad-pitch fut-pitch ggm-lineup" id="ggm-lu-pitch" style="--rows:${rows};--cols:${cols}">${luSheetHTML()}</div>
         </div>
         <div class="match-lineup-view" data-lineup="opp" hidden>
           <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(oppFormation)}</b>${ovrBadge(teamOverall(oppTeam(), oppFormation))}</div>
@@ -1314,7 +1321,6 @@
       </div>
       <div class="ggm-sheet-note ggm-bench-note">الدكة · التبديلات <b dir="ltr" id="ggm-lu-subs">${CG.subsLeft}/${MAX_SUBS}</b></div>
       <div class="ggm-lu-bench" id="ggm-lu-bench">${luBenchHTML(-1)}</div>
-      <div class="ggm-lu-hint" id="ggm-lu-hint">اسحب اللاعب (اضغط شوية وبعدين اسحب) على لاعب تاني أو على الدكة عشان تبدّله</div>
             <button class="btn w" id="ggm-lu-close" type="button">العودة إلى المباراة</button>
     </div>`;
     document.body.appendChild(sheet);
@@ -1323,7 +1329,7 @@
     let bpick = -1;
     const paintLu = () => {
       const box = sheet.querySelector("#ggm-lu-pitch");
-      if (box) box.innerHTML = luPitchHTML();
+      if (box) box.innerHTML = luSheetHTML();
       const lineupEl = sheet.querySelector(".match-lineup");
       const oppView = !!lineupEl && lineupEl.dataset.view === "opp";
       const oppPanel = sheet.querySelector('[data-lineup="opp"]');
@@ -1336,18 +1342,10 @@
       if (bench) bench.innerHTML = oppView ? liveOppBenchHTML() : luBenchHTML(bpick);
       const noteEl = sheet.querySelector(".ggm-bench-note");
       if (noteEl) noteEl.innerHTML = oppView ? "دكة الخصم" : `الدكة · التبديلات <b dir="ltr" id="ggm-lu-subs">${CG.subsLeft}/${MAX_SUBS}</b>`;
-      const hintEl = sheet.querySelector("#ggm-lu-hint");
-      if (hintEl) hintEl.style.display = oppView ? "none" : "";
       const subs = sheet.querySelector("#ggm-lu-subs");
       if (subs) subs.textContent = `${CG.subsLeft}/${MAX_SUBS}`;
       wireCards();
       if (typeof fitSheet === "function") fitSheet();
-      const hint = sheet.querySelector("#ggm-lu-hint");
-      if (hint) {
-        const picked = CG.swapPick >= 0 ? CG.players[CG.swapPick] : null;
-        const bp = bpick >= 0 ? CG.benchSlots[bpick] : null;
-        hint.textContent = bp ? `دوس على اللاعب اللي هيطلع ويدخل ${bp.n} مكانه` : picked ? `دوس على اللاعب اللي هياخد مكان ${picked.n} (أو على بديل من الدكة)` : "اسحب اللاعب (اضغط شوية وبعدين اسحب) على لاعب تاني أو على الدكة عشان تبدّله";
-      }
     };
     const trySub = (bi, pi) => {
       const incoming = CG.benchSlots[bi], outgoing = CG.players[pi];
@@ -1436,9 +1434,18 @@
     const fitSheet = () => {
       const box = sheet.querySelector(".ggm-lu-sheet");
       if (!box || document.documentElement.classList.contains("gg-dragging")) return;
-      let w = 58;
-      box.style.setProperty("--luw", w + "px");
-      while (box.scrollHeight > box.clientHeight + 1 && w > 28) { w -= 2; box.style.setProperty("--luw", w + "px"); }
+      const pitch = box.querySelector("#ggm-lu-pitch");
+      const cols = Math.max(1, Number(pitch && pitch.style.getPropertyValue("--cols")) || 4);
+      const inner = (pitch ? pitch.clientWidth : box.clientWidth) - 10;
+      const cap = Math.max(30, Math.min(104, Math.floor(inner / cols) - 6));
+      let lo = 26, hi = cap, best = 26;
+      box.style.setProperty("--luw", hi + "px");
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        box.style.setProperty("--luw", mid + "px");
+        if (box.scrollHeight <= box.clientHeight) { best = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      box.style.setProperty("--luw", best + "px");
     };
     fitSheet();
     window.addEventListener("resize", fitSheet);
@@ -1519,6 +1526,8 @@
      3) ٤ تبديلات كحد أقصى، والتبديل محتاج بديل متاح ومكان يناسبه.
      4) اللي دخل وخرج بعد كده برضه بيتقفل، فمفيش رجوع لأي حد. */
   
+  /* مفتاح اللاعب (فريقي/الخصم + الاسم) — كان في نفس الملف قبل تقسيم المحرك */
+  const sk = (mine, name) => (mine ? "m:" : "o:") + name;
   const sentOff = name => CG.sentOff.indexOf(name) >= 0;
   /* اللي خرج من المباراة (طرد أو تبديل) بيتقفل نهائيًا: مفيش حدث بعد كده ولا رجوع */
   

@@ -1,11 +1,7 @@
 /* Offline shell for the GG static app. */
 /* SHELL_VERSION بيتحدّث لوحده من: node tools/build-manifest.mjs
    الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
-<<<<<<< HEAD
-const SHELL_VERSION = "a732478f";
-=======
-const SHELL_VERSION = "f001541d";
->>>>>>> bb7e3a639f691415b63f094e4c2a1fb882169ed8
+const SHELL_VERSION = "bfdd0cff";
 const CACHE = "gg-shell-" + SHELL_VERSION;
 const IMAGE_CACHE = "gg-images-v1";
 const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من assetManager وبعدين يتمسح */
@@ -28,25 +24,25 @@ const SHELL = [
   "./js/03-state.js",
   "./js/04-card-render.js",
   "./js/05a-home.js",
-  "./js/05b-club.js",
-  "./js/05b-club-store.js",
   "./js/05b-club-lineup.js",
-  "./js/05c-market.js",
-  "./js/05c-market-gifts.js",
-  "./js/05c-gift-hub.js",
-  "./js/05c-owner-gifts.js",
-  "./js/05f-pass.js",
-  "./js/05g-games.js",
+  "./js/05b-club-store.js",
+  "./js/05b-club.js",
   "./js/05b-league.js",
-  "./js/06c-engines.js",
-  "./js/05h-friends.js",
+  "./js/05c-gift-hub.js",
+  "./js/05c-market-gifts.js",
+  "./js/05c-market.js",
+  "./js/05c-owner-gifts.js",
   "./js/05d-packs.js",
   "./js/05e-events.js",
+  "./js/05f-pass.js",
+  "./js/05g-games.js",
+  "./js/05h-friends.js",
   "./js/06-game-flow.js",
   "./js/06a-choice-draft.js",
+  "./js/06b-coach.js",
+  "./js/06c-engines.js",
   "./js/07-game-end.js",
   "./js/08-simulation.js",
-  "./js/06b-coach.js",
   "./js/09-ai-opponent.js",
   "./js/10-network.js",
   "./js/11-navigation-boot.js",

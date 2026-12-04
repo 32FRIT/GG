@@ -101,36 +101,6 @@
       $("mOn").onclick = () => screenFormations(() => hostRoom("lobby", true));
     }
 
-    function screenClubModes() {
-      gameLive = false;
-      _origPush(screenClubModes);
-      app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">مباريات تشكيلتي</span><span class="cnt" dir="ltr">${guestProgress.club ? formationById(guestProgress.club.formation).id : "—"}</span></div>
-  <button class="btn g sm" id="bk">رجوع</button></div>
-  <button class="mode primary" id="clubCpu">
-    <div class="ic">🤖</div>
-    <div class="tx"><b>ضد الكمبيوتر</b></div>
-    <div class="arw">‹</div>
-  </button>
-  <button class="mode" id="clubFriend">
-    <div class="ic">👥</div>
-    <div class="tx"><b>العب مع صاحبك</b></div>
-    <div class="arw">‹</div>
-  </button>
-  <button class="mode" id="clubOnline">
-    <div class="ic">🌐</div>
-    <div class="tx"><b>العب أونلاين</b></div>
-    <div class="arw">‹</div>
-  </button>`;
-      $("bk").onclick = screenModes;
-      $("clubCpu").onclick = screenClubDifficulties;
-      $("clubFriend").onclick = () => screenRoom("club");
-      $("clubOnline").onclick = () => {
-        if (!getClubMatchSetup()) return;
-        hostRoom("club-lobby", true, "club");
-      };
-    }
-
     function screenClubDifficulties() {
       _origPush(screenClubDifficulties);
       app.innerHTML = `
@@ -141,7 +111,7 @@
       <b>${level.name}</b><small>تقييم لاعبين ${level.min}–${level.max}</small>
     </button>`).join("")}
   </div>`;
-      $("bk").onclick = screenClubModes;
+      $("bk").onclick = screenModes;
       app.querySelectorAll("[data-club-level]").forEach(button => {
         button.onclick = () => startClubMatch("ai", button.dataset.clubLevel);
       });
@@ -204,7 +174,7 @@
         return screenClubDifficulties();
       }
       if (online && (!conn || !conn.open)) {
-        return netFail("الاتصال بالخصم غير جاهز", screenClubModes);
+        return netFail("الاتصال بالخصم غير جاهز", screenModes);
       }
 
       cancelGameTimers();

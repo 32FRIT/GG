@@ -94,9 +94,7 @@
       if (conn !== connection) return;
       const inGame = !!S;
       const coachRoom = activeRoomType === "coach";
-      const returnScreen = activeRoomType === "club" || (S && S.entry === "club")
-        ? screenClubModes
-        : screenModes;
+      const returnScreen = screenModes;
       gameLive = false;
       cancelGameTimers();
       S = null;
@@ -161,7 +159,7 @@
       if (!button) return;
       button.onclick = () => {
         if (!confirm("متأكد إنك عايز تنسحب من المباراة؟")) return;
-        const returnScreen = S && S.entry === "club" ? screenClubModes : screenModes;
+        const returnScreen = screenModes;
         quitActiveGame();
         returnScreen();
       };

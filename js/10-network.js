@@ -29,7 +29,6 @@
       return `${gameType === "club" ? "ggc-" : gameType === "coach" ? "ggk-" : "ggf-"}${code}`;
     }
     function roomReturnScreen(gameType) {
-      if (gameType === "club") return screenClubModes;
       if (gameType === "coach" && window.ggCoach && window.ggCoach.home) return window.ggCoach.home;
       return screenModes;
     }

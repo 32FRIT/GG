@@ -3,7 +3,7 @@
       cancelGameTimers();
       gameLive = true;
       if (S) S.phase = "match";
-      const returnToModeMenu = S.entry === "club" ? screenClubModes : screenModes;
+      const returnToModeMenu = screenModes;
       const lineupTeam = S.draftMode === "choice" && S.starters ? S.starters : S.team;
       const lineupBaseAvg = lineupBaseRating(lineupTeam, S.formation);
       const baseAvg = lineupBaseAvg === null
@@ -63,12 +63,12 @@
       overlay.querySelectorAll("[data-rematch]").forEach(button => button.onclick = () => {
         const action = button.dataset.rematch; overlay.remove();
         if (online) {
-          if (!conn || !conn.open) return netFail("اتصال المباراة انقطع، ارجعوا للغرفة وحاولوا تاني", isClub ? screenClubModes : screenModes);
+          if (!conn || !conn.open) return netFail("اتصال المباراة انقطع، ارجعوا للغرفة وحاولوا تاني", screenModes);
           // Do not clear rematchRemote here: the other player may have chosen
           // first while this device was still showing the result screen.
           rematchPending = action; rematchLaunching = false;
           try { conn.send({ t: "rematch-choice", action }) }
-          catch (e) { return netFail("الاتصال بالخصم غير جاهز", isClub ? screenClubModes : screenModes) }
+          catch (e) { return netFail("الاتصال بالخصم غير جاهز", screenModes) }
           toast("مستني اختيار صاحبك"); checkRematchAgreement();
         } else if (action === "same") launchSameLineupRematch();
         else if (isClub) { rematchContext = { online: false, difficulty: S.difficulty }; screenMyTeam() }
@@ -80,7 +80,7 @@
       if (!S) return;
       const previous = S, club = previous.entry === "club";
       if (previous.mode === "online" && (!conn || !conn.open)) {
-        return netFail("اتصال المباراة انقطع، مش هنبدأ مباراة منفصلة", club ? screenClubModes : screenModes);
+        return netFail("اتصال المباراة انقطع، مش هنبدأ مباراة منفصلة", screenModes);
       }
       if (club) return startClubMatch(previous.mode === "online" ? "online" : "ai", previous.difficulty);
       cancelGameTimers(); resetOpponent();
@@ -101,7 +101,7 @@
       if (S && S.mode === "online" && (!conn || !conn.open)) {
         rematchPending = rematchRemote = null;
         rematchLaunching = false;
-        return netFail("اتصال المباراة انقطع، ارجعوا للغرفة وحاولوا تاني", S.entry === "club" ? screenClubModes : screenModes);
+        return netFail("اتصال المباراة انقطع، ارجعوا للغرفة وحاولوا تاني", screenModes);
       }
       rematchLaunching = true;
       const action = rematchPending;
