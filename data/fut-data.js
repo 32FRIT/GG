@@ -3,21 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Rio Ferdinand",
-      "p": "D",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 7289,
-      "id": 7289,
-      "role": "CB"
-    },
-    {
       "n": "Ronald Koeman",
       "p": "D",
       "nat": "Netherlands",

@@ -1936,5 +1936,21 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-vini-jr-dof6xj.webp",
     "isCustom": true
+  },
+  {
+    "n": "Rio Ferdinand",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "L",
+    "r": 90,
+    "price": 3100000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rio-ferdinand-1dzhbzc.webp",
+    "isCustom": true
   }
 ];

@@ -3400,3 +3400,11 @@ body.gg-bar-on .squad-screen { height: max(calc(100vh - 18px - var(--gg-bar-h) -
 .squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(5)) .squad-slot { position: relative }
 .squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(5)) .squad-slot > .match-role-tag { position: absolute; left: 50%; bottom: -7px; margin: 0; translate: -50% 0; z-index: 6 }
 .squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(5)):not(:has(> .pitch-row:nth-last-child(6))) { --card-w: min(22cqw, calc(88cqw / var(--cols)), calc(var(--row-h) * .74)) !important }
+
+/* drag in progress (html.gg-dragging, set by the drag engine): bench sheet is docked at the bottom of the pitch,
+   so rows get the height that is left. Cards size from that real row height (this beats the 5/6-line sizing above),
+   the bottom buttons and the coach card are hidden so nothing covers a drop target. */
+html.gg-dragging .squad-screen .squad-pitch.fut-pitch { padding-bottom: 8px !important; --row-h: calc((100cqh - 134px) / var(--rows)) !important; --card-w: min(21cqw, calc(88cqw / var(--cols)), calc((var(--row-h) - 12px) * .7407)) !important }
+html.gg-dragging .squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(5)) { --card-w: min(21cqw, calc(88cqw / var(--cols)), calc(var(--row-h) * .74)) !important }
+html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-screen .squad-coach-card { visibility: hidden !important }
+
