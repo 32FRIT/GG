@@ -2,7 +2,9 @@
     /* الثوابت NET_HEARTBEAT_INTERVAL_MS / NET_SILENCE_TIMEOUT_MS / NET_RESEND_INTERVAL_MS
        معرّفة في 03-state.js (بيستخدمها الاتنين). */
     const NET_FAIL_DELAY_MS = 600;            // مهلة قبل الرجوع للشاشة بعد فشل الاتصال
+    let netSetupGeneration = 0;
     function killNet() {
+      netSetupGeneration++;
       stopNetMonitor();
       stopTeamResultRetry();
       localTeamResult = null;
@@ -16,15 +18,35 @@
       toast(msg || "مشكلة في الاتصال");
       setTimeout(returnScreen, NET_FAIL_DELAY_MS);
     }
-    /* سيرفرات TURN إضافية (للشبكات اللي مش بتتوصل ببعض مباشرة). فاضية دلوقتي.
-       مثال: [{ urls: "turn:host:3478", username: "...", credential: "..." }] */
-    const NET_EXTRA_ICE_SERVERS = [];
+    const NET_TURN_CREDENTIALS_URL = "https://gg-turn-credentials.gg-32frit.workers.dev/";
     const NET_JOIN_TIMEOUT_MS = 20000;        // أقصى وقت لفتح الاتصال بعد دخول الغرفة
     const NET_JOIN_RETRY_MS = 2000;           // مهلة بين محاولات الدخول لو الغرفة لسه بتتجهز
     const NET_JOIN_TRIES = 6;
-    function peerOptions() {
-      if (!NET_EXTRA_ICE_SERVERS.length) return undefined;
-      return { config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:global.stun.twilio.com:3478" }].concat(NET_EXTRA_ICE_SERVERS) } };
+    async function peerOptions() {
+      const iceServers = [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:global.stun.twilio.com:3478" }
+      ];
+      /* بيانات TURN مؤقتة، ولا تُطلب إلا للاعب المسجل دخوله. */
+      try {
+        const session = window.ggCloud && typeof window.ggCloud.session === "function"
+          ? window.ggCloud.session() : null;
+        if (session && session.access_token) {
+          const response = await fetch(NET_TURN_CREDENTIALS_URL, {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + session.access_token, "Content-Type": "application/json" },
+            body: "{}",
+            cache: "no-store"
+          });
+          if (response.ok) {
+            const data = await response.json();
+            if (data && Array.isArray(data.iceServers) && data.iceServers.length) {
+              return { config: { iceServers: iceServers.concat(data.iceServers) } };
+            }
+          }
+        }
+      } catch (_) { /* لو تعذر جلب TURN، نكمل عبر STUN */ }
+      return { config: { iceServers } };
     }
     function joinErrorText(e) {
       const type = e && e.type;
@@ -55,20 +77,24 @@
       if (typeof Peer === "undefined") return netFail("مكتبة الاتصال لسه بتحمّل، جرّب تاني", returnScreen);
       killNet();
       activeRoomType = gameType;
-      try { peer = new Peer(roomPeerId(code, gameType), peerOptions()) } catch (e) { return netFail(undefined, returnScreen) }
-      peer.on("open", () => {
-        if (typeof onReady === "function") { try { onReady() } catch (_) { } }
-        if (lobby) screenWait("بندور على لاعب", "هنتوصل بأول لاعب متاح...", undefined, returnScreen);
-        else screenWait("الغرفة جاهزة", "ابعت الكود لصاحبك", code, returnScreen);
-      });
-      peer.on("connection", c => {
-        if (conn) { try { c.close() } catch (_) { } return; }
-        conn = c; link(true, gameType);
-      });
-      peer.on("error", e => {
-        if (lobby && e && e.type === "unavailable-id") joinRoom(code, gameType);
-        else netFail("مش قادر أفتح الغرفة", returnScreen);
-      });
+      const setupGeneration = netSetupGeneration;
+      peerOptions().then(options => {
+        if (setupGeneration !== netSetupGeneration) return;
+        try { peer = new Peer(roomPeerId(code, gameType), options) } catch (e) { return netFail(undefined, returnScreen) }
+        peer.on("open", () => {
+          if (typeof onReady === "function") { try { onReady() } catch (_) { } }
+          if (lobby) screenWait("بندور على لاعب", "هنتوصل بأول لاعب متاح...", undefined, returnScreen);
+          else screenWait("الغرفة جاهزة", "ابعت الكود لصاحبك", code, returnScreen);
+        });
+        peer.on("connection", c => {
+          if (conn) { try { c.close() } catch (_) { } return; }
+          conn = c; link(true, gameType);
+        });
+        peer.on("error", e => {
+          if (lobby && e && e.type === "unavailable-id") joinRoom(code, gameType);
+          else netFail("مش قادر أفتح الغرفة", returnScreen);
+        });
+      }).catch(() => netFail("مش قادر أفتح الغرفة", returnScreen));
     }
     function joinRoom(code, gameType = "draft") {
       resetOpponent();
@@ -78,33 +104,37 @@
       killNet();
       activeRoomType = gameType;
       screenWait("بندخل الغرفة", "بنوصل بصاحبك...", undefined, returnScreen);
-      try { peer = new Peer(undefined, peerOptions()) } catch (e) { return netFail(undefined, returnScreen) }
-      const myPeer = peer;
-      let tries = 0;
-      const attempt = () => {
-        if (peer !== myPeer) return;
-        tries++;
-        try { conn && conn.close() } catch (_) { }
-        conn = myPeer.connect(roomPeerId(code, gameType), { reliable: true });
-        link(false, gameType);
-      };
-      myPeer.on("open", () => {
-        attempt();
-        /* لو الاتصال ماتفتحش في الوقت ده، نقول للاعب بدل ما يفضل مستني */
-        setTimeout(() => {
-          if (peer === myPeer && !(conn && conn.open)) netFail("الاتصال بصاحبك ماتمش، جرّب تاني أو غيّر الشبكة", returnScreen);
-        }, NET_JOIN_TIMEOUT_MS);
-      });
-      myPeer.on("error", e => {
-        if (peer !== myPeer) return;
-        /* الغرفة لسه بتتجهز عند صاحبك: نحاول تاني بدل ما نطرده */
-        if (e && e.type === "peer-unavailable" && tries < NET_JOIN_TRIES && !(conn && conn.open)) {
-          screenWait("بندخل الغرفة", "صاحبك بيجهز الغرفة...", undefined, returnScreen);
-          setTimeout(attempt, NET_JOIN_RETRY_MS);
-          return;
-        }
-        netFail(joinErrorText(e), returnScreen);
-      });
+      const setupGeneration = netSetupGeneration;
+      peerOptions().then(options => {
+        if (setupGeneration !== netSetupGeneration) return;
+        try { peer = new Peer(undefined, options) } catch (e) { return netFail(undefined, returnScreen) }
+        const myPeer = peer;
+        let tries = 0;
+        const attempt = () => {
+          if (peer !== myPeer) return;
+          tries++;
+          try { conn && conn.close() } catch (_) { }
+          conn = myPeer.connect(roomPeerId(code, gameType), { reliable: true });
+          link(false, gameType);
+        };
+        myPeer.on("open", () => {
+          attempt();
+          /* لو الاتصال ماتفتحش في الوقت ده، نقول للاعب بدل ما يفضل مستني */
+          setTimeout(() => {
+            if (peer === myPeer && !(conn && conn.open)) netFail("الاتصال بصاحبك ماتمش، جرّب تاني أو غيّر الشبكة", returnScreen);
+          }, NET_JOIN_TIMEOUT_MS);
+        });
+        myPeer.on("error", e => {
+          if (peer !== myPeer) return;
+          /* الغرفة لسه بتتجهز عند صاحبك: نحاول تاني بدل ما نطرده */
+          if (e && e.type === "peer-unavailable" && tries < NET_JOIN_TRIES && !(conn && conn.open)) {
+            screenWait("بندخل الغرفة", "صاحبك بيجهز الغرفة...", undefined, returnScreen);
+            setTimeout(attempt, NET_JOIN_RETRY_MS);
+            return;
+          }
+          netFail(joinErrorText(e), returnScreen);
+        });
+      }).catch(() => netFail(undefined, returnScreen));
     }
     function validNetworkPlayer(player) {
       if (!player || typeof player !== "object" || typeof player.n !== "string" || !player.n) return false;
