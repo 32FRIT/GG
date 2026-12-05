@@ -112,7 +112,7 @@
       return `<span class="match-role-tag${warn ? " warn" : ""}${alt ? " alt" : ""}" dir="ltr" aria-label="${text}${warn ? " · مركز غير مناسب" : alt ? " · مركز بديل" : ""}"><i>${text}</i><b aria-hidden="true">${warn ? "!" : "◆"}</b></span>`;
     }
 
-    function matchFormationRows(team, formationId, ratings, mvpName, reverseRows, keepOrder, isMine) {
+    function matchFormationRows(team, formationId, ratings, mvpName, reverseRows, keepOrder, isMine, subs) {
       const formation = formationById(formationId);
       if (!keepOrder) team = alignTeamToFormation(team, formation.id);
       const slots = formationSlots(formation.id);
@@ -137,7 +137,10 @@
           const roleState = role ? slotRoleState(player, role) : "";
           const effective = role ? slotEffectiveRating(player, role, slots[index]) : null;
           const showEffective = effective !== null && effective !== player.r;
-          return `<div class="pitch-player has-player-card" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card", "", role)}${typeof window.matchCardsBadgeHTML === "function" ? window.matchCardsBadgeHTML(player.n, isMine !== false) : ""}</div>${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييمه في المركز ده ${effective} بدل ${player.r}">${effective}</span>` : ""}</div>`;
+          /* علامة التبديل: اللاعب الأساسي بيفضل في خانته، وجنبه مين دخل بدله وفي أي دقيقة */
+          const sub = subs && subs[player.n];
+          const subTag = sub ? `<span class="ggm-sub-tag" dir="rtl" title="خرج في الدقيقة ${sub.m}${sub.on ? " · دخل " + esc(sub.on) : ""}"><i dir="ltr">↓${sub.m}'</i>${sub.on ? `<u>${esc(sub.on)}</u>` : ""}</span>` : "";
+          return `<div class="pitch-player has-player-card${sub ? " has-sub" : ""}" data-role="${role || ""}"><div class="match-player-art"><span class="match-rating-badge ${tone} ${isMvp ? "mvp" : ""}" aria-label="تقييم المباراة ${rating.toFixed(1)}">${rating.toFixed(1)}${isMvp ? `<span class="star">★</span>` : ""}</span>${cardHTML(player, "formation-player-card", "", role)}${typeof window.matchCardsBadgeHTML === "function" ? window.matchCardsBadgeHTML(player.n, isMine !== false) : ""}</div>${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}${subTag}${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييمه في المركز ده ${effective} بدل ${player.r}">${effective}</span>` : ""}</div>`;
         }).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
       }).join("");

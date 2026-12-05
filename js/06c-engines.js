@@ -1621,12 +1621,12 @@ function ratingsObject(rows) {
     return map;
   }
 
-function lineupPitchHTML(team, formation, ratings, mvpName, isMine) {
+function lineupPitchHTML(team, formation, ratings, mvpName, isMine, subs) {
     const shape = (typeof formationById === "function" ? formationById(formation) : null) || { id: formation || "4-3-3", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] };
     const rows = Math.max(1, shape.lines.length);
     const cols = Math.max.apply(null, shape.lines.map(line => line[1]));
     if (typeof matchFormationRows === "function" && team && team.length) {
-      return `<div class="match-pitch single fut-pitch" style="--match-pitch-max:${rows * 150}px;--match-row-count:${rows};--cols:${cols}">${matchFormationRows(team, shape.id, ratings || {}, mvpName || null, false, true, isMine !== false)}</div>`;
+      return `<div class="match-pitch single fut-pitch" style="--match-pitch-max:${rows * 150}px;--match-row-count:${rows};--cols:${cols}">${matchFormationRows(team, shape.id, ratings || {}, mvpName || null, false, true, isMine !== false, subs || null)}</div>`;
     }
     return `<div class="pitch squad-pitch fut-pitch ggm-lineup" style="--rows:${rows};--cols:${cols}">${lineupRowsHTML()}</div>`;
   }
@@ -1640,11 +1640,11 @@ function lineupTabsHTML(mine, opp) {
     return `<div class="match-lineup" data-view="mine">
       <div class="match-lineup-view" data-lineup="mine">
         <div class="match-formation-label">${mine.label} · <b dir="ltr">${esc(mine.formation)}</b>${ovrBadge(mine.ovr)}</div>
-        ${lineupPitchHTML(mine.team, mine.formation, mine.ratings, mine.mvp, true)}
+        ${lineupPitchHTML(mine.team, mine.formation, mine.ratings, mine.mvp, true, mine.subs)}
       </div>
       <div class="match-lineup-view" data-lineup="opp" hidden>
         <div class="match-formation-label">${opp.label} · <b dir="ltr">${esc(opp.formation)}</b>${ovrBadge(opp.ovr)}</div>
-        ${lineupPitchHTML(opp.team, opp.formation, opp.ratings, opp.mvp, false)}
+        ${lineupPitchHTML(opp.team, opp.formation, opp.ratings, opp.mvp, false, opp.subs)}
       </div>
       <div class="match-pitch-tools" dir="ltr">
         <button type="button" class="match-view-btn active" data-match-view="mine" aria-pressed="true" aria-label="تشكيلتي" title="تشكيلتي">${PITCH_ICON}</button>

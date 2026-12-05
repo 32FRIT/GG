@@ -63,6 +63,10 @@
 .ggm-clock{font-size:13px;font-weight:900;color:var(--ac);min-width:44px;text-align:center}
 .ggm-feed{display:flex;flex-direction:column;gap:6px;max-height:56vh;overflow:auto;scrollbar-width:none;-ms-overflow-style:none}
 .ggm-feed::-webkit-scrollbar{width:0;height:0}
+/* علامة التبديل تحت كارت اللاعب الأساسي في شيت نهاية المباراة */
+.ggm-sub-tag{display:inline-flex;align-items:center;gap:3px;max-width:100%;margin-top:2px;padding:1px 4px;border:1px solid rgba(46,224,138,.5);border-radius:5px;background:rgba(6,18,12,.92);line-height:1.15;white-space:nowrap;overflow:hidden}
+.ggm-sub-tag i{font-style:normal;font-size:7.5px;font-weight:900;color:#2ee08a}
+.ggm-sub-tag u{text-decoration:none;font-size:6.5px;font-weight:700;color:#d6ece0;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ggm-ev .ac{width:9px;height:9px;border-radius:50%;display:inline-block;background:#2ee08a}
 .ggm-ev .ac.keypass{background:#f6c453}
 .ggm-ev .ac.save{background:#5aa9ff}
@@ -1881,6 +1885,22 @@
     /* نجم واحد بس في المباراة كلها: على صاحب أفضل تقييم، وفي فريقه هو بس.
        لو الفريقين نفس اللاعبين (زي تابين لنفس الكلوب) النجم مايتكررش عند الاتنين. */
     CG.finalMvpSide = mvp ? mvp.side : null;
+    /* ملعب نهاية المباراة: الأساسيين في خاناتهم، وجنب كل واحد خرج علامة التبديل (مين دخل وفي أي دقيقة).
+       تقييم كل لاعب بيتحسب من أفعاله هو، فالأساسي اللي خرج بياخد تقييمه هو والبديل تقييمه هو. */
+    const startMine = (CG.startPlayers && CG.startPlayers.length ? CG.startPlayers : CG.players).slice();
+    const startOpp = (CG.startOppPlayers && CG.startOppPlayers.length ? CG.startOppPlayers : oppTeam()).slice();
+    const nowMineNames = (CG.names || []).slice();
+    const nowOppNames = ((CG.opp && CG.opp.names) || []).slice();
+    const tableAllMine = liveTable(nowMineNames.concat((CG.startNames || []).filter(name => name && nowMineNames.indexOf(name) < 0)), true);
+    const tableAllOpp = liveTable(nowOppNames.concat((CG.startOppNames || []).filter(name => name && nowOppNames.indexOf(name) < 0)), false);
+    const subTagsOf = side => {
+      const map = {};
+      (CG.feed || []).forEach(event => {
+        if (event.type !== "sub" || !!event.mine !== side || !event.who) return;
+        map[event.who] = { m: event.m, on: event.for || "" };
+      });
+      return map;
+    };
     const result = CG.scoreMe > CG.scoreOpp ? "فوز" : CG.scoreMe === CG.scoreOpp ? "تعادل" : "خسارة";
     const scorers = CG.feed.filter(event => event.type === "goal" && event.mine).map(event => event.who);
     const goalsMine = CG.feed.filter(event => event.type === "goal" && event.mine).sort((a, b) => a.m - b.m);
@@ -1915,8 +1935,8 @@
     </div>
     <div class="ggm-lineup-head"><span>تقييمات اللاعبين</span></div>
     ${lineupTabsHTML(
-      { label: "تشكيلتك", formation: CG.formation, team: CG.players, ratings: ratingsObject(table.mine), mvp: CG.finalMvpSide === "mine" ? CG.finalMvp : null, ovr: teamOverall(CG.players, CG.formation) },
-      { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: oppTeam(), ratings: ratingsObject(table.opp), mvp: CG.finalMvpSide === "opp" ? CG.finalMvp : null, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3") }
+      { label: "تشكيلتك", formation: CG.formation, team: startMine, ratings: ratingsObject(tableAllMine), mvp: CG.finalMvpSide === "mine" ? CG.finalMvp : null, ovr: teamOverall(CG.players, CG.formation), subs: subTagsOf(true) },
+      { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: startOpp, ratings: ratingsObject(tableAllOpp), mvp: CG.finalMvpSide === "opp" ? CG.finalMvp : null, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3"), subs: subTagsOf(false) }
     )}
     <div class="ggm-result-actions">
       <button class="btn w" id="ggm-again" type="button">مباراة أخرى</button>
@@ -2107,6 +2127,11 @@
     const identity = typeof loadTeamIdentity === "function" ? loadTeamIdentity() : null;
     CG.myName = identity && identity.name ? identity.name : "فريقي";
     CG.myIdentity = identity || null;
+    /* الـ11 اللي بدأوا المباراة (طلب تارق): شيت نهاية المباراة بيعرضهم هم مش اللي دخلوا بدلهم */
+    CG.startPlayers = CG.players.slice();
+    CG.startNames = CG.names.slice();
+    CG.startOppPlayers = oppPlayers().slice();
+    CG.startOppNames = ((CG.opp && CG.opp.names) || []).slice();
     recompute(0);
     CG.live = true;
     gameLive = true;
