@@ -96,9 +96,13 @@
         if (document.getElementById("gg-update-bar")) return;
         var bar = document.createElement("div");
         bar.id = "gg-update-bar";
-        bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:99999;background:#0f3a26;color:#fff;border:1px solid #2fbf71;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:600 14px Cairo,sans-serif;direction:rtl";
-        bar.innerHTML = '<span>في تحديث جديد للعبة</span><button type="button" style="background:#2fbf71;color:#04130b;border:0;border-radius:10px;padding:8px 14px;font:700 14px Cairo,sans-serif">حدّث</button>';
+        bar.setAttribute("role", "dialog");
+        bar.setAttribute("aria-modal", "true");
+        bar.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:22px;font:600 14px Cairo,sans-serif;direction:rtl";
+        bar.innerHTML = '<div style="width:min(100%,360px);padding:22px 18px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#173b2a,#08170f);border:1px solid rgba(126,240,184,.35);box-shadow:0 22px 70px rgba(0,0,0,.55);color:#effff5"><div style="width:54px;height:54px;margin:0 auto 12px;border-radius:17px;display:grid;place-items:center;background:rgba(46,224,138,.14);font-size:28px">⚽</div><b style="display:block;font-size:19px;margin-bottom:6px">تحديث جديد للعبة</b><p style="margin:0 0 18px;color:#a9c8b7">فيه نسخة أحدث جاهزة — حدّث عشان تلعب بآخر المميزات</p><button type="button" style="width:100%;background:linear-gradient(135deg,#45e99b,#18a96b);color:#04130b;border:0;border-radius:14px;padding:12px 14px;font:900 15px Cairo,sans-serif">حدّث الآن</button><button type="button" data-close style="width:100%;margin-top:8px;background:transparent;color:#a9c8b7;border:0;padding:8px;font:700 13px Cairo,sans-serif">لاحقًا</button></div>';
         bar.querySelector("button").onclick = function () { location.reload(); };
+        bar.querySelector("[data-close]").onclick = function () { bar.remove(); };
+        bar.addEventListener("click", function (event) { if (event.target === bar) bar.remove(); });
         document.body.appendChild(bar);
       });
     });
