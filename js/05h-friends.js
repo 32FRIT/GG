@@ -740,6 +740,23 @@
     for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
     return out;
   }
+  function pushKeyMatches(sub) {
+    try {
+      var current = sub && sub.options && sub.options.applicationServerKey;
+      if (!current || !push.key) return false;
+      var a = new Uint8Array(current), b = keyBytes(push.key);
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function discardPushSubscription(sub) {
+    if (!sub) return Promise.resolve(null);
+    var endpoint = sub.endpoint;
+    return Promise.resolve(sub.unsubscribe()).catch(function () { return false; }).then(function () {
+      return api("/rest/v1/rpc/gg_push_remove", { method: "POST", body: { p_endpoint: endpoint } }).catch(function () { });
+    }).then(function () { return null; });
+  }
   function pushSave(sub) {
     var j = sub.toJSON ? sub.toJSON() : {};
     var k = j.keys || {};
@@ -758,6 +775,10 @@
         return navigator.serviceWorker.ready
           .then(function (reg) { return reg.pushManager.getSubscription(); })
           .then(function (sub) {
+            if (sub && !pushKeyMatches(sub)) return discardPushSubscription(sub);
+            return sub;
+          })
+          .then(function (sub) {
             push.st = sub && Notification.permission === "granted" ? "on" : "off";
             if (sub && push.st === "on") pushSave(sub).catch(function () { });   /* تجديد صامت */
           });
@@ -774,6 +795,9 @@
       return navigator.serviceWorker.ready;
     }).then(function (reg) {
       return reg.pushManager.getSubscription().then(function (s) {
+        if (s && !pushKeyMatches(s)) return discardPushSubscription(s);
+        return s;
+      }).then(function (s) {
         return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(push.key) });
       });
     }).then(function (sub) { return pushSave(sub); })
