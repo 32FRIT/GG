@@ -16,6 +16,22 @@
       toast(msg || "مشكلة في الاتصال");
       setTimeout(returnScreen, NET_FAIL_DELAY_MS);
     }
+    /* سيرفرات TURN إضافية (للشبكات اللي مش بتتوصل ببعض مباشرة). فاضية دلوقتي.
+       مثال: [{ urls: "turn:host:3478", username: "...", credential: "..." }] */
+    const NET_EXTRA_ICE_SERVERS = [];
+    const NET_JOIN_TIMEOUT_MS = 20000;        // أقصى وقت لفتح الاتصال بعد دخول الغرفة
+    const NET_JOIN_RETRY_MS = 2000;           // مهلة بين محاولات الدخول لو الغرفة لسه بتتجهز
+    const NET_JOIN_TRIES = 6;
+    function peerOptions() {
+      if (!NET_EXTRA_ICE_SERVERS.length) return undefined;
+      return { config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:global.stun.twilio.com:3478" }].concat(NET_EXTRA_ICE_SERVERS) } };
+    }
+    function joinErrorText(e) {
+      const type = e && e.type;
+      if (type === "peer-unavailable") return "مفيش غرفة بالكود ده";
+      if (type === "network" || type === "server-error" || type === "socket-error" || type === "socket-closed") return "مفيش اتصال بالسيرفر، اتأكد من النت وجرّب تاني";
+      return "مش قادر أدخل الغرفة، جرّب تاني";
+    }
     const ROOM_CODE_LENGTH = 6;
     /* No 0/O/1/I/L so a code read aloud or typed by hand stays unambiguous. */
     const ROOM_CODE_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
@@ -32,15 +48,16 @@
       if (gameType === "coach" && window.ggCoach && window.ggCoach.home) return window.ggCoach.home;
       return screenModes;
     }
-    function hostRoom(code, lobby, gameType = "draft") {
+    function hostRoom(code, lobby, gameType = "draft", onReady) {
       resetOpponent();
       const returnScreen = roomReturnScreen(gameType);
       if ((gameType === "club" || gameType === "coach") && !getClubMatchSetup()) return;
       if (typeof Peer === "undefined") return netFail("مكتبة الاتصال لسه بتحمّل، جرّب تاني", returnScreen);
       killNet();
       activeRoomType = gameType;
-      try { peer = new Peer(roomPeerId(code, gameType)) } catch (e) { return netFail(undefined, returnScreen) }
+      try { peer = new Peer(roomPeerId(code, gameType), peerOptions()) } catch (e) { return netFail(undefined, returnScreen) }
       peer.on("open", () => {
+        if (typeof onReady === "function") { try { onReady() } catch (_) { } }
         if (lobby) screenWait("بندور على لاعب", "هنتوصل بأول لاعب متاح...", undefined, returnScreen);
         else screenWait("الغرفة جاهزة", "ابعت الكود لصاحبك", code, returnScreen);
       });
@@ -61,12 +78,33 @@
       killNet();
       activeRoomType = gameType;
       screenWait("بندخل الغرفة", "بنوصل بصاحبك...", undefined, returnScreen);
-      try { peer = new Peer() } catch (e) { return netFail(undefined, returnScreen) }
-      peer.on("open", () => {
-        conn = peer.connect(roomPeerId(code, gameType), { reliable: true });
+      try { peer = new Peer(undefined, peerOptions()) } catch (e) { return netFail(undefined, returnScreen) }
+      const myPeer = peer;
+      let tries = 0;
+      const attempt = () => {
+        if (peer !== myPeer) return;
+        tries++;
+        try { conn && conn.close() } catch (_) { }
+        conn = myPeer.connect(roomPeerId(code, gameType), { reliable: true });
         link(false, gameType);
+      };
+      myPeer.on("open", () => {
+        attempt();
+        /* لو الاتصال ماتفتحش في الوقت ده، نقول للاعب بدل ما يفضل مستني */
+        setTimeout(() => {
+          if (peer === myPeer && !(conn && conn.open)) netFail("الاتصال بصاحبك ماتمش، جرّب تاني أو غيّر الشبكة", returnScreen);
+        }, NET_JOIN_TIMEOUT_MS);
       });
-      peer.on("error", () => netFail("مفيش غرفة بالكود ده", returnScreen));
+      myPeer.on("error", e => {
+        if (peer !== myPeer) return;
+        /* الغرفة لسه بتتجهز عند صاحبك: نحاول تاني بدل ما نطرده */
+        if (e && e.type === "peer-unavailable" && tries < NET_JOIN_TRIES && !(conn && conn.open)) {
+          screenWait("بندخل الغرفة", "صاحبك بيجهز الغرفة...", undefined, returnScreen);
+          setTimeout(attempt, NET_JOIN_RETRY_MS);
+          return;
+        }
+        netFail(joinErrorText(e), returnScreen);
+      });
     }
     function validNetworkPlayer(player) {
       if (!player || typeof player !== "object" || typeof player.n !== "string" || !player.n) return false;

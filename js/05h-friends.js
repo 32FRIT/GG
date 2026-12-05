@@ -477,20 +477,19 @@
         return;
       }
       overlay.remove();
-      /* بنقوله "قبلت" وبعدين بنفتح الغرفة إحنا، وهو بيدخل علينا */
-      sendInviteReply(fromId, data, "yes");
+      /* بنفتح الغرفة الأول، ولما تبقى جاهزة فعلاً بنقوله "قبلت" وهو بيدخل علينا */
       state.hostingInvite = data.code;
       setTimeout(function () { if (state.hostingInvite === data.code) state.hostingInvite = null; }, INVITE_MS);
       if (typeof hostRoom === "function") {
         toastSafe("بنجهز الغرفة، استنى صاحبك ثانية");
-        hostQuiet(data.code, data.game || "draft");
+        hostQuiet(data.code, data.game || "draft", function () { sendInviteReply(fromId, data, "yes"); });
       } else toastSafe("مش قادر أفتح الغرفة");
     };
   }
 
   /* بنفتح الغرفة إحنا (إحنا اللي قبلنا التحدي) من غير شاشة كود:
      شاشة الانتظار بتاعة hostRoom بتقول "ابعت الكود لصاحبك" ودي مش مكانها هنا. */
-  function hostQuiet(code, gameType) {
+  function hostQuiet(code, gameType, onReady) {
     var orig = window.screenWait;
     var done = false;
     function restore() { if (window.screenWait === wrapped) window.screenWait = orig; }
@@ -502,7 +501,7 @@
     }
     window.screenWait = wrapped;
     setTimeout(function () { if (!done) restore(); }, 12000);
-    hostRoom(code, false, gameType);
+    hostRoom(code, false, gameType, onReady);
   }
 
   function showDeclined(username) {

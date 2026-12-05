@@ -7,6 +7,18 @@
     const BUNDLED = !!(window.Capacitor || window.cordova) || !/^https?:$/.test(location.protocol);
     const ASSET_STATE_KEY = "gg_assets_v1";
     const ASSET_SIZE_LABEL = "حوالي 100 ميجا";
+    /* كل نصوص شاشة التحميل الإجباري هنا في مكان واحد عشان تتغير بسهولة. */
+    const ASSET_TEXT = {
+      title: "لحظات وهنبدأ",
+      sub: "مرة واحدة بس، ولازم تخلص قبل ما تدخل",
+      verify: "بنراجع صورك ونحدّث اللي اتغير بس",
+      download: "بنحمّل الصور",
+      failTitle: "التحميل لم يكتمل",
+      failNet: "تعذر تحميل بعض الصور. تأكد من اتصال الإنترنت وجرّب تاني.",
+      failSpace: "مساحة الجهاز مش كافية لتخزين كل الصور.",
+      retry: "حاول تاني",
+      enterAnyway: "ادخل بردو"
+    };
     const assetManager = (() => {
       const version = (typeof FUT_DATA !== "undefined" && FUT_DATA.snapshot) || "v1";
       const urls = [...new Set([
@@ -17,7 +29,15 @@
       ].filter(path => typeof path === "string" && path.length))]
         .map(path => new URL(path, document.baseURI).href);
 
-      const state = { bytesDone: 0, bytesTotal: 0, running: false, mode: null, done: 0, failed: [], uncached: 0, refresh: false, cache: null };
+      const state = { bytesDone: 0, bytesTotal: 0, running: false, mode: null, done: 0, failed: [], missing: [], uncached: 0, refresh: false, cache: null, blocking: false, strict: false };
+      /* بصمة SHA-1 (أول 10 حروف) لمحتوى الصورة، نفس اللي assets-manifest.json بيسجلها */
+      async function sha10(buffer) {
+        if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return "";
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-1", buffer));
+        let hex = "";
+        for (let i = 0; i < 5; i++) hex += digest[i].toString(16).padStart(2, "0");
+        return hex;
+      }
       let stored = readState();
       let done = stored.version === version && !!stored.done;
       /* No saved version means this is the first run of the downloader; keep
@@ -150,8 +170,9 @@
         return (hash >>> 0).toString(36);
       }
 
+      let holdRefresh = false; // أثناء الإقلاع بنضيف كل الروابط الأول وبعدين نقارن البصمة مرة واحدة
       function refreshDoneState() {
-        if (!done) return false;
+        if (!done || holdRefresh) return false;
         const signature = urlsSignature();
         const covered = stored.signature
           ? stored.signature === signature
@@ -192,8 +213,10 @@
         if (typeof caches === "undefined") { done = false; return }
         const cache = await openCache();
         if (!cache) { done = false; return }
-        const samples = urls.length
-          ? [urls[0], urls[Math.floor(urls.length / 2)], urls[urls.length - 1]]
+        /* الملفات الناقصة من السيرفر (مش في الـ manifest) مستحيل تكون محفوظة، فمنعتمدش عليها في العينة */
+        const pool = manifest ? urls.filter(u => manifest[relPath(u)]) : urls;
+        const samples = pool.length
+          ? [pool[0], pool[Math.floor(pool.length / 2)], pool[pool.length - 1]]
           : [];
         const hits = await Promise.all(samples.map(url => cache.match(url).catch(() => null)));
         if (hits.some(hit => !hit)) {
@@ -210,7 +233,7 @@
             ...(force ? { cache: "reload" } : {}),
             ...(controller ? { signal: controller.signal } : {})
           });
-          if (!response.ok) throw new Error("HTTP " + response.status);
+          if (!response.ok) { const err = new Error("HTTP " + response.status); err.status = response.status; throw err; }
           return response;
         } finally {
           if (timer) clearTimeout(timer);
@@ -226,6 +249,8 @@
           image.src = url;
         });
       }
+
+      function useFetchGate() { return location.protocol !== "file:"; }
 
       function removePrompt() {
         if (promptBox) { promptBox.remove(); promptBox = null }
@@ -315,7 +340,7 @@
         const pct = percent();
         const text = overlay.querySelector("#asset-progress-text");
         const bar = overlay.querySelector("#asset-progress-bar");
-        if (text) text.innerHTML = `<b dir="ltr">${pct}%</b>` + (state.bytesTotal ? `<br><small dir="ltr">${mb(state.bytesDone)} / ${mb(state.bytesTotal)} MB</small>` : "");
+        if (text) text.innerHTML = `<b dir="ltr">${pct}%</b>` + (state.bytesTotal ? `<br><small dir="ltr">${mb(state.bytesDone)} / ${mb(state.bytesTotal)} MB</small>` : "") + (state.blocking ? `<br><small>${state.strict && stored.at ? ASSET_TEXT.verify : ASSET_TEXT.download}</small>` : "");
         if (bar) bar.style.width = pct + "%";
       }
 
@@ -324,14 +349,17 @@
         overlay = document.createElement("div");
         overlay.className = "pick-overlay sale-overlay";
         overlay.setAttribute("data-asset-progress", "");
+        if (state.blocking) overlay.style.zIndex = "99990";
         overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-live="polite" aria-label="تحميل صور اللعبة">
-      <div class="asset-dialog-title">بنجهز صور اللعبة</div>
+      <div class="asset-dialog-title">${ASSET_TEXT.title}</div>
+      ${state.blocking ? `<p class="note">${ASSET_TEXT.sub}</p>` : ""}
       <p class="asset-progress-text" id="asset-progress-text"></p>
       <div class="asset-track"><i id="asset-progress-bar"></i></div>
-      <div class="pick-actions"><button class="btn g w" id="asset-background" type="button">كمّل في الخلفية</button></div>
+      ${state.blocking ? "" : `<div class="pick-actions"><button class="btn g w" id="asset-background" type="button">كمّل في الخلفية</button></div>`}
     </div>`;
         document.body.appendChild(overlay);
-        overlay.querySelector("#asset-background").onclick = () => {
+        const bg = overlay.querySelector("#asset-background");
+        if (bg) bg.onclick = () => {
           state.mode = "background";
           hideOverlay();
           renderAll();
@@ -342,15 +370,17 @@
       function showError() {
         if (!overlay) return;
         overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-label="التحميل لم يكتمل">
-      <div class="asset-dialog-title">التحميل لم يكتمل</div>
-      <p class="note">${state.uncached ? "مساحة الجهاز مش كافية لتخزين كل الصور." : "تعذر تحميل بعض الصور. تأكد من اتصال الإنترنت وجرّب تاني."}</p>
+      <div class="asset-dialog-title">${ASSET_TEXT.failTitle}</div>
+      <p class="note">${state.uncached ? ASSET_TEXT.failSpace : ASSET_TEXT.failNet}</p>
       <div class="pick-actions">
-        <button class="btn w" id="asset-retry" type="button">حاول تاني</button>
-        <button class="btn g w" id="asset-close" type="button">إغلاق</button>
+        <button class="btn w" id="asset-retry" type="button">${ASSET_TEXT.retry}</button>
+        ${!state.blocking ? `<button class="btn g w" id="asset-close" type="button">إغلاق</button>` : (state.uncached ? `<button class="btn g w" id="asset-close" type="button">${ASSET_TEXT.enterAnyway}</button>` : "")}
       </div>
     </div>`;
+        if (state.blocking) overlay.style.zIndex = "99990";
         overlay.querySelector("#asset-retry").onclick = () => { hideOverlay(); start("foreground") };
-        overlay.querySelector("#asset-close").onclick = hideOverlay;
+        const closeBtn = overlay.querySelector("#asset-close");
+        if (closeBtn) closeBtn.onclick = () => { state.blocking = false; hideOverlay(); };
       }
 
       function renderAll() {
@@ -370,10 +400,12 @@
       function finish() {
         state.running = false;
         writeHashes();
+        if (state.missing.length) console.warn("Skipped missing images:", state.missing);
         if (!state.failed.length && !state.uncached) {
           done = true;
+          state.blocking = false;
           pruneRemoved().then(writeHashes);
-          writeState({ version, done: true, declined: false, count: urls.length, signature: urlsSignature(), at: Date.now() });
+          writeState({ version, done: true, declined: false, count: urls.length, signature: urlsSignature(), at: Date.now(), ...(state.strict && manifest ? { verifiedV2: true } : {}) });
           hideOverlay();
           renderAll();
           toast("تم تحميل كل صور اللعبة ✓");
@@ -382,7 +414,8 @@
         writeState({ version, done: false });
         renderPanel();
         renderPill();
-        if (overlay) showError();
+        if (state.blocking) { showOverlay(); showError(); }
+        else if (overlay) showError();
         else toast("تعذر تحميل بعض الصور — جرّب تاني من الرئيسية");
       }
 
@@ -391,10 +424,14 @@
         state.bytesDone = 0;
         state.bytesTotal = urls.reduce((sum, u) => sum + (sizes[relPath(u)] || 0), 0);
         state.failed = [];
+        state.missing = [];
         state.uncached = 0;
+        state.strict = !stored.verifiedV2;
         state.refresh = versionChanged;
         if (state.mode === "foreground") showOverlay(); else renderAll();
         state.cache = await openCache();
+        /* مفيش كاش على الجهاز (وضع خاص مثلاً): الصور هتتحمل وقت الاستخدام، مفيش داعي نقفل اللعبة */
+        if (!state.cache && useFetchGate()) { state.running = false; state.blocking = false; hideOverlay(); renderAll(); return; }
         if (navigator.storage && typeof navigator.storage.persist === "function") {
           navigator.storage.persist().catch(() => { });
         }
@@ -407,12 +444,27 @@
             try {
               const key = relPath(url);
               const want = manifest && manifest[key];
+              /* ملف مش موجود على السيرفر أصلاً (مش في الـ manifest): بنعدّي عليه، مش خطأ */
+              if (manifest && !want) { state.missing.push(url); state.done++; scheduleRender(); continue; }
               const cached = state.cache ? await state.cache.match(url).catch(() => null) : null;
-              if (cached && (!want || hashes[key] === want)) {
+              let fresh = !!cached && (!want || (hashes[key] === want && !state.strict));
+              /* بنراجع محتوى الصورة المحفوظة فعلاً ببصمتها: لو طابقت نعتبرها حديثة، ولو لأ بتتحمل من جديد */
+              if (cached && !fresh && want) {
+                try {
+                  const got = await sha10(await cached.clone().arrayBuffer());
+                  if (got && got === want) { hashes[key] = want; fresh = true; }
+                  else if (!got && hashes[key] === want) fresh = true;
+                } catch (_) { }
+              }
+              if (fresh) {
                 loaded = true;
               } else {
                 if (useFetch) {
-                  for (let attempt = 0; attempt < 2 && !loaded; attempt++) {
+                  let notFound = false;
+                  /* الـ sw.js بيرجّع الصورة المحفوظة لأي طلب صورة، حتى مع cache:"reload". فلازم نشيل النسخة القديمة الأول وإلا التحديث بيرجع نفس القديمة. */
+                  let backup = null;
+                  if (cached && state.cache) { backup = cached.clone(); try { await state.cache.delete(url) } catch (_) { } }
+                  for (let attempt = 0; attempt < 3 && !loaded && !notFound; attempt++) {
                     try {
                       const response = await fetchAsset(url, !!want);
                       if (state.cache) {
@@ -422,20 +474,28 @@
                           if (!stored) state.uncached++;
                         }
                       }
-                      await response.blob();
+                      const got = want ? await sha10(await response.arrayBuffer()) : "";
+                      if (want && got && got !== want && attempt < 2) throw new Error("stale copy");
+                      /* لو النسخة لسه قديمة على السيرفر (النشر بياخد دقايق): بنكمل، وبنعيد المراجعة في الفتحة الجاية */
+                      if (want && got && got !== want) console.warn("Image still differs from manifest after retries, accepting:", key);
                       if (want) hashes[key] = want;
+                      if (!want) await response.blob();
                       loaded = true;
                     } catch (error) {
-                      if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 250));
+                      if (error && (error.status === 404 || error.status === 410)) { notFound = true; break; }
+                      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 300 + attempt * 600));
                     }
                   }
+                  /* لو التحميل فشل، نرجّع النسخة القديمة بدل ما نسيب الصورة فاضية */
+                  if (!loaded && backup && state.cache) { try { await state.cache.put(url, backup) } catch (_) { } }
+                  if (notFound) { state.missing.push(url); state.done++; scheduleRender(); continue; }
                 }
                 if (!loaded) {
                   try { await preloadImage(url); loaded = true } catch (_) { }
                 }
               }
             } catch (error) { }
-            if (loaded) { state.done++; state.bytesDone += sizes[relPath(url)] || 0; }
+            if (loaded) { state.done++; state.bytesDone += sizes[relPath(url)] || 0; if (state.done % 40 === 0) writeHashes(); }
             else state.failed.push(url);
             scheduleRender();
             if (state.mode === "background") {
@@ -443,7 +503,7 @@
             }
           }
         };
-        await Promise.all(Array.from({ length: 2 }, worker));
+        await Promise.all(Array.from({ length: state.mode === "foreground" ? 4 : 2 }, worker));
         finish();
       }
 
@@ -464,13 +524,16 @@
           state.running = false;
           writeState({ version, done: false });
           renderAll();
-          toast("تعذر تحميل الصور — جرّب تاني");
+          if (state.blocking) { showOverlay(); showError(); }
+          else toast("تعذر تحميل الصور — جرّب تاني");
         });
       }
 
       async function boot() {
         booted = true;
-        if (BUNDLED) { done = true; renderPanel(); return; }
+        /* من أول الإقلاع لحد ما كل الروابط (الباكات والشعارات) تتضاف، منقارنش البصمة: المقارنة بروابط ناقصة كانت بتقلب "تم التحميل" لـ "لسه" في كل فتحة. */
+        holdRefresh = true;
+        if (BUNDLED) { holdRefresh = false; done = true; renderPanel(); return; }
         await migrateLegacy();
         await loadManifest();
         if (!window.GG_PACKS && typeof loadPacks === "function") {
@@ -478,20 +541,27 @@
         }
         addPackArt();
         addLogoArt();
+        holdRefresh = false;
+        refreshDoneState();
         await verifyStoredDone();
-        await adoptExisting();
+        /* adoptExisting كانت بتعتبر أي صورة محفوظة حديثة من غير ما تراجعها. دلوقتي الفتحة الأولى بتراجع كل صورة بمحتواها. */
+        if (stored.verifiedV2) await adoptExisting();
+        else writeState({ hashesInit: true });
         if (done && !stored.signature) writeState({ signature: urlsSignature(), count: urls.length });
         /* A new data snapshot means every portrait may have changed, so never
            carry the previous version's "downloaded" flag into this one. */
         if (versionChanged) writeState({ version, done: false, declined: false });
         if (done && staleUrls().length) { done = false; writeState({ done: false }); }
+        /* مراجعة المحتوى لمرة واحدة بعد التحديث ده، بس لو قدرنا نقرا الـ manifest */
+        if (done && !stored.verifiedV2 && manifest) { done = false; writeState({ done: false }); }
         renderPanel();
+        /* كل حاجة محدّثة: ندخل على طول من غير أي شاشة */
         if (done) return;
-        /* تحديث لصور اتغيرت بس: بيشتغل في الخلفية من غير سؤال */
-        const saveData = !!(navigator.connection && navigator.connection.saveData);
-        if (stored.at && navigator.onLine !== false && !saveData) { start("background"); return; }
-        if (stored.declined && stored.askAfter && Date.now() < stored.askAfter) return;
-        setTimeout(showPrompt, 1200);
+        /* مفيش manifest (أوفلاين) والصور اتحملت قبل كده: مش هنقدر نراجع، فبنفتح اللعبة */
+        if (!manifest && stored.at) return;
+        /* غير كده: شاشة تحميل إجبارية لحد ما الصور تخلص */
+        state.blocking = true;
+        start("foreground");
       }
 
       return { urls, state, boot, start, renderPanel, done: () => done, addPackArt };
