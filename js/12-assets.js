@@ -131,6 +131,15 @@
         return added;
       }
 
+      /* شعارات الأندية والدوريات (assets/clubs و assets/leagues): بتتضاف من assets-manifest.json
+         عشان أي شعار جديد يتحط في الفولدر يتحمّل لوحده من غير تعديل هنا. */
+      function addLogoArt() {
+        if (!manifest) return 0;
+        const added = addUrls(Object.keys(manifest).filter(key => /^assets\/(?:clubs|leagues)\//.test(key)));
+        if (added) refreshDoneState();
+        return added;
+      }
+
       function urlsSignature() {
         let hash = 2166136261;
         const joined = urls.slice().sort().join("|");
@@ -468,6 +477,7 @@
           try { await loadPacks() } catch (_) { }
         }
         addPackArt();
+        addLogoArt();
         await verifyStoredDone();
         await adoptExisting();
         if (done && !stored.signature) writeState({ signature: urlsSignature(), count: urls.length });

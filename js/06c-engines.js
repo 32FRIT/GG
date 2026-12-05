@@ -86,7 +86,16 @@ const BAL = {
 
 const FADE = { att: 3.313, def: 2.543, wT: 0.701, wP: 1.444, wL: 0.2, wC: 0.918 };
 
-const LINE_W = { att: 1.217, def: 0.835 };
+const LINE_W = { att: 0.55, def: 0.45 };
+
+/* الخط: تأثير أساسي في كل ماتش، مش بس ضد الكرات المباشرة.
+   خط عالي = هجوم وضغط وسيطرة أكتر ومساحة أكبر ورا الظهر، وخط واطي = العكس.
+   risk بيزيد لو المدافعين مش مناسبين للارتفاع اللي بتلعبه. */
+const LINE_BASE = { att: 0.90, def: 1.10, defHigh: 0.35, risk: 0.10, attack: 0.08, pass: 0.06, intercept: 0.12, oppAcc: 0.015 };
+
+/* وزن ملاءمة الخط في المحرك: fitAtt = 0.5×0.45×curve و fitDef = 0.5×0.80×curve،
+   فالصافي على (هجوم + دفاع) ÷ 2 = 0.3125 × curve. رقم القوة بيستخدم نفس الوزن. */
+const LINE_FIT_W = 0.3125;
 
 /* جودة الكرات الثابتة: مين مسدد الركنيات والضربات الحرة، مقارنة بمتوسط فريقه.
    +1 = متخصص، 0 = متوسط، -1 = أضعف واحد في الفريق. */
@@ -449,6 +458,21 @@ function oppTacticsFor(seed) {
     return t;
   }
 
+/* ارتفاع الخط: معادلة واحدة للمحرك ولرقم القوة اللي على الشاشة.
+   L = مقدار الارتفاع (-1 واطي … +1 عالي)، fit = قد إيه الخط مناسب لمدافعينك،
+   k = شدة التكتيك بنفس منطق باقي التكتيكات (intK). */
+function lineModel(tactics, teamAvg, defAvg) {
+    const line = clampNum(Number(tactics && tactics.line !== undefined ? tactics.line : 50), 0, 100);
+    const optimal = clampNum(50 + ((defAvg || 0) - (teamAvg || 0)) * 8, 20, 80);
+    const L = (line - 50) / 50;
+    const fit = clampNum(1 - Math.abs(line - optimal) / 50, -1, 1);
+    const bad = clampNum(1 - fit, 0, 1.2);
+    const k = intK(tactics || {}, "line");
+    const dAtt = LINE_BASE.att * L * k;
+    const dDef = -(LINE_BASE.def * Math.min(L, 0) * k) - (LINE_BASE.defHigh + LINE_BASE.risk * bad) * Math.max(L, 0) * k;
+    return { line: line, L: L, optimal: optimal, fit: fit, bad: bad, k: k, dAtt: dAtt, dDef: dDef };
+  }
+
 function trapQuality(t, o, P, Q) {
     const L = (t.line - 50) / 50, oT = TEMPO_LEVEL[o.tempo] || 0;
     return clampNum(0.3 + 0.8 * L + 0.7 * clampNum((P.back - Q.front) / 4, -1, 1)
@@ -484,8 +508,20 @@ function tacticFxRaw(t, o, P, Q) {
     /* ضغط عالي بيسرق الكرة من اللي بيبني من الخلف، وبيتكشف قدام الكرات المباشرة */
     if (pr > 0) { fx.att += o.build === "short" ? 0.7 : 0; fx.def -= o.build === "direct" ? 0.6 : 0; }
     fx.oppAcc += -0.04 * Math.max(pr, 0) + 0.01 * Math.max(-pr, 0);
-    /* الخط العالي مكشوف قدّام الكرات المباشرة والإيقاع السريع */
-    fx.def -= 0.9 * L * (o.build === "direct" ? 1 : 0) + 0.4 * L * Math.max(oT, 0);
+    /* ارتفاع الخط: بيأثر في كل ماتش. خط عالي = هجوم وضغط وسيطرة أكتر،
+       ومساحة أكبر ورا الظهر. خط واطي = العكس. */
+    const lm = lineModel(t, P.team, P.back);
+    if (Math.abs(lm.L) > 1e-9) {
+      fx.att += lm.dAtt;
+      fx.def += lm.dDef;
+      fx.attackMul *= 1 + LINE_BASE.attack * lm.L * lm.k;
+      fx.passMul *= 1 + LINE_BASE.pass * lm.L * lm.k;
+      fx.interceptMul *= 1 + LINE_BASE.intercept * lm.L * lm.k;
+      fx.oppAcc += LINE_BASE.oppAcc * lm.L * lm.k;
+      fx.oppAtt += -0.40 * lm.L * lm.k;
+    }
+    /* والخط العالي كمان مكشوف قدّام الكرات المباشرة والإيقاع السريع */
+    fx.def -= 0.70 * L * (o.build === "direct" ? 1 : 0) + 0.30 * L * Math.max(oT, 0);
     /* مصيدة التسلل: بتنجح بخط عالي ومدافعين أقوى من مهاجمي الخصم، وبتفشل بخط واطي أو ضد الكرات المباشرة */
     if (t.trap === "on") {
       const q = trapQuality(t, o, P, Q);
@@ -2654,10 +2690,15 @@ function tacticsBreakdown(players, slots, tactics) {
       else if (focus === "def" && (group === "D" || group === "M")) { playersDef += 0.06; playersAtt -= 0.045; }
     });
     const playersDelta = playersAtt + playersDef;
-    const total = clampNum(build + press + line + playersDelta, -3, 3);
+    /* رقم القوة لازم يطابق اللي بيحصل في الملعب: صافي تأثير الخط على
+       (هجوم + دفاع) ÷ 2 = ملاءمة المدافعين (بنفس وزن المحرك) + شكل الخط + تأثير المحرك الجديد. */
+    const lm = lineModel(tactics, teamAvg, defAvg);
+    const lineNet = (1 - LINE_FIT_W) * (0.9 - line) + (LINE_W.att - LINE_W.def) / 2 * lm.L + (lm.dAtt + lm.dDef) / 2;
+    const total = clampNum(build + press + line + playersDelta + lineNet, -3, 3);
     return {
       build: build, press: press, line: line, players: playersDelta,
-      playersAtt: playersAtt, playersDef: playersDef, total: total, optimal: optimal
+      playersAtt: playersAtt, playersDef: playersDef, total: total, optimal: optimal,
+      lineL: lm.L, lineFit: lm.fit, lineFxAtt: lm.dAtt, lineFxDef: lm.dDef, lineNet: lineNet
     };
   }
 

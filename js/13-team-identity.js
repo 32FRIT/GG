@@ -1,11 +1,10 @@
 /* ================= TEAM IDENTITY · 13-team-identity.js ================= */
-/* هوية الفريق: كل مستخدم يسمّي فريقه ويصمّم شعاره بنفسه في بداية اختيار
-   الفريق، فمفيش أسماء أو شعارات أندية حقيقية جوه اللعبة. الشعار SVG
-   متولّد بالكود (من غير أي صور): 20 فريم، شكل جواه (مثلث، دايرة...)،
-   وألوان لكل جزء. بيتحفظ محليًا في مفتاح مستقل gg_team_identity_v1 من
-   غير أي تعديل في ملفات اللعبة الحالية: الملف ده بيلف حوالين
+/* هوية الفريق: كل مستخدم يسمّي فريقه ويختار شعار نادي من قائمة (assets/clubs،
+   182 نادي مع بحث). مفيش تصميم شعار. لو ما اختارش نادي بيظهر درع محايد بأول
+   حروف الاسم. الهوية بتتحفظ محليًا في مفتاح مستقل gg_team_identity_v1 (اسم +
+   اختصار + نادي) من غير أي تعديل في ملفات اللعبة الحالية: الملف ده بيلف حوالين
    screenClubFormations / screenMyTeam / screenHome / resetGameData بعد
-   ما يتحمل.
+   ما يتحمل. الهويات القديمة اللي فيها فريم/ألوان بتتحمل عادي بالدرع المحايد.
    التحميل: يتضاف "js/13-team-identity.js" في قائمة السكريبتات في
    index.html بعد "js/12-assets.js"، ويتحط "./js/13-team-identity.js"
    في قائمة SHELL في sw.js. */
@@ -13,50 +12,22 @@
 const TEAM_IDENTITY_KEY = "gg_team_identity_v1";
 const TEAM_NAME_MAX = 24;
 
-/* 20 فريم للشعار — كلها أشكال هندسية عامة، مش شعارات أندية */
-const TI_FRAMES = [
-  { id: "shield", label: "درع", d: "M50 4 L86 16 V49 C86 71 70 87 50 94 C30 87 14 71 14 49 V16 Z" },
-  { id: "shield2", label: "درع مقوس", d: "M50 4 C64 12 76 14 88 14 V48 C88 72 70 88 50 96 C30 88 12 72 12 48 V14 C24 14 36 12 50 4 Z" },
-  { id: "circle", label: "دايرة", d: "M50 4 A46 46 0 1 0 50 96 A46 46 0 1 0 50 4 Z" },
-  { id: "oval", label: "بيضاوي", d: "M50 6 A38 44 0 1 0 50 94 A38 44 0 1 0 50 6 Z" },
-  { id: "hex", label: "سداسي", d: "M50 4 L88 26 L88 72 L50 94 L12 72 L12 26 Z" },
-  { id: "pentagon", label: "خماسي", d: "M50 4 L95 37 L78 92 L22 92 L5 37 Z" },
-  { id: "octagon", label: "ثماني", d: "M32 6 L68 6 L94 32 L94 68 L68 94 L32 94 L6 68 L6 32 Z" },
-  { id: "square", label: "مربع", d: "M8 8 H92 V92 H8 Z" },
-  { id: "rounded", label: "مربع مستدير", d: "M22 8 H78 Q92 8 92 22 V78 Q92 92 78 92 H22 Q8 92 8 78 V22 Q8 8 22 8 Z" },
-  { id: "diamond", label: "معين", d: "M50 4 L92 50 L50 96 L8 50 Z" },
-  { id: "triangle", label: "مثلث", d: "M50 6 L94 90 L6 90 Z" },
-  { id: "triangle-down", label: "مثلث مقلوب", d: "M6 10 L94 10 L50 94 Z" },
-  { id: "star", label: "نجمة", d: "M50 5 L61 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L39 38 Z" },
-  { id: "banner", label: "لافتة", d: "M10 8 H90 V70 L50 94 L10 70 Z" },
-  { id: "chevron-down", label: "شيفرون", d: "M8 18 L50 48 L92 18 L92 54 L50 86 L8 54 Z" },
-  { id: "chevron-up", label: "شيفرون لفوق", d: "M8 82 L50 52 L92 82 L92 46 L50 14 L8 46 Z" },
-  { id: "plus", label: "زائد", d: "M38 8 H62 V38 H92 V62 H62 V92 H38 V62 H8 V38 H38 Z" },
-  { id: "bolt", label: "برق", d: "M55 4 L25 55 H45 L40 96 L75 42 H54 Z" },
-  { id: "drop", label: "قطرة", d: "M50 4 C50 4 16 44 16 64 A34 34 0 0 0 84 64 C84 44 50 4 50 4 Z" },
-  { id: "crown", label: "تاج", d: "M14 74 L20 32 L38 52 L50 26 L62 52 L80 32 L86 74 Z" }
-];
+/* الشعار الافتراضي (لحد ما يختار نادي): درع محايد بأول حروف الاسم */
+const TI_SHIELD = "M50 4 L86 16 V49 C86 71 70 87 50 94 C30 87 14 71 14 49 V16 Z";
+const TI_NEUTRAL = { frameColor: "#16305e", bg: "#d4af37" };
 
-/* شكل جوه الفريم (اختياري) */
-const TI_INNERS = [
-  { id: "none", label: "بدون" },
-  { id: "circle", label: "دايرة", svg: '<circle cx="50" cy="52" r="16" fill="__C__"/>' },
-  { id: "ring", label: "حلقة", svg: '<circle cx="50" cy="52" r="15" fill="none" stroke="__C__" stroke-width="6"/>' },
-  { id: "triangle", label: "مثلث", svg: '<path d="M50 36 L68 66 L32 66 Z" fill="__C__"/>' },
-  { id: "triangle-down", label: "مثلث مقلوب", svg: '<path d="M32 40 L68 40 L50 68 Z" fill="__C__"/>' },
-  { id: "square", label: "مربع", svg: '<rect x="36" y="38" width="28" height="28" fill="__C__"/>' },
-  { id: "diamond", label: "معين", svg: '<path d="M50 34 L66 52 L50 70 L34 52 Z" fill="__C__"/>' },
-  { id: "star", label: "نجمة", svg: '<path d="M50 34 L55 47 L69 47 L58 56 L62 70 L50 61 L38 70 L42 56 L31 47 L45 47 Z" fill="__C__"/>' },
-  { id: "stripes", label: "خطوط", svg: '<rect x="34" y="36" width="8" height="32" fill="__C__"/><rect x="46" y="36" width="8" height="32" fill="__C__"/><rect x="58" y="36" width="8" height="32" fill="__C__"/>' },
-  { id: "plus", label: "زائد", svg: '<path d="M46 36 H54 V48 H66 V56 H54 V68 H46 V56 H34 V48 H46 Z" fill="__C__"/>' }
-];
-
-const TI_COLORS = [
-  "#16305e", "#b3122f", "#0b6b3a", "#101418", "#5b21b6",
-  "#c77700", "#0e8fa8", "#d4af37", "#c2185b", "#f5f5f5"
-];
-const TI_SYMBOLS = ["", "⚽", "🦅", "⭐", "🦁", "👑", "🔥", "⚡"];
-const TI_FRAME_DEFAULT = { frame: "shield", frameColor: "#16305e", bg: "#d4af37", inner: "none", innerColor: "#b3122f" };
+/* أندية بشعارات حقيقية (assets/clubs/<اسم-الملف>.webp). اسم الملف = الاسم بحروف صغيرة وشرطات من غير تشكيل */
+const TI_CLUBS = ["Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Chelsea", "Coventry City", "Crystal Palace", "Everton", "Fulham", "Hull City", "Ipswich Town", "Leeds United", "Liverpool", "Manchester City", "Manchester United", "Newcastle United", "Nottingham Forest", "Sunderland", "Tottenham Hotspur", "Alavés", "Athletic Club", "Atlético Madrid", "Barcelona", "Celta Vigo", "Deportivo La Coruña", "Elche", "Espanyol", "Getafe", "Levante", "Málaga", "Osasuna", "Racing Santander", "Rayo Vallecano", "Real Betis", "Real Madrid", "Real Sociedad", "Sevilla", "Valencia", "Villarreal", "Augsburg", "Bayer Leverkusen", "Bayern Munich", "Borussia Dortmund", "Borussia Mönchengladbach", "Eintracht Frankfurt", "Elversberg", "FC Köln", "Freiburg", "Hamburg", "Hoffenheim", "Mainz 05", "Paderborn", "RB Leipzig", "Schalke 04", "Union Berlin", "VfB Stuttgart", "Werder Bremen", "AC Milan", "AS Roma", "Atalanta", "Bologna", "Cagliari", "Como", "Fiorentina", "Frosinone", "Genoa", "Inter Milan", "Juventus", "Lazio", "Lecce", "Monza", "Napoli", "Parma", "Sassuolo", "Torino", "Udinese", "Venezia", "Angers", "Auxerre", "Brest", "Le Havre", "Le Mans", "Lens", "Lille", "Lorient", "Lyon", "Marseille", "Monaco", "Nice", "Paris FC", "Paris Saint-Germain", "Rennes", "Strasbourg", "Toulouse", "Troyes", "Abha", "Al Ahli", "Al Ettifaq", "Al Faisaly", "Al Fateh", "Al Fayha", "Al Hazem", "Al Hilal", "Al Ittihad", "Al Khaleej", "Al Kholood", "Al Nassr", "Al Qadsiah", "Al Riyadh", "Al Shabab", "Al Taawoun", "Diriyah Club", "Neom", "Atlanta United", "Austin FC", "CF Montréal", "Charlotte FC", "Chicago Fire", "Colorado Rapids", "Columbus Crew", "D.C. United", "FC Cincinnati", "FC Dallas", "Houston Dynamo", "Inter Miami", "LA Galaxy", "Los Angeles FC", "Minnesota United", "Nashville SC", "New England Revolution", "New York City FC", "New York Red Bulls", "Orlando City SC", "Philadelphia Union", "Portland Timbers", "Real Salt Lake", "San Diego FC", "San Jose Earthquakes", "Seattle Sounders", "Sporting Kansas City", "St. Louis City SC", "Toronto FC", "Vancouver Whitecaps", "Athletico Paranaense", "Atlético Mineiro", "Bahia", "Botafogo", "Bragantino", "Chapecoense", "Corinthians", "Coritiba", "Cruzeiro", "Flamengo", "Fluminense", "Grêmio", "Internacional", "Mirassol", "Palmeiras", "Remo", "Santos", "São Paulo", "Vasco da Gama", "Vitória", "Alanyaspor", "Amed", "Başakşehir", "Beşiktaş", "Erzurumspor", "Eyüpspor", "Fenerbahçe", "Galatasaray", "Gaziantep", "Gençlerbirliği", "Göztepe", "Kasımpaşa", "Kocaelispor", "Konyaspor", "Samsunspor", "Trabzonspor", "Çaykur Rizespor", "Çorum"];
+/* شعارات غامقة بنحط لها حد أبيض رفيع عشان تبان على الخلفية الغامقة */
+const TI_DARK_CLUBS = ["Bournemouth", "Everton", "Nottingham Forest", "Tottenham Hotspur", "Celta Vigo", "Levante", "Borussia Mönchengladbach", "Freiburg", "AC Milan", "Genoa", "Inter Milan", "Juventus", "Lecce", "Sassuolo", "Le Havre", "Le Mans", "Paris FC", "Paris Saint-Germain", "Al Faisaly", "Al Hilal", "Al Kholood", "Al Nassr", "Al Qadsiah", "Austin FC", "CF Montréal", "D.C. United", "FC Dallas", "Houston Dynamo", "Inter Miami", "Los Angeles FC", "Philadelphia Union", "Real Salt Lake", "San Jose Earthquakes", "Athletico Paranaense", "Atlético Mineiro", "Botafogo", "Flamengo", "Remo", "Kasımpaşa", "Çorum"];
+function tiClubSlug(name) {
+  return String(name).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function tiClubAbbr(name) {
+  const words = String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
+  const raw = words.length > 1 ? words.map(w => w[0]).join("") : (words[0] || "");
+  return raw.slice(0, TEAM_ABBR_MAX).toUpperCase();
+}
 
 function normalizeTeamName(name) {
   return String(name || "").replace(/\s+/g, " ").trim().slice(0, TEAM_NAME_MAX);
@@ -77,24 +48,16 @@ function sanitizeTeamAbbr(value, name) {
   return tiAbbrFromName(name);
 }
 
-function tiHexOk(value) {
-  return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value);
-}
-
+/* الهوية: اسم + اختصار + نادي (اختياري). أي بيانات شعار مصمم قديمة (فريم/ألوان/رمز) بتتجاهل */
 function sanitizeTeamIdentity(raw) {
   if (!raw || typeof raw !== "object") return null;
   const name = normalizeTeamName(raw.name);
   if (name.length < 2) return null;
   return {
-    v: 1,
+    v: 2,
     name,
     abbr: sanitizeTeamAbbr(raw.abbr, name),
-    frame: TI_FRAMES.some(f => f.id === raw.frame) ? raw.frame : TI_FRAME_DEFAULT.frame,
-    frameColor: tiHexOk(raw.frameColor) ? raw.frameColor : TI_FRAME_DEFAULT.frameColor,
-    bg: tiHexOk(raw.bg) ? raw.bg : TI_FRAME_DEFAULT.bg,
-    inner: TI_INNERS.some(i => i.id === raw.inner) ? raw.inner : "none",
-    innerColor: tiHexOk(raw.innerColor) ? raw.innerColor : TI_FRAME_DEFAULT.innerColor,
-    symbol: TI_SYMBOLS.includes(raw.symbol) ? raw.symbol : ""
+    club: TI_CLUBS.includes(raw.club) ? raw.club : ""
   };
 }
 
@@ -132,19 +95,18 @@ function tiInitials(name) {
   return words.slice(0, 2).map(word => word[0]).join("");
 }
 
-/* رسم الشعار (داخلي، من غير تحقق عشان معاينة الفريمات) */
+/* رسم الشعار: شعار النادي لو اختار، وإلا درع محايد بأول حروف الاسم */
 function tiCrestSVG(raw, size) {
-  const id = { ...TI_FRAME_DEFAULT, ...raw, name: normalizeTeamName(raw && raw.name) || "فريقي" };
+  const id = { ...raw, name: normalizeTeamName(raw && raw.name) || "فريقي" };
   const px = Number.isSafeInteger(size) && size >= 16 && size <= 512 ? size : 96;
-  const frame = TI_FRAMES.find(f => f.id === id.frame) || TI_FRAMES[0];
-  const inner = TI_INNERS.find(i => i.id === id.inner) || TI_INNERS[0];
-  const text = id.symbol || tiInitials(id.name);
-  const onColor = inner.id === "none" ? id.bg : id.innerColor;
-  const textColor = tiContrastText(onColor);
-  const fontSize = id.symbol ? 30 : text.length > 1 ? 24 : 30;
+  if (id.club && TI_CLUBS.includes(id.club)) {
+    return `<img class="gg-ti-logo${TI_DARK_CLUBS.includes(id.club) ? " gg-ti-logo-dark" : ""}" src="./assets/clubs/${tiClubSlug(id.club)}.webp" width="${px}" height="${px}" alt="شعار ${esc(id.club)}" decoding="async">`;
+  }
+  const text = tiInitials(id.name);
+  const textColor = tiContrastText(TI_NEUTRAL.bg);
+  const fontSize = text.length > 1 ? 24 : 30;
   const innerField = 'transform="translate(50 50) scale(0.72) translate(-50 -50)"';
-  const innerSvg = inner.svg ? inner.svg.split("__C__").join(id.innerColor) : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${px}" height="${px}" role="img" aria-label="شعار ${esc(id.name)}"><path d="${frame.d}" fill="${id.frameColor}"/><path d="${frame.d}" fill="${id.bg}" ${innerField}/>${innerSvg}<text x="50" y="54" text-anchor="middle" dominant-baseline="central" fill="${textColor}" font-size="${fontSize}" font-weight="900" font-family="Cairo, sans-serif">${esc(text)}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${px}" height="${px}" role="img" aria-label="شعار ${esc(id.name)}"><path d="${TI_SHIELD}" fill="${TI_NEUTRAL.frameColor}"/><path d="${TI_SHIELD}" fill="${TI_NEUTRAL.bg}" ${innerField}/><text x="50" y="54" text-anchor="middle" dominant-baseline="central" fill="${textColor}" font-size="${fontSize}" font-weight="900" font-family="Cairo, sans-serif">${esc(text)}</text></svg>`;
 }
 
 /* شعار الفريق كـ SVG كامل. size بالبكسل */
@@ -153,26 +115,16 @@ function crestSVG(identity, size) {
   return clean ? tiCrestSVG(clean, size) : "";
 }
 
-/* شاشة تسمية الفريق وتصميم الشعار. returnTo شاشة الرجوع/الاستمرار */
+/* شاشة تسمية الفريق واختيار شعار نادي. returnTo شاشة الرجوع/الاستمرار */
 function screenTeamIdentity(returnTo, options) {
   const firstRun = !!(options && options.firstRun);
   const back = typeof returnTo === "function" ? returnTo : screenHome;
   _origPush(screenTeamIdentity);
-  const draft = loadTeamIdentity() || { name: "", ...TI_FRAME_DEFAULT, symbol: "" };
+  const draft = loadTeamIdentity() || { name: "", abbr: "", club: "" };
 
-  const swatchRow = (group, current) => TI_COLORS.map(color =>
-    `<button type="button" class="gg-ti-swatch ${color === current ? "selected" : ""}" data-ti-${group}="${color}"
-      style="background:${color}" aria-label="لون ${color}"></button>`).join("");
-  const frameRow = TI_FRAMES.map(frame =>
-    `<button type="button" class="gg-ti-frame ${frame.id === draft.frame ? "selected" : ""}" data-ti-frame="${frame.id}"
-      aria-label="${frame.label}" title="${frame.label}">${tiCrestSVG({ ...draft, frame: frame.id }, 46)}</button>`).join("");
-  const innerRow = TI_INNERS.map(inner =>
-    `<button type="button" class="gg-ti-inner ${inner.id === draft.inner ? "selected" : ""}" data-ti-inner="${inner.id}"
-      aria-label="${inner.label}" title="${inner.label}">${inner.svg
-        ? `<svg viewBox="20 22 60 60" width="34" height="34">${inner.svg.split("__C__").join(draft.innerColor)}</svg>`
-        : `<span class="gg-ti-none">✕</span>`}</button>`).join("");
-  const symbolRow = TI_SYMBOLS.map(symbol =>
-    `<button type="button" class="btn g sm gg-ti-symbol ${symbol === draft.symbol ? "gg-ti-on" : ""}" data-ti-symbol="${symbol}">${symbol || "أول حرف"}</button>`).join("");
+  const clubRow = TI_CLUBS.map(name =>
+    `<button type="button" class="gg-ti-club ${name === draft.club ? "selected" : ""}" data-ti-club="${esc(name)}" data-ti-key="${esc(tiClubSlug(name))}"
+      aria-label="${esc(name)}" title="${esc(name)}"><img src="./assets/clubs/${tiClubSlug(name)}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" class="${TI_DARK_CLUBS.includes(name) ? "gg-ti-logo-dark" : ""}"></button>`).join("");
 
   app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">هوية فريقك</span></div>
@@ -188,30 +140,14 @@ function screenTeamIdentity(returnTo, options) {
     <input class="gg-ti-input gg-ti-abbr" id="ti-abbr" type="text" maxlength="${TEAM_ABBR_MAX}" dir="ltr"
       placeholder="FCB" value="${esc(draft.abbr || (draft.name ? tiAbbrFromName(draft.name) : ""))}" autocomplete="off" autocapitalize="characters" spellcheck="false">
   </div>
-  <div class="gg-ti-field"><span class="gg-ti-label">فريم الشعار</span><div class="gg-ti-frames" id="ti-frames">${frameRow}</div></div>
-  <div class="gg-ti-field"><span class="gg-ti-label">شكل جوه الشعار</span><div class="gg-ti-row" id="ti-inners">${innerRow}</div></div>
-  <div class="gg-ti-field"><span class="gg-ti-label">لون الفريم</span><div class="gg-ti-row">${swatchRow("framecolor", draft.frameColor)}</div></div>
-  <div class="gg-ti-field"><span class="gg-ti-label">لون الخلفية جواه</span><div class="gg-ti-row">${swatchRow("bg", draft.bg)}</div></div>
-  <div class="gg-ti-field"><span class="gg-ti-label">لون الشكل اللي جواه</span><div class="gg-ti-row">${swatchRow("innercolor", draft.innerColor)}</div></div>
-  <div class="gg-ti-field"><span class="gg-ti-label">الرمز فوق الشكل</span><div class="gg-ti-row">${symbolRow}</div></div>
+  <div class="gg-ti-field">
+    <label class="gg-ti-label" for="ti-club-search">شعار الفريق · اختار نادي (بيملّي الاسم وتقدر تعدّله)</label>
+    <input class="gg-ti-input" id="ti-club-search" type="search" dir="ltr" placeholder="ابحث: Real, Arsenal, Al..." autocomplete="off" spellcheck="false">
+    <div class="gg-ti-clubs" id="ti-clubs">${clubRow}</div>
+  </div>
   <button class="btn w mt" id="ti-save">${firstRun ? "حفظ وبدء اختيار الفريق" : "حفظ هوية الفريق"}</button>
   ${firstRun ? `<button class="btn g w mt" id="ti-skip">تخطي دلوقتي</button>` : ""}`;
 
-  const refreshFrames = () => {
-    $("ti-frames").querySelectorAll("[data-ti-frame]").forEach(button => {
-      button.innerHTML = tiCrestSVG({ ...draft, frame: button.dataset.tiFrame }, 46);
-      button.classList.toggle("selected", button.dataset.tiFrame === draft.frame);
-    });
-  };
-  const refreshInners = () => {
-    $("ti-inners").querySelectorAll("[data-ti-inner]").forEach(button => {
-      const inner = TI_INNERS.find(i => i.id === button.dataset.tiInner);
-      if (inner && inner.svg) {
-        button.querySelector("svg").innerHTML = inner.svg.split("__C__").join(draft.innerColor);
-      }
-      button.classList.toggle("selected", button.dataset.tiInner === draft.inner);
-    });
-  };
   const preview = () => {
     const box = $("ti-preview");
     const identity = sanitizeTeamIdentity(draft);
@@ -235,31 +171,19 @@ function screenTeamIdentity(returnTo, options) {
     draft.abbr = event.target.value;
     preview();
   });
-  $("ti-frames").querySelectorAll("[data-ti-frame]").forEach(button => button.onclick = () => {
-    draft.frame = button.dataset.tiFrame;
-    refreshFrames();
-    preview();
+  $("ti-club-search").addEventListener("input", event => {
+    const q = tiClubSlug(event.target.value);
+    $("ti-clubs").querySelectorAll("[data-ti-club]").forEach(b => { b.hidden = !!q && !b.dataset.tiKey.includes(q); });
   });
-  $("ti-inners").querySelectorAll("[data-ti-inner]").forEach(button => button.onclick = () => {
-    draft.inner = button.dataset.tiInner;
-    refreshInners();
-    preview();
-  });
-  const bindSwatches = (group, apply) => {
-    app.querySelectorAll(`[data-ti-${group}]`).forEach(button => button.onclick = () => {
-      apply(button.dataset[`ti${group[0].toUpperCase() + group.slice(1)}`]);
-      app.querySelectorAll(`[data-ti-${group}]`).forEach(b => b.classList.toggle("selected", b === button));
-      refreshFrames();
-      refreshInners();
-      preview();
-    });
-  };
-  bindSwatches("framecolor", color => { draft.frameColor = color; });
-  bindSwatches("bg", color => { draft.bg = color; });
-  bindSwatches("innercolor", color => { draft.innerColor = color; });
-  app.querySelectorAll("[data-ti-symbol]").forEach(button => button.onclick = () => {
-    draft.symbol = button.dataset.tiSymbol;
-    app.querySelectorAll("[data-ti-symbol]").forEach(b => b.classList.toggle("gg-ti-on", b === button));
+  $("ti-clubs").querySelectorAll("[data-ti-club]").forEach(button => button.onclick = () => {
+    const club = button.dataset.tiClub;
+    draft.club = club;
+    /* اسم النادي بيتحط في خانة الاسم، وتقدر تكتب فوقه */
+    draft.name = normalizeTeamName(club);
+    $("ti-name").value = draft.name;
+    const abbrInput = $("ti-abbr");
+    if (abbrInput && !abbrInput.dataset.touched) { abbrInput.value = tiClubAbbr(club); draft.abbr = abbrInput.value; }
+    $("ti-clubs").querySelectorAll("[data-ti-club]").forEach(b => b.classList.toggle("selected", b === button));
     preview();
   });
   $("ti-save").onclick = () => {
@@ -367,21 +291,18 @@ resetGameData = function () {
 .gg-ti-label{display:block;font-size:13px;color:#9fb3a8;margin-bottom:6px}
 .gg-ti-input{width:100%;box-sizing:border-box;background:#0f3a26;border:1px solid #2fbf71;border-radius:12px;color:#fff;padding:10px 12px;font:600 16px Cairo,sans-serif}
 .gg-ti-input:focus{outline:2px solid #2fbf71}
-.gg-ti-row{display:flex;flex-wrap:wrap;gap:8px}
-.gg-ti-frames{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.gg-ti-frame{background:#0f3a26;border:2px solid #1d5c3c;border-radius:10px;padding:4px;cursor:pointer;line-height:0}
-.gg-ti-frame.selected{border-color:#2fbf71}
-.gg-ti-inner{background:#0f3a26;border:2px solid #1d5c3c;border-radius:10px;padding:3px;cursor:pointer;line-height:0;color:#9fb3a8}
-.gg-ti-inner.selected{border-color:#2fbf71}
-.gg-ti-none{font-size:18px;line-height:34px;display:inline-block;width:34px;text-align:center}
-.gg-ti-swatch{width:34px;height:34px;border-radius:50%;border:2px solid #1d5c3c;cursor:pointer;padding:0}
-.gg-ti-swatch.selected{border-color:#fff;box-shadow:0 0 0 2px #2fbf71}
-.gg-ti-symbol.gg-ti-on{outline:2px solid #2fbf71}
 .gg-ti-chip{display:flex;align-items:center;gap:6px;background:rgba(15,58,38,.85);border:1px solid #2fbf71;border-radius:999px;padding:3px 10px 3px 6px;color:#fff;font:600 13px Cairo,sans-serif;cursor:pointer;max-width:44%}
-.gg-ti-chip svg{display:block;flex:none}
+.gg-ti-chip svg,.gg-ti-chip img{display:block;flex:none}
+.gg-ti-logo{display:block;object-fit:contain}
+.gg-ti-logo-dark{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
+.gg-ti-clubs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:210px;overflow-y:auto;margin-top:8px;padding:2px;-webkit-overflow-scrolling:touch}
+.gg-ti-club{background:#0f3a26;border:2px solid #1d5c3c;border-radius:10px;padding:4px;cursor:pointer;line-height:0;display:flex;justify-content:center}
+.gg-ti-club[hidden]{display:none!important}
+.gg-ti-club.selected{border-color:#2fbf71}
+.gg-ti-club img{object-fit:contain}
 .gg-ti-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gg-ti-home-crest{display:inline-flex;flex:none}
-.gg-ti-home-crest svg{display:block}
+.gg-ti-home-crest svg,.gg-ti-home-crest img{display:block}
 #home-team-summary .start-summary-title{display:flex;align-items:center;gap:8px}
 .gg-ti-home-col{display:flex;flex-direction:column;min-width:0}
 .gg-ti-home-col b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;

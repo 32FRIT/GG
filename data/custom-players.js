@@ -17,7 +17,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-leo-messi-119h7h0.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Inter Miami",
+    "league": "MLS"
   },
   {
     "n": "Diego Armando Maradona",
@@ -87,7 +89,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-cristiano-ronaldo-1falv0e.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Al Nassr",
+    "league": "Saudi Pro League"
   },
   {
     "n": "Neymar",
@@ -107,7 +111,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Santos",
+    "league": "Brasileirao Serie A"
   },
   {
     "n": "Zinedine Zidane",
@@ -162,7 +168,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-kylian-mbapp-1li4fde.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "Franz Beckenbauer",
@@ -376,7 +384,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-kylian-mbappe-n3jwym.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "Carlos Alberto",
@@ -410,7 +420,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-erling-haaland-17n4ar9.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
   },
   {
     "n": "Enzo Fernández",
@@ -429,7 +441,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-enzo-fern-ndez-4g8ru8.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
   },
   {
     "n": "Franco Baresi",
@@ -463,7 +477,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-lamine-yamal-38yvah.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
   },
   {
     "n": "Jude Bellingham",
@@ -485,7 +501,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-jude-bellingham-1fz4iu.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "Marco van Basten",
@@ -536,7 +554,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-michael-olise-1jdfahc.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
   },
   {
     "n": "Mohamed Salah",
@@ -555,7 +575,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-mohamed-salah-bp4rnd.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Trabzonspor",
+    "league": "Super Lig"
   },
   {
     "n": "Oliver Kahn",
@@ -592,7 +614,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-ousmane-demb-l-1lffxmd.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
   },
   {
     "n": "Pau Cubarsí",
@@ -608,7 +632,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-pau-cubars-1lv3g94.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
   },
   {
     "n": "Pedri",
@@ -629,7 +655,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-pedri-19qgh6v.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
   },
   {
     "n": "Sergio Busquets",
@@ -699,7 +727,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-rodri-1tzajbr.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
   },
   {
     "n": "Cha Bum Kun",
@@ -749,7 +779,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-thibaut-courtois-cpgdbc.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "Manuel Neuer",
@@ -765,7 +797,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-manuel-neuer-1qz0jrc.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
   },
   {
     "n": "Roberto Carlos",
@@ -981,7 +1015,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-harry-kane-1nvohj6.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
   },
   {
     "n": "Joan García",
@@ -997,7 +1033,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-joan-garc-a-y908ou.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
   },
   {
     "n": "Ricardo Kaká",
@@ -1110,7 +1148,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-luka-modri-q8xou0.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
   },
   {
     "n": "Raúl",
@@ -1208,7 +1248,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-vitinha-1sfixcw.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
   },
   {
     "n": "Wayne Rooney",
@@ -1277,7 +1319,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-virgil-van-dijk-bk11yx.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
   },
   {
     "n": "Fabio Cannavaro",
@@ -1311,7 +1355,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-achraf-hakimi-vc2ea5.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
   },
   {
     "n": "Alisson",
@@ -1327,7 +1373,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-alisson-s4eaks.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
   },
   {
     "n": "Carles Puyol",
@@ -1364,7 +1412,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-bruno-fernandes-1cdfc7l.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
   },
   {
     "n": "Didier Drogba",
@@ -1468,7 +1518,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-gabriel-1idhut9.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
   },
   {
     "n": "Gabriel Batistuta",
@@ -1500,7 +1552,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-gianluigi-donnarumma-oqnd7u.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
   },
   {
     "n": "Hristo Stoichkov",
@@ -1541,7 +1595,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-federico-valverde-17tbvc7.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "Florian Wirtz",
@@ -1560,7 +1616,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-florian-wirtz-11kpkl6.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
   },
   {
     "n": "Raphinha",
@@ -1582,7 +1640,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-raphinha-189auc8.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
   },
   {
     "n": "Hugo Sánchez",
@@ -1673,7 +1733,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-khvicha-kvaratskhelia-s6fjdb.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
   },
   {
     "n": "Lilian Thuram",
@@ -1711,7 +1773,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-joshua-kimmich-1mb2ubd.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
   },
   {
     "n": "Lúcio",
@@ -1763,7 +1827,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-nuno-mendes-5qelpx.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
   },
   {
     "n": "Marcel Desailly",
@@ -1935,7 +2001,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-vini-jr-dof6xj.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "Rio Ferdinand",
@@ -1967,7 +2035,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-alexander-isak-1qk5lbf.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
   },
   {
     "n": "Schweinsteiger",
@@ -2004,7 +2074,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-bukayo-saka-prs7xo.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
   },
   {
     "n": "Ronald Koeman",
@@ -2054,7 +2126,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-marc-cucurella-q3uu00.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   },
   {
     "n": "David Beckham",
@@ -2106,7 +2180,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": false,
     "eaId": null,
     "art": "./assets/custom-cards/custom-emiliano-mart-nez-6m3bdp.webp",
-    "isCustom": true
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
   },
   {
     "n": "Fernando Hierro",
@@ -2196,6 +2272,25 @@ window.GG_CUSTOM_PLAYERS = [
     "isIcon": true,
     "eaId": null,
     "art": "./assets/custom-cards/custom-gheorghe-hagi-1smbk8p.webp",
+    "isCustom": true
+  },
+  {
+    "n": "Thierry Henry",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Custom",
+    "era": "L",
+    "r": 91,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-thierry-henry-1b2uwlc.webp",
     "isCustom": true
   }
 ];

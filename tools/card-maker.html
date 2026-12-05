@@ -134,6 +134,22 @@
           </div>
           <p class="hint">اختار المنتخب من القائمة؛ علمه الصغير هيندمج في صورة WebP. شعار ICON بيتضاف تلقائيًا.</p>
         </details>
+        <details class="badge-controls" id="club-controls" open>
+          <summary>النادي والدوري (للكروت العادية، اختياري)</summary>
+          <div class="badge-fields">
+            <label for="club-name">النادي
+              <select id="club-name" name="club">
+                <option value="">اختار النادي</option>
+              </select>
+            </label>
+            <label for="league-name">الدوري
+              <select id="league-name" name="league">
+                <option value="">اختار الدوري</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">اختار النادي من القائمة (182 نادي، مقسمين بالدوري)، والدوري بيتملّي لوحده. الشعارات من assets/clubs و assets/leagues باسم الملف زي assets/clubs/real-madrid.webp (png أو svg كمان). لو الملف مش موجود بيتحط شعار مؤقت. كروت ICON مش بتاخد شعارات.</p>
+        </details>
         <label for="player-image">صورة اللاعب
           <input id="player-image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
         </label>
@@ -200,6 +216,13 @@
       let playerImage = null;
       let imageUrl = null;
       let nationFlagImage = null;
+      let clubLogoImage = null;
+      let leagueLogoImage = null;
+      const clubNameInput = document.getElementById("club-name");
+      const leagueNameInput = document.getElementById("league-name");
+      const CLUB_LEAGUE = {"Arsenal":"Premier League","Aston Villa":"Premier League","Bournemouth":"Premier League","Brentford":"Premier League","Brighton":"Premier League","Chelsea":"Premier League","Coventry City":"Premier League","Crystal Palace":"Premier League","Everton":"Premier League","Fulham":"Premier League","Hull City":"Premier League","Ipswich Town":"Premier League","Leeds United":"Premier League","Liverpool":"Premier League","Manchester City":"Premier League","Manchester United":"Premier League","Newcastle United":"Premier League","Nottingham Forest":"Premier League","Sunderland":"Premier League","Tottenham Hotspur":"Premier League","Alavés":"LaLiga","Athletic Club":"LaLiga","Atlético Madrid":"LaLiga","Barcelona":"LaLiga","Celta Vigo":"LaLiga","Deportivo La Coruña":"LaLiga","Elche":"LaLiga","Espanyol":"LaLiga","Getafe":"LaLiga","Levante":"LaLiga","Málaga":"LaLiga","Osasuna":"LaLiga","Racing Santander":"LaLiga","Rayo Vallecano":"LaLiga","Real Betis":"LaLiga","Real Madrid":"LaLiga","Real Sociedad":"LaLiga","Sevilla":"LaLiga","Valencia":"LaLiga","Villarreal":"LaLiga","Augsburg":"Bundesliga","Bayer Leverkusen":"Bundesliga","Bayern Munich":"Bundesliga","Borussia Dortmund":"Bundesliga","Borussia Mönchengladbach":"Bundesliga","Eintracht Frankfurt":"Bundesliga","Elversberg":"Bundesliga","FC Köln":"Bundesliga","Freiburg":"Bundesliga","Hamburg":"Bundesliga","Hoffenheim":"Bundesliga","Mainz 05":"Bundesliga","Paderborn":"Bundesliga","RB Leipzig":"Bundesliga","Schalke 04":"Bundesliga","Union Berlin":"Bundesliga","VfB Stuttgart":"Bundesliga","Werder Bremen":"Bundesliga","AC Milan":"Serie A","AS Roma":"Serie A","Atalanta":"Serie A","Bologna":"Serie A","Cagliari":"Serie A","Como":"Serie A","Fiorentina":"Serie A","Frosinone":"Serie A","Genoa":"Serie A","Inter Milan":"Serie A","Juventus":"Serie A","Lazio":"Serie A","Lecce":"Serie A","Monza":"Serie A","Napoli":"Serie A","Parma":"Serie A","Sassuolo":"Serie A","Torino":"Serie A","Udinese":"Serie A","Venezia":"Serie A","Angers":"Ligue 1","Auxerre":"Ligue 1","Brest":"Ligue 1","Le Havre":"Ligue 1","Le Mans":"Ligue 1","Lens":"Ligue 1","Lille":"Ligue 1","Lorient":"Ligue 1","Lyon":"Ligue 1","Marseille":"Ligue 1","Monaco":"Ligue 1","Nice":"Ligue 1","Paris FC":"Ligue 1","Paris Saint-Germain":"Ligue 1","Rennes":"Ligue 1","Strasbourg":"Ligue 1","Toulouse":"Ligue 1","Troyes":"Ligue 1","Abha":"Saudi Pro League","Al Ahli":"Saudi Pro League","Al Ettifaq":"Saudi Pro League","Al Faisaly":"Saudi Pro League","Al Fateh":"Saudi Pro League","Al Fayha":"Saudi Pro League","Al Hazem":"Saudi Pro League","Al Hilal":"Saudi Pro League","Al Ittihad":"Saudi Pro League","Al Khaleej":"Saudi Pro League","Al Kholood":"Saudi Pro League","Al Nassr":"Saudi Pro League","Al Qadsiah":"Saudi Pro League","Al Riyadh":"Saudi Pro League","Al Shabab":"Saudi Pro League","Al Taawoun":"Saudi Pro League","Diriyah Club":"Saudi Pro League","Neom":"Saudi Pro League","Atlanta United":"MLS","Austin FC":"MLS","CF Montréal":"MLS","Charlotte FC":"MLS","Chicago Fire":"MLS","Colorado Rapids":"MLS","Columbus Crew":"MLS","D.C. United":"MLS","FC Cincinnati":"MLS","FC Dallas":"MLS","Houston Dynamo":"MLS","Inter Miami":"MLS","LA Galaxy":"MLS","Los Angeles FC":"MLS","Minnesota United":"MLS","Nashville SC":"MLS","New England Revolution":"MLS","New York City FC":"MLS","New York Red Bulls":"MLS","Orlando City SC":"MLS","Philadelphia Union":"MLS","Portland Timbers":"MLS","Real Salt Lake":"MLS","San Diego FC":"MLS","San Jose Earthquakes":"MLS","Seattle Sounders":"MLS","Sporting Kansas City":"MLS","St. Louis City SC":"MLS","Toronto FC":"MLS","Vancouver Whitecaps":"MLS","Athletico Paranaense":"Brasileirao Serie A","Atlético Mineiro":"Brasileirao Serie A","Bahia":"Brasileirao Serie A","Botafogo":"Brasileirao Serie A","Bragantino":"Brasileirao Serie A","Chapecoense":"Brasileirao Serie A","Corinthians":"Brasileirao Serie A","Coritiba":"Brasileirao Serie A","Cruzeiro":"Brasileirao Serie A","Flamengo":"Brasileirao Serie A","Fluminense":"Brasileirao Serie A","Grêmio":"Brasileirao Serie A","Internacional":"Brasileirao Serie A","Mirassol":"Brasileirao Serie A","Palmeiras":"Brasileirao Serie A","Remo":"Brasileirao Serie A","Santos":"Brasileirao Serie A","São Paulo":"Brasileirao Serie A","Vasco da Gama":"Brasileirao Serie A","Vitória":"Brasileirao Serie A","Alanyaspor":"Super Lig","Amed":"Super Lig","Başakşehir":"Super Lig","Beşiktaş":"Super Lig","Erzurumspor":"Super Lig","Eyüpspor":"Super Lig","Fenerbahçe":"Super Lig","Galatasaray":"Super Lig","Gaziantep":"Super Lig","Gençlerbirliği":"Super Lig","Göztepe":"Super Lig","Kasımpaşa":"Super Lig","Kocaelispor":"Super Lig","Konyaspor":"Super Lig","Samsunspor":"Super Lig","Trabzonspor":"Super Lig","Çaykur Rizespor":"Super Lig","Çorum":"Super Lig"};
+      const LEAGUES = ["Bundesliga","Brasileirao Serie A","Ligue 1","LaLiga","MLS","Premier League","Saudi Pro League","Serie A","Super Lig"];
+      let logoRequest = { club: 0, league: 0 };
       let alternatePositionInputs = [];
       const positionGroups = {
         GK: "G", CB: "D", LB: "D", RB: "D",
@@ -324,6 +347,55 @@ const cardStyles = {
         ctx.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
       }
 
+      // Club and league logos: fit in a square, and give dark logos a very thin white outline
+      // so they stay visible on dark cards (same rule as the baked cards: 50%+ of pixels very dark).
+      const preparedLogos = new WeakMap();
+      function prepareLogo(image) {
+        if (preparedLogos.has(image)) return preparedLogos.get(image);
+        const iw = image.naturalWidth || image.width, ih = image.naturalHeight || image.height;
+        const N = 176, scale = Math.min(N / iw, N / ih), dw = iw * scale, dh = ih * scale;
+        const base = document.createElement("canvas");
+        base.width = base.height = N;
+        const b = base.getContext("2d");
+        b.drawImage(image, (N - dw) / 2, (N - dh) / 2, dw, dh);
+        let dark = false;
+        try {
+          const data = b.getImageData(0, 0, N, N).data;
+          let opaque = 0, low = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] > 128) {
+              opaque++;
+              if (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2] < 60) low++;
+            }
+          }
+          dark = opaque > 0 && low / opaque >= 0.5;
+        } catch (error) { dark = false; }
+        let result = base;
+        if (dark) {
+          const out = document.createElement("canvas");
+          out.width = out.height = N;
+          const o = out.getContext("2d");
+          const tint = document.createElement("canvas");
+          tint.width = tint.height = N;
+          const t = tint.getContext("2d");
+          const r = 3.6;
+          for (let a = 0; a < 16; a++) {
+            t.drawImage(base, Math.cos(a * Math.PI / 8) * r, Math.sin(a * Math.PI / 8) * r);
+          }
+          t.globalCompositeOperation = "source-in";
+          t.fillStyle = "#fff";
+          t.fillRect(0, 0, N, N);
+          o.drawImage(tint, 0, 0);
+          o.drawImage(base, 0, 0);
+          result = out;
+        }
+        preparedLogos.set(image, result);
+        return result;
+      }
+      function drawLogo(ctx, image, x, y, width, height) {
+        ctx.drawImage(prepareLogo(image), x, y, width, height);
+      }
+
       function traceCardShape(ctx) {
         ctx.beginPath();
         // FIFA FUT Shield Silhouette: smooth symmetric top crown, parallel vertical sides, tapered shield base
@@ -384,17 +456,29 @@ const cardStyles = {
         ctx.restore();
       }
 
+      // Badge row. ICON cards: flag + gold badge at y=670 (unchanged).
+      // Other cards: flag | league logo | club crest, centred, 62 apart, just under the divider
+      // line (y=658, logos 44x44, flag 48x30). With no logo the flag stays at y=670 as before.
       function drawCardBadges(ctx, style) {
+        const isIcon = cardTypeInput.value === "icon";
         const items = [];
         if (nationFlagImage) items.push("nation");
-        if (cardTypeInput.value === "icon") items.push("retired");
+        if (isIcon) items.push("retired");
+        else {
+          if (leagueLogoImage) items.push("league");
+          if (clubLogoImage) items.push("club");
+        }
         if (!items.length) return;
-        const gap = 58;
+        const hasLogos = !isIcon && (leagueLogoImage || clubLogoImage);
+        const rowY = hasLogos ? 658 : 670;
+        const gap = hasLogos ? 62 : 58;
         const firstCenter = 300 - (items.length - 1) * gap / 2;
         items.forEach((item, index) => {
           const centerX = firstCenter + index * gap;
-          if (item === "nation") drawNationFlag(ctx, nationFlagImage, centerX, 670);
-          else drawRetiredBadge(ctx, centerX, 670, style);
+          if (item === "nation") drawNationFlag(ctx, nationFlagImage, centerX, rowY);
+          else if (item === "league") drawLogo(ctx, leagueLogoImage, centerX - 22, rowY - 22, 44, 44);
+          else if (item === "club") drawLogo(ctx, clubLogoImage, centerX - 22, rowY - 22, 44, 44);
+          else drawRetiredBadge(ctx, centerX, rowY, style);
         });
       }
 
@@ -953,6 +1037,56 @@ function drawCard() {
         image.src = imageUrl;
       });
 
+      // Logo files: assets/clubs/<slug>.(png|webp|svg) and assets/leagues/<slug>.(png|webp|svg).
+      // slug = lowercase name, every run of non-letters/digits becomes "-". No file = grey placeholder badge.
+      function logoSlug(name) {
+        return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+      function placeholderLogo(name) {
+        const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 3).toUpperCase();
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 128;
+        const c = canvas.getContext("2d");
+        c.fillStyle = "#2b3440"; c.beginPath(); c.arc(64, 64, 60, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#8a96a6"; c.lineWidth = 6; c.stroke();
+        c.fillStyle = "#e8edf3"; c.font = "bold 48px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText(initials, 64, 68);
+        canvas.__placeholder = true;
+        return canvas;
+      }
+      function loadLogoFile(kind, name) {
+        const request = ++logoRequest[kind];
+        const assign = img => { if (kind === "club") clubLogoImage = img; else leagueLogoImage = img; logoStatus(kind, name, img); };
+        if (!name) { assign(null); drawCard(); return; }
+        const base = `../assets/${kind === "club" ? "clubs" : "leagues"}/${logoSlug(name)}`;
+        const exts = ["webp", "png", "svg"];
+        const tryNext = index => {
+          if (request !== logoRequest[kind]) return;
+          if (index >= exts.length) { assign(placeholderLogo(name)); drawCard(); return; }
+          const image = new Image();
+          image.onload = () => { if (request !== logoRequest[kind]) return; assign(image); drawCard(); };
+          image.onerror = () => tryNext(index + 1);
+          image.src = `${base}.${exts[index]}`;
+        };
+        tryNext(0);
+      }
+      function logoStatus(kind, name, img) {
+        const label = kind === "club" ? "شعار" : "شعار دوري";
+        if (!name) return;
+        if (img && img.__placeholder) setStatus(`مفيش ملف ${label} ${name} في assets؛ اتحط شعار مؤقت.`, true);
+        else setStatus(`${label} ${name} جاهز للدمج في الكارت.`, false);
+      }
+      clubNameInput.addEventListener("change", () => {
+        const league = CLUB_LEAGUE[clubNameInput.value];
+        if (league) leagueNameInput.value = league;
+        loadLogoFile("club", clubNameInput.value);
+        loadLogoFile("league", leagueNameInput.value);
+      });
+      leagueNameInput.addEventListener("change", () => loadLogoFile("league", leagueNameInput.value));
+      cardTypeInput.addEventListener("change", () => {
+        document.getElementById("club-controls").style.display = cardTypeInput.value === "icon" ? "none" : "";
+      });
+
       form.addEventListener("submit", event => {
         event.preventDefault();
         const name = nameInput.value.trim();
@@ -998,6 +1132,12 @@ function drawCard() {
             art: `./assets/custom-cards/${filename}`,
             isCustom: true
           };
+          const clubValue = clubNameInput.value.trim();
+          const leagueValue = leagueNameInput.value.trim();
+          if (cardTypeInput.value !== "icon") {
+            if (clubValue) player.club = clubValue;
+            if (leagueValue) player.league = leagueValue;
+          }
           const existingIndex = stagedCustomPlayers.findIndex(entry =>
             entry && typeof entry.n === "string" && entry.n.trim().toLowerCase() === name.toLowerCase());
           if (existingIndex < 0) stagedCustomPlayers.push(player);
@@ -1018,6 +1158,13 @@ function drawCard() {
       });
 
       initializeAlternatePositions();
+      [...LEAGUES].sort((a, b) => a.localeCompare(b)).forEach(league => {
+        leagueNameInput.add(new Option(league, league));
+        const group = document.createElement("optgroup");
+        group.label = league;
+        Object.keys(CLUB_LEAGUE).filter(n => CLUB_LEAGUE[n] === league).sort((a, b) => a.localeCompare(b)).forEach(n => group.appendChild(new Option(n, n)));
+        clubNameInput.appendChild(group);
+      });
       initializeNationOptions();
       syncAlternatePositions();
       drawCard();

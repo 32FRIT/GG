@@ -557,21 +557,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Alisson",
-      "p": "G",
-      "nat": "Brazil",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 89,
-      "price": 650000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 212831,
-      "id": 212831,
-      "role": "GK"
-    },
-    {
       "n": "Dayot Upamecano",
       "p": "D",
       "nat": "France",
