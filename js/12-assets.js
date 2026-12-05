@@ -297,15 +297,20 @@
         const running = state.running;
         const failed = state.failed.length + state.uncached;
         const pct = percent();
+        const imageUpdates = stored.at && manifest ? staleUrls().length : 0;
+        const hasImageUpdate = imageUpdates > 0 && !running;
+        const title = hasImageUpdate ? "تحديث صور اللاعبين" : "صور اللعبة";
         const meta = running
           ? `بنجهز الصور… ${pct}%`
           : failed
             ? "التحميل لم يكتمل"
-            : `لسه مش متحملة · ${ASSET_SIZE_LABEL}`;
+            : hasImageUpdate
+              ? `فيه ${imageUpdates} صورة محتاجة تحديث`
+              : `لسه مش متحملة · ${ASSET_SIZE_LABEL}`;
         slot.innerHTML = `<div class="asset-card">
       <div class="asset-row">
-        <span><b class="asset-title">صور اللعبة</b><span class="asset-meta">${meta}</span></span>
-        ${running ? "" : `<button class="btn g sm" id="asset-go" type="button">${failed ? "كمّل التحميل" : "تحميل الأصول"}</button>`}
+        <span><b class="asset-title">${title}</b><span class="asset-meta">${meta}</span></span>
+        ${running ? "" : `<button class="btn g sm" id="asset-go" type="button">${failed ? "كمّل التحميل" : hasImageUpdate ? "تحديث الصور" : "تحميل الأصول"}</button>`}
       </div>
       ${running ? `<div class="asset-track"><i id="asset-panel-bar" style="width:${pct}%"></i></div>` : ""}
     </div>`;
