@@ -23,6 +23,10 @@
   var INVITE_MS = 180000;                /* الدعوة بتنتهي بعد 3 دقايق */
   var STYLE_ID = "ggf-style";
 
+  /* إشعارات الجهاز (Web Push). المفتاح العام بيتجاب من الفانكشن، فلو الفانكشن مش متركّبة الكارت بيختفي. */
+  var PUSH_FN = CFG.url + "/functions/v1/send-push";
+  var push = { st: "hidden", key: "", checked: false };   /* hidden | ios | off | on | denied | busy */
+
   var state = {
     friends: [],
     requests: [],
@@ -639,6 +643,8 @@
       ".ggf-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}",
       ".ggf-badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--ac);color:#04150d;font-size:11px;font-weight:900;line-height:20px;text-align:center;flex:0 0 auto}",
       ".ggf-empty{padding:18px 14px;text-align:center;color:var(--mu);font-size:12.5px;font-weight:700;line-height:1.9}",
+      ".ggf-push{display:flex;align-items:center;gap:10px}",
+      ".ggf-pushtx{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.7;color:var(--mu)}",
       ".ggf-h{font-size:12px;font-weight:900;color:var(--mu);margin:2px 2px 6px}",
       ".ggf-crest{width:34px;height:34px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05);display:grid;place-items:center}",
       ".ggf-msgs{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:200px;max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}",
@@ -717,9 +723,100 @@
     }
   }
 
+  /* ---------- إشعارات الجهاز ---------- */
+  function pushSupported() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function isStandalone() {
+    try { return window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches; }
+    catch (e) { return false; }
+  }
+  function keyBytes(b64) {
+    var s = (b64 + "=".repeat((4 - b64.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(s), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function pushSave(sub) {
+    var j = sub.toJSON ? sub.toJSON() : {};
+    var k = j.keys || {};
+    return api("/rest/v1/rpc/gg_push_save", { method: "POST", body: { p_endpoint: sub.endpoint, p_p256dh: k.p256dh || "", p_auth: k.auth || "" } });
+  }
+  function pushInit() {
+    if (push.checked) return;
+    push.checked = true;
+    fetch(PUSH_FN + "?key=1", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.key) { push.st = "hidden"; return; }
+        push.key = j.key;
+        if (!pushSupported()) { push.st = (isIOS() && !isStandalone()) ? "ios" : "hidden"; return; }
+        if (Notification.permission === "denied") { push.st = "denied"; return; }
+        return navigator.serviceWorker.ready
+          .then(function (reg) { return reg.pushManager.getSubscription(); })
+          .then(function (sub) {
+            push.st = sub && Notification.permission === "granted" ? "on" : "off";
+            if (sub && push.st === "on") pushSave(sub).catch(function () { });   /* تجديد صامت */
+          });
+      })
+      .catch(function () { push.st = "hidden"; })
+      .then(function () { renderFriends(); });
+  }
+  function pushEnable() {
+    if (push.st === "busy") return;
+    var perm = Notification.requestPermission();   /* لازم تتندهي من نفس الضغطة */
+    push.st = "busy"; renderFriends();
+    Promise.resolve(perm).then(function (p) {
+      if (p !== "granted") throw { denied: true };
+      return navigator.serviceWorker.ready;
+    }).then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (s) {
+        return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(push.key) });
+      });
+    }).then(function (sub) { return pushSave(sub); })
+      .then(function () { push.st = "on"; toastSafe("الإشعارات اتفعّلت"); })
+      .catch(function (e) {
+        push.st = e && e.denied ? "denied" : "off";
+        toastSafe(e && e.denied ? "الإشعارات مقفولة من إعدادات الجهاز" : "ماقدرناش نفعّل الإشعارات، جرّب تاني");
+      })
+      .then(renderFriends);
+  }
+  function pushDisable() {
+    if (push.st === "busy") return;
+    push.st = "busy"; renderFriends();
+    navigator.serviceWorker.ready
+      .then(function (reg) { return reg.pushManager.getSubscription(); })
+      .then(function (sub) {
+        if (!sub) return;
+        var ep = sub.endpoint;
+        return sub.unsubscribe().then(function () {
+          return api("/rest/v1/rpc/gg_push_remove", { method: "POST", body: { p_endpoint: ep } }).catch(function () { });
+        });
+      })
+      .then(function () { push.st = "off"; toastSafe("الإشعارات اتقفلت"); })
+      .catch(function () { push.st = "on"; })
+      .then(renderFriends);
+  }
+  function pushCardHTML() {
+    var st = push.st;
+    if (st === "hidden") return "";
+    var text = st === "on" ? "الإشعارات شغالة: هيجيلك إشعار لما حد يتحداك أو يبعتلك رسالة."
+      : st === "denied" ? "الإشعارات مقفولة من إعدادات الجهاز. افتحها من هناك وارجع هنا."
+      : st === "ios" ? "عشان الإشعارات تشتغل على الآيفون: ضيف اللعبة للشاشة الرئيسية وافتحها من الأيقونة."
+      : "فعّل الإشعارات عشان يجيلك تنبيه لما حد يتحداك أو يبعتلك رسالة وإنت برا اللعبة.";
+    var btn = st === "on" ? '<button class="ggf-btn sm g" id="ggf-push-off">إيقاف</button>'
+      : st === "off" ? '<button class="ggf-btn sm" id="ggf-push-on">تفعيل</button>'
+      : st === "busy" ? '<button class="ggf-btn sm" disabled>...</button>' : "";
+    return '<div class="ggf-card ggf-push"><div class="ggf-pushtx">' + esc(text) + '</div>' + btn + '</div>';
+  }
+
   function renderFriends() {
     var app = appEl();
     if (!app || state.chat || state.team) return;
+    if (session()) pushInit();
     app.innerHTML = friendsHTML();
     bindFriends();
   }
@@ -814,6 +911,7 @@
       searchHTML +
       reqHTML +
       listHTML +
+      pushCardHTML() +
       '</main>';
   }
 
@@ -825,6 +923,10 @@
       stopChatPolling();
       if (typeof screenHome === "function") screenHome();
     };
+    var pOn = document.getElementById("ggf-push-on");
+    if (pOn) pOn.onclick = pushEnable;
+    var pOff = document.getElementById("ggf-push-off");
+    if (pOff) pOff.onclick = pushDisable;
     var login = document.getElementById("ggf-login");
     if (login) login.onclick = function () {
       if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open();
