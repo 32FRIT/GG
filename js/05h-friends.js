@@ -941,12 +941,9 @@
       }
     } catch (e) { coachObj = null; }
 
-    var coachHTML = "";
-    if (coachObj && typeof coachCardHTML === "function") {
-      try {
-        coachHTML = '<div class="squad-coach-card" aria-label="مدرب ' + esc(coachObj.n) + '">' + coachCardHTML(coachObj, "squad-coach") + '</div>';
-      } catch (e) { coachHTML = ""; }
-    }
+    var coachHTML = coachObj
+      ? '<span class="btn g sm ggf-ro" aria-label="مدرب ' + esc(coachObj.n) + '">' + esc(coachObj.n) + '</span>'
+      : "";
 
     var overlay =
       '<div class="squad-topline">' +
@@ -961,8 +958,8 @@
         '<span class="ggf-who-t">' + esc(presenceText(on, friend.seen_at)) + '</span></span>' +
         '<span class="btn g sm ggf-ro" aria-disabled="true">الخطة · <span dir="ltr">' + esc(club.formation) + '</span></span>' +
       '</div>' +
-      coachHTML +
       '<div class="squad-pitch-actions">' +
+        coachHTML +
         '<button class="btn g sm" id="ggf-team-chat" type="button">شات</button>' +
         '<button class="btn g sm" id="ggf-team-chal" type="button">تحديه في ماتش</button>' +
         '<button class="btn g sm" id="ggf-team-del" type="button">شيله</button>' +
