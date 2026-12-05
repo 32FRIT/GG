@@ -647,16 +647,24 @@
       ".ggf-pushtx{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.7;color:var(--mu)}",
       ".ggf-h{font-size:12px;font-weight:900;color:var(--mu);margin:2px 2px 6px}",
       ".ggf-crest{width:34px;height:34px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05);display:grid;place-items:center}",
-      ".ggf-msgs{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:200px;max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}",
-      ".ggf-chat{min-height:calc(100vh - 120px)}",
-      ".ggf-chat .ggf-msgs{flex:1 1 auto;max-height:none;min-height:160px}",
-      ".ggf-b{max-width:80%;padding:9px 12px;border-radius:15px;font-size:13.5px;line-height:1.65;word-break:break-word}",
-      ".ggf-b.me{align-self:flex-end;background:rgba(46,224,138,.14);border:1px solid rgba(46,224,138,.34)}",
-      ".ggf-b.them{align-self:flex-start;background:var(--card2,#143322);border:1px solid var(--line)}",
-      ".ggf-b .t{display:block;margin-top:3px;color:var(--mu);font-size:10.5px;font-weight:700}",
+      ".ggf-msgs{display:flex;flex-direction:column;gap:12px;padding:14px;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid rgba(177,220,197,.22);border-radius:20px;background:rgba(5,27,18,.34)}",
+      "html.ggf-chat-open,body.ggf-chat-open{height:100%;overflow:hidden!important;overscroll-behavior:none!important}",
+      ".ggf-chat-screen{position:fixed!important;inset:0!important;z-index:1000;box-sizing:border-box;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);gap:12px;background:var(--bg,#07130d)}",
+      ".ggf-chat-screen>.hdr{flex:0 0 auto;min-height:54px}",
+      ".ggf-chat-screen .ggf-msgs{flex:1 1 0;min-height:0;max-height:none;}",
+      ".ggf-message-row{display:flex;flex-direction:column;gap:3px;max-width:86%;min-width:0}",
+      ".ggf-message-row.me{align-self:flex-end;align-items:flex-end}",
+      ".ggf-message-row.them{align-self:flex-start;align-items:flex-start}",
+      ".ggf-bubble{max-width:100%;box-sizing:border-box;padding:10px 14px;border-radius:17px;font-size:13.5px;line-height:1.7;word-break:break-word;box-shadow:0 2px 8px rgba(0,0,0,.08)}",
+      ".ggf-message-row.me .ggf-bubble{background:rgba(46,224,138,.16);border:1px solid rgba(46,224,138,.28);border-end-end-radius:6px}",
+      ".ggf-message-row.them .ggf-bubble{background:rgba(255,255,255,.075);border:1px solid rgba(210,232,220,.12);border-end-start-radius:6px}",
+      ".ggf-message-time{padding:0 6px;color:var(--mu);font-size:10px;font-weight:700;line-height:1.4;opacity:.9}",
       ".ggf-invite{display:flex;flex-direction:column;gap:7px;align-items:flex-start}",
       ".ggf-invite b{font-size:13px}",
-      ".ggf-send{display:flex;gap:8px}",
+      ".ggf-send{display:flex;flex:0 0 auto;align-items:center;gap:9px;padding:7px;border:1px solid rgba(177,220,197,.2);border-radius:20px;background:rgba(5,27,18,.78);box-shadow:0 5px 18px rgba(0,0,0,.12)}",
+      ".ggf-send .ggf-input{min-height:46px;padding:10px 14px;border-radius:15px;border:1px solid rgba(177,220,197,.14);background:rgba(255,255,255,.055)}",
+      ".ggf-send .ggf-btn{min-width:76px;min-height:46px;border-radius:15px;box-shadow:0 3px 10px rgba(46,224,138,.12)}",
+      "@media(max-width:600px){.ggf-chat-screen{padding-inline:10px}.ggf-chat-screen .ggf-msgs{padding:12px}.ggf-message-row{max-width:88%}}",
       ".ggf-sheet{display:flex;flex-direction:column;gap:10px;text-align:right;max-width:min(92vw,420px);margin:0 auto;box-sizing:border-box}",
       ".ggf-sheet .ggf-nm,.ggf-sheet .ggf-sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.7}",
       ".ggf-sheet .ggf-sub{font-size:12.5px}",
@@ -1176,7 +1184,9 @@
     var app = appEl();
     var friend = state.chat;
     if (!app || !friend) return;
-    app.innerHTML = '<main class="ggf-wrap ggf-chat">' + chatHeader(friend) +
+    document.documentElement.classList.add("ggf-chat-open");
+    document.body.classList.add("ggf-chat-open");
+    app.innerHTML = '<main class="ggf-wrap ggf-chat ggf-chat-screen">' + chatHeader(friend) +
       '<div class="ggf-msgs" id="ggf-msgs"></div>' +
       '<div class="ggf-send">' +
       '<input class="ggf-input" id="ggf-text" placeholder="اكتب رسالة" maxlength="400">' +
@@ -1185,6 +1195,8 @@
     document.getElementById("ggf-back").onclick = function () {
       stopChatPolling();
       state.chat = null;
+      document.documentElement.classList.remove("ggf-chat-open");
+      document.body.classList.remove("ggf-chat-open");
       if (state.chatFrom === "team" && state.team) { state.chatFrom = ""; renderTeam(); return; }
       state.chatFrom = "";
       screenFriends();
@@ -1240,6 +1252,7 @@
     try {
       time = new Date(m.created_at).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
     } catch (e) { time = ""; }
+    var content = "";
     if (m.kind === "invite") {
       var data = null;
       try { data = JSON.parse(m.body); } catch (e) { data = null; }
@@ -1247,22 +1260,26 @@
       var label = inviteLabel(data && data.game);
       if (data && (data.t === "no" || data.t === "yes" || data.t === "busy")) {
         var note = data.t === "no" ? "رفض الدعوة" : data.t === "yes" ? "قبل الدعوة" : "كان في ماتش";
-        return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' +
-          '<div class="ggf-invite"><span class="ggf-sub">' + esc(note) + '</span></div>' +
-          '<span class="t">' + esc(time) + '</span></div>';
+        content = '<div class="ggf-invite"><span class="ggf-sub">' + esc(note) + '</span></div>';
+      } else {
+        content = '<div class="ggf-invite"><b>دعوة ' + esc(label) + '</b>' +
+          (fresh && !mine ? '<button class="ggf-btn sm" data-join="' + esc(m.id) + '">انضم</button>' : '<span class="ggf-sub">' + (mine ? "مستني صاحبك ينضم" : "الدعوة انتهت") + '</span>') +
+          '</div>';
       }
-      return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' +
-        '<div class="ggf-invite"><b>دعوة ' + esc(label) + '</b>' +
-        (fresh && !mine ? '<button class="ggf-btn sm" data-join="' + esc(m.id) + '">انضم</button>' : '<span class="ggf-sub">' + (mine ? "مستني صاحبك ينضم" : "الدعوة انتهت") + '</span>') +
-        '</div><span class="t">' + esc(time) + '</span></div>';
+    } else {
+      content = esc(m.body);
     }
-    return '<div class="ggf-b ' + (mine ? "me" : "them") + '">' + esc(m.body) + '<span class="t">' + esc(time) + '</span></div>';
+    return '<div class="ggf-message-row ' + (mine ? "me" : "them") + '">' +
+      '<div class="ggf-bubble">' + content + '</div>' +
+      (time ? '<span class="ggf-message-time">' + esc(time) + '</span>' : '') +
+      '</div>';
   }
 
   function paintMessages(scroll) {
     var box = document.getElementById("ggf-msgs");
     if (!box) return;
     var msgs = state.messages || [];
+    var keepAtBottom = !scroll || (box.scrollHeight - box.scrollTop - box.clientHeight < 90);
     box.innerHTML = msgs.length
       ? msgs.map(bubble).join("")
       : '<div class="ggf-empty">ابدأ الكلام. لو عايز تتحداه، اضغط "تحدي" فوق.</div>';
@@ -1274,7 +1291,7 @@
         if (m) joinInvite(state.chat, m.body);
       };
     });
-    box.scrollTop = box.scrollHeight;
+    if (keepAtBottom) box.scrollTop = box.scrollHeight;
   }
 
   /* ---------- التشغيل ---------- */
