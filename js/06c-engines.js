@@ -2209,11 +2209,13 @@ function buildActions(goals) {
               extraGoals.push({ m: minute, type: "goal", who: taker, me: !side.mine, fromError: passerName });
             }
           } else if (chain < 0.34) {
-            const recover = pickPlayer(side, hashRoll(seed, minute, 640 + side.salt + idx * 43),
-              player => interceptWeight(player) * (player === passerPlayer ? 0 : 1));
-            const rrow = recover ? stats.get(sk(side.mine, recover)) : null;
+            /* تدخل الخصم على المدافع اللي ضيّع التمريرة. المدخل لازم يكون من الفريق التاني
+               (طلب تارق): قبل كده كان بيتسحب من نفس الفريق فكان بيطلع "لاعب بيدخل على زميله". */
+            const recover = pickPlayer(rival, hashRoll(seed, minute, 640 + side.salt + idx * 43),
+              player => interceptWeight(player) * Math.max(0.15, duelFit(player, passerPlayer)));
+            const rrow = recover ? stats.get(sk(!side.mine, recover)) : null;
             if (rrow) { addStat(rrow, minute, "tackles", 1); addStat(rrow, minute, "tacklesWon", 1); }
-            if (recover) commentary.push({ m: minute, type: "act", kind: "tackle", who: recover, with: passerName, me: side.mine, wm: side.mine });
+            if (recover) commentary.push({ m: minute, type: "act", kind: "tackle", who: recover, with: passerName, me: !side.mine, wm: side.mine });
           } else if (chain < 0.68) {
             const keeper = keeperOf(side);
             const taker = pickPlayer(rival, hashRoll(seed, minute, 650 + side.salt + idx * 47), shotWeight);
@@ -2439,7 +2441,19 @@ function buildActions(goals) {
       CG.teamTotals[key] = totals;
     });
     CG.stats = stats;
-    CG.commentary = commentary.filter(event => event.who);
+    /* حماية أخيرة: أي تدخل لازم يكون من فريقين مختلفين. لو اتولد بالغلط من نفس الفريق
+       بنشيل اسم اللاعب التاني والحدث يفضل تدخل فردي بدل ما يطلع زميل بيدخل على زميله. */
+    CG.commentary = commentary.filter(event => event.who).map(event => {
+      if (event.type !== "act" || event.kind !== "tackle" || !event.with) return event;
+      const withMine = typeof event.wm === "boolean" ? event.wm : !event.me;
+      if (event.with === event.who || !!withMine === !!event.me) {
+        const solo = Object.assign({}, event);
+        delete solo.with;
+        delete solo.wm;
+        return solo;
+      }
+      return event;
+    });
     return extraGoals;
   }
 
