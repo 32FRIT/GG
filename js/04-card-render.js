@@ -241,9 +241,54 @@
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
       return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
-    ${cardContent}
+    ${cardContent}${cardArt && x.isCustom ? statsOverlayHTML(x) : ""}
   </div>`;
     }
+    /* ===== إحصائيات الكارت (ATK/MID/DEF/GK): بتترسم فوق صورة الكارت من بيانات custom-players.js =====
+       الصورة نفسها من غير أرقام، فأي تعديل في "stats" بيظهر على طول من غير صور جديدة.
+       الإحداثيات على شبكة الكارت 600x732 (نفس شبكة card-maker) فبتتكبر وتصغر مع الكارت.
+       الصف بيظهر على كل الأحجام (على الكروت الصغيرة بيبقى صغير جدا بس موجود). */
+    const STAT_INK = { icon: "#f7d97a", legendary: "#f7d97a", special: "#fff1e0", gold: "#fbf0c2", silver: "#f5fbfd", bronze: "#ffe1bf" };
+    function cardStatsOf(x) {
+      let s = x && x.stats;
+      if (!s && x && typeof PLAYER_BY_NAME !== "undefined") { const p = PLAYER_BY_NAME.get(x.n); s = p && p.stats }
+      if (!s || typeof s !== "object") return null;
+      const out = [];
+      for (const k of ["atk", "mid", "def", "gk"]) {
+        const v = Math.round(Number(s[k]));
+        if (!Number.isFinite(v)) return null;
+        out.push(Math.max(1, Math.min(99, v)));
+      }
+      return out;
+    }
+    function statsOverlayHTML(x) {
+      const v = cardStatsOf(x);
+      if (!v) return "";
+      const inkRaw = (x.statColor || (typeof PLAYER_BY_NAME !== "undefined" && PLAYER_BY_NAME.get(x.n) || {}).statColor || "");
+      const ink = /^#[0-9a-f]{6}$/i.test(inkRaw) ? inkRaw : (STAT_INK[x.rarity] || STAT_INK.gold);
+      const labels = ["ATK", "MID", "DEF", "GK"];
+      let g = "";
+      v.forEach((n, i) => {
+        const cx = 300 + (i - 1.5) * 92;
+        g += `<text x="${cx}" y="598" class="fs-n">${n}</text><text x="${cx}" y="618" class="fs-l">${labels[i]}</text>`;
+        if (i) g += `<line x1="${300 + (i - 2) * 92}" y1="575" x2="${300 + (i - 2) * 92}" y2="622"/>`;
+      });
+      return `<span class="fc-stats" aria-hidden="true"><svg viewBox="0 0 600 732" preserveAspectRatio="none" style="--si:${ink}">${g}</svg></span>`;
+    }
+    (function injectStatsCss() {
+      if (typeof document === "undefined" || document.getElementById("gg-card-stats-style")) return;
+      const st = document.createElement("style");
+      st.id = "gg-card-stats-style";
+      st.textContent = `
+.fc.has-card-art > span.fc-stats{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
+.fc-stats svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.65))}
+.fc-stats text{fill:var(--si);text-anchor:middle;font-family:Lato,Carlito,"Segoe UI",Cairo,system-ui,sans-serif}
+.fc-stats .fs-n{font-size:31px;font-weight:900;stroke:var(--si);stroke-width:1}
+.fc-stats .fs-l{font-size:13px;font-weight:700;opacity:.85}
+.fc-stats line{stroke:var(--si);stroke-opacity:.4;stroke-width:1}`;
+      document.head.appendChild(st);
+    })();
+
     function backHTML(k, used) {
       return `<button class="fc back ${used ? "used" : ""}" data-k="${k}" aria-label="كارت مخفي ${k + 1}">
     <span>${used ? "✕" : "GG"}</span></button>`;

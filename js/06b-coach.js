@@ -21,7 +21,7 @@
     half: 1, elapsed: 0, minute: 1, running: false, paused: false, halftime: false,
     scoreMe: 0, scoreOpp: 0, feed: [], future: [], mine: true,
     subsLeft: MAX_SUBS, tacLeft: MAX_TAC, subOpen: false, subIn: -1, subOut: -1, subTimer: null,
-    timer: null, lastTs: 0, myName: "فريقي", oppName: "الخصم",
+    timer: null, lastTs: 0, myName: "فريقي", oppName: "الخصم", myIdentity: null, oppIdentity: null,
     tactics: null, tacticsBreakdown: null, split: null, oppSplit: null,
     used: [], sentOff: [], off: {}, offAt: {}, openCard: -1,
     penOpen: false, penTimer: null, penLeft: 0, penMine: true, penFoul: "", penReason: "",
@@ -40,7 +40,7 @@
     cm, oppPlayers, hashRoll, lineAverages, tacticSplit, tacticMid, sideProfile, oppTacticsFor, trapQuality, tacticFxRaw, tacticFx, mixFx, aggressionIncidents, shapeCounts, shapeAxes, shapeVec, shapeRaw, shapeBias, shapeFx, spScore, spRanked, spPick, spFx, spAdd, spBadgesHTML, matchFx, tireRate, tireEnter, tiredPct, playerFade, splitOf, teamSplit, oppSplit, expectedGoals, roleMul, focusMul, goalPool, goalAt, goalEvents, myPayload, recompute, newsOnly, minuteNow, cardReason, penaltyReason, penaltyFromFoul, penTakers, keeperName, ownGoalPool, keeperRating, penaltyGoalChance, textOf, newsTitle, newsSub, newsPair, liveTable, possession, momentum, fieldRows, zoneText, popupInfo, teamStats, statsBodyHTML, fitTight, lineupRowsHTML, ratingsObject, lineupPitchHTML, ovrBadge, lineupTabsHTML, wireLineupTabs, oppTeam, cardsOf, cardBadgeHTML, luBenchHTML, tireBarHTML, luPitchHTML, oppBenchCellsHTML, liveOppBenchHTML, benchOptions, slotGroup, canDropAt, oppRecalc, aiBenchFor, aiCoachTick, slotGroupOf, fitsSlotIn, canSwapPitch, halfEndMinute, queueChange, requestChange, onlineOnChange, finalStatsRowsHTML, finalTable, evPairs, emptyStats, addStat, statsUpTo, sidePlayers, throughBall, passTarget, buildActions, statLine, ratingOf, formationFits, pickedFormationFor, teamOverall, playersForFormation, onlineSend, onlineStopTimers, onlineBenchPayload, cleanOppBench, onlineSendPreview, onlineValidPreview, onlineTeamPayload, onlineValidTeam, naturalRoleId, sanitizeInt, normalizeTactics, ensureTactics, groupAvg, tacticsBreakdown, teamPower, chipHTML, coachFormationRowsHTML, tacticRowsHTML, tacticSectionHTML, bandFor, zoneCodeAt, playerCodes, positionTag, cardForSlot, slotRoleFor, tagFor, formationLabel, formationRows, defaultSpot, spotOf, displayRoleOf, layoutPlayers, pitchCardsHTML, benchRowHTML, coachName, canPlace, coachLineupSlot, coachLineupPlayer, coachPlayerSuitsSlot, coachLineupCanDrop, coachLineupTone, tacticLineText
   } = ENG;
   const {
-    HALF_MS, CHANGE_LEAD, intKey, NEUTRAL_FOR, SP_KEYS, initialOf, PITCH_ICON, usedName, isOff, inMatchOpts, TAC_LIVE, evMine, TACTIC_ROLES, PRESS_OPTIONS, FOCUS_OPTIONS, GROUP_META, clampNum, labelOf, shortName
+    HALF_MS, CHANGE_LEAD, intKey, NEUTRAL_FOR, SP_KEYS, initialOf, matchCrestHTML, PITCH_ICON, usedName, isOff, inMatchOpts, TAC_LIVE, evMine, TACTIC_ROLES, PRESS_OPTIONS, FOCUS_OPTIONS, GROUP_META, clampNum, labelOf, shortName
   } = ENG.__shared;
 
 
@@ -225,6 +225,8 @@
 .ggm-board{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:6px}
 .ggm-crest{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#04160d;background:linear-gradient(140deg,#2ee08a,#0f8f56);margin:0 auto}
 .ggm-crest.opp{background:linear-gradient(140deg,#8fa7ff,#3b5bd9);color:#f2f5ff}
+.ggm-crest.ggm-crest-img{background:none;border-radius:0}
+.ggm-crest-img img,.ggm-crest-img svg{display:block;width:100%;height:100%;object-fit:contain}
 .ggm-num{font-size:32px;font-weight:900;line-height:1}
 .ggm-colon{font-size:20px;font-weight:900;color:var(--mu)}
 .ggm-side small{font-size:10.5px;font-weight:800;color:var(--mu);display:block;text-align:center;margin-top:2px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -942,11 +944,11 @@
     <div class="ggm-top">
       <div class="ggm-comp">${esc(CG.compLabel)} · <span id="ggm-half">الشوط الأول</span></div>
       <div class="ggm-board">
-        <div class="ggm-side"><div class="ggm-crest">${esc(initialOf(CG.myName))}</div><small>${esc(CG.myName)}</small></div>
+        <div class="ggm-side">${matchCrestHTML(CG.myIdentity, CG.myName, false)}<small>${esc(CG.myName)}</small></div>
         <b class="ggm-num" id="ggm-sm">0</b>
         <span class="ggm-minpill" id="ggm-clock">1'</span>
         <b class="ggm-num" id="ggm-so">0</b>
-        <div class="ggm-side"><div class="ggm-crest opp">${esc(initialOf(CG.oppName))}</div><small>${esc(CG.oppName)}</small></div>
+        <div class="ggm-side">${matchCrestHTML(CG.oppIdentity, CG.oppName, true)}<small>${esc(CG.oppName)}</small></div>
       </div>
       <div class="ggm-poss">
         <b id="ggm-poss-me-t">${pct}%</b>
@@ -1441,7 +1443,9 @@
     const fitSheet = () => {
       const box = sheet.querySelector(".ggm-lu-sheet");
       if (!box || document.documentElement.classList.contains("gg-dragging")) return;
-      const pitch = box.querySelector("#ggm-lu-pitch");
+      /* لازم نقيس الملعب الظاهر: لما تشكيلة الخصم مفتوحة ملعبك مخفي (عرضه 0) فالكروت كانت بتصغر */
+      const view = box.querySelector(".match-lineup-view:not([hidden])");
+      const pitch = (view && (view.querySelector("#ggm-lu-pitch") || view.querySelector(".match-pitch, .pitch"))) || box.querySelector("#ggm-lu-pitch");
       const cols = Math.max(1, Number(pitch && pitch.style.getPropertyValue("--cols")) || 4);
       const inner = (pitch ? pitch.clientWidth : box.clientWidth) - 10;
       const cap = Math.max(30, Math.min(104, Math.floor(inner / cols) - 6));
@@ -2029,6 +2033,7 @@
       CG.level = "online";
       CG.opp = online.opp;
       CG.oppName = online.oppName || "الخصم";
+      CG.oppIdentity = online.oppIdentity || null;
       CG.compLabel = "أونلاين";
     } else {
       CG.level = level.id;
@@ -2037,6 +2042,7 @@
       CG.aiLastMin = 0;
       CG.opp.aiSubAt = 0; CG.opp.aiPressAt = 0;
       CG.oppName = "الخصم";
+      CG.oppIdentity = null;
       CG.compLabel = `ضد الخصم · ${level.name || ""}`;
     }
     const pickedFormation = preparedLineup ? preparedLineup.formation : pickedFormationFor(setup);
@@ -2100,6 +2106,7 @@
     CG.penTimer = null;
     const identity = typeof loadTeamIdentity === "function" ? loadTeamIdentity() : null;
     CG.myName = identity && identity.name ? identity.name : "فريقي";
+    CG.myIdentity = identity || null;
     recompute(0);
     CG.live = true;
     gameLive = true;
@@ -2247,7 +2254,7 @@
       formation: o.formation, slots: o.slots, coach: o.coach, seed: CG.guest ? seed : ((seed + 1) >>> 0),
       shownBench: (o.bench || []).slice(), usedBench: []
     };
-    startMatch(null, { seed: seed, opp: opp, oppTactics: o.tactics, oppName: o.name, guest: CG.guest });
+    startMatch(null, { seed: seed, opp: opp, oppTactics: o.tactics, oppName: o.name, oppIdentity: o.identity || null, guest: CG.guest });
     CG.onlineStarted = true;
   }
 

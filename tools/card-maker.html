@@ -69,6 +69,11 @@
       .preview-panel { grid-row: 1; }
       canvas { width: min(64vw, 220px); }
     }
+  .stat-fields{border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;margin:0}
+    .stat-fields legend{font-size:.85rem;padding:0 6px}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .stat-grid label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.8rem;text-align:center}
+    .stat-grid input{width:100%;min-width:0;text-align:center}
   </style>
 </head>
 <body>
@@ -86,6 +91,16 @@
         <label for="player-price">السعر في اللعبة (كوينز)
           <input id="player-price" name="price" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 50000" required>
         </label>
+        <fieldset class="stat-fields">
+          <legend>الإحصائيات (بتتعرض فوق الكارت من البيانات، مبتأثرش على الماتش)</legend>
+          <div class="stat-grid">
+            <label for="stat-atk">ATK<input id="stat-atk" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+            <label for="stat-mid">MID<input id="stat-mid" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+            <label for="stat-def">DEF<input id="stat-def" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+            <label for="stat-gk">GK<input id="stat-gk" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="hint">بتتملّي لوحدها من التقييم والمركز. عدّلها لو عايز رقم تاني.</p>
+        </fieldset>
         <label for="card-type">نوع الكارت
           <select id="card-type" name="type" required>
             <option value="icon">ICON</option>
@@ -456,32 +471,6 @@ const cardStyles = {
         ctx.restore();
       }
 
-      // Badge row. ICON cards: flag + gold badge at y=670 (unchanged).
-      // Other cards: flag | league logo | club crest, centred, 62 apart, just under the divider
-      // line (y=658, logos 44x44, flag 48x30). With no logo the flag stays at y=670 as before.
-      function drawCardBadges(ctx, style) {
-        const isIcon = cardTypeInput.value === "icon";
-        const items = [];
-        if (nationFlagImage) items.push("nation");
-        if (isIcon) items.push("retired");
-        else {
-          if (leagueLogoImage) items.push("league");
-          if (clubLogoImage) items.push("club");
-        }
-        if (!items.length) return;
-        const hasLogos = !isIcon && (leagueLogoImage || clubLogoImage);
-        const rowY = hasLogos ? 658 : 670;
-        const gap = hasLogos ? 62 : 58;
-        const firstCenter = 300 - (items.length - 1) * gap / 2;
-        items.forEach((item, index) => {
-          const centerX = firstCenter + index * gap;
-          if (item === "nation") drawNationFlag(ctx, nationFlagImage, centerX, rowY);
-          else if (item === "league") drawLogo(ctx, leagueLogoImage, centerX - 22, rowY - 22, 44, 44);
-          else if (item === "club") drawLogo(ctx, clubLogoImage, centerX - 22, rowY - 22, 44, 44);
-          else drawRetiredBadge(ctx, centerX, rowY, style);
-        });
-      }
-
       function drawMetalFrame(ctx, style) {
         traceCardShape(ctx);
         ctx.save();
@@ -719,36 +708,122 @@ const cardStyles = {
         ctx.restore();
       }
 
-      function drawBlurLayer(ctx, blur, fadeStart, fadeEnd) {
-        const zoom = Number(zoomInput.value) / 100;
-        // Preserve the existing framing at defaults while making slider changes move the photo naturally.
-        const focusX = 100 - Number(photoXInput.value);
-        const focusY = 70 - Number(photoYInput.value);
-        const b = blurContext;
-        b.setTransform(1, 0, 0, 1, 0, 0);
-        b.clearRect(0, 0, 600, 732);
-        b.filter = `blur(${blur}px) saturate(1.08) contrast(1.04)`;
-        drawCover(b, playerImage, 0, 0, 600, 732, zoom, focusX, focusY);
-        b.filter = "none";
-        b.globalCompositeOperation = "destination-in";
-        const mask = b.createLinearGradient(0, fadeStart, 0, fadeEnd);
-        mask.addColorStop(0, "rgba(0,0,0,0)");
-        mask.addColorStop(1, "rgba(0,0,0,1)");
-        b.fillStyle = mask;
-        b.fillRect(0, 0, 600, 732);
-        b.globalCompositeOperation = "source-over";
-        ctx.drawImage(blurCanvas, 0, 0, 600, 732);
+      // Stats: derived from OVR + role with a name-seeded spread (FNV-1a). Display only.
+      const STAT_PROFILE = {
+        ST:[2,-12,-46],CF:[2,-10,-44],LW:[1,-6,-40],RW:[1,-6,-40],LM:[-1,-4,-34],RM:[-1,-4,-34],
+        CAM:[-2,1,-36],CM:[-10,2,-20],CDM:[-22,0,-4],LB:[-14,-8,-2],RB:[-14,-8,-2],LWB:[-12,-6,-2],RWB:[-12,-6,-2],CB:[-38,-22,2]
+      };
+      function statHash(s) { let x = 2166136261; for (const c of s) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; }
+      function statSpread(name, k, amp) { return (statHash(name + "|" + k) % (2 * amp + 1)) - amp; }
+      function statClamp(v) { return Math.max(1, Math.min(99, Math.round(v))); }
+      function defaultStats(name, role, r) {
+        if (role === "GK") {
+          return { atk: statClamp(10 + statSpread(name, "a", 4)), mid: statClamp(r * 0.42 + statSpread(name, "m", 4)),
+            def: statClamp(r * 0.6 + statSpread(name, "d", 4)), gk: statClamp(r + statSpread(name, "g", 1)) };
+        }
+        const o = STAT_PROFILE[role] || STAT_PROFILE.CM;
+        return { atk: statClamp(r + o[0] + statSpread(name, "a", 3)), mid: statClamp(r + o[1] + statSpread(name, "m", 3)),
+          def: statClamp(r + o[2] + statSpread(name, "d", 3)), gk: statClamp(6 + (statHash(name + "|g") % 9)) };
+      }
+      const statInputs = { atk: document.getElementById("stat-atk"), mid: document.getElementById("stat-mid"),
+        def: document.getElementById("stat-def"), gk: document.getElementById("stat-gk") };
+      let statsEdited = false;
+      function readStats() {
+        const out = {};
+        Object.keys(statInputs).forEach(k => { out[k] = statClamp(Number(statInputs[k].value) || 1); });
+        return out;
+      }
+      function autofillStats() {
+        if (statsEdited) return;
+        const r = Number(ovrInput.value);
+        const s = defaultStats(nameInput.value.trim() || "x", positionInput.value || "CM", Number.isFinite(r) && r > 0 ? r : 80);
+        Object.keys(s).forEach(k => { statInputs[k].value = s[k]; });
       }
 
-      // Progressive bottom fade: the lower it goes, the blurrier it gets
-      function drawPhotoBlurFade(ctx) {
-        if (!playerImage || !blurContext) return;
-        drawBlurLayer(ctx, 8, 360, 490);
-        drawBlurLayer(ctx, 18, 440, 580);
-        drawBlurLayer(ctx, 32, 520, 680);
+      // Native background: gradient + pattern, clipped to the card shape by the caller.
+      function drawCardBackground(ctx, style) {
+        const bg = ctx.createLinearGradient(0, 0, 600 * Math.cos(160 * Math.PI / 180), 600 * Math.sin(160 * Math.PI / 180));
+        bg.addColorStop(0, style.g1);
+        bg.addColorStop(0.52, style.g2);
+        bg.addColorStop(1, style.g1);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 600, 732);
+        drawPattern(ctx, style);
       }
 
-function drawCard() {
+      // Bottom info block (layout C): name, 4 stats, flag / league / club row. No divider line.
+      // o = { name, nameColor, stats:{atk,mid,def,gk}, isIcon, flag, league, club }
+      function drawCardBottom(ctx, style, o) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = o.nameColor || style.ink;
+        ctx.shadowColor = "rgba(0,0,0,0.72)";
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 2;
+        const nameWidth = 480;
+        let nameSize = 44;
+        const nameText = o.name || "اسم اللاعب";
+        ctx.font = `900 ${nameSize}px system-ui, sans-serif`;
+        while (ctx.measureText(nameText).width > nameWidth && nameSize > 20) {
+          nameSize -= 2;
+          ctx.font = `900 ${nameSize}px system-ui, sans-serif`;
+        }
+        ctx.fillText(nameText, 300, 548, nameWidth);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // The stats row is drawn live by the game from "stats" in custom-players.js; exported art leaves this band empty.
+        if (!o.noStats) {
+          // Stats: number on top, label below, 4 columns with thin separators.
+          const cols = [["ATK", o.stats.atk], ["MID", o.stats.mid], ["DEF", o.stats.def], ["GK", o.stats.gk]];
+          const colW = 92;
+          const statColor = o.nameColor || style.ink;
+          cols.forEach((col, i) => {
+            const cx = 300 + (i - 1.5) * colW;
+            ctx.shadowColor = "rgba(0,0,0,0.6)";
+            ctx.shadowBlur = 6;
+            ctx.fillStyle = statColor;
+            ctx.font = "900 31px system-ui, sans-serif";
+            ctx.fillText(String(col[1]), cx, 598);
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = 0.85;
+            ctx.font = "700 13px system-ui, sans-serif";
+            ctx.fillText(col[0], cx, 618);
+            ctx.globalAlpha = 1;
+          });
+          ctx.strokeStyle = statColor;
+          ctx.globalAlpha = 0.4;
+          ctx.lineWidth = 1;
+          for (let i = 1; i < 4; i++) {
+            const x = 300 + (i - 2) * colW;
+            ctx.beginPath(); ctx.moveTo(x, 575); ctx.lineTo(x, 622); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+
+        }
+
+        // Flag / league / club row (Icons: flag + retired coin).
+        const items = [];
+        if (o.flag) items.push("nation");
+        if (o.isIcon) items.push("retired");
+        else { if (o.league) items.push("league"); if (o.club) items.push("club"); }
+        if (items.length) {
+          const rowY = 664;
+          const gap = o.isIcon ? 58 : 58;
+          const size = 34;
+          const first = 300 - (items.length - 1) * gap / 2;
+          items.forEach((item, i) => {
+            const cx = first + i * gap;
+            if (item === "nation") drawNationFlag(ctx, o.flag, cx, rowY);
+            else if (item === "league") drawLogo(ctx, o.league, cx - size / 2, rowY - size / 2, size, size);
+            else if (item === "club") drawLogo(ctx, o.club, cx - size / 2, rowY - size / 2, size, size);
+            else drawRetiredBadge(ctx, cx, rowY, style);
+          });
+        }
+        ctx.restore();
+      }
+
+function drawCard(withStats) {
         const ctx = context;
         const name = nameInput.value.trim();
         const ovr = ovrInput.value;
@@ -764,43 +839,26 @@ function drawCard() {
         traceCardShape(ctx);
         ctx.clip();
 
-        // Background gradient matching CSS: linear-gradient(160deg, var(--g1), var(--g2) 52%, var(--g1))
-        const bg = ctx.createLinearGradient(0, 0, 600 * Math.cos(160 * Math.PI / 180), 600 * Math.sin(160 * Math.PI / 180));
-        bg.addColorStop(0, style.g1);
-        bg.addColorStop(0.52, style.g2);
-        bg.addColorStop(1, style.g1);
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 600, 732);
+        drawCardBackground(ctx, style);
 
-        // Pattern overlay (matches .fc::before in CSS)
-        drawPattern(ctx, style);
-
-        // Player photo area (top portion, leaving space for info panel at bottom)
+        // Player photo: fades out softly above the name (no divider, no blur layers).
         if (playerImage) {
-          ctx.save();
-          ctx.filter = "saturate(1.08) contrast(1.04)";
-          // Photo fills most of the card, clipped by card shape
-          drawCover(
-            ctx,
-            playerImage,
-            0,
-            0,
-            600,
-            732,
-            Number(zoomInput.value) / 100,
-            100 - Number(photoXInput.value),
-            70 - Number(photoYInput.value)
-          );
-          ctx.restore();
-          // Bottom blur-fade: photo melts into the frosted panel
-          drawPhotoBlurFade(ctx);
-          // Bottom fade for text readability
-          const shade = ctx.createLinearGradient(0, 432, 0, 712);
-          shade.addColorStop(0, "rgba(0,0,0,0)");
-          shade.addColorStop(0.5, "rgba(0,0,0,0.15)");
-          shade.addColorStop(1, "rgba(0,0,0,0.65)");
-          ctx.fillStyle = shade;
-          ctx.fillRect(0, 432, 600, 280);
+          const pctx = blurContext;
+          pctx.setTransform(1, 0, 0, 1, 0, 0);
+          pctx.globalCompositeOperation = "source-over";
+          pctx.clearRect(0, 0, 600, 732);
+          pctx.filter = "saturate(1.08) contrast(1.04)";
+          drawCover(pctx, playerImage, 0, 0, 600, 732, Number(zoomInput.value) / 100,
+            100 - Number(photoXInput.value), 70 - Number(photoYInput.value));
+          pctx.filter = "none";
+          pctx.globalCompositeOperation = "destination-in";
+          const mask = pctx.createLinearGradient(0, 455, 0, 530);
+          mask.addColorStop(0, "rgba(0,0,0,1)");
+          mask.addColorStop(1, "rgba(0,0,0,0)");
+          pctx.fillStyle = mask;
+          pctx.fillRect(0, 0, 600, 732);
+          pctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(blurCanvas, 0, 0, 600, 732);
         } else {
           // Placeholder
           ctx.save();
@@ -854,44 +912,15 @@ function drawCard() {
         ctx.textAlign = "left";
 
 
-        // Name (centered, large, with shadow)
-        ctx.textAlign = "center";
-        ctx.fillStyle = textColorOverride || style.ink;
-        ctx.shadowColor = "rgba(0,0,0,0.72)";
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 2;
-        const nameWidth = 480;
-        let nameSize = 44;
-        ctx.font = `900 ${nameSize}px system-ui, sans-serif`;
-        while (ctx.measureText(name || "اسم اللاعب").width > nameWidth && nameSize > 20) {
-          nameSize -= 2;
-          ctx.font = `900 ${nameSize}px system-ui, sans-serif`;
-        }
-        ctx.fillText(name || "اسم اللاعب", 300, 574, nameWidth);
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
-
-        // Accent line under name
-        ctx.save();
-        ctx.globalAlpha = 0.6;
-        ctx.strokeStyle = style.patternColor;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(170, 628);
-        ctx.lineTo(278, 628);
-        ctx.lineTo(300, 613);
-        ctx.lineTo(322, 628);
-        ctx.lineTo(430, 628);
-        ctx.stroke();
-        ctx.restore();
-
         // Alternate positions (top right, below era badge)
         getAlternatePositions().forEach((alternatePosition, index) => {
           drawPositionBadge(ctx, alternatePosition, 498, 100 + index * 42, style);
         });
 
-        // Card type badges (icon/legendary/gold/silver/bronze indicator)
-        drawCardBadges(ctx, style);
+        drawCardBottom(ctx, style, {
+          name, nameColor: textColorOverride, stats: readStats(), isIcon: cardTypeInput.value === "icon",
+          flag: nationFlagImage, league: leagueLogoImage, club: clubLogoImage, noStats: withStats === false
+        });
 
         ctx.restore();
       }
@@ -970,6 +999,9 @@ function drawCard() {
       }
 
       nationNameInput.addEventListener("change", loadNationFlag);
+      [nameInput, ovrInput, positionInput].forEach(input => input.addEventListener("input", () => { autofillStats(); drawCard(); }));
+      positionInput.addEventListener("change", () => { autofillStats(); drawCard(); });
+      Object.values(statInputs).forEach(input => input.addEventListener("input", () => { statsEdited = true; drawCard(); }));
       [nameInput, ovrInput, priceInput].forEach(input => input.addEventListener("input", () => {
         drawCard();
         updateFormState();
@@ -1109,7 +1141,9 @@ function drawCard() {
           return;
         }
         exportContext.clearRect(0, 0, exportCanvas.width, exportCanvas.height);
+        drawCard(false);
         exportContext.drawImage(canvas, 0, 0, exportCanvas.width, exportCanvas.height);
+        drawCard(true);
         exportCanvas.toBlob(blob => {
           if (!blob) {
             setStatus("تعذر إنشاء ملف WebP. جرّب صورة تانية.", true);
@@ -1130,6 +1164,8 @@ function drawCard() {
             isIcon: cardTypeInput.value === "icon",
             eaId: null,
             art: `./assets/custom-cards/${filename}`,
+            stats: readStats(),
+            ...(textColorOverride ? { statColor: textColorOverride } : {}),
             isCustom: true
           };
           const clubValue = clubNameInput.value.trim();
@@ -1158,6 +1194,7 @@ function drawCard() {
       });
 
       initializeAlternatePositions();
+      autofillStats();
       [...LEAGUES].sort((a, b) => a.localeCompare(b)).forEach(league => {
         leagueNameInput.add(new Option(league, league));
         const group = document.createElement("optgroup");

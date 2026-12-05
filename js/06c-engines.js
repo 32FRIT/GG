@@ -166,6 +166,17 @@ const RED_REASONS = [
   ];
 
 const initialOf = name => (String(name || "?").trim().charAt(0) || "?");
+/* شعار الفريق في شاشة المباراة والإحصائيات: شعار النادي الحقيقي من هوية الفريق لو موجود، وإلا أول حرف من الاسم */
+function matchCrestHTML(identity, name, opp) {
+  const cls = "ggm-crest" + (opp ? " opp" : "");
+  try {
+    if (identity && window.GGTeamIdentity && typeof window.GGTeamIdentity.crestSVG === "function") {
+      const crest = window.GGTeamIdentity.crestSVG(identity, 34);
+      if (crest) return `<div class="${cls} ggm-crest-img">${crest}</div>`;
+    }
+  } catch (e) { }
+  return `<div class="${cls}">${esc(initialOf(name))}</div>`;
+}
 
 const STAT_ROWS = [
     { key: "poss", label: "الاستحواذ", suffix: "%" },
@@ -1553,9 +1564,9 @@ function statsBodyHTML(label) {
     const pm = possession();
     mine.poss = pm; opp.poss = 100 - pm;
     return `<div class="ggm-st-head">
-        <div class="ggm-st-team"><div class="ggm-crest">${esc(initialOf(CG.myName))}</div><small>${esc(CG.myName)}</small></div>
+        <div class="ggm-st-team">${matchCrestHTML(CG.myIdentity, CG.myName, false)}<small>${esc(CG.myName)}</small></div>
         <div class="ggm-st-score"><b dir="rtl" class="ggm-st-sc"><em>${CG.scoreMe}</em><i>-</i><em>${CG.scoreOpp}</em></b><span>${label}</span></div>
-        <div class="ggm-st-team"><div class="ggm-crest opp">${esc(initialOf(CG.oppName))}</div><small>${esc(CG.oppName)}</small></div>
+        <div class="ggm-st-team">${matchCrestHTML(CG.oppIdentity, CG.oppName, true)}<small>${esc(CG.oppName)}</small></div>
       </div>
       <div class="ggm-stats ggm-stats-c">${STAT_ROWS.map(row => {
         const a = mine[row.key] || 0, b = opp[row.key] || 0, suffix = row.suffix || "";
@@ -2581,7 +2592,7 @@ function onlineValidTeam(raw) {
       const identity = typeof sanitizeTeamIdentity === "function" ? sanitizeTeamIdentity(raw.identity) : null;
       return {
         names: team.map(player => player.n), players: team, formation: formation.id, slots: slots, coach: coach,
-        tactics: tactics, avg: power, baseAvg: base, name: identity && identity.name ? identity.name : "الخصم",
+        tactics: tactics, avg: power, baseAvg: base, name: identity && identity.name ? identity.name : "الخصم", identity: identity || null,
         bench: cleanOppBench(raw.bench, team.map(player => player.n))
       };
     } catch (error) {
@@ -3008,7 +3019,7 @@ function tacticLineText() {
   }
     return {
       cm, oppPlayers, hashRoll, lineAverages, tacticSplit, tacticMid, sideProfile, oppTacticsFor, trapQuality, tacticFxRaw, tacticFx, mixFx, aggressionIncidents, shapeCounts, shapeAxes, shapeVec, shapeRaw, shapeBias, shapeFx, spScore, spRanked, spPick, spFx, spAdd, spBadgesHTML, matchFx, tireRate, tireEnter, tiredPct, playerFade, splitOf, teamSplit, oppSplit, expectedGoals, roleMul, focusMul, goalPool, goalAt, goalEvents, myPayload, recompute, newsOnly, minuteNow, cardReason, penaltyReason, penaltyFromFoul, penTakers, keeperName, ownGoalPool, keeperRating, penaltyGoalChance, textOf, newsTitle, newsSub, newsPair, liveTable, possession, momentum, fieldRows, zoneText, popupInfo, teamStats, statsBodyHTML, fitTight, lineupRowsHTML, ratingsObject, lineupPitchHTML, ovrBadge, lineupTabsHTML, wireLineupTabs, oppTeam, cardsOf, cardBadgeHTML, luBenchHTML, tireBarHTML, luPitchHTML, oppBenchCellsHTML, liveOppBenchHTML, benchOptions, slotGroup, canDropAt, oppRecalc, aiBenchFor, aiCoachTick, slotGroupOf, fitsSlotIn, canSwapPitch, halfEndMinute, queueChange, requestChange, onlineOnChange, finalStatsRowsHTML, finalTable, evPairs, emptyStats, addStat, statsUpTo, sidePlayers, throughBall, passTarget, buildActions, statLine, ratingOf, formationFits, pickedFormationFor, teamOverall, playersForFormation, onlineSend, onlineStopTimers, onlineBenchPayload, cleanOppBench, onlineSendPreview, onlineValidPreview, onlineTeamPayload, onlineValidTeam, naturalRoleId, sanitizeInt, normalizeTactics, ensureTactics, groupAvg, tacticsBreakdown, teamPower, chipHTML, coachFormationRowsHTML, tacticRowsHTML, tacticSectionHTML, bandFor, zoneCodeAt, playerCodes, positionTag, cardForSlot, slotRoleFor, tagFor, formationLabel, formationRows, defaultSpot, spotOf, displayRoleOf, layoutPlayers, pitchCardsHTML, benchRowHTML, coachName, canPlace, coachLineupSlot, coachLineupPlayer, coachPlayerSuitsSlot, coachLineupCanDrop, coachLineupTone, tacticLineText,
-      __shared: { HALF_MS, CHANGE_LEAD, intKey, NEUTRAL_FOR, SP_KEYS, initialOf, PITCH_ICON, usedName, isOff, inMatchOpts, TAC_LIVE, evMine, TACTIC_ROLES, PRESS_OPTIONS, FOCUS_OPTIONS, GROUP_META, clampNum, labelOf, shortName }
+      __shared: { HALF_MS, CHANGE_LEAD, intKey, NEUTRAL_FOR, SP_KEYS, initialOf, matchCrestHTML, PITCH_ICON, usedName, isOff, inMatchOpts, TAC_LIVE, evMine, TACTIC_ROLES, PRESS_OPTIONS, FOCUS_OPTIONS, GROUP_META, clampNum, labelOf, shortName }
     };
   }
 
