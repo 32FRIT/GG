@@ -22,15 +22,35 @@ jobs:
         with:
           node-version: 22
       - run: node tools/build-manifest.mjs
-      - name: Commit if changed
+      - name: Build and push generated files without merge conflicts
         run: |
-          if [ -n "$(git status --porcelain assets-manifest.json sw.js)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Rebuild on top of the latest main/master each attempt. This avoids
+          # rebasing an old generated sw.js over a newer manually pushed sw.js.
+          for attempt in 1 2 3 4 5; do
+            echo "Build attempt $attempt"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+
+            node tools/build-manifest.mjs
+            if [ -z "$(git status --porcelain assets-manifest.json sw.js)" ]; then
+              echo "nothing to update"
+              exit 0
+            fi
+
             git add assets-manifest.json sw.js
             git commit -m "build: update assets manifest and sw version [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          else
-            echo "nothing to update"
-          fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "generated files pushed successfully"
+              exit 0
+            fi
+
+            echo "Branch moved during push; retrying from latest remote state..."
+            sleep 2
+          done
+
+          echo "Could not push generated files after 5 attempts."
+          exit 1
