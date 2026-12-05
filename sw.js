@@ -145,6 +145,8 @@ self.addEventListener("fetch", event => {
     event.respondWith(isImage ? cacheFirst(request, IMAGE_CACHE) : networkFirst(request));
     return;
   }
-  /* Fonts and the PeerJS CDN: cached after first use, not required offline. */
-  event.respondWith(cacheFirst(request));
+  /* الخطوط وPeerJS من الـ CDN بس: بتتحفظ بعد أول مرة. أي طلب تاني بره الدومين (Supabase: الرسايل
+     والتحديات والأصحاب) لازم يروح للشبكة كل مرة، ومايتحفظش أبدًا، وإلا هيرجع نفس الرد القديم. */
+  const CACHEABLE_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
+  if (CACHEABLE_HOSTS.indexOf(url.hostname) !== -1) event.respondWith(cacheFirst(request));
 });
