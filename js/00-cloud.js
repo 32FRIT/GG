@@ -677,12 +677,10 @@
     (document.head || document.documentElement).appendChild(el);
   }
 
-  function paintBadge(kind) {
+  /* Sync state stays internal; no status indicator is shown to players. */
+  function paintBadge() {
     var dot = document.querySelector("[data-ggc-dot]");
-    if (!dot) return;
-    if (!state.session || kind === "guest") { dot.hidden = true; return; }
-    dot.hidden = false;
-    dot.className = "ggc-dot" + (kind === "bad" ? " bad" : kind === "pending" || kind === "syncing" ? " warn" : "");
+    if (dot) dot.hidden = true;
   }
 
   function injectHomeButton() {
@@ -905,17 +903,7 @@
       bindGuestScreen();
       return;
     }
-    var meta = getMeta();
     var acc = state.account || {};
-    var pendingUpload = state.pushedSig && sigOf(snapshot()) !== state.pushedSig;
-    var statusText = state.needsRelogin ? "الجلسة محتاجة دخول تاني" :
-      state.syncing || state.busy ? "بيزامن..." :
-      state.lastError ? "مشكلة في المزامنة" :
-        (pendingUpload ? "بيترفع..." : "متزامن");
-    var statusClass = state.needsRelogin ? "bad" :
-      state.syncing || state.busy ? "pending" :
-      state.lastError ? "bad" :
-        (pendingUpload ? "pending" : "ok");
     host.innerHTML = '' +
       '<div class="hdr"><div class="l"><span class="pos">الحساب</span></div>' + back + "</div>" +
       '<section class="ggc-account-card">' +
@@ -933,15 +921,9 @@
       '<button class="ggc-mini" id="ggc-editmail" type="button">' + (acc.email ? "تغيير" : "إضافة") + "</button></div>" +
       "</div>" +
       "</section>" +
-      '<section class="ggc-sync-card" aria-label="حالة مزامنة الحساب">' +
-      '<div class="ggc-sync-head"><span class="ggc-sync-label">حالة المزامنة</span>' +
-      '<span class="ggc-status-pill ' + statusClass + '"><span class="ggc-status-dot" aria-hidden="true"></span>' + esc(statusText) + "</span></div>" +
-      '<div class="ggc-sync-time"><span>آخر مزامنة</span><b>' + esc(timeAgo(state.lastSyncAt || meta.lastPushAt)) + "</b></div>" +
-      "</section>" +
       '<div class="ggc-err" id="ggc-err" hidden></div>' +
       (state.needsRelogin ? '<div class="ggc-note">الجلسة بقت قديمة والسحابة مش بتقبلها. اكتب الباسورد مرة واحدة بس في "دخول تاني" وهترجع المزامنة زي الأول. تقدمك على الجهاز مش هيضيع.</div>' +
         '<div class="ggc-account-actions"><button class="btn w" id="ggc-relogin">دخول تاني</button>' : '<div class="ggc-account-actions">') +
-      '<button class="btn w ggc-sync-action" id="ggc-sync">مزامنة الآن</button>' +
       (isStandalone() ? "" : '<button class="btn g w" id="ggc-install">تثبيت اللعبة على الموبايل</button>') +
       '<button class="btn g w" id="ggc-passwd">تغيير الباسورد</button>' +
       '<button class="btn sell w ggc-logout" id="ggc-logout">تسجيل خروج</button>' +
@@ -1411,21 +1393,6 @@
 
     var installBtn = document.getElementById("ggc-install");
     if (installBtn) installBtn.onclick = function () { openInstallGuide(true); };
-    var syncBtn = document.getElementById("ggc-sync");
-    if (syncBtn) syncBtn.onclick = function () {
-      syncBtn.disabled = true;
-      syncBtn.textContent = "بيزامن...";
-      syncFromCloud("manual").then(function () {
-        syncBtn.disabled = false;
-        syncBtn.textContent = "مزامنة الآن";
-        ggAccountScreen();
-      }).catch(function (err) {
-        syncBtn.disabled = false;
-        syncBtn.textContent = "مزامنة الآن";
-        showError(authErrorText(err));
-      });
-    };
-
     var copyBtn = document.getElementById("ggc-copy");
     if (copyBtn) copyBtn.onclick = function () {
       var id = (state.account && state.account.player_id) || "";
