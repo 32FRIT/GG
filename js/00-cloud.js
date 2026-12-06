@@ -561,12 +561,21 @@
   }
 
   /* ---------- المزامنة الكاملة (وقت الفتح أو بزرار) ---------- */
+  /* مباراة أو درافت أو شاشة مدرب ظاهرة: السحب التلقائي ما يلمسش حاجة (adoptCloud بيعمل reload)، وبيتاخد في أول دورة بعد ما تخلص */
+  function matchOnScreen() {
+    var app = document.getElementById("app");
+    return !!(app && app.querySelector('#match, .choice-draft-screen, [id^="ggm-"]'));
+  }
+
   function syncFromCloud(reason) {
     if (!state.session) return Promise.resolve();
     if (state.busy) return Promise.resolve();
+    if (reason === "auto" && matchOnScreen()) return Promise.resolve();
     state.busy = true;
     paintBadge("syncing");
     return fetchProfile().then(function (row) {
+      /* المباراة بدأت والطلب في الطريق: نسيب الرد، وهيتسحب بعدين */
+      if (reason === "auto" && matchOnScreen()) { state.busy = false; paintBadge("ok"); return; }
       var localData = snapshot();
       var localSig = sigOf(localData);
       var meta = getMeta();

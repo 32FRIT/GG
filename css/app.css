@@ -3426,3 +3426,12 @@ html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-scr
 /* GG official brand identity */
 #app .start-hero .start-brand-logo{position:relative;z-index:2;display:block;width:min(36vw,132px);height:auto;max-height:144px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
 #app .start-hero .start-title{position:relative;z-index:2;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+
+/* ===== iOS Home Screen black band under the tab bar (Dec 6) ===== */
+/* cause: with black-translucent + viewport-fit=cover, iOS starts the installed app one status bar short (about 47pt) and
+   sizes it to the page. A root of 100dvh matches the short size, so the band stays; fixed elements end above it too.
+   fix: in the installed app only, size html+body with 100vh (the full screen), so iOS grows the app within about a second.
+   Browser tabs keep dvh. Source: livingsparks10.github.io/ios-pwa-status-bar-gap */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html, body { height: 100vh }
+}
