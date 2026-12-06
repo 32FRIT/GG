@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c3c28"/><stop offset="1" stop-color="#03150d"/></linearGradient><linearGradient id="g" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".45" stop-color="#e6b94e"/><stop offset="1" stop-color="#9c6518"/></linearGradient></defs>
+<rect width="512" height="512" rx="100" fill="url(#bg)"/><path d="M256 42 325 78 438 92 463 151 456 355 414 418 256 478 98 418 56 355 49 151 74 92 187 78Z" fill="#0b3825" stroke="url(#g)" stroke-width="12"/>
+<text x="256" y="320" font-family="Arial Black,Arial,sans-serif" font-size="205" font-weight="900" text-anchor="middle" fill="url(#g)" stroke="#4c3210" stroke-width="7" paint-order="stroke fill" letter-spacing="-18">GG</text>
+<circle cx="256" cy="274" r="57" fill="#062016" stroke="url(#g)" stroke-width="8"/><path d="m256 240 24 17-9 27h-30l-9-27z" fill="url(#g)"/><path d="m256 219 17 12-7 12h-20l-7-12zM309 262l-20 6-12-18 12-18 20 7zM291 314l-5-21 18-13 18 13-6 21zM221 314l-25 1-6-21 18-13 18 13zM203 262l-2-25 22-7 12 18-12 18z" fill="url(#g)"/>
+<path d="m355 91 53-55-17 68 49-29-63 92 15-65z" fill="url(#g)"/></svg>
