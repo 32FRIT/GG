@@ -70,8 +70,8 @@
         if (before === "open" && row.status === "sold") {
           notified++;
           const price = Math.floor(Number(row.price)) || 0;
-          ggBell(`اتبيع ${row.player} · ${formatCoins(price)} 🪙 في تريد`);
-          toast(`اتبيع ${row.player} في تريد · +${formatCoins(Math.floor(price * (100 - TRADE_FEE_PERCENT) / 100))} 🪙`);
+          ggBell(`اتباع ${row.player} · ${formatCoins(price)} 🪙 في تريد`);
+          toast(`اتباع ${row.player} في تريد · +${formatCoins(Math.floor(price * (100 - TRADE_FEE_PERCENT) / 100))} 🪙`);
         }
       });
       if (changed) tradeSeenWrite(seen);

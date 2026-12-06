@@ -167,21 +167,6 @@ var FUT_DATA = {
       "role": "RB"
     },
     {
-      "n": "Giorgio Chiellini",
-      "p": "D",
-      "nat": "Italy",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 1000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 138956,
-      "id": 138956,
-      "role": "CB"
-    },
-    {
       "n": "Hernán Crespo",
       "p": "F",
       "nat": "Argentina",
@@ -227,21 +212,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Jan Oblak",
-      "p": "G",
-      "nat": "Slovenia",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 88,
-      "price": 115000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 200389,
-      "id": 200389,
-      "role": "GK"
-    },
-    {
       "n": "João Neves",
       "p": "M",
       "nat": "Portugal",
@@ -272,36 +242,6 @@ var FUT_DATA = {
       "role": "LW"
     },
     {
-      "n": "Juan Román Riquelme",
-      "p": "M",
-      "nat": "Argentina",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 600000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 23174,
-      "id": 23174,
-      "role": "CAM"
-    },
-    {
-      "n": "Laurent Blanc",
-      "p": "D",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 900000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 238443,
-      "id": 238443,
-      "role": "CB"
-    },
-    {
       "n": "Luis Díaz",
       "p": "M",
       "nat": "Colombia",
@@ -315,36 +255,6 @@ var FUT_DATA = {
       "eaId": 241084,
       "id": 241084,
       "role": "LM"
-    },
-    {
-      "n": "Maicon",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 900000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 135455,
-      "id": 135455,
-      "role": "RB"
-    },
-    {
-      "n": "Mario Kempes",
-      "p": "F",
-      "nat": "Argentina",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 700000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 82092,
-      "id": 82092,
-      "role": "ST"
     },
     {
       "n": "Michaël Essien",
@@ -587,21 +497,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Jamal Musiala",
-      "p": "M",
-      "nat": "Germany",
-      "club": "FC Bayern München",
-      "era": "2020s",
-      "r": 88,
-      "price": 600000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 256790,
-      "id": 256790,
-      "role": "CAM"
-    },
-    {
       "n": "Jonathan Tah",
       "p": "D",
       "nat": "Germany",
@@ -615,21 +510,6 @@ var FUT_DATA = {
       "eaId": 213331,
       "id": 213331,
       "role": "CB"
-    },
-    {
-      "n": "Lautaro Martínez",
-      "p": "F",
-      "nat": "Argentina",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 88,
-      "price": 300000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 231478,
-      "id": 231478,
-      "role": "ST"
     },
     {
       "n": "Marquinhos",
