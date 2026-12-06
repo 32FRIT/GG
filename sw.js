@@ -13,6 +13,8 @@ const SHELL = [
   "./index.html",
   "./Background.jpg",
   "./Icon.png",
+  "./assets/gg-logo.svg",
+  "./assets/gg-app-icon.svg",
   "./manifest.webmanifest",
   "./css/app.css",
   "./data/fut-data.js",
