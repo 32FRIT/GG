@@ -158,7 +158,7 @@
         ${storeSwapPreviewHTML(entry, previewSlot)}
         <p class="${isCardDialog ? "gg-card-note" : "note"}">الأحمر يشير للاعب الداخل من ${esc(incomingSource)}، والأخضر للاعب الخارج من ${esc(outgoingSource)}.</p>
         <div class="${isCardDialog ? "card-dialog-actions" : "pick-actions"}">
-          ${allowSale && salePrice ? `<button class="btn" type="button" id="store-swap-sell">بيع الخارج · +${formatCoins(salePrice)} 🪙</button>` : ""}
+          ${allowSale && salePrice ? `<button class="btn" type="button" id="store-swap-sell">تخلي عن الخارج · +${formatCoins(salePrice)} 🪙</button>` : ""}
           <button class="btn g" type="button" id="store-swap-store">${allowSale && salePrice ? "نقل الخارج للأضافي" : "تأكيد التبديل"}</button>
         </div>
         <button class="btn g w mt" id="store-swap-preview-back">رجوع</button>`;
@@ -231,8 +231,13 @@
       });
       buttons.push({
         act: "sell",
-        html: `<button class="btn sell w" type="button" data-dialog-act="sell" ${salePrice ? "" : "disabled"}>بيع${salePrice ? ` · ${formatCoins(salePrice)} 🪙` : ""}</button>`,
+        html: `<button class="btn sell w" type="button" data-dialog-act="sell" ${salePrice ? "" : "disabled"}>تخلي${salePrice ? ` · ${formatCoins(salePrice)} 🪙` : ""}</button>`,
         run: () => openCardSaleDialog(player, price => storeSellPlayer(entry, price))
+      });
+      if (club) buttons.push({
+        act: "trade",
+        html: `<button class="btn g w" type="button" data-dialog-act="trade">اعرض في تريد</button>`,
+        run: () => openTradeListDialog(player, price => applyTradeList(player, price, { kind: "store" }))
       });
       /* اعرض معاينة الكارتين قبل نقل اللاعب الخارج من الاحتياطي إلى أضافي اللاعبين */
       const benchRows = club && !activeCopy ? club.bench.map((name, index) => {
@@ -301,8 +306,13 @@
       });
       if (salePrice) buttons.push({
         act: "sell",
-        html: `<button class="btn sell w" type="button" data-dialog-act="sell">بيع · ${formatCoins(salePrice)} 🪙</button>`,
+        html: `<button class="btn sell w" type="button" data-dialog-act="sell">تخلي · ${formatCoins(salePrice)} 🪙</button>`,
         run: () => sellOwnedSquadPlayer(player)
+      });
+      if (club.confirmed) buttons.push({
+        act: "trade",
+        html: `<button class="btn g w" type="button" data-dialog-act="trade">اعرض في تريد</button>`,
+        run: () => openTradeListDialog(player, price => applyTradeList(player, price, { kind: "squad", area: slot.area, index: slot.index }))
       });
       if (!club.confirmed) buttons.push({
         act: "remove",
@@ -394,7 +404,7 @@
       const index = bestStarterIndex(player, club.formation, club.starters);
       if (index === -1) return toast("مفيش خانة مناسبة في الأساسي");
       if (clubHasOtherVersion(club, player, entry.place === "bench" ? player.n : null)) {
-        return toast("لازم تبيع النسخة الإضافية قبل إضافة اللاعب للتشكيلة");
+        return toast("لازم تتخلى عن النسخة الإضافية قبل إضافة اللاعب للتشكيلة");
       }
       const previousStore = loadClubStore();
       const previous = snapshotClubProgress();
@@ -460,7 +470,7 @@
     }
 
     /* مفيش خانة فاضية مناسبة: استبدال بلاعب من الأساسي أو الاحتياطي.
-       اللاعب الخارج يتباع بـ 70٪ أو يتحفظ في أضافي — حسب اختيارك. */
+       اللاعب الخارج يتخلى عنه بـ 30٪ أو يتحفظ في أضافي — حسب اختيارك. */
     function storeSwapDialog(entry) {
       const club = guestProgress.club;
       if (!club || !entry) return toast("اختار تشكيلتك الأول");
@@ -559,7 +569,7 @@
       if (!entry) return;
       const player = entry.player;
       const price = Number.isSafeInteger(salePrice) && salePrice > 0 ? salePrice : cardSalePrice(player);
-      if (!price) return toast("سعر البيع غير متاح");
+      if (!price) return toast("سعر التخلي غير متاح");
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) return toast("رصيدك وصل للحد الأقصى للكوينز");
       const club = guestProgress.club;
       const previousStore = loadClubStore();
@@ -579,6 +589,6 @@
         }
       }
       if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
-      toast(`تم بيع ${player.n} · +${formatCoins(price)} 🪙`);
+      toast(`تم التخلي عن ${player.n} · +${formatCoins(price)} 🪙`);
       screenClubStore();
     }

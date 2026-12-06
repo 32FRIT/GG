@@ -799,7 +799,7 @@
     function openCardSaleDialog(card, onConfirm) {
       const salePrice = cardSalePrice(card);
       if (salePrice === null || salePrice <= 0) {
-        toast("سعر البيع غير متاح");
+        toast("سعر التخلي غير متاح");
         return;
       }
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
@@ -812,7 +812,7 @@
       overlay.className = "pick-overlay sale-overlay";
       overlay.innerHTML = `
         <div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="sale-dialog-title">
-          <div class="pick-dialog-title" id="sale-dialog-title">تأكيد بيع الكارت</div>
+          <div class="pick-dialog-title" id="sale-dialog-title">تأكيد التخلي عن الكارت</div>
           <h3>${esc(card.n)}</h3>
           <div class="sale-breakdown">
             <span>السعر الحالي: <b>${formatCoins(card.price)} 🪙</b></span>
@@ -820,7 +820,7 @@
             <span>هتستلم: <b>${formatCoins(salePrice)} 🪙</b></span>
           </div>
           <div class="pick-actions">
-            <button class="btn" type="button" data-confirm-sale>تأكيد البيع</button>
+            <button class="btn" type="button" data-confirm-sale>تأكيد التخلي</button>
             <button class="btn g" type="button" data-cancel-sale>إلغاء</button>
           </div>
         </div>`;
@@ -848,7 +848,7 @@
 
     function sellOwnedSquadPlayer(player) {
       const club = guestProgress.club;
-      if (!club || !club.confirmed || !player) return toast("لا يمكن البيع قبل تأكيد التشكيلة");
+      if (!club || !club.confirmed || !player) return toast("لا يمكن التخلي قبل تأكيد التشكيلة");
       const starterIndex = club.starters.indexOf(player.n);
       const benchIndex = club.bench.indexOf(player.n);
       const slot = starterIndex >= 0
@@ -871,7 +871,7 @@
         selectedSquadSlot = null;
         showBench = slot.area === "bench";
         if (!commitClubProgress(previous)) return screenMyTeam();
-        toast(`تم بيع ${player.n} · +${formatCoins(salePrice)} 🪙`);
+        toast(`تم التخلي عن ${player.n} · +${formatCoins(salePrice)} 🪙`);
         screenMyTeam();
       });
     }
@@ -896,7 +896,7 @@
         if (currentClub.coach === coach.n) currentClub.coach = currentClub.coaches[0] || null;
         guestProgress.coins += salePrice;
         if (!commitClubProgress(previous)) return screenClubCoaches();
-        toast(`تم بيع ${coach.n} · +${formatCoins(salePrice)} 🪙`);
+        toast(`تم التخلي عن ${coach.n} · +${formatCoins(salePrice)} 🪙`);
         screenClubCoaches();
       });
     }
@@ -949,7 +949,7 @@
           ? `<button class="btn g sm" data-remove-draft-coach="${COACHES.indexOf(coach)}">إزالة</button>`
           : club.coach === coach.n
             ? ""
-            : `<button class="btn g sm sell" data-sell-coach="${COACHES.indexOf(coach)}" ${canSell ? "" : "disabled"}>بيع</button>`;
+            : `<button class="btn g sm sell" data-sell-coach="${COACHES.indexOf(coach)}" ${canSell ? "" : "disabled"}>تخلي</button>`;
         return `<div class="row">
       <span class="n">${esc(coach.n)} · تقييم ${coach.r}</span>
       <div class="coach-collection-actions">

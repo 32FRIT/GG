@@ -398,7 +398,7 @@
         status === "added" ? `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙`
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
-              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تبيع الجديد.",
+              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
         () => status === "full" ? showPackFullChoice(player)
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
     }
@@ -423,12 +423,12 @@
         status === "added" ? `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙`
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
-              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تبيع الجديد.",
+              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
         () => status === "full" ? showPackFullChoice(player)
           : status === "storage" ? screenClubStore() : screenMarket());
     }
 
-    /* التشكيلة ممتلئة وأضافي اتحفظ فيه اللاعب ميكانيكيًا فشل: استبدال لاعب (القديم يتباع بـ 70٪) أو بيع المكشوف */
+    /* التشكيلة ممتلئة وأضافي اتحفظ فيه اللاعب ميكانيكيًا فشل: استبدال لاعب (القديم يتخلى عنه بـ 30٪) أو التخلي عن المكشوف */
     function showPackFullChoice(player) {
       document.getElementById("pack-full-choice")?.remove();
       const overlay = document.createElement("div");
@@ -437,9 +437,9 @@
       const sellPrice = cardSalePrice(player);
       overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. القديم يتباع بـ 70٪ من سعره.</p>
+        <p class="note">تشكيلتك ممتلئة. القديم يتخلى عنه بـ 30٪ من سعره.</p>
         <button class="btn w" id="pack-replace-open">استبدال لاعب من التشكيلة</button>
-        <button class="btn g w mt-s" id="pack-sell-won">بيع ${esc(player.n)} · ${formatCoins(sellPrice)} 🪙</button>
+        <button class="btn g w mt-s" id="pack-sell-won">تخلي عن ${esc(player.n)} · ${formatCoins(sellPrice)} 🪙</button>
       </div>`;
       document.body.appendChild(overlay);
       $("pack-replace-open").onclick = () => showPackReplacementList(player, overlay);
@@ -448,7 +448,7 @@
         guestProgress.coins += sellPrice;
         if (!saveGuestProgress()) { guestProgress.coins -= sellPrice; return }
         overlay.remove();
-        toast(`تم بيع ${player.n} · +${formatCoins(sellPrice)} 🪙`);
+        toast(`تم التخلي عن ${player.n} · +${formatCoins(sellPrice)} 🪙`);
         screenMarket();
       };
     }
@@ -461,7 +461,7 @@
         .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
       overlay.querySelector(".pick-dialog").innerHTML = `
         <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div>
-        <p class="note">اللاعب القديم هيتباع بـ 70٪ من سعره.</p>
+        <p class="note">اللاعب القديم هيتخلى عنه بـ 30٪ من سعره.</p>
         ${slots.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ بِع اللاعب الجديد.</p>`}
         <div class="rows">${slots.map(slot => `<button class="row" data-pack-area="${slot.area}" data-pack-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
         <button class="btn g w mt" id="pack-replace-back">رجوع</button>`;
@@ -477,7 +477,7 @@
       const oldPlayer = oldName && findPlayer(oldName);
       if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area, index })) return toast("اختار مكانًا مناسبًا");
       const salePrice = cardSalePrice(oldPlayer);
-      if (!salePrice) return toast("سعر بيع اللاعب المحدد غير متاح");
+      if (!salePrice) return toast("سعر التخلي عن اللاعب المحدد غير متاح");
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
       const previous = snapshotClubProgress();
       guestProgress.coins += salePrice;

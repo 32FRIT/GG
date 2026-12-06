@@ -2,6 +2,309 @@
     /* تسجيل إشعار في جرز الشاشة الرئيسية: بيشتغل بعد ما وحدة الإشعارات (آخر الملف) تتحمل */
     const ggBell = text => { if (typeof window.ggNotify === "function") window.ggNotify(text); };
 
+    /* ================= تريد · سوق اللاعبين بين المستخدمين ================= */
+    /* العرض بيتسجل على السيرفر، والشراء بيتقفل عند السيرفر في خطوة واحدة عشان
+       نفس العرض مايتشتراش مرتين. الكوينز والملكية لسه على الموبايل (ده قبل نقل
+       الاقتصاد للسيرفر). مفيش أي نسبة مئوية في الواجهة: لو السعر بعيد عن قيمة
+       الكارت الخانة بتحمر والعرض بيترفض. */
+    const tradeState = { loading: false, error: "", open: [], mine: [], loadedAt: 0, busy: false, claimAt: 0 };
+
+    function tradeSession() {
+      try {
+        return window.ggCloud && typeof window.ggCloud.session === "function" ? window.ggCloud.session() : null;
+      } catch (_) { return null; }
+    }
+
+    function tradeRpc(name, body) {
+      if (!tradeSession()) return Promise.reject(new Error("no_session"));
+      if (!window.ggCloud || typeof window.ggCloud.rpc !== "function") return Promise.reject(new Error("no_cloud"));
+      return window.ggCloud.rpc(name, body || {});
+    }
+
+    function tradePlayerOf(name) {
+      try { return findPlayer(name) || null; } catch (_) { return null; }
+    }
+
+    function tradeErrorText(error) {
+      const message = String(error && error.message || "");
+      if (/unavailable/.test(message)) return "العرض ده اتشترى خلاص";
+      if (/already_listed/.test(message)) return "الكارت معروض بالفعل في تريد";
+      if (/no_session|no-session/.test(message)) return "سجّل الدخول الأول عشان تستخدم تريد";
+      if (/bad_price|bad_player/.test(message)) return "بيانات العرض غير صالحة";
+      return "مش قادر أوصل للتريد دلوقتي، جرّب تاني";
+    }
+
+    function ensureTradeStyle() {
+      if (document.getElementById("gg-trade-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-trade-style";
+      style.textContent = `
+.market-section-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 2px}
+.trade-title{font-size:12.5px;font-weight:800;opacity:.72;margin:12px 2px 6px}
+.trade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:4px}
+.trade-panel{padding-bottom:104px}
+.trade-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px}
+.trade-row .trade-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.trade-row .trade-main b{font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trade-row .trade-main small{font-size:11.5px;opacity:.7}
+.trade-row .trade-price{font-size:12.5px;font-weight:800;white-space:nowrap;color:var(--gold)}
+.trade-empty{padding:14px 12px;text-align:center;font-size:12.5px;opacity:.72;border:1px dashed var(--line);border-radius:12px;margin-bottom:8px}
+.gg-trade-price{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:16px;font-weight:800;text-align:center;margin:8px 0}
+.gg-trade-price.is-bad{border-color:#e05252;color:#e05252;box-shadow:0 0 0 2px rgba(224,82,82,.16)}
+.gg-trade-price::-webkit-outer-spin-button,.gg-trade-price::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gg-trade-price{-moz-appearance:textfield;appearance:textfield}`;
+      document.head.appendChild(style);
+    }
+
+    function tradeRefresh(force) {
+      ensureTradeStyle();
+      if (!tradeSession()) {
+        tradeState.open = [];
+        tradeState.mine = [];
+        tradeState.error = "";
+        tradeState.loading = false;
+        return Promise.resolve();
+      }
+      if (tradeState.loading) return Promise.resolve();
+      if (!force && tradeState.loadedAt && Date.now() - tradeState.loadedAt < 15000) return Promise.resolve();
+      tradeState.loading = true;
+      tradeState.error = "";
+      const openTask = tradeRpc("gg_trade_open").then(rows => {
+        tradeState.open = Array.isArray(rows) ? rows.filter(row => row && row.id && row.player) : [];
+      }, error => {
+        tradeState.error = tradeErrorText(error);
+        tradeState.open = [];
+      });
+      const mineTask = tradeRpc("gg_trade_mine").then(rows => {
+        tradeState.mine = Array.isArray(rows) ? rows.filter(row => row && row.id && row.player) : [];
+      }, () => { tradeState.mine = []; });
+      return Promise.all([openTask, mineTask]).then(() => {
+        tradeState.loading = false;
+        tradeState.loadedAt = Date.now();
+        if (marketContext.section === "trade") screenMarket();
+        return tradeClaimPayouts();
+      });
+    }
+
+    /* فلوس البائع: السيرفر بيرجّع إجمالي اللي اتباع ولسه ماتستلمش ويقفله،
+       واللعبة بتضيفه للرصيد مرة واحدة. */
+    function tradeClaimPayouts() {
+      if (!tradeSession()) return Promise.resolve(0);
+      if (tradeState.claimAt && Date.now() - tradeState.claimAt < 60000) return Promise.resolve(0);
+      tradeState.claimAt = Date.now();
+      return tradeRpc("gg_trade_claim").then(total => {
+        const amount = Math.floor(Number(total) || 0);
+        if (!(amount > 0)) return 0;
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - amount) return 0;
+        guestProgress.coins += amount;
+        if (!saveGuestProgress()) { guestProgress.coins -= amount; return 0; }
+        toast(`وصل لك ${formatCoins(amount)} 🪙 من بيع في تريد`);
+        ggBell(`تريد: ${formatCoins(amount)} 🪙 دخلت رصيدك`);
+        if (marketContext.section === "trade") screenMarket();
+        return amount;
+      }).catch(() => 0);
+    }
+
+    /* كارت تريد بشكل كارت النادي نفسه: وش الكارت، وتحته السعر والزرار. */
+    function tradeCardHTML(row, mine) {
+      const player = tradePlayerOf(row.player);
+      const price = Math.floor(Number(row.price)) || 0;
+      const id = esc(String(row.id));
+      if (!player) {
+        return `<div class="trade-row">
+        <span class="trade-main"><b>${esc(row.player)}</b><small>كارت مش في الداتا</small></span>
+        <span class="trade-price">${formatCoins(price)} 🪙</span>
+        ${mine ? "" : `<button class="btn g sm" type="button" data-trade-buy="${id}">اشتري</button>`}
+      </div>`;
+      }
+      /* الحالة القصيرة بس، عشان سطر السعر مايلفش في خانة ضيقة */
+      const status = mine && row.status !== "open"
+        ? row.status === "sold" ? "اتباع" : "اتلغى"
+        : "";
+      const action = mine
+        ? row.status === "open"
+          ? `<button class="btn g sm market-price" type="button" data-trade-cancel="${id}">إلغاء</button>`
+          : ""
+        : `<button class="btn g sm market-price" type="button" data-trade-buy="${id}">اشتري</button>`;
+      return `<div class="market-item player-market-card" data-market-search-item>
+        ${cardHTML(player, "market-player-card")}
+        <small class="market-item-price">${formatCoins(price)} 🪙${status ? ` · ${status}` : ""}</small>
+        ${action}
+      </div>`;
+    }
+
+    function tradePanelHTML() {
+      ensureTradeStyle();
+      if (!tradeSession()) {
+        return `<div class="trade-empty">سجّل الدخول الأول عشان تشوف عروض تريد وتنزّل عرضك.</div>`;
+      }
+      if (tradeState.loading && !tradeState.open.length && !tradeState.mine.length) {
+        return `<div class="trade-empty">بنحمّل عروض تريد…</div>`;
+      }
+      const openCards = tradeState.open.map(row => tradeCardHTML(row, false)).join("");
+      const mineCards = tradeState.mine.map(row => tradeCardHTML(row, true)).join("");
+      return `<div class="trade-panel">${tradeState.error ? `<div class="trade-empty">${esc(tradeState.error)}</div>` : ""}
+      <div class="trade-title">عروض لاعبين</div>
+      ${openCards ? `<div class="trade-grid">${openCards}</div>` : `<div class="trade-empty">مفيش عروض من لاعبين تانيين دلوقتي.</div>`}
+      <div class="trade-title">عروضي</div>
+      ${mineCards ? `<div class="trade-grid">${mineCards}</div>` : `<div class="trade-empty">لسه ماعرضتش كارت. افتح كارت لاعب في تشكيلتك أو في أضافي اللاعبين واضغط «اعرض في تريد».</div>`}</div>`;
+    }
+
+    function openTradeListDialog(player, onConfirm) {
+      ensureTradeStyle();
+      if (!tradeSession()) return toast("سجّل الدخول الأول عشان تستخدم تريد");
+      const band = tradeBand(player);
+      if (!band) return toast("سعر الكارت غير متاح");
+      document.getElementById("gg-trade-dialog")?.remove();
+      const overlay = document.createElement("div");
+      overlay.id = "gg-trade-dialog";
+      overlay.className = "pick-overlay sale-overlay";
+      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="gg-trade-list-title">
+        <div class="pick-dialog-title" id="gg-trade-list-title">اعرض ${esc(player.n)} في تريد</div>
+        <p class="note">اكتب السعر اللي عايزه بالكوينز. لو السعر بعيد عن قيمة الكارت، الخانة بتحمر والعرض بيترفض.</p>
+        <input class="gg-trade-price" id="gg-trade-price" type="number" inputmode="numeric" min="1" step="1000" dir="ltr" placeholder="السعر" aria-label="سعر العرض">
+        <div class="pick-actions">
+          <button class="btn" type="button" id="gg-trade-list-ok" disabled>اعرض في تريد</button>
+          <button class="btn g" type="button" id="gg-trade-list-cancel">إلغاء</button>
+        </div>
+      </div>`;
+      document.body.appendChild(overlay);
+      const input = overlay.querySelector("#gg-trade-price");
+      const ok = overlay.querySelector("#gg-trade-list-ok");
+      const close = () => overlay.remove();
+      const sync = () => {
+        const raw = input.value.trim();
+        const value = Math.floor(Number(raw));
+        const valid = raw !== "" && Number.isSafeInteger(value) && tradePriceAllowed(player, value);
+        input.classList.toggle("is-bad", raw !== "" && !valid);
+        ok.disabled = !valid;
+      };
+      input.oninput = sync;
+      sync();
+      ok.onclick = () => {
+        const value = Math.floor(Number(input.value.trim()));
+        if (!Number.isSafeInteger(value) || !tradePriceAllowed(player, value)) return;
+        close();
+        onConfirm(value);
+      };
+      overlay.querySelector("#gg-trade-list-cancel").onclick = close;
+      overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+      input.focus();
+    }
+
+    /* الكارت بيخرج من التشكيلة/الأضافي وقت العرض، ولو السيرفر رفض العرض بيرجع زي ما كان. */
+    function applyTradeList(player, price, source) {
+      if (tradeState.busy) return;
+      const previous = snapshotClubProgress();
+      const storeBefore = loadClubStore();
+      let removed = false;
+      if (source.kind === "store") {
+        if (!storeBefore.includes(player.n)) return toast("الكارت مش في أضافي اللاعبين");
+        removed = saveClubStore(removeOneClubStoreCopy(storeBefore, player.n));
+      } else {
+        const club = guestProgress.club;
+        const key = source.area === "starter" ? "starters" : "bench";
+        if (!club || !club.confirmed) return toast("لا يمكن العرض قبل تأكيد التشكيلة");
+        if (!club[key] || club[key][source.index] !== player.n) return toast("اللاعب لم يعد في هذا المكان");
+        club[key][source.index] = null;
+        delete club.assetCosts.players[player.n];
+        selectedSquadSlot = null;
+        removed = commitClubProgress(previous);
+      }
+      if (!removed) {
+        saveClubStore(storeBefore);
+        restoreClubProgress(previous);
+        return toast("مش قادر أسجّل العرض");
+      }
+      tradeState.busy = true;
+      tradeRpc("gg_trade_list", { p_player: player.n, p_price: price }).then(() => {
+        tradeState.busy = false;
+        toast(`الكارت معروض في تريد · ${formatCoins(price)} 🪙`);
+        ggBell(`تريد: عرضت ${player.n} · ${formatCoins(price)} 🪙`);
+        marketContext.section = "trade";
+        marketContext.target = null;
+        tradeState.loadedAt = 0;
+        screenMarket();
+      }).catch(error => {
+        tradeState.busy = false;
+        saveClubStore(storeBefore);
+        restoreClubProgress(previous);
+        toast(tradeErrorText(error));
+      });
+    }
+
+    function tradeBuy(listing) {
+      if (!listing || tradeState.busy) return;
+      if (!guestProgress.club) return toast("اختار تشكيلتك الأول");
+      const player = tradePlayerOf(listing.player);
+      if (!player) return toast("الكارت ده مش موجود في اللعبة");
+      const price = Math.floor(Number(listing.price));
+      if (!(price > 0)) return toast("سعر العرض غير صالح");
+      if (guestProgress.coins < price) return toast("رصيد الكوينز غير كافٍ");
+      openCenteredCardDialog({
+        title: `شراء ${esc(player.n)} من تريد`,
+        cardMarkup: cardHTML(player, "market-player-card"),
+        note: `السعر ${formatCoins(price)} 🪙 · الكارت بيتضاف لنادي`,
+        buttons: [{
+          act: "trade-buy",
+          html: `<button class="btn w" type="button" data-dialog-act="trade-buy">اشتري · ${formatCoins(price)} 🪙</button>`,
+          run: () => applyTradeBuy(listing, player, price)
+        }]
+      });
+    }
+
+    function applyTradeBuy(listing, player, price) {
+      if (tradeState.busy) return;
+      const previous = snapshotClubProgress();
+      const storeBefore = loadClubStore();
+      guestProgress.coins -= price;
+      if (!addToClubStore(player) || !commitClubProgress(previous)) {
+        saveClubStore(storeBefore);
+        restoreClubProgress(previous);
+        return toast("مش قادر أحفظ الكارت");
+      }
+      tradeState.busy = true;
+      tradeRpc("gg_trade_buy", { p_id: listing.id }).then(() => {
+        tradeState.busy = false;
+        toast(`اشتريت ${player.n} من تريد · ${formatCoins(price)} 🪙`);
+        ggBell(`تريد: اشتريت ${player.n} · ${formatCoins(price)} 🪙`);
+        tradeState.loadedAt = 0;
+        screenMarket();
+        tradeRefresh(true);
+      }).catch(error => {
+        tradeState.busy = false;
+        saveClubStore(storeBefore);
+        restoreClubProgress(previous);
+        toast(tradeErrorText(error));
+        tradeState.loadedAt = 0;
+        tradeRefresh(true);
+      });
+    }
+
+    function tradeCancel(listing) {
+      if (!listing || tradeState.busy) return;
+      const player = tradePlayerOf(listing.player);
+      tradeState.busy = true;
+      tradeRpc("gg_trade_cancel", { p_id: listing.id }).then(result => {
+        tradeState.busy = false;
+        const cancelled = String(result || "").replace(/"/g, "") === "cancelled";
+        if (!cancelled) {
+          toast("العرض مش متاح للإلغاء");
+        } else if (player && addToClubStore(player)) {
+          toast(`رجّعت ${player.n} لأضافي اللاعبين`);
+        } else {
+          toast("تم إلغاء العرض");
+        }
+        tradeState.loadedAt = 0;
+        screenMarket();
+        tradeRefresh(true);
+      }).catch(error => {
+        tradeState.busy = false;
+        toast(tradeErrorText(error));
+      });
+    }
+
+
     function buyMarketPlayer(player) {
       const club = guestProgress.club;
       if (!Number.isSafeInteger(player.price) || player.price <= 0) return toast("سعر اللاعب محتاج تحديد");
@@ -138,6 +441,8 @@
     function screenMarket() {
       _origPush(screenMarket);
       const { target, returnTo } = marketContext;
+      /* تريد بيظهر بس في دخول السوق من التاب بار، مش وقت اختيار لاعب لخانة. */
+      const isTrade = !target && marketContext.section === "trade";
       const position = target && target.kind === "coach" ? "COACH" : marketContext.position;
       const isCoachMarket = position === "COACH";
       const isFormationMarket = position === "FORMATION";
@@ -184,14 +489,14 @@
       const activeTab = position === "ALL" ? "PLAYERS" : position;
       /* زرار اللاعبين بالعرض في أول صف، وباقي الأقسام في صف واحد */
       const marketTabs = `<div class="market-main-tabs" role="tablist">${categoryOptions.map(([value,label]) => `<button type="button" role="tab" aria-selected="${activeTab === value}" class="market-main-tab ${value === "PLAYERS" ? "is-main" : ""} ${activeTab === value ? "active" : ""}" data-market-category="${value}">${label}</button>`).join("")}</div>`;
-      const marketFilterControls = `<div class="market-filter-wrap"><div class="market-actions">
+      const marketFilterControls = isTrade ? "" : `<div class="market-filter-wrap"><div class="market-actions">
         ${isPacksMarket ? "" : `<button type="button" class="market-filter-toggle" id="market-filter-toggle" aria-expanded="${marketContext.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية السوق</span>${filterCount ? `<span class="market-filter-count">${filterCount}</span>` : ""}</button>`}${isPacksMarket ? "" : `<button type="button" class="market-search-toggle" id="market-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${marketContext.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>`}</div>${marketTabs}<div class="market-search-box" ${marketContext.searchOpen ? "" : "hidden"}><input class="market-search" id="market-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في السوق" autocomplete="off" value="${esc(marketContext.query)}"></div><div class="market-filter-panel" ${marketContext.filtersOpen ? "" : "hidden"}>
           <div class="market-filter-fields">
             ${isPacksMarket || isCoachMarket || isFormationMarket ? "" : `<div class="market-sort-choices" aria-label="ترتيب اللاعبين"><button type="button" class="market-position-choice ${marketContext.ratingSort === "desc" ? "active" : ""}" data-market-sort-rating="desc" aria-pressed="${marketContext.ratingSort === "desc"}">الأعلى تقييمًا</button><button type="button" class="market-position-choice ${marketContext.ratingSort === "asc" ? "active" : ""}" data-market-sort-rating="asc" aria-pressed="${marketContext.ratingSort === "asc"}">الأقل تقييمًا</button><button type="button" class="market-position-choice ${marketContext.priceSort === "asc" ? "active" : ""}" data-market-sort-price="asc" aria-pressed="${marketContext.priceSort === "asc"}">الأرخص سعرًا</button><button type="button" class="market-position-choice ${marketContext.priceSort === "desc" ? "active" : ""}" data-market-sort-price="desc" aria-pressed="${marketContext.priceSort === "desc"}">الأغلى سعرًا</button></div>`}
           </div>
           ${!isPacksMarket && !isCoachMarket && !isFormationMarket ? `<div class="market-position-choices" aria-label="اختيار المراكز">${roleFilters.map(([role,label,title]) => `<button type="button" class="market-position-choice ${marketContext.roles.includes(role) ? "active" : ""}" data-market-role="${role}" title="${title}" aria-pressed="${marketContext.roles.includes(role)}">${label}</button>`).join("")}</div>` : ""}
           ${filterCount ? `<button type="button" class="market-filter-clear" id="clear-market-filters">مسح التحديدات</button>` : ""}
-        </div></div>`;      const marketItems = isBagsMarket ? SlotPacks.renderBags() : isPacksMarket ? SlotPacks.render() : isCoachMarket
+        </div></div>`;      const marketItems = isTrade ? tradePanelHTML() : isBagsMarket ? SlotPacks.renderBags() : isPacksMarket ? SlotPacks.render() : isCoachMarket
         ? items.map(coach => {
           const price = coachPrice(coach);
           const owned = guestProgress.club && guestProgress.club.coaches.includes(coach.n);
@@ -267,16 +572,20 @@
           }).join("");
       app.innerHTML = `
   <div class="market-sticky">
-  <div class="hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
+  <div class="hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isTrade ? "تريد" : isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <button class="wallet-badge gg-wallet-topup" id="market-wallet" type="button" aria-label="شحن الكوينز · رصيدك ${formatCoins(guestProgress.coins)} كوينز">🪙 <b>${formatCoins(guestProgress.coins)}</b><span class="gg-wallet-plus">+ شحن</span></button>
+  ${target ? "" : `<div class="market-section-tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="${!isTrade}" class="market-main-tab ${!isTrade ? "active" : ""}" data-market-section="shop">السوق</button>
+    <button type="button" role="tab" aria-selected="${isTrade}" class="market-main-tab ${isTrade ? "active" : ""}" data-market-section="trade">تريد</button>
+  </div>`}
   ${marketFilterControls}
   </div>
-  ${!guestProgress.club && !isPacksMarket ? `<div class="market-club-prompt">
+  ${!isTrade && !guestProgress.club && !isPacksMarket ? `<div class="market-club-prompt">
     <p>اختار خطتك الأول عشان تقدر تضيف لاعبين ومدربين وتشكيلات من السوق.</p>
     <button class="btn w" id="market-create-club" type="button">ابدأ باختيار تشكيلتك</button>
   </div>` : ""}
-  <div class="market-list ${!isPacksMarket && !isFormationMarket ? "player-grid" : ""}" id="market-list">
+  <div class="market-list ${!isTrade && !isPacksMarket && !isFormationMarket ? "player-grid" : ""}" id="market-list">
     ${marketItems
           ? marketItems
           : `<div class="rows" data-market-empty><div class="row"><span class="n">مفيش عناصر متاحة في القسم ده.</span></div></div>`}
@@ -344,6 +653,23 @@
           ? buyMarketFormation(FORMATIONS[Number(button.dataset.buyFormation)])
           : screenClubFormations();
       });
+      app.querySelectorAll("[data-market-section]").forEach(button => button.onclick = () => {
+        const next = button.dataset.marketSection === "trade" ? "trade" : "shop";
+        if ((marketContext.section === "trade" ? "trade" : "shop") === next) return;
+        marketContext.section = next;
+        if (next === "trade") tradeState.loadedAt = 0;
+        screenMarket();
+      });
+      if (isTrade) {
+        ensureTradeStyle();
+        app.querySelectorAll("[data-trade-buy]").forEach(button => {
+          button.onclick = () => tradeBuy(tradeState.open.find(row => String(row.id) === button.dataset.tradeBuy));
+        });
+        app.querySelectorAll("[data-trade-cancel]").forEach(button => {
+          button.onclick = () => tradeCancel(tradeState.mine.find(row => String(row.id) === button.dataset.tradeCancel));
+        });
+        tradeRefresh();
+      }
       if (isPacksMarket) SlotPacks.bind();
     }
 
@@ -366,7 +692,7 @@
     <div class="row"><span class="n">٦. البطولات 🏆</span></div>
     <div class="row"><span class="n">«الأحداث والبطولات»: بطولة إقصائية من 3 جولات ضد الكمبيوتر. الفوز بالنهائي بيديك هدية حزمة في صندوق الهدايا.</span></div>
     <div class="row"><span class="n">٧. السوق</span></div>
-    <div class="row"><span class="n">اشتري وبيع لاعبين ومدربين وتشكيلات بالكوينز. الكارت اللي تشتريه بيتحفظ في أضافي النادي لو التشكيلة كاملة.</span></div>
+    <div class="row"><span class="n">اشتري لاعبين ومدربين وتشكيلات بالكوينز، وتخلى عن أي كارت مش محتاجه. الكارت اللي تشتريه بيتحفظ في أضافي النادي لو التشكيلة كاملة.</span></div>
   </div>
   <button class="btn w mt" id="go">يلا نبدأ</button>`;
       $("bk").onclick = screenHome;

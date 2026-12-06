@@ -385,7 +385,12 @@
     const MATCH_BASE_EXPECTED_GOALS = 1.25;
     const STARTING_COINS = 9000000;
     const FORMATION_PRICE = 100000;
-    const SALE_PRICE_PERCENT = 70;
+    const SALE_PRICE_PERCENT = 30;
+    /* تريد: عمولة 5٪ على البائع، وسعر العرض لازم يبقى قريب من قيمة الكارت
+       (من 50٪ لـ150٪ من سعره). الأرقام دي مش بتظهر في الواجهة. */
+    const TRADE_FEE_PERCENT = 5;
+    const TRADE_BAND_MIN_PERCENT = 50;
+    const TRADE_BAND_MAX_PERCENT = 150;
     const COMPUTER_DIFFICULTIES = [
       { id: "easy", name: "سهل", min: 80, max: 84, target: 82, coachTarget: 72 },
       { id: "normal", name: "متوسط", min: 85, max: 91, target: 88, coachTarget: 85 },
@@ -395,6 +400,18 @@
     const cardSalePrice = card => Number.isSafeInteger(card.price) && card.price > 0
       ? Math.floor(card.price * SALE_PRICE_PERCENT / 100)
       : null;
+    const tradeBand = card => {
+      const price = card && Number.isSafeInteger(card.price) && card.price > 0 ? card.price : null;
+      if (!price) return null;
+      return {
+        min: Math.max(1, Math.floor(price * TRADE_BAND_MIN_PERCENT / 100)),
+        max: Math.max(1, Math.floor(price * TRADE_BAND_MAX_PERCENT / 100))
+      };
+    };
+    const tradePriceAllowed = (card, price) => {
+      const band = tradeBand(card);
+      return !!band && Number.isSafeInteger(price) && price >= band.min && price <= band.max;
+    };
     const coachPrice = coach => coach.price;
     const BENCH_SLOT_POSITIONS = ["G", "D", "M", "F", ...Array(8).fill(null)];
 
