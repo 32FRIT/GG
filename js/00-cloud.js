@@ -470,7 +470,7 @@
 
   function tick() {
     if (!state.session || !state.ready || state.paused || state.busy || state.syncing) return;
-    if (state.needsRelogin) return;
+    if (navigator.onLine === false || state.needsRelogin) return;
     if (sigOf(snapshot()) === state.pushedSig) return;
     paintBadge("pending");
     schedulePush();
@@ -1519,6 +1519,16 @@
       }
       tick();
     }, POLL_MS);
+    /* Keep other signed-in devices in sync automatically while online. */
+    state.pullTimer = setInterval(function () {
+      if (state.session && state.ready && navigator.onLine !== false && !document.hidden) {
+        syncFromCloud("auto").catch(function () { });
+      }
+    }, 15000);
+    window.addEventListener("online", function () {
+      if (state.session) syncFromCloud("auto").catch(function () { });
+      else tick();
+    });
     window.addEventListener("storage", function (event) {
       if (!event || event.key !== SESSION_KEY) return;
       var stored = readSession();
@@ -1532,7 +1542,10 @@
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { if (state.session && state.ready) pushNow(); }
-      else tick();
+      else {
+        tick();
+        if (state.session && navigator.onLine !== false) syncFromCloud("auto").catch(function () { });
+      }
     });
     window.addEventListener("pagehide", function () {
       if (state.session && state.ready) pushNow({ keepalive: true });
