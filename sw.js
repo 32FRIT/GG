@@ -15,6 +15,8 @@ const SHELL = [
   "./Icon.png",
   "./assets/gg-logo.svg",
   "./assets/gg-app-icon.svg",
+  "./assets/GG-logo-transparent.png",
+  "./assets/icon-512.png",
   "./manifest.webmanifest",
   "./css/app.css",
   "./data/fut-data.js",
