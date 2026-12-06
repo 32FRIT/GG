@@ -255,7 +255,7 @@
     </header>
     <section class="start-hero" aria-label="ابدأ رحلتك الكروية">
       <div class="start-pitch" aria-hidden="true"><span class="start-goal top"></span><span class="start-goal bottom"></span></div>
-      <img class="start-brand-logo" src="./assets/gg-logo.svg" alt="GG Football" width="132" height="144" fetchpriority="high">
+      <img class="start-brand-logo" src="./assets/GG-logo-transparent.png" alt="GG Football" width="132" height="144" fetchpriority="high">
       <h1 class="start-title">ابني فريق أحلامك</h1>
     </section>
     <button class="hp-stats" id="home-team-summary" type="button" aria-label="افتح تشكيلتي">
