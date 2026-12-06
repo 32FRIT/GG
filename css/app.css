@@ -3421,3 +3421,8 @@ html.gg-dragging .squad-screen .squad-pitch.fut-pitch { padding-bottom: 8px !imp
 html.gg-dragging .squad-screen .squad-pitch.fut-pitch:has(> .pitch-row:nth-last-child(5)) { --card-w: min(21cqw, calc(88cqw / var(--cols)), calc(var(--row-h) * .74)) !important }
 html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-screen .squad-coach-card { visibility: hidden !important }
 
+
+
+/* GG official brand identity */
+#app .start-hero .start-brand-logo{position:relative;z-index:2;display:block;width:min(36vw,132px);height:auto;max-height:144px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+#app .start-hero .start-title{position:relative;z-index:2;text-shadow:0 3px 16px rgba(0,0,0,.6)}
