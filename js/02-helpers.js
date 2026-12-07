@@ -551,12 +551,134 @@
       try {
         localStorage.setItem(GUEST_PROGRESS_KEY, JSON.stringify(guestProgress));
         try { ggAuditAfterSave(); } catch (_) { /* التقرير لا يوقف اللعبة أبدًا */ }
+        try { ggWalletAfterSave(); } catch (_) { /* رصيد السيرفر لا يوقف اللعبة أبدًا */ }
         return true;
       } catch (error) {
         console.error("Could not save guest progress to this device.", error);
         toast("تعذر حفظ التقدم على هذا الجهاز");
         return false;
       }
+    }
+
+    /* ---- رصيد الكوينز على السيرفر (المرحلة 1) ----
+       السيرفر هو صاحب الرصيد. أي تغيير محلي بيتحول لطلب زيادة/خصم، والسيرفر بيرجّع الرصيد
+       النهائي واللعبة بتاخده زي ما هو. من غير تسجيل دخول (ضيف) الرصيد بيفضل على الجهاز زي الأول. */
+    const GG_WALLET_KEY = "gg_wallet_v1";
+    let ggWalletServer = null;      /* الرصيد المتوقع بعد كل التغييرات اللي في الطابور · null = لسه بنسأل */
+    let ggWalletConfirmed = null;   /* آخر رقم قاله السيرفر نفسه (بنرجعله لو رفض) */
+    let ggWalletQueue = [];         /* تغييرات لسه ماوصلتش للسيرفر */
+    let ggWalletBusy = false, ggWalletTimer = null, ggWalletAdopt = false;
+    let ggWalletSyncAt = null;
+    /* أي تغييرات لسه في الطابور من آخر مرة اللعبة كانت مفتوحة */
+    (function () { const s = ggWalletRead(); ggWalletServer = s.coins; ggWalletConfirmed = s.coins; ggWalletQueue = s.q; })();
+
+    function ggWalletSignedIn() {
+      try { return !!(window.ggCloud && window.ggCloud.session && window.ggCloud.session()); } catch (_) { return false; }
+    }
+    function ggWalletRead() {
+      try {
+        const s = JSON.parse(localStorage.getItem(GG_WALLET_KEY) || "null");
+        if (s && Array.isArray(s.q)) return { coins: Number.isSafeInteger(s.coins) ? s.coins : null, q: s.q.filter(e => e && Number.isSafeInteger(e.d)) };
+      } catch (_) { }
+      return { coins: null, q: [] };
+    }
+    function ggWalletWrite() {
+      try { localStorage.setItem(GG_WALLET_KEY, JSON.stringify({ coins: ggWalletConfirmed, q: ggWalletQueue })); } catch (_) { }
+    }
+    /* الكوينز معروضة في أكتر من مكان: بنحدّث اللي ظاهر على الشاشة من غير ما نعيد رسمها */
+    function ggRefreshCoinsUI() {
+      try {
+        document.querySelectorAll("#market-wallet b, .brand-wallet b").forEach(el => {
+          if (el && typeof formatCoins === "function") el.textContent = formatCoins(guestProgress.coins);
+        });
+      } catch (_) { }
+    }
+    function ggWalletPull() {
+      if (!ggWalletSignedIn() || !window.ggCloud || typeof window.ggCloud.rpc !== "function") return;
+      window.ggCloud.rpc("gg_coins_get", {}).then(res => {
+        const n = Number(res);
+        if (!Number.isFinite(n) || n < 0) return;
+        ggWalletServer = n;
+        ggWalletConfirmed = n;
+        ggWalletSyncAt = ggAuditLastSync();
+        ggWalletAdopt = true;
+        guestProgress.coins = n;
+        saveGuestProgress();
+        ggWalletAdopt = false;
+        ggRefreshCoinsUI();
+        ggWalletWrite();
+        if (ggWalletQueue.length) ggWalletSchedule(400);   /* تغييرات حصلت وانت أوفلاين */
+      }).catch(() => { /* مفيش نت: بنكمل باللي عندنا ونجرب تاني */ });
+    }
+    function ggWalletSchedule(ms) {
+      if (ggWalletTimer || !ggWalletQueue.length) return;
+      ggWalletTimer = setTimeout(() => { ggWalletTimer = null; ggWalletFlush(); }, ms);
+    }
+    function ggWalletFlush() {
+      if (ggWalletBusy || !ggWalletQueue.length || !ggWalletSignedIn()) return;
+      if (!window.ggCloud || typeof window.ggCloud.rpc !== "function") return;
+      const item = ggWalletQueue[0];
+      ggWalletBusy = true;
+      window.ggCloud.rpc("gg_coins_apply", { p_delta: item.d, p_reason: item.r || "" }).then(res => {
+        const n = Number(res && res.coins);
+        ggWalletQueue.shift();
+        if (Number.isFinite(n) && n >= 0) {
+          ggWalletServer = n;
+          ggWalletConfirmed = n;
+          ggWalletAdopt = true;
+          guestProgress.coins = n;
+          saveGuestProgress();
+          ggWalletAdopt = false;
+          ggRefreshCoinsUI();
+        }
+        ggWalletWrite();
+      }).catch(err => {
+        const msg = String((err && (err.message || err)) || "");
+        if (/insufficient|earn_too_big|earn_daily_cap|spend_too_big|bad_delta|no_session/.test(msg)) {
+          ggWalletQueue.shift();                     /* السيرفر رفض: بناخد رقمه هو */
+          ggWalletServer = ggWalletConfirmed;
+          if (ggWalletConfirmed !== null) {
+            ggWalletAdopt = true;
+            guestProgress.coins = ggWalletConfirmed;
+            saveGuestProgress();
+            ggWalletAdopt = false;
+            ggRefreshCoinsUI();
+          }
+          if (/insufficient/.test(msg)) { try { toast("الرصيد مش كفاية"); } catch (_) { } }
+        } else {
+          item.tries = (item.tries || 0) + 1;        /* مشكلة نت: بنجرب تاني بعد شوية */
+          if (item.tries > 6) ggWalletQueue.shift();
+        }
+        ggWalletWrite();
+      }).then(() => {
+        ggWalletBusy = false;
+        if (ggWalletQueue.length) ggWalletSchedule(600);
+      });
+    }
+    /* بيتنادى بعد كل حفظ: بنحوّل فرق الرصيد لطلب واحد للسيرفر */
+    function ggWalletAfterSave() {
+      if (ggWalletAdopt) return;                     /* الرقم ده جاي من السيرفر نفسه */
+      if (!ggWalletSignedIn()) return;               /* ضيف: الرصيد محلي زي الأول */
+      const sync = ggAuditLastSync();
+      if (sync !== ggWalletSyncAt) {                 /* مزامنة سحابة: بنسأل السيرفر من جديد */
+        ggWalletSyncAt = sync;
+        ggWalletServer = null;
+        ggWalletConfirmed = null;
+        ggWalletQueue = [];
+        ggWalletWrite();
+        ggWalletPull();
+        return;
+      }
+      if (ggWalletServer === null) return;           /* لسه مستنيين رد السيرفر */
+      const coins = Number(guestProgress.coins);
+      if (!Number.isSafeInteger(coins)) return;
+      const delta = coins - ggWalletServer;
+      if (!delta) return;
+      ggWalletServer = coins;                        /* بنحسب الفرق مرة واحدة بس */
+      ggWalletQueue.push({ d: delta, r: window.__ggCoinReason || "", tries: 0 });
+      if (ggWalletQueue.length > 60) ggWalletQueue.splice(0, ggWalletQueue.length - 60);
+      ggWalletWrite();
+      ggWalletSchedule(300);
     }
 
     /* ---- تقرير الشراء والبيع (للمراجعة فقط · مابيمنعش حاجة) ----
@@ -644,6 +766,9 @@
       } catch (_) { }
     });
     window.addEventListener("online", () => { try { ggAuditSchedule(3000); } catch (_) { } });
+    /* رصيد السيرفر: بنسأل أول ما اللعبة تفتح وبعد ما تسجيل الدخول يبقى جاهز */
+    window.addEventListener("load", () => { setTimeout(ggWalletPull, 1200); setTimeout(ggWalletPull, 6000); });
+    window.addEventListener("online", () => { setTimeout(ggWalletPull, 2500); });
     window.ggAuditNote = tag => { try { ggAuditCapture(tag || ""); ggAuditSchedule(2500); } catch (_) { } };
 
     function snapshotClubProgress() {
