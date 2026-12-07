@@ -16,7 +16,7 @@
     }
 
     /* ---- كشف أماكن المراكز تلقائيا على الكروت الجديدة (أي كارت من card-maker، من غير إحداثيات يدوية) ---- */
-    function detectPosLayout(ctx, W, H, altCount) {
+    function detectPosLayout(ctx, W, H, altCount, frame) {
       let THR = 80;
       const img = ctx.getImageData(0, 0, W, H), d = img.data;
       const med = (x0, y0, x1, y1) => {
@@ -50,15 +50,35 @@
       const out = { w: W, h: H, main: null, alts: [] };
       // المركز الأساسي: السطر اللي تحت رقم التقييم الكبير في العمود الشمال
       try {
-        const x0 = Math.round(W * 0.06), x1 = Math.round(W * 0.24), y0 = Math.round(H * 0.04), y1 = Math.round(H * 0.45);
+        /* المنطقة كلها نسبة من إطار الكارت المقاس من الشفافية — مش من حدود الصورة،
+           عشان إطار الكارت أو ظلّه مايدخلش في القياس على أي تصميم. */
+        const fx0 = frame ? frame.x0 : 0, fy0 = frame ? frame.y0 : 0;
+        const fw = frame ? frame.x1 - frame.x0 : W, fh = frame ? frame.y1 - frame.y0 : H;
+        const x0 = Math.round(fx0 + fw * 0.05), x1 = Math.round(fx0 + fw * 0.30);
+        const y0 = Math.round(fy0 + fh * 0.03), y1 = Math.round(fy0 + fh * 0.45);
         const bg = med(x0, y0, x1, y1);
-        const runs = runsOf(x0, y0, x1, y1, bg, 2, 3).filter(r => r.y1 - r.y0 >= H * 0.012);
-        /* رقم التقييم هو أطول سطر في أول 30% من الكارت: ذراع/جسم اللاعب ممكن يدخل المنطقة تحت ويطلع أطول من الرقم */
-        let t = 0; runs.forEach((r, i) => { if (r.y0 < H * 0.3 && r.y1 - r.y0 > runs[t].y1 - runs[t].y0) t = i });
-        const r = runs[t + 1];
+        const runs = runsOf(x0, y0, x1, y1, bg, 2, 3).filter(r => r.y1 - r.y0 >= fh * 0.012);
+        /* رقم التقييم = أطول سطر في أول 30% من الكارت */
+        let t = 0; runs.forEach((r, i) => { if (r.y0 < fy0 + fh * 0.3 && r.y1 - r.y0 > runs[t].y1 - runs[t].y0) t = i });
+        /* سطر المركز = أول سطر بعد الرقم بفجوة سطرية واضحة، وارتفاعه بين ٢٥٪ و٦٥٪ من ارتفاع الرقم */
+        const rateH = runs.length ? runs[t].y1 - runs[t].y0 + 1 : 0;
+        let posRun = null;
+        if (rateH) {
+          for (let i = t + 1; i < runs.length; i++) {
+            const gapPx = runs[i].y0 - runs[t].y1;
+            const hh = runs[i].y1 - runs[i].y0 + 1;
+            if (gapPx < rateH * 0.15) continue;
+            if (hh < rateH * 0.22 || hh > rateH * 0.75) continue;
+            posRun = runs[i]; break;
+          }
+        }
+        const r = posRun;
         if (runs.length && r) {
-          const bb = bboxOf(x0, r.y0, x1, r.y1 + 1, bg);
-          if (bb) {
+          const bb = bboxOf(x0, r.y0, Math.min(x1, Math.round(fx0 + fw * 0.24)), r.y1 + 1, bg);
+          /* نص المركز قصير وضيق: لو الحبر طلع عريض (صورة اللاعب دخلت في المنطقة) مانرسمش
+             المركز خالص — أسلم من إننا نطلع بقعة أو نمسح جزء من الصورة. */
+          if (bb && (bb.x1 - bb.x0) > fw * 0.20) { /* اتحقق تحت */ }
+          if (bb && (bb.x1 - bb.x0) <= fw * 0.20) {
             const pad = Math.max(4, Math.round((bb.y1 - bb.y0) * 0.25));
             out.main = {
               cx: (bb.x0 + bb.x1) / 2, cy: (bb.y0 + bb.y1) / 2, cap: bb.y1 - bb.y0, color: bb.color, maxW: W * 0.2,
@@ -207,13 +227,31 @@
       });
       const bw = band.x1 - band.x0 + 1, bh = band.y1 - band.y0 + 1;
       if (bh < H * 0.04 || bw < W * 0.05) return null;
+      /* حماية قبل أي مسح: لازم اللي اتكشف يبقى شكل رقم فعلاً — مش صورة لاعب ولا جزء من التصميم.
+         لو الشكل مش مضمون، بنسيب الكارت زي ما هو بدل ما نطلع مستطيل غامق. */
+      if (bh > H * 0.22 || bw > W * 0.32) return null;
+      if (bw / bh < 0.28 || bw / bh > 3.2) return null;
       const cr = [], cg = [], cb = [];
       for (let y = band.y0; y <= band.y1; y++) for (let x = band.x0; x <= band.x1; x++) {
         if (!inkAt(x, y)) continue;
         const o = (y * w + x) * 4;
         cr.push(d[o]); cg.push(d[o + 1]); cb.push(d[o + 2]);
       }
-      const ink = cr.length ? `rgb(${med(cr)},${med(cg)},${med(cb)})` : "rgb(255,238,222)";
+      if (!cr.length || cr.length < bw * bh * 0.06) return null;
+      /* الرقم لونه واحد: بناخد «قلب» الحبر — البكسلات اللي قريبة من اللون السائد — وبنقيس
+         انتشار اللون عليهم بس (الحواف الناعمة بتختلف طبيعي). لو القلب صغير أو مفرود،
+         يبقى ده مش رقم (صورة أو زخرفة) ومانلمسش الكارت. */
+      const core = [];
+      const mr = med(cr), mg = med(cg), mb = med(cb);
+      for (let i = 0; i < cr.length; i++) {
+        if (Math.abs(cr[i] - mr) + Math.abs(cg[i] - mg) + Math.abs(cb[i] - mb) <= 80) core.push(i);
+      }
+      if (core.length < cr.length * 0.45) return null;
+      let sr = 0, sg = 0, sb = 0;
+      core.forEach(i => { sr += Math.abs(cr[i] - mr); sg += Math.abs(cg[i] - mg); sb += Math.abs(cb[i] - mb) });
+      sr /= core.length; sg /= core.length; sb /= core.length;
+      if (sr > 22 || sg > 22 || sb > 22) return null;
+      const ink = `rgb(${mr},${mg},${mb})`;
       const pad = Math.max(4, Math.round(H * 0.006));
       return {
         color: ink,
@@ -224,21 +262,47 @@
     /* نمسح الرقم القديم من غير ما نغطي حاجة تانية: بكسلات الرقم نفسه بس، وبنملاها
        بتدرّج من لون الحيطة حواليها. وبعدين نكتب الرقم الجديد بنفس مقاس القديم بالظبط
        (بنقيس حبر الرقم القديم ونظبط حجم الخط لحد ما يطابقه) ونفس لونه. */
-    function paintRating(ctx, W, H, value) {
+    /* إطار الكارت الحقيقي (من شفافية الصورة) — كل الرسم بيتقص عليه بدل حدود الكانفس،
+       عشان أي كارت جديد يبقى محسوب من صورته نفسها من غير جدول إحداثيات. */
+    function cardFrame(ctx, W, H) {
+      try {
+        const img = ctx.getImageData(0, 0, W, H), d = img.data;
+        let x0 = W, y0 = H, x1 = -1, y1 = -1;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          if (d[(y * W + x) * 4 + 3] <= 20) continue;
+          if (x < x0) x0 = x; if (x > x1) x1 = x;
+          if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+        if (x1 < x0 || y1 < y0) return { x0: 0, y0: 0, x1: W, y1: H };
+        return { x0, y0, x1: x1 + 1, y1: y1 + 1 };
+      } catch (error) { return { x0: 0, y0: 0, x1: W, y1: H } }
+    }
+    function paintRating(ctx, W, H, value, frame) {
       const box = detectRatingBox(ctx, W, H);
       if (!box) return false;
       const ink = (box.color.match(/\d+/g) || [255, 238, 222]).map(Number);
       const PAD = 12;
+      const fr = frame || { x0: 0, y0: 0, x1: W, y1: H };
+      ctx.save();
+      ctx.beginPath(); ctx.rect(fr.x0, fr.y0, fr.x1 - fr.x0, fr.y1 - fr.y0); ctx.clip();
       const rx = Math.max(0, Math.round(box.cover[0]) - PAD), ry = Math.max(0, Math.round(box.cover[1]) - PAD);
       const rw = Math.min(W - rx, Math.round(box.cover[2]) + PAD * 2), rh = Math.min(H - ry, Math.round(box.cover[3]) + PAD * 2);
       if (rw > 6 && rh > 6) {
         const img = ctx.getImageData(rx, ry, rw, rh), d = img.data;
         const at = (x, y) => (y * rw + x) * 4;
         const dist = (x, y) => { const o = at(x, y); return Math.abs(d[o] - ink[0]) + Math.abs(d[o + 1] - ink[1]) + Math.abs(d[o + 2] - ink[2]) };
+        /* القناع = أي بكسل مختلف عن لون حلقة المنطقة (خلفية الكارت الحقيقية)، مش «قريب من
+           لون الحبر» — لأن اللون الغامق ممكن يكون قريب من لون الخلفية على تصميمات فاتحة. */
+        const ring = [];
+        for (let x = 0; x < rw; x++) [0, rh - 1].forEach(y => { const o = at(x, y); if (d[o + 3] > 120) ring.push([d[o], d[o + 1], d[o + 2]]) });
+        for (let y = 0; y < rh; y++) [0, rw - 1].forEach(x => { const o = at(x, y); if (d[o + 3] > 120) ring.push([d[o], d[o + 1], d[o + 2]]) });
+        const ringMed = i => ring.length ? ring.map(p => p[i]).sort((a, b) => a - b)[ring.length >> 1] : ink[i];
+        const bgc = [ringMed(0), ringMed(1), ringMed(2)];
         let mask = new Uint8Array(rw * rh);
         for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
           const o = at(x, y);
-          if (d[o + 3] > 120 && dist(x, y) < 340) mask[y * rw + x] = 1;
+          if (d[o + 3] <= 120) continue;
+          if (Math.abs(d[o] - bgc[0]) + Math.abs(d[o + 1] - bgc[1]) + Math.abs(d[o + 2] - bgc[2]) > 90) mask[y * rw + x] = 1;
         }
         for (let pass = 0; pass < 2; pass++) {
           const next = mask.slice();
@@ -263,16 +327,31 @@
           }
           return r.length ? [med(r), med(g), med(b)] : null;
         };
-        const top = edge(0, true), bottom = edge(rh - 1, true), left = edge(0, false), right = edge(rw - 1, false);
-        const fb = top || bottom || left || right || ink;
-        const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-        for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
-          if (!mask[y * rw + x]) continue;
-          const tx = x / Math.max(1, rw - 1), ty = y / Math.max(1, rh - 1);
-          const hMix = mix(left || fb, right || fb, tx), vMix = mix(top || fb, bottom || fb, ty);
-          const o = at(x, y);
-          for (let c = 0; c < 3; c++) d[o + c] = Math.round((hMix[c] + vMix[c]) / 2);
-          d[o + 3] = 255;
+        /* بنملا بكسلات الرقم القديم بلون أقرب بكسل حوالينها (inpainting) بدل تدرّج من حواف
+           المنطقة — كده خلفية الكارت بتفضل زي ما هي على أي تصميم، ومفيش مستطيل غامق. */
+        let remaining = 0;
+        for (let i2 = 0; i2 < mask.length; i2++) if (mask[i2]) remaining++;
+        let guard = 0;
+        while (remaining > 0 && guard++ < 500) {
+          const next = mask.slice();
+          let changed = 0;
+          for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
+            if (!mask[y * rw + x]) continue;
+            let r = 0, g = 0, b = 0, n = 0;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const nx = x + dx, ny = y + dy;
+              if (nx < 0 || nx >= rw || ny < 0 || ny >= rh) continue;
+              if (mask[ny * rw + nx]) continue;
+              const o = at(nx, ny); r += d[o]; g += d[o + 1]; b += d[o + 2]; n++;
+            }
+            if (!n) continue;
+            const o = at(x, y);
+            d[o] = Math.round(r / n); d[o + 1] = Math.round(g / n); d[o + 2] = Math.round(b / n);
+            d[o + 3] = 255;
+            next[y * rw + x] = 0; changed++;
+          }
+          mask = next; remaining -= changed;
+          if (!changed) break;
         }
         ctx.putImageData(img, rx, ry);
       }
@@ -318,13 +397,14 @@
           if (y < iy0) iy0 = y; if (y > iy1) iy1 = y;
         }
       }
-      if (ix1 < ix0 || iy1 < iy0) return false;
+      if (ix1 < ix0 || iy1 < iy0) { ctx.restore(); return false; }
       octx.globalCompositeOperation = "source-in";
       octx.fillStyle = box.color;
       octx.fillRect(0, 0, off.width, off.height);
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(off, ix0, iy0, ix1 - ix0 + 1, iy1 - iy0 + 1,
         box.box.x, box.box.y, box.box.w, box.box.h);
+      ctx.restore();
       return true;
     }
     function renderSlotCard(x, role) {
@@ -339,36 +419,92 @@
             canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
             const ctx = canvas.getContext("2d", { willReadFrequently: true });
             ctx.drawImage(img, 0, 0);
-            const layout = pos ? detectPosLayout(ctx, canvas.width, canvas.height, pos.alts.length) : null;
+            const frame = cardFrame(ctx, canvas.width, canvas.height);
+            const layout = pos ? detectPosLayout(ctx, canvas.width, canvas.height, pos.alts.length, frame) : null;
             const k = 1;
-            const items = pos ? [[layout.main, pos.main], ...pos.alts.map((text, i) => [layout.alts[i], text])] : [];
+            const origAlts = Array.isArray(x.alt) ? x.alt : [];
+            const items = pos ? [[layout.main, pos.main, pos.main === x.role],
+              ...pos.alts.map((text, i) => [layout.alts[i], text, text === origAlts[i]])] : [];
             if (pos && !items.some(([box]) => box)) throw new Error("no position boxes found");
-            items.forEach(([box, text]) => {
-              if (!box || !text) return;
-              const [cx, cy, cw, ch] = box.cover.map(v => Math.round(v * k));
-              const data = ctx.getImageData(cx - 2, cy, cw + 4, ch), d = data.data, row = cw + 4;
-              for (let yy = 0; yy < ch; yy++) {
-                const l = (yy * row + 1) * 4, r = (yy * row + row - 2) * 4;
-                for (let xx = 2; xx < row - 2; xx++) {
-                  const t = (xx - 2) / Math.max(1, cw - 1), o = (yy * row + xx) * 4;
-                  for (let c = 0; c < 3; c++) d[o + c] = d[l + c] + (d[r + c] - d[l + c]) * t;
-                  d[o + 3] = 255;
+            /* كل الرسم بيتقص على حدود الكارت نفسه — أي إحداثيات بره الكارت بتتقص مش بتطلع مقطوعة */
+            ctx.save();
+            ctx.beginPath(); ctx.rect(frame.x0, frame.y0, frame.x1 - frame.x0, frame.y1 - frame.y0); ctx.clip();
+            items.forEach(([box, text, clean], itemIndex) => {
+              /* بنلمس بس الشارة اللي نصها بيتغير — الباقي بيفضل زي ما هو في صورة الكارت */
+              if (!box || !text || clean) return;
+              /* بنوسّع المستطيل شوية حوالين النص القديم عشان أي حرف أعرض من النص الجديد
+                 يتمسح بالكامل (مش يفضل جزء منه لازق على الجنب) — ومحدود بإطار الكارت. */
+              const [bx, by, bw0, bh0] = box.cover.map(v => Math.round(v * k));
+              /* من غير أي كشف حبر: بنمسح شريط أفقي كامل على ارتفاع سطر المركز، من إطار الكارت
+                 لغاية أول عمود شرايط البدائل (أو أول عمود مايتوافقش مع تدرّج رأسي)، وبنرجّع
+                 الخلفية بتدرّج بين الصف اللي فوق الشريط والصف اللي تحته في نفس العمود.
+                 كده عرض المركز القديم (CAM / RWB / أي حاجة) مش مهم، ومفيش بوابة معقولية
+                 تتكسر على كروت webp المحفوظة. */
+              if (bh0 < 6 || bh0 > canvas.height * 0.09) return;
+              const y0 = Math.max(frame.y0 + 1, by - 2), y1 = Math.min(frame.y1 - 2, by + bh0 + 1);
+              const slabY = y0 - 1, slabH = (y1 + 1) - slabY + 1;
+              let xr = frame.x1 - 2;
+              const altBoxes = (layout && layout.alts ? layout.alts : []).filter(Boolean);
+              if (altBoxes.length) xr = Math.min(xr, Math.round(altBoxes[0].cover[0] * k) - 8);
+              const slabX = frame.x0 + 1, slabW = Math.max(8, xr - slabX + 1);
+              const slab = ctx.getImageData(slabX, slabY, slabW, slabH), sd = slab.data, srow = slabW;
+              const at3 = (x, y) => (y * srow + x) * 4;
+              let stopX = slabW - 1;
+              for (let x = 0; x < slabW; x++) {
+                const oA = at3(x, 0), oB = at3(x, slabH - 1);
+                if (sd[oA + 3] < 100 || sd[oB + 3] < 100) { stopX = x - 1; break; }
+                const dAB = Math.abs(sd[oA] - sd[oB]) + Math.abs(sd[oA + 1] - sd[oB + 1]) + Math.abs(sd[oA + 2] - sd[oB + 2]);
+                if (dAB > 165) { stopX = x - 1; break; }
+              }
+              if (stopX < 4) return;
+              /* لون حبر المركز القديم: من بكسلات صندوق المركز اللي بتبعد عن الخلفية المتدرّجة —
+                 ده لون المركز على التصميم ده بالظبط (مش لون ثابت). */
+              const iR = [], iG = [], iB = [];
+              const bxA = Math.max(0, bx - slabX), bxB = Math.min(stopX, bx + bw0 - slabX);
+              for (let x = bxA; x <= bxB; x++) {
+                const oA = at3(x, 0), oB = at3(x, slabH - 1);
+                for (let y = 1; y < slabH - 1; y++) {
+                  const t = y / (slabH - 1), o = at3(x, y);
+                  if (sd[o + 3] < 120) continue;
+                  const bR = sd[oA] + (sd[oB] - sd[oA]) * t;
+                  const bG = sd[oA + 1] + (sd[oB + 1] - sd[oA + 1]) * t;
+                  const bB = sd[oA + 2] + (sd[oB + 2] - sd[oA + 2]) * t;
+                  if (Math.abs(sd[o] - bR) + Math.abs(sd[o + 1] - bG) + Math.abs(sd[o + 2] - bB) > 95) {
+                    iR.push(sd[o]); iG.push(sd[o + 1]); iB.push(sd[o + 2]);
+                  }
                 }
               }
-              ctx.putImageData(data, cx - 2, cy);
-              let size = box.cap * k / 0.716;
+              const med3 = a => a.length ? a.slice().sort((u, v) => u - v)[a.length >> 1] : 0;
+              for (let x = 0; x <= stopX; x++) {
+                const oA = at3(x, 0), oB = at3(x, slabH - 1);
+                for (let y = 1; y < slabH - 1; y++) {
+                  const t = y / (slabH - 1), o = at3(x, y);
+                  sd[o] = Math.round(sd[oA] + (sd[oB] - sd[oA]) * t);
+                  sd[o + 1] = Math.round(sd[oA + 1] + (sd[oB + 1] - sd[oA + 1]) * t);
+                  sd[o + 2] = Math.round(sd[oA + 2] + (sd[oB + 2] - sd[oA + 2]) * t);
+                  sd[o + 3] = 255;
+                }
+              }
+              ctx.putImageData(slab, slabX, slabY);
+              /* المركز الجديد في نفس مكان القديم (نص الصندوق) وبنفس ارتفاع سطره */
+              const centerX = bx + bw0 / 2, centerY = by + bh0 / 2;
+              let size = (bh0 * 0.92) / 0.716;
               const family = '"Montserrat","Segoe UI","Arial Black",Arial,sans-serif';
               ctx.font = `800 ${size}px ${family}`;
-              const maxW = Math.max(cw * 0.92, (box.maxW || 0) * k);
+              const maxW = Math.min(bh0 * 4, Math.max(6, 2 * Math.min(centerX - frame.x0, frame.x1 - centerX) * 0.96));
               const wide = ctx.measureText(text).width;
               if (wide > maxW) { size *= maxW / wide; ctx.font = `800 ${size}px ${family}`; }
-              const ink = box.color || layout.color;
-              ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-              ctx.strokeStyle = ink; ctx.lineJoin = "round"; ctx.lineWidth = size * 0.07;
-              ctx.strokeText(text, box.cx * k, box.cy * k + size * 0.04);
-              ctx.fillText(text, box.cx * k, box.cy * k + size * 0.04);
+              /* لون الحبر: من البكسلات الأغمق/الأبرز اللي كانت في صندوق المركز قبل المسح */
+              const inkFill = iR.length ? `rgb(${med3(iR)},${med3(iG)},${med3(iB)})` : ((box.color && /^rgb/.test(box.color)) ? box.color : (layout && layout.color) || "#f7d97a");
+              ctx.fillStyle = inkFill; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.strokeStyle = inkFill; ctx.lineJoin = "round"; ctx.lineWidth = Math.max(0.5, size * 0.07);
+              ctx.strokeText(text, centerX, centerY);
+              ctx.fillText(text, centerX, centerY);
             });
-            if (rating !== null) paintRating(ctx, canvas.width, canvas.height, rating);
+            ctx.restore();
+            if (rating !== null && !paintRating(ctx, canvas.width, canvas.height, rating, frame)) {
+              console.warn("GG card: rating box not detected, number left as is", rating);
+            }
             resolve(canvas.toDataURL("image/webp", 0.92));
           } catch (error) { reject(error) }
         };
