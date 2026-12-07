@@ -3198,7 +3198,7 @@ window.GG_CUSTOM_PLAYERS = [
     ],
     "nat": "Brazil",
     "era": "L",
-    "r": 80,
+    "r": 88,
     "price": 750000,
     "suggestedPrice": null,
     "rarity": "icon",
@@ -3206,9 +3206,9 @@ window.GG_CUSTOM_PLAYERS = [
     "eaId": null,
     "art": "./assets/custom-cards/custom-maicon-c7y7ey.webp",
     "stats": {
-      "atk": 68,
-      "mid": 71,
-      "def": 81,
+      "atk": 78,
+      "mid": 80,
+      "def": 88,
       "gk": 11
     },
     "isCustom": true
@@ -3237,5 +3237,371 @@ window.GG_CUSTOM_PLAYERS = [
       "gk": 14
     },
     "isCustom": true
+  },
+  {
+    "n": "Michael Laudrup",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Denmark",
+    "era": "L",
+    "r": 88,
+    "price": 600000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-michael-laudrup-kuvpsv.webp",
+    "stats": {
+      "atk": 86,
+      "mid": 90,
+      "def": 52,
+      "gk": 12
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Michael Owen",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "L",
+    "r": 90,
+    "price": 1200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-michael-owen-14z846v.webp",
+    "stats": {
+      "atk": 92,
+      "mid": 75,
+      "def": 41,
+      "gk": 7
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Miroslav Klose",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Germany",
+    "era": "L",
+    "r": 89,
+    "price": 1100000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-miroslav-klose-ly4fis.webp",
+    "stats": {
+      "atk": 90,
+      "mid": 77,
+      "def": 43,
+      "gk": 10
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Patrick Vieira",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "L",
+    "r": 92,
+    "price": 3100000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-patrick-vieira-1r54vop.webp",
+    "stats": {
+      "atk": 69,
+      "mid": 94,
+      "def": 86,
+      "gk": 11
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Petr Čech",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Czech Republic",
+    "era": "L",
+    "r": 92,
+    "price": 3100000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-petr-ech-1tr53lt.webp",
+    "stats": {
+      "atk": 11,
+      "mid": 35,
+      "def": 53,
+      "gk": 93
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Raphaël Varane",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "L",
+    "r": 89,
+    "price": 1000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rapha-l-varane-12axnlp.webp",
+    "stats": {
+      "atk": 49,
+      "mid": 69,
+      "def": 93,
+      "gk": 12
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Robert Lewandowski",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Poland",
+    "era": "C",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-robert-lewandowski-nj257x.webp",
+    "stats": {
+      "atk": 88,
+      "mid": 78,
+      "def": 44,
+      "gk": 11
+    },
+    "isCustom": true,
+    "club": "Chicago Fire",
+    "league": "MLS"
+  },
+  {
+    "n": "Robin van Persie",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 90,
+    "price": 1200000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-robin-van-persie-12ap1eg.webp",
+    "stats": {
+      "atk": 89,
+      "mid": 78,
+      "def": 44,
+      "gk": 7
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Steven Gerrard",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "L",
+    "r": 88,
+    "price": 950000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-steven-gerrard-qh0m5j.webp",
+    "stats": {
+      "atk": 75,
+      "mid": 91,
+      "def": 69,
+      "gk": 10
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Alessandro Bastoni",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 87,
+    "price": 450000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-alessandro-bastoni-1h7tgtj.webp",
+    "stats": {
+      "atk": 47,
+      "mid": 67,
+      "def": 91,
+      "gk": 7
+    },
+    "isCustom": true,
+    "club": "Inter Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alexis Mac Allister",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 87,
+    "price": 450000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-alexis-mac-allister-8x4fls.webp",
+    "stats": {
+      "atk": 78,
+      "mid": 89,
+      "def": 64,
+      "gk": 10
+    },
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Bradley Barcola",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 87,
+    "price": 450000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-bradley-barcola-fr5nyu.webp",
+    "stats": {
+      "atk": 87,
+      "mid": 83,
+      "def": 49,
+      "gk": 13
+    },
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Claude Makélélé",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "RM"
+    ],
+    "nat": "Custom",
+    "era": "L",
+    "r": 88,
+    "price": 950000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-claude-mak-l-l-1lkg1lv.webp",
+    "stats": {
+      "atk": 68,
+      "mid": 86,
+      "def": 85,
+      "gk": 7
+    },
+    "isCustom": true
+  },
+  {
+    "n": "Cole Palmer",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "RW",
+      "ST"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 88,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-cole-palmer-hk78cz.webp",
+    "stats": {
+      "atk": 83,
+      "mid": 89,
+      "def": 55,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "David Alaba",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 82,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-david-alaba-1u98onc.webp",
+    "stats": {
+      "atk": 44,
+      "mid": 63,
+      "def": 87,
+      "gk": 14
+    },
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
   }
 ];

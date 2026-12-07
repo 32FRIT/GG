@@ -3,21 +3,6 @@ var FUT_DATA = {
   "pricePlatform": "pc",
   "players": [
     {
-      "n": "Steven Gerrard",
-      "p": "M",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 1200000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 13743,
-      "id": 13743,
-      "role": "CM"
-    },
-    {
       "n": "Willian Pacho",
       "p": "D",
       "nat": "Ecuador",
@@ -31,20 +16,6 @@ var FUT_DATA = {
       "eaId": 256196,
       "id": 256196,
       "role": "CB"
-    },    {
-      "n": "Claude Makélélé",
-      "p": "M",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 87,
-      "price": 800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 1668,
-      "id": 1668,
-      "role": "CDM"
     },
     {
       "n": "David Raya",
@@ -272,51 +243,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Michael Laudrup",
-      "p": "M",
-      "nat": "Denmark",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 600000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 222000,
-      "id": 222000,
-      "role": "CAM"
-    },
-    {
-      "n": "Michael Owen",
-      "p": "F",
-      "nat": "England",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 800000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 5419,
-      "id": 5419,
-      "role": "ST"
-    },
-    {
-      "n": "Miroslav Klose",
-      "p": "F",
-      "nat": "Germany",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 242510,
-      "id": 242510,
-      "role": "ST"
-    },
-    {
       "n": "Nemanja Vidić",
       "p": "D",
       "nat": "Serbia",
@@ -329,51 +255,6 @@ var FUT_DATA = {
       "isIcon": true,
       "eaId": 140601,
       "id": 140601,
-      "role": "CB"
-    },
-    {
-      "n": "Patrick Vieira",
-      "p": "M",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 1500000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 238427,
-      "id": 238427,
-      "role": "CM"
-    },
-    {
-      "n": "Petr Čech",
-      "p": "G",
-      "nat": "Czech Republic",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 700000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 48940,
-      "id": 48940,
-      "role": "GK"
-    },
-    {
-      "n": "Raphaël Varane",
-      "p": "D",
-      "nat": "France",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 1000000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 201535,
-      "id": 201535,
       "role": "CB"
     },
     {
@@ -390,21 +271,6 @@ var FUT_DATA = {
       "eaId": 1605,
       "id": 1605,
       "role": "LM"
-    },
-    {
-      "n": "Robin van Persie",
-      "p": "F",
-      "nat": "Netherlands",
-      "club": "ICON",
-      "era": "L",
-      "r": 88,
-      "price": 700000,
-      "suggestedPrice": null,
-      "rarity": "Base Icon",
-      "isIcon": true,
-      "eaId": 262112,
-      "id": 262112,
-      "role": "ST"
     },
     {
       "n": "Sol Campbell",
@@ -584,21 +450,6 @@ var FUT_DATA = {
       "isIcon": false,
       "eaId": 239818,
       "id": 239818,
-      "role": "CB"
-    },
-    {
-      "n": "Alessandro Bastoni",
-      "p": "D",
-      "nat": "Italy",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 87,
-      "price": 150000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 237383,
-      "id": 237383,
       "role": "CB"
     },
     {
@@ -871,36 +722,6 @@ var FUT_DATA = {
       "eaId": 241236,
       "id": 241236,
       "role": "RM"
-    },
-    {
-      "n": "Bradley Barcola",
-      "p": "F",
-      "nat": "France",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 87,
-      "price": 100000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 50596300,
-      "id": 264652,
-      "role": "LW"
-    },
-    {
-      "n": "Cole Palmer",
-      "p": "M",
-      "nat": "England",
-      "club": "Chelsea",
-      "era": "2020s",
-      "r": 87,
-      "price": 280000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 257534,
-      "id": 257534,
-      "role": "CAM"
     },
     {
       "n": "Deniz Undav",
@@ -1278,21 +1099,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Alexis Mac Allister",
-      "p": "M",
-      "nat": "Argentina",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 87,
-      "price": 400000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 239837,
-      "id": 239837,
-      "role": "CM"
-    },
-    {
       "n": "Antoine Griezmann",
       "p": "F",
       "nat": "France",
@@ -1640,21 +1446,6 @@ var FUT_DATA = {
       "eaId": 238074,
       "id": 238074,
       "role": "RB"
-    },
-    {
-      "n": "Robert Lewandowski",
-      "p": "F",
-      "nat": "Poland",
-      "club": "Chicago Fire FC",
-      "era": "2020s",
-      "r": 88,
-      "price": 600000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 188545,
-      "id": 188545,
-      "role": "ST"
     },
     {
       "n": "Rodrygo",
@@ -2545,21 +2336,6 @@ var FUT_DATA = {
       "isIcon": false,
       "eaId": 200888,
       "id": 200888,
-      "role": "CB"
-    },
-    {
-      "n": "David Alaba",
-      "p": "D",
-      "nat": "Austria",
-      "club": "Udinese Calcio",
-      "era": "2020s",
-      "r": 87,
-      "price": 750,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 50529093,
-      "id": 197445,
       "role": "CB"
     },
     {
