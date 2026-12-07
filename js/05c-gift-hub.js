@@ -39,7 +39,6 @@
         try { if (window.GGOwnerGifts && typeof window.GGOwnerGifts.count === "function") count += window.GGOwnerGifts.count(); } catch (_) { }
         return count;
       }
-      window.ggHeaderBadges = () => ({ notifications: unreadCount(), gifts: giftsCount() });
 
       function setBadge(btnId, count) {
         const badge = document.querySelector(`#${btnId} .start-icon-badge`);
@@ -100,7 +99,6 @@
         return def;
       }
 
-      const HUB_TIER_CLS = { low: "gg-tier-low", mid: "gg-tier-mid", high: "gg-tier-high", legend: "gg-tier-legend" };
 
       /* عدد فتحات الحزم بالعربي: 1 فتحة · 2 فتحتين · أكتر من كده فتحات */
       const packOpeningLabel = count => count === 1 ? "فتحة مجانية" : count === 2 ? "فتحتين مجانيتين" : `${count} فتحات مجانية`;

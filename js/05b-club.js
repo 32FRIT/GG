@@ -243,6 +243,38 @@
       };
     }
 
+    /* أكبر حجم كارت ممكن من غير ما كارتين يتلاقوا: بنكبر لحد الحد الأقصى وبعدين نصغّر
+       بمقدار ٤px لحد ما مفيش تقاطع. كل تشكيلة بتاخد حجمها هي، على أي عرض شاشة. */
+    function fitCoordCards(root) {
+      const scope = root || app;
+      scope.querySelectorAll(".squad-pitch.coord-pitch").forEach(pitch => {
+        const slots = [...pitch.querySelectorAll(".coord-slot")];
+        if (slots.length < 2) return;
+        const max = Math.min(132, pitch.clientWidth * 0.34);
+        let size = max;
+        pitch.style.setProperty("--card-w", size + "px");
+        for (let pass = 0; pass < 14; pass++) {
+          const rects = slots.map(slot => slot.getBoundingClientRect());
+          let clash = false;
+          for (let i = 0; i < rects.length && !clash; i++) {
+            for (let j = i + 1; j < rects.length; j++) {
+              const a = rects[i], b = rects[j];
+              if (Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2) < (a.width + b.width) / 2 + 2 &&
+                  Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < (a.height + b.height) / 2 + 2) {
+                clash = true;
+                break;
+              }
+            }
+          }
+          if (!clash) break;
+          size -= 4;
+          if (size < 64) { size = 64; pitch.style.setProperty("--card-w", size + "px"); break; }
+          pitch.style.setProperty("--card-w", size + "px");
+        }
+      });
+    }
+    window.ggFitCoordCards = fitCoordCards;
+
     function squadPitchHTML(club, overlayHTML) {
       const formation = formationById(club.formation);
       const slots = formationSlots(formation.id);
@@ -254,27 +286,57 @@
         F: 1 + slots.filter(position => position === "D").length + slots.filter(position => position === "M").length
       };
       const used = { G: 0, D: 0, M: 0, F: 0 };
+      const coordMap = FORMATION_COORDS[formation.id];
+      /* توسيع الخطوط: خط الدفاع بينزل لحد ما يبدأ على خط الـ18 بتاع الحارس،
+         والارتكاز (خط الوسط اللي ورا الدفاع، لو خانته لوحدها) بينزل معاه ويقرب منه.
+         الهجوم والحارس زي ما هما. النسب دي من طول الملعب. */
+      const coordY = (() => {
+        const ys = coordMap ? coordMap.map(point => point[1]) : [];
+        if (!coordMap) return [];
+        const groups = slots.map((position, index) => POSITION_GROUP[roles[index]] || position);
+        const defence = groups.map((group, index) => group === "D" ? index : -1).filter(index => index >= 0);
+        if (!defence.length) return ys;
+        const CARD_H = 13.75;              /* طول الكارت كنسبة من طول الملعب (كارت ٧٦px) */
+        const BOX18 = 79.8;                /* خط الـ18 بتاع الحارس في رسمة الملعب */
+        const deepest = Math.max(...defence.map(index => ys[index]));
+        const highest = Math.min(...defence.map(index => ys[index]));
+        const drop = (BOX18 - CARD_H / 2) - deepest;
+        const midAbove = groups.map((group, index) => group === "M" && ys[index] < highest ? ys[index] : null).filter(value => value !== null);
+        const pivotY = midAbove.length ? Math.max(...midAbove) : null;
+        const pivotSlots = pivotY === null ? 0 : ys.filter(y => y === pivotY).length;
+        return ys.map((y, index) => {
+          if (groups[index] === "D") return y + drop;
+          if (pivotY !== null && pivotSlots === 1 && y === pivotY) return (deepest + drop) - (CARD_H + 1.5);
+          return y;
+        });
+      })();
+      const slotAt = (index, position) => {
+        const name = club.starters[index];
+        const player = name && findPlayer(name);
+        const selected = selectedSquadSlot && selectedSquadSlot.area === "starter" && selectedSquadSlot.index === index;
+        const role = roles[index];
+        const roleState = player && role ? slotRoleState(player, role) : "";
+        const warn = roleState === "group" || roleState === "out";
+        const point = coordMap && coordMap[index];
+        const pointY = point ? coordY[index] : 0;
+        const place = point ? ` style="left:${point[0]}%;top:${pointY}%"` : "";
+        return `<button class="pitch-player squad-slot ${player ? "has-player-card" : "empty"} ${selected ? "selected" : ""}${point ? " coord-slot" : ""}"
+          data-squad-slot="starter" data-index="${index}" data-position="${position}" data-role="${role || ""}" aria-pressed="${!!selected}"${place}
+          aria-label="${player ? `اختيار ${esc(player.n)}` : `إضافة ${POS_NAME[role]}`}">
+          ${player ? cardHTML(player, "squad-player-card", "", role) : emptySlotCardHTML(role)}
+          ${player && role ? `<span class="match-role-tag" dir="ltr" aria-hidden="true"><i>${POS_SHORT[role] || role}</i><b>◆</b></span>` : ""}
+        </button>`;
+      };
+      const shellStyle = `--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}`;
+      if (coordMap) {
+        const placed = slots.map((position, index) => slotAt(index, position)).join("");
+        return `<div class="pitch squad-pitch fut-pitch coord-pitch" data-rows="${formation.lines.length}" style="${shellStyle}">${overlayHTML || ""}<div class="coord-layer">${placed}</div></div>`;
+      }
       const rows = formation.lines.map(([position, count]) => {
-        const players = Array.from({ length: count }, () => {
-          const index = offsets[position] + used[position]++;
-          const name = club.starters[index];
-          const player = name && findPlayer(name);
-          const selected = selectedSquadSlot && selectedSquadSlot.area === "starter" && selectedSquadSlot.index === index;
-          const role = roles[index];
-          const roleState = player && role ? slotRoleState(player, role) : "";
-          const warn = roleState === "group" || roleState === "out";
-          const effective = player && role ? slotEffectiveRating(player, role, slots[index]) : null;
-          const showEffective = effective !== null && effective !== player.r;
-          return `<button class="pitch-player squad-slot ${player ? "has-player-card" : "empty"} ${selected ? "selected" : ""}"
-            data-squad-slot="starter" data-index="${index}" data-position="${position}" data-role="${role || ""}" aria-pressed="${!!selected}"
-            aria-label="${player ? `اختيار ${esc(player.n)}` : `إضافة ${POS_NAME[role]}`}">
-            ${player ? cardHTML(player, "squad-player-card", "", role) : emptySlotCardHTML(role)}
-            ${player && role ? `<span class="match-role-tag${warn ? " warn" : ""}${roleState === "alt" ? " alt" : ""}" dir="ltr" aria-hidden="true"${showEffective ? ` title="مركز بديل · تقييمه ${effective} بدل ${player.r}"` : ""}><i>${POS_SHORT[role] || role}</i><b>${warn ? "!" : "◆"}</b>${showEffective ? `<em>${effective}</em>` : ""}</span>` : ""}
-          </button>`;
-        }).join("");
+        const players = Array.from({ length: count }, () => slotAt(offsets[position] + used[position]++, position)).join("");
         return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
       }).join("");
-      return `<div class="pitch squad-pitch fut-pitch" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${overlayHTML || ""}${rows}</div>`;
+      return `<div class="pitch squad-pitch fut-pitch" style="${shellStyle}">${overlayHTML || ""}${rows}</div>`;
     }
 
     function squadSlotPlayer(slot) {
@@ -583,8 +645,48 @@
       screenMyTeam();
     }
 
+    /* فريقي من غير هوية: شاشة تشكيلة فاضية واضحة بدل ما الشاشة تنطّر على هوية فريقك */
+    function ensureEmptySquadStyle() {
+      if (document.getElementById("gg-squad-empty-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-squad-empty-style";
+      style.textContent = `
+.sq-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:calc(100vh - 200px);padding:6px 4px 18px}
+.sq-empty-pitch{position:relative;width:100%;max-width:290px;aspect-ratio:3/4;border-radius:18px;border:1px solid rgba(46,224,138,.22);background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(46,224,138,.10),transparent 70%),rgba(6,18,12,.55);overflow:hidden}
+.sq-empty-pitch::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(126,240,184,.16)}
+.sq-empty-pitch::after{content:"";position:absolute;left:50%;top:50%;width:74px;height:74px;transform:translate(-50%,-50%);border:1px solid rgba(126,240,184,.16);border-radius:50%}
+.sq-empty-row{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.sq-empty-slot{width:30px;height:30px;border-radius:50%;border:1px dashed rgba(126,240,184,.35);background:rgba(255,255,255,.03)}
+.sq-empty-b{font-size:17px;font-weight:900;color:var(--tx)}
+.sq-empty-p{margin:0;font-size:12.5px;line-height:1.85;color:var(--mu);max-width:272px}
+.sq-empty .btn{width:100%;max-width:290px}
+`;
+      document.head.appendChild(style);
+    }
+
+    function screenMyTeamEmpty() {
+      ensureEmptySquadStyle();
+      _origPush(screenMyTeamEmpty);
+      const row = (top, n) => `<div class="sq-empty-row" style="top:${top}%">${Array.from({ length: n }, () => '<span class="sq-empty-slot"></span>').join("")}</div>`;
+      app.innerHTML = `<div class="squad-screen">
+  <div class="squad-topline">
+    <button class="squad-back" id="bk" type="button" aria-label="رجوع" title="رجوع">‹</button>
+    <div class="squad-overall" aria-label="التقييم الكلي OVR"><b>—</b><span>OVR</span></div>
+    <span aria-hidden="true"></span>
+  </div>
+  <div class="sq-empty">
+    <div class="sq-empty-pitch" aria-hidden="true">${row(76, 1)}${row(56, 4)}${row(36, 3)}${row(16, 3)}</div>
+    <b class="sq-empty-b">لسه مفيش فريق</b>
+    <p class="sq-empty-p">سمّي فريقك واختار الخطة، وبعدها اختار 11 لاعب أساسي و4 بدلاء ومدرب.</p>
+    <button class="btn w" id="squad-create" type="button">سمّي فريقك وابدأ</button>
+  </div>
+  </div>`;
+      $("bk").onclick = screenHome;
+      $("squad-create").onclick = () => screenClubFormations();
+    }
+
     function screenMyTeam() {
-      if (!guestProgress.club) return screenClubFormations();
+      if (!guestProgress.club) return screenMyTeamEmpty();
       processPendingStarKeeperPlayers();
       processPendingPackPlayers();
       arrangeClubBenchIfNeeded();
@@ -693,6 +795,7 @@
         if (event.target instanceof Element && event.target.closest(".pitch-player.has-player-card")) event.stopPropagation();
       });
       attachSquadDrag();
+      try { fitCoordCards(app); } catch (error) { console.error("GG fit coord cards:", error); }
     }
 
     function openClubSetupConfirmation() {

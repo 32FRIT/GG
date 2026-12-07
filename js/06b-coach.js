@@ -5,6 +5,11 @@
    lineupBaseRating(), coachAdjustedPower(), getClubMatchSetup(), toast/esc/beep.
    حالته كلها في CG (مش S)، وشاشته واستايلاته هنا. */
 (function () {
+
+  /* مدرب الخصم: الأصل في 06c-engines.js لكنه جوّا IIFE هناك مش متصدّر، فبنعرّفه هنا محليًا */
+  function oppCoach() {
+    return (CG.opp && CG.opp.coach) || (CG.preOpp && CG.preOpp.coach) || (CG.oppPre && CG.oppPre.coach) || null;
+  }
             /* 30 ثانية لكل شوط */
           /* 45 دقيقة مباراة لكل شوط */
   const TICK_MS = 100;
@@ -800,7 +805,6 @@
     if (event.type === "red" && isOff(event.who, evMine(event))) return;   /* مفيش طرد تاني لنفس اللاعب */
     const mine = !!event.me;
     if (event.type === "goal") { if (mine) CG.scoreMe++; else CG.scoreOpp++; }
-    const penaltyMine = !mine;                       /* خطأ من فريقي = ركلة جزاء للخصم */
     const penaltyForMe = mine === false;             /* خطأ من الخصم = ركلة جزاء ليا */
     const foulPenalty = penaltyFromFoul(event, mine);
     /* سبب الجزاء بيتحسب هنا مرة واحدة، وبيتخزن عشان شيت التسديد والسجل يستخدموه */
@@ -1108,20 +1112,6 @@
 
   
 
-  function showPopup(event) {
-    clearPopup();
-    const info = popupInfo(event);
-    const node = document.createElement("div");
-    node.className = "ggm-pop";
-    node.innerHTML = `<div class="ggm-pop-in">
-      <div class="ggm-pop-ico ${info.cls}">${info.ico}</div>
-      <div class="ggm-pop-title">${info.title}</div>
-      <div class="ggm-pop-text">${info.text}</div>
-      <div class="ggm-pop-cards">${info.cards}</div>
-    </div>`;
-    document.body.appendChild(node);
-    popTimer = setTimeout(clearPopup, NEWS_MS);
-  }
 
   /* لاعيبة الملعب مع التقييم الحي (بيتحدث مع كل حدث وكل تبديل) */
   function renderPitchList() {
@@ -1280,7 +1270,7 @@
       if (!body) return;
       if (!data) { body.innerHTML = `<div class="ggm-sheet-note" style="padding:24px 8px;text-align:center">الخصم لسه بيجهّز تشكيلته</div>`; return; }
       const full = data.team.length === 11 && data.team.every(Boolean);
-      body.innerHTML = `<div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(data.formation)}</b>${full ? ovrBadge(teamOverall(data.team, data.formation)) : ""}</div>
+      body.innerHTML = `<div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(data.formation)}</b>${full ? ovrBadge(teamOverall(data.team, data.formation, oppCoach())) : ""}</div>
         ${full ? lineupPitchHTML(data.team, data.formation, {}, null, false) : `<div class="ggm-sheet-note" style="padding:18px 8px;text-align:center">الخصم لسه بيكمّل الـ11 لاعب</div>`}
         ${data.ai ? `<div class="ggm-sheet-note ggm-bench-note">الكمبيوتر مبيستخدمش دكة بدلاء</div>` : `<div class="ggm-sheet-note ggm-bench-note">دكة الخصم</div>
         <div class="ggm-lu-bench">${oppBenchCellsHTML(data.bench, [])}</div>`}`;
@@ -1324,7 +1314,7 @@
           <div class="pitch squad-pitch fut-pitch ggm-lineup" id="ggm-lu-pitch" style="--rows:${rows};--cols:${cols}">${luSheetHTML()}</div>
         </div>
         <div class="match-lineup-view" data-lineup="opp" hidden>
-          <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(oppFormation)}</b>${ovrBadge(teamOverall(oppTeam(), oppFormation))}</div>
+          <div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(oppFormation)}</b>${ovrBadge(teamOverall(oppTeam(), oppFormation, oppCoach()))}</div>
           ${lineupPitchHTML(oppTeam(), oppFormation, ratingsObject(liveTable((CG.opp && CG.opp.names) || [], false)), null, false)}
         </div>
         <div class="match-pitch-tools" dir="ltr">
@@ -1348,7 +1338,7 @@
       const oppPanel = sheet.querySelector('[data-lineup="opp"]');
       if (oppPanel) {
         const of = (CG.opp && CG.opp.formation) || "4-3-3";
-        oppPanel.innerHTML = `<div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(of)}</b>${ovrBadge(teamOverall(oppTeam(), of))}</div>
+        oppPanel.innerHTML = `<div class="match-formation-label">تشكيلة الخصم · <b dir="ltr">${esc(of)}</b>${ovrBadge(teamOverall(oppTeam(), of, oppCoach()))}</div>
           ${lineupPitchHTML(oppTeam(), of, ratingsObject(liveTable((CG.opp && CG.opp.names) || [], false)), null, false)}`;
       }
       const bench = sheet.querySelector("#ggm-lu-bench");
@@ -1484,30 +1474,6 @@
   /* ---------- شاشة التقييمات ----------
      التقييم مبني على الأفعال: باص ناجح، تدخل، تصدي، أخطاء، أهداف وتمريرة حاسمة.
      التبديل بيقفل الرقم اللي اتعمل على الملعب، واللي دخل بيبدأ من جديد. */
-  function openRatings() {
-    if (!CG.live) return;
-    const wasPaused = CG.paused;
-    closeSheet();
-    const rows = liveTable(CG.names, true);
-    const sheet = document.createElement("div");
-    sheet.className = "ggm-sheet";
-    sheet.innerHTML = `<div class="ggm-sheet-in">
-      <div class="ggm-sheet-title">تقييمات فريقك · ${CG.minute}'</div>
-      <div class="ggm-sheet-note">يُحسب التقييم من التمريرات والتدخلات والتصديات والأخطاء والأهداف والتمريرات الحاسمة.</div>
-      <div class="ggm-rt">
-        ${rows.map(row => `<div class="ggm-rt-row ${row.rating >= 7.2 ? "" : row.rating >= 6.2 ? "mid" : "low"}">
-          <b dir="ltr">${row.rating.toFixed(1)}</b>
-          <span>${esc(row.name)}${row.goals ? ` · ${row.goals} هدف` : ""}${row.assists ? ` · ${row.assists} تمريرة حاسمة` : ""}</span>
-          <small>${esc(statLine(row))}</small>
-        </div>`).join("")}
-      </div>
-      <button class="btn w" id="ggm-rt-close" type="button">العودة إلى المباراة</button>
-    </div>`;
-    document.body.appendChild(sheet);
-    const resume = () => { closeSheet(); CG.paused = wasPaused; CG.lastTs = performance.now(); };
-    sheet.querySelector("#ggm-rt-close").onclick = resume;
-    sheet.onclick = event => { if (event.target === sheet) resume(); };
-  }
 
   function closeSheet() {
     document.querySelectorAll(".ggm-sheet").forEach(node => node.remove());
@@ -1571,7 +1537,6 @@
   /* أي لاعب ينزل مكان أي لاعب — المركز الغلط بيخصم من تقييمه بس */
   
 
-  function openSubSheet() { openLineup(); }
 
   /* الطلب: بيتحقق، بيقفل اللاعبين فورًا (عشان ماينفعش يتبدلوا تاني)، وبعدين التنفيذ:
      أوفلاين فورًا، وأونلاين في دقيقة متفق عليها عند الجهازين. */
@@ -1916,14 +1881,6 @@
         <span class="opp" dir="auto">${oppGoal ? `<b>${oppGoal.m}'</b> ${goalName(oppGoal)}` : ""}</span>
       </div>`;
     }).join("")}</div>` : "";
-    const scorerText = (() => {
-      const counts = {};
-      CG.feed.filter(event => event.type === "goal" && event.mine).forEach(event => {
-        const name = event.who + (event.own ? " (عكسي)" : "");
-        counts[name] = (counts[name] || 0) + 1;
-      });
-      return Object.keys(counts).map(name => esc(name) + (counts[name] > 1 ? ` <span dir="ltr">×${counts[name]}</span>` : "")).join(" · ");
-    })();
     app.innerHTML = `
   <div class="ggm-wrap">
     <div class="ggm-result">
@@ -1936,7 +1893,7 @@
     <div class="ggm-lineup-head"><span>تقييمات اللاعبين</span></div>
     ${lineupTabsHTML(
       { label: "تشكيلتك", formation: CG.formation, team: startMine, ratings: ratingsObject(tableAllMine), mvp: CG.finalMvpSide === "mine" ? CG.finalMvp : null, ovr: teamOverall(CG.players, CG.formation), subs: subTagsOf(true) },
-      { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: startOpp, ratings: ratingsObject(tableAllOpp), mvp: CG.finalMvpSide === "opp" ? CG.finalMvp : null, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3"), subs: subTagsOf(false) }
+      { label: "تشكيلة الخصم", formation: (CG.opp && CG.opp.formation) || "4-3-3", team: startOpp, ratings: ratingsObject(tableAllOpp), mvp: CG.finalMvpSide === "opp" ? CG.finalMvp : null, ovr: teamOverall(oppTeam(), (CG.opp && CG.opp.formation) || "4-3-3", oppCoach()), subs: subTagsOf(false) }
     )}
     <div class="ggm-result-actions">
       <button class="btn w" id="ggm-again" type="button">مباراة أخرى</button>

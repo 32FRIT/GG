@@ -7,8 +7,12 @@
     const swappedCardCache = new Map();
     const swappedCardPending = new Set();
     function swappedPositions(x, role) {
-      if (!x || !x.isCustom || !role || role === x.role || !Array.isArray(x.alt) || !x.alt.includes(role)) return null;
-      return { main: role, alts: x.alt.map(value => value === role ? x.role : value) };
+      if (!x || !x.isCustom || !role || role === x.role) return null;
+      const alts = Array.isArray(x.alt) ? x.alt.slice() : [];
+      /* المركز اللي على الكارت لازم يبقى مركز الخانة اللي اللاعب نازل فيها، سواء الخانة
+         من مراكزه البديلة أو لأ. لو الخانة من مراكزه، المركز الأصلي بينزل مكانها في القائمة. */
+      if (alts.includes(role)) return { main: role, alts: alts.map(value => value === role ? x.role : value) };
+      return { main: role, alts: alts };
     }
 
     /* ---- كشف أماكن المراكز تلقائيا على الكروت الجديدة (أي كارت من card-maker، من غير إحداثيات يدوية) ---- */
@@ -136,8 +140,197 @@
       } catch (e) { console.warn("fallback layout failed", e) }
       return out;
     }
-    function renderSwappedCard(x, role) {
+    /* ===== رقم التقييم في الخانة: بيتكتب على الكارت بنفس خط ولون الكارت ميكر =====
+       بنلاقي مكان الرقم الكبير على صورة الكارت، نمسحه وندي اللون اللي وراه، وبعدين نكتب
+       الرقم الجديد بنفس الحجم واللون - زي ما الكارت نفسه متعمول، من غير أي شارة زيادة. */
+    function slotCardRating(x, role) {
+      if (!x || !role || typeof slotEffectiveRating !== "function") return null;
+      const eff = slotEffectiveRating(x, role);
+      return eff !== null && eff !== x.r ? eff : null;
+    }
+    function slotCardKey(x, role, rating) {
+      return (x.art || "") + "|" + (role || "") + "|" + (rating === null || rating === undefined ? "" : rating);
+    }
+    function detectRatingBox(ctx, W, H) {
+      /* المنطقة: عمود شمال فوق خانة المركز، من غير حدود الكارت */
+      const x0 = Math.round(W * 0.055), x1 = Math.round(W * 0.34), y0 = Math.round(H * 0.03), y1 = Math.round(H * 0.30);
+      const w = x1 - x0, h = y1 - y0;
+      if (w < 12 || h < 12) return null;
+      const img = ctx.getImageData(x0, y0, w, h), d = img.data;
+      const med = arr => arr.sort((p, q) => p - q)[arr.length >> 1];
+      const bgR = [], bgG = [], bgB = [];
+      for (let i = 0; i < w * h; i += 3) { const o = i * 4; if (d[o + 3] > 200) { bgR.push(d[o]); bgG.push(d[o + 1]); bgB.push(d[o + 2]) } }
+      if (!bgR.length) return null;
+      const bg = [med(bgR), med(bgG), med(bgB)];
+      const inkAt = (x, y) => {
+        const o = (y * w + x) * 4;
+        if (d[o + 3] <= 200) return false;
+        return Math.abs(d[o] - bg[0]) + Math.abs(d[o + 1] - bg[1]) + Math.abs(d[o + 2] - bg[2]) > 90;
+      };
+      /* أجزاء الحبر المتصلة: أكبر كتلة هي الرقم، وبنضم ليها أرقامه التانية اللي في نفس السطر */
+      const seen = new Uint8Array(w * h), comps = [];
+      for (let sy = 0; sy < h; sy++) for (let sx = 0; sx < w; sx++) {
+        const idx = sy * w + sx;
+        if (seen[idx] || !inkAt(sx, sy)) continue;
+        const stack = [idx]; seen[idx] = 1;
+        let area = 0, bx0 = sx, bx1 = sx, by0 = sy, by1 = sy;
+        while (stack.length) {
+          const cur = stack.pop(), cy2 = (cur / w) | 0, cx2 = cur - cy2 * w;
+          area++;
+          if (cx2 < bx0) bx0 = cx2; if (cx2 > bx1) bx1 = cx2;
+          if (cy2 < by0) by0 = cy2; if (cy2 > by1) by1 = cy2;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const nx = cx2 + dx, ny = cy2 + dy;
+            if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+            const ni = ny * w + nx;
+            if (seen[ni] || !inkAt(nx, ny)) continue;
+            seen[ni] = 1; stack.push(ni);
+          }
+        }
+        /* حدود الكارت وخطوطه الزينة بتبقى كتلة واحدة لازقة في حرف المنطقة أو عريضة جدا — بنطنّشها */
+        if (area < 80) continue;
+        if (bx0 <= 2 || by0 <= 2 || bx1 >= w - 3) continue;
+        if ((bx1 - bx0) > w * 0.75) continue;
+        comps.push({ area, x0: bx0, x1: bx1, y0: by0, y1: by1 });
+      }
+      if (!comps.length) return null;
+      comps.sort((a, b) => b.area - a.area);
+      const main = comps[0];
+      let band = { x0: main.x0, x1: main.x1, y0: main.y0, y1: main.y1 };
+      comps.slice(1).forEach(c => {
+        const ov = Math.min(band.y1, c.y1) - Math.max(band.y0, c.y0);
+        const shortSide = Math.min(band.y1 - band.y0, c.y1 - c.y0) + 1;
+        if (ov > shortSide * 0.5 && c.area > main.area * 0.1) {
+          band.x0 = Math.min(band.x0, c.x0); band.x1 = Math.max(band.x1, c.x1);
+          band.y0 = Math.min(band.y0, c.y0); band.y1 = Math.max(band.y1, c.y1);
+        }
+      });
+      const bw = band.x1 - band.x0 + 1, bh = band.y1 - band.y0 + 1;
+      if (bh < H * 0.04 || bw < W * 0.05) return null;
+      const cr = [], cg = [], cb = [];
+      for (let y = band.y0; y <= band.y1; y++) for (let x = band.x0; x <= band.x1; x++) {
+        if (!inkAt(x, y)) continue;
+        const o = (y * w + x) * 4;
+        cr.push(d[o]); cg.push(d[o + 1]); cb.push(d[o + 2]);
+      }
+      const ink = cr.length ? `rgb(${med(cr)},${med(cg)},${med(cb)})` : "rgb(255,238,222)";
+      const pad = Math.max(4, Math.round(H * 0.006));
+      return {
+        color: ink,
+        box: { x: x0 + band.x0, y: y0 + band.y0, w: bw, h: bh },
+        cover: [x0 + band.x0 - pad, y0 + band.y0 - pad, bw + pad * 2, bh + pad * 2]
+      };
+    }
+    /* نمسح الرقم القديم من غير ما نغطي حاجة تانية: بكسلات الرقم نفسه بس، وبنملاها
+       بتدرّج من لون الحيطة حواليها. وبعدين نكتب الرقم الجديد بنفس مقاس القديم بالظبط
+       (بنقيس حبر الرقم القديم ونظبط حجم الخط لحد ما يطابقه) ونفس لونه. */
+    function paintRating(ctx, W, H, value) {
+      const box = detectRatingBox(ctx, W, H);
+      if (!box) return false;
+      const ink = (box.color.match(/\d+/g) || [255, 238, 222]).map(Number);
+      const PAD = 12;
+      const rx = Math.max(0, Math.round(box.cover[0]) - PAD), ry = Math.max(0, Math.round(box.cover[1]) - PAD);
+      const rw = Math.min(W - rx, Math.round(box.cover[2]) + PAD * 2), rh = Math.min(H - ry, Math.round(box.cover[3]) + PAD * 2);
+      if (rw > 6 && rh > 6) {
+        const img = ctx.getImageData(rx, ry, rw, rh), d = img.data;
+        const at = (x, y) => (y * rw + x) * 4;
+        const dist = (x, y) => { const o = at(x, y); return Math.abs(d[o] - ink[0]) + Math.abs(d[o + 1] - ink[1]) + Math.abs(d[o + 2] - ink[2]) };
+        let mask = new Uint8Array(rw * rh);
+        for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
+          const o = at(x, y);
+          if (d[o + 3] > 120 && dist(x, y) < 340) mask[y * rw + x] = 1;
+        }
+        for (let pass = 0; pass < 2; pass++) {
+          const next = mask.slice();
+          for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
+            if (!mask[y * rw + x]) continue;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const nx = x + dx, ny = y + dy;
+              if (nx >= 0 && nx < rw && ny >= 0 && ny < rh) next[ny * rw + nx] = 1;
+            }
+          }
+          mask = next;
+        }
+        const med = arr => arr.sort((p, q) => p - q)[arr.length >> 1];
+        const edge = (fixed, horizontal) => {
+          const r = [], g = [], b = [];
+          for (let i = 0; i < (horizontal ? rw : rh); i++) {
+            const x = horizontal ? i : fixed, y = horizontal ? fixed : i;
+            if (mask[y * rw + x]) continue;
+            const o = at(x, y);
+            if (d[o + 3] <= 120) continue;
+            r.push(d[o]); g.push(d[o + 1]); b.push(d[o + 2]);
+          }
+          return r.length ? [med(r), med(g), med(b)] : null;
+        };
+        const top = edge(0, true), bottom = edge(rh - 1, true), left = edge(0, false), right = edge(rw - 1, false);
+        const fb = top || bottom || left || right || ink;
+        const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+        for (let y = 0; y < rh; y++) for (let x = 0; x < rw; x++) {
+          if (!mask[y * rw + x]) continue;
+          const tx = x / Math.max(1, rw - 1), ty = y / Math.max(1, rh - 1);
+          const hMix = mix(left || fb, right || fb, tx), vMix = mix(top || fb, bottom || fb, ty);
+          const o = at(x, y);
+          for (let c = 0; c < 3; c++) d[o + c] = Math.round((hMix[c] + vMix[c]) / 2);
+          d[o + 3] = 255;
+        }
+        ctx.putImageData(img, rx, ry);
+      }
+      const family = '"Montserrat","Segoe UI","Arial Black",Arial,sans-serif';
+      const text = String(value);
+      const measure = size => {
+        ctx.font = `800 ${size}px ${family}`;
+        const m = ctx.measureText(text);
+        const hh = (m.actualBoundingBoxAscent || size * 0.72) + (m.actualBoundingBoxDescent || 0);
+        const ww = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || m.width || size * 0.6);
+        return { h: hh, w: ww, asc: m.actualBoundingBoxAscent || size * 0.72 };
+      };
+      let size = box.box.h / 0.72;
+      for (let pass = 0; pass < 5; pass++) {
+        const m = measure(size);
+        if (!m.h) break;
+        const ratio = box.box.h / m.h;
+        if (Math.abs(ratio - 1) < 0.003) break;
+        size *= ratio;
+      }
+      let m = measure(size);
+      if (m.w > box.box.w * 1.02) { size *= box.box.w / m.w; m = measure(size) }
+      /* الرقم الجديد لازم يطلع بنفس حبر الرقم القديم بالظبط: بنرسمه في كانفس لوحده،
+         بنقيس حبره، وبعدين بنحطه على الكارت بمقاس يطابق حدود القديم بالمللي. */
+      const lineW = Math.max(0.5, size * 0.03);
+      const pad = Math.ceil(size * 0.5) + Math.ceil(lineW) + 4;
+      const off = document.createElement("canvas");
+      off.width = Math.max(8, Math.ceil(m.w) + pad * 2);
+      off.height = Math.max(8, Math.ceil(m.h) + pad * 2);
+      const octx = off.getContext("2d", { willReadFrequently: true });
+      octx.font = `800 ${size}px ${family}`;
+      octx.textAlign = "center"; octx.textBaseline = "alphabetic";
+      octx.fillStyle = "#fff"; octx.strokeStyle = "#fff";
+      octx.lineJoin = "round"; octx.lineWidth = lineW;
+      octx.strokeText(text, off.width / 2, pad + m.asc);
+      octx.fillText(text, off.width / 2, pad + m.asc);
+      const od = octx.getImageData(0, 0, off.width, off.height);
+      const op = od.data;
+      let ix0 = 1e9, iy0 = 1e9, ix1 = -1, iy1 = -1;
+      for (let y = 0; y < off.height; y++) for (let x = 0; x < off.width; x++) {
+        if (op[(y * off.width + x) * 4 + 3] > 32) {
+          if (x < ix0) ix0 = x; if (x > ix1) ix1 = x;
+          if (y < iy0) iy0 = y; if (y > iy1) iy1 = y;
+        }
+      }
+      if (ix1 < ix0 || iy1 < iy0) return false;
+      octx.globalCompositeOperation = "source-in";
+      octx.fillStyle = box.color;
+      octx.fillRect(0, 0, off.width, off.height);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(off, ix0, iy0, ix1 - ix0 + 1, iy1 - iy0 + 1,
+        box.box.x, box.box.y, box.box.w, box.box.h);
+      return true;
+    }
+    function renderSlotCard(x, role) {
       const pos = swappedPositions(x, role);
+      const rating = slotCardRating(x, role);
+      if (!pos && rating === null) return Promise.resolve(null);
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
@@ -146,10 +339,10 @@
             canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
             const ctx = canvas.getContext("2d", { willReadFrequently: true });
             ctx.drawImage(img, 0, 0);
-            const layout = detectPosLayout(ctx, canvas.width, canvas.height, pos.alts.length);
+            const layout = pos ? detectPosLayout(ctx, canvas.width, canvas.height, pos.alts.length) : null;
             const k = 1;
-            const items = [[layout.main, pos.main], ...pos.alts.map((text, i) => [layout.alts[i], text])];
-            if (!items.some(([box]) => box)) throw new Error("no position boxes found");
+            const items = pos ? [[layout.main, pos.main], ...pos.alts.map((text, i) => [layout.alts[i], text])] : [];
+            if (pos && !items.some(([box]) => box)) throw new Error("no position boxes found");
             items.forEach(([box, text]) => {
               if (!box || !text) return;
               const [cx, cy, cw, ch] = box.cover.map(v => Math.round(v * k));
@@ -175,11 +368,12 @@
               ctx.strokeText(text, box.cx * k, box.cy * k + size * 0.04);
               ctx.fillText(text, box.cx * k, box.cy * k + size * 0.04);
             });
+            if (rating !== null) paintRating(ctx, canvas.width, canvas.height, rating);
             resolve(canvas.toDataURL("image/webp", 0.92));
           } catch (error) { reject(error) }
         };
         img.onerror = () => reject(new Error("card image failed"));
-        img.src = x.art;
+        img.src = x.art || CARD_ART[x.eaId];
       });
     }
     /* رسم الكروت بمركز متغير: طابور واحد بدل ما نرسم كل كروت اللعبة مرة واحدة.
@@ -189,7 +383,7 @@
     const redrawQueue = [];
     let redrawBusy = false;
     function requestSwappedCard(x, role) {
-      const key = x.art + "|" + role;
+      const key = slotCardKey(x, role, slotCardRating(x, role));
       if (swappedCardCache.has(key) || swappedCardPending.has(key)) return;
       if ((swappedCardAttempts.get(key) || 0) >= 2) return;
       swappedCardPending.add(key);
@@ -202,7 +396,8 @@
       const job = redrawQueue.shift();
       if (!job) return;
       redrawBusy = true;
-      renderSwappedCard(job.x, job.role).then(url => {
+      renderSlotCard(job.x, job.role).then(url => {
+        if (!url) throw new Error("nothing to redraw");
         swappedCardCache.set(job.key, url);
         document.querySelectorAll("img[data-swap-key]").forEach(el => {
           if (el.dataset.swapKey === job.key) { el.src = url; el.removeAttribute("data-swap-key") }
@@ -224,16 +419,20 @@
       return "t-bronze";
     }
     function cardHTML(x, cls, extra, role) {
+      /* كل داتا الكارت من الكستوم بلايرز: الصورة والمركز والتقييم زي ما هما في بيانات اللاعب.
+         لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
+         المركز بيتغيّر للمركز اللي بيلعب فيه، والرقم بيبقى تقييمه في الخانة - من غير شارة زيادة. */
+      const slotRating = slotCardRating(x, role);
       let cardArt = x.art || CARD_ART[x.eaId], swapAttr = "";
-      if (cardArt && swappedPositions(x, role) && x.art) {
-        const key = x.art + "|" + role;
+      if (cardArt && (swappedPositions(x, role) || slotRating !== null)) {
+        const key = slotCardKey(x, role, slotRating);
         if (swappedCardCache.has(key)) cardArt = swappedCardCache.get(key);
-        else { swapAttr = `data-swap-key="${key}"`; requestSwappedCard(x, role) }
+        else { swapAttr = ` data-swap-key="${key}"`; requestSwappedCard(x, role) }
       }
       const cardContent = cardArt
-        ? `<img class="fc-card-art" ${swapAttr} src="${cardArt}" alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" fetchpriority="low"><span class="sr">${esc(x.n)}</span>`
+        ? `<img class="fc-card-art" ${swapAttr} src="${cardArt}" alt="كارت ${esc(x.n)}" loading="eager" decoding="async"><span class="sr">${esc(x.n)}</span>`
         : `
-    <div class="fc-top"><b>${x.r}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
+    <div class="fc-top"><b>${slotRating === null ? x.r : slotRating}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
     <div class="fc-era">${x.era === "L" ? "ICON" : esc(x.era)}</div>
     <div class="fc-mono">${esc(x.n.charAt(0))}</div>
     <div class="fc-player-silhouette" aria-hidden="true"></div>

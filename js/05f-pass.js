@@ -277,8 +277,6 @@
         try { localStorage.setItem(PLAYER_ID_KEY, id); } catch (_) { }
         return id;
       }
-      const normalizeCode = value => String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-      const topupItems = () => TOPUP_PACKS.concat([PRO_PACK]);
       /* ---------- شاشة GG ---------- */
       function screenSeason(noPush) {
         if (noPush !== true) _origPush(screenSeason);

@@ -1,30 +1,5 @@
 /* ================= SCREENS · 05d-packs.js ================= */
-    function tournamentProgressState(eventId) {
-      if (activeTournament && activeTournament.event === eventId) {
-        return { activeTournament, tournamentResult };
-      }
-      return savedTournamentStates[eventId] || null;
-    }
 
-    function tournamentTileHTML(eventId) {
-      const config = EVENT_TOURNAMENTS[eventId];
-      const flags = tournamentFlags[eventId] || {};
-      const state = tournamentProgressState(eventId);
-      const stage = state && state.activeTournament ? TOURNAMENT_ROUND_LABELS[Math.max(0, state.activeTournament.round - 1)] : null;
-      const inProgress = !!(state && state.activeTournament);
-      const icon = flags.won ? "🏆" : inProgress ? "▶️" : config.icon;
-      const title = flags.won
-        ? `العب ${config.name} مرة أخرى`
-        : inProgress
-          ? `استكمال البطولة · ${stage || "تجهيز الفريق"}`
-          : `ابدأ ${config.name}`;
-      const note = flags.won
-        ? `${config.computerLabel} · المكافأة اتاخدت قبل كده`
-        : inProgress
-          ? `كمّل التحدي · ${config.computerLabel}`
-          : `${config.computerLabel} · اربح فرصة فتح مجانية`;
-      return `<button class="play-club-card" data-event="${eventId}"><span class="play-mode-icon">${icon}</span><span class="play-mode-copy"><b>${title}</b><small>${note}</small></span><span class="play-mode-arrow">‹</span></button>`;
-    }
 
     function screenEvents() {
       _origPush(screenEvents);
@@ -37,26 +12,6 @@
       app.querySelectorAll("[data-event]").forEach(button => button.onclick = () => startEventTournament(button.dataset.event));
     }
 
-    function startEventTournament(eventId) {
-      if (!activateTournament(eventId)) return;
-      try {
-        if (tournamentResult) return continueTournament();
-        if (tournamentTeam) return startTournamentMatch();
-        if (!activeTournament) {
-          const setup = getClubMatchSetup(true, true);
-          if (!setup) return;
-          activeTournament = { round: 1, total: 3, event: eventId };
-          tournamentTeam = { team: setup.team, bench: setup.bench, formation: setup.club.formation, coach: setup.coach };
-          tournamentResult = null;
-          eventTournamentRoundLabel = TOURNAMENT_ROUND_LABELS[0];
-          saveTournamentProgress();
-        }
-        return startTournamentMatch();
-      } catch (error) {
-        console.error("Could not start tournament.", error);
-        toast("حصل خطأ أثناء بدء البطولة · راجع التشكيلة وحاول مرة تانية");
-      }
-    }
 
     function ensureStarKeeperPack() {
       const guaranteed = ["Peter Schmeichel", "Jan Oblak", "David Raya"];
@@ -116,15 +71,15 @@
     }
 
     function finishWonKeeperAsSale(player) {
-      const value = playerMarketValue(player);
-      if (!value) return toast("سعر السوق للاعب ده غير متاح");
+      const value = cardSalePrice(player);
+      if (!value) return toast("سعر التخلي غير متاح");
       const previous = guestProgress.coins;
       guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, guestProgress.coins + value);
       if (!saveGuestProgress()) { guestProgress.coins = previous; return }
       starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
       saveStarKeeperPlayerClaims();
       document.getElementById("star-keeper-choice")?.remove();
-      toast(`تم بيع ${player.n} بسعر السوق · ${formatCoins(value)} 🪙`);
+      toast(`تم بيع ${player.n} بسعر التخلي · ${formatCoins(value)} 🪙`);
       screenStarKeeperPackDetails();
     }
 
@@ -134,7 +89,7 @@
       const oldName = club && club[key][index];
       const oldPlayer = oldName && findPlayer(oldName);
       if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area, index })) return toast("اختار مكان حارس مناسب");
-      const value = playerMarketValue(oldPlayer);
+      const value = cardSalePrice(oldPlayer);
       if (!value) return toast("سعر السوق للاعب المحدد غير متاح");
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - value) return toast("رصيدك وصل للحد الأقصى للكوينز");
       const previous = snapshotClubProgress();
@@ -146,7 +101,7 @@
       starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
       saveStarKeeperPlayerClaims();
       document.getElementById("star-keeper-choice")?.remove();
-      toast(`تمت إضافة ${player.n} وبيع ${oldName} بسعر السوق · ${formatCoins(value)} 🪙`);
+      toast(`تمت إضافة ${player.n} وبيع ${oldName} بسعر التخلي · ${formatCoins(value)} 🪙`);
       screenStarKeeperPackDetails();
     }
 
@@ -156,9 +111,9 @@
       overlay.className = "pick-overlay sale-overlay";
       overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. استبدل حارسًا أو مكانًا مرنًا وبِع اللاعب القديم بسعر السوق، أو بِع اللاعب الفائز.</p>
+        <p class="note">تشكيلتك ممتلئة. استبدل حارسًا أو مكانًا مرنًا وهيتخلى عن القديم بـ 30٪ من سعره، أو بِع اللاعب الفائز.</p>
         <button class="btn w" id="choose-keeper-replacement">استبدال لاعب من التشكيلة</button>
-        <button class="btn g w mt-s" id="sell-won-keeper">بيع اللاعب الفائز · ${formatCoins(playerMarketValue(player))} 🪙</button>
+        <button class="btn g w mt-s" id="sell-won-keeper">بيع اللاعب الفائز · ${formatCoins(cardSalePrice(player) || 0)} 🪙</button>
         <button class="btn g w mt-s" id="close-keeper-choice">لاحقًا</button></div>`;
       document.body.appendChild(overlay);
       $("choose-keeper-replacement").onclick = () => showWonKeeperReplacementList(player);
@@ -172,11 +127,11 @@
       const players = [...club.starters.map((name, index) => ({ name, area: "starter", index })),
         ...club.bench.map((name, index) => ({ name, area: "bench", index }))]
         .filter(slot => slot.name).map(slot => ({ ...slot, player: findPlayer(slot.name) }))
-        .filter(slot => slot.player && playerMarketValue(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
+        .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
       dialog.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div><p class="note">اللاعب القديم هيتباع بسعر السوق كاملًا.</p>
         ${players.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ تقدر تبيع اللاعب الفائز.</p>`}
-        <div class="rows">${players.map(slot => `<button class="row" data-keeper-replace-area="${slot.area}" data-keeper-replace-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(playerMarketValue(slot.player))} 🪙</span></button>`).join("")}</div>
+        <div class="rows">${players.map(slot => `<button class="row" data-keeper-replace-area="${slot.area}" data-keeper-replace-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
         <button class="btn g w mt" id="back-keeper-choice">رجوع</button></div>`;
       $("back-keeper-choice").onclick = () => showWonKeeperChoice(player);
       dialog.querySelectorAll("[data-keeper-replace-area]").forEach(button => button.onclick = () =>
@@ -411,14 +366,14 @@
     }
 
     function finishPackPlayerAsSale(player, packId) {
-      const value = playerMarketValue(player);
-      if (!value) return toast("سعر السوق للاعب ده غير متاح");
+      const value = cardSalePrice(player);
+      if (!value) return toast("سعر التخلي غير متاح");
       const previous = guestProgress.coins;
       guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, guestProgress.coins + value);
       if (!saveGuestProgress()) { guestProgress.coins = previous; return }
       clearPackPending(player.n);
       document.getElementById("pack-player-choice")?.remove();
-      toast(`تم بيع ${player.n} بسعر السوق · ${formatCoins(value)} 🪙`);
+      toast(`تم بيع ${player.n} بسعر التخلي · ${formatCoins(value)} 🪙`);
       screenPackDetails(packId);
     }
 
@@ -428,7 +383,7 @@
       const oldName = club && club[key][index];
       const oldPlayer = oldName && findPlayer(oldName);
       if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area, index })) return toast("اختار مكان مناسب");
-      const value = playerMarketValue(oldPlayer);
+      const value = cardSalePrice(oldPlayer);
       if (!value) return toast("سعر السوق للاعب المحدد غير متاح");
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - value) return toast("رصيدك وصل للحد الأقصى للكوينز");
       const previous = snapshotClubProgress();
@@ -439,7 +394,7 @@
       if (!commitClubProgress(previous)) return;
       clearPackPending(player.n);
       document.getElementById("pack-player-choice")?.remove();
-      toast(`تمت إضافة ${player.n} وبيع ${oldName} بسعر السوق · ${formatCoins(value)} 🪙`);
+      toast(`تمت إضافة ${player.n} وبيع ${oldName} بسعر التخلي · ${formatCoins(value)} 🪙`);
       screenPackDetails(packId);
     }
 
@@ -449,11 +404,11 @@
       const players = [...club.starters.map((name, index) => ({ name, area: "starter", index })),
         ...club.bench.map((name, index) => ({ name, area: "bench", index }))]
         .filter(slot => slot.name).map(slot => ({ ...slot, player: findPlayer(slot.name) }))
-        .filter(slot => slot.player && playerMarketValue(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
+        .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
       dialog.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div><p class="note">اللاعب القديم هيتباع بسعر السوق كاملًا.</p>
         ${players.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ تقدر تبيع اللاعب الفائز.</p>`}
-        <div class="rows">${players.map(slot => `<button class="row" data-pack-replace-area="${slot.area}" data-pack-replace-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(playerMarketValue(slot.player))} 🪙</span></button>`).join("")}</div>
+        <div class="rows">${players.map(slot => `<button class="row" data-pack-replace-area="${slot.area}" data-pack-replace-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
         <button class="btn g w mt" id="back-pack-choice">رجوع</button></div>`;
       $("back-pack-choice").onclick = () => showPackPlayerChoice(player, packId);
       dialog.querySelectorAll("[data-pack-replace-area]").forEach(button => button.onclick = () =>
@@ -467,9 +422,9 @@
       overlay.className = "pick-overlay sale-overlay";
       overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
         <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. استبدل لاعبًا وبِع القديم بسعر السوق، أو بِع اللاعب الفائز.</p>
+        <p class="note">تشكيلتك ممتلئة. استبدل لاعبًا وهيتخلى عن القديم بـ 30٪ من سعره، أو بِع اللاعب الفائز.</p>
         <button class="btn w" id="choose-pack-replacement">استبدال لاعب من التشكيلة</button>
-        <button class="btn g w mt-s" id="sell-won-pack-player">بيع اللاعب الفائز · ${formatCoins(playerMarketValue(player))} 🪙</button>
+        <button class="btn g w mt-s" id="sell-won-pack-player">بيع اللاعب الفائز · ${formatCoins(cardSalePrice(player) || 0)} 🪙</button>
         <button class="btn g w mt-s" id="close-pack-choice">لاحقًا</button></div>`;
       document.body.appendChild(overlay);
       $("choose-pack-replacement").onclick = () => showPackPlayerReplacementList(player, packId);

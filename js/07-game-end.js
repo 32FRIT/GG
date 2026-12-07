@@ -302,7 +302,11 @@
       const oppBadge = OPP
         ? matchTeamBadge(OPP.identity || null, OPP.name || "الخصم")
         : { name: "الخصم", abbr: "خصم", crest: "" };
-      const r = simulate(mt, OPP);
+      /* النتيجة بتيجي من محرك اللعب نفسه (نفس محرك وضع المدرب: فرصة كل دقيقة)،
+         مش من قرار فوز/خسارة مسبق. لو المحرك مش موجود لأي سبب، بنرجع للمحاكي القديم. */
+      const r = (window.ggEngine && typeof window.ggEngine.playMatch === "function")
+        ? window.ggEngine.playMatch(mt, OPP)
+        : simulate(mt, OPP);
       const evs = r.ev.map(e => ({ ...e, me: (e.s === "A") === r.mine }));
       const motm = { ...r.motm, me: (r.motm.s === "A") === r.mine };
       box.innerHTML = `

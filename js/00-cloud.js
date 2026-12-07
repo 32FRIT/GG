@@ -151,7 +151,6 @@
     });
   }
 
-  function emailFor(username) { return String(username).toLowerCase() + "@" + CFG.domain; }
 
   function sessionFrom(json, username) {
     if (!json || !json.access_token) return null;
@@ -874,16 +873,6 @@
     });
   }
 
-  function timeAgo(ts) {
-    if (!ts) return "—";
-    var diff = Math.max(0, Date.now() - ts);
-    if (diff < 60000) return "دلوقتي";
-    var m = Math.floor(diff / 60000);
-    if (m < 60) return "من " + m + " دقيقة";
-    var h = Math.floor(m / 60);
-    if (h < 24) return "من " + h + " ساعة";
-    return "من " + Math.floor(h / 24) + " يوم";
-  }
 
   function ggAccountScreen() {
     injectStyle();

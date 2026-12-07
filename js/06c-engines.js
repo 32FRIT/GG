@@ -2496,16 +2496,22 @@ function pickedFormationFor(setup) {
     return setup.club.formation;
   }
 
-function teamOverall(team, formation) {
+function teamOverall(team, formation, coach) {
     const list = (team || []).filter(Boolean);
     if (list.length !== 11) return null;
     try {
       const base = (typeof lineupBaseRating === "function") ? lineupBaseRating(list, formation) : null;
       if (base === null || base === undefined) return null;
-      return (typeof coachAdjustedPower === "function" && CG.coach) ? coachAdjustedPower(base, CG.coach) : base;
+      const useCoach = coach === undefined ? CG.coach : coach;
+      return (typeof coachAdjustedPower === "function" && useCoach) ? coachAdjustedPower(base, useCoach) : base;
     } catch (error) {
       return null;
     }
+  }
+
+/* مدرب الخصم: من غير كده تقييم الخصم كان بياخد مدربي أنا. */
+function oppCoach() {
+    return (CG.opp && CG.opp.coach) || (CG.preOpp && CG.preOpp.coach) || (CG.oppPre && CG.oppPre.coach) || null;
   }
 
 function playersForFormation(setup, formationId) {
@@ -2770,13 +2776,10 @@ function coachFormationRowsHTML() {
         if (!player) return `<div class="pitch-player squad-slot empty" data-role="${esc(roles[index] || "")}">${emptySlotCardHTML(roles[index] || position)}</div>`;
         const role = roles[index] || player.role;
         const roleState = slotRoleState(player, role);
-        const effective = slotEffectiveRating(player, role, slots[index]);
-        const showEffective = effective !== null && effective !== player.r;
         return `<button type="button" class="pitch-player squad-slot has-player-card" data-role="${esc(role)}" data-ggt-lineup-player="${index}" data-ggm-slot="starter" data-index="${index}" aria-label="تكتيكات ${esc(player.n)}">
           ${cardHTML(player, "squad-player-card", "", role)}
           ${spBadgesHTML(player.n)}
           ${matchRoleTag(role, roleState === "group" || roleState === "out", roleState === "alt")}
-          ${showEffective ? `<span class="slot-eff-rating" dir="ltr" title="تقييم المركز ${effective} بدل ${player.r}">${effective}</span>` : ""}
         </button>`;
       }).join("");
       return `<div class="pitch-row" data-line="${position}" data-count="${count}">${players}</div>`;
@@ -3037,5 +3040,156 @@ function tacticLineText() {
     };
   }
 
-  window.ggEngine = { create: create, version: 1 };
+
+  /* ===== ماتش كامل من غير واجهة =====
+     نفس محرك وضع المدرب (فرصة هدف كل دقيقة من قوة الهجوم قصاد الدفاع، التعب، الطرد،
+     الكرات الثابتة)، لكن من غير شاشات ولا مؤقتات. ماتش بتشكيلتي والدرافت بيستخدموه
+     بدل المحاكي القديم اللي كان بيقرر فوز/تعادل/خسارة الأول وبعدين يظبط الأهداف على القرار.
+     المدخلات والمخرجات بنفس شكل simulate(): { mine, ev, ratings, motm }.
+     الإنذارات والطرد والتبديلات بتتاخد من نفس المحاكي المشترك زي وضع المدرب بالظبط. */
+  function playMatch(me, opp) {
+    const base = simulate(me, opp);
+    const mine = base.mine;
+    const A = mine ? me : opp;
+    const B = mine ? opp : me;
+
+    const sideOf = team => {
+      const players = (Array.isArray(team.players) && team.players.length
+        ? team.players.slice()
+        : (team.names || []).map(name => findPlayer(name)));
+      const slots = team.slots || formationSlots(team.formation);
+      return {
+        players: players,
+        slots: slots,
+        names: (team.names || players.map(player => player && player.n)).slice(),
+        formation: team.formation,
+        coach: team.coach || null
+      };
+    };
+    const a = sideOf(A), b = sideOf(B);
+
+    const seedOf = team => Number.isSafeInteger(team.seed) && team.seed >= 0 && team.seed < 0x100000000 ? team.seed : null;
+    const sa = seedOf(A), sb = seedOf(B);
+    /* نفس المفتاح على الجهازين: ترتيب A/B جاي من المحاكي المشترك، فالاتنين بيحسبوا نفس الرقم */
+    const seed = sa !== null && sb !== null
+      ? ((sa ^ sb) >>> 0)
+      : (typeof hs === "function" ? hs(a.names.join(",") + "#" + b.names.join(",")) : 12345);
+
+    const state = {
+      players: a.players, names: a.names, slots: a.slots, formation: a.formation, coach: a.coach,
+      tactics: null,
+      opp: { players: b.players, names: b.names, slots: b.slots, formation: b.formation, coach: b.coach, avg: B.avg, baseAvg: B.baseAvg },
+      oppTactics: null,
+      online: true, guest: false, seed: seed,
+      myName: "", oppName: "", minute: 90, feed: [], subs: [], openCard: -1
+    };
+    const E = create({ CG: state, sig: { v: "" }, consts: { MAX_SUBS: 5, MAX_TAC: 3 } });
+    E.ensureTactics();
+    state.oppTactics = E.normalizeTactics(null, b.players, b.slots);
+
+    const incidents = base.ev
+      .filter(event => event.type !== "goal")
+      .map(event => ({ m: event.m, type: event.type, s: event.s, who: event.who, for: event.for, secondYellow: event.secondYellow, mine: (event.s === "A") === mine }));
+    /* التبديلات بتغذّي حساب التعب: اللي داخل بيدخل من دقيقته */
+    state.feed = incidents.slice();
+
+    const goals = E.goalEvents(E.teamSplit(), E.oppSplit(), incidents, { mine: true })
+      .map(event => ({ m: event.m, type: "goal", s: event.me ? "A" : "B", who: event.who, assist: event.assist || null, own: !!event.own, sp: event.sp || null }));
+
+    const ev = incidents
+      .map(event => ({ m: event.m, type: event.type, s: event.s, who: event.who, for: event.for, secondYellow: event.secondYellow }))
+      .concat(goals)
+      .sort((x, y) => x.m - y.m);
+
+    const goalsA = goals.filter(event => event.s === "A").length;
+    const goalsB = goals.filter(event => event.s === "B").length;
+    const winner = goalsA > goalsB ? "A" : goalsB > goalsA ? "B" : "draw";
+
+    const stats = new Map();
+    const statsFor = (side, name) => {
+      const id = side + "|" + name;
+      if (!stats.has(id)) stats.set(id, { goals: 0, assists: 0, saves: 0 });
+      return stats.get(id);
+    };
+    goals.forEach(event => {
+      statsFor(event.s, event.who).goals++;
+      if (event.assist) statsFor(event.s, event.assist).assists++;
+    });
+
+    const slotsOf = side => side === "A" ? a.slots : b.slots;
+    const namesOf = side => side === "A" ? a.names : b.names;
+    const playersOf = side => side === "A" ? a.players : b.players;
+    const groupOf = (side, index) => {
+      const slot = slotsOf(side)[index];
+      return (typeof slot === "string" ? slot : (slot && slot.group)) || (playersOf(side)[index] && playersOf(side)[index].p) || "M";
+    };
+    const keeperOf = side => {
+      const players = playersOf(side);
+      const index = players.findIndex(player => player && player.p === "G");
+      return (index >= 0 ? players[index].n : namesOf(side)[0]) || "";
+    };
+
+    /* حراس المرمى: التصديات = الكرات اللي على المرمى ناقص الأهداف (نفس قاعدة المحاكي القديم) */
+    ["A", "B"].forEach(side => {
+      const conceded = side === "A" ? goalsB : goalsA;
+      const shots = conceded + 1 + Math.floor(E.hashRoll(seed, 1, side === "A" ? 4201 : 4202) * 7);
+      const keeper = keeperOf(side);
+      if (keeper) statsFor(side, keeper).saves = Math.max(0, shots - conceded);
+    });
+
+    const ratings = { A: {}, B: {} };
+    const participants = { A: new Map(), B: new Map() };
+    ["A", "B"].forEach(side => {
+      namesOf(side).forEach((name, index) => { if (name) participants[side].set(name, groupOf(side, index)); });
+      ev.filter(event => event.s === side && event.type === "sub" && event.for).forEach(event => {
+        const player = findPlayer(event.for);
+        participants[side].set(event.for, (player && (POSITION_GROUP[player.role] || player.p)) || "M");
+      });
+    });
+    ["A", "B"].forEach(side => {
+      const conceded = side === "A" ? goalsB : goalsA;
+      const won = winner === side, drew = winner === "draw";
+      participants[side].forEach((slot, name) => {
+        const playerStats = stats.get(side + "|" + name) || { goals: 0, assists: 0, saves: 0 };
+        const yellowCount = ev.filter(event => event.s === side && event.type === "yellow" && event.who === name).length;
+        const redCount = ev.filter(event => event.s === side && event.type === "red" && event.who === name).length;
+        let rating = 6 + playerStats.goals * 1.15 + playerStats.assists * 0.7 - yellowCount * 0.25 - redCount * 1.1;
+        if (slot === "G") rating += playerStats.saves * 0.12 - conceded * 0.3;
+        else if (slot === "D") rating += conceded === 0 ? 0.35 : -conceded * 0.08;
+        if (won) rating += 0.25;
+        else if (drew) rating += 0.1;
+        ratings[side][name] = Math.round(Math.max(4, Math.min(10, rating)) * 10) / 10;
+      });
+    });
+
+    const candidates = ["A", "B"].flatMap(side => Object.keys(ratings[side]).map(who => ({
+      s: side, who,
+      ...(stats.get(side + "|" + who) || { goals: 0, assists: 0, saves: 0 }),
+      rating: ratings[side][who]
+    })));
+    const ratingOfName = who => {
+      const player = findPlayer(who);
+      return player ? player.r : 0;
+    };
+    candidates.sort((x, y) =>
+      y.rating - x.rating || y.goals - x.goals || y.assists - x.assists || y.saves - x.saves || ratingOfName(y.who) - ratingOfName(x.who));
+    const best = candidates[0];
+    const parts = [];
+    if (best && best.assists) parts.push(best.assists + (best.assists === 1 ? " ASSIST" : " ASSISTS"));
+    if (best && best.goals) parts.push(best.goals + (best.goals === 1 ? " GOAL" : " GOALS"));
+    const concededByBest = best ? (best.s === "A" ? goalsB : goalsA) : 0;
+    const scoredByBest = best ? (best.s === "A" ? goalsA : goalsB) : 0;
+    const reason = best && best.saves >= 5 && best.goals === 0 && best.assists === 0 && concededByBest <= 2 && scoredByBest >= concededByBest
+      ? best.saves + " SAVES"
+      : parts.join(" · ") || (best && best.saves >= 3 ? best.saves + " SAVES" : "MATCH RATING " + (best ? best.rating.toFixed(1) : "6.0"));
+
+    return {
+      mine: mine,
+      ev: ev,
+      ratings: ratings,
+      motm: best ? { s: best.s, who: best.who, reason: reason } : { s: "A", who: "", reason: reason }
+    };
+  }
+
+  window.ggEngine = { create: create, playMatch: playMatch, version: 2 };
 })();

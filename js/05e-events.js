@@ -1,68 +1,6 @@
 /* ================= SCREENS · 05e-events.js ================= */
-    function startTournamentMatch() {
-      if (!activeTournament || !tournamentTeam) return screenEvents();
-      const config = EVENT_TOURNAMENTS[activeTournament.event] || EVENT_TOURNAMENTS["star-keeper"];
-      const team = tournamentTeam.team.slice(), formation = tournamentTeam.formation;
-      cancelGameTimers(); resetOpponent();
-      OPP = aiClubTeam(config.level);
-      OPP.avg = OPP.baseAvg = Number.isInteger(config.fixedAvg) ? config.fixedAvg : OPP.baseAvg;
-      opponentFormation = OPP.formation;
-      OPP.seed = Math.floor(Math.random() * 0x100000000);
-      S = { i: 11, team, bench: tournamentTeam.bench || Array(12).fill(null), used: new Set(team.map(player => player.n)), pool: [], shown: new Set(), sw: 0,
-        phase: "match", sel: null, formation, slots: formationSlots(formation), roles: formationRoleSlots(formation),
-        coach: tournamentTeam.coach, coachPool: [], coachShown: new Set(), coachSwap: 0, mode: "ai", entry: "event",
-        matchSeed: Math.floor(Math.random() * 0x100000000) };
-      eventTournamentRoundLabel = TOURNAMENT_ROUND_LABELS[activeTournament.round - 1];
-      saveTournamentProgress();
-      endGame();
-    }
 
-    function resolveTournamentMatch(goalsFor, goalsAgainst) {
-      if (!activeTournament || tournamentResult) return;
-      tournamentTeam = { team: S.team.slice(), bench: S.bench || Array(12).fill(null), formation: S.formation, coach: S.coach };
-      tournamentResult = { won: goalsFor > goalsAgainst, final: activeTournament.round >= activeTournament.total };
-      saveTournamentProgress();
-      const button = $("again"); if (!button) return;
-      button.disabled = false;
-      button.textContent = tournamentResult.won ? tournamentResult.final ? "الجائزة والحزمة" : "الجولة التالية" : "محاولة مرة أخرى";
-    }
 
-    function continueTournament() {
-      if (!tournamentResult) return toast("استنى نتيجة المباراة الأول");
-      if (!tournamentResult.won) {
-        activeTournament.round = 1; tournamentResult = null;
-        saveTournamentProgress();
-        toast("خسرت الجولة · جاهز تبدأ محاولة جديدة");
-        return startTournamentMatch();
-      }
-      if (tournamentResult.final) {
-        const eventId = activeTournament ? activeTournament.event : activeTournamentEvent;
-        const config = EVENT_TOURNAMENTS[eventId] || EVENT_TOURNAMENTS["star-keeper"];
-        activeTournament = tournamentTeam = tournamentResult = null;
-        saveTournamentProgress();
-        const flags = tournamentFlags[eventId] = tournamentFlags[eventId] || { won: false, granted: false };
-        flags.won = true;
-        writeFlag(config.cupWonKey);
-        if (!flags.granted) {
-          flags.granted = true;
-          writeFlag(config.rewardKey);
-          /* المكافأة بقت هدية في صندوق الهدايا: تتستلم من هناك الأول، وبعدين تتفتح يدويًا من شاشة الحزم */
-          if (typeof window.ggGrantTournamentGift === "function") {
-            window.ggGrantTournamentGift(eventId);
-            toast(`كسبت ${config.name} · استلم هديتك من صندوق الهدايا 🎁`);
-            return screenHome();
-          }
-          freePackChances++;
-          savePackChances();
-          return screenPacks();
-        }
-        screenEvents(); toast("كسبت البطولة · المكافأة اتاخدت قبل كده"); return;
-      }
-      activeTournament.round++; tournamentResult = null;
-      saveTournamentProgress();
-      toast(`تأهلت إلى ${TOURNAMENT_ROUND_LABELS[activeTournament.round - 1]}`);
-      startTournamentMatch();
-    }
 
     function screenDraftModes() {
       _origPush(screenDraftModes);

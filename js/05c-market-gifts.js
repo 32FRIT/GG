@@ -6,7 +6,6 @@
        قاعدة السحب: كل لاعب بيظهر مرة واحدة (اللي معاك بأي نسخة بيطلع من السحب). */
     const SlotPacks = (function () {
     /* --- الإعدادات: عدّل الأرقام من هنا بس --- */
-    const SLOT_PACK_PRICE = 1200000;           /* سعر حزمة الخانة الواحدة */
     /* حدود الفئات بالتقييم: منخفضة 80-83 · متوسطة 84-86 · عالية 87-90 · أسطورية 91 وأكتر (الرقم الحدودي بيروح للفئة الأعلى) */
     const SP_TIERS = {
       low:    { name: "منخفضة", min: 0,  max: 84,  cls: "sp-low" },
@@ -17,7 +16,6 @@
     const SP_ORDER = ["low", "mid", "high", "legend"];
     /* نسب الحظ لفئة الحزمة */
     const STARTER_ODDS   = { low: 0.55, mid: 0.30, high: 0.12, legend: 0.03 };
-    const SLOT_PACK_ODDS = { low: 0.40, mid: 0.40, high: 0.17, legend: 0.03 };
     const SP_GROUPS = {
       G: { name: "حراسة المرمى", icon: "🧤" },
       D: { name: "الدفاع", icon: "🛡️" },
@@ -37,8 +35,6 @@
     /* ----------------------------------------- */
 
     const tierOf = rating => SP_ORDER.find(id => rating < SP_TIERS[id].max) || "legend";
-    const oddsText = odds => SP_ORDER.slice().reverse().map(id => `${SP_TIERS[id].name} ${Math.round(odds[id] * 100)}٪`).join(" · ");
-    const rangeText = () => `منخفضة 80-83 · متوسطة 84-86 · عالية 87-90 · أسطورية 91+`;
 
     function rollTier(odds) {
       let roll = Math.random() * SP_ORDER.reduce((s, id) => s + odds[id], 0);
@@ -65,7 +61,6 @@
         return true;
       } catch (_) { toast("تعذر حفظ التقدم على هذا الجهاز"); return false; }
     }
-    const clubIsEmpty = club => ![...club.starters, ...club.bench].some(Boolean);
     /* الخطة اللي بتتحسب عليها خانات الهدايا: خطة التشكيلة لو موجودة، وإلا 4-3-3 الافتراضية */
     const giftFormation = () => (guestProgress.club && guestProgress.club.formation) || DEFAULT_FORMATION;
 
@@ -113,16 +108,6 @@
     }
 
     /* دعم تدفق الاستلام القديم؛ التدفق الحالي بيفتح هدايا البداية من نافذة الهدايا */
-    function claimAllGifts(after) {
-      const state = giftState();
-      if (!state) return;
-      let changed = false;
-      SP_GROUP_ORDER.forEach(g => { if (!state[g].claimed && !state[g].opened) { state[g].claimed = true; changed = true; } });
-      if (changed && !saveGifts(state)) return;
-      if (changed) ggBell("استلمت هدايا البداية 🎁 · افتحها من السوق، تاب الحزم");
-      if (changed) toast("استلمت هداياك 🎁");
-      (typeof after === "function" ? after : screenHome)();
-    }
 
     /* سحب n لاعبين من فئة ومركز؛ لو الفئة خلصت ننزل/نطلع لأقرب فئة. كل لاعب مرة واحدة */
     function drawFromTier(group, tierId, count, roles) {
@@ -403,31 +388,6 @@
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
     }
 
-    /* --- حزمة خانة بفلوس --- */
-    function buySlotPack(group) {
-      const club = guestProgress.club;
-      if (!club) return toast("اختار تشكيلتك الأول");
-      if (guestProgress.coins < SLOT_PACK_PRICE) return toast("رصيد الكوينز غير كافٍ");
-      const tierId = rollTier(SLOT_PACK_ODDS);
-      const draw = drawFromTier(group, tierId, 1);
-      if (!draw.length) return toast("خلاص جمعت كل لاعبي المركز ده");
-      const player = draw[0];
-      const previous = snapshotClubProgress();
-      const previousStore = loadClubStore();
-      guestProgress.coins -= SLOT_PACK_PRICE;
-      const status = addPlayersToClub([player], group)[0];
-      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
-      const actual = tierOf(player.r);
-      ggBell(`حزمة ${SP_GROUPS[group].name}: كسبت ${player.n} · تقييم ${player.r}`);
-      showPlayersReveal(`${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}`, actual, [player],
-        status === "added" ? `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙`
-          : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
-            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
-              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
-        () => status === "full" ? showPackFullChoice(player)
-          : status === "storage" ? screenClubStore() : screenMarket());
-    }
-
     /* التشكيلة ممتلئة وأضافي اتحفظ فيه اللاعب ميكانيكيًا فشل: استبدال لاعب (القديم يتخلى عنه بـ 30٪) أو التخلي عن المكشوف */
     function showPackFullChoice(player) {
       document.getElementById("pack-full-choice")?.remove();
@@ -566,5 +526,5 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS, SLOT_PACK_ODDS } };
+    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
     })();

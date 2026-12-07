@@ -21,6 +21,8 @@
   var INV_SEEN_KEY = "gg_friends_inv_seen_v1";   /* آخر تحدي اتشاف، عشان مايتكررش */
   var PENDING_KEY = "gg_friends_pending_v1";     /* تحدي بعته ولسه مستني رد */
   var INVITE_MS = 180000;                /* الدعوة بتنتهي بعد 3 دقايق */
+  var MSG_TTL_DAYS = 7;                  /* الشات بيتمسح بعد أسبوع: بنقرا ونعدّ آخر 7 أيام بس */
+  var MSG_TTL_MS = MSG_TTL_DAYS * 24 * 60 * 60 * 1000;
   var STYLE_ID = "ggf-style";
 
   /* إشعارات الجهاز (Web Push). المفتاح العام بيتجاب من الفانكشن، فلو الفانكشن مش متركّبة الكارت بيختفي. */
@@ -75,6 +77,8 @@
       localStorage.setItem(READ_KEY, JSON.stringify(m));
     } catch (e) { }
   }
+  /* أول لحظة بنقرا منها في الشات: دلوقتي ناقص 7 أيام */
+  function msgCutoff() { return new Date(Date.now() - MSG_TTL_MS).toISOString(); }
   function onlineOf(seen) {
     if (!seen) return false;
     var t = new Date(seen).getTime();
@@ -236,7 +240,7 @@
   function loadUnread() {
     var me = myId();
     if (!me) return Promise.resolve();
-    return api("/rest/v1/gg_messages?select=id,from_id&to_id=eq." + encodeURIComponent(me) + "&order=id.desc&limit=300")
+    return api("/rest/v1/gg_messages?select=id,from_id&to_id=eq." + encodeURIComponent(me) + "&created_at=gte." + msgCutoff() + "&order=id.desc&limit=300")
       .then(function (rows) {
         var marks = readMarks();
         var counts = {};
@@ -250,11 +254,15 @@
 
   function loadMessages(friend) {
     var me = myId();
+    /* آخر 7 أيام بس، وآخر 200 رسالة منهم. بنجيب الأحدث الأول (desc) وبعدين بنقلبهم
+       عشان العرض يفضل من القديم للجديد. طلب asc مع limit كان بيجيب أقدم 200 رسالة،
+       فالرسايل الجديدة في الشات الطويل ماكانتش بتوصل وعلامة المقروء كانت بتقف مكانها. */
     var q = "/rest/v1/gg_messages?select=id,from_id,to_id,kind,body,created_at" +
       "&or=(and(from_id.eq." + encodeURIComponent(me) + ",to_id.eq." + encodeURIComponent(friend.user_id) + ")," +
       "and(from_id.eq." + encodeURIComponent(friend.user_id) + ",to_id.eq." + encodeURIComponent(me) + "))" +
-      "&order=id.asc&limit=200";
-    return api(q).then(function (rows) { return Array.isArray(rows) ? rows : []; });
+      "&created_at=gte." + msgCutoff() +
+      "&order=id.desc&limit=200";
+    return api(q).then(function (rows) { return Array.isArray(rows) ? rows.slice().reverse() : []; });
   }
 
   /* ---------- أفعال ---------- */
@@ -598,7 +606,7 @@
     var me = myId();
     if (!me) return Promise.resolve();
     return api("/rest/v1/gg_messages?select=id,from_id,kind,body,created_at&to_id=eq." +
-      encodeURIComponent(me) + "&kind=eq.invite&order=id.desc&limit=20")
+      encodeURIComponent(me) + "&created_at=gte." + msgCutoff() + "&kind=eq.invite&order=id.desc&limit=20")
       .then(function (rows) {
         var list = Array.isArray(rows) ? rows : [];
         if (!list.length) return;
@@ -1330,12 +1338,6 @@
     }
   }
 
-  window.GGFriends = {
-    open: screenFriends,
-    chat: openChat,
-    refresh: function () { loadUnread(); return loadFriends(); },
-    state: state
-  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

@@ -503,30 +503,6 @@
       else if (choiceReadyRemote) finishChoiceDraft();
     }
 
-    function choiceLineupPitchHTML() {
-      if (!S || !S.formation) return "";
-      const formation = formationById(S.formation);
-      const slots = formationSlots(S.formation);
-      const offsets = {
-        G: 0,
-        D: 1,
-        M: 1 + slots.filter(position => position === "D").length,
-        F: 1 + slots.filter(position => position === "D").length + slots.filter(position => position === "M").length
-      };
-      const used = { G: 0, D: 0, M: 0, F: 0 };
-      const rows = formation.lines.map(([position, count]) => {
-        const cells = Array.from({ length: count }, () => {
-          const index = offsets[position] + used[position]++;
-          const role = S.roles[index];
-          const player = S.starters[index];
-          return player
-            ? `<div class="pitch-player squad-slot has-player-card" data-role="${role || ""}">${cardHTML(slotCard(player, role), "squad-player-card", "", role)}<span class="match-role-tag" dir="ltr"><i>${POS_SHORT[role]}</i><b>◆</b></span></div>`
-            : `<div class="pitch-player squad-slot empty" data-role="${role || ""}">${emptySlotCardHTML(role)}</div>`;
-        }).join("");
-        return `<div class="pitch-row" data-line="${position}" data-count="${count}">${cells}</div>`;
-      }).join("");
-      return `<div class="pitch squad-pitch fut-pitch choice-draft-pitch choice-bench-lineup" style="--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}">${rows}</div>`;
-    }
 
     function drawChoiceBenchRound() {
       if (!S) return;

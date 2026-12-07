@@ -443,30 +443,83 @@
        - أضافي بيتربط بالاحتياطي كمان مش بالأساسي بس
        - كارت "أضافي +N" جنب كروت الاحتياطي بنفس حجمها */
 
-    /* اللاعبون المناسبون لخانة فاضية: من الاحتياطي (للأساسي) + من أضافي (للاتنين) */
-    function reservePlayersForSlot(target) {
+    /* اللاعبون المناسبون لمكان: الأساسي والاحتياطي وأضافي، الأقوى في المكان ده الأول.
+       "مناسب" = نفس المركز أو مركز بديل أو نفس الخط (نفس قاعدة اللون الأخضر على الملعب). */
+    function suitablePlayersForSlot(target) {
       const club = guestProgress.club;
       if (!club || !target) return [];
-      const results = [];
-      if (target.area === "starter") {
-        club.bench.forEach((name, index) => {
-          const player = name && findPlayer(name);
-          if (player && canPlayerUseSlot(player.n, target)) results.push({ player, place: "bench", index });
-        });
-      }
-      const inClub = new Set([...club.starters, ...club.bench].filter(Boolean));
-      loadClubStore().forEach(name => {
-        if (inClub.has(name)) return;
+      const position = squadSlotPosition(target);
+      const role = squadSlotRole(target);
+      const key = target.area === "starter" ? "starters" : "bench";
+      const here = club[key][target.index] || null;
+      const rows = [];
+      const seen = new Set();
+      const add = (name, place, index) => {
+        if (!name || name === here || seen.has(name)) return;
         const player = findPlayer(name);
-        if (player && canPlayerUseSlot(player.n, target)) results.push({ player, place: "store" });
-      });
-      return results.sort((a, b) => b.player.r - a.player.r || a.player.n.localeCompare(b.player.n));
+        if (!player || !slotSuitsPlayer(name, target)) return;
+        seen.add(name);
+        const eff = role ? slotEffectiveRating(player, role, position) : player.r;
+        rows.push({ player, place, index, eff });
+      };
+      club.starters.forEach((name, index) => add(name, "starter", index));
+      club.bench.forEach((name, index) => add(name, "bench", index));
+      const inClub = new Set([...club.starters, ...club.bench].filter(Boolean));
+      loadClubStore().forEach(name => { if (!inClub.has(name)) add(name, "store", -1); });
+      return rows.sort((a, b) => b.eff - a.eff || b.player.r - a.player.r || String(a.player.n).localeCompare(String(b.player.n)));
     }
 
-    /* شاشة اختيار لاعب لخانة فاضية: الاحتياطي وأضافي أولاً، والسوق بزرار */
+    function ensureSuitableStyle() {
+      if (document.getElementById("gg-suit-style")) return;
+      const style = document.createElement("style");
+      style.id = "gg-suit-style";
+      style.textContent = `
+.sp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.sp-list .sp-card{content-visibility:auto;contain-intrinsic-size:360px;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;border:0;background:transparent}
+.sp-list .sp-card .fc{width:100%}
+.sp-list .sp-card .market-item-price{padding:2px 0;color:var(--gold);font-size:9.5px;font-weight:800;text-align:center;line-height:1.3}
+.sp-list .sp-card .market-price{flex:0 0 auto;width:100%;max-width:none;height:auto;min-height:34px;padding:4px 6px;margin-top:auto}
+.gg-dialog-suit{margin-top:12px;text-align:right}
+.gg-dialog-suit .sp-list{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;padding-inline-end:2px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gg-dialog-suit-title{font-size:11.5px;font-weight:900;color:var(--mu);margin:0 2px 6px}
+`;
+      document.head.appendChild(style);
+    }
+
+    /* كارت كامل زي السوق + سطر المصدر + زرار الإضافة/التبديل */
+    function suitableCardHTML(item, index, mode) {
+      const dropped = item.eff !== item.player.r;
+      const placeLabel = item.place === "starter" ? "أساسي" : item.place === "bench" ? "احتياطي" : "أضافي";
+      return `<div class="market-item player-market-card sp-card">
+        ${cardHTML(item.player, "market-player-card")}
+        <small class="market-item-price">#${index + 1} · ${placeLabel}${dropped ? ` · ${item.eff} هنا` : ""}</small>
+        <button class="btn g sm market-price" type="button" data-suit-pick="${index}">${mode === "replace" ? "بدّل" : "إضافة"}</button>
+      </div>`;
+    }
+
+    /* ضغطة على لاعب من القايمة: فاضي → يدخل، مليان → يبدّل (الخارج لأضافي لو الداخل من أضافي) */
+    function applySuitablePick(target, item) {
+      const club = guestProgress.club;
+      if (!club || !target || !item) return;
+      const key = target.area === "starter" ? "starters" : "bench";
+      const occupied = !!club[key][target.index];
+      const current = { area: target.area, index: target.index };
+      if (!occupied) {
+        if (item.place === "store") return storeMoveToSquadSlot({ player: item.player, place: "store" }, current, screenMyTeam);
+        selectedSquadSlot = { area: item.place, index: item.index };
+        return moveSelectedSquadPlayer(current);
+      }
+      if (item.place === "store") return swapSlotWithStorePlayer(current, item.player.n);
+      selectedSquadSlot = { area: item.place, index: item.index };
+      return moveSelectedSquadPlayer(current);
+    }
+
+    /* شاشة المناسبين للمكان: عمود واحد بيسكرول، الأقوى أول، والعدد في الهيدر */
     function screenReserveChoices(target) {
       _origPush(screenReserveChoices);
-      const candidates = reservePlayersForSlot(target);
+      ensureSuitableStyle();
+      ensureSwapCardStyle();
+      const rows = suitablePlayersForSlot(target);
       const position = squadSlotPosition(target);
       const role = squadSlotRole(target);
       const positionLabel = POS_NAME[role] || POS_NAME[position] || "أي مركز";
@@ -477,34 +530,21 @@
         position: role || position || null
       }, "team");
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">${target.area === "starter" ? "اختار من الاحتياطي وأضافي" : "اختار من أضافي"}</span><span class="cnt">${positionLabel}</span></div>
+  <div class="hdr"><div class="l"><span class="pos">المناسبين للمكان</span><span class="cnt">${positionLabel} · ${rows.length} لاعب</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  ${candidates.length ? "" : `<p class="note">مفيش لاعب مناسب للمكان ده.</p>`}
-  ${candidates.length ? `<div class="market-list player-grid">
-    ${candidates.map((item, i) => `<div class="market-item player-market-card">
-      ${cardHTML(item.player, "reserve-choice-card")}
-      <small class="market-item-price">${item.place === "bench" ? "احتياطي" : "أضافي"}</small>
-      <button class="btn sm" data-use-reserve="${i}">${target.area === "starter" ? "إضافة للتشكيلة" : "إضافة للاحتياطي"}</button>
-    </div>`).join("")}
-  </div>` : ""}
+  ${rows.length ? `<div class="sp-list">${rows.map((item, i) => suitableCardHTML(item, i, "add")).join("")}</div>` : `<p class="note">مفيش لاعب مناسب للمكان ده في الأساسي أو الاحتياطي أو أضافي.</p>`}
   <button class="btn g w mt" id="reserve-market">شراء لاعب من السوق</button>`;
       $("bk").onclick = screenMyTeam;
       $("reserve-market").onclick = openSlotMarket;
-      app.querySelectorAll("[data-use-reserve]").forEach(button => {
+      app.querySelectorAll("[data-suit-pick]").forEach(button => {
         button.onclick = () => {
-          const item = candidates[Number(button.dataset.useReserve)];
-          if (!item) return;
-          const currentTarget = { area: target.area, index: target.index };
-          if (squadSlotPlayer(currentTarget) !== null) {
+          const item = rows[Number(button.dataset.suitPick)];
+          const current = { area: target.area, index: target.index };
+          if (squadSlotPlayer(current) !== null) {
             toast("المكان لم يعد فارغًا");
             return screenMyTeam();
           }
-          if (item.place === "bench") {
-            selectedSquadSlot = { area: "bench", index: item.index };
-            moveSelectedSquadPlayer(currentTarget);
-          } else {
-            storeMoveToSquadSlot({ player: item.player, place: "store" }, currentTarget, screenMyTeam);
-          }
+          applySuitablePick(current, item);
         };
       });
     }
@@ -577,6 +617,7 @@
       const TOL = 12;
       let drag = null;
       let pending = null;
+      let dragCardWPrev = "";
 
       function ensureStyle() {
         if (document.getElementById("gg-drag-style")) return;
@@ -598,8 +639,10 @@
 html.gg-dragging,html.gg-dragging body{overflow:hidden}
 /* وقت السحب: صف الاحتياطي بينزل كصف ثابت في آخر الملعب بدل ما يطفو فوق خانة الحارس،
    عشان الحارس وكل خانة تفضل ظاهرة والصف يفضل موجود. الرسمة بترجع تطفو تاني أول ما السحب يخلص. */
-html.gg-dragging .squad-screen .squad-sheet{position:static;order:1;flex:0 0 auto;left:auto;right:auto;bottom:auto;z-index:auto;animation:none}
-html.gg-dragging .squad-screen .squad-pitch{--card-w:max(50px, min(21cqw, calc(92cqw / var(--cols)), calc((var(--row-h) - 52px) * .7407)))}
+html.gg-dragging .squad-screen .squad-sheet{position:absolute;left:6px;right:6px;bottom:6px;top:auto;order:0;z-index:6;animation:none}
+html.gg-dragging .squad-screen .squad-pitch.fut-pitch{padding-bottom:calc(var(--gg-drag-sheet, 108px) + 16px) !important;--row-h:calc((100cqh - 150px - var(--gg-drag-sheet, 108px)) / var(--rows)) !important}
+html.gg-dragging .squad-screen .coord-pitch .coord-layer{bottom:calc(var(--gg-drag-sheet, 108px) + 20px)}
+/* كروت الملعب بتحافظ على مقاسها العادي وقت السحب — مفيش تصغير خالص. */
 `;
         document.head.appendChild(st);
       }
@@ -644,7 +687,51 @@ html.gg-dragging .squad-screen .squad-pitch{--card-w:max(50px, min(21cqw, calc(9
         document.body.appendChild(ghost);
         el.classList.add("gg-drag-src");
         document.documentElement.classList.add("gg-dragging");
-        drag = { cfg, el, info, ghost, w, x, y, hover: null };
+        drag = { cfg, el, info, ghost, w, x, y, hover: null, baseHTML: ghost.innerHTML, hoverEl: null };
+        /* صف الاحتياطي وقت السحب: بنقيس طوله ونحجزه تحت الملعب عشان ما يغطيش الحارس،
+           وكروت الملعب بتصغر تصغير بسيط (٨٠٪ من مقاسها العادي) عشان الصف يلاقي مكان،
+           من غير ما الرقم والمركز يبقوا مش واضحين. */
+        try {
+          const sheet = document.querySelector(".squad-screen .squad-sheet");
+          const pitch = document.querySelector(".squad-screen .squad-pitch");
+          const sheetH = sheet ? Math.round(sheet.getBoundingClientRect().height) : 108;
+          document.documentElement.style.setProperty("--gg-drag-sheet", sheetH + "px");
+          /* مقاس الكارت العادي بنقيسه من أول خانة قبل ما نلمس أي حاجة، وبعدين بنحط
+             ٨٠٪ منه وقت السحب (بحد أدنى ٦٠px) — تصغير معقول بس، والكارت يفضل مقروء. */
+          if (pitch) {
+            const slot = pitch.querySelector(".squad-slot > .fc, .squad-slot");
+            const normal = slot ? slot.getBoundingClientRect().width : 0;
+            if (normal > 0) {
+              dragCardWPrev = pitch.style.getPropertyValue("--card-w");
+              const dragW = Math.max(60, Math.round(normal * 0.8));
+              pitch.style.setProperty("--card-w", dragW + "px");
+            }
+            /* وبعد ما الكروت صغرت، بنظبط مساحة الإحداثيات: اللاعبين بيترسموا بنسبة من
+               ارتفاع الطبقة، فبنحدد أعلى وأسفل الطبقة عشان أعلى كارت يفضل تحت الشريط
+               والحارس يفضل فوق صف الاحتياطي بالظبط — من غير أي تداخل. */
+            const layer = pitch.querySelector(".coord-layer");
+            const slots = [...pitch.querySelectorAll(".coord-slot")];
+            if (layer && slots.length) {
+              const pr = pitch.getBoundingClientRect();
+              const sub = document.querySelector(".squad-screen .squad-substrip");
+              const subR = sub ? sub.getBoundingClientRect() : null;
+              const sheetR = sheet ? sheet.getBoundingClientRect() : null;
+              const cardH = slots[0].getBoundingClientRect().height;
+              const safeTop = (subR ? subR.bottom - pr.top : 0) + 4;
+              const safeBottom = (sheetR ? sheetR.top - pr.top : pr.height) - 8;
+              const ps = slots.map(sl => (parseFloat(sl.style.top) || 0) / 100);
+              const pMin = Math.min(...ps), pMax = Math.max(...ps);
+              if (pMax > pMin) {
+                let H = (safeBottom - cardH / 2 - (safeTop + cardH / 2)) / (pMax - pMin);
+                let T = (safeTop + cardH / 2) - pMin * H;
+                if (H > pr.height) { H = pr.height; T = 0; }
+                if (T < 0) T = 0;
+                layer.style.top = Math.round(T) + "px";
+                layer.style.bottom = Math.max(0, Math.round(pr.height - T - H)) + "px";
+              }
+            }
+          }
+        } catch (error) { console.warn("GG drag sheet measure:", error); }
         placeGhost(x, y);
         if (typeof buzz === "function") buzz(8);
         window.addEventListener("pointermove", onMove, true);
@@ -671,6 +758,15 @@ html.gg-dragging .squad-screen .squad-pitch{--card-w:max(50px, min(21cqw, calc(9
         if (drag.hover && drag.hover.el !== targetEl) {
           drag.hover.el.classList.remove("gg-drop-hover", "gg-drop-hover-warn", "gg-drop-bad");
           drag.hover = null;
+        }
+        /* الكارت اللي في إيدك بيتغيّر مع الخانة اللي هو فوقها: المركز والرقم بتاع الخانة دي */
+        if (drag.hoverEl !== targetEl) {
+          drag.hoverEl = targetEl;
+          let html = null;
+          if (targetEl && info && typeof drag.cfg.ghostFor === "function") {
+            try { html = drag.cfg.ghostFor(drag.info, info); } catch (error) { console.error("GG drag ghost:", error); }
+          }
+          drag.ghost.innerHTML = html || drag.baseHTML;
         }
         if (targetEl && info) {
           const ok = drag.cfg.canDrop(drag.info, info);
@@ -725,6 +821,18 @@ html.gg-dragging .squad-screen .squad-pitch{--card-w:max(50px, min(21cqw, calc(9
           if (d.ghost && d.ghost.parentNode) d.ghost.remove();
         }
         document.documentElement.classList.remove("gg-dragging");
+        document.documentElement.style.removeProperty("--gg-drag-sheet");
+        try {
+          const pitch = document.querySelector(".squad-screen .squad-pitch");
+          if (pitch) {
+            pitch.style.removeProperty("--card-w");
+            if (dragCardWPrev) pitch.style.setProperty("--card-w", dragCardWPrev);
+            dragCardWPrev = "";
+            const layer = pitch.querySelector(".coord-layer");
+            if (layer) { layer.style.removeProperty("top"); layer.style.removeProperty("bottom"); }
+          }
+        } catch (error) { console.warn("GG drag card width restore:", error); }
+
         document.querySelectorAll(".gg-drop-ok,.gg-drop-warn,.gg-drop-hover,.gg-drop-hover-warn,.gg-drop-bad,.gg-drag-src").forEach(el =>
           el.classList.remove("gg-drop-ok", "gg-drop-warn", "gg-drop-hover", "gg-drop-hover-warn", "gg-drop-bad", "gg-drag-src"));
         /* نمنع الضغطة اللي بتيجي بعد ما تسيب اللاعب إنها تفتح حاجة */
@@ -809,6 +917,13 @@ html.gg-dragging .squad-screen .squad-pitch{--card-w:max(50px, min(21cqw, calc(9
         parse: squadDragSlot,
         canDrop: squadDragCanDrop,
         highlight: squadDragSuits,
+        ghostFor: (src, dst) => {
+          const name = squadDragPlayer(src);
+          const player = name && findPlayer(name);
+          const role = dst ? squadSlotRole(dst) : null;
+          if (!player || !role) return null;
+          return cardHTML(player, "squad-player-card", "", role);
+        },
         onActivate: () => { if (!showBench) { showBench = true; screenMyTeam(); } },
         onDrop: (src, dst) => { selectedSquadSlot = { ...src }; moveSelectedSquadPlayer(dst); },
         onInvalid: () => toast("اللاعب مش مناسب للمكان ده"),

@@ -32,11 +32,6 @@
       return saveClubStore([...names, player.n]);
     }
 
-    function removeFromClubStore(name) {
-      const names = loadClubStore();
-      if (!names.includes(name)) return false;
-      return saveClubStore(removeOneClubStoreCopy(names, name));
-    }
 
     /* اللاعبون اللي معاك ومش في الأساسي: احتياطي التشكيلة + أضافي */
     function clubStoreEntries() {
@@ -68,6 +63,12 @@
 .gg-dialog-swap-title{font-size:11.5px;font-weight:900;color:var(--mu);margin:0 0 6px}
 .row.swap-opt-row.gg-bench-swap{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:7px 9px;box-sizing:border-box;text-align:right;justify-content:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px}
 .row.swap-opt-row.gg-bench-swap:active{transform:scale(.985)}
+/* الأضافي فاضي: حالة فاضية حقيقية بدل سطر صغير */
+.store-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:40px 22px;margin:14px 0 0;border:1px dashed rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.03);min-height:44vh}
+.store-empty-ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(46,224,138,.12);color:var(--ac)}
+.store-empty-ic svg{width:28px;height:28px}
+.store-empty b{font-size:15.5px;font-weight:900;color:var(--tx)}
+.store-empty p{margin:0;font-size:12.5px;line-height:1.85;color:var(--mu);max-width:262px}
 `;
       document.head.appendChild(style);
     }
@@ -319,11 +320,30 @@
         html: `<button class="btn g w" type="button" data-dialog-act="remove">إزالة من التشكيلة</button>`,
         run: () => { selectedSquadSlot = { ...slot }; removeDraftSquadPlayer(); }
       });
+      /* المناسبين للمكان تحت الكارت، الأقوى أول: ضغطة على واحد فيهم تبدّله مكان اللاعب ده */
+      let suitableRows = [];
+      let suitableMarkup = "";
+      try {
+        suitableRows = suitablePlayersForSlot(slot);
+        if (suitableRows.length) {
+          ensureSuitableStyle();
+          ensureSwapCardStyle();
+          suitableMarkup = `<div class="gg-dialog-suit"><div class="gg-dialog-suit-title">المناسبين للمكان · الأقوى أول</div><div class="sp-list">${suitableRows.map((item, i) => suitableCardHTML(item, i, "replace")).join("")}</div></div>`;
+        }
+      } catch (error) { console.error("GG suitable list:", error); }
       openCenteredCardDialog({
         title: `${esc(player.n)} · ${player.r}`,
         cardMarkup: cardHTML(player, "market-player-card", "", role),
         note: `${slot.area === "starter" ? "أساسي" : "احتياطي"} · ${POS_NAME[role] || esc(playerPosLabel(player))} · القيمة ${formatCoins(value)} 🪙`,
-        buttons
+        buttons,
+        extraMarkup: suitableMarkup,
+        bind: (overlay, close) => {
+          overlay.querySelectorAll("[data-suit-pick]").forEach(button => button.onclick = () => {
+            const item = suitableRows[Number(button.dataset.suitPick)];
+            close();
+            if (item) applySuitablePick({ area: slot.area, index: slot.index }, item);
+          });
+        }
       });
     }
 
@@ -338,7 +358,7 @@
         .filter(entry => !storeFilter.roles.length || storeFilter.roles.some(role => playsRole(entry.player, role)));
       if (storeFilter.ratingSort) entries.sort((a, b2) => storeFilter.ratingSort === "asc" ? a.player.r - b2.player.r : b2.player.r - a.player.r);
       app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">اللاعبون</span><span class="cnt">${entries.length}</span></div>
+  <div class="hdr"><div class="l"><span class="pos">الأضافي</span><span class="cnt">${entries.length}</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
   <div class="market-filter-wrap">
@@ -356,7 +376,7 @@
       ${storeFilter.roles.length || storeFilter.ratingSort ? `<button type="button" class="market-filter-clear" id="store-clear-filters">مسح التحديدات</button>` : ""}
     </div>
   </div>
-  <div class="market-list player-grid" id="store-list">${entries.map(storeCardHTML).join("") || `<div class="rows" data-store-empty><div class="row"><span class="n">أضافي فاضي — أي لاعب تكسبه زيادة عن التشكيلة هيتحفظ هنا.</span></div></div>`}
+  <div class="market-list player-grid" id="store-list">${entries.map(storeCardHTML).join("") || `<div class="store-empty" data-store-empty><span class="store-empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 8l2-3h12l2 3"/><path d="M9.5 12.5h5"/></svg></span><b>الأضافي فاضي</b><p>أي لاعب تكسبه زيادة عن التشكيلة والاحتياطي بيتحفظ هنا، وتقدر تنقله للتشكيلة وقت ما تحب.</p></div>`}
     <div class="rows market-search-empty" id="store-search-empty" hidden><div class="row"><span class="n">مفيش نتائج مطابقة.</span></div></div>
   </div>`;
       $("bk").onclick = screenHome;
