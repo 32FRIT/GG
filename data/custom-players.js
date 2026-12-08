@@ -3122,13 +3122,14 @@ window.GG_CUSTOM_PLAYERS = [
     ],
     "nat": "Argentina",
     "era": "L",
-    "r": 80,
+    "r": 88,
     "price": 700000,
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
     "eaId": null,
     "art": "./assets/custom-cards/custom-juan-rom-n-riquelme-1545cru.webp",
+    "frame": {"zoom": 120, "x": 50, "y": 0.0},
     "stats": {
       "atk": 79,
       "mid": 79,
@@ -7334,6 +7335,7 @@ window.GG_CUSTOM_PLAYERS = [
       "gk": 11
     },
     "art": "./assets/custom-cards/custom-ferm-n-10700ga.webp",
+    "frame": {"zoom": 120, "x": 50, "y": 0.0},
     "isCustom": true,
     "club": "Barcelona",
     "league": "LaLiga"
