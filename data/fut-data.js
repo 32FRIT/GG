@@ -1179,21 +1179,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Tijjani Reijnders",
-      "p": "M",
-      "nat": "Netherlands",
-      "club": "Al Qadsiah",
-      "era": "2020s",
-      "r": 84,
-      "price": 1000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 240638,
-      "id": 240638,
-      "role": "CM"
-    },
-    {
       "n": "Waldemar Anton",
       "p": "D",
       "nat": "Germany",
@@ -2332,21 +2317,6 @@ var FUT_DATA = {
       "eaId": 235790,
       "id": 235790,
       "role": "ST"
-    },
-    {
-      "n": "Kamil Grabara",
-      "p": "G",
-      "nat": "Poland",
-      "club": "VfL Wolfsburg",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 228383,
-      "id": 228383,
-      "role": "GK"
     },
     {
       "n": "Leandro Paredes",
