@@ -7282,5 +7282,161 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Boca Juniors",
     "league": "Liga Profesional de Fútbol"
+  },
+  {
+    "n": "Dominik Szoboszlai",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Hungary",
+    "era": "C",
+    "r": 83,
+    "price": 40000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 236772,
+    "stats": {
+      "atk": 83,
+      "mid": 83,
+      "def": 50,
+      "gk": 13
+    },
+    "art": "./assets/custom-cards/custom-dominik-szoboszlai-1jk1h3u.webp",
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Fermín",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "ST",
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 16000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 277179,
+    "stats": {
+      "atk": 80,
+      "mid": 80,
+      "def": 47,
+      "gk": 11
+    },
+    "art": "./assets/custom-cards/custom-ferm-n-10700ga.webp",
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Bryan Mbeumo",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "ST"
+    ],
+    "nat": "Cameroon",
+    "era": "C",
+    "r": 85,
+    "price": 1000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 243014,
+    "stats": {
+      "atk": 88,
+      "mid": 80,
+      "def": 43,
+      "gk": 13
+    },
+    "art": "./assets/custom-cards/custom-bryan-mbeumo-1t25bm8.webp",
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lisandro Martínez",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 81,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 239301,
+    "stats": {
+      "atk": 41,
+      "mid": 56,
+      "def": 80,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-lisandro-mart-nez-1dp7swx.webp",
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dayot Upamecano",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 85,
+    "price": 60000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 229558,
+    "stats": {
+      "atk": 46,
+      "mid": 66,
+      "def": 90,
+      "gk": 12
+    },
+    "art": "./assets/custom-cards/custom-dayot-upamecano-7sd8p3.webp",
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Luis Díaz",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW"
+    ],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 85,
+    "price": 120000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 241084,
+    "stats": {
+      "atk": 83,
+      "mid": 81,
+      "def": 51,
+      "gk": 12
+    },
+    "art": "./assets/custom-cards/custom-luis-d-az-1s2skxu.webp",
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
   }
 ];
