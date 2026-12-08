@@ -2591,21 +2591,6 @@ var FUT_DATA = {
       "role": "CAM"
     },
     {
-      "n": "Antony",
-      "p": "F",
-      "nat": "Brazil",
-      "club": "Real Betis",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 255475,
-      "id": 255475,
-      "role": "RW"
-    },
-    {
       "n": "Benjamin White",
       "p": "D",
       "nat": "England",
