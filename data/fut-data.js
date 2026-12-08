@@ -559,21 +559,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Marco Carnesecchi",
-      "p": "G",
-      "nat": "Italy",
-      "club": "Bergamo Calcio",
-      "era": "2020s",
-      "r": 84,
-      "price": 34000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 252154,
-      "id": 252154,
-      "role": "GK"
-    },
-    {
       "n": "Martin Ødegaard",
       "p": "M",
       "nat": "Norway",
@@ -1143,21 +1128,6 @@ var FUT_DATA = {
       "eaId": 237678,
       "id": 237678,
       "role": "CB"
-    },
-    {
-      "n": "Manuel Locatelli",
-      "p": "M",
-      "nat": "Italy",
-      "club": "Juventus FC",
-      "era": "2020s",
-      "r": 84,
-      "price": 1000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 222077,
-      "id": 222077,
-      "role": "CDM"
     },
     {
       "n": "Matheus Cunha",
@@ -2732,21 +2702,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Mattéo Guendouzi",
-      "p": "M",
-      "nat": "France",
-      "club": "Fenerbahçe",
-      "era": "2020s",
-      "r": 82,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 236496,
-      "id": 236496,
-      "role": "CDM"
-    },
-    {
       "n": "Matz Sels",
       "p": "G",
       "nat": "Belgium",
@@ -2806,21 +2761,6 @@ var FUT_DATA = {
       "eaId": 50586717,
       "id": 255069,
       "role": "CDM"
-    },
-    {
-      "n": "Rui Silva",
-      "p": "G",
-      "nat": "Portugal",
-      "club": "Sporting CP",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 210385,
-      "id": 210385,
-      "role": "GK"
     },
     {
       "n": "Sven Botman",
