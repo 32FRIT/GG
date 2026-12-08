@@ -1269,21 +1269,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Wladimiro Falcone",
-      "p": "G",
-      "nat": "Italy",
-      "club": "US Lecce",
-      "era": "2020s",
-      "r": 84,
-      "price": 1100,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 210676,
-      "id": 210676,
-      "role": "GK"
-    },
-    {
       "n": "Yann Sommer",
       "p": "G",
       "nat": "Switzerland",
@@ -1792,21 +1777,6 @@ var FUT_DATA = {
       "eaId": 200888,
       "id": 200888,
       "role": "CB"
-    },
-    {
-      "n": "Domenico Berardi",
-      "p": "F",
-      "nat": "Italy",
-      "club": "Sassuolo",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 210935,
-      "id": 210935,
-      "role": "RW"
     },
     {
       "n": "Ederson",
