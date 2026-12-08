@@ -2214,21 +2214,6 @@ var FUT_DATA = {
       "role": "CAM"
     },
     {
-      "n": "Stefan de Vrij",
-      "p": "D",
-      "nat": "Netherlands",
-      "club": "Panathinaikos",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 198176,
-      "id": 198176,
-      "role": "CB"
-    },
-    {
       "n": "Theo Hernández",
       "p": "D",
       "nat": "France",
