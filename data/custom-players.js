@@ -3669,39 +3669,6 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 151
   },
   {
-    "n": "Ricardo Horta",
-    "p": "M",
-    "role": "CAM",
-    "alt": [
-      "CM",
-      "LM",
-      "RM",
-      "RW"
-    ],
-    "nat": "Portugal",
-    "era": "C",
-    "r": 81,
-    "price": 700,
-    "suggestedPrice": null,
-    "rarity": "gold",
-    "isIcon": false,
-    "eaId": null,
-    "art": "./assets/custom-cards/custom-ricardo-horta-12ac94l.webp",
-    "stats": {
-      "atk": 78,
-      "mid": 82,
-      "def": 48,
-      "gk": 11
-    },
-    "isCustom": true,
-    "club": "Braga",
-    "league": "Primeira Liga",
-    "_slug": "ricardo-horta",
-    "_futClub": "SC Braga",
-    "_photo": "/art/ricardo-horta.png",
-    "_num": 151
-  },
-  {
     "n": "Rayan Cherki",
     "p": "F",
     "role": "RW",
@@ -3820,5 +3787,33 @@ window.GG_CUSTOM_PLAYERS = [
     "_futClub": "PSG",
     "_photo": "/art/lucas-hernandez.png",
     "_num": 146
+  },
+  {
+    "n": "Reece James",
+    "p": "D",
+    "role": "RB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 81,
+    "price": 1000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-reece-james-13f4utj.webp",
+    "stats": {
+      "atk": 70,
+      "mid": 73,
+      "def": 79,
+      "gk": 11
+    },
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League",
+    "_slug": "reece-james",
+    "_futClub": "Chelsea",
+    "_photo": "/art/reece-james.png",
+    "_num": 150
   },
 ];
