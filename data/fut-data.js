@@ -1839,21 +1839,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Florian Thauvin",
-      "p": "M",
-      "nat": "France",
-      "club": "RC Lens",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 204970,
-      "id": 204970,
-      "role": "CM"
-    },
-    {
       "n": "Giovanni Di Lorenzo",
       "p": "D",
       "nat": "Italy",
@@ -2332,21 +2317,6 @@ var FUT_DATA = {
       "eaId": 192123,
       "id": 192123,
       "role": "ST"
-    },
-    {
-      "n": "David Neres",
-      "p": "F",
-      "nat": "Brazil",
-      "club": "SSC Napoli",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 236632,
-      "id": 236632,
-      "role": "LW"
     },
     {
       "n": "Dean Huijsen",
