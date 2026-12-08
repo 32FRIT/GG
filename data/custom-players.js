@@ -7542,11 +7542,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-eder-militao.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 57.7}
   },
   {
     "n": "Arda Güler",
@@ -7571,11 +7567,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-arda-guler.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 58.4}
   },
   {
     "n": "Eduardo Camavinga",
@@ -7600,11 +7592,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-eduardo-camavinga.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 55.7}
   },
   {
     "n": "Trent Alexander-Arnold",
@@ -7629,11 +7617,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-trent-alexander-arnold.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.3}
   },
   {
     "n": "Denzel Dumfries",
@@ -7658,11 +7642,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-denzel-dumfries.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.8}
   },
   {
     "n": "Hugo Ekitiké",
@@ -7687,11 +7667,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-hugo-ekitike.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 57.6}
   },
   {
     "n": "Jeremie Frimpong",
@@ -7716,11 +7692,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-jeremie-frimpong.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.3}
   },
   {
     "n": "Giorgi Mamardashvili",
@@ -7745,11 +7717,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "league": "",
     "art": "./assets/custom-cards/custom-giorgi-mamardashvili.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 55.6}
   },
   {
     "n": "Frenkie de Jong",
@@ -7768,11 +7736,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Barcelona",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 59.8}
   },
   {
     "n": "Gavi",
@@ -7791,11 +7755,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Barcelona",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "Bremer",
@@ -7814,11 +7774,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Juventus",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "Matthijs de Ligt",
@@ -7837,11 +7793,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Manchester United",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "Jurriën Timber",
@@ -7860,11 +7812,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Arsenal",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "Isco",
@@ -7883,11 +7831,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Real Betis",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "Diogo Costa",
@@ -7906,11 +7850,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Porto",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "De Gea",
@@ -7929,11 +7869,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Fiorentina",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
     "n": "Adrien Rabiot",
@@ -7952,10 +7888,6 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "AC Milan",
     "league": "",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
+    "frame": {"zoom": 120, "x": 50, "y": 56.5}
   }
 ];
