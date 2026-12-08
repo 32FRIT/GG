@@ -7842,5 +7842,120 @@ window.GG_CUSTOM_PLAYERS = [
       "x": 50,
       "y": 35
     }
+  },
+  {
+    "n": "Jurriën Timber",
+    "p": "D",
+    "role": "RB",
+    "alt": [],
+    "nat": "Netherlands",
+    "era": "C",
+    "r": 84,
+    "price": 950,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 251805,
+    "art": "./assets/custom-cards/custom-jurrien-timber.webp",
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Isco",
+    "p": "M",
+    "role": "CAM",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 87,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 197781,
+    "art": "./assets/custom-cards/custom-isco.webp",
+    "isCustom": true,
+    "club": "Real Betis",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Diogo Costa",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 84,
+    "price": 36000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 234577,
+    "art": "./assets/custom-cards/custom-diogo-costa.webp",
+    "isCustom": true,
+    "club": "Porto",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "De Gea",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 85,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 193080,
+    "art": "./assets/custom-cards/custom-de-gea.webp",
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Adrien Rabiot",
+    "p": "M",
+    "role": "CAM",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 83,
+    "price": 15000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 210008,
+    "art": "./assets/custom-cards/custom-adrien-rabiot.webp",
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
   }
 ];

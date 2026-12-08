@@ -483,21 +483,6 @@ var FUT_DATA = {
       "role": "RW"
     },
     {
-      "n": "Diogo Costa",
-      "p": "G",
-      "nat": "Portugal",
-      "club": "FC Porto",
-      "era": "2020s",
-      "r": 84,
-      "price": 36000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 234577,
-      "id": 234577,
-      "role": "GK"
-    },
-    {
       "n": "Dominik Szoboszlai",
       "p": "M",
       "nat": "Hungary",
@@ -647,21 +632,6 @@ var FUT_DATA = {
       "eaId": 241651,
       "id": 241651,
       "role": "ST"
-    },
-    {
-      "n": "Adrien Rabiot",
-      "p": "M",
-      "nat": "France",
-      "club": "Milano FC",
-      "era": "2020s",
-      "r": 83,
-      "price": 15000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 210008,
-      "id": 210008,
-      "role": "CAM"
     },
     {
       "n": "Deniz Undav",
@@ -1205,21 +1175,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Jurriën Timber",
-      "p": "D",
-      "nat": "Netherlands",
-      "club": "Arsenal",
-      "era": "2020s",
-      "r": 82,
-      "price": 950,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 251805,
-      "id": 251805,
-      "role": "RB"
-    },
-    {
       "n": "Manuel Locatelli",
       "p": "M",
       "nat": "Italy",
@@ -1614,21 +1569,6 @@ var FUT_DATA = {
       "eaId": 247257,
       "id": 247257,
       "role": "CB"
-    },
-    {
-      "n": "Isco",
-      "p": "M",
-      "nat": "Spain",
-      "club": "Real Betis",
-      "era": "2020s",
-      "r": 84,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 197781,
-      "id": 197781,
-      "role": "CAM"
     },
     {
       "n": "Ivan Provedel",
@@ -4614,20 +4554,5 @@ var FUT_DATA = {
       "club": "RB Leipzig",
       "price": 313000,
       "suggestedPrice": null
-    },
-  {
-      "n": "De Gea",
-      "p": "G",
-      "nat": "Spain",
-      "club": "ACF Fiorentina",
-      "era": "2020s",
-      "r": 85,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 193080,
-      "id": 193080,
-      "role": "GK"
     }
 ];
