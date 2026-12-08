@@ -2124,21 +2124,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Orkun Kökçü",
-      "p": "M",
-      "nat": "Türkiye",
-      "club": "Beşiktaş",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 243245,
-      "id": 243245,
-      "role": "CM"
-    },
-    {
       "n": "Péter Gulácsi",
       "p": "G",
       "nat": "Hungary",
@@ -2439,21 +2424,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Dušan Vlahović",
-      "p": "F",
-      "nat": "Serbia",
-      "club": "Beşiktaş",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 246430,
-      "id": 246430,
-      "role": "ST"
-    },
-    {
       "n": "Emre Can",
       "p": "D",
       "nat": "Germany",
@@ -2752,21 +2722,6 @@ var FUT_DATA = {
       "eaId": 245367,
       "id": 245367,
       "role": "CAM"
-    },
-    {
-      "n": "Alexander Nübel",
-      "p": "G",
-      "nat": "Germany",
-      "club": "Beşiktaş",
-      "era": "2020s",
-      "r": 80,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 223885,
-      "id": 223885,
-      "role": "GK"
     }
   ],
   "coaches": [
