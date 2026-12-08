@@ -559,13 +559,17 @@
          لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
          المركز بيتغيّر للمركز اللي بيلعب فيه، والرقم بيبقى تقييمه في الخانة - من غير شارة زيادة. */
       const slotRating = slotCardRating(x, role);
+      /* الكارت المرسوم لايف: لو عندنا صورة اللاعب شفافة، الشكل كله (الفريم والتقييم والاسم
+         والشعارات) بيتولد من الداتا في js/04b-card-art.js — مفيش صورة كارت محروقة. */
+      const liveCard = (typeof GG_CARD_ART !== "undefined" && x.isCustom && GG_CARD_ART.hasArt(x))
+        ? GG_CARD_ART.html(x, { role: role, rating: slotRating }) : null;
       let cardArt = x.art || CARD_ART[x.eaId], swapAttr = "";
-      if (cardArt && (swappedPositions(x, role) || slotRating !== null)) {
+      if (!liveCard && cardArt && (swappedPositions(x, role) || slotRating !== null)) {
         const key = slotCardKey(x, role, slotRating);
         if (swappedCardCache.has(key)) cardArt = swappedCardCache.get(key);
         else { swapAttr = ` data-swap-key="${key}"`; requestSwappedCard(x, role) }
       }
-      const cardContent = cardArt
+      const cardContent = liveCard || (cardArt
         ? `<img class="fc-card-art" ${swapAttr} src="${cardArt}" alt="كارت ${esc(x.n)}" loading="eager" decoding="async"><span class="sr">${esc(x.n)}</span>`
         : `
     <div class="fc-top"><b>${slotRating === null ? x.r : slotRating}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
@@ -574,9 +578,9 @@
     <div class="fc-player-silhouette" aria-hidden="true"></div>
     <div class="fc-name">${esc(x.n)}</div>
     <div class="fc-rule"></div>
-    <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
-      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
-    ${cardContent}${cardArt && x.isCustom ? statsOverlayHTML(x) : ""}
+    <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`);
+      return `<div class="fc ${tier(x)} ${cls || ""} ${(cardArt || liveCard) ? "has-card-art" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
+    ${cardContent}${cardArt && !liveCard && x.isCustom ? statsOverlayHTML(x) : ""}
   </div>`;
     }
     /* ===== إحصائيات الكارت (ATK/MID/DEF/GK): بتترسم فوق صورة الكارت من بيانات custom-players.js =====

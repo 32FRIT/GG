@@ -74,6 +74,9 @@
     .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
     .stat-grid label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.8rem;text-align:center}
     .stat-grid input{width:100%;min-width:0;text-align:center}
+      .card-live { width: 100%; max-width: 330px; margin: 10px auto 0; aspect-ratio: 600 / 732; }
+    .card-live svg { width: 100%; height: 100%; display: block; }
+    .live-card-wrap { margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -103,15 +106,11 @@
         </fieldset>
         <label for="card-type">نوع الكارت
           <select id="card-type" name="type" required>
-            <option value="icon">ICON</option>
-            <option value="legendary">LEGENDARY</option>
-            <option value="special">SPECIAL</option>
-            <option value="gold" selected>GOLD</option>
-            <option value="silver">SILVER</option>
-            <option value="bronze">BRONZE</option>
+            <option value="normal" selected>لاعب عادي</option>
+            <option value="icon">أيقونة</option>
           </select>
         </label>
-        <p class="hint">النوع يحدد ألوان وزخرفة الكارت؛ اسم اللاعب هيظهر مكان كلمة GOLD أو اسم النوع.</p>
+        <p class="hint">فريم الكارت بيتحدد من التقييم: 93+ ليجنداري، 90–92 سبشيال، 85–89 جولد، 80–84 سيلڤر، أقل من 80 برونزي. الأيقونة ليها ستايلها لوحدها.</p>
         <label for="text-color">لون الكتابة على الكارت
           <input id="text-color" type="color" value="#fbf0c2">
         </label>
@@ -168,13 +167,17 @@
         <label for="player-image">صورة اللاعب
           <input id="player-image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
         </label>
-        <p class="hint">اختار صورة تملك حق استخدامها. هتتقص تلقائيًا جوه الكارت، والتصدير WebP خفيف بدقة 700×854.</p>
+        <p class="hint">اختار صورة تملك حق استخدامها. هتتقص تلقائيًا، والتصدير صورة اللاعب الشفافة بس (600×530 WebP) — الفريم والتقييم والاسم بيتـرسموا في الكود.</p>
         <button id="download" type="submit" disabled>حفظ الكارت وبيانات اللعبة</button>
-        <p class="hint">هيتنزّل ملف صورة WebP خفيف وملف custom-players.js. ارفع الصورة إلى assets/custom-cards واستبدل data/custom-players.js لنشر الكارت في اللعبة.</p>
+        <p class="hint">هيتنزّل ملف صورة اللاعب الشفافة WebP وملف custom-players.js. ارفع الصورة إلى assets/custom-cards واستبدل data/custom-players.js — الكارت نفسه بيتـرسم في اللعبة من نفس المحرك اللي في المعاينة تحت.</p>
       </form>
       <section class="preview-panel" aria-label="معاينة الكارت">
         <h2 class="preview-title">معاينة مباشرة</h2>
         <canvas id="card-preview" width="700" height="854" aria-label="معاينة كارت اللاعب"></canvas>
+        <div class="live-card-wrap">
+          <p class="hint">الكارت النهائي زي ما هيظهر في اللعبة (الفريم والتقييم والاسم والشعارات مرسومين من الكود):</p>
+          <div id="card-live" class="card-live" aria-label="معاينة الكارت من نفس محرك اللعبة"></div>
+        </div>
         <details class="photo-controls" open>
           <summary>ضبط موضع وقص الصورة</summary>
           <label class="photo-range" for="photo-zoom">
@@ -197,6 +200,9 @@
   </main>
   <script src="../data/fut-data.js"></script>
   <script src="../data/custom-players.js"></script>
+  <script src="../data/player-art.js"></script>
+  <script src="../data/card-logos.js"></script>
+  <script src="../js/04b-card-art.js"></script>
   <script>
     (function () {
       const form = document.getElementById("card-form");
@@ -219,8 +225,8 @@
       const canvas = document.getElementById("card-preview");
       const context = canvas.getContext("2d");
       const exportCanvas = document.createElement("canvas");
-      exportCanvas.width = 700;
-      exportCanvas.height = 854;
+      exportCanvas.width = 600;
+      exportCanvas.height = 530;
       const exportContext = exportCanvas.getContext("2d");
       const blurCanvas = document.createElement("canvas");
       blurCanvas.width = 600;
@@ -260,80 +266,7 @@
       const customCatalogReady = Array.isArray(window.GG_CUSTOM_PLAYERS);
       let stagedCustomPlayers = customCatalogReady ? [...window.GG_CUSTOM_PLAYERS] : [];
       let nationFlagRequest = 0;
-const cardStyles = {
-        icon: {
-          g1: "#1a1206",
-          g2: "#4a3409",
-          c1: "#f7d97a",
-          frame: "#c9a227",
-          metal: ["#1a1206", "#4a3409", "#c9a227"],
-          panel: "rgba(10,6,2,.96)",
-          infoColor: "#1f1503",
-          ink: "#f7d97a",
-          patternColor: "#c9a227",
-          pattern: "icon"
-        },
-        legendary: {
-          g1: "#08182f",
-          g2: "#1d4f8c",
-          c1: "#f7d97a",
-          frame: "#8ab4f8",
-          metal: ["#08182f", "#1d4f8c", "#8ab4f8"],
-          panel: "rgba(6,16,36,.96)",
-          infoColor: "#040c18",
-          ink: "#f7d97a",
-          patternColor: "#8ab4f8",
-          pattern: "legendary"
-        },
-        special: {
-          g1: "#5b0e0e",
-          g2: "#c73e3e",
-          c1: "#fff1e0",
-          frame: "#e87722",
-          metal: ["#3d0a0a", "#8b2500", "#e87722"],
-          panel: "rgba(40,10,8,.94)",
-          infoColor: "#2d0808",
-          ink: "#fff1e0",
-          patternColor: "#e87722",
-          pattern: "special"
-        },
-        gold: {
-          g1: "#9e771d",
-          g2: "#f5d76e",
-          c1: "#302004",
-          frame: "#f0d575",
-          metal: ["#543e09", "#ba9228", "#fbe28c"],
-          panel: "rgba(31, 20, 4, 0.93)",
-          infoColor: "#362405",
-          ink: "#fbf0c2",
-          patternColor: "#e6b947",
-          pattern: "gold"
-        },
-        silver: {
-          g1: "#78838b",
-          g2: "#e2eaef",
-          c1: "#1d2429",
-          frame: "#d0dce8",
-          metal: ["#2f3337", "#5c6670", "#d0dce8"],
-          panel: "rgba(30,38,44,.94)",
-          infoColor: "#161c21",
-          ink: "#f5fbfd",
-          patternColor: "#ffffff",
-          pattern: "silver"
-        },
-        bronze: {
-          g1: "#74441f",
-          g2: "#d99a63",
-          c1: "#2a1608",
-          frame: "#e6b88c",
-          metal: ["#3d2712", "#64351f", "#e6b88c"],
-          panel: "rgba(48,25,17,.94)",
-          infoColor: "#492611",
-          ink: "#ffe1bf",
-          patternColor: "#ffe1bf",
-          pattern: "bronze"
-        }
-      };
+const cardStyles = window.GG_CARD_ART.STYLES;
 
       function drawCover(ctx, image, x, y, width, height, zoom, focusX, focusY) {
         const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * zoom;
@@ -823,11 +756,49 @@ const cardStyles = {
         ctx.restore();
       }
 
+      function tierStyle() {
+        return cardStyles[window.GG_CARD_ART.tierOf(Number(ovrInput.value), cardTypeInput.value === "icon")] || cardStyles.gold;
+      }
+      const livePreview = document.getElementById("card-live");
+      function artDataUrl() {
+        if (!playerImage) return null;
+        const full = document.createElement("canvas");
+        full.width = 600;
+        full.height = 732;
+        drawCover(full.getContext("2d"), playerImage, 0, 0, 600, 732, Number(zoomInput.value) / 100,
+          100 - Number(photoXInput.value), 70 - Number(photoYInput.value));
+        const art = document.createElement("canvas");
+        art.width = 600;
+        art.height = 530;
+        art.getContext("2d").drawImage(full, 0, 0, 600, 530, 0, 0, 600, 530);
+        return art.toDataURL("image/webp", 0.92);
+      }
+      function renderLivePreview() {
+        if (!livePreview || !window.GG_CARD_ART) return;
+        const club = clubNameInput.value.trim();
+        const league = leagueNameInput.value.trim();
+        livePreview.innerHTML = window.GG_CARD_ART.svg({
+          n: nameInput.value.trim() || "Player Name",
+          role: positionInput.value,
+          r: Number(ovrInput.value) || 0,
+          alt: getAlternatePositions(),
+          nat: nationNameInput.value.trim() || "Egypt",
+          rarity: cardTypeInput.value === "icon" ? "icon" : window.GG_CARD_ART.tierOf(Number(ovrInput.value) || 0, false),
+          isIcon: cardTypeInput.value === "icon",
+          club: club || undefined,
+          league: league || undefined,
+          artSrc: artDataUrl() || undefined,
+          stats: readStats()
+        });
+      }
+      form.addEventListener("input", renderLivePreview);
+      form.addEventListener("change", renderLivePreview);
+
 function drawCard(withStats) {
         const ctx = context;
         const name = nameInput.value.trim();
         const ovr = ovrInput.value;
-        const style = cardStyles[cardTypeInput.value] || cardStyles.gold;
+        const style = tierStyle();
         const position = positionInput.value;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1007,7 +978,7 @@ function drawCard(withStats) {
         updateFormState();
       }));
       cardTypeInput.addEventListener("change", () => {
-        if (!textColorOverride) textColorInput.value = (cardStyles[cardTypeInput.value] || cardStyles.gold).ink;
+        if (!textColorOverride) textColorInput.value = tierStyle().ink;
         drawCard();
         updateFormState();
       });
@@ -1017,7 +988,7 @@ function drawCard(withStats) {
       });
       document.getElementById("text-color-auto").addEventListener("click", () => {
         textColorOverride = null;
-        textColorInput.value = (cardStyles[cardTypeInput.value] || cardStyles.gold).ink;
+        textColorInput.value = tierStyle().ink;
         drawCard();
       });
       positionInput.addEventListener("change", () => {
@@ -1141,9 +1112,12 @@ function drawCard(withStats) {
           return;
         }
         exportContext.clearRect(0, 0, exportCanvas.width, exportCanvas.height);
-        drawCard(false);
-        exportContext.drawImage(canvas, 0, 0, exportCanvas.width, exportCanvas.height);
-        drawCard(true);
+        const artSource = document.createElement("canvas");
+        artSource.width = 600;
+        artSource.height = 732;
+        drawCover(artSource.getContext("2d"), playerImage, 0, 0, 600, 732, Number(zoomInput.value) / 100,
+          100 - Number(photoXInput.value), 70 - Number(photoYInput.value));
+        exportContext.drawImage(artSource, 0, 0, 600, 530, 0, 0, exportCanvas.width, exportCanvas.height);
         exportCanvas.toBlob(blob => {
           if (!blob) {
             setStatus("تعذر إنشاء ملف WebP. جرّب صورة تانية.", true);
@@ -1160,7 +1134,7 @@ function drawCard(withStats) {
             r: rating,
             price,
             suggestedPrice: null,
-            rarity: cardTypeInput.value,
+            rarity: cardTypeInput.value === "icon" ? "icon" : window.GG_CARD_ART.tierOf(rating, false),
             isIcon: cardTypeInput.value === "icon",
             eaId: null,
             art: `./assets/custom-cards/${filename}`,
