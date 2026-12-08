@@ -1344,6 +1344,30 @@
     "custom-robin-le-normand": {
       "n": "Robin Le Normand",
       "fp": "1373efab63b66160"
+    },
+    "custom-stanislav-lobotka": {
+      "n": "Stanislav Lobotka",
+      "fp": "b1d24514e4ae06eb"
+    },
+    "custom-ivan-provedel": {
+      "n": "Ivan Provedel",
+      "fp": "c392e2016a0e16e7"
+    },
+    "custom-manuel-akanji": {
+      "n": "Manuel Akanji",
+      "fp": "e54bbc66b91bd009"
+    },
+    "custom-john-stones": {
+      "n": "John Stones",
+      "fp": "34dd2db1e81af69c"
+    },
+    "custom-andre-franck-zambo-anguissa": {
+      "n": "Andr\u00e9-Franck Zambo Anguissa",
+      "fp": "ec41aa5844910798"
+    },
+    "custom-alex-meret": {
+      "n": "Alex Meret",
+      "fp": "44379d8670f64125"
     }
   }
 }

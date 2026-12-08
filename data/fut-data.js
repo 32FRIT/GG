@@ -1391,21 +1391,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Amir Rrahmani",
-      "p": "D",
-      "nat": "Kosovo",
-      "club": "SSC Napoli",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 244263,
-      "id": 244263,
-      "role": "CB"
-    },
-    {
       "n": "Angelo Stiller",
       "p": "M",
       "nat": "Germany",
@@ -1510,21 +1495,7 @@ var FUT_DATA = {
       "id": 247257,
       "role": "CB"
     },
-    {
-      "n": "Ivan Provedel",
-      "p": "G",
-      "nat": "Italy",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 224987,
-      "id": 224987,
-      "role": "GK"
-    },
+    ,
     {
       "n": "Ivan Toney",
       "p": "F",
@@ -1585,21 +1556,7 @@ var FUT_DATA = {
       "id": 213345,
       "role": "LM"
     },
-    {
-      "n": "Manuel Akanji",
-      "p": "D",
-      "nat": "Switzerland",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 229237,
-      "id": 229237,
-      "role": "CB"
-    },
+    ,
     {
       "n": "Mason Greenwood",
       "p": "M",
@@ -1735,21 +1692,7 @@ var FUT_DATA = {
       "id": 241721,
       "role": "ST"
     },
-    {
-      "n": "Stanislav Lobotka",
-      "p": "M",
-      "nat": "Slovakia",
-      "club": "SSC Napoli",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 216435,
-      "id": 216435,
-      "role": "CM"
-    },
+    ,
     {
       "n": "Willi Orbán",
       "p": "D",
@@ -1780,21 +1723,7 @@ var FUT_DATA = {
       "id": 234396,
       "role": "LB"
     },
-    {
-      "n": "André-Franck Zambo Anguissa",
-      "p": "M",
-      "nat": "Cameroon",
-      "club": "SSC Napoli",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 227236,
-      "id": 227236,
-      "role": "CM"
-    },
+    ,
     {
       "n": "Ángel Di María",
       "p": "F",
@@ -2095,21 +2024,7 @@ var FUT_DATA = {
       "id": 220697,
       "role": "CM"
     },
-    {
-      "n": "John Stones",
-      "p": "D",
-      "nat": "England",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 203574,
-      "id": 203574,
-      "role": "CB"
-    },
+    ,
     {
       "n": "José María Giménez",
       "p": "D",
@@ -2440,21 +2355,7 @@ var FUT_DATA = {
       "id": 243241,
       "role": "CB"
     },
-    {
-      "n": "Alex Meret",
-      "p": "G",
-      "nat": "Italy",
-      "club": "SSC Napoli",
-      "era": "2020s",
-      "r": 82,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 225116,
-      "id": 225116,
-      "role": "GK"
-    },
+    ,
     {
       "n": "Álex Remiro",
       "p": "G",
