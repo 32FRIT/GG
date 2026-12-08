@@ -7831,7 +7831,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Real Betis",
     "league": "",
-    "frame": {"zoom": 120, "x": 50, "y": 56.5}
+    "frame": {"zoom": 122, "x": 47.6, "y": 57.1}
   },
   {
     "n": "Diogo Costa",
