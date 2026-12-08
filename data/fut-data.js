@@ -2264,21 +2264,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Jonathan Burkardt",
-      "p": "F",
-      "nat": "Germany",
-      "club": "Frankfurt",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 244257,
-      "id": 244257,
-      "role": "ST"
-    },
-    {
       "n": "José María Giménez",
       "p": "D",
       "nat": "Uruguay",
@@ -2504,21 +2489,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Riccardo Orsolini",
-      "p": "M",
-      "nat": "Italy",
-      "club": "Bologna FC",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 233556,
-      "id": 233556,
-      "role": "RM"
-    },
-{
       "n": "Romelu Lukaku",
       "p": "F",
       "nat": "Belgium",
