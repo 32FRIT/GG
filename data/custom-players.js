@@ -7849,7 +7849,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-diogo-costa.webp",
     "isCustom": true,
     "club": "Porto",
-    "league": "",
+    "league": "Liga Portugal",
     "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
   {
