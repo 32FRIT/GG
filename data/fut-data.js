@@ -1826,21 +1826,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Trincão",
-      "p": "M",
-      "nat": "Portugal",
-      "club": "Al Ahli",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 244778,
-      "id": 244778,
-      "role": "CAM"
-    },
-    {
       "n": "Willi Orbán",
       "p": "D",
       "nat": "Hungary",
