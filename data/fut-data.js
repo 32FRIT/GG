@@ -798,21 +798,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Mile Svilar",
-      "p": "G",
-      "nat": "Serbia",
-      "club": "AS Roma",
-      "era": "2020s",
-      "r": 85,
-      "price": 14000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 230872,
-      "id": 230872,
-      "role": "GK"
-    },
-    {
       "n": "Paulo Dybala",
       "p": "M",
       "nat": "Argentina",
@@ -2242,21 +2227,6 @@ var FUT_DATA = {
       "eaId": 229188,
       "id": 229188,
       "role": "ST"
-    },
-    {
-      "n": "Vivian",
-      "p": "D",
-      "nat": "Spain",
-      "club": "Athletic Club",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 248550,
-      "id": 248550,
-      "role": "CB"
     },
     {
       "n": "Yannick Carrasco",
