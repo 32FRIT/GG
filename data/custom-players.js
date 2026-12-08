@@ -7775,64 +7775,6 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Romelu Lukaku",
-    "p": "F",
-    "role": "ST",
-    "nat": "Belgium",
-    "era": "C",
-    "r": 84,
-    "price": 700,
-    "suggestedPrice": null,
-    "rarity": "gold",
-    "isIcon": false,
-    "eaId": 192505,
-    "stats": {
-      "atk": 85,
-      "mid": 75,
-      "def": 41,
-      "gk": 12
-    },
-    "isCustom": true,
-    "club": "Fenerbahçe",
-    "alt": [],
-    "league": "",
-    "art": "./assets/custom-cards/custom-romelu-lukaku.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
-  },
-  {
-    "n": "Kalidou Koulibaly",
-    "p": "D",
-    "role": "CB",
-    "nat": "Senegal",
-    "era": "C",
-    "r": 82,
-    "price": 700,
-    "suggestedPrice": null,
-    "rarity": "gold",
-    "isIcon": false,
-    "eaId": 201024,
-    "stats": {
-      "atk": 42,
-      "mid": 57,
-      "def": 81,
-      "gk": 12
-    },
-    "isCustom": true,
-    "club": "Al Hilal",
-    "alt": [],
-    "league": "",
-    "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
-  },
-  {
     "n": "Gavi",
     "p": "M",
     "role": "CM",

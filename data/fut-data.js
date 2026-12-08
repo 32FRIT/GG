@@ -2398,7 +2398,22 @@ var FUT_DATA = {
       "id": 212194,
       "role": "CAM"
     },
-    {
+{
+      "n": "Kalidou Koulibaly",
+      "p": "D",
+      "nat": "Senegal",
+      "club": "Al Hilal",
+      "era": "2020s",
+      "r": 82,
+      "price": 700,
+      "suggestedPrice": null,
+      "rarity": "Rare",
+      "isIcon": false,
+      "eaId": 201024,
+      "id": 201024,
+      "role": "CB"
+    },
+  {
       "n": "Karim Adeyemi",
       "p": "M",
       "nat": "Germany",
@@ -2593,7 +2608,22 @@ var FUT_DATA = {
       "id": 233556,
       "role": "RM"
     },
-    {
+{
+      "n": "Romelu Lukaku",
+      "p": "F",
+      "nat": "Belgium",
+      "club": "Fenerbahçe",
+      "era": "2020s",
+      "r": 84,
+      "price": 700,
+      "suggestedPrice": null,
+      "rarity": "Rare",
+      "isIcon": false,
+      "eaId": 192505,
+      "id": 192505,
+      "role": "ST"
+    },
+  {
       "n": "Sadio Mané",
       "p": "M",
       "nat": "Senegal",
