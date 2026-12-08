@@ -36,8 +36,11 @@ if (conflict.length) {
 }
 
 /* 1) الصور */
+/* assets/player-photos هي أرشيف صور المصدر اللي الكروت اتقصت منها — مش بتتعرض في أي
+   شاشة، فمش لازم تتنزّل مع اللعبة (٥.٣ ميجا على كل لاعب). مستبعدة من المانيفست. */
 const imageFiles = [...walk(join(root, "assets"), p => IMG.test(p)),
-  ...["Background.jpg", "Icon.png"].map(f => join(root, f)).filter(existsSync)].sort();
+  ...["Background.jpg", "Icon.png"].map(f => join(root, f)).filter(existsSync)]
+  .filter(p => !rel(p).startsWith("assets/player-photos/")).sort();
 const files = {};
 const sizes = {};
 let bytes = 0;
