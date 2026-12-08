@@ -2741,21 +2741,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Galeno",
-      "p": "M",
-      "nat": "Brazil",
-      "club": "Al Ahli",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 239482,
-      "id": 239482,
-      "role": "LM"
-    },
-    {
       "n": "Gerard Moreno",
       "p": "F",
       "nat": "Spain",
@@ -3010,21 +2995,7 @@ var FUT_DATA = {
       "id": 260908,
       "role": "LB"
     },
-    {
-      "n": "Nacho Fernández",
-      "p": "D",
-      "nat": "Spain",
-      "club": "Al Qadsiah",
-      "era": "2020s",
-      "r": 82,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 200724,
-      "id": 200724,
-      "role": "CB"
-    },
+    ,
     {
       "n": "Nico González",
       "p": "M",

@@ -49,7 +49,6 @@ var HI_CARD_ART = {
   236632: "./assets/236632.png",
   236772: "./assets/236772.png",
   239301: "./assets/239301.png",
-  239482: "./assets/239482.png",
   240638: "./assets/240638.png",
   241084: "./assets/241084.png",
   241096: "./assets/241096.png",
