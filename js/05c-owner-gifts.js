@@ -56,7 +56,14 @@
     if (!token() || cache.loading) return Promise.resolve(cache.list);
     cache.loading = true;
     return rpc("gg_my_gifts").then(function (rows) {
-      cache.list = Array.isArray(rows) ? rows.filter(function (g) { return g && g.id; }) : [];
+      /* origin: 'owner' (هدية من المالك) أو 'earned' (كسب). الصفوف القديمة اللي
+         جاية قبل تشغيل سكريبت العمود مالهاش origin، فبنعتبرها 'owner' لأن
+         الكتاب الوحيد على الجدول هو لوحة المالك. */
+      cache.list = Array.isArray(rows) ? rows.filter(function (g) { return g && g.id; }).map(function (g) {
+        var origin = String(g.origin || "").toLowerCase();
+        g.origin = origin === "earned" ? "earned" : "owner";
+        return g;
+      }) : [];
       cache.error = "";
       cache.lastAt = Date.now();
       cache.loading = false;
@@ -75,6 +82,11 @@
 
   function count() { return cache.list.length; }
   function list() { return cache.list.slice(); }
+  /* تقسيم صندوق الهدايا: هدايا المالك مقابل الكسب (للواجهة) */
+  function ownerList() { return cache.list.filter(function (g) { return g.origin !== "earned"; }); }
+  function earnedList() { return cache.list.filter(function (g) { return g.origin === "earned"; }); }
+  function countOwner() { return ownerList().length; }
+  function countEarned() { return earnedList().length; }
 
   /* ---------- تجهيز اللاعب من كارته ---------- */
   function resolvePlayer(card) {
@@ -358,6 +370,10 @@
 
   window.GGOwnerGifts = {
     list: list,
+    ownerList: ownerList,
+    earnedList: earnedList,
+    countOwner: countOwner,
+    countEarned: countEarned,
     count: count,
     refresh: refresh,
     claim: claim,

@@ -190,10 +190,15 @@
         const tourneys = tourneyPending();
         const tourneyTiles = tourneys.map(d => `<button type="button" class="gg-gift-daily ready" data-gg-tourney="${d.event}"><b>${d.icon} ${d.name}${d.count > 1 ? ` ×${d.count}` : ""}</b></button>`).join("");
         /* هدايا الإدارة: بتيجي من لوحة التحكم وبتتحفظ على السيرفر، والاستلام بيضيفها للتقدم */
-        const ownGifts = window.GGOwnerGifts && typeof window.GGOwnerGifts.list === "function" ? window.GGOwnerGifts.list() : [];
+        const ownGiftsAll = window.GGOwnerGifts && typeof window.GGOwnerGifts.list === "function" ? window.GGOwnerGifts.list() : [];
+        /* تفريق المصدر: هدايا المالك (من لوحة التحكم) مقابل الكسب (اليومية/البطولات/البداية/أي هدية origin=earned).
+           أي هدية مالهاش origin بتتحسب مالك، لأن الكتاب الوحيد على الجدول هو لوحة المالك. */
+        const originOf = g => (String(g && g.origin || "").toLowerCase() === "earned" ? "earned" : "owner");
+        const ownGifts = ownGiftsAll.filter(g => originOf(g) === "owner");
+        const earnedGifts = ownGiftsAll.filter(g => originOf(g) === "earned");
         if (window.GGOwnerGifts && typeof window.GGOwnerGifts.refresh === "function") {
           window.GGOwnerGifts.refresh().then(() => {
-            if (window.GGOwnerGifts.count() !== ownGifts.length && document.getElementById("gg-hub-overlay")) openGifts();
+            if (window.GGOwnerGifts.count() !== ownGiftsAll.length && document.getElementById("gg-hub-overlay")) openGifts();
           }).catch(() => { });
         }
         const ownGiftSummary = g => {
@@ -203,10 +208,16 @@
           cards.forEach(card => { if (card && card.n) bits.push("+" + card.n); });
           return bits.length ? bits.join(" · ") : "هدية";
         };
-        const ownTiles = ownGifts.map(g => `<button type="button" class="gg-gift-daily ready" data-own-gift="${esc(String(g.id))}"><b>🎁 ${esc(g.title || "هدية من الإدارة")}</b><small>${esc(ownGiftSummary(g))}${g.message ? " · " + esc(String(g.message)).slice(0, 80) : ""}</small></button>`).join("");
+        const giftTile = g => `<button type="button" class="gg-gift-daily ready" data-own-gift="${esc(String(g.id))}"><b>🎁 ${esc(g.title || "هدية من الإدارة")}</b><small>${esc(ownGiftSummary(g))}${g.message ? " · " + esc(String(g.message)).slice(0, 80) : ""}</small></button>`;
+        const ownTiles = ownGifts.map(giftTile).join("");
+        const earnedGiftTiles = earnedGifts.map(giftTile).join("");
+        /* «الكسب» = اليومية + البطولات + حزم البداية + أي هدية مصدرها كسب */
+        const earnedTotal = (dailyReady ? 1 : 0) + pending.length + tourneys.reduce((sum, d) => sum + d.count, 0) + earnedGifts.length;
         const el = hubOverlay(`
           <div class="gg-hub-head"><span class="gg-hub-title">🎁 الهدايا</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
-          ${ownGifts.length ? `<div class="sec-title" style="margin-top:12px">هدايا من الإدارة · ${ownGifts.length}</div><div class="gg-gift-grid">${ownTiles}</div>` : ""}
+          ${ownGifts.length ? `<div class="sec-title" style="margin-top:12px">هدايا المالك · ${ownGifts.length}</div><div class="gg-gift-grid">${ownTiles}</div>` : ""}
+          ${earnedTotal ? `<div class="sec-title" style="margin-top:12px">الكسب · ${earnedTotal}</div>` : ""}
+          ${earnedGifts.length ? `<div class="gg-gift-grid">${earnedGiftTiles}</div>` : ""}
           ${dailyReady ? `<div class="sec-title">الهدية اليومية</div>
           <button type="button" class="gg-gift-daily ready" id="gg-gift-daily"><b>🎁 هدية اليوم</b><small>يوم ${daily.nextStreak} · +${formatCoins(daily.reward)} 🪙</small></button>` : ""}
           ${tourneys.length ? `<div class="sec-title" style="margin-top:12px">حزم البطولات · ${packOpeningLabel(tourneys.reduce((sum, d) => sum + d.count, 0))}</div>
@@ -214,7 +225,7 @@
           ${pending.length ? `<div class="sec-title" style="margin-top:12px">هدايا البداية · ${pending.length} حزم مجانية</div>
           <div class="gg-gift-grid">${giftTiles}</div>` : ""}
           ${dailyReady || pending.length || tourneys.length ? `<button type="button" class="btn w mt" id="gg-gift-claim-all">استلام الكل</button>` : ""}
-          ${!dailyReady && !pending.length && !tourneys.length && !ownGifts.length ? `<div class="gg-hub-empty">مفيش هدايا مستنيةك دلوقتي · تعالى بكرة 🎁</div>` : ""}
+          ${!dailyReady && !pending.length && !tourneys.length && !ownGiftsAll.length ? `<div class="gg-hub-empty">مفيش هدايا مستنيةك دلوقتي · تعالى بكرة 🎁</div>` : ""}
         `);
         el.querySelector("#gg-hub-close").onclick = () => el.remove();
         const dailyBtn = el.querySelector("#gg-gift-daily");
