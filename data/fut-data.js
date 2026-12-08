@@ -1959,21 +1959,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Romelu Lukaku",
-      "p": "F",
-      "nat": "Belgium",
-      "club": "Fenerbahçe",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 192505,
-      "id": 192505,
-      "role": "ST"
-    },
-    {
       "n": "Sadio Mané",
       "p": "M",
       "nat": "Senegal",
