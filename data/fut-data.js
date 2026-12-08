@@ -4555,4 +4555,5 @@ var FUT_DATA = {
       "price": 313000,
       "suggestedPrice": null
     }
-];
+  ]
+};
