@@ -3603,5 +3603,222 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Real Madrid",
     "league": "LaLiga"
-  }
+  },
+  {
+    "n": "Antoine Semenyo",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 80,
+    "price": 16000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-antoine-semenyo-d1viej.webp",
+    "stats": {
+      "atk": 77,
+      "mid": 73,
+      "def": 43,
+      "gk": 13
+    },
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League",
+    "_slug": "antoine-semenyo",
+    "_futClub": "Manchester City",
+    "_photo": "/art/antoine-semenyo.png",
+    "_num": 152
+  },
+  {
+    "n": "Ricardo Horta",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 81,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ricardo-horta-12ac94l.webp",
+    "stats": {
+      "atk": 78,
+      "mid": 82,
+      "def": 48,
+      "gk": 11
+    },
+    "isCustom": true,
+    "club": "Braga",
+    "league": "Primeira Liga",
+    "_slug": "ricardo-horta",
+    "_futClub": "SC Braga",
+    "_photo": "/art/ricardo-horta.png",
+    "_num": 151
+  },
+  {
+    "n": "Ricardo Horta",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 81,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-ricardo-horta-12ac94l.webp",
+    "stats": {
+      "atk": 78,
+      "mid": 82,
+      "def": 48,
+      "gk": 11
+    },
+    "isCustom": true,
+    "club": "Braga",
+    "league": "Primeira Liga",
+    "_slug": "ricardo-horta",
+    "_futClub": "SC Braga",
+    "_photo": "/art/ricardo-horta.png",
+    "_num": 151
+  },
+  {
+    "n": "Rayan Cherki",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 40000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rayan-cherki-vfnmlw.webp",
+    "stats": {
+      "atk": 79,
+      "mid": 73,
+      "def": 39,
+      "gk": 10
+    },
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League",
+    "_slug": "rayan-cherki",
+    "_futClub": "Manchester City",
+    "_photo": "/art/rayan-cherki.png",
+    "_num": 149
+  },
+  {
+    "n": "Rayan Aït-Nouri",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-rayan-a-t-nouri-znqzea.webp",
+    "stats": {
+      "atk": 64,
+      "mid": 71,
+      "def": 77,
+      "gk": 11
+    },
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League",
+    "_slug": "rayan-ait-nouri",
+    "_futClub": "Manchester City",
+    "_photo": "/art/rayan-ait-nouri.png",
+    "_num": 148
+  },
+  {
+    "n": "Milan Škriniar",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Slovakia",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-milan-kriniar-1y9ttzp.webp",
+    "stats": {
+      "atk": 46,
+      "mid": 58,
+      "def": 82,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Trendyol Süper Lig",
+    "_slug": "milan-skriniar",
+    "_futClub": "Fenerbahçe",
+    "_photo": "/art/milan-skriniar.png",
+    "_num": 147
+  },
+  {
+    "n": "Lucas Hernández",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 800,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": null,
+    "art": "./assets/custom-cards/custom-lucas-hern-ndez-1c8a0zw.webp",
+    "stats": {
+      "atk": 43,
+      "mid": 56,
+      "def": 84,
+      "gk": 13
+    },
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1",
+    "_slug": "lucas-hernandez",
+    "_futClub": "PSG",
+    "_photo": "/art/lucas-hernandez.png",
+    "_num": 146
+  },
 ];

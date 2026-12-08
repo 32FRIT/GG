@@ -649,21 +649,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Rayan Cherki",
-      "p": "F",
-      "nat": "France",
-      "club": "Manchester City",
-      "era": "2020s",
-      "r": 81,
-      "price": 40000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 251570,
-      "id": 251570,
-      "role": "RW"
-    },
-    {
       "n": "Scott McTominay",
       "p": "M",
       "nat": "Scotland",
@@ -707,21 +692,6 @@ var FUT_DATA = {
       "eaId": 210008,
       "id": 210008,
       "role": "CAM"
-    },
-    {
-      "n": "Antoine Semenyo",
-      "p": "M",
-      "nat": "Ghana",
-      "club": "Manchester City",
-      "era": "2020s",
-      "r": 80,
-      "price": 16000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 241236,
-      "id": 241236,
-      "role": "RM"
     },
     {
       "n": "Deniz Undav",
@@ -1431,21 +1401,6 @@ var FUT_DATA = {
       "eaId": 256197,
       "id": 256197,
       "role": "CB"
-    },
-    {
-      "n": "Reece James",
-      "p": "D",
-      "nat": "England",
-      "club": "Chelsea",
-      "era": "2020s",
-      "r": 81,
-      "price": 1000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 238074,
-      "id": 238074,
-      "role": "RB"
     },
     {
       "n": "Rodrygo",
@@ -2804,21 +2759,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Ricardo Horta",
-      "p": "M",
-      "nat": "Portugal",
-      "club": "SC Braga",
-      "era": "2020s",
-      "r": 81,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 213516,
-      "id": 213516,
-      "role": "CAM"
-    },
-    {
       "n": "Riccardo Orsolini",
       "p": "M",
       "nat": "Italy",
@@ -3434,21 +3374,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Lucas Hernández",
-      "p": "D",
-      "nat": "France",
-      "club": "PSG",
-      "era": "2020s",
-      "r": 81,
-      "price": 800,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 220814,
-      "id": 220814,
-      "role": "CB"
-    },
-    {
       "n": "Lucas Torreira",
       "p": "M",
       "nat": "Uruguay",
@@ -3554,21 +3479,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Milan Škriniar",
-      "p": "D",
-      "nat": "Slovakia",
-      "club": "Fenerbahçe",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 232363,
-      "id": 232363,
-      "role": "CB"
-    },
-    {
       "n": "Milos Kerkez",
       "p": "D",
       "nat": "Hungary",
@@ -3612,21 +3522,6 @@ var FUT_DATA = {
       "eaId": 50586717,
       "id": 255069,
       "role": "CDM"
-    },
-    {
-      "n": "Rayan Aït-Nouri",
-      "p": "D",
-      "nat": "Algeria",
-      "club": "Manchester City",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 242641,
-      "id": 242641,
-      "role": "LB"
     },
     {
       "n": "Remo Freuler",
