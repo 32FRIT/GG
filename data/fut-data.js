@@ -513,21 +513,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Federico Dimarco",
-      "p": "D",
-      "nat": "Italy",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 86,
-      "price": 35000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 226268,
-      "id": 226268,
-      "role": "LB"
-    },
-    {
       "n": "Joan García",
       "p": "G",
       "nat": "Spain",
@@ -678,21 +663,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Hakan Çalhanoğlu",
-      "p": "M",
-      "nat": "Türkiye",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 85,
-      "price": 15000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 208128,
-      "id": 208128,
-      "role": "CDM"
-    },
-    {
       "n": "Jordan Pickford",
       "p": "G",
       "nat": "England",
@@ -766,36 +736,6 @@ var FUT_DATA = {
       "eaId": 241159,
       "id": 241159,
       "role": "CB"
-    },
-    {
-      "n": "Marcos Llorente",
-      "p": "D",
-      "nat": "Spain",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 85,
-      "price": 18000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 226161,
-      "id": 226161,
-      "role": "RB"
-    },
-    {
-      "n": "Marcus Thuram",
-      "p": "F",
-      "nat": "France",
-      "club": "Lombardia FC",
-      "era": "2020s",
-      "r": 85,
-      "price": 23000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 228093,
-      "id": 228093,
-      "role": "ST"
     },
     {
       "n": "Paulo Dybala",
@@ -1809,21 +1749,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Giovanni Di Lorenzo",
-      "p": "D",
-      "nat": "Italy",
-      "club": "SSC Napoli",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 217870,
-      "id": 217870,
-      "role": "RB"
-    },
-    {
       "n": "Giuliano",
       "p": "M",
       "nat": "Argentina",
@@ -1927,21 +1852,6 @@ var FUT_DATA = {
       "eaId": 212194,
       "id": 212194,
       "role": "CAM"
-    },
-    {
-      "n": "Kalidou Koulibaly",
-      "p": "D",
-      "nat": "Senegal",
-      "club": "Al Hilal",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 201024,
-      "id": 201024,
-      "role": "CB"
     },
     {
       "n": "Karim Adeyemi",
@@ -2437,21 +2347,6 @@ var FUT_DATA = {
       "eaId": 228383,
       "id": 228383,
       "role": "GK"
-    },
-    {
-      "n": "Khéphren Thuram",
-      "p": "M",
-      "nat": "France",
-      "club": "Juventus FC",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 247246,
-      "id": 247246,
-      "role": "CM"
     },
     {
       "n": "Leandro Paredes",
