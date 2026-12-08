@@ -7833,35 +7833,6 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "De Gea",
-    "p": "G",
-    "role": "GK",
-    "nat": "Spain",
-    "era": "C",
-    "r": 85,
-    "price": 700,
-    "suggestedPrice": null,
-    "rarity": "gold",
-    "isIcon": false,
-    "eaId": 193080,
-    "stats": {
-      "atk": 13,
-      "mid": 34,
-      "def": 51,
-      "gk": 84
-    },
-    "isCustom": true,
-    "club": "Fiorentina",
-    "alt": [],
-    "league": "",
-    "art": "./assets/custom-cards/custom-de-gea.webp",
-    "frame": {
-      "zoom": 100,
-      "x": 50,
-      "y": 35
-    }
-  },
-  {
     "n": "Gavi",
     "p": "M",
     "role": "CM",
