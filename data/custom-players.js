@@ -3586,7 +3586,7 @@ window.GG_CUSTOM_PLAYERS = [
       "LB",
       "LM"
     ],
-    "nat": "England",
+    "nat": "Austria",
     "era": "C",
     "r": 82,
     "price": 750000,
@@ -3602,8 +3602,9 @@ window.GG_CUSTOM_PLAYERS = [
       "gk": 14
     },
     "isCustom": true,
-    "club": "Real Madrid",
-    "league": "LaLiga"
+    "club": "Udinese",
+    "league": "Serie A",
+    "frame": {"zoom": 53, "x": 50, "y": 55}
   },
   {
     "n": "Antoine Semenyo",
@@ -7947,12 +7948,12 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Orkun Kökçü", "p": "M", "role": "CM", "alt": [], "nat": "Türkiye", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 243245, "art": "./assets/custom-cards/custom-orkun-kokcu.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Dušan Vlahović", "p": "F", "role": "ST", "alt": [], "nat": "Serbia", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 246430, "art": "./assets/custom-cards/custom-dusan-vlahovic.webp", "noTop": true, "stats": {"atk": 82, "mid": 72, "def": 38, "gk": 12}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Alexander Nübel", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 80, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 223885, "art": "./assets/custom-cards/custom-alexander-nubel.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 79}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Wladimiro Falcone", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 84, "price": 1100, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210676, "art": "./assets/custom-cards/custom-wladimiro-falcone.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "US Lecce", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Wladimiro Falcone", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 84, "price": 1100, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210676, "art": "./assets/custom-cards/custom-wladimiro-falcone.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Lecce", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Domenico Berardi", "p": "F", "role": "RW", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210935, "art": "./assets/custom-cards/custom-domenico-berardi.webp", "noTop": true, "stats": {"atk": 85, "mid": 77, "def": 40, "gk": 12}, "isCustom": true, "club": "Sassuolo", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "David Neres", "p": "F", "role": "LW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236632, "art": "./assets/custom-cards/custom-david-neres.webp", "noTop": true, "stats": {"atk": 79, "mid": 75, "def": 44, "gk": 12}, "isCustom": true, "club": "SSC Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "David Neres", "p": "F", "role": "LW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236632, "art": "./assets/custom-cards/custom-david-neres.webp", "noTop": true, "stats": {"atk": 79, "mid": 75, "def": 44, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Florian Thauvin", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 204970, "art": "./assets/custom-cards/custom-florian-thauvin.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "RC Lens", "league": "Ligue 1", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Éderson", "p": "M", "role": "CM", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 266866, "art": "./assets/custom-cards/custom-ederson.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Bergamo Calcio", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Morgan Gibbs-White", "p": "M", "role": "CAM", "alt": [], "nat": "England", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236015, "art": "./assets/custom-cards/custom-morgan-gibbs-white.webp", "noTop": true, "stats": {"atk": 79, "mid": 86, "def": 49, "gk": 12}, "isCustom": true, "club": "Nottingham Forest", "league": "", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Éderson", "p": "M", "role": "CM", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 266866, "art": "./assets/custom-cards/custom-ederson.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Atalanta", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Morgan Gibbs-White", "p": "M", "role": "CAM", "alt": [], "nat": "England", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236015, "art": "./assets/custom-cards/custom-morgan-gibbs-white.webp", "noTop": true, "stats": {"atk": 79, "mid": 86, "def": 49, "gk": 12}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Kalidou Koulibaly", "p": "D", "role": "CB", "alt": [], "nat": "Senegal", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 201024, "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Hilal", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Hakan Çalhanoğlu", "p": "M", "role": "CDM", "alt": [], "nat": "Türkiye", "era": "C", "r": 85, "price": 15000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 208128, "art": "./assets/custom-cards/custom-hakan-calhanoglu.webp", "noTop": true, "stats": {"atk": 64, "mid": 87, "def": 79, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Federico Dimarco", "p": "D", "role": "LB", "alt": [], "nat": "Italy", "era": "C", "r": 86, "price": 35000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 226268, "art": "./assets/custom-cards/custom-federico-dimarco.webp", "noTop": true, "stats": {"atk": 74, "mid": 79, "def": 82, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
