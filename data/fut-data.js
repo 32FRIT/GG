@@ -497,7 +497,6 @@ var FUT_DATA = {
       "id": 236772,
       "role": "CAM"
     },
-
     {
       "n": "Fabián Ruiz",
       "p": "M",
@@ -1038,7 +1037,6 @@ var FUT_DATA = {
       "id": 243014,
       "role": "RW"
     },
-
     {
       "n": "Dani Olmo",
       "p": "M",
@@ -1465,7 +1463,6 @@ var FUT_DATA = {
       "id": 247257,
       "role": "CB"
     },
-    ,
     {
       "n": "Ivan Toney",
       "p": "F",
@@ -1526,7 +1523,6 @@ var FUT_DATA = {
       "id": 213345,
       "role": "LM"
     },
-    ,
     {
       "n": "Mason Greenwood",
       "p": "M",
@@ -1662,7 +1658,6 @@ var FUT_DATA = {
       "id": 241721,
       "role": "ST"
     },
-    ,
     {
       "n": "Willi Orbán",
       "p": "D",
@@ -1693,7 +1688,6 @@ var FUT_DATA = {
       "id": 234396,
       "role": "LB"
     },
-    ,
     {
       "n": "Ángel Di María",
       "p": "F",
@@ -1994,7 +1988,6 @@ var FUT_DATA = {
       "id": 220697,
       "role": "CM"
     },
-    ,
     {
       "n": "José María Giménez",
       "p": "D",
@@ -2025,7 +2018,7 @@ var FUT_DATA = {
       "id": 212194,
       "role": "CAM"
     },
-{
+    {
       "n": "Kalidou Koulibaly",
       "p": "D",
       "nat": "Senegal",
@@ -2040,7 +2033,7 @@ var FUT_DATA = {
       "id": 201024,
       "role": "CB"
     },
-  {
+    {
       "n": "Karim Adeyemi",
       "p": "M",
       "nat": "Germany",
@@ -2190,7 +2183,7 @@ var FUT_DATA = {
       "id": 192505,
       "role": "ST"
     },
-  {
+    {
       "n": "Sadio Mané",
       "p": "M",
       "nat": "Senegal",
@@ -2325,7 +2318,6 @@ var FUT_DATA = {
       "id": 243241,
       "role": "CB"
     },
-    ,
     {
       "n": "Álex Remiro",
       "p": "G",
@@ -2746,7 +2738,6 @@ var FUT_DATA = {
       "id": 260908,
       "role": "LB"
     },
-    ,
     {
       "n": "Nico González",
       "p": "M",
@@ -2821,8 +2812,7 @@ var FUT_DATA = {
       "eaId": 223885,
       "id": 223885,
       "role": "GK"
-    },
-
+    }
   ],
   "coaches": [
     {
