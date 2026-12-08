@@ -4584,6 +4584,20 @@ var FUT_DATA = {
       "club": "RB Leipzig",
       "price": 313000,
       "suggestedPrice": null
+    },
+  {
+      "n": "De Gea",
+      "p": "G",
+      "nat": "Spain",
+      "club": "ACF Fiorentina",
+      "era": "2020s",
+      "r": 85,
+      "price": 700,
+      "suggestedPrice": null,
+      "rarity": "Rare",
+      "isIcon": false,
+      "eaId": 193080,
+      "id": 193080,
+      "role": "GK"
     }
-  ]
-};
+];
