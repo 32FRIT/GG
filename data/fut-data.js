@@ -1661,21 +1661,6 @@ var FUT_DATA = {
       "role": "LM"
     },
     {
-      "n": "Konstantinos Fortounis",
-      "p": "M",
-      "nat": "Greece",
-      "club": "Olympiacos FC",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 203980,
-      "id": 203980,
-      "role": "CDM"
-    },
-    {
       "n": "Manuel Akanji",
       "p": "D",
       "nat": "Switzerland",
@@ -2082,21 +2067,6 @@ var FUT_DATA = {
       "eaId": 200888,
       "id": 200888,
       "role": "CB"
-    },
-    {
-      "n": "Dean Henderson",
-      "p": "G",
-      "nat": "England",
-      "club": "Crystal Palace",
-      "era": "2020s",
-      "r": 81,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 233306,
-      "id": 233306,
-      "role": "GK"
     },
     {
       "n": "Domenico Berardi",
@@ -3014,21 +2984,6 @@ var FUT_DATA = {
       "role": "RW"
     },
     {
-      "n": "Jean-Philippe Mateta",
-      "p": "F",
-      "nat": "France",
-      "club": "Crystal Palace",
-      "era": "2020s",
-      "r": 82,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 236461,
-      "id": 236461,
-      "role": "ST"
-    },
-    {
       "n": "Kai Havertz",
       "p": "F",
       "nat": "Germany",
@@ -3266,21 +3221,6 @@ var FUT_DATA = {
       "isIcon": false,
       "eaId": 50586717,
       "id": 255069,
-      "role": "CDM"
-    },
-    {
-      "n": "Remo Freuler",
-      "p": "M",
-      "nat": "Switzerland",
-      "club": "Olympiacos FC",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 202024,
-      "id": 202024,
       "role": "CDM"
     },
     {

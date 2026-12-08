@@ -7889,5 +7889,9 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "AC Milan",
     "league": "",
     "frame": {"zoom": 120, "x": 50, "y": 56.5}
-  }
+  },
+  {"n": "Dean Henderson", "p": "G", "role": "GK", "alt": [], "nat": "England", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 233306, "art": "./assets/custom-cards/custom-dean-henderson.webp", "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Jean-Philippe Mateta", "p": "F", "role": "ST", "alt": [], "nat": "France", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236461, "art": "./assets/custom-cards/custom-jean-philippe-mateta.webp", "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 12.1}},
+  {"n": "Konstantinos Fortounis", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 203980, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "stats": {"atk": 62, "mid": 85, "def": 77, "gk": 12}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 5.2}},
+  {"n": "Remo Freuler", "p": "M", "role": "CDM", "alt": [], "nat": "Switzerland", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 202024, "art": "./assets/custom-cards/custom-remo-freuler.webp", "stats": {"atk": 60, "mid": 83, "def": 75, "gk": 12}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 6.3}}
 ];
