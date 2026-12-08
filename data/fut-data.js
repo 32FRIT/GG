@@ -2984,21 +2984,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Kaoru Mitoma",
-      "p": "M",
-      "nat": "Japan",
-      "club": "Brighton",
-      "era": "2020s",
-      "r": 82,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 255565,
-      "id": 255565,
-      "role": "LM"
-    },
-    {
       "n": "Khéphren Thuram",
       "p": "M",
       "nat": "France",
@@ -3222,21 +3207,6 @@ var FUT_DATA = {
       "eaId": 210385,
       "id": 210385,
       "role": "GK"
-    },
-    {
-      "n": "Son Heung Min",
-      "p": "F",
-      "nat": "Korea Republic",
-      "club": "LAFC",
-      "era": "2020s",
-      "r": 85,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 200104,
-      "id": 200104,
-      "role": "LW"
     },
     {
       "n": "Sven Botman",
