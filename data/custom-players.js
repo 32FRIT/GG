@@ -7269,7 +7269,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 78,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "eaId": 207439,
     "stats": {
@@ -7281,6 +7281,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-leandro-paredes-8br5yu.webp",
     "isCustom": true,
     "club": "Boca Juniors",
+    "frame": { "zoom": 72, "x": 36, "y": 70 },
     "league": "Liga Profesional de Fútbol"
   },
   {
