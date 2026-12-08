@@ -1235,21 +1235,6 @@ var FUT_DATA = {
       "role": "GK"
     },
     {
-      "n": "Oyarzabal",
-      "p": "F",
-      "nat": "Spain",
-      "club": "Real Sociedad",
-      "era": "2020s",
-      "r": 82,
-      "price": 950,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 230142,
-      "id": 230142,
-      "role": "ST"
-    },
-    {
       "n": "Phil Foden",
       "p": "F",
       "nat": "England",
@@ -1826,24 +1811,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Rodrigo De Paul",
-      "p": "M",
-      "nat": "Argentina",
-      "club": "Inter Miami CF",
-      "era": "2020s",
-      "r": 84,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 212616,
-      "id": 212616,
-      "role": "CM",
-      "alt": [
-        "RM"
-      ]
-    },
-    {
       "n": "Stanislav Lobotka",
       "p": "M",
       "nat": "Slovakia",
@@ -2352,36 +2319,6 @@ var FUT_DATA = {
       "eaId": 239301,
       "id": 239301,
       "role": "CB"
-    },
-    {
-      "n": "Marc-André ter Stegen",
-      "p": "G",
-      "nat": "Germany",
-      "club": "Ajax",
-      "era": "2020s",
-      "r": 86,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 192448,
-      "id": 192448,
-      "role": "GK"
-    },
-    {
-      "n": "Mattia Zaccagni",
-      "p": "M",
-      "nat": "Italy",
-      "club": "SS Lazio",
-      "era": "2020s",
-      "r": 84,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 220502,
-      "id": 220502,
-      "role": "LM"
     },
     {
       "n": "Mohamed Simakan",
