@@ -1539,21 +1539,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Morgan Gibbs-White",
-      "p": "M",
-      "nat": "England",
-      "club": "Nott'm Forest",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 236015,
-      "id": 236015,
-      "role": "CAM"
-    },
-    {
       "n": "N'Golo Kanté",
       "p": "M",
       "nat": "France",
@@ -1792,21 +1777,6 @@ var FUT_DATA = {
       "eaId": 210257,
       "id": 210257,
       "role": "GK"
-    },
-    {
-      "n": "Éderson",
-      "p": "M",
-      "nat": "Brazil",
-      "club": "Bergamo Calcio",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 266866,
-      "id": 266866,
-      "role": "CM"
     },
     {
       "n": "Edmond Tapsoba",
