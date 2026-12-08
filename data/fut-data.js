@@ -1646,21 +1646,6 @@ var FUT_DATA = {
       "role": "RM"
     },
     {
-      "n": "Matthias Ginter",
-      "p": "D",
-      "nat": "Germany",
-      "club": "SC Freiburg",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 207862,
-      "id": 207862,
-      "role": "CB"
-    },
-    {
       "n": "Maximilian Mittelstädt",
       "p": "D",
       "nat": "Germany",
