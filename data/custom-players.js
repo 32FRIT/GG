@@ -7518,5 +7518,347 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Tottenham Hotspur",
     "league": "Premier League"
+  },
+  {
+    "n": "Éder Militão",
+    "p": "D",
+    "role": "CB",
+    "nat": "Brazil",
+    "era": "C",
+    "r": 84,
+    "price": 950,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 240130,
+    "stats": {
+      "atk": 44,
+      "mid": 59,
+      "def": 83,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Real Madrid",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-eder-militao.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Arda Güler",
+    "p": "M",
+    "role": "RM",
+    "nat": "Türkiye",
+    "era": "C",
+    "r": 84,
+    "price": 90000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 264309,
+    "stats": {
+      "atk": 84,
+      "mid": 80,
+      "def": 47,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Real Madrid",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-arda-guler.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Eduardo Camavinga",
+    "p": "M",
+    "role": "CM",
+    "nat": "France",
+    "era": "C",
+    "r": 83,
+    "price": 750,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 248243,
+    "stats": {
+      "atk": 76,
+      "mid": 87,
+      "def": 62,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Real Madrid",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-eduardo-camavinga.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Trent Alexander-Arnold",
+    "p": "D",
+    "role": "RB",
+    "nat": "England",
+    "era": "C",
+    "r": 86,
+    "price": 6500,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 231281,
+    "stats": {
+      "atk": 71,
+      "mid": 80,
+      "def": 82,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Real Madrid",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-trent-alexander-arnold.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Denzel Dumfries",
+    "p": "D",
+    "role": "RB",
+    "nat": "Netherlands",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 233096,
+    "stats": {
+      "atk": 68,
+      "mid": 75,
+      "def": 81,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Real Madrid",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-denzel-dumfries.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Hugo Ekitiké",
+    "p": "F",
+    "role": "ST",
+    "nat": "France",
+    "era": "C",
+    "r": 83,
+    "price": 17000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 257289,
+    "stats": {
+      "atk": 84,
+      "mid": 74,
+      "def": 40,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Liverpool",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-hugo-ekitike.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Jeremie Frimpong",
+    "p": "D",
+    "role": "RB",
+    "nat": "Netherlands",
+    "era": "C",
+    "r": 83,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 253149,
+    "stats": {
+      "atk": 67,
+      "mid": 74,
+      "def": 80,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Liverpool",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-jeremie-frimpong.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Giorgi Mamardashvili",
+    "p": "G",
+    "role": "GK",
+    "nat": "Georgia",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 262621,
+    "stats": {
+      "atk": 13,
+      "mid": 34,
+      "def": 51,
+      "gk": 83
+    },
+    "isCustom": true,
+    "club": "Liverpool",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-giorgi-mamardashvili.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Frenkie de Jong",
+    "p": "M",
+    "role": "CM",
+    "alt": [],
+    "nat": "Netherlands",
+    "era": "C",
+    "r": 87,
+    "price": 420000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 228702,
+    "art": "./assets/custom-cards/custom-frenkie-de-jong.webp",
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Romelu Lukaku",
+    "p": "F",
+    "role": "ST",
+    "nat": "Belgium",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 192505,
+    "stats": {
+      "atk": 85,
+      "mid": 75,
+      "def": 41,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-romelu-lukaku.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Kalidou Koulibaly",
+    "p": "D",
+    "role": "CB",
+    "nat": "Senegal",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 201024,
+    "stats": {
+      "atk": 42,
+      "mid": 57,
+      "def": 81,
+      "gk": 12
+    },
+    "isCustom": true,
+    "club": "Al Hilal",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "De Gea",
+    "p": "G",
+    "role": "GK",
+    "nat": "Spain",
+    "era": "C",
+    "r": 85,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 193080,
+    "stats": {
+      "atk": 13,
+      "mid": 34,
+      "def": 51,
+      "gk": 84
+    },
+    "isCustom": true,
+    "club": "Fiorentina",
+    "alt": [],
+    "league": "",
+    "art": "./assets/custom-cards/custom-de-gea.webp",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
   }
 ];

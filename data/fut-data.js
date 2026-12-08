@@ -559,21 +559,6 @@ var FUT_DATA = {
       "role": "LB"
     },
     {
-      "n": "Frenkie de Jong",
-      "p": "M",
-      "nat": "Netherlands",
-      "club": "FC Barcelona",
-      "era": "2020s",
-      "r": 87,
-      "price": 420000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 228702,
-      "id": 228702,
-      "role": "CM"
-    },
-    {
       "n": "Joan García",
       "p": "G",
       "nat": "Spain",
@@ -782,21 +767,6 @@ var FUT_DATA = {
       "eaId": 208128,
       "id": 208128,
       "role": "CDM"
-    },
-    {
-      "n": "Hugo Ekitiké",
-      "p": "F",
-      "nat": "France",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 83,
-      "price": 17000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 257289,
-      "id": 257289,
-      "role": "ST"
     },
     {
       "n": "Jordan Pickford",
@@ -1190,21 +1160,6 @@ var FUT_DATA = {
       "role": "CAM"
     },
     {
-      "n": "Éder Militão",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 84,
-      "price": 950,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 240130,
-      "id": 240130,
-      "role": "CB"
-    },
-    {
       "n": "Ezri Konsa",
       "p": "D",
       "nat": "England",
@@ -1451,21 +1406,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Trent Alexander-Arnold",
-      "p": "D",
-      "nat": "England",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 86,
-      "price": 6500,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 231281,
-      "id": 231281,
-      "role": "RB"
-    },
-    {
       "n": "Waldemar Anton",
       "p": "D",
       "nat": "Germany",
@@ -1616,21 +1556,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Arda Güler",
-      "p": "M",
-      "nat": "Türkiye",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 84,
-      "price": 90000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 264309,
-      "id": 264309,
-      "role": "RM"
-    },
-    {
       "n": "Christian Pulisic",
       "p": "F",
       "nat": "United States",
@@ -1676,36 +1601,6 @@ var FUT_DATA = {
       "role": "LB"
     },
     {
-      "n": "De Gea",
-      "p": "G",
-      "nat": "Spain",
-      "club": "ACF Fiorentina",
-      "era": "2020s",
-      "r": 85,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 193080,
-      "id": 193080,
-      "role": "GK"
-    },
-    {
-      "n": "Denzel Dumfries",
-      "p": "D",
-      "nat": "Netherlands",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 84,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 233096,
-      "id": 233096,
-      "role": "RB"
-    },
-    {
       "n": "Evan Ndicka",
       "p": "D",
       "nat": "Ivory Coast",
@@ -1734,21 +1629,6 @@ var FUT_DATA = {
       "eaId": 264240,
       "id": 264240,
       "role": "CM"
-    },
-    {
-      "n": "Giorgi Mamardashvili",
-      "p": "G",
-      "nat": "Georgia",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 84,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 262621,
-      "id": 262621,
-      "role": "GK"
     },
     {
       "n": "Ibañez",
@@ -2549,21 +2429,6 @@ var FUT_DATA = {
       "role": "CAM"
     },
     {
-      "n": "Kalidou Koulibaly",
-      "p": "D",
-      "nat": "Senegal",
-      "club": "Al Hilal",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 201024,
-      "id": 201024,
-      "role": "CB"
-    },
-    {
       "n": "Karim Adeyemi",
       "p": "M",
       "nat": "Germany",
@@ -2772,21 +2637,6 @@ var FUT_DATA = {
       "eaId": 233556,
       "id": 233556,
       "role": "RM"
-    },
-    {
-      "n": "Romelu Lukaku",
-      "p": "F",
-      "nat": "Belgium",
-      "club": "Fenerbahçe",
-      "era": "2020s",
-      "r": 84,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 192505,
-      "id": 192505,
-      "role": "ST"
     },
     {
       "n": "Sadio Mané",
@@ -3134,21 +2984,6 @@ var FUT_DATA = {
       "role": "ST"
     },
     {
-      "n": "Eduardo Camavinga",
-      "p": "M",
-      "nat": "France",
-      "club": "Real Madrid",
-      "era": "2020s",
-      "r": 83,
-      "price": 750,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 248243,
-      "id": 248243,
-      "role": "CM"
-    },
-    {
       "n": "Emre Can",
       "p": "D",
       "nat": "Germany",
@@ -3267,21 +3102,6 @@ var FUT_DATA = {
       "eaId": 236461,
       "id": 236461,
       "role": "ST"
-    },
-    {
-      "n": "Jeremie Frimpong",
-      "p": "D",
-      "nat": "Netherlands",
-      "club": "Liverpool",
-      "era": "2020s",
-      "r": 83,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 253149,
-      "id": 253149,
-      "role": "RB"
     },
     {
       "n": "Kai Havertz",
