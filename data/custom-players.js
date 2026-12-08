@@ -7438,5 +7438,85 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Bayern Munich",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Mateo Kovačić",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 84,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 207410,
+    "stats": {
+      "atk": 73,
+      "mid": 88,
+      "def": 62,
+      "gk": 11
+    },
+    "art": "./assets/custom-cards/custom-mateo-kova-i-7lr21f.webp",
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "James Maddison",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 220697,
+    "stats": {
+      "atk": 76,
+      "mid": 87,
+      "def": 62,
+      "gk": 14
+    },
+    "art": "./assets/custom-cards/custom-james-maddison-hmn5e6.webp",
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Sandro Tonali",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 86,
+    "price": 19000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 241096,
+    "stats": {
+      "atk": 64,
+      "mid": 83,
+      "def": 79,
+      "gk": 10
+    },
+    "art": "./assets/custom-cards/custom-sandro-tonali-vm6ig7.webp",
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
   }
 ];
