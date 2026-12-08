@@ -2771,21 +2771,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Iago Aspas",
-      "p": "F",
-      "nat": "Spain",
-      "club": "Celta",
-      "era": "2020s",
-      "r": 83,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 192629,
-      "id": 192629,
-      "role": "RW"
-    },
-    {
       "n": "Ivan Perišić",
       "p": "F",
       "nat": "Croatia",
