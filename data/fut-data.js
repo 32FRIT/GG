@@ -2336,21 +2336,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Murillo",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "Nott'm Forest",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 278016,
-      "id": 278016,
-      "role": "CB"
-    },
-    {
       "n": "Omar Marmoush",
       "p": "F",
       "nat": "Egypt",
