@@ -595,7 +595,10 @@
          المركز بيتغيّر للمركز اللي بيلعب فيه، والرقم بيبقى تقييمه في الخانة - من غير شارة زيادة. */
       const slotRating = slotCardRating(x, role);
       let cardArt = x.art || CARD_ART[x.eaId], swapAttr = "";
-      if (cardArt && (swappedPositions(x, role) || slotRating !== null)) {
+      /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
+         فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
+      const topFromData = !!(cardArt && x.isCustom && x.noTop);
+      if (cardArt && !topFromData && (swappedPositions(x, role) || slotRating !== null)) {
         const key = slotCardKey(x, role, slotRating);
         if (swappedCardCache.has(key)) cardArt = swappedCardCache.get(key);
         else { swapAttr = ` data-swap-key="${key}"`; requestSwappedCard(x, role) }
@@ -611,7 +614,7 @@
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
       return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
-    ${cardContent}${cardArt && x.isCustom ? statsOverlayHTML(x) : ""}
+    ${cardContent}${cardArt && x.isCustom ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
   </div>`;
     }
     /* ===== إحصائيات الكارت (ATK/MID/DEF/GK): بتترسم فوق صورة الكارت من بيانات custom-players.js =====
@@ -656,6 +659,52 @@
 .fc-stats .fs-n{font-size:31px;font-weight:900;stroke:var(--si);stroke-width:1}
 .fc-stats .fs-l{font-size:13px;font-weight:700;opacity:.85}
 .fc-stats line{stroke:var(--si);stroke-opacity:.4;stroke-width:1}`;
+      document.head.appendChild(st);
+    })();
+
+    /* ===== النص العلوي (التقييم + المركز + شارات المراكز البديلة) فوق صورة الكارت =====
+       الصورة نفسها من غير النص العلوي، والنص بيترسم من بيانات اللاعب بنفس إحداثيات
+       الكارت ميكر (شبكة 600×732) وبنفس اللون والخط، فالكارت بيتكبر ويصغر من غير صور جديدة. */
+    const TOP_INK = { icon: "#f7d97a", legendary: "#f7d97a", special: "#fff1e0", gold: "#302004", silver: "#1d2429", bronze: "#2a1608" };
+    const TOP_FRAME = { icon: "#c9a227", legendary: "#8ab4f8", special: "#e87722", gold: "#f0d575", silver: "#d0dce8", bronze: "#e6b88c" };
+    let topMeasureCtx = null;
+    function ratingTextWidth(text) {
+      try {
+        if (!topMeasureCtx) topMeasureCtx = document.createElement("canvas").getContext("2d");
+        topMeasureCtx.font = "900 84px system-ui, sans-serif";
+        return topMeasureCtx.measureText(text).width;
+      } catch (error) { return String(text).length * 46; }
+    }
+    function topOverlayHTML(x, role, slotRating) {
+      const inkRaw = x.statColor || "";
+      const ink = /^#[0-9a-f]{6}$/i.test(inkRaw) ? inkRaw : (TOP_INK[x.rarity] || TOP_INK.gold);
+      const frame = TOP_FRAME[x.rarity] || TOP_FRAME.gold;
+      const swapped = swappedPositions(x, role);
+      const main = swapped ? swapped.main : (x.role || x.p || "");
+      const alts = swapped ? swapped.alts : (Array.isArray(x.alt) ? x.alt : []);
+      const rating = slotRating === null || slotRating === undefined ? x.r : slotRating;
+      const ratingText = String(rating);
+      const center = (58 + ratingTextWidth(ratingText) / 2).toFixed(1);
+      let g = `<text class="ft-r" x="58" y="152">${esc(ratingText)}</text>`;
+      g += `<text class="ft-p" x="${center}" y="207">${esc(POS_SHORT[main] || main)}</text>`;
+      alts.slice(0, 6).forEach((p, i) => {
+        const y = 100 + i * 42;
+        g += `<g class="ft-badge"><rect x="498" y="${y}" width="76" height="34" rx="9"></rect><text class="ft-b" x="536" y="${y + 18}">${esc(p)}</text></g>`;
+      });
+      return `<span class="fc-toptext" aria-hidden="true"><svg viewBox="0 0 600 732" preserveAspectRatio="none" style="--ti:${ink};--tf:${frame}">${g}</svg></span>`;
+    }
+    (function injectTopCss() {
+      if (typeof document === "undefined" || document.getElementById("gg-card-top-style")) return;
+      const st = document.createElement("style");
+      st.id = "gg-card-top-style";
+      st.textContent = `
+.fc.has-card-art > span.fc-toptext{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
+.fc-toptext svg{display:block;width:100%;height:100%;overflow:visible}
+.fc-toptext text{fill:var(--ti);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;stroke:none}
+.fc-toptext .ft-r{font-size:84px;text-anchor:start}
+.fc-toptext .ft-p{font-size:34px;text-anchor:middle}
+.fc-toptext .ft-b{font-size:19px;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.fc-toptext rect{fill:rgba(6,10,8,.82);stroke:var(--tf);stroke-width:2.5}`;
       document.head.appendChild(st);
     })();
 

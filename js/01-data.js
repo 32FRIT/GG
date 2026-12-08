@@ -71,6 +71,7 @@
         stats: player.stats && typeof player.stats === "object" ? player.stats : null,
         statColor: typeof player.statColor === "string" ? player.statColor : "",
         isCustom: player.isCustom === true,
+        noTop: player.noTop === true,
         person: typeof player.person === "string" ? player.person.trim().toLowerCase() : ""
       };
     });
