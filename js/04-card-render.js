@@ -585,7 +585,7 @@
     function tier(x) {
       if (x.era === "L") return "t-icon";
       if (x.r >= 90) return "t-elite";
-      if (x.r >= 78) return "t-gold";
+      if (x.r >= 80) return "t-gold";
       if (x.r >= 70) return "t-silver";
       return "t-bronze";
     }
