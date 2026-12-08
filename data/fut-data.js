@@ -784,21 +784,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Konrad Laimer",
-      "p": "D",
-      "nat": "Austria",
-      "club": "FC Bayern München",
-      "era": "2020s",
-      "r": 82,
-      "price": 15000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 225375,
-      "id": 225375,
-      "role": "RB"
-    },
-    {
       "n": "Marc Guéhi",
       "p": "D",
       "nat": "England",
@@ -1629,21 +1614,6 @@ var FUT_DATA = {
       "eaId": 210514,
       "id": 210514,
       "role": "RB"
-    },
-    {
-      "n": "Kim Min Jae",
-      "p": "D",
-      "nat": "Korea Republic",
-      "club": "FC Bayern München",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 237086,
-      "id": 237086,
-      "role": "CB"
     },
     {
       "n": "Kingsley Coman",
