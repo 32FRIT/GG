@@ -291,7 +291,7 @@ async function main() {
     const wanted = CHECK ? String(player.n || "").toLowerCase().includes(CHECK) || key.toLowerCase().includes(CHECK)
       : ONLY ? String(player.n || "").toLowerCase().includes(ONLY) || key.toLowerCase().includes(ONLY) : true;
     if (!wanted) { untouched.push(player); continue; }
-    if (CHECK) { jobs.push({ player, key, frame, fp, check: true, reason: "مقارنة" }); continue; }
+    if (CHECK) { const photo = photoFor(player, specs[key]); if (!photo) { skipped.push({ n: player.n, key, why: "مفيش صورة اللاعب للمقارنة" }); continue; } jobs.push({ player, key, frame, fp, photo, check: true, reason: "مقارنة" }); continue; }
     if (!changed && !missing) { untouched.push(player); continue; }
     const photo = photoFor(player, specs[key]);
     if (!photo) {

@@ -453,21 +453,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Bremer",
-      "p": "D",
-      "nat": "Brazil",
-      "club": "Juventus FC",
-      "era": "2020s",
-      "r": 85,
-      "price": 38000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 239580,
-      "id": 239580,
-      "role": "CB"
-    },
-    {
       "n": "Bruno Guimarães",
       "p": "M",
       "nat": "Brazil",
@@ -1616,21 +1601,6 @@ var FUT_DATA = {
       "role": "CB"
     },
     {
-      "n": "Gavi",
-      "p": "M",
-      "nat": "Spain",
-      "club": "FC Barcelona",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 264240,
-      "id": 264240,
-      "role": "CM"
-    },
-    {
       "n": "Ibañez",
       "p": "D",
       "nat": "Brazil",
@@ -2517,21 +2487,6 @@ var FUT_DATA = {
       "eaId": 192448,
       "id": 192448,
       "role": "GK"
-    },
-    {
-      "n": "Matthijs de Ligt",
-      "p": "D",
-      "nat": "Netherlands",
-      "club": "Man Utd",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 235243,
-      "id": 235243,
-      "role": "CB"
     },
     {
       "n": "Mattia Zaccagni",

@@ -1240,6 +1240,18 @@
     "custom-de-gea": {
       "n": "De Gea",
       "fp": "0458a66db49b9ef3"
+    },
+    "custom-gavi": {
+      "n": "Gavi",
+      "fp": "e629ff76db985fd2"
+    },
+    "custom-bremer": {
+      "n": "Bremer",
+      "fp": "26dd681ff0d18b22"
+    },
+    "custom-matthijs-de-ligt": {
+      "n": "Matthijs de Ligt",
+      "fp": "b9931fb3fe441155"
     }
   }
 }

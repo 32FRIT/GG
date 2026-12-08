@@ -7860,5 +7860,74 @@ window.GG_CUSTOM_PLAYERS = [
       "x": 50,
       "y": 35
     }
+  },
+  {
+    "n": "Gavi",
+    "p": "M",
+    "role": "CM",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 264240,
+    "art": "./assets/custom-cards/custom-gavi.webp",
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Bremer",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 83,
+    "price": 38000,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 239580,
+    "art": "./assets/custom-cards/custom-bremer.webp",
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
+  },
+  {
+    "n": "Matthijs de Ligt",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Netherlands",
+    "era": "C",
+    "r": 85,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "eaId": 235243,
+    "art": "./assets/custom-cards/custom-matthijs-de-ligt.webp",
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "",
+    "frame": {
+      "zoom": 100,
+      "x": 50,
+      "y": 35
+    }
   }
 ];
