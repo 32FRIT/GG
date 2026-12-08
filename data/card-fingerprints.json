@@ -1317,10 +1317,6 @@
       "n": "Vangelis Pavlidis",
       "fp": "4ee871bcb74cf27e"
     },
-    "custom-grimaldo": {
-      "n": "Grimaldo",
-      "fp": "3177799e88e0eb8d"
-    },
     "custom-edmond-tapsoba": {
       "n": "Edmond Tapsoba",
       "fp": "6e1f7cbe419ebdc6"
@@ -1328,6 +1324,26 @@
     "custom-aleix-garcia": {
       "n": "Aleix Garc\u00eda",
       "fp": "1600fd1704a673be"
+    },
+    "custom-ademola-lookman": {
+      "n": "Ademola Lookman",
+      "fp": "e6fb9590dca6dc9d"
+    },
+    "custom-morten-hjulmand": {
+      "n": "Morten Hjulmand",
+      "fp": "256797a8ec4e7190"
+    },
+    "custom-pablo-barrios": {
+      "n": "Pablo Barrios",
+      "fp": "0b7bf06b07e9d527"
+    },
+    "custom-koke": {
+      "n": "Koke",
+      "fp": "63234a3cac70f93a"
+    },
+    "custom-robin-le-normand": {
+      "n": "Robin Le Normand",
+      "fp": "1373efab63b66160"
     }
   }
 }

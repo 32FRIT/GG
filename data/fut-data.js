@@ -694,21 +694,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Grimaldo",
-      "p": "M",
-      "nat": "Spain",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 84,
-      "price": 19000,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 210035,
-      "id": 210035,
-      "role": "LM"
-    },
-    {
       "n": "Hakan Çalhanoğlu",
       "p": "M",
       "nat": "Türkiye",
@@ -1376,21 +1361,6 @@ var FUT_DATA = {
       "role": "CDM"
     },
     {
-      "n": "Ademola Lookman",
-      "p": "F",
-      "nat": "Nigeria",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 84,
-      "price": 750,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 230899,
-      "id": 230899,
-      "role": "ST"
-    },
-    {
       "n": "Álex Baena",
       "p": "M",
       "nat": "Spain",
@@ -1691,21 +1661,6 @@ var FUT_DATA = {
       "role": "CAM"
     },
     {
-      "n": "Morten Hjulmand",
-      "p": "M",
-      "nat": "Denmark",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 83,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 244669,
-      "id": 244669,
-      "role": "CDM"
-    },
-    {
       "n": "N'Golo Kanté",
       "p": "M",
       "nat": "France",
@@ -1734,21 +1689,6 @@ var FUT_DATA = {
       "eaId": 50553345,
       "id": 221697,
       "role": "ST"
-    },
-    {
-      "n": "Pablo Barrios",
-      "p": "M",
-      "nat": "Spain",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 82,
-      "price": 700,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 272449,
-      "id": 272449,
-      "role": "CM"
     },
     {
       "n": "Patrik Schick",
@@ -2816,21 +2756,6 @@ var FUT_DATA = {
       "role": "CM"
     },
     {
-      "n": "Koke",
-      "p": "M",
-      "nat": "Spain",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 81,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 193747,
-      "id": 193747,
-      "role": "CM"
-    },
-    {
       "n": "Leandro Paredes",
       "p": "M",
       "nat": "Argentina",
@@ -2980,21 +2905,6 @@ var FUT_DATA = {
       "eaId": 50586717,
       "id": 255069,
       "role": "CDM"
-    },
-    {
-      "n": "Robin Le Normand",
-      "p": "D",
-      "nat": "Spain",
-      "club": "Atlético de Madrid",
-      "era": "2020s",
-      "r": 83,
-      "price": 650,
-      "suggestedPrice": null,
-      "rarity": "Rare",
-      "isIcon": false,
-      "eaId": 233486,
-      "id": 233486,
-      "role": "CB"
     },
     {
       "n": "Rui Silva",
