@@ -176,7 +176,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Torino FC",
       "price": 2500,
       "suggestedPrice": null
@@ -212,7 +212,7 @@ var FUT_DATA = {
       "r": 78,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Villarreal CF",
       "price": 7500,
       "suggestedPrice": null
@@ -236,7 +236,7 @@ var FUT_DATA = {
       "r": 81,
       "quality": "gold",
       "nat": "Germany",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Bologna FC",
       "price": 23000,
       "suggestedPrice": null
@@ -272,7 +272,7 @@ var FUT_DATA = {
       "r": 83,
       "quality": "gold",
       "nat": "Germany",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Athletic Club",
       "price": 49000,
       "suggestedPrice": null
@@ -296,7 +296,7 @@ var FUT_DATA = {
       "r": 81,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Trendyol Süper Lig",
+      "league": "Super Lig",
       "club": "Beşiktaş",
       "price": 23000,
       "suggestedPrice": null
@@ -308,7 +308,7 @@ var FUT_DATA = {
       "r": 89,
       "quality": "gold",
       "nat": "Germany",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "FC Barcelona",
       "price": 454000,
       "suggestedPrice": null
@@ -368,7 +368,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "RCD Espanyol",
       "price": 5500,
       "suggestedPrice": null
@@ -380,7 +380,7 @@ var FUT_DATA = {
       "r": 88,
       "quality": "gold",
       "nat": "Argentina",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Atlético de Madrid",
       "price": 313000,
       "suggestedPrice": null
@@ -392,7 +392,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Türkiye",
-      "league": "Trendyol Süper Lig",
+      "league": "Super Lig",
       "club": "Trabzonspor",
       "price": 5500,
       "suggestedPrice": null
@@ -404,7 +404,7 @@ var FUT_DATA = {
       "r": 86,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "SSC Napoli",
       "price": 149000,
       "suggestedPrice": null
@@ -416,7 +416,7 @@ var FUT_DATA = {
       "r": 76,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Sevilla FC",
       "price": 3500,
       "suggestedPrice": null
@@ -428,7 +428,7 @@ var FUT_DATA = {
       "r": 80,
       "quality": "gold",
       "nat": "Czech Republic",
-      "league": "Česká Liga",
+      "league": "Czech First League",
       "club": "Slavia Praha",
       "price": 16000,
       "suggestedPrice": null
@@ -440,7 +440,7 @@ var FUT_DATA = {
       "r": 80,
       "quality": "gold",
       "nat": "Türkiye",
-      "league": "Trendyol Süper Lig",
+      "league": "Super Lig",
       "club": "Galatasaray",
       "price": 16000,
       "suggestedPrice": null
@@ -452,7 +452,7 @@ var FUT_DATA = {
       "r": 78,
       "quality": "gold",
       "nat": "Serbia",
-      "league": "Hellas Liga",
+      "league": "Super League Greece",
       "club": "AEK Athens",
       "price": 7500,
       "suggestedPrice": null
@@ -488,7 +488,7 @@ var FUT_DATA = {
       "r": 88,
       "quality": "gold",
       "nat": "Italy",
-      "league": "ROSHN Saudi League",
+      "league": "Saudi Pro League",
       "club": "Al Hilal",
       "price": 313000,
       "suggestedPrice": null
@@ -500,7 +500,7 @@ var FUT_DATA = {
       "r": 79,
       "quality": "gold",
       "nat": "United States",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Real Sociedad",
       "price": 11000,
       "suggestedPrice": null
@@ -512,7 +512,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Türkiye",
-      "league": "Trendyol Süper Lig",
+      "league": "Super Lig",
       "club": "Fenerbahçe",
       "price": 5500,
       "suggestedPrice": null
@@ -524,7 +524,7 @@ var FUT_DATA = {
       "r": 79,
       "quality": "gold",
       "nat": "Spain",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Como 1907",
       "price": 11000,
       "suggestedPrice": null
@@ -536,7 +536,7 @@ var FUT_DATA = {
       "r": 84,
       "quality": "gold",
       "nat": "Chile",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Real Betis",
       "price": 71000,
       "suggestedPrice": null
@@ -560,7 +560,7 @@ var FUT_DATA = {
       "r": 76,
       "quality": "gold",
       "nat": "Denmark",
-      "league": "Hellas Liga",
+      "league": "Super League Greece",
       "club": "Panathinaikos",
       "price": 3500,
       "suggestedPrice": null
@@ -584,7 +584,7 @@ var FUT_DATA = {
       "r": 80,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Getafe CF",
       "price": 16000,
       "suggestedPrice": null
@@ -596,7 +596,7 @@ var FUT_DATA = {
       "r": 76,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "CA Osasuna",
       "price": 3500,
       "suggestedPrice": null
@@ -608,7 +608,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Germany",
-      "league": "ROSHN Saudi League",
+      "league": "Saudi Pro League",
       "club": "Al Ittihad",
       "price": 2500,
       "suggestedPrice": null
@@ -644,7 +644,7 @@ var FUT_DATA = {
       "r": 86,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Juventus FC",
       "price": 149000,
       "suggestedPrice": null
@@ -668,7 +668,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Hellas Liga",
+      "league": "Super League Greece",
       "club": "PAOK FC",
       "price": 2500,
       "suggestedPrice": null
@@ -680,7 +680,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Portugal",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Levante UD",
       "price": 5500,
       "suggestedPrice": null
@@ -692,7 +692,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Rayo Vallecano",
       "price": 2500,
       "suggestedPrice": null
@@ -740,7 +740,7 @@ var FUT_DATA = {
       "r": 90,
       "quality": "gold",
       "nat": "Spain",
-      "league": "Ligue 1 McDonald's",
+      "league": "Ligue 1",
       "club": "PSG",
       "price": 658500,
       "suggestedPrice": null
@@ -764,7 +764,7 @@ var FUT_DATA = {
       "r": 90,
       "quality": "gold",
       "nat": "Portugal",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Real Madrid",
       "price": 658500,
       "suggestedPrice": null
@@ -788,7 +788,7 @@ var FUT_DATA = {
       "r": 78,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Valencia CF",
       "price": 7500,
       "suggestedPrice": null
@@ -800,7 +800,7 @@ var FUT_DATA = {
       "r": 80,
       "quality": "gold",
       "nat": "Brazil",
-      "league": "Ligue 1 McDonald's",
+      "league": "Ligue 1",
       "club": "AS Monaco",
       "price": 16000,
       "suggestedPrice": null
@@ -812,7 +812,7 @@ var FUT_DATA = {
       "r": 82,
       "quality": "gold",
       "nat": "Northern Ireland",
-      "league": "ROSHN Saudi League",
+      "league": "Saudi Pro League",
       "club": "Al Qadsiah",
       "price": 33500,
       "suggestedPrice": null
@@ -824,7 +824,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Celta",
       "price": 5500,
       "suggestedPrice": null
@@ -860,7 +860,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "ACF Fiorentina",
       "price": 5500,
       "suggestedPrice": null
@@ -884,7 +884,7 @@ var FUT_DATA = {
       "r": 79,
       "quality": "gold",
       "nat": "Spain",
-      "league": "Hellas Liga",
+      "league": "Super League Greece",
       "club": "Olympiacos FC",
       "price": 11000,
       "suggestedPrice": null
@@ -908,7 +908,7 @@ var FUT_DATA = {
       "r": 78,
       "quality": "gold",
       "nat": "Germany",
-      "league": "ROSHN Saudi League",
+      "league": "Saudi Pro League",
       "club": "Al Ahli",
       "price": 7500,
       "suggestedPrice": null
@@ -920,7 +920,7 @@ var FUT_DATA = {
       "r": 83,
       "quality": "gold",
       "nat": "Australia",
-      "league": "ROSHN Saudi League",
+      "league": "Saudi Pro League",
       "club": "Al Nassr",
       "price": 49000,
       "suggestedPrice": null
@@ -980,7 +980,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Spain",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Parma Calcio",
       "price": 2500,
       "suggestedPrice": null
@@ -1016,7 +1016,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA HYPERMOTION",
+      "league": "LaLiga 2",
       "club": "UD Las Palmas",
       "price": 2500,
       "suggestedPrice": null
@@ -1028,7 +1028,7 @@ var FUT_DATA = {
       "r": 77,
       "quality": "gold",
       "nat": "Germany",
-      "league": "Österreichische Fußball-Bundesliga",
+      "league": "Austrian Bundesliga",
       "club": "RB Salzburg",
       "price": 5500,
       "suggestedPrice": null
@@ -1040,7 +1040,7 @@ var FUT_DATA = {
       "r": 78,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Genoa CFC",
       "price": 7500,
       "suggestedPrice": null
@@ -1100,7 +1100,7 @@ var FUT_DATA = {
       "r": 76,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "US Lecce",
       "price": 3500,
       "suggestedPrice": null
@@ -1112,7 +1112,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Ukraine",
-      "league": "Ukrayina Liha",
+      "league": "Ukrainian Premier League",
       "club": "Dynamo Kyiv",
       "price": 2500,
       "suggestedPrice": null
@@ -1148,7 +1148,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "RC Deportivo",
       "price": 2500,
       "suggestedPrice": null
@@ -1160,7 +1160,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Argentina",
-      "league": "LALIGA HYPERMOTION",
+      "league": "LaLiga 2",
       "club": "R. Sporting",
       "price": 2500,
       "suggestedPrice": null
@@ -1172,7 +1172,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Italy",
-      "league": "Serie A Enilive",
+      "league": "Serie A",
       "club": "Venezia FC",
       "price": 2500,
       "suggestedPrice": null
@@ -1184,7 +1184,7 @@ var FUT_DATA = {
       "r": 75,
       "quality": "gold",
       "nat": "Spain",
-      "league": "LALIGA HYPERMOTION",
+      "league": "LaLiga 2",
       "club": "UD Almería",
       "price": 2500,
       "suggestedPrice": null
@@ -1196,7 +1196,7 @@ var FUT_DATA = {
       "r": 76,
       "quality": "gold",
       "nat": "Denmark",
-      "league": "Česká Liga",
+      "league": "Czech First League",
       "club": "Sparta Praha",
       "price": 3500,
       "suggestedPrice": null
@@ -1208,7 +1208,7 @@ var FUT_DATA = {
       "r": 76,
       "quality": "gold",
       "nat": "Denmark",
-      "league": "3F Superliga",
+      "league": "Danish Superliga",
       "club": "F.C. København",
       "price": 3500,
       "suggestedPrice": null
@@ -1268,7 +1268,7 @@ var FUT_DATA = {
       "r": 93,
       "quality": "gold",
       "nat": "Netherlands",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "FC Barcelona",
       "price": 2007000,
       "suggestedPrice": null
@@ -1292,7 +1292,7 @@ var FUT_DATA = {
       "r": 92,
       "quality": "gold",
       "nat": "Italy",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Real Madrid",
       "price": 1384000,
       "suggestedPrice": null
@@ -1304,7 +1304,7 @@ var FUT_DATA = {
       "r": 91,
       "quality": "gold",
       "nat": "France",
-      "league": "LALIGA EA SPORTS",
+      "league": "LaLiga",
       "club": "Real Madrid",
       "price": 954500,
       "suggestedPrice": null
