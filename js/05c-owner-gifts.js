@@ -51,6 +51,49 @@
     });
   }
 
+  /* ---------- هدية الترحيب ----------
+     حساب جديد بيفتح بمحفظة صفر، و٩ مليون كوينز بياخدهم من صندوق الهدايا مرة واحدة.
+     السيرفر هو اللي بيدفع، واللعبة مابتحسبش ولا بتضيف حاجة على الجهاز. */
+  var WELCOME_ID = "welcome";
+  function welcomeProbe() {
+    return rpc("gg_welcome_gift", { p_claim: false }).then(function (res) {
+      var row = Array.isArray(res) ? res[0] : res;
+      if (!row || String(row.status || "") !== "available") return null;
+      return {
+        id: WELCOME_ID,
+        origin: "owner",
+        welcome: true,
+        title: "هدية الترحيب",
+        coins: Number(row.coins) || 9000000,
+        message: "مرة واحدة لكل حساب جديد"
+      };
+    }).catch(function () { return null; });
+  }
+  function claimWelcome() {
+    return rpc("gg_welcome_gift", { p_claim: true }).then(function (res) {
+      var row = Array.isArray(res) ? res[0] : res;
+      var status = String((row && row.status) || "");
+      cache.list = cache.list.filter(function (g) { return g.id !== WELCOME_ID; });
+      paintBadges();
+      if (status === "granted") {
+        var coins = Number(row.coins) || 0;
+        var balance = Number(row.balance);
+        /* الرصيد اللي رجع هو رقم السيرفر بعد الهدية — بنعتمده زي ما هو */
+        if (Number.isFinite(balance) && typeof window.ggWalletAdoptServer === "function") window.ggWalletAdoptServer(balance);
+        else if (typeof ggWalletPull === "function") ggWalletPull();
+        toast("هدية الترحيب: +" + formatCoins(coins) + " 🪙");
+        try { ggBell("هدية الترحيب · " + formatCoins(coins) + " 🪙"); } catch (e) { }
+        return row;
+      }
+      if (status === "claimed") { toast("استلمت هدية الترحيب قبل كده"); return null; }
+      toast("هدية الترحيب للحسابات الجديدة بس");
+      return null;
+    }).catch(function (err) {
+      toast("مش قادر أستلم الهدية: " + String((err && err.message) || err || ""));
+      return null;
+    });
+  }
+
   /* ---------- قراءة الهدايا المستنية ---------- */
   function refresh() {
     if (!token() || cache.loading) return Promise.resolve(cache.list);
@@ -59,16 +102,20 @@
       /* origin: 'owner' (هدية من المالك) أو 'earned' (كسب). الصفوف القديمة اللي
          جاية قبل تشغيل سكريبت العمود مالهاش origin، فبنعتبرها 'owner' لأن
          الكتاب الوحيد على الجدول هو لوحة المالك. */
-      cache.list = Array.isArray(rows) ? rows.filter(function (g) { return g && g.id; }).map(function (g) {
+      var list = Array.isArray(rows) ? rows.filter(function (g) { return g && g.id; }).map(function (g) {
         var origin = String(g.origin || "").toLowerCase();
         g.origin = origin === "earned" ? "earned" : "owner";
         return g;
       }) : [];
-      cache.error = "";
-      cache.lastAt = Date.now();
-      cache.loading = false;
-      paintBadges();
-      return cache.list;
+      /* هدية الترحيب أول الصندوق لو السيرفر لسه بيقول إنها متاحة */
+      return welcomeProbe().then(function (welcome) {
+        cache.list = welcome ? [welcome].concat(list) : list;
+        cache.error = "";
+        cache.lastAt = Date.now();
+        cache.loading = false;
+        paintBadges();
+        return cache.list;
+      });
     }).catch(function (err) {
       cache.loading = false;
       cache.error = String((err && err.message) || err || "");
@@ -180,6 +227,7 @@
 
   /* ---------- الاستلام ---------- */
   function claim(id) {
+    if (id === WELCOME_ID) return claimWelcome();
     var gift = null;
     for (var i = 0; i < cache.list.length; i++) if (cache.list[i].id === id) gift = cache.list[i];
     if (!gift) return Promise.resolve(null);
