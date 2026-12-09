@@ -10864,5 +10864,79 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Athletic Club",
     "league": "LaLiga"
+  },
+  {
+    "n": "Guido Rodríguez",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-guido-rodriguez-val27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Valencia CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Stole Dimitrievski",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "North Macedonia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-stole-dimitrievski-val27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Valencia CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Umar Sadiq",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-umar-sadiq-val27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Valencia CF",
+    "league": "LaLiga"
   }
 ];
