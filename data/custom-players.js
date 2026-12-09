@@ -13504,5 +13504,519 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "AFC Bournemouth",
     "league": "Premier League"
+  },
+  {
+    "n": "Antonee Robinson",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-antonee-robinson-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alex Iwobi",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CDM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-alex-iwobi-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Bernd Leno",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-bernd-leno-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Sander Berge",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-sander-berge-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joachim Andersen",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-joachim-andersen-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kenny Tete",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-kenny-tete-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Calvin Bassey",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-calvin-bassey-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ryan Sessegnon",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-ryan-sessegnon-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Emile Smith Rowe",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-emile-smith-rowe-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Rodrigo Muniz",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rodrigo-muniz-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Oscar Bobb",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oscar-bobb-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jorge Cuenca",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jorge-cuenca-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Timothy Castagne",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-timothy-castagne-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Josh King",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josh-king-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tom Cairney",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tom-cairney-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Shea Charles",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Northern Ireland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-shea-charles-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Benjamin Lecomte",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-benjamin-lecomte-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Harrison Reed",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-harrison-reed-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "César Palacios",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "ST"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cesar-palacios-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jonah Kusi-Asare",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 62,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 53,
+      "def": 17,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jonah-kusi-asare-ful.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fulham",
+    "league": "Premier League"
   }
 ];
