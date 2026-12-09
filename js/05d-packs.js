@@ -98,16 +98,60 @@
         .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(cardRef(player), slot));
     }
 
+    /* ===== فتح الحزمة على السيرفر ===== */
+    /* السيرفر هو اللي بيختار الكارت، بيسجّل الفوز، وبيدفع التخلي. مسح الحفظة
+       على الجهاز مايفتحش الحزمة من الأول، والكارت مايتدفعش عنه الكوينز مرتين. */
+    function ggPackRpc(name, body) {
+      if (!window.ggCloud || typeof window.ggCloud.rpc !== "function") return Promise.reject(new Error("no_cloud"));
+      return window.ggCloud.rpc(name, body || {});
+    }
+    function packIdOfCard(player) {
+      const ref = cardRef(player);
+      try {
+        const packs = window.GG_PACKS || {};
+        for (const id of Object.keys(packs)) {
+          const list = packs[id] && packs[id].players;
+          if (Array.isArray(list) && list.some(card => cardRef(card) === ref)) return id;
+        }
+      } catch (_) { }
+      return "star-keeper";
+    }
+    function ggPackSyncChances() {
+      return ggPackRpc("gg_pack_chances").then(res => {
+        const left = Number(res && res.chances_left);
+        if (Number.isFinite(left)) { freePackChances = left; savePackChances(); }
+        return res;
+      }).catch(() => null);
+    }
+    function ggPackRefreshCounters() {
+      const count = document.getElementById("keeper-opening-count") || document.getElementById("pack-opening-count");
+      if (count) count.textContent = String(freePackChances);
+      app.querySelectorAll(".star-keeper-pack-tile small").forEach(el => { el.textContent = `${freePackChances} فرصة فتح` });
+    }
+    function ggPackOpenRemote(packId) {
+      return ggPackRpc("gg_pack_open", { p_pack: packId });
+    }
+    function ggPackSellRemote(packId, card) {
+      return ggPackRpc("gg_pack_sell", { p_pack: packId, p_card: card }).then(res => {
+        const balance = Number(res && res.balance);
+        if (Number.isFinite(balance) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(balance);
+        if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
+        return res;
+      });
+    }
+
     /* البيع: نفس رقم الرسالة بالظبط (cardSalePrice = 30٪)، ومفيش أي مسار تاني للسعر */
     function packWinSell(player) {
       const price = cardSalePrice(player);
       if (!price) { toast("سعر التخلي غير متاح"); return null }
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return null }
-      const previous = guestProgress.coins;
-      ggCoinTag("release", "pack_release");
-      guestProgress.coins += price;
-      if (!saveGuestProgress()) { guestProgress.coins = previous; return null }
-      toast(`تم التخلي عن ${player.n} · +${formatCoins(price)} 🪙`);
+      /* الدفع بقى من السيرفر: gg_pack_sell بيتأكد إن الفوز مسجّل ومش اتباع قبل كده */
+      ggPackSellRemote(packIdOfCard(player), cardRef(player)).then(res => {
+        if (!res || res.status !== "ok") {
+          toast(res && res.status === "already_sold" ? "الكارت ده اتباع قبل كده" : "السيرفر مش لاقي الفوز ده");
+          return;
+        }
+        toast(`تم التخلي عن ${player.n} · +${formatCoins(Number(res.coins))} 🪙`);
+      }).catch(() => toast("تعذر تنفيذ التخلي — جرّب تاني"));
       return price;
     }
 
@@ -265,6 +309,7 @@
       $("bk").onclick = screenHome;
       $("open-star-keeper-pack").onclick = screenStarKeeperPackDetails;
       app.querySelectorAll("[data-open-pack]").forEach(button => button.onclick = () => screenPackDetails(button.dataset.openPack));
+      ggPackSyncChances().then(() => ggPackRefreshCounters());
     }
 
     function screenPacks() {
@@ -320,17 +365,29 @@
         if (status === "added" || status === "already-owned") return screenStarKeeperPackDetails();
         if (status === "full") return openPackWinChoice({ player: pending, onDone: () => finishStarKeeperWin(pending) });
       };
+      ggPackSyncChances().then(() => ggPackRefreshCounters());
       $("buy-star-keeper-pack").onclick = async event => {
         const eligible = availableStarKeeperPlayers(packPlayers);
         if (!freePackChances || !eligible.length) return;
         const button = event.currentTarget, back = $("bk");
         button.disabled = true; if (back) back.disabled = true;
-        freePackChances--;
+        button.textContent = "جاري فتح الحزمة…";
+        let opened = null;
+        try { opened = await ggPackOpenRemote("star-keeper"); } catch (_) { opened = null; }
+        if (!opened || opened.status !== "ok") {
+          freePackChances = 0; savePackChances(); ggPackRefreshCounters();
+          button.disabled = true; button.classList.add("g");
+          button.textContent = opened && opened.status === "all_won" ? "تم جمع كل لاعبي الحزمة" : "لا توجد فرص فتح";
+          if (back) back.disabled = false;
+          return toast(button.textContent);
+        }
+        const winner = findPlayer(opened.card_ref);
+        if (!winner) { if (back) back.disabled = false; return toast("تعذر تحميل الكارت — جرّب تاني"); }
+        freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : Math.max(0, freePackChances - 1);
         starKeeperPackOpened = true;
-        const winner = eligible[Math.floor(Math.random() * eligible.length)];
-        starKeeperPackWinner = cardRef(winner);
-        if (!starKeeperWonPlayers.includes(cardRef(winner))) starKeeperWonPlayers.push(cardRef(winner));
-        if (!starKeeperPendingPlayers.includes(cardRef(winner))) starKeeperPendingPlayers.push(cardRef(winner));
+        starKeeperPackWinner = opened.card_ref;
+        if (!starKeeperWonPlayers.includes(opened.card_ref)) starKeeperWonPlayers.push(opened.card_ref);
+        if (!starKeeperPendingPlayers.includes(opened.card_ref)) starKeeperPendingPlayers.push(opened.card_ref);
         saveStarKeeperPlayerClaims(); savePackChances();
         try { localStorage.setItem(STAR_KEEPER_PACK_OPENED_KEY, "true"); localStorage.setItem(STAR_KEEPER_PACK_WINNER_KEY, cardRef(winner)) } catch (_) { }
         const count = $("keeper-opening-count"); if (count) count.textContent = String(freePackChances);
@@ -409,19 +466,26 @@
         if (status === "added" || status === "already-owned") return screenPackDetails(packId);
         if (status === "full") return openPackWinChoice({ player: pending, onDone: () => finishPackWin(pending, packId) });
       };
+      ggPackSyncChances().then(() => ggPackRefreshCounters());
       $("open-pack").onclick = async event => {
         const eligible = packEligiblePlayers(pack);
         if (!freePackChances || !eligible.length) return;
         const button = event.currentTarget, back = $("bk");
         button.disabled = true; if (back) back.disabled = true;
-        const winner = eligible[Math.floor(Math.random() * eligible.length)];
-        freePackChances--;
-        if (!claimPackPlayer(pack.id, winner)) {
-          freePackChances++; savePackChances();
-          button.disabled = false; if (back) back.disabled = false;
-          return toast("تعذر حفظ اللاعب — جرّب تاني");
+        button.textContent = "جاري فتح الحزمة…";
+        let opened = null;
+        try { opened = await ggPackOpenRemote(pack.id); } catch (_) { opened = null; }
+        if (!opened || opened.status !== "ok") {
+          freePackChances = 0; savePackChances(); ggPackRefreshCounters();
+          button.disabled = true; button.classList.add("g");
+          button.textContent = opened && opened.status === "all_won" ? "تم جمع كل لاعبي الحزمة" : "لا توجد فرص فتح";
+          if (back) back.disabled = false;
+          return toast(button.textContent);
         }
-        setPackPending(pack.id, cardRef(winner), true);
+        const winner = findPlayer(opened.card_ref);
+        if (!winner) { if (back) back.disabled = false; return toast("تعذر تحميل الكارت — جرّب تاني"); }
+        freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : Math.max(0, freePackChances - 1);
+        setPackPending(pack.id, opened.card_ref, true);
         savePackChances();
         const count = $("pack-opening-count"); if (count) count.textContent = String(freePackChances);
         button.textContent = "جاري فتح الحزمة…";
@@ -441,4 +505,5 @@
         else toast(`كسبت ${winner.n}`);
       };
     }
+
 
