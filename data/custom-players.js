@@ -8119,5 +8119,28 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Barcelona",
     "league": "LaLiga"
+  },
+  {
+    "n": "Ronald Araújo",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 80,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-ronald-araujo-lfc27.webp", "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
   }
 ];
