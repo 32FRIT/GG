@@ -21,6 +21,7 @@
         if (!Number.isSafeInteger(available) || available < player.price) return toast("رصيد الكوينز غير كافٍ لشراء اللاعب");
         const previous = snapshotClubProgress();
         const storeBefore = loadClubStore();
+        ggCoinTag("spend", "market_player");
         guestProgress.coins = available - player.price;
         if (!addToClubStore(player)) { restoreClubProgress(previous); saveClubStore(storeBefore); return; }
         if (!commitClubProgress(previous)) { saveClubStore(storeBefore); return; }
@@ -49,6 +50,7 @@
       if (club.confirmed) {
         const nextCoins = available - player.price;
         if (!Number.isSafeInteger(nextCoins)) return toast("رصيد الكوينز غير صالح");
+        ggCoinTag(nextCoins >= guestProgress.coins ? "refund" : "spend", "market_player_swap");
         guestProgress.coins = nextCoins;
       }
       if (oldName) swapDifference = player.price - oldCost;
@@ -96,7 +98,7 @@
         if (club.confirmed && guestProgress.coins < price) return toast("رصيد الكوينز غير كافٍ");
       }
       const previous = snapshotClubProgress();
-      if (club.confirmed) guestProgress.coins += oldCost - price;
+      if (club.confirmed) { ggCoinTag(oldCost - price >= 0 ? "refund" : "spend", "market_coach"); guestProgress.coins += oldCost - price; }
       if (oldName) {
         club.coaches = club.coaches.filter(name => name !== oldName);
         delete club.assetCosts.coaches[oldName];
@@ -127,7 +129,7 @@
         if (guestProgress.coins < FORMATION_PRICE) return toast("رصيد الكوينز غير كافٍ");
       }
       const previous = snapshotClubProgress();
-      if (club.confirmed) guestProgress.coins -= FORMATION_PRICE;
+      if (club.confirmed) { ggCoinTag("spend", "market_formation"); guestProgress.coins -= FORMATION_PRICE; }
       club.ownedFormations.push(formation.id);
       club.assetCosts.formations[formation.id] = FORMATION_PRICE;
       if (!commitClubProgress(previous)) return screenMarket();

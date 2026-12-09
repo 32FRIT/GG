@@ -376,6 +376,7 @@
       const player = pool[Math.floor(Math.random() * pool.length)];
       const previous = snapshotClubProgress();
       const previousStore = loadClubStore();
+      ggCoinTag("spend", "pack_rating");
       guestProgress.coins -= pack.price;
       const status = addPlayersToClub([player], player.p)[0];
       if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
