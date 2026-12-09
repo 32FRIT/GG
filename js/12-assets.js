@@ -20,9 +20,10 @@
       enterAnyway: "ادخل بردو"
     };
     const assetManager = (() => {
-      const version = (typeof FUT_DATA !== "undefined" && FUT_DATA.snapshot) || "v1";
+      /* نسخة بيانات الصور: كانت بتاخد تاريخ fut-data.snapshot، والقيمة دي محفوظة زي ما هي
+         عشان الأجهزة اللي حمّلت الصور قبل كده ما تعيدش التحميل. */
+      const version = "2026-11-14";
       const urls = [...new Set([
-        ...Object.values(typeof CARD_ART !== "undefined" ? CARD_ART : {}),
         ...Object.values(typeof COACH_ART !== "undefined" ? COACH_ART : {}),
         ...P.map(player => player.art),
         "./Background.jpg"

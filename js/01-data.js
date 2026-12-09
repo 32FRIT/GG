@@ -6,8 +6,7 @@
       if (target) target.innerHTML = `<div class="rows"><div class="row"><span class="n">${message}</span></div></div>`;
       throw new Error(message);
     }
-    if (typeof FUT_DATA === "undefined" || !FUT_DATA ||
-      !Array.isArray(FUT_DATA.players) || !Array.isArray(FUT_DATA.coaches)) {
+    if (!Array.isArray(window.GG_CUSTOM_PLAYERS) || !Array.isArray(window.GG_COACHES)) {
       fatalStartup("بيانات اللعبة الأساسية مش موجودة أو غير صالحة.");
     }
     const CUSTOM_POSITION_GROUP = {
@@ -15,41 +14,37 @@
       CDM: "M", CM: "M", CAM: "M", LM: "M", RM: "M",
       LW: "F", RW: "F", ST: "F"
     };
-    const playerCatalog = new Map(FUT_DATA.players.map(player =>
-      [String(player.n).trim().toLowerCase(), player]));
+    /* كل اللاعبين من data/custom-players.js — ده المصدر الوحيد لبيانات اللاعبين. */
     const customPlayerRecords = window.GG_CUSTOM_PLAYERS;
-    if (!Array.isArray(customPlayerRecords)) {
-      console.warn("Custom player catalog is missing or invalid.");
-    } else {
-      customPlayerRecords.forEach((player, index) => {
-        const name = player && typeof player.n === "string" ? player.n.trim() : "";
-        const role = player && typeof player.role === "string" ? player.role.toUpperCase() : "";
-        const alt = player && Array.isArray(player.alt) ? player.alt.map(value =>
-          typeof value === "string" ? value.toUpperCase() : "") : [];
-        const art = player && typeof player.art === "string" ? player.art : "";
-        const valid = !!name && name.length <= 28 && !!CUSTOM_POSITION_GROUP[role] &&
-          Number.isInteger(player.r) && player.r >= 1 && player.r <= 99 &&
-          Number.isSafeInteger(player.price) && player.price > 0 &&
-          alt.every(value => !!CUSTOM_POSITION_GROUP[value] && value !== role) &&
-          new Set(alt).size === alt.length &&
-          art.startsWith("./assets/custom-cards/") && !art.includes("..") && /\.webp$/i.test(art);
-        if (!valid) {
-          console.warn("Ignoring invalid custom player record:", index + 1);
-          return;
-        }
-        playerCatalog.set(name.toLowerCase(), {
-          ...player,
-          n: name,
-          p: CUSTOM_POSITION_GROUP[role],
-          role,
-          alt,
-          nat: typeof player.nat === "string" ? player.nat : "Custom",
-          club: typeof player.club === "string" ? player.club : "Custom",
-          art,
-          isCustom: true
-        });
+    const playerCatalog = new Map();
+    customPlayerRecords.forEach((player, index) => {
+      const name = player && typeof player.n === "string" ? player.n.trim() : "";
+      const role = player && typeof player.role === "string" ? player.role.toUpperCase() : "";
+      const alt = player && Array.isArray(player.alt) ? player.alt.map(value =>
+        typeof value === "string" ? value.toUpperCase() : "") : [];
+      const art = player && typeof player.art === "string" ? player.art : "";
+      const valid = !!name && name.length <= 28 && !!CUSTOM_POSITION_GROUP[role] &&
+        Number.isInteger(player.r) && player.r >= 1 && player.r <= 99 &&
+        Number.isSafeInteger(player.price) && player.price > 0 &&
+        alt.every(value => !!CUSTOM_POSITION_GROUP[value] && value !== role) &&
+        new Set(alt).size === alt.length &&
+        art.startsWith("./assets/custom-cards/") && !art.includes("..") && /\.webp$/i.test(art);
+      if (!valid) {
+        console.warn("Ignoring invalid custom player record:", index + 1);
+        return;
+      }
+      playerCatalog.set(name.toLowerCase(), {
+        ...player,
+        n: name,
+        p: CUSTOM_POSITION_GROUP[role],
+        role,
+        alt,
+        nat: typeof player.nat === "string" ? player.nat : "Custom",
+        club: typeof player.club === "string" ? player.club : "Custom",
+        art,
+        isCustom: true
       });
-    }
+    });
     const P = [...playerCatalog.values()].map(player => {
       const role = String(player.role || player.p || "").toUpperCase();
       return {
@@ -67,7 +62,6 @@
         suggestedPrice: player.suggestedPrice,
         rarity: player.rarity,
         isIcon: player.isIcon,
-        eaId: player.eaId,
         art: player.art,
         stats: player.stats && typeof player.stats === "object" ? player.stats : null,
         statColor: typeof player.statColor === "string" ? player.statColor : "",
@@ -139,15 +133,14 @@
 
     /* ===== هوية الكارت (card id) =====
        الاسم بقى للعرض بس. كل كارت له id ثابت، والملكية (تشكيلة / أضافي / رستر / بطولات)
-       بتتخزن بالـid مش بالاسم. الكارت القديم اللي مفيش فيه id بياخده من ملف صورته
-       (المسار مجمّد ومش بيتغير)، أو من eaId لكروت fut-data. */
+       بتتخزن بالـid مش بالاسم. الكارت اللي مفيش فيه id بياخده من ملف صورته
+       (المسار مجمّد ومش بيتغير). */
     function cardIdFor(player) {
       const saved = player && typeof player.id === "string" ? player.id.trim() : "";
       if (saved) return saved;
       const art = player && typeof player.art === "string" ? player.art : "";
       const artSlug = art ? art.split("/").pop().replace(/\.(webp|png|jpe?g)$/i, "") : "";
       if (artSlug) return artSlug;
-      if (player && Number.isSafeInteger(player.eaId) && player.eaId > 0) return "fut-" + player.eaId;
       return "c-" + String((player && player.n) || "").trim().toLowerCase()
         .replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-+|-+$/g, "");
     }
@@ -202,7 +195,7 @@
     const coachTierOf = coach => coach.tier === "legendary" || coach.tier === "regular" || coach.tier === "weak"
       ? coach.tier
       : coach.r >= 85 ? "legendary" : coach.r >= 79 ? "regular" : "weak";
-    const COACHES = FUT_DATA.coaches.map(coach => ({
+    const COACHES = window.GG_COACHES.map(coach => ({
       id: coach.id,
       n: coach.n,
       tier: coachTierOf(coach),
@@ -440,7 +433,7 @@
       if (playsRole(player, role)) return "alt";
       return playsGroup(player, POSITION_GROUP[role]) ? "group" : "out";
     };
-    /* Main role + optional extra roles ("alt" in fut-data.js). */
+    /* Main role + optional extra roles ("alt" in custom-players.js). */
     const playerRoles = player => [player.role, ...(player.alt || [])];
     const playsRole = (player, role) => playerRoles(player).includes(role);
     const playerGroups = player => [...new Set(playerRoles(player).map(role => POSITION_GROUP[role]).filter(Boolean))];

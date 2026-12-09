@@ -64,7 +64,7 @@
       add("أسماء المدربين فريدة", uniq(COACHES.map(c => c.n)));
       add("تقييمات المدربين صالحة", COACHES.every(c => Number.isInteger(c.r) && c.r >= 1 && c.r <= 99));
 
-      const missingCards = P.filter(p => !p.art && !CARD_ART[p.eaId]).map(p => p.n);
+      const missingCards = P.filter(p => !p.art).map(p => p.n);
       add("كل اللاعبين عندهم صورة كارت", missingCards.length === 0, missingCards.slice(0, 5).join(", "));
       const invalidCustomCards = P.filter(p => p.isCustom &&
         (!p.art || !Number.isSafeInteger(p.price) || p.price <= 0 ||
@@ -80,23 +80,9 @@
       add("كروت المطور الإضافية موجودة في بيانات اللعبة",
         Array.isArray(window.GG_CUSTOM_PLAYERS) && invalidCustomRecords.length === 0,
         invalidCustomRecords.map(record => record && record.n).slice(0, 5).join(", "));
-      const measureCardWidth = player => {
-        const wrapper = document.createElement("div");
-        wrapper.style.cssText = "position:fixed;left:-10000px;top:0;width:200px";
-        wrapper.innerHTML = cardHTML(player);
-        document.body.appendChild(wrapper);
-        const card = wrapper.firstElementChild;
-        const width = card ? parseFloat(getComputedStyle(card).width) : 0;
-        wrapper.remove();
-        return width;
-      };
-      const customCard = P.find(player => player.isCustom && player.art);
-      const standardCard = P.find(player => !player.isCustom && CARD_ART[player.eaId]);
-      const customCardWidth = customCard ? measureCardWidth(customCard) : null;
-      const standardCardWidth = standardCard ? measureCardWidth(standardCard) : null;
-      add("كروت المطور أصغر دون تغيير الكروت العادية",
-        !customCard || !standardCard || customCardWidth < standardCardWidth,
-        customCard ? `مخصص ${customCardWidth}px · عادي ${standardCardWidth}px` : "لا يوجد كارت مخصص");
+      add("كل كروت الكتالوج من custom-players",
+        P.every(player => player.isCustom && player.art),
+        P.filter(player => !player.isCustom).slice(0, 5).map(player => player.n).join(", "));
       const missingCoaches = COACHES.filter(c => !COACH_ART[c.id]).map(c => c.n);
       add("كل المدربين عندهم صورة", missingCoaches.length === 0, missingCoaches.slice(0, 5).join(", "));
 
@@ -593,7 +579,7 @@
       return {
         checks,
         bootError: window.__GG_BOOT_ERROR || null,
-        cards: [...new Set([...Object.values(CARD_ART), ...P.map(player => player.art).filter(Boolean)])],
+        cards: [...new Set(P.map(player => player.art).filter(Boolean))],
         coaches: Object.values(COACH_ART),
         background: "./Background.jpg",
         roomCodeLength: ROOM_CODE_LENGTH

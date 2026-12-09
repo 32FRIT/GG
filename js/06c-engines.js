@@ -2509,11 +2509,6 @@ function teamOverall(team, formation, coach) {
     }
   }
 
-/* مدرب الخصم: من غير كده تقييم الخصم كان بياخد مدربي أنا. */
-function oppCoach() {
-    return (CG.opp && CG.opp.coach) || (CG.preOpp && CG.preOpp.coach) || (CG.oppPre && CG.oppPre.coach) || null;
-  }
-
 function playersForFormation(setup, formationId) {
     if (formationId === setup.club.formation) return setup.team.slice();
     return formationFits(setup.team, formationId) ? alignTeamToFormation(setup.team.slice(), formationId) : setup.team.slice();

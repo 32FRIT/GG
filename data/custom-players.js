@@ -15,7 +15,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "legendary",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 96,
       "mid": 99,
@@ -41,7 +40,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 96,
       "mid": 97,
@@ -65,7 +63,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 97,
       "mid": 94,
@@ -87,7 +84,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 99,
       "mid": 83,
@@ -111,7 +107,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "legendary",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 98,
       "mid": 80,
@@ -139,7 +134,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "legendary",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 95,
       "mid": 90,
@@ -165,7 +159,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 88,
       "mid": 97,
@@ -190,7 +183,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 96,
       "mid": 92,
@@ -214,7 +206,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 94,
       "mid": 78,
@@ -241,7 +232,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 66,
       "mid": 85,
@@ -265,7 +255,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 92,
       "mid": 86,
@@ -289,7 +278,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 92,
       "mid": 91,
@@ -313,7 +301,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 52,
       "mid": 72,
@@ -335,7 +322,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 76,
       "mid": 86,
@@ -361,7 +347,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 93,
@@ -383,7 +368,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 92,
       "mid": 77,
@@ -405,7 +389,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 97,
       "mid": 72,
@@ -427,7 +410,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 12,
       "mid": 37,
@@ -454,7 +436,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 74,
       "mid": 97,
@@ -478,7 +459,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 76,
       "mid": 85,
@@ -502,7 +482,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 95,
       "mid": 80,
@@ -528,7 +507,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 76,
       "mid": 81,
@@ -550,7 +528,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 97,
       "mid": 70,
@@ -577,7 +554,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 77,
       "mid": 88,
@@ -601,7 +577,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 52,
       "mid": 74,
@@ -625,7 +600,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 95,
       "mid": 84,
@@ -655,7 +629,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 84,
       "mid": 90,
@@ -679,7 +652,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 96,
       "mid": 72,
@@ -701,7 +673,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 48,
       "mid": 65,
@@ -726,7 +697,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 88,
       "mid": 90,
@@ -753,7 +723,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 82,
@@ -777,7 +746,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 6,
       "mid": 38,
@@ -804,7 +772,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 88,
       "mid": 82,
@@ -828,7 +795,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 55,
       "mid": 67,
@@ -857,7 +823,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 79,
       "mid": 95,
@@ -883,7 +848,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 45,
       "mid": 86,
@@ -905,7 +869,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 62,
       "mid": 66,
@@ -929,7 +892,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 86,
       "mid": 93,
@@ -953,7 +915,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 62,
       "mid": 90,
@@ -979,7 +940,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 86,
       "mid": 75,
@@ -1001,7 +961,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 55,
       "mid": 68,
@@ -1023,7 +982,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 13,
       "mid": 35,
@@ -1047,7 +1005,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 10,
       "mid": 35,
@@ -1073,7 +1030,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 82,
       "mid": 75,
@@ -1100,7 +1056,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 89,
       "mid": 95,
@@ -1125,7 +1080,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 66,
       "mid": 97,
@@ -1149,7 +1103,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 86,
       "mid": 92,
@@ -1171,7 +1124,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 92,
       "mid": 82,
@@ -1196,7 +1148,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 85,
       "mid": 94,
@@ -1220,7 +1171,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 65,
       "mid": 96,
@@ -1242,7 +1192,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 51,
       "mid": 70,
@@ -1264,7 +1213,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 10,
       "mid": 41,
@@ -1288,7 +1236,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 92,
@@ -1315,7 +1262,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 85,
@@ -1337,7 +1283,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 86,
@@ -1361,7 +1306,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 7,
       "mid": 40,
@@ -1388,7 +1332,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 86,
       "mid": 90,
@@ -1412,7 +1355,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 94,
       "mid": 79,
@@ -1437,7 +1379,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 89,
       "mid": 79,
@@ -1462,7 +1403,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 77,
       "mid": 95,
@@ -1487,7 +1427,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 85,
@@ -1512,7 +1451,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 70,
       "mid": 95,
@@ -1539,7 +1477,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 77,
@@ -1568,7 +1505,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 87,
@@ -1593,7 +1529,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 78,
@@ -1618,7 +1553,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 68,
       "mid": 94,
@@ -1642,7 +1576,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 79,
       "mid": 90,
@@ -1669,7 +1602,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 95,
       "mid": 77,
@@ -1691,7 +1623,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 94,
       "mid": 70,
@@ -1715,7 +1646,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 75,
@@ -1737,7 +1667,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 50,
       "mid": 68,
@@ -1761,7 +1690,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 50,
       "mid": 64,
@@ -1785,7 +1713,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 77,
       "mid": 80,
@@ -1809,7 +1736,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 11,
       "mid": 35,
@@ -1835,7 +1761,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 45,
       "mid": 62,
@@ -1860,7 +1785,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 83,
       "mid": 85,
@@ -1884,7 +1808,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 92,
       "mid": 70,
@@ -1906,7 +1829,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 94,
       "mid": 80,
@@ -1928,7 +1850,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 92,
       "mid": 74,
@@ -1955,7 +1876,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 77,
@@ -1980,7 +1900,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 77,
       "mid": 90,
@@ -2002,7 +1921,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 48,
       "mid": 68,
@@ -2026,7 +1944,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 95,
       "mid": 68,
@@ -2048,7 +1965,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 6,
       "mid": 39,
@@ -2078,7 +1994,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 76,
@@ -2103,7 +2018,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 69,
       "mid": 88,
@@ -2130,7 +2044,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 89,
       "mid": 89,
@@ -2160,7 +2073,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 82,
@@ -2184,7 +2096,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 75,
@@ -2209,7 +2120,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 90,
       "mid": 82,
@@ -2234,7 +2144,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 76,
       "mid": 86,
@@ -2256,7 +2165,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 89,
       "mid": 74,
@@ -2283,7 +2191,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 87,
       "mid": 81,
@@ -2310,7 +2217,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 78,
       "mid": 85,
@@ -2335,7 +2241,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 70,
       "mid": 88,
@@ -2359,7 +2264,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 53,
       "mid": 66,
@@ -2383,7 +2287,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 75,
       "mid": 85,
@@ -2407,7 +2310,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 76,
       "mid": 83,
@@ -2433,7 +2335,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 52,
       "mid": 67,
@@ -2455,7 +2356,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 11,
       "mid": 36,
@@ -2479,7 +2379,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 82,
       "mid": 90,
@@ -2504,7 +2403,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 88,
       "mid": 90,
@@ -2528,7 +2426,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 74,
       "mid": 83,
@@ -2550,7 +2447,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 93,
       "mid": 78,
@@ -2572,7 +2468,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 94,
       "mid": 80,
@@ -2594,7 +2489,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 94,
       "mid": 79,
@@ -2616,7 +2510,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 84,
       "mid": 90,
@@ -2641,7 +2534,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "special",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 88,
       "mid": 85,
@@ -2665,7 +2557,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 53,
       "mid": 65,
@@ -2687,7 +2578,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 76,
@@ -2713,7 +2603,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 79,
       "mid": 88,
@@ -2738,7 +2627,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 81,
@@ -2762,7 +2650,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 48,
       "mid": 63,
@@ -2786,7 +2673,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 76,
       "mid": 89,
@@ -2808,7 +2694,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 74,
       "mid": 79,
@@ -2836,7 +2721,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 80,
       "mid": 95,
@@ -2858,7 +2742,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 13,
       "mid": 38,
@@ -2880,7 +2763,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "stats": {
       "atk": 14,
       "mid": 38,
@@ -2904,7 +2786,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 51,
       "mid": 66,
@@ -2928,7 +2809,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 87,
       "mid": 83,
@@ -2955,7 +2835,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 91,
       "mid": 83,
@@ -2977,7 +2856,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 87,
       "mid": 76,
@@ -3002,7 +2880,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 83,
       "mid": 86,
@@ -3027,7 +2904,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "stats": {
       "atk": 96,
       "mid": 82,
@@ -3049,7 +2925,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-giorgio-chiellini-ou08g.webp", "noTop": true,
     "stats": {
       "atk": 79,
@@ -3076,7 +2951,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-jamal-musiala-1xm7z4s.webp", "noTop": true,
     "stats": {
       "atk": 84,
@@ -3100,7 +2974,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-jan-oblak-1h7yu2p.webp", "noTop": true,
     "stats": {
       "atk": 7,
@@ -3127,7 +3000,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-juan-rom-n-riquelme-1545cru.webp", "noTop": true,
     "frame": {"zoom": 120, "x": 50, "y": 0.0},
     "stats": {
@@ -3153,7 +3025,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-laurent-blanc-1nqvcu0.webp", "noTop": true,
     "stats": {
       "atk": 53,
@@ -3178,7 +3049,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-lautaro-mart-nez-14ps55f.webp", "noTop": true,
     "stats": {
       "atk": 88,
@@ -3204,7 +3074,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-maicon-c7y7ey.webp", "noTop": true,
     "stats": {
       "atk": 78,
@@ -3229,7 +3098,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-mario-kempes-1qzwmqw.webp", "noTop": true,
     "stats": {
       "atk": 88,
@@ -3254,7 +3122,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-michael-laudrup-kuvpsv.webp", "noTop": true,
     "stats": {
       "atk": 86,
@@ -3276,7 +3143,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-michael-owen-14z846v.webp", "noTop": true,
     "stats": {
       "atk": 92,
@@ -3298,7 +3164,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-miroslav-klose-ly4fis.webp", "noTop": true,
     "stats": {
       "atk": 90,
@@ -3322,7 +3187,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-patrick-vieira-1r54vop.webp", "noTop": true,
     "stats": {
       "atk": 69,
@@ -3344,7 +3208,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-petr-ech-1tr53lt.webp", "noTop": true,
     "stats": {
       "atk": 11,
@@ -3366,7 +3229,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-rapha-l-varane-12axnlp.webp", "noTop": true,
     "stats": {
       "atk": 49,
@@ -3388,7 +3250,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-robert-lewandowski-nj257x.webp", "noTop": true,
     "stats": {
       "atk": 88,
@@ -3412,7 +3273,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-robin-van-persie-12ap1eg.webp", "noTop": true,
     "stats": {
       "atk": 89,
@@ -3436,7 +3296,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-steven-gerrard-qh0m5j.webp", "noTop": true,
     "stats": {
       "atk": 75,
@@ -3460,7 +3319,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-alessandro-bastoni-1h7tgtj.webp", "noTop": true,
     "stats": {
       "atk": 47,
@@ -3486,7 +3344,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-alexis-mac-allister-8x4fls.webp", "noTop": true,
     "stats": {
       "atk": 78,
@@ -3513,7 +3370,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-bradley-barcola-fr5nyu.webp", "noTop": true,
     "stats": {
       "atk": 87,
@@ -3540,7 +3396,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-claude-mak-l-l-1lkg1lv.webp", "noTop": true,
     "stats": {
       "atk": 68,
@@ -3566,7 +3421,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-cole-palmer-hk78cz.webp", "noTop": true,
     "stats": {
       "atk": 83,
@@ -3593,7 +3447,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-david-alaba-1u98onc.webp", "noTop": true,
     "stats": {
       "atk": 44,
@@ -3621,7 +3474,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-antoine-semenyo-d1viej.webp", "noTop": true,
     "stats": {
       "atk": 77,
@@ -3654,7 +3506,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-ricardo-horta-12ac94l.webp", "noTop": true,
     "stats": {
       "atk": 78,
@@ -3685,7 +3536,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-rayan-cherki-vfnmlw.webp", "noTop": true,
     "stats": {
       "atk": 79,
@@ -3715,7 +3565,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-rayan-a-t-nouri-znqzea.webp", "noTop": true,
     "stats": {
       "atk": 64,
@@ -3743,7 +3592,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-milan-kriniar-1y9ttzp.webp", "noTop": true,
     "stats": {
       "atk": 46,
@@ -3774,7 +3622,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-lucas-hern-ndez-1c8a0zw.webp", "noTop": true,
     "stats": {
       "atk": 43,
@@ -3802,7 +3649,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": null,
     "art": "./assets/custom-cards/custom-reece-james-13f4utj.webp", "noTop": true,
     "stats": {
       "atk": 70,
@@ -3830,7 +3676,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 220901,
     "stats": {
       "atk": 13,
       "mid": 34,
@@ -3856,7 +3701,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 234378,
     "stats": {
       "atk": 66,
       "mid": 89,
@@ -3880,7 +3724,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": 49369,
     "stats": {
       "atk": 88,
       "mid": 78,
@@ -3904,7 +3747,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": 247703,
     "stats": {
       "atk": 86,
       "mid": 73,
@@ -3928,7 +3770,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 213331,
     "stats": {
       "atk": 47,
       "mid": 62,
@@ -3952,7 +3793,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50548108,
     "stats": {
       "atk": 48,
       "mid": 68,
@@ -3979,7 +3819,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241486,
     "stats": {
       "atk": 71,
       "mid": 78,
@@ -4003,7 +3842,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 246191,
     "stats": {
       "atk": 89,
       "mid": 72,
@@ -4029,7 +3867,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 192985,
     "stats": {
       "atk": 80,
       "mid": 91,
@@ -4053,7 +3890,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 207865,
     "stats": {
       "atk": 47,
       "mid": 62,
@@ -4079,7 +3915,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 222665,
     "stats": {
       "atk": 80,
       "mid": 91,
@@ -4103,7 +3938,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 215698,
     "stats": {
       "atk": 13,
       "mid": 35,
@@ -4129,7 +3963,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 256079,
     "stats": {
       "atk": 62,
       "mid": 88,
@@ -4153,7 +3986,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 224232,
     "stats": {
       "atk": 76,
       "mid": 87,
@@ -4184,7 +4016,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50588323,
     "stats": {
       "atk": 89,
       "mid": 72,
@@ -4211,7 +4042,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": 1605,
     "stats": {
       "atk": 83,
       "mid": 81,
@@ -4235,7 +4065,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 215441,
     "stats": {
       "atk": 90,
       "mid": 75,
@@ -4259,7 +4088,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 232293,
     "stats": {
       "atk": 90,
       "mid": 75,
@@ -4283,7 +4111,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241651,
     "stats": {
       "atk": 86,
       "mid": 78,
@@ -4307,7 +4134,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 243715,
     "stats": {
       "atk": 52,
       "mid": 62,
@@ -4331,7 +4157,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 177683,
     "stats": {
       "atk": 7,
       "mid": 38,
@@ -4355,7 +4180,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 205452,
     "stats": {
       "atk": 45,
       "mid": 65,
@@ -4381,7 +4205,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 247851,
     "stats": {
       "atk": 74,
       "mid": 90,
@@ -4407,7 +4230,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": 243030,
     "stats": {
       "atk": 66,
       "mid": 87,
@@ -4431,7 +4253,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 235073,
     "stats": {
       "atk": 10,
       "mid": 33,
@@ -4455,7 +4276,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 237678,
     "stats": {
       "atk": 47,
       "mid": 61,
@@ -4481,7 +4301,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "eaId": 45674,
     "stats": {
       "atk": 67,
       "mid": 88,
@@ -4507,7 +4326,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50586717,
     "stats": {
       "atk": 67,
       "mid": 86,
@@ -4534,7 +4352,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 256516,
     "stats": {
       "atk": 84,
       "mid": 84,
@@ -4558,7 +4375,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50553345,
     "stats": {
       "atk": 85,
       "mid": 77,
@@ -4584,7 +4400,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 211110,
     "stats": {
       "atk": 83,
       "mid": 90,
@@ -4611,7 +4426,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50573369,
     "stats": {
       "atk": 90,
       "mid": 72,
@@ -4635,7 +4449,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 239818,
     "stats": {
       "atk": 51,
       "mid": 61,
@@ -4659,7 +4472,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 256196,
     "stats": {
       "atk": 47,
       "mid": 62,
@@ -4686,7 +4498,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 194765,
     "stats": {
       "atk": 90,
       "mid": 70,
@@ -4713,7 +4524,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 244260,
     "stats": {
       "atk": 83,
       "mid": 85,
@@ -4741,7 +4551,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 271421,
     "stats": {
       "atk": 87,
       "mid": 77,
@@ -4765,7 +4574,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 210257,
     "stats": {
       "atk": 10,
       "mid": 32,
@@ -4791,7 +4599,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 226271,
     "stats": {
       "atk": 77,
       "mid": 85,
@@ -4817,7 +4624,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 199503,
     "stats": {
       "atk": 66,
       "mid": 86,
@@ -4844,7 +4650,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50592836,
     "stats": {
       "atk": 81,
       "mid": 82,
@@ -4871,7 +4676,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50538165,
     "stats": {
       "atk": 83,
       "mid": 79,
@@ -4897,7 +4701,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 272834,
     "stats": {
       "atk": 74,
       "mid": 90,
@@ -4924,7 +4727,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 50541306,
     "stats": {
       "atk": 73,
       "mid": 86,
@@ -4948,7 +4750,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 228093,
     "stats": {
       "atk": 84,
       "mid": 71,
@@ -4974,7 +4775,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 215914,
     "stats": {
       "atk": 63,
       "mid": 88,
@@ -4998,7 +4798,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 247819,
     "stats": {
       "atk": 49,
       "mid": 64,
@@ -5022,7 +4821,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 234236,
     "stats": {
       "atk": 88,
       "mid": 75,
@@ -5050,7 +4848,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 237692,
     "stats": {
       "atk": 83,
       "mid": 79,
@@ -5074,7 +4871,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 185122,
     "stats": {
       "atk": 9,
       "mid": 39,
@@ -5101,7 +4897,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 243812,
     "stats": {
       "atk": 86,
       "mid": 76,
@@ -5127,7 +4922,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 246104,
     "stats": {
       "atk": 63,
       "mid": 86,
@@ -5153,7 +4947,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 237238,
     "stats": {
       "atk": 78,
       "mid": 84,
@@ -5179,7 +4972,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 232656,
     "stats": {
       "atk": 73,
       "mid": 78,
@@ -5203,7 +4995,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 230869,
     "stats": {
       "atk": 8,
       "mid": 39,
@@ -5230,7 +5021,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 216393,
     "stats": {
       "atk": 72,
       "mid": 85,
@@ -5257,7 +5047,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 216549,
     "stats": {
       "atk": 83,
       "mid": 70,
@@ -5283,7 +5072,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 234396,
     "stats": {
       "atk": 70,
       "mid": 77,
@@ -5310,7 +5098,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241637,
     "stats": {
       "atk": 60,
       "mid": 86,
@@ -5338,7 +5125,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 218667,
     "stats": {
       "atk": 71,
       "mid": 86,
@@ -5365,7 +5151,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 227796,
     "stats": {
       "atk": 83,
       "mid": 75,
@@ -5391,7 +5176,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 242516,
     "stats": {
       "atk": 85,
       "mid": 81,
@@ -5415,7 +5199,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 204935,
     "stats": {
       "atk": 7,
       "mid": 37,
@@ -5442,7 +5225,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 210514,
     "stats": {
       "atk": 70,
       "mid": 77,
@@ -5469,7 +5251,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 251517,
     "stats": {
       "atk": 72,
       "mid": 79,
@@ -5495,7 +5276,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 224293,
     "stats": {
       "atk": 63,
       "mid": 81,
@@ -5522,7 +5302,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 244675,
     "stats": {
       "atk": 81,
       "mid": 87,
@@ -5549,7 +5328,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 223848,
     "stats": {
       "atk": 71,
       "mid": 84,
@@ -5573,7 +5351,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 204638,
     "stats": {
       "atk": 43,
       "mid": 63,
@@ -5597,7 +5374,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 186153,
     "stats": {
       "atk": 10,
       "mid": 32,
@@ -5624,7 +5400,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 245367,
     "stats": {
       "atk": 84,
       "mid": 88,
@@ -5651,7 +5426,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 257279,
     "stats": {
       "atk": 84,
       "mid": 80,
@@ -5677,7 +5451,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 250959,
     "stats": {
       "atk": 64,
       "mid": 80,
@@ -5704,7 +5477,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 242964,
     "stats": {
       "atk": 85,
       "mid": 78,
@@ -5730,7 +5502,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 263578,
     "stats": {
       "atk": 66,
       "mid": 78,
@@ -5754,7 +5525,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 231936,
     "stats": {
       "atk": 72,
       "mid": 74,
@@ -5780,7 +5550,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 236987,
     "stats": {
       "atk": 60,
       "mid": 86,
@@ -5807,7 +5576,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 247394,
     "stats": {
       "atk": 70,
       "mid": 85,
@@ -5834,7 +5602,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 247103,
     "stats": {
       "atk": 45,
       "mid": 60,
@@ -5861,7 +5628,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 235794,
     "stats": {
       "atk": 79,
       "mid": 83,
@@ -5889,7 +5655,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241461,
     "stats": {
       "atk": 85,
       "mid": 79,
@@ -5913,7 +5678,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 229582,
     "stats": {
       "atk": 45,
       "mid": 64,
@@ -5937,7 +5701,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 192883,
     "stats": {
       "atk": 76,
       "mid": 85,
@@ -5964,7 +5727,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 224371,
     "stats": {
       "atk": 83,
       "mid": 79,
@@ -5990,7 +5752,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 212194,
     "stats": {
       "atk": 81,
       "mid": 81,
@@ -6017,7 +5778,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 213345,
     "stats": {
       "atk": 83,
       "mid": 76,
@@ -6044,7 +5804,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 207421,
     "stats": {
       "atk": 81,
       "mid": 77,
@@ -6070,7 +5829,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 223959,
     "stats": {
       "atk": 60,
       "mid": 85,
@@ -6097,7 +5855,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 240243,
     "stats": {
       "atk": 83,
       "mid": 87,
@@ -6121,7 +5878,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 199641,
     "stats": {
       "atk": 7,
       "mid": 38,
@@ -6147,7 +5903,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 225193,
     "stats": {
       "atk": 73,
       "mid": 84,
@@ -6171,7 +5926,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 193698,
     "stats": {
       "atk": 6,
       "mid": 35,
@@ -6198,7 +5952,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 256197,
     "stats": {
       "atk": 42,
       "mid": 61,
@@ -6226,7 +5979,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 208722,
     "stats": {
       "atk": 85,
       "mid": 79,
@@ -6252,7 +6004,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 248148,
     "stats": {
       "atk": 61,
       "mid": 80,
@@ -6276,7 +6027,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 227127,
     "stats": {
       "atk": 9,
       "mid": 37,
@@ -6300,7 +6050,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 243241,
     "stats": {
       "atk": 43,
       "mid": 60,
@@ -6324,7 +6073,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 188335,
     "stats": {
       "atk": 86,
       "mid": 69,
@@ -6348,7 +6096,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 212218,
     "stats": {
       "atk": 41,
       "mid": 63,
@@ -6376,7 +6123,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 231410,
     "stats": {
       "atk": 78,
       "mid": 78,
@@ -6403,7 +6149,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 251470,
     "stats": {
       "atk": 77,
       "mid": 84,
@@ -6427,7 +6172,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 192123,
     "stats": {
       "atk": 82,
       "mid": 71,
@@ -6451,7 +6195,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 232488,
     "stats": {
       "atk": 43,
       "mid": 63,
@@ -6477,7 +6220,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 236703,
     "stats": {
       "atk": 65,
       "mid": 77,
@@ -6501,7 +6243,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 278349,
     "stats": {
       "atk": 45,
       "mid": 57,
@@ -6527,7 +6268,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 229261,
     "stats": {
       "atk": 58,
       "mid": 84,
@@ -6554,7 +6294,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 208333,
     "stats": {
       "atk": 44,
       "mid": 59,
@@ -6581,7 +6320,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 227678,
     "stats": {
       "atk": 41,
       "mid": 60,
@@ -6605,7 +6343,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 210047,
     "stats": {
       "atk": 42,
       "mid": 59,
@@ -6631,7 +6368,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 209499,
     "stats": {
       "atk": 60,
       "mid": 79,
@@ -6657,7 +6393,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 246863,
     "stats": {
       "atk": 57,
       "mid": 85,
@@ -6684,7 +6419,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 235790,
     "stats": {
       "atk": 84,
       "mid": 69,
@@ -6708,7 +6442,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241159,
     "stats": {
       "atk": 41,
       "mid": 60,
@@ -6735,7 +6468,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 246147,
     "stats": {
       "atk": 82,
       "mid": 78,
@@ -6761,7 +6493,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 227647,
     "stats": {
       "atk": 71,
       "mid": 77,
@@ -6785,7 +6516,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 264453,
     "stats": {
       "atk": 41,
       "mid": 61,
@@ -6811,7 +6541,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 260908,
     "stats": {
       "atk": 66,
       "mid": 73,
@@ -6839,7 +6568,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 260247,
     "stats": {
       "atk": 79,
       "mid": 85,
@@ -6865,7 +6593,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 243576,
     "stats": {
       "atk": 66,
       "mid": 71,
@@ -6889,7 +6616,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 251809,
     "stats": {
       "atk": 45,
       "mid": 58,
@@ -6913,7 +6639,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 229476,
     "stats": {
       "atk": 43,
       "mid": 63,
@@ -6937,7 +6662,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 209981,
     "stats": {
       "atk": 14,
       "mid": 35,
@@ -6963,7 +6687,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 183898,
     "stats": {
       "atk": 81,
       "mid": 73,
@@ -6989,7 +6712,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 216354,
     "stats": {
       "atk": 81,
       "mid": 83,
@@ -7016,7 +6738,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 219683,
     "stats": {
       "atk": 73,
       "mid": 84,
@@ -7040,7 +6761,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 236403,
     "stats": {
       "atk": 41,
       "mid": 56,
@@ -7068,7 +6788,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 253396,
     "stats": {
       "atk": 81,
       "mid": 74,
@@ -7095,7 +6814,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 181458,
     "stats": {
       "atk": 85,
       "mid": 72,
@@ -7119,7 +6837,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 212228,
     "stats": {
       "atk": 82,
       "mid": 69,
@@ -7147,7 +6864,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 251852,
     "stats": {
       "atk": 79,
       "mid": 75,
@@ -7171,7 +6887,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 204883,
     "stats": {
       "atk": 9,
       "mid": 37,
@@ -7197,7 +6912,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 244176,
     "stats": {
       "atk": 84,
       "mid": 71,
@@ -7221,7 +6935,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 203263,
     "stats": {
       "atk": 45,
       "mid": 60,
@@ -7247,7 +6960,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 204923,
     "stats": {
       "atk": 60,
       "mid": 81,
@@ -7273,7 +6985,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "silver",
     "isIcon": false,
-    "eaId": 207439,
     "stats": {
       "atk": 66,
       "mid": 81,
@@ -7300,7 +7011,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 236772,
     "stats": {
       "atk": 83,
       "mid": 83,
@@ -7328,7 +7038,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 277179,
     "stats": {
       "atk": 80,
       "mid": 80,
@@ -7356,7 +7065,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 243014,
     "stats": {
       "atk": 88,
       "mid": 80,
@@ -7380,7 +7088,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 239301,
     "stats": {
       "atk": 41,
       "mid": 56,
@@ -7404,7 +7111,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 229558,
     "stats": {
       "atk": 46,
       "mid": 66,
@@ -7431,7 +7137,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241084,
     "stats": {
       "atk": 83,
       "mid": 81,
@@ -7458,7 +7163,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 207410,
     "stats": {
       "atk": 73,
       "mid": 88,
@@ -7485,7 +7189,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 220697,
     "stats": {
       "atk": 76,
       "mid": 87,
@@ -7511,7 +7214,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 241096,
     "stats": {
       "atk": 64,
       "mid": 83,
@@ -7534,7 +7236,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 240130,
     "stats": {
       "atk": 44,
       "mid": 59,
@@ -7559,7 +7260,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 264309,
     "stats": {
       "atk": 84,
       "mid": 80,
@@ -7584,7 +7284,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 248243,
     "stats": {
       "atk": 76,
       "mid": 87,
@@ -7609,7 +7308,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 231281,
     "stats": {
       "atk": 71,
       "mid": 80,
@@ -7634,7 +7332,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 233096,
     "stats": {
       "atk": 68,
       "mid": 75,
@@ -7659,7 +7356,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 257289,
     "stats": {
       "atk": 84,
       "mid": 74,
@@ -7684,7 +7380,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 253149,
     "stats": {
       "atk": 67,
       "mid": 74,
@@ -7709,7 +7404,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 262621,
     "stats": {
       "atk": 13,
       "mid": 34,
@@ -7735,7 +7429,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 228702,
     "art": "./assets/custom-cards/custom-frenkie-de-jong.webp", "noTop": true,
     "isCustom": true,
     "club": "Barcelona",
@@ -7754,7 +7447,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 264240,
     "art": "./assets/custom-cards/custom-gavi.webp", "noTop": true,
     "isCustom": true,
     "club": "Barcelona",
@@ -7773,7 +7465,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 239580,
     "art": "./assets/custom-cards/custom-bremer.webp", "noTop": true,
     "isCustom": true,
     "club": "Juventus",
@@ -7792,7 +7483,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 235243,
     "art": "./assets/custom-cards/custom-matthijs-de-ligt.webp", "noTop": true,
     "isCustom": true,
     "club": "Manchester United",
@@ -7811,7 +7501,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 251805,
     "art": "./assets/custom-cards/custom-jurrien-timber.webp", "noTop": true,
     "isCustom": true,
     "club": "Arsenal",
@@ -7830,7 +7519,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 197781,
     "art": "./assets/custom-cards/custom-isco.webp", "noTop": true,
     "isCustom": true,
     "club": "Real Betis",
@@ -7849,7 +7537,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 234577,
     "art": "./assets/custom-cards/custom-diogo-costa.webp", "noTop": true,
     "isCustom": true,
     "club": "Porto",
@@ -7868,7 +7555,6 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 193080,
     "art": "./assets/custom-cards/custom-de-gea.webp", "noTop": true,
     "isCustom": true,
     "club": "Fiorentina",
@@ -7887,91 +7573,90 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
-    "eaId": 210008,
     "art": "./assets/custom-cards/custom-adrien-rabiot.webp", "noTop": true,
     "isCustom": true,
     "club": "AC Milan",
     "league": "Serie A",
     "frame": {"zoom": 120, "x": 50, "y": 56.5}
   },
-  {"n": "Dean Henderson", "p": "G", "role": "GK", "alt": [], "nat": "England", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 233306, "art": "./assets/custom-cards/custom-dean-henderson.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Jean-Philippe Mateta", "p": "F", "role": "ST", "alt": [], "nat": "France", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236461, "art": "./assets/custom-cards/custom-jean-philippe-mateta.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 12.1}},
-  {"n": "Konstantinos Fortounis", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 203980, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "noTop": true, "stats": {"atk": 62, "mid": 85, "def": 77, "gk": 12}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 5.2}},
-  {"n": "Remo Freuler", "p": "M", "role": "CDM", "alt": [], "nat": "Switzerland", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 202024, "art": "./assets/custom-cards/custom-remo-freuler.webp", "noTop": true, "stats": {"atk": 60, "mid": 83, "def": 75, "gk": 12}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 6.3}},
-  {"n": "Jonathan Burkardt", "p": "F", "role": "ST", "alt": [], "nat": "Germany", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 244257, "art": "./assets/custom-cards/custom-jonathan-burkardt.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Eintracht Frankfurt", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 8.3}},
-  {"n": "Riccardo Orsolini", "p": "M", "role": "RM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 233556, "art": "./assets/custom-cards/custom-riccardo-orsolini.webp", "noTop": true, "stats": {"atk": 82, "mid": 78, "def": 45, "gk": 12}, "isCustom": true, "club": "Bologna", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.4}},
-  {"n": "Son Heung Min", "p": "F", "role": "LW", "alt": [], "nat": "Korea Republic", "era": "C", "r": 87, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 200104, "art": "./assets/custom-cards/custom-son-heung-min.webp", "noTop": true, "stats": {"atk": 85, "mid": 81, "def": 50, "gk": 12}, "isCustom": true, "club": "Los Angeles FC", "league": "MLS", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Kaoru Mitoma", "p": "M", "role": "LM", "alt": [], "nat": "Japan", "era": "C", "r": 78, "price": 650, "suggestedPrice": null, "rarity": "silver", "isIcon": false, "eaId": 255565, "art": "./assets/custom-cards/custom-kaoru-mitoma.webp", "noTop": true, "stats": {"atk": 74, "mid": 72, "def": 45, "gk": 12}, "isCustom": true, "club": "Brighton", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Konrad Laimer", "p": "D", "role": "RB", "alt": [], "nat": "Austria", "era": "C", "r": 82, "price": 15000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 225375, "art": "./assets/custom-cards/custom-konrad-laimer.webp", "noTop": true, "stats": {"atk": 66, "mid": 73, "def": 79, "gk": 12}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 13.7}},
-  {"n": "Kim Min Jae", "p": "D", "role": "CB", "alt": [], "nat": "Korea Republic", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 237086, "art": "./assets/custom-cards/custom-kim-min-jae.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Rodrigo De Paul", "p": "M", "role": "CM", "alt": [], "nat": "Argentina", "era": "C", "r": 84, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 212616, "art": "./assets/custom-cards/custom-rodrigo-de-paul.webp", "noTop": true, "stats": {"atk": 77, "mid": 88, "def": 63, "gk": 12}, "isCustom": true, "club": "Inter Miami", "league": "MLS", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Mattia Zaccagni", "p": "M", "role": "LM", "alt": [], "nat": "Italy", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 220502, "art": "./assets/custom-cards/custom-mattia-zaccagni.webp", "noTop": true, "stats": {"atk": 79, "mid": 77, "def": 50, "gk": 12}, "isCustom": true, "club": "Lazio", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 1.7}},
-  {"n": "Mikel Oyarzabal", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 950, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 230142, "art": "./assets/custom-cards/custom-oyarzabal.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Real Sociedad", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Marc-André ter Stegen", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 84, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 192448, "art": "./assets/custom-cards/custom-marc-andre-ter-stegen.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Ajax", "league": "Eredivisie", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Antony", "p": "F", "role": "RW", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 255475, "art": "./assets/custom-cards/custom-antony.webp", "noTop": true, "stats": {"atk": 85, "mid": 77, "def": 40, "gk": 12}, "isCustom": true, "club": "Real Betis", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 2.1}},
-  {"n": "Murillo", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 79, "price": 700, "suggestedPrice": null, "rarity": "silver", "isIcon": false, "eaId": 278016, "art": "./assets/custom-cards/custom-murillo.webp", "noTop": true, "stats": {"atk": 39, "mid": 54, "def": 78, "gk": 12}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Trincão", "p": "M", "role": "CAM", "alt": [], "nat": "Portugal", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 244778, "art": "./assets/custom-cards/custom-trincao.webp", "noTop": true, "stats": {"atk": 79, "mid": 86, "def": 49, "gk": 12}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 1.1}},
-  {"n": "Gerard Moreno", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 79, "price": 650, "suggestedPrice": null, "rarity": "silver", "isIcon": false, "eaId": 208093, "art": "./assets/custom-cards/custom-gerard-moreno.webp", "noTop": true, "stats": {"atk": 80, "mid": 70, "def": 36, "gk": 12}, "isCustom": true, "club": "Villarreal", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Galeno", "p": "M", "role": "LM", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 239482, "art": "./assets/custom-cards/custom-galeno.webp", "noTop": true, "stats": {"atk": 77, "mid": 75, "def": 48, "gk": 12}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Danilo Pereira", "p": "D", "role": "CB", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 200888, "art": "./assets/custom-cards/custom-danilo-pereira.webp", "noTop": true, "stats": {"atk": 41, "mid": 56, "def": 80, "gk": 12}, "isCustom": true, "club": "Al Ittihad", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 10.1}},
-  {"n": "Koen Casteels", "p": "G", "role": "GK", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 192984, "art": "./assets/custom-cards/custom-koen-casteels.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 81}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 2.3}},
-  {"n": "Mateo Retegui", "p": "F", "role": "ST", "alt": [], "nat": "Italy", "era": "C", "r": 83, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 241850, "art": "./assets/custom-cards/custom-mateo-retegui.webp", "noTop": true, "stats": {"atk": 84, "mid": 74, "def": 40, "gk": 12}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.6}},
-  {"n": "Mohamed Simakan", "p": "D", "role": "CB", "alt": [], "nat": "France", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 243854, "art": "./assets/custom-cards/custom-mohamed-simakan.webp", "noTop": true, "stats": {"atk": 41, "mid": 56, "def": 80, "gk": 12}, "isCustom": true, "club": "Al Nassr", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 5.5}},
-  {"n": "Yannick Carrasco", "p": "F", "role": "LW", "alt": [], "nat": "Belgium", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 208418, "art": "./assets/custom-cards/custom-yannick-carrasco.webp", "noTop": true, "stats": {"atk": 79, "mid": 75, "def": 44, "gk": 12}, "isCustom": true, "club": "Al Shabab", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 5.5}},
-  {"n": "Ibañez", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 247257, "art": "./assets/custom-cards/custom-ibanez.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Nacho Fernández", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 200724, "art": "./assets/custom-cards/custom-nacho-fernandez.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Iago Aspas", "p": "F", "role": "RW", "alt": [], "nat": "Spain", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 192629, "art": "./assets/custom-cards/custom-iago-aspas.webp", "noTop": true, "stats": {"atk": 86, "mid": 78, "def": 41, "gk": 12}, "isCustom": true, "club": "Celta Vigo", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Vangelis Pavlidis", "p": "F", "role": "ST", "alt": [], "nat": "Greece", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 229188, "art": "./assets/custom-cards/custom-vangelis-pavlidis.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Benfica", "league": "Liga Portugal", "frame": {"zoom": 120, "x": 50, "y": 8.1}},
-  {"n": "Matthias Ginter", "p": "D", "role": "CB", "alt": [], "nat": "Germany", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 207862, "art": "./assets/custom-cards/custom-matthias-ginter.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Freiburg", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Edmond Tapsoba", "p": "D", "role": "CB", "alt": [], "nat": "Burkina Faso", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 247263, "art": "./assets/custom-cards/custom-edmond-tapsoba.webp", "noTop": true, "stats": {"atk": 41, "mid": 56, "def": 80, "gk": 12}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Aleix García", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 84, "price": 1000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 228813, "art": "./assets/custom-cards/custom-aleix-garcia.webp", "noTop": true, "stats": {"atk": 76, "mid": 87, "def": 62, "gk": 12}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 4.0}},
-  {"n": "Grimaldo", "p": "M", "role": "LM", "alt": [], "nat": "Spain", "era": "C", "r": 85, "price": 19000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210035, "art": "./assets/custom-cards/custom-grimaldo.webp", "noTop": true, "stats": {"atk": 80, "mid": 78, "def": 51, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 10.5}},
-  {"n": "Ademola Lookman", "p": "F", "role": "ST", "alt": [], "nat": "Nigeria", "era": "C", "r": 83, "price": 750, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 230899, "art": "./assets/custom-cards/custom-ademola-lookman.webp", "noTop": true, "stats": {"atk": 85, "mid": 75, "def": 41, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Morten Hjulmand", "p": "M", "role": "CDM", "alt": [], "nat": "Denmark", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 244669, "art": "./assets/custom-cards/custom-morten-hjulmand.webp", "noTop": true, "stats": {"atk": 62, "mid": 85, "def": 77, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Pablo Barrios", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 272449, "art": "./assets/custom-cards/custom-pablo-barrios.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Koke", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 193747, "art": "./assets/custom-cards/custom-koke.webp", "noTop": true, "stats": {"atk": 74, "mid": 85, "def": 60, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Robin Le Normand", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 233486, "art": "./assets/custom-cards/custom-robin-le-normand.webp", "noTop": true, "stats": {"atk": 43, "mid": 58, "def": 82, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Amir Rrahmani", "p": "D", "role": "CB", "alt": [], "nat": "Kosovo", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 244263, "art": "./assets/custom-cards/custom-amir-rrahmani.webp", "noTop": true, "stats": {"atk": 43, "mid": 58, "def": 82, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Stanislav Lobotka", "p": "M", "role": "CM", "alt": [], "nat": "Slovakia", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 216435, "art": "./assets/custom-cards/custom-stanislav-lobotka.webp", "noTop": true, "stats": {"atk": 76, "mid": 87, "def": 62, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 6.4}},
-  {"n": "Ivan Provedel", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 224987, "art": "./assets/custom-cards/custom-ivan-provedel.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 81}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Manuel Akanji", "p": "D", "role": "CB", "alt": [], "nat": "Switzerland", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 229237, "art": "./assets/custom-cards/custom-manuel-akanji.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "John Stones", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 203574, "art": "./assets/custom-cards/custom-john-stones.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "André-Franck Zambo Anguissa", "p": "M", "role": "CM", "alt": [], "nat": "Cameroon", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 227236, "art": "./assets/custom-cards/custom-andre-franck-zambo-anguissa.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 7.2}},
-  {"n": "Alex Meret", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 225116, "art": "./assets/custom-cards/custom-alex-meret.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 81}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 10.6}},
-  {"n": "Manuel Locatelli", "p": "M", "role": "CDM", "alt": [], "nat": "Italy", "era": "C", "r": 84, "price": 1000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 222077, "art": "./assets/custom-cards/custom-manuel-locatelli.webp", "noTop": true, "stats": {"atk": 63, "mid": 86, "def": 78, "gk": 12}, "isCustom": true, "club": "Juventus", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 2.7}},
-  {"n": "Mattéo Guendouzi", "p": "M", "role": "CDM", "alt": [], "nat": "France", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236496, "art": "./assets/custom-cards/custom-matteo-guendouzi.webp", "noTop": true, "stats": {"atk": 61, "mid": 84, "def": 76, "gk": 12}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Marco Carnesecchi", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 86, "price": 34000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 252154, "art": "./assets/custom-cards/custom-marco-carnesecchi.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Atalanta", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Rui Silva", "p": "G", "role": "GK", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210385, "art": "./assets/custom-cards/custom-rui-silva.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Sporting CP", "league": "Liga Portugal", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Stefan de Vrij", "p": "D", "role": "CB", "alt": [], "nat": "Netherlands", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 198176, "art": "./assets/custom-cards/custom-stefan-de-vrij.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Panathinaikos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 5.4}},
-  {"n": "Vivian", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 248550, "art": "./assets/custom-cards/custom-vivian.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Athletic Club", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Mile Svilar", "p": "G", "role": "GK", "alt": [], "nat": "Serbia", "era": "C", "r": 85, "price": 14000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 230872, "art": "./assets/custom-cards/custom-mile-svilar.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 84}, "isCustom": true, "club": "AS Roma", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Orkun Kökçü", "p": "M", "role": "CM", "alt": [], "nat": "Türkiye", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 243245, "art": "./assets/custom-cards/custom-orkun-kokcu.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Dušan Vlahović", "p": "F", "role": "ST", "alt": [], "nat": "Serbia", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 246430, "art": "./assets/custom-cards/custom-dusan-vlahovic.webp", "noTop": true, "stats": {"atk": 82, "mid": 72, "def": 38, "gk": 12}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Alexander Nübel", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 80, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 223885, "art": "./assets/custom-cards/custom-alexander-nubel.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 79}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Wladimiro Falcone", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 84, "price": 1100, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210676, "art": "./assets/custom-cards/custom-wladimiro-falcone.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Lecce", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Domenico Berardi", "p": "F", "role": "RW", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 210935, "art": "./assets/custom-cards/custom-domenico-berardi.webp", "noTop": true, "stats": {"atk": 85, "mid": 77, "def": 40, "gk": 12}, "isCustom": true, "club": "Sassuolo", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "David Neres", "p": "F", "role": "LW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236632, "art": "./assets/custom-cards/custom-david-neres.webp", "noTop": true, "stats": {"atk": 79, "mid": 75, "def": 44, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Florian Thauvin", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 204970, "art": "./assets/custom-cards/custom-florian-thauvin.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "RC Lens", "league": "Ligue 1", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Éderson", "p": "M", "role": "CM", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 266866, "art": "./assets/custom-cards/custom-ederson.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Atalanta", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Morgan Gibbs-White", "p": "M", "role": "CAM", "alt": [], "nat": "England", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 236015, "art": "./assets/custom-cards/custom-morgan-gibbs-white.webp", "noTop": true, "stats": {"atk": 79, "mid": 86, "def": 49, "gk": 12}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Kalidou Koulibaly", "p": "D", "role": "CB", "alt": [], "nat": "Senegal", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 201024, "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Hilal", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Hakan Çalhanoğlu", "p": "M", "role": "CDM", "alt": [], "nat": "Türkiye", "era": "C", "r": 85, "price": 15000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 208128, "art": "./assets/custom-cards/custom-hakan-calhanoglu.webp", "noTop": true, "stats": {"atk": 64, "mid": 87, "def": 79, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Federico Dimarco", "p": "D", "role": "LB", "alt": [], "nat": "Italy", "era": "C", "r": 86, "price": 35000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 226268, "art": "./assets/custom-cards/custom-federico-dimarco.webp", "noTop": true, "stats": {"atk": 74, "mid": 79, "def": 82, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Giovanni Di Lorenzo", "p": "D", "role": "RB", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 217870, "art": "./assets/custom-cards/custom-giovanni-di-lorenzo.webp", "noTop": true, "stats": {"atk": 66, "mid": 73, "def": 79, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Khéphren Thuram", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 247246, "art": "./assets/custom-cards/custom-khephren-thuram.webp", "noTop": true, "stats": {"atk": 74, "mid": 85, "def": 60, "gk": 12}, "isCustom": true, "club": "Juventus", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Marcos Llorente", "p": "D", "role": "RB", "alt": [], "nat": "Spain", "era": "C", "r": 85, "price": 18000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 226161, "art": "./assets/custom-cards/custom-marcos-llorente.webp", "noTop": true, "stats": {"atk": 69, "mid": 76, "def": 82, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Tijjani Reijnders", "p": "M", "role": "CM", "alt": [], "nat": "Netherlands", "era": "C", "r": 84, "price": 1000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 240638, "art": "./assets/custom-cards/custom-tijjani-reijnders.webp", "noTop": true, "stats": {"atk": 77, "mid": 88, "def": 63, "gk": 12}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Kamil Grabara", "p": "G", "role": "GK", "alt": [], "nat": "Poland", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 228383, "art": "./assets/custom-cards/custom-kamil-grabara.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Juventus", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Romelu Lukaku", "p": "F", "role": "ST", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "eaId": 192505, "art": "./assets/custom-cards/custom-romelu-lukaku.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Dunga", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Brazil", "era": "L", "r": 88, "price": 600000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 192190, "art": "./assets/custom-cards/custom-dunga-inqyhl1.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 86, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Emmanuel Petit", "p": "M", "role": "CDM", "alt": ["LB", "CM"], "nat": "France", "era": "L", "r": 88, "price": 650000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 1620, "art": "./assets/custom-cards/custom-emmanuel-petit-fccefag.webp", "noTop": true, "stats": {"atk": 69, "mid": 86, "def": 86, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Frank Rijkaard", "p": "M", "role": "CDM", "alt": ["CB", "CM"], "nat": "Netherlands", "era": "L", "r": 88, "price": 750000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 214098, "art": "./assets/custom-cards/custom-frank-rijkaard-br2hprg.webp", "noTop": true, "stats": {"atk": 68, "mid": 86, "def": 86, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Xabi Alonso", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Spain", "era": "L", "r": 88, "price": 600000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 45197, "art": "./assets/custom-cards/custom-xabi-alonso-qhfr9s7.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Yaya Touré", "p": "M", "role": "CDM", "alt": ["CM", "CAM"], "nat": "Ivory Coast", "era": "L", "r": 88, "price": 1200000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 20289, "art": "./assets/custom-cards/custom-yaya-toure-6doj23b.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Nemanja Vidić", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 900000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 140601, "art": "./assets/custom-cards/custom-nemanja-vidic-0w6cylw.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Sol Campbell", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 1000000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 243029, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Gianluca Zambrotta", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 650000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 250890, "art": "./assets/custom-cards/custom-gianluca-zambrotta-avh6cgo.webp", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "John Barnes", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 650000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 247515, "art": "./assets/custom-cards/custom-john-barnes-a29mmwt.webp", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Hernán Crespo", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 600000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 7512, "art": "./assets/custom-cards/custom-hernan-crespo-8jzchxt.webp", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Ian Wright", "p": "F", "role": "ST", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 700000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "eaId": 248146, "art": "./assets/custom-cards/custom-ian-wright-zkl3h4g.webp", "noTop": true, "stats": {"atk": 90, "mid": 75, "def": 39, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}}
+  {"n": "Dean Henderson", "p": "G", "role": "GK", "alt": [], "nat": "England", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dean-henderson.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Jean-Philippe Mateta", "p": "F", "role": "ST", "alt": [], "nat": "France", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jean-philippe-mateta.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 12.1}},
+  {"n": "Konstantinos Fortounis", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "noTop": true, "stats": {"atk": 62, "mid": 85, "def": 77, "gk": 12}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 5.2}},
+  {"n": "Remo Freuler", "p": "M", "role": "CDM", "alt": [], "nat": "Switzerland", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-remo-freuler.webp", "noTop": true, "stats": {"atk": 60, "mid": 83, "def": 75, "gk": 12}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 6.3}},
+  {"n": "Jonathan Burkardt", "p": "F", "role": "ST", "alt": [], "nat": "Germany", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jonathan-burkardt.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Eintracht Frankfurt", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 8.3}},
+  {"n": "Riccardo Orsolini", "p": "M", "role": "RM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-riccardo-orsolini.webp", "noTop": true, "stats": {"atk": 82, "mid": 78, "def": 45, "gk": 12}, "isCustom": true, "club": "Bologna", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.4}},
+  {"n": "Son Heung Min", "p": "F", "role": "LW", "alt": [], "nat": "Korea Republic", "era": "C", "r": 87, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-son-heung-min.webp", "noTop": true, "stats": {"atk": 85, "mid": 81, "def": 50, "gk": 12}, "isCustom": true, "club": "Los Angeles FC", "league": "MLS", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Kaoru Mitoma", "p": "M", "role": "LM", "alt": [], "nat": "Japan", "era": "C", "r": 78, "price": 650, "suggestedPrice": null, "rarity": "silver", "isIcon": false, "art": "./assets/custom-cards/custom-kaoru-mitoma.webp", "noTop": true, "stats": {"atk": 74, "mid": 72, "def": 45, "gk": 12}, "isCustom": true, "club": "Brighton", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Konrad Laimer", "p": "D", "role": "RB", "alt": [], "nat": "Austria", "era": "C", "r": 82, "price": 15000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konrad-laimer.webp", "noTop": true, "stats": {"atk": 66, "mid": 73, "def": 79, "gk": 12}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 13.7}},
+  {"n": "Kim Min Jae", "p": "D", "role": "CB", "alt": [], "nat": "Korea Republic", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kim-min-jae.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Rodrigo De Paul", "p": "M", "role": "CM", "alt": [], "nat": "Argentina", "era": "C", "r": 84, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rodrigo-de-paul.webp", "noTop": true, "stats": {"atk": 77, "mid": 88, "def": 63, "gk": 12}, "isCustom": true, "club": "Inter Miami", "league": "MLS", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Mattia Zaccagni", "p": "M", "role": "LM", "alt": [], "nat": "Italy", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mattia-zaccagni.webp", "noTop": true, "stats": {"atk": 79, "mid": 77, "def": 50, "gk": 12}, "isCustom": true, "club": "Lazio", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 1.7}},
+  {"n": "Mikel Oyarzabal", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 950, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-oyarzabal.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Real Sociedad", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Marc-André ter Stegen", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 84, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marc-andre-ter-stegen.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Ajax", "league": "Eredivisie", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Antony", "p": "F", "role": "RW", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-antony.webp", "noTop": true, "stats": {"atk": 85, "mid": 77, "def": 40, "gk": 12}, "isCustom": true, "club": "Real Betis", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 2.1}},
+  {"n": "Murillo", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 79, "price": 700, "suggestedPrice": null, "rarity": "silver", "isIcon": false, "art": "./assets/custom-cards/custom-murillo.webp", "noTop": true, "stats": {"atk": 39, "mid": 54, "def": 78, "gk": 12}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Trincão", "p": "M", "role": "CAM", "alt": [], "nat": "Portugal", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-trincao.webp", "noTop": true, "stats": {"atk": 79, "mid": 86, "def": 49, "gk": 12}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 1.1}},
+  {"n": "Gerard Moreno", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 79, "price": 650, "suggestedPrice": null, "rarity": "silver", "isIcon": false, "art": "./assets/custom-cards/custom-gerard-moreno.webp", "noTop": true, "stats": {"atk": 80, "mid": 70, "def": 36, "gk": 12}, "isCustom": true, "club": "Villarreal", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Galeno", "p": "M", "role": "LM", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-galeno.webp", "noTop": true, "stats": {"atk": 77, "mid": 75, "def": 48, "gk": 12}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Danilo Pereira", "p": "D", "role": "CB", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-danilo-pereira.webp", "noTop": true, "stats": {"atk": 41, "mid": 56, "def": 80, "gk": 12}, "isCustom": true, "club": "Al Ittihad", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 10.1}},
+  {"n": "Koen Casteels", "p": "G", "role": "GK", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-koen-casteels.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 81}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 2.3}},
+  {"n": "Mateo Retegui", "p": "F", "role": "ST", "alt": [], "nat": "Italy", "era": "C", "r": 83, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mateo-retegui.webp", "noTop": true, "stats": {"atk": 84, "mid": 74, "def": 40, "gk": 12}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.6}},
+  {"n": "Mohamed Simakan", "p": "D", "role": "CB", "alt": [], "nat": "France", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mohamed-simakan.webp", "noTop": true, "stats": {"atk": 41, "mid": 56, "def": 80, "gk": 12}, "isCustom": true, "club": "Al Nassr", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 5.5}},
+  {"n": "Yannick Carrasco", "p": "F", "role": "LW", "alt": [], "nat": "Belgium", "era": "C", "r": 81, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-yannick-carrasco.webp", "noTop": true, "stats": {"atk": 79, "mid": 75, "def": 44, "gk": 12}, "isCustom": true, "club": "Al Shabab", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 5.5}},
+  {"n": "Ibañez", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ibanez.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Nacho Fernández", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-nacho-fernandez.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Iago Aspas", "p": "F", "role": "RW", "alt": [], "nat": "Spain", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-iago-aspas.webp", "noTop": true, "stats": {"atk": 86, "mid": 78, "def": 41, "gk": 12}, "isCustom": true, "club": "Celta Vigo", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Vangelis Pavlidis", "p": "F", "role": "ST", "alt": [], "nat": "Greece", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vangelis-pavlidis.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Benfica", "league": "Liga Portugal", "frame": {"zoom": 120, "x": 50, "y": 8.1}},
+  {"n": "Matthias Ginter", "p": "D", "role": "CB", "alt": [], "nat": "Germany", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matthias-ginter.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Freiburg", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Edmond Tapsoba", "p": "D", "role": "CB", "alt": [], "nat": "Burkina Faso", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-edmond-tapsoba.webp", "noTop": true, "stats": {"atk": 41, "mid": 56, "def": 80, "gk": 12}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Aleix García", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 84, "price": 1000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-aleix-garcia.webp", "noTop": true, "stats": {"atk": 76, "mid": 87, "def": 62, "gk": 12}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga", "frame": {"zoom": 120, "x": 50, "y": 4.0}},
+  {"n": "Grimaldo", "p": "M", "role": "LM", "alt": [], "nat": "Spain", "era": "C", "r": 85, "price": 19000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-grimaldo.webp", "noTop": true, "stats": {"atk": 80, "mid": 78, "def": 51, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 10.5}},
+  {"n": "Ademola Lookman", "p": "F", "role": "ST", "alt": [], "nat": "Nigeria", "era": "C", "r": 83, "price": 750, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ademola-lookman.webp", "noTop": true, "stats": {"atk": 85, "mid": 75, "def": 41, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Morten Hjulmand", "p": "M", "role": "CDM", "alt": [], "nat": "Denmark", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morten-hjulmand.webp", "noTop": true, "stats": {"atk": 62, "mid": 85, "def": 77, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Pablo Barrios", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-pablo-barrios.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Koke", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-koke.webp", "noTop": true, "stats": {"atk": 74, "mid": 85, "def": 60, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Robin Le Normand", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-robin-le-normand.webp", "noTop": true, "stats": {"atk": 43, "mid": 58, "def": 82, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Amir Rrahmani", "p": "D", "role": "CB", "alt": [], "nat": "Kosovo", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-amir-rrahmani.webp", "noTop": true, "stats": {"atk": 43, "mid": 58, "def": 82, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Stanislav Lobotka", "p": "M", "role": "CM", "alt": [], "nat": "Slovakia", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stanislav-lobotka.webp", "noTop": true, "stats": {"atk": 76, "mid": 87, "def": 62, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 6.4}},
+  {"n": "Ivan Provedel", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ivan-provedel.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 81}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Manuel Akanji", "p": "D", "role": "CB", "alt": [], "nat": "Switzerland", "era": "C", "r": 83, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-akanji.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "John Stones", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-john-stones.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "André-Franck Zambo Anguissa", "p": "M", "role": "CM", "alt": [], "nat": "Cameroon", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-andre-franck-zambo-anguissa.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 7.2}},
+  {"n": "Alex Meret", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alex-meret.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 81}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 10.6}},
+  {"n": "Manuel Locatelli", "p": "M", "role": "CDM", "alt": [], "nat": "Italy", "era": "C", "r": 84, "price": 1000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-locatelli.webp", "noTop": true, "stats": {"atk": 63, "mid": 86, "def": 78, "gk": 12}, "isCustom": true, "club": "Juventus", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 2.7}},
+  {"n": "Mattéo Guendouzi", "p": "M", "role": "CDM", "alt": [], "nat": "France", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matteo-guendouzi.webp", "noTop": true, "stats": {"atk": 61, "mid": 84, "def": 76, "gk": 12}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Marco Carnesecchi", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 86, "price": 34000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marco-carnesecchi.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Atalanta", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Rui Silva", "p": "G", "role": "GK", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rui-silva.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Sporting CP", "league": "Liga Portugal", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Stefan de Vrij", "p": "D", "role": "CB", "alt": [], "nat": "Netherlands", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stefan-de-vrij.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Panathinaikos", "league": "Super League Greece", "frame": {"zoom": 120, "x": 50, "y": 5.4}},
+  {"n": "Vivian", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vivian.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Athletic Club", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Mile Svilar", "p": "G", "role": "GK", "alt": [], "nat": "Serbia", "era": "C", "r": 85, "price": 14000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mile-svilar.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 84}, "isCustom": true, "club": "AS Roma", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Orkun Kökçü", "p": "M", "role": "CM", "alt": [], "nat": "Türkiye", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-orkun-kokcu.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Dušan Vlahović", "p": "F", "role": "ST", "alt": [], "nat": "Serbia", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dusan-vlahovic.webp", "noTop": true, "stats": {"atk": 82, "mid": 72, "def": 38, "gk": 12}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Alexander Nübel", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 80, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alexander-nubel.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 79}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Wladimiro Falcone", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 84, "price": 1100, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-wladimiro-falcone.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 83}, "isCustom": true, "club": "Lecce", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Domenico Berardi", "p": "F", "role": "RW", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-domenico-berardi.webp", "noTop": true, "stats": {"atk": 85, "mid": 77, "def": 40, "gk": 12}, "isCustom": true, "club": "Sassuolo", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "David Neres", "p": "F", "role": "LW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-david-neres.webp", "noTop": true, "stats": {"atk": 79, "mid": 75, "def": 44, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Florian Thauvin", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-florian-thauvin.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "RC Lens", "league": "Ligue 1", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Éderson", "p": "M", "role": "CM", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ederson.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Atalanta", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Morgan Gibbs-White", "p": "M", "role": "CAM", "alt": [], "nat": "England", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morgan-gibbs-white.webp", "noTop": true, "stats": {"atk": 79, "mid": 86, "def": 49, "gk": 12}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Kalidou Koulibaly", "p": "D", "role": "CB", "alt": [], "nat": "Senegal", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp", "noTop": true, "stats": {"atk": 42, "mid": 57, "def": 81, "gk": 12}, "isCustom": true, "club": "Al Hilal", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Hakan Çalhanoğlu", "p": "M", "role": "CDM", "alt": [], "nat": "Türkiye", "era": "C", "r": 85, "price": 15000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-hakan-calhanoglu.webp", "noTop": true, "stats": {"atk": 64, "mid": 87, "def": 79, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Federico Dimarco", "p": "D", "role": "LB", "alt": [], "nat": "Italy", "era": "C", "r": 86, "price": 35000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-federico-dimarco.webp", "noTop": true, "stats": {"atk": 74, "mid": 79, "def": 82, "gk": 12}, "isCustom": true, "club": "Inter Milan", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Giovanni Di Lorenzo", "p": "D", "role": "RB", "alt": [], "nat": "Italy", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-giovanni-di-lorenzo.webp", "noTop": true, "stats": {"atk": 66, "mid": 73, "def": 79, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Khéphren Thuram", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-khephren-thuram.webp", "noTop": true, "stats": {"atk": 74, "mid": 85, "def": 60, "gk": 12}, "isCustom": true, "club": "Juventus", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Marcos Llorente", "p": "D", "role": "RB", "alt": [], "nat": "Spain", "era": "C", "r": 85, "price": 18000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marcos-llorente.webp", "noTop": true, "stats": {"atk": 69, "mid": 76, "def": 82, "gk": 12}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Tijjani Reijnders", "p": "M", "role": "CM", "alt": [], "nat": "Netherlands", "era": "C", "r": 84, "price": 1000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-tijjani-reijnders.webp", "noTop": true, "stats": {"atk": 77, "mid": 88, "def": 63, "gk": 12}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Kamil Grabara", "p": "G", "role": "GK", "alt": [], "nat": "Poland", "era": "C", "r": 81, "price": 650, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kamil-grabara.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 80}, "isCustom": true, "club": "Juventus", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Romelu Lukaku", "p": "F", "role": "ST", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "price": 700, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-romelu-lukaku.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Dunga", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Brazil", "era": "L", "r": 88, "price": 600000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-dunga-inqyhl1.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 86, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Emmanuel Petit", "p": "M", "role": "CDM", "alt": ["LB", "CM"], "nat": "France", "era": "L", "r": 88, "price": 650000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-emmanuel-petit-fccefag.webp", "noTop": true, "stats": {"atk": 69, "mid": 86, "def": 86, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Frank Rijkaard", "p": "M", "role": "CDM", "alt": ["CB", "CM"], "nat": "Netherlands", "era": "L", "r": 88, "price": 750000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-frank-rijkaard-br2hprg.webp", "noTop": true, "stats": {"atk": 68, "mid": 86, "def": 86, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Xabi Alonso", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Spain", "era": "L", "r": 88, "price": 600000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-xabi-alonso-qhfr9s7.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Yaya Touré", "p": "M", "role": "CDM", "alt": ["CM", "CAM"], "nat": "Ivory Coast", "era": "L", "r": 88, "price": 1200000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-yaya-toure-6doj23b.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Nemanja Vidić", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 900000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-nemanja-vidic-0w6cylw.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Sol Campbell", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 1000000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Gianluca Zambrotta", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 650000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-gianluca-zambrotta-avh6cgo.webp", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "John Barnes", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 650000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-john-barnes-a29mmwt.webp", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Hernán Crespo", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 600000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-hernan-crespo-8jzchxt.webp", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Ian Wright", "p": "F", "role": "ST", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 700000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-ian-wright-zkl3h4g.webp", "noTop": true, "stats": {"atk": 90, "mid": 75, "def": 39, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}}
 ];

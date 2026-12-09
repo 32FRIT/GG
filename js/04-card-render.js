@@ -1,9 +1,4 @@
 /* ================= CARD RENDER ================= */
-    const CARD_ART = {
-      ...(typeof HI_CARD_ART !== "undefined" ? HI_CARD_ART : {})
-    };
-
-
     const swappedCardCache = new Map();
     const swappedCardPending = new Set();
     function swappedPositions(x, role) {
@@ -544,7 +539,7 @@
           } catch (error) { reject(error) }
         };
         img.onerror = () => reject(new Error("card image failed"));
-        img.src = x.art || CARD_ART[x.eaId];
+        img.src = x.art;
       });
     }
     /* رسم الكروت بمركز متغير: طابور واحد بدل ما نرسم كل كروت اللعبة مرة واحدة.
@@ -594,7 +589,7 @@
          لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
          المركز بيتغيّر للمركز اللي بيلعب فيه، والرقم بيبقى تقييمه في الخانة - من غير شارة زيادة. */
       const slotRating = slotCardRating(x, role);
-      let cardArt = x.art || CARD_ART[x.eaId], swapAttr = "";
+      let cardArt = x.art, swapAttr = "";
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);
