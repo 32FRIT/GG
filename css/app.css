@@ -366,9 +366,6 @@
     .asset-progress-text { margin:14px 0 10px;font-size:14px;font-weight:800;color:var(--tx) }
     .asset-progress-text b { color:var(--ac);font-size:20px }
     .asset-progress-text small { display:block;margin-top:5px;color:var(--mu);font-size:11.5px;font-weight:700;line-height:1.5 }
-    /* شارة «إجباري» جنب اسم شاشة التحديث */
-    .asset-update-badge { display:inline-flex;align-items:center;gap:5px;margin-inline-start:7px;padding:3px 9px;border:1px solid rgba(245,196,81,.45);border-radius:999px;background:rgba(245,196,81,.12);color:var(--gold);font-size:11px;font-weight:900;vertical-align:middle }
-    .asset-update-badge::before { content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 7px rgba(245,196,81,.75) }
     .asset-hint { margin-top:10px;color:var(--mu);font-size:11.5px;line-height:1.6 }
     .asset-pill {
   position: fixed; z-index: 80; left: 50%; bottom: calc(env(safe-area-inset-bottom,0px) + 12px); transform: translateX(-50%); width: min(280px,calc(100vw - 28px)); padding: 9px 12px 10px; border: 1px solid rgba(46,224,138,.32); border-radius: 999px; background: rgba(7,19,13,.95); box-shadow: 0 12px 30px rgba(0,0,0,.5); pointer-events: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
