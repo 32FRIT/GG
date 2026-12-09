@@ -125,13 +125,21 @@
      فكل الربط بيحصل من هنا: نبدأ الماتش، نلقط شاشة النتيجة، ونحسب النتيجة. */
   let MATCH = null;      /* {mode:"off"|"on", matchId, oppRating, done, at} */
   let LEAVING = false;   /* أنا اللي سايب الماتش: مينفعش أحسب لنفسي فوز انسحاب */
+  /* منطق الموسم والجدول في ملف الـengine (06d-league-season.js). لو الملف مش موجود
+     اللعبة بتكمل بالديفيجن والريتينج بس، من غير ما الشاشة تتكسر. */
+  const EN = window.GGLeagueSeason || null;
+
   function load() {
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { raw = null; }
-    const st = { v: 1, phase: phaseKey(), off: newSide(), pending: null, lastPhase: null, on: null, onReport: null };
+    const st = { v: 2, phase: phaseKey(), season: null, table: null, lastTable: null, tableSeq: 0, off: newSide(), pending: null, lastPhase: null, on: null, onReport: null };
     if (raw && typeof raw === "object") {
       if (raw.off && typeof raw.off === "object") st.off = Object.assign(newSide(), raw.off);
       if (raw.pending && typeof raw.pending === "object") st.pending = raw.pending;
+      if (raw.season && typeof raw.season === "object") st.season = raw.season;
+      if (raw.table && typeof raw.table === "object") st.table = raw.table;
+      if (raw.lastTable && typeof raw.lastTable === "object") st.lastTable = raw.lastTable;
+      if (Number.isInteger(raw.tableSeq)) st.tableSeq = raw.tableSeq;
       if (typeof raw.phase === "string") st.phase = raw.phase;
       if (raw.lastPhase) st.lastPhase = raw.lastPhase;
       if (raw.on && typeof raw.on === "object") st.on = raw.on;
@@ -139,26 +147,72 @@
     }
     st.off.division = clamp(Math.round(st.off.division) || 10, 1, 10);
     st.off.rating = Math.max(0, Math.round(st.off.rating) || 0);
+    if (st.season) {
+      st.season.bestDiv = clamp(Math.round(st.season.bestDiv) || st.off.division, 1, 10);
+      st.season.played = Math.max(0, Math.round(st.season.played) || 0);
+    }
     return st;
   }
   function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }
 
-  /* لو الشهر اتغير: فيز جديدة. ولو في مباراة اتساب في النص (قفل الصفحة): بتتحسب خسارة */
+  /* ---------- الموسم وجدول الديفيجن ---------- */
+  function freshTable(st) {
+    if (!EN) return null;
+    st.tableSeq = (st.tableSeq || 0) + 1;
+    return EN.newTable(st.off.division, st.off.rating, ((st.season && st.season.index) || 1) + ":" + st.tableSeq);
+  }
+  /* بعد كل ماتش: الجدول بيتقدّم جولة، ولو خلص بنحفظ المركز النهائي للمكافأة */
+  function advanceTable(st, gf, ga) {
+    if (!EN || !st.table) return;
+    st.table = EN.applyMatch(st.table, gf, ga, st.table.seed);
+    if (st.table.done) {
+      const me = EN.standings(st.table).find(row => row.isMe);
+      st.lastTable = { division: st.table.division, position: me ? me.pos : 0, pts: me ? me.pts : 0, at: Date.now() };
+    }
+  }
+  function seasonPlayed(st) { return Math.max(0, (st.season && st.season.played) || 0); }
+  function tablePosition(st) {
+    if (!EN) return 0;
+    /* مركز حقيقي بس: جدول لسه فيه ماتشات للاعب، أو جدول خلص */
+    const me = st.table && st.table.rows ? st.table.rows.me : null;
+    if (st.table && !st.table.done && me && me.p > 0) return EN.myPosition(st.table);
+    if (st.table && st.table.done) return EN.myPosition(st.table);
+    if (st.lastTable) return st.lastTable.position;
+    return 0;
+  }
+  function seasonReward(st) {
+    if (!EN || !st.season) return 0;
+    return EN.rewardFor(st.season.bestDiv, tablePosition(st), seasonPlayed(st));
+  }
+  /* الكوينز: نفس مسار اللعبة (guestProgress + الحفظ اللي بيبعت الفرق للسيرفر) */
+  function grantCoins(amount) {
+    const n = Math.max(0, Math.round(Number(amount) || 0));
+    if (!n || typeof guestProgress === "undefined" || !guestProgress) return 0;
+    guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, (Number(guestProgress.coins) || 0) + n);
+    if (typeof saveGuestProgress === "function") saveGuestProgress();
+    return n;
+  }
+
+  /* كل حاجة بتتظبط من هنا: الموسم (30 يوم)، جدول الديفيجن، ومباراة اتسابت في النص */
   function sync() {
     const st = load();
     let changed = false, notes = [];
+    if (EN && !st.season) { st.season = EN.newSeason(Date.now(), 1, st.off.best_division); changed = true; }
+    if (EN && (!st.table || st.table.division !== st.off.division)) {
+      const had = !!st.table;
+      st.table = freshTable(st);
+      changed = true;
+      if (had && st.off.played > 0) notes.push("ديفيجن جديد: منافسين جداد");
+    }
     const live = window.ggCoach && window.ggCoach.state && window.ggCoach.state.live && MATCH && !MATCH.done;
     if (st.pending && !live) {
       const r = applyResult(st.off, "L", 0, 1, st.pending.oppRating);
       st.off = r.side; st.pending = null; changed = true;
+      advanceTable(st, 0, 1);
+      if (st.season) st.season.played = seasonPlayed(st) + 1;
       notes.push("مباراة اتساب في النص: خسارة");
     }
-    const now = phaseKey();
-    if (st.phase !== now) {
-      st.lastPhase = { phase: st.phase, best_division: st.off.best_division, division: st.off.division, rating: st.off.rating };
-      st.off = phaseReset(st.off); st.phase = now; changed = true;
-      notes.push("فيز جديدة: نزلت 3 ديفيجنات");
-    }
+    if (st.season && st.season.bestDiv > st.off.division) { st.season.bestDiv = st.off.division; changed = true; }
     if (changed) save(st);
     return { st, notes };
   }
@@ -168,13 +222,28 @@
     const st = load();
     const res = info.gf > info.ga ? "W" : info.gf === info.ga ? "D" : "L";
     const r = applyResult(st.off, res, info.gf, info.ga, info.oppRating);
-    st.off = r.side; st.pending = null; save(st);
+    st.off = r.side; st.pending = null;
+    advanceTable(st, info.gf, info.ga);
+    /* اترقّى/اتنزل في الديفيجن: الجدول القديم بيفضل زي ما هو، والجدول الجديد بيبدأ من أول */
+    if (EN && st.table && st.table.division !== st.off.division) st.table = freshTable(st);
+    if (st.season) {
+      st.season.played = seasonPlayed(st) + 1;
+      if (st.season.bestDiv > st.off.division) st.season.bestDiv = st.off.division;
+    }
+    save(st);
     return { res, gf: info.gf, ga: info.ga, delta: r.delta, change: r.change, before: r.before, side: r.side };
   }
   function forfeit(info) {
     const st = load();
     const r = applyResult(st.off, "L", 0, 1, info && info.oppRating);
-    st.off = r.side; st.pending = null; save(st);
+    st.off = r.side; st.pending = null;
+    advanceTable(st, 0, 1);
+    if (EN && st.table && st.table.division !== st.off.division) st.table = freshTable(st);
+    if (st.season) {
+      st.season.played = seasonPlayed(st) + 1;
+      if (st.season.bestDiv > st.off.division) st.season.bestDiv = st.off.division;
+    }
+    save(st);
     return { res: "L", gf: 0, ga: 1, delta: r.delta, change: r.change, before: r.before, side: r.side, forfeit: true };
   }
 
@@ -220,6 +289,32 @@
 .lg-row.me{background:linear-gradient(150deg,#123a26,#0d2418);border-color:rgba(46,224,138,.5)}
 .lg-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
 .lg-row small{color:var(--muted,#9fb0a6);direction:ltr;text-align:left}
+.lg-season{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6);padding:0 4px}
+.lg-season b{color:#fff;font-size:13px}
+.lg-opp-card{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;text-align:right}
+.lg-opp-card:active{transform:scale(.99);filter:brightness(1.06)}
+.lg-opp-logo{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto}
+.lg-opp-logo img{width:34px;height:34px;object-fit:contain}
+.lg-opp-txt{flex:1;min-width:0}
+.lg-opp-txt b{display:block;font-size:15px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-opp-txt small{display:block;font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6)}
+.lg-opp-rate{text-align:center;flex:0 0 auto}
+.lg-opp-rate small{display:block;font-size:10.5px;font-weight:800;color:var(--muted,#9fb0a6)}
+.lg-opp-rate b{font-size:15px;font-weight:900;color:#2ee08a}
+.lg-end{background:linear-gradient(150deg,#3a2f12,#1b1607);border-color:rgba(245,197,66,.45)}
+.lg-end > b{font-size:17px}
+.lg-reward{font-size:22px;font-weight:900;color:#f5c542;direction:ltr}
+.lg-trow{display:grid;grid-template-columns:26px 1fr 34px 62px 30px;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px}
+.lg-trow.me{background:linear-gradient(150deg,#123a26,#0d2418);border-color:rgba(46,224,138,.5)}
+.lg-tpos{font-weight:900;text-align:center;direction:ltr;color:var(--muted,#9fb0a6)}
+.lg-trow.up .lg-tpos{color:#2ee08a}
+.lg-trow.down .lg-tpos{color:#ff6b6b}
+.lg-tteam{display:flex;align-items:center;gap:7px;min-width:0}
+.lg-tteam img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+.lg-tteam b{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-tnum{text-align:center;direction:ltr;font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6);font-variant-numeric:tabular-nums}
+.lg-tpts{text-align:center;font-weight:900;font-size:14px}
+.lg-legend{font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6);text-align:center}
 `;
     document.head.appendChild(s);
   }
@@ -241,6 +336,17 @@
     return { pct: clamp(Math.round(100 * (side.rating - from) / (up - from)), 0, 100), line: `للصعود <b dir="ltr">${side.rating}/${up}</b>` };
   }
 
+  /* شعار النادي/الفريق: نفس دالة الهوية (13-team-identity.js) عشان الشكل يبقى واحد */
+  function crestHTML(identity, px) {
+    try { if (typeof tiCrestSVG === "function") return tiCrestSVG(identity || {}, px || 22); } catch (e) { }
+    return "";
+  }
+  function rivalCrest(rival, px) { return crestHTML({ name: (rival && rival.club) || "منافس", club: rival && rival.club }, px); }
+  function myIdentity() {
+    try { if (typeof loadTeamIdentity === "function") return loadTeamIdentity() || { name: "فريقي" }; } catch (e) { }
+    return { name: "فريقي" };
+  }
+
   function screenLeague(notes, which) {
     if (which === "on" || which === "off") tab = which;
     stopSearch();
@@ -252,8 +358,41 @@
     if (typeof _origPush === "function") _origPush(screenLeague);
     const pi = progressInfo(side);
     if (tab === "on") return screenOnlineTab(notes);
-    const body = `
-  <section class="lg-card">
+    app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
+  <div class="lg-wrap">
+    ${notes.length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
+    <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">أوفلاين</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
+    ${offlineBody(st, side, pi)}
+  </div>`;
+    document.getElementById("bk").onclick = screenHome;
+    app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
+    const play = document.getElementById("lg-play");
+    if (play) play.onclick = playOffline;
+    const oppBtn = document.getElementById("lg-opp");
+    if (oppBtn) oppBtn.onclick = playOffline;
+    const tableBtn = document.getElementById("lg-table");
+    if (tableBtn) tableBtn.onclick = screenTable;
+    const claim = document.getElementById("lg-claim");
+    if (claim) claim.onclick = claimSeason;
+  }
+
+  /* تاب الأوفلاين: الموسم، الديفيجن، الخصم الجاي، والترتيب */
+  function offlineBody(st, side, pi) {
+    const se = EN ? EN.seasonInfo(st.season, Date.now()) : null;
+    const over = !!(se && se.over && st.season && !st.season.claimed);
+    const opp = EN && st.table && !over ? EN.opponentOf(st.table) : null;
+    const meRow = st.table && st.table.rows ? st.table.rows.me : null;
+    const played = meRow ? meRow.p : 0;
+    const seasonLine = se ? `<div class="lg-season"><b>موسم ${se.index}</b><span>${se.over ? "خلص" : se.daysLeft === 1 ? "آخر يوم" : "باقي " + se.daysLeft + " يوم"}</span></div>` : "";
+    const endCard = over ? seasonEndHTML(st, se) : "";
+    const doneCard = EN && st.table && st.table.done ? `<div class="lg-note">خلصت مباريات الجدول${st.lastTable ? " · مركزك #" + st.lastTable.position + " من " + (EN.CFG.TEAMS) : ""}. الجدول الجاي بيبدأ لما تلعب.</div>` : "";
+    const oppCard = opp ? `<button class="lg-opp-card" id="lg-opp" type="button">
+      <span class="lg-opp-logo">${rivalCrest(opp, 34)}</span>
+      <span class="lg-opp-txt"><small>الخصم الجاي · ماتش ${played + 1} من 10</small><b>${esc2(opp.club)}</b></span>
+      <span class="lg-opp-rate"><small>ريتينج</small><b dir="ltr">${opp.rating}</b></span>
+    </button>` : "";
+    const card = `<section class="lg-card">
     <div class="lg-div">ديفيجن ${side.division}</div>
     <div class="lg-rating"><small>ريتينج</small><b dir="ltr">${side.rating}</b></div>
     <div class="lg-bar"><i style="width:${pi.pct}%"></i></div>
@@ -264,25 +403,77 @@
       <div><b>${side.losses}</b><small>خسارة</small></div>
     </div>
     ${side.form.length ? `<div class="lg-form">${side.form.map(r => `<i class="${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</i>`).join("")}</div>` : ""}
-  </section>
-  <button class="btn w" id="lg-play" type="button">العب</button>`;
-    app.innerHTML = `
-  <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
-  <div class="lg-wrap">
-    ${notes.length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
-    <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">أوفلاين</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
-    ${body}
-  </div>`;
-    document.getElementById("bk").onclick = screenHome;
-    app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
-    const play = document.getElementById("lg-play");
-    if (play) play.onclick = playOffline;
+  </section>`;
+    return `${seasonLine}${endCard}${card}${doneCard}${oppCard}
+  ${over ? "" : `<button class="btn w" id="lg-play" type="button">العب</button>`}
+  ${EN ? `<button class="btn g" id="lg-table" type="button">الترتيب</button>` : ""}`;
   }
 
-  /* مستوى الكمبيوتر بتاع الديفيجن بيتحط في ليستة مستويات المدرب نفسه، وبعدها بنادي
-     ggCoach.start بنفس الـ id — من غير أي تعديل في 06b-coach.js */
-  function leagueLevel(division) {
-    const lv = computerLevel(division);
+  /* كارت نهاية الموسم: المكافأة والبداية الجديدة */
+  function seasonEndHTML(st, se) {
+    const pos = tablePosition(st);
+    const reward = seasonReward(st);
+    return `<section class="lg-card lg-end">
+    <b>خلص موسم ${se.index}</b>
+    <div class="lg-line">أحسن ديفيجن <b>${st.season.bestDiv}</b>${pos ? ` · ترتيبك <b dir="ltr">#${pos}</b>` : ""}</div>
+    <div class="lg-reward">${reward ? "+" + formatCoins(reward) : "—"} 🪙</div>
+    <button class="btn w" id="lg-claim" type="button">استلم وابدأ موسم جديد</button>
+  </section>`;
+  }
+
+  function claimSeason() {
+    const st = load();
+    if (!EN || !st.season) return;
+    const se = EN.seasonInfo(st.season, Date.now());
+    if (!se.over || st.season.claimed) return;
+    const pos = tablePosition(st);
+    const reward = seasonReward(st);
+    const bestDiv = st.season.bestDiv;
+    st.off = phaseReset(st.off);
+    st.season = EN.newSeason(Date.now(), se.index + 1, st.off.division);
+    st.season.last = { index: se.index, division: bestDiv, position: pos, reward: reward };
+    st.table = null; st.lastTable = null;
+    save(st);
+    if (reward > 0) grantCoins(reward);
+    toast(reward > 0 ? "مكافأة الموسم: +" + formatCoins(reward) + " 🪙" : "موسم جديد بدأ");
+    screenLeague(["موسم جديد: ديفيجن " + st.off.division]);
+  }
+
+  /* جدول الديفيجن: 11 فريق (أنت + 10)، الترتيب بالنقاط وفرق الأهداف */
+  function screenTable() {
+    injectStyle();
+    if (typeof _origPush === "function") _origPush(screenTable);
+    const st = sync().st;
+    const se = EN ? EN.seasonInfo(st.season, Date.now()) : null;
+    const rows = EN && st.table ? EN.standings(st.table) : [];
+    const mine = myIdentity();
+    const list = rows.map(row => {
+      const name = row.isMe ? (mine.name || "فريقي") : row.club;
+      const logo = row.isMe ? crestHTML(mine, 22) : rivalCrest({ club: row.club }, 22);
+      const cls = "lg-trow" + (row.isMe ? " me" : "") + (row.pos <= 3 ? " up" : row.pos >= rows.length - 2 ? " down" : "");
+      return `<div class="${cls}">
+        <span class="lg-tpos">${row.pos}</span>
+        <span class="lg-tteam">${logo}<b dir="auto">${esc2(name)}</b></span>
+        <span class="lg-tnum">${row.p}</span>
+        <span class="lg-tnum">${row.w}-${row.d}-${row.l}</span>
+        <span class="lg-tpts">${row.pts}</span>
+      </div>`;
+    }).join("");
+    const reward = EN ? EN.rewardFor(st.season.bestDiv, tablePosition(st), seasonPlayed(st)) : 0;
+    app.innerHTML = `
+  <div class="hdr"><div class="l"><span class="pos">ترتيب الديفيجن</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
+  <div class="lg-wrap">
+    <div class="lg-season"><b>موسم ${se ? se.index : 1} · ديفيجن ${st.off.division}</b><span>${se && !se.over ? "باقي " + se.daysLeft + " يوم" : "خلص"}</span></div>
+    <div class="lg-board">${list || `<div class="lg-row"><span class="nm">—</span></div>`}</div>
+    <div class="lg-legend">لعب · ف-ت-خ · نقاط</div>
+    <div class="lg-season"><b>مكافأة نهاية الموسم</b><span dir="ltr">${formatCoins(reward)} 🪙</span></div>
+  </div>`;
+    document.getElementById("bk").onclick = () => screenLeague(null, "off");
+  }
+
+  /* مستوى الكمبيوتر بيتحط في ليستة مستويات المدرب نفسه، وبعدها بنادي ggCoach.start بنفس الـ id
+     من غير أي تعديل في 06b-coach.js. اسم الخصم وريتينجه من جدول الديفيجن. */
+  function pushLevel(lv) {
     if (typeof COMPUTER_DIFFICULTIES !== "undefined" && Array.isArray(COMPUTER_DIFFICULTIES)) {
       const i = COMPUTER_DIFFICULTIES.findIndex(x => x.id === lv.id);
       if (i >= 0) COMPUTER_DIFFICULTIES[i] = lv; else COMPUTER_DIFFICULTIES.push(lv);
@@ -294,11 +485,15 @@
     if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
     if (!window.ggCoach || typeof window.ggCoach.start !== "function") return toast("وضع المدرب مش جاهز");
     const st = sync().st;
-    const lv = leagueLevel(st.off.division);
+    if (EN && st.season && EN.seasonInfo(st.season, Date.now()).over && !st.season.claimed) return toast("استلم مكافأة الموسم الأول");
+    /* الجدول خلص (10 ماتشات): جدول جديد بنفس الديفيجن */
+    if (EN && (!st.table || st.table.done)) { st.table = freshTable(st); save(st); }
+    const opp = EN && st.table ? EN.opponentOf(st.table) : null;
+    const lv = pushLevel(opp ? EN.opponentLevel(opp) : computerLevel(st.off.division));
     st.pending = { ts: Date.now(), oppRating: st.off.rating, mode: "off" };
     save(st);
     LEAVING = false;
-    MATCH = { mode: "off", oppRating: st.off.rating, done: false, at: Date.now() };
+    MATCH = { mode: "off", oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? opp.club : "" };
     guardExit();
     window.ggCoach.start(lv.id);
   }
@@ -417,7 +612,7 @@
   function decorate(root, info) {
     injectStyle();
     const head = root.querySelector(".ggm-result small");
-    if (head) head.textContent = "نهاية المباراة · الليج";
+    if (head) head.textContent = "نهاية المباراة · " + (MATCH && MATCH.opp ? MATCH.opp : "الليج");
     const word = root.querySelector(".ggm-result > b");
     if (!word) return;
     const holder = document.createElement("span");
@@ -684,6 +879,6 @@
     startReport(Object.assign({}, info, { forfeit: true }));
   }
 
-  window.ggLeague = { open: which => screenLeague(null, which), finish, finishOnline, forfeitWin, forfeit, decorate, core: Core, load, sync, play: playOffline, hooks: installHooks };
+  window.ggLeague = { open: which => screenLeague(null, which), finish, finishOnline, forfeitWin, forfeit, decorate, core: Core, season: EN, load, sync, play: playOffline, table: screenTable, hooks: installHooks };
   try { installHooks(); } catch (e) { }
 })();
