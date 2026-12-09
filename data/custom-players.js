@@ -2520,7 +2520,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": ".Vini Jr",
+    "n": "Vini Jr",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -3389,7 +3389,7 @@ window.GG_CUSTOM_PLAYERS = [
       "CM",
       "RM"
     ],
-    "nat": "Custom",
+    "nat": "France",
     "era": "L",
     "r": 88,
     "price": 950000,
