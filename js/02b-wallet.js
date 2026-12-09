@@ -6,7 +6,9 @@
     /* مصدر كل حركة كوينز. السيرفر بيسجّل المصدر مع كل حركة، وأي حركة من غير
        مصدر معروف تتحسب "من غير مصدر" وبتظهر في استعلام المراجعة. الوسم بيفضل
        شغال لحد ما حاجة تانية تعلّمه، عشان حركة بترجع (rollback) تاخد نفس مصدرها. */
-    const GG_COIN_SOURCES = { earn: 1, spend: 1, refund: 1, release: 1, owner_gift: 1, market_sale: 1, market_purchase: 1 };
+    /* owner_gift / purchase / market_* بقت مصادر سيرفر: gg_coins_apply بيرفضها من
+       الكلاينت (source_server_only)، فمفيش لزوم نعلّمها هنا. */
+    const GG_COIN_SOURCES = { earn: 1, spend: 1, refund: 1, release: 1 };
     function ggCoinTag(source, ref) {
       if (!GG_COIN_SOURCES[source]) return;
       window.__ggCoinReason = source;
@@ -110,7 +112,7 @@
         const msg = String((err && (err.message || err)) || "");
         /* رفض من السيرفر: بناخده فورًا بدل ما نعيد المحاولة. كل أكواد الرفض
            لازم تكون هنا، وإلا الحركة بتتحسب مشكلة نت وتتكرر. */
-        if (/insufficient|earn_too_big|earn_daily_cap|spend_too_big|release_too_big|release_daily_cap|refund_too_big|owner_gift_too_big|owner_gift_daily_cap|market_sale_too_big|market_purchase_too_big|untagged_too_big|untagged_daily_cap|bad_delta|bad_source|source_not_allowed|no_session/.test(msg)) {
+        if (/insufficient|earn_too_big|earn_daily_cap|spend_too_big|release_too_big|release_daily_cap|refund_too_big|owner_gift_too_big|owner_gift_daily_cap|market_sale_too_big|market_purchase_too_big|untagged_too_big|untagged_daily_cap|bad_delta|bad_source|source_not_allowed|source_server_only|market_source_server_only|no_session/.test(msg)) {
           ggWalletQueue.shift();                     /* السيرفر رفض: بناخد رقمه هو */
           ggWalletServer = ggWalletConfirmed;
           if (ggWalletConfirmed !== null) ggWalletAdoptCoins(ggWalletConfirmed);
@@ -149,15 +151,12 @@
       ggWalletSchedule(delta ? 300 : 600);
     }
 
-    /* زيادة جاية من لوحة المالك (marker gg_owner_edit_v1): بتتحط في الطابور بمصدر
-       owner_gift بدل ما تتحسب فرق مجهول المصدر بعد الـ reload. */
+    /* زيادة جاية من لوحة المالك (marker gg_owner_edit_v1): السيرفر بقى هو اللي بيسجّل
+       الشحن نفسه (trigger على gg_profiles) وبيحط الكوينز في المحفظة بمصدر owner_gift،
+       فمفيش حركة بتتبعت من الموبايل. بنسحب رصيد السيرفر ونعتمده. */
     function ggWalletOwnerGrant(newCoins) {
       if (!Number.isSafeInteger(newCoins) || newCoins < 0) return;
-      const base = ggWalletBase(newCoins);
-      const delta = newCoins - (base + ggWalletSumQ());
-      if (!delta) return;
-      ggWalletQueue.push({ d: delta, r: "owner_gift", ref: "owner_panel", tries: 0 });
-      ggWalletWrite();
+      ggWalletPull();
     }
     window.ggWalletOwnerGrant = ggWalletOwnerGrant;
 
