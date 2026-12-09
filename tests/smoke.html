@@ -291,14 +291,14 @@
         formationFixedPlayers.every(Boolean) && formationKeepers.length >= 2;
       let formationBenchPreserved = false;
       if (formationFixtureReady) {
-        const formationBench = [null, ...formationFixedPlayers.map(player => player.n),
-          formationKeepers[1].n, formationKeepers[0].n, null, null, null, null, null, null];
+        const formationBench = [null, ...formationFixedPlayers.map(player => player.id),
+          formationKeepers[1].id, formationKeepers[0].id, null, null, null, null, null, null];
         const rearranged = arrangeClubForFormation({
-          starters: formationTestStarters.map(player => player.n),
+          starters: formationTestStarters.map(player => player.id),
           bench: formationBench
         }, "4-3-3");
-        formationBenchPreserved = rearranged.bench[0] === formationKeepers[0].n &&
-          formationFixedPlayers.every((player, index) => rearranged.bench[index + 1] === player.n);
+        formationBenchPreserved = rearranged.bench[0] === formationKeepers[0].id &&
+          formationFixedPlayers.every((player, index) => rearranged.bench[index + 1] === player.id);
       }
       add("تغيير الخطة يحافظ على الاحتياطي الثابت ويملأ الفاضي بالأقوى",
         formationBenchPreserved, formationFixtureReady ? "" : "لا توجد بيانات كافية لإنشاء الاختبار");
@@ -321,7 +321,7 @@
             bench: Array(12).fill(null)
           };
           loadClubStore = () => [lowerKeeper.n, storedKeeper.n];
-          const choices = reservePlayersForSlot({ area: "bench", index: 0 });
+          const choices = suitablePlayersForSlot({ area: "bench", index: 0 });
           clickedSlotChoicesSorted = choices.length === 2 &&
             choices[0].player.n === storedKeeper.n &&
             choices[1].player.n === lowerKeeper.n;
@@ -352,7 +352,7 @@
         let testStore = [storedKeeper.n];
         try {
           loadClubStore = () => testStore.slice();
-          saveClubStore = names => { testStore = names.slice(); return true; };
+          saveClubStore = refs => { testStore = refs.slice(); return true; };
           saveGuestProgress = () => true;
           guestProgress.club = makeClub();
           const commitSnapshot = snapshotClubProgress();
@@ -398,7 +398,7 @@
         let testStore = [];
         try {
           loadClubStore = () => testStore.slice();
-          saveClubStore = names => { testStore = names.slice(); return true; };
+          saveClubStore = refs => { testStore = refs.slice(); return true; };
           saveGuestProgress = () => true;
           toast = () => {};
           screenMarket = () => {};
@@ -409,12 +409,12 @@
             formation: "4-3-3",
             confirmed: true,
             ownedFormations: ["4-3-3"],
-            starters: [marketCopyPlayer.n, ...Array(10).fill(null)],
+            starters: [marketCopyPlayer.id, ...Array(10).fill(null)],
             bench: Array(12).fill(null),
             coaches: [],
             coach: null,
             assetCosts: {
-              players: { [marketCopyPlayer.n]: marketCopyPlayer.price },
+              players: { [marketCopyPlayer.id]: marketCopyPlayer.price },
               coaches: {},
               formations: { "4-3-3": 0 }
             }
@@ -423,14 +423,14 @@
           buyMarketPlayer(marketCopyPlayer);
           const visibleCopies = clubStoreEntries().filter(entry => entry.player.n === marketCopyPlayer.n).length;
           const activeCopies = [...guestProgress.club.starters, ...guestProgress.club.bench]
-            .filter(name => name && pidOfName(name) === marketCopyPlayer.pid).length;
-          marketCopiesPurchased = testStore.filter(name => name === marketCopyPlayer.n).length === 2 &&
+            .filter(ref => ref && personOf(ref) === personOf(marketCopyPlayer)).length;
+          marketCopiesPurchased = testStore.filter(ref => cardIdOfRef(ref) === marketCopyPlayer.id).length === 2 &&
             visibleCopies === 2 && activeCopies === 1 &&
             guestProgress.coins === startingCoins - marketCopyPlayer.price * 2;
 
           storeSellPlayer({ player: marketCopyPlayer, place: "store" }, 1);
           marketCopiesSoldOneAtATime =
-            testStore.filter(name => name === marketCopyPlayer.n).length === 1 &&
+            testStore.filter(ref => cardIdOfRef(ref) === marketCopyPlayer.id).length === 1 &&
             clubStoreEntries().filter(entry => entry.player.n === marketCopyPlayer.n).length === 1;
         } finally {
           guestProgress.club = originalClub;
