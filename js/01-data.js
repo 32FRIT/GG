@@ -54,6 +54,7 @@
       const role = String(player.role || player.p || "").toUpperCase();
       return {
         n: player.n,
+        id: player.id,
         p: String(player.p || "").toUpperCase(),
         role,
         alt: (Array.isArray(player.alt) ? player.alt : player.alt ? [player.alt] : [])
@@ -135,13 +136,66 @@
     const pidOfName = name => PID_BY_NAME.get(name) || "n:" + name;
     const personUsed = (set, player) => !!player && !!set && (set.has(player.n) || set.has("#" + player.pid));
     function personMark(set, player) { if (set && player) { set.add(player.n); set.add("#" + player.pid); } return set; }
-    /* نسخة واحدة بس من كل لاعب في القايمة */
-    /* التشكيلة (أساسي + احتياطي) فيها نفس اللاعب بنسخة تانية؟ ignoreName = اللاعب اللي بيتبدل */
-    function clubHasOtherVersion(club, player, ignoreName) {
+
+    /* ===== هوية الكارت (card id) =====
+       الاسم بقى للعرض بس. كل كارت له id ثابت، والملكية (تشكيلة / أضافي / رستر / بطولات)
+       بتتخزن بالـid مش بالاسم. الكارت القديم اللي مفيش فيه id بياخده من ملف صورته
+       (المسار مجمّد ومش بيتغير)، أو من eaId لكروت fut-data. */
+    function cardIdFor(player) {
+      const saved = player && typeof player.id === "string" ? player.id.trim() : "";
+      if (saved) return saved;
+      const art = player && typeof player.art === "string" ? player.art : "";
+      const artSlug = art ? art.split("/").pop().replace(/\.(webp|png|jpe?g)$/i, "") : "";
+      if (artSlug) return artSlug;
+      if (player && Number.isSafeInteger(player.eaId) && player.eaId > 0) return "fut-" + player.eaId;
+      return "c-" + String((player && player.n) || "").trim().toLowerCase()
+        .replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+    P.forEach(player => {
+      player.id = cardIdFor(player);
+      player.person = player.person || player.pid;
+    });
+    const CARD_BY_ID = new Map();
+    P.forEach(player => {
+      /* id مكرر = كارت هيضيع من غير ما حد يحس، فبنقف هنا بدل ما نكمل */
+      if (CARD_BY_ID.has(player.id)) fatalStartup("في كرتين بنفس الهوية: " + player.id);
+      CARD_BY_ID.set(player.id, player);
+    });
+    /* الاسم بيتحل بكارت واحد بس. لو الاسم بقى متكرر (نسخ لنفس اللاعب) الماب
+       مابيشاورش على حاجة، وكل الكود لازم يمشي بالـid من ساعتها. */
+    const CARD_ID_BY_NAME = new Map();
+    P.forEach(player => {
+      CARD_ID_BY_NAME.set(player.n, CARD_ID_BY_NAME.has(player.n) ? null : player.id);
+    });
+    /* ref = id كارت (الشكل الجديد) أو اسم لاعب (حفظة قديمة). الاتنين بيرجعوا كارت. */
+    function cardOf(ref) {
+      if (typeof ref !== "string" || !ref) return null;
+      const direct = CARD_BY_ID.get(ref);
+      if (direct) return direct;
+      const id = CARD_ID_BY_NAME.get(ref);
+      return id ? CARD_BY_ID.get(id) || null : null;
+    }
+    const cardRef = card => (card && card.id) || null;
+    /* مرجع محفوظ (اسم قديم أو id) → id كارت، أو "" لو مش معروف */
+    function cardIdOfRef(ref) {
+      if (typeof ref !== "string" || !ref) return "";
+      if (CARD_BY_ID.has(ref)) return ref;
+      const card = cardOf(ref);
+      return card ? card.id : "";
+    }
+    function personOf(ref) {
+      const card = typeof ref === "string" ? cardOf(ref) : ref;
+      if (!card) return typeof ref === "string" ? "n:" + ref : "";
+      return card.person || card.pid || "n:" + card.n;
+    }
+    /* التشكيلة (أساسي + احتياطي) فيها نسخة تانية لنفس اللاعب؟ ignoreRef = الكارت اللي بيتبدل.
+       القيد على اللاعب (person) مش على الكارت: تملك كذا كارت له، بس واحد بس في التشكيلة. */
+    function clubHasOtherVersion(club, player, ignoreRef) {
       if (!club || !player) return false;
-      return [...club.starters, ...club.bench].some(name => {
-        if (!name || name === ignoreName) return false;
-        return pidOfName(name) === player.pid;
+      const person = personOf(player);
+      return [...club.starters, ...club.bench].some(ref => {
+        if (!ref || ref === ignoreRef) return false;
+        return personOf(ref) === person;
       });
     }
     /* The catalog ships a tier per manager; the rating is the fallback. */

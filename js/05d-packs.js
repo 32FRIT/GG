@@ -35,19 +35,20 @@
     function addWonKeeperToClub(player) {
       const club = guestProgress.club;
       if (!club) return "no-club";
+      const ref = cardRef(player);
       const owned = [...club.starters, ...club.bench].filter(Boolean);
-      if (owned.includes(player.n) || clubHasOtherVersion(club, player, null)) {
-        starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
+      if (owned.includes(ref) || clubHasOtherVersion(club, player, null)) {
+        starKeeperPendingPlayers = starKeeperPendingPlayers.filter(pending => pending !== ref);
         saveStarKeeperPlayerClaims();
         return "already-owned";
       }
       const slot = findPlayerSlot(player, null);
       if (!slot) return "full";
       const previous = snapshotClubProgress();
-      club[slot.key][slot.index] = player.n;
-      club.assetCosts.players[player.n] = 0;
+      club[slot.key][slot.index] = ref;
+      club.assetCosts.players[ref] = 0;
       if (!commitClubProgress(previous)) return "save-failed";
-      starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
+      starKeeperPendingPlayers = starKeeperPendingPlayers.filter(pending => pending !== ref);
       saveStarKeeperPlayerClaims();
       return "added";
     }
@@ -67,81 +68,151 @@
 
     function availableStarKeeperPlayers(players) {
       const inClub = guestProgress.club ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean) : [];
-      return players.filter(player => !starKeeperWonPlayers.includes(player.n) && !inClub.includes(player.n));
+      return players.filter(player => !starKeeperWonPlayers.includes(cardRef(player)) && !inClub.includes(cardRef(player)));
     }
 
-    function finishWonKeeperAsSale(player) {
-      const value = cardSalePrice(player);
-      if (!value) return toast("سعر التخلي غير متاح");
-      const previous = guestProgress.coins;
-      guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, guestProgress.coins + value);
-      if (!saveGuestProgress()) { guestProgress.coins = previous; return }
-      starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
-      saveStarKeeperPlayerClaims();
-      document.getElementById("star-keeper-choice")?.remove();
-      toast(`تم بيع ${player.n} بسعر التخلي · ${formatCoins(value)} 🪙`);
-      screenStarKeeperPackDetails();
+    /* ===== مسار واحد لكل "كسبت لاعب والتشكيلة مليانة" =====
+       حزم التقييم وحزم البطولات وبطولة حارس النجم بيمشوا كلهم من هنا،
+       والقديم بيتخلى عنه بـ SALE_PRICE_PERCENT٪ من سعره في كل الطرق. */
+
+    /* نص واحد لسعر التخلي، عشان الرسالة والرقم ما يختلفوش في أي شاشة */
+    function packWinSaleText(player) {
+      const price = cardSalePrice(player);
+      return price ? `تخلّى عنه بـ ${formatCoins(price)} 🪙` : "تخلّى عنه";
     }
 
-    function replaceClubPlayerWithWonKeeper(player, area, index) {
+    function packWinNoteHTML(player) {
+      const price = cardSalePrice(player);
+      return `تشكيلتك ممتلئة. لو استبدلت لاعب، القديم بيتخلى عنه بـ ${SALE_PRICE_PERCENT}٪ من سعره` +
+        (price ? `، ولو تخلّيت عن ${esc(player.n)} هتاخد ${formatCoins(price)} 🪙` : "");
+    }
+
+    function packWinSaleSlots(player) {
       const club = guestProgress.club;
-      const key = area === "starter" ? "starters" : "bench";
-      const oldName = club && club[key][index];
+      if (!club) return [];
+      return [...club.starters.map((name, index) => ({ name, area: "starter", index })),
+        ...club.bench.map((name, index) => ({ name, area: "bench", index }))]
+        .filter(slot => slot.name)
+        .map(slot => ({ ...slot, player: findPlayer(slot.name) }))
+        .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(cardRef(player), slot));
+    }
+
+    /* البيع: نفس رقم الرسالة بالظبط (cardSalePrice = 30٪)، ومفيش أي مسار تاني للسعر */
+    function packWinSell(player) {
+      const price = cardSalePrice(player);
+      if (!price) { toast("سعر التخلي غير متاح"); return null }
+      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return null }
+      const previous = guestProgress.coins;
+      guestProgress.coins += price;
+      if (!saveGuestProgress()) { guestProgress.coins = previous; return null }
+      toast(`تم التخلي عن ${player.n} · +${formatCoins(price)} 🪙`);
+      return price;
+    }
+
+    /* الاستبدال: الجديد بيدخل مكان القديم، والقديم بيتخلى عنه بـ 30٪ */
+    function packWinSwap(player, slot) {
+      const club = guestProgress.club;
+      const key = slot.area === "starter" ? "starters" : "bench";
+      const oldName = club && club[key][slot.index];
       const oldPlayer = oldName && findPlayer(oldName);
-      if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area, index })) return toast("اختار مكان حارس مناسب");
-      const value = cardSalePrice(oldPlayer);
-      if (!value) return toast("سعر السوق للاعب المحدد غير متاح");
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - value) return toast("رصيدك وصل للحد الأقصى للكوينز");
+      const ref = cardRef(player);
+      if (!club || !oldPlayer || !canPlayerUseSlot(ref, { area: slot.area, index: slot.index })) {
+        toast("اختار مكانًا مناسبًا");
+        return null;
+      }
+      const price = cardSalePrice(oldPlayer);
+      if (!price) { toast("سعر التخلي عن اللاعب المحدد غير متاح"); return null }
+      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return null }
       const previous = snapshotClubProgress();
-      guestProgress.coins += value;
+      guestProgress.coins += price;
       delete club.assetCosts.players[oldName];
-      club[key][index] = player.n;
-      club.assetCosts.players[player.n] = 0;
-      if (!commitClubProgress(previous)) return;
-      starKeeperPendingPlayers = starKeeperPendingPlayers.filter(name => name !== player.n);
+      club[key][slot.index] = ref;
+      club.assetCosts.players[ref] = 0;
+      if (!commitClubProgress(previous)) return null;
+      toast(`اتضاف ${player.n} واتخلى عن ${oldPlayer.n} · +${formatCoins(price)} 🪙`);
+      return price;
+    }
+
+    /* الفلو الوحيد: اختيار → استبدال أو تخلي، والرقم ظاهر قبل التأكيد */
+    function openPackWinChoice(options) {
+      const player = options && options.player;
+      if (!player) return;
+      const overlayId = "pack-win-choice";
+      document.getElementById(overlayId)?.remove();
+      const overlay = document.createElement("div");
+      overlay.id = overlayId;
+      overlay.className = "pick-overlay sale-overlay";
+      const close = () => overlay.remove();
+      const finish = () => {
+        close();
+        if (typeof options.onDone === "function") options.onDone();
+      };
+
+      const showChoice = () => {
+        const sellPrice = cardSalePrice(player);
+        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+          <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
+          <p class="note">${packWinNoteHTML(player)}</p>
+          <button class="btn w" type="button" id="pack-win-replace">استبدال لاعب من التشكيلة</button>
+          <button class="btn g w mt-s" type="button" id="pack-win-sell">${sellPrice ? `التخلي عن ${esc(player.n)} · +${formatCoins(sellPrice)} 🪙` : "التخلي عن اللاعب الفائز"}</button>
+          ${options.allowLater === false ? "" : `<button class="btn g w mt-s" type="button" id="pack-win-later">لاحقًا</button>`}
+        </div>`;
+        if (!overlay.isConnected) document.body.appendChild(overlay);
+        overlay.querySelector("#pack-win-replace").onclick = showReplaceList;
+        overlay.querySelector("#pack-win-sell").onclick = () => { if (packWinSell(player) !== null) finish() };
+        const later = overlay.querySelector("#pack-win-later");
+        if (later) later.onclick = () => {
+          close();
+          if (typeof options.onLater === "function") options.onLater();
+        };
+      };
+
+      const showReplaceList = () => {
+        const slots = packWinSaleSlots(player);
+        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+          <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div>
+          <p class="note">اللاعب القديم بيتخلى عنه بـ ${SALE_PRICE_PERCENT}٪ من سعره.</p>
+          ${slots.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ تقدر تتخلى عن اللاعب الفائز.</p>`}
+          <div class="rows">${slots.map((slot, index) => `<button class="row" type="button" data-pack-win-slot="${index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">تخلي · ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
+          <button class="btn g w mt" type="button" id="pack-win-back">رجوع</button></div>`;
+        overlay.querySelector("#pack-win-back").onclick = showChoice;
+        overlay.querySelectorAll("[data-pack-win-slot]").forEach(button => button.onclick = () =>
+          showReplaceConfirm(slots[Number(button.dataset.packWinSlot)]));
+      };
+
+      /* خطوة التأكيد: الرقم اللي هيتاخد مكتوب قبل ما يدوس تأكيد */
+      const showReplaceConfirm = slot => {
+        const price = slot && slot.player ? cardSalePrice(slot.player) : null;
+        if (!slot || !price) return showReplaceList();
+        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
+          <div class="pick-dialog-title">تأكيد الاستبدال</div>
+          <p class="note">هيخرج ${esc(slot.player.n)} · ${slot.player.r} ويتضاف ${esc(player.n)} · ${player.r}.</p>
+          <p class="note">هتاخد ${formatCoins(price)} 🪙 · ${SALE_PRICE_PERCENT}٪ من سعر ${esc(slot.player.n)}.</p>
+          <button class="btn" type="button" id="pack-win-confirm">تأكيد · +${formatCoins(price)} 🪙</button>
+          <button class="btn g w mt-s" type="button" id="pack-win-cancel">رجوع</button></div>`;
+        overlay.querySelector("#pack-win-confirm").onclick = () => { if (packWinSwap(player, slot) !== null) finish() };
+        overlay.querySelector("#pack-win-cancel").onclick = showReplaceList;
+      };
+
+      showChoice();
+    }
+
+    /* الفرق الوحيد بين الحزم: قائمة الانتظار اللي بتتشال والشاشة اللي بتتحدث */
+    function finishStarKeeperWin(player) {
+      starKeeperPendingPlayers = starKeeperPendingPlayers.filter(pending => pending !== cardRef(player));
       saveStarKeeperPlayerClaims();
-      document.getElementById("star-keeper-choice")?.remove();
-      toast(`تمت إضافة ${player.n} وبيع ${oldName} بسعر التخلي · ${formatCoins(value)} 🪙`);
       screenStarKeeperPackDetails();
     }
 
-    function showWonKeeperChoice(player) {
-      const overlay = document.createElement("div");
-      overlay.id = "star-keeper-choice";
-      overlay.className = "pick-overlay sale-overlay";
-      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
-        <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. استبدل حارسًا أو مكانًا مرنًا وهيتخلى عن القديم بـ 30٪ من سعره، أو بِع اللاعب الفائز.</p>
-        <button class="btn w" id="choose-keeper-replacement">استبدال لاعب من التشكيلة</button>
-        <button class="btn g w mt-s" id="sell-won-keeper">بيع اللاعب الفائز · ${formatCoins(cardSalePrice(player) || 0)} 🪙</button>
-        <button class="btn g w mt-s" id="close-keeper-choice">لاحقًا</button></div>`;
-      document.body.appendChild(overlay);
-      $("choose-keeper-replacement").onclick = () => showWonKeeperReplacementList(player);
-      $("sell-won-keeper").onclick = () => finishWonKeeperAsSale(player);
-      $("close-keeper-choice").onclick = () => overlay.remove();
-    }
-
-    function showWonKeeperReplacementList(player) {
-      const dialog = $("star-keeper-choice"), club = guestProgress.club;
-      if (!dialog || !club) return;
-      const players = [...club.starters.map((name, index) => ({ name, area: "starter", index })),
-        ...club.bench.map((name, index) => ({ name, area: "bench", index }))]
-        .filter(slot => slot.name).map(slot => ({ ...slot, player: findPlayer(slot.name) }))
-        .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
-      dialog.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
-        <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div><p class="note">اللاعب القديم هيتباع بسعر السوق كاملًا.</p>
-        ${players.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ تقدر تبيع اللاعب الفائز.</p>`}
-        <div class="rows">${players.map(slot => `<button class="row" data-keeper-replace-area="${slot.area}" data-keeper-replace-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
-        <button class="btn g w mt" id="back-keeper-choice">رجوع</button></div>`;
-      $("back-keeper-choice").onclick = () => showWonKeeperChoice(player);
-      dialog.querySelectorAll("[data-keeper-replace-area]").forEach(button => button.onclick = () =>
-        replaceClubPlayerWithWonKeeper(player, button.dataset.keeperReplaceArea, Number(button.dataset.keeperReplaceIndex)));
+    function finishPackWin(player, packId) {
+      clearPackPending(cardRef(player));
+      screenPackDetails(packId);
     }
 
     function starKeeperCoverHTML() {
       const club = guestProgress.club ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean) : [];
       return `<div class="star-keeper-cover">${["Peter Schmeichel", "Jan Oblak", "David Raya"].map(name => findPlayer(name)).filter(Boolean)
-        .sort((a, b) => b.r - a.r).map(player => `<div class="star-keeper-cover-card ${starKeeperWonPlayers.includes(player.n) || club.includes(player.n) ? "is-owned" : ""}">${cardHTML(player, "pack-player-card")}</div>`).join("")}</div>`;
+        .sort((a, b) => b.r - a.r).map(player => `<div class="star-keeper-cover-card ${starKeeperWonPlayers.includes(cardRef(player)) || club.includes(cardRef(player)) ? "is-owned" : ""}">${cardHTML(player, "pack-player-card")}</div>`).join("")}</div>`;
     }
 
     let packsLoadPromise = null;
@@ -177,7 +248,7 @@
     function packCoverHTML(pack) {
       const owned = guestProgress.club ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean) : [];
       return `<div class="star-keeper-cover">${pack.players.slice().sort((a, b) => b.r - a.r).slice(0, 3)
-        .map(player => `<div class="star-keeper-cover-card ${packWonName(pack.id, player.n) || owned.includes(player.n) ? "is-owned" : ""}">${cardHTML(player, "pack-player-card")}</div>`).join("")}</div>`;
+        .map(player => `<div class="star-keeper-cover-card ${packWonName(pack.id, cardRef(player)) || owned.includes(cardRef(player)) ? "is-owned" : ""}">${cardHTML(player, "pack-player-card")}</div>`).join("")}</div>`;
     }
 
     function renderPacksScreen() {
@@ -234,16 +305,16 @@
       const pending = starKeeperPendingPlayers.map(name => findPlayer(name)).find(Boolean);
       const clubPlayers = guestProgress.club ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean) : [];
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">حزمة حارس نجم</span><span class="cnt">11 حارسًا · <span id="keeper-opening-count">${freePackChances}</span> فرصة فتح</span></div><button class="btn g sm" id="bk">رجوع</button></div>
-        ${pending ? `<div class="star-keeper-winner">${guestProgress.club ? `اختار مكانًا لـ${esc(pending.n)} أو بِعه بسعر السوق.` : `${esc(pending.n)} محفوظ وسيضاف لتشكيلتك بعد اختيارها.`}<button class="btn g w mt-s" id="manage-pending-keeper">التصرف في اللاعب الفائز</button></div>` : ""}
+        ${pending ? `<div class="star-keeper-winner">${guestProgress.club ? `اختار مكانًا لـ${esc(pending.n)} أو ${packWinSaleText(pending)}.` : `${esc(pending.n)} محفوظ وسيضاف لتشكيلتك بعد اختيارها.`}<button class="btn g w mt-s" id="manage-pending-keeper">التصرف في اللاعب الفائز</button></div>` : ""}
         <div class="sec-title">اللاعبون داخل الحزمة · ${packPlayers.length}</div>
-        <div class="keeper-pack-list">${packPlayers.map((player, index) => { const owned = starKeeperWonPlayers.includes(player.n) || clubPlayers.includes(player.n); const tag = starKeeperWonPlayers.includes(player.n) ? "فزت به" : owned ? "في تشكيلتك" : ""; return `<div class="keeper-pack-row ${owned ? "is-owned" : ""}" data-pack-index="${index}" data-player-name="${esc(player.n)}">${cardHTML(player, "pack-player-card")}${tag ? `<span class="keeper-pack-owned-tag">${tag}</span>` : ""}</div>` }).join("")}</div>
+        <div class="keeper-pack-list">${packPlayers.map((player, index) => { const owned = starKeeperWonPlayers.includes(cardRef(player)) || clubPlayers.includes(cardRef(player)); const tag = starKeeperWonPlayers.includes(cardRef(player)) ? "فزت به" : owned ? "في تشكيلتك" : ""; return `<div class="keeper-pack-row ${owned ? "is-owned" : ""}" data-pack-index="${index}" data-player-name="${esc(player.n)}">${cardHTML(player, "pack-player-card")}${tag ? `<span class="keeper-pack-owned-tag">${tag}</span>` : ""}</div>` }).join("")}</div>
         <button class="btn ${freePackChances > 0 && available.length ? "" : "g"} w mt" id="buy-star-keeper-pack" ${freePackChances > 0 && available.length ? "" : "disabled"}>${!available.length ? "تم جمع كل لاعبي الحزمة" : freePackChances > 0 ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح"}</button>`;
       $("bk").onclick = screenPacks;
       if ($("manage-pending-keeper")) $("manage-pending-keeper").onclick = () => {
         if (!guestProgress.club) return screenClubFormations();
         const status = addWonKeeperToClub(pending);
         if (status === "added" || status === "already-owned") return screenStarKeeperPackDetails();
-        if (status === "full") return showWonKeeperChoice(pending);
+        if (status === "full") return openPackWinChoice({ player: pending, onDone: () => finishStarKeeperWin(pending) });
       };
       $("buy-star-keeper-pack").onclick = async event => {
         const eligible = availableStarKeeperPlayers(packPlayers);
@@ -253,11 +324,11 @@
         freePackChances--;
         starKeeperPackOpened = true;
         const winner = eligible[Math.floor(Math.random() * eligible.length)];
-        starKeeperPackWinner = winner.n;
-        if (!starKeeperWonPlayers.includes(winner.n)) starKeeperWonPlayers.push(winner.n);
-        if (!starKeeperPendingPlayers.includes(winner.n)) starKeeperPendingPlayers.push(winner.n);
+        starKeeperPackWinner = cardRef(winner);
+        if (!starKeeperWonPlayers.includes(cardRef(winner))) starKeeperWonPlayers.push(cardRef(winner));
+        if (!starKeeperPendingPlayers.includes(cardRef(winner))) starKeeperPendingPlayers.push(cardRef(winner));
         saveStarKeeperPlayerClaims(); savePackChances();
-        try { localStorage.setItem(STAR_KEEPER_PACK_OPENED_KEY, "true"); localStorage.setItem(STAR_KEEPER_PACK_WINNER_KEY, winner.n) } catch (_) { }
+        try { localStorage.setItem(STAR_KEEPER_PACK_OPENED_KEY, "true"); localStorage.setItem(STAR_KEEPER_PACK_WINNER_KEY, cardRef(winner)) } catch (_) { }
         const count = $("keeper-opening-count"); if (count) count.textContent = String(freePackChances);
         button.textContent = "جاري فتح الحزمة…";
         await animateStarKeeperPackOpening(winner.n);
@@ -269,7 +340,7 @@
         button.classList.toggle("g", button.disabled);
         button.textContent = !remaining ? "تم جمع كل لاعبي الحزمة" : freePackChances ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح";
         if (back) back.disabled = false;
-        if (result === "full") showWonKeeperChoice(winner);
+        if (result === "full") openPackWinChoice({ player: winner, onDone: () => finishStarKeeperWin(winner) });
         else if (result === "added") toast(`كسبت ${winner.n} واتضاف للتشكيلة مجانًا`);
         else if (result === "no-club") toast(`كسبت ${winner.n} · اختار تشكيلتك عشان يتضاف`);
         else if (result === "save-failed") toast("كسبت اللاعب، لكن تعذر حفظ إضافته للتشكيلة");
@@ -279,29 +350,30 @@
 
     function packEligiblePlayers(pack) {
       const inClub = guestProgress.club ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean) : [];
-      return pack.players.filter(player => !packWonName(pack.id, player.n) && !inClub.includes(player.n));
+      return pack.players.filter(player => !packWonName(pack.id, cardRef(player)) && !inClub.includes(cardRef(player)));
     }
 
     function addPackPlayerToClub(player) {
       const club = guestProgress.club;
       if (!club) return "no-club";
+      const ref = cardRef(player);
       const owned = [...club.starters, ...club.bench].filter(Boolean);
-      if (owned.includes(player.n) || clubHasOtherVersion(club, player, null)) { clearPackPending(player.n); return "already-owned" }
+      if (owned.includes(ref) || clubHasOtherVersion(club, player, null)) { clearPackPending(ref); return "already-owned" }
       const slot = findPlayerSlot(player, null);
       if (!slot) return "full";
       const previous = snapshotClubProgress();
-      club[slot.key][slot.index] = player.n;
-      club.assetCosts.players[player.n] = 0;
+      club[slot.key][slot.index] = ref;
+      club.assetCosts.players[ref] = 0;
       if (!commitClubProgress(previous)) return "save-failed";
-      clearPackPending(player.n);
+      clearPackPending(ref);
       return "added";
     }
 
     function processPendingPackPlayers() {
       if (!guestProgress.club || !packPending.length) return;
       for (const entry of packPending.slice()) {
-        const player = findPlayer(entry.n);
-        if (!player) { clearPackPending(entry.n); continue }
+        const player = findPlayer(entry.ref);
+        if (!player) { clearPackPending(entry.ref); continue }
         if (addPackPlayerToClub(player) === "full") break;
       }
     }
@@ -316,11 +388,11 @@
       const pending = pendingPackPlayers(packId)[0];
       const clubPlayers = guestProgress.club ? [...guestProgress.club.starters, ...guestProgress.club.bench].filter(Boolean) : [];
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">${esc(pack.name)}</span><span class="cnt">${pack.players.length} لاعب · <span id="pack-opening-count">${freePackChances}</span> فرصة فتح</span></div><button class="btn g sm" id="bk">رجوع</button></div>
-        ${pending ? `<div class="star-keeper-winner">${guestProgress.club ? `اختار مكانًا لـ${esc(pending.n)} أو بِعه بسعر السوق.` : `${esc(pending.n)} محفوظ وسيضاف لتشكيلتك بعد اختيارها.`}<button class="btn g w mt-s" id="manage-pending-pack">التصرف في اللاعب الفائز</button></div>` : ""}
+        ${pending ? `<div class="star-keeper-winner">${guestProgress.club ? `اختار مكانًا لـ${esc(pending.n)} أو ${packWinSaleText(pending)}.` : `${esc(pending.n)} محفوظ وسيضاف لتشكيلتك بعد اختيارها.`}<button class="btn g w mt-s" id="manage-pending-pack">التصرف في اللاعب الفائز</button></div>` : ""}
         <div class="sec-title">اللاعبون داخل الحزمة · ${pack.players.length}</div>
         <div class="keeper-pack-list">${sortedPlayers.map((player, index) => {
-          const won = packWonName(pack.id, player.n);
-          const owned = won || clubPlayers.includes(player.n);
+          const won = packWonName(pack.id, cardRef(player));
+          const owned = won || clubPlayers.includes(cardRef(player));
           const tag = won ? "فزت به" : owned ? "في تشكيلتك" : "";
           return `<div class="keeper-pack-row ${owned ? "is-owned" : ""}" data-pack-index="${index}" data-player-name="${esc(player.n)}">${cardHTML(player, "pack-player-card")}${tag ? `<span class="keeper-pack-owned-tag">${tag}</span>` : ""}</div>`;
         }).join("")}</div>
@@ -330,7 +402,7 @@
         if (!guestProgress.club) return screenClubFormations();
         const status = addPackPlayerToClub(pending);
         if (status === "added" || status === "already-owned") return screenPackDetails(packId);
-        if (status === "full") return showPackPlayerChoice(pending, packId);
+        if (status === "full") return openPackWinChoice({ player: pending, onDone: () => finishPackWin(pending, packId) });
       };
       $("open-pack").onclick = async event => {
         const eligible = packEligiblePlayers(pack);
@@ -344,7 +416,7 @@
           button.disabled = false; if (back) back.disabled = false;
           return toast("تعذر حفظ اللاعب — جرّب تاني");
         }
-        setPackPending(pack.id, winner.n, true);
+        setPackPending(pack.id, cardRef(winner), true);
         savePackChances();
         const count = $("pack-opening-count"); if (count) count.textContent = String(freePackChances);
         button.textContent = "جاري فتح الحزمة…";
@@ -357,7 +429,7 @@
         button.classList.toggle("g", button.disabled);
         button.textContent = !remaining ? "تم جمع كل لاعبي الحزمة" : freePackChances ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح";
         if (back) back.disabled = false;
-        if (result === "full") showPackPlayerChoice(winner, pack.id);
+        if (result === "full") openPackWinChoice({ player: winner, onDone: () => finishPackWin(winner, pack.id) });
         else if (result === "added") toast(`كسبت ${winner.n} واتضاف للتشكيلة مجانًا`);
         else if (result === "no-club") toast(`كسبت ${winner.n} · اختار تشكيلتك عشان يتضاف`);
         else if (result === "save-failed") toast("كسبت اللاعب، لكن تعذر حفظ إضافته للتشكيلة");
@@ -365,69 +437,3 @@
       };
     }
 
-    function finishPackPlayerAsSale(player, packId) {
-      const value = cardSalePrice(player);
-      if (!value) return toast("سعر التخلي غير متاح");
-      const previous = guestProgress.coins;
-      guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, guestProgress.coins + value);
-      if (!saveGuestProgress()) { guestProgress.coins = previous; return }
-      clearPackPending(player.n);
-      document.getElementById("pack-player-choice")?.remove();
-      toast(`تم بيع ${player.n} بسعر التخلي · ${formatCoins(value)} 🪙`);
-      screenPackDetails(packId);
-    }
-
-    function replaceClubPlayerWithPackPlayer(player, area, index, packId) {
-      const club = guestProgress.club;
-      const key = area === "starter" ? "starters" : "bench";
-      const oldName = club && club[key][index];
-      const oldPlayer = oldName && findPlayer(oldName);
-      if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area, index })) return toast("اختار مكان مناسب");
-      const value = cardSalePrice(oldPlayer);
-      if (!value) return toast("سعر السوق للاعب المحدد غير متاح");
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - value) return toast("رصيدك وصل للحد الأقصى للكوينز");
-      const previous = snapshotClubProgress();
-      guestProgress.coins += value;
-      delete club.assetCosts.players[oldName];
-      club[key][index] = player.n;
-      club.assetCosts.players[player.n] = 0;
-      if (!commitClubProgress(previous)) return;
-      clearPackPending(player.n);
-      document.getElementById("pack-player-choice")?.remove();
-      toast(`تمت إضافة ${player.n} وبيع ${oldName} بسعر التخلي · ${formatCoins(value)} 🪙`);
-      screenPackDetails(packId);
-    }
-
-    function showPackPlayerReplacementList(player, packId) {
-      const dialog = $("pack-player-choice"), club = guestProgress.club;
-      if (!dialog || !club) return;
-      const players = [...club.starters.map((name, index) => ({ name, area: "starter", index })),
-        ...club.bench.map((name, index) => ({ name, area: "bench", index }))]
-        .filter(slot => slot.name).map(slot => ({ ...slot, player: findPlayer(slot.name) }))
-        .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
-      dialog.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
-        <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div><p class="note">اللاعب القديم هيتباع بسعر السوق كاملًا.</p>
-        ${players.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ تقدر تبيع اللاعب الفائز.</p>`}
-        <div class="rows">${players.map(slot => `<button class="row" data-pack-replace-area="${slot.area}" data-pack-replace-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
-        <button class="btn g w mt" id="back-pack-choice">رجوع</button></div>`;
-      $("back-pack-choice").onclick = () => showPackPlayerChoice(player, packId);
-      dialog.querySelectorAll("[data-pack-replace-area]").forEach(button => button.onclick = () =>
-        replaceClubPlayerWithPackPlayer(player, button.dataset.packReplaceArea, Number(button.dataset.packReplaceIndex), packId));
-    }
-
-    function showPackPlayerChoice(player, packId) {
-      document.getElementById("pack-player-choice")?.remove();
-      const overlay = document.createElement("div");
-      overlay.id = "pack-player-choice";
-      overlay.className = "pick-overlay sale-overlay";
-      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
-        <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. استبدل لاعبًا وهيتخلى عن القديم بـ 30٪ من سعره، أو بِع اللاعب الفائز.</p>
-        <button class="btn w" id="choose-pack-replacement">استبدال لاعب من التشكيلة</button>
-        <button class="btn g w mt-s" id="sell-won-pack-player">بيع اللاعب الفائز · ${formatCoins(cardSalePrice(player) || 0)} 🪙</button>
-        <button class="btn g w mt-s" id="close-pack-choice">لاحقًا</button></div>`;
-      document.body.appendChild(overlay);
-      $("choose-pack-replacement").onclick = () => showPackPlayerReplacementList(player, packId);
-      $("sell-won-pack-player").onclick = () => finishPackPlayerAsSale(player, packId);
-      $("close-pack-choice").onclick = () => overlay.remove();
-    }

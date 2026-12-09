@@ -66,8 +66,8 @@
         .filter(Boolean);
       const fixedCount = BENCH_SLOT_POSITIONS.filter(Boolean).length;
       const fixedBench = club.bench.slice(0, fixedCount);
-      const fixedNames = new Set(fixedBench.filter(Boolean));
-      const remaining = new Set(inventory.map(player => player.n).filter(name => !fixedNames.has(name)));
+      const fixedIds = new Set(fixedBench.filter(Boolean));
+      const remaining = new Set(inventory.map(player => player.id).filter(id => !fixedIds.has(id)));
       const starterRoles = formationRoleSlots(formationId);
       const starterGroups = formationSlots(formationId);
       const starters = starterGroups.map(() => null);
@@ -80,19 +80,19 @@
       ].forEach(match => {
         starterRoles.forEach((role, i) => {
           if (starters[i] !== null) return;
-          const found = inventory.find(item => remaining.has(item.n) && match(item, role, starterGroups[i]));
-          if (found) { remaining.delete(found.n); starters[i] = found.n; }
+          const found = inventory.find(item => remaining.has(item.id) && match(item, role, starterGroups[i]));
+          if (found) { remaining.delete(found.id); starters[i] = found.id; }
         });
       });
       /* لسه فيه خانة أساسية فاضية؟ بنكمّلها بأقوى الباقي قبل ما ننزل بالباقي للبنش */
-      inventory.filter(player => remaining.has(player.n))
+      inventory.filter(player => remaining.has(player.id))
         .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
         .forEach(player => {
-          if (!remaining.has(player.n)) return;
+          if (!remaining.has(player.id)) return;
           const starterIndex = starters.findIndex(name => name === null);
           if (starterIndex === -1) return;
-          starters[starterIndex] = player.n;
-          remaining.delete(player.n);
+          starters[starterIndex] = player.id;
+          remaining.delete(player.id);
         });
       const bench = Array(BENCH_SLOT_POSITIONS.length).fill(null);
       fixedBench.forEach((name, index) => {
@@ -104,20 +104,20 @@
           .filter(item => remaining.has(item.n) && playsGroup(item, position))
           .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))[0];
         if (player) {
-          bench[index] = player.n;
-          remaining.delete(player.n);
+          bench[index] = player.id;
+          remaining.delete(player.id);
         }
       });
       /* الباقي: أي خانة فاضية في الاحتياطي، وبعدها أي خانة فاضية في الأساسي */
-      inventory.filter(player => remaining.has(player.n))
+      inventory.filter(player => remaining.has(player.id))
         .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
         .forEach(player => {
-          if (!remaining.has(player.n)) return;
+          if (!remaining.has(player.id)) return;
           let index = bench.findIndex((name, i) => name === null && BENCH_SLOT_POSITIONS[i] === null);
           if (index === -1) index = bench.findIndex(name => name === null);
-          if (index !== -1) { bench[index] = player.n; remaining.delete(player.n); return; }
+          if (index !== -1) { bench[index] = player.id; remaining.delete(player.id); return; }
           const starterIndex = starters.findIndex(name => name === null);
-          if (starterIndex !== -1) { starters[starterIndex] = player.n; remaining.delete(player.n); }
+          if (starterIndex !== -1) { starters[starterIndex] = player.id; remaining.delete(player.id); }
         });
 
       return { starters, bench };
@@ -442,14 +442,14 @@
     function bestXIPool(club) {
       const seen = new Set();
       const pool = [];
-      const add = (name, from) => {
-        const player = findPlayer(name);
-        if (!player || seen.has(player.pid)) return;
-        seen.add(player.pid);
-        pool.push({ name: player.n, player, from });
+      const add = (ref, from) => {
+        const player = findPlayer(ref);
+        if (!player || seen.has(personOf(player))) return;
+        seen.add(personOf(player));
+        pool.push({ ref: cardRef(player), player, from });
       };
-      [...club.starters, ...club.bench].filter(Boolean).forEach(name => add(name, "squad"));
-      loadClubStore().forEach(name => add(name, "store"));
+      [...club.starters, ...club.bench].filter(Boolean).forEach(ref => add(ref, "squad"));
+      loadClubStore().forEach(ref => add(ref, "store"));
       return pool;
     }
 
@@ -528,28 +528,28 @@
       assignment.forEach((candidateIndex, slotIndex) => {
         if (candidateIndex < 0) return;
         const candidate = pool[candidateIndex];
-        starters[slotIndex] = candidate.name;
-        used.add(candidate.name);
+        starters[slotIndex] = candidate.ref;
+        used.add(candidate.ref);
       });
-      const rest = pool.filter(candidate => !used.has(candidate.name))
-        .sort((a, b) => b.player.r - a.player.r || a.name.localeCompare(b.name));
+      const rest = pool.filter(candidate => !used.has(candidate.ref))
+        .sort((a, b) => b.player.r - a.player.r || a.player.n.localeCompare(b.player.n));
       const bench = Array(BENCH_SLOT_POSITIONS.length).fill(null);
       BENCH_SLOT_POSITIONS.forEach((position, index) => {
         if (!position) return;
-        const pick = rest.find(candidate => !used.has(candidate.name) && playsGroup(candidate.player, position));
-        if (pick) { bench[index] = pick.name; used.add(pick.name); }
+        const pick = rest.find(candidate => !used.has(candidate.ref) && playsGroup(candidate.player, position));
+        if (pick) { bench[index] = pick.ref; used.add(pick.ref); }
       });
       for (let index = 0; index < bench.length; index++) {
         if (bench[index] !== null) continue;
-        const pick = rest.find(candidate => !used.has(candidate.name));
+        const pick = rest.find(candidate => !used.has(candidate.ref));
         if (!pick) break;
-        bench[index] = pick.name;
-        used.add(pick.name);
+        bench[index] = pick.ref;
+        used.add(pick.ref);
       }
       const fromStore = pool
-        .filter(candidate => candidate.from === "store" && used.has(candidate.name))
-        .map(candidate => candidate.name);
-      const chosen = starters.map(name => name && findPlayer(name)).filter(Boolean);
+        .filter(candidate => candidate.from === "store" && used.has(candidate.ref))
+        .map(candidate => candidate.ref);
+      const chosen = starters.map(ref => ref && findPlayer(ref)).filter(Boolean);
       const base = chosen.length === 11 ? lineupBaseRating(chosen, formationId) : null;
       const coach = COACHES.find(item => item.n === club.coach);
       return {
@@ -952,8 +952,9 @@
     function sellOwnedSquadPlayer(player) {
       const club = guestProgress.club;
       if (!club || !club.confirmed || !player) return toast("لا يمكن التخلي قبل تأكيد التشكيلة");
-      const starterIndex = club.starters.indexOf(player.n);
-      const benchIndex = club.bench.indexOf(player.n);
+      const ref = cardRef(player);
+      const starterIndex = club.starters.indexOf(ref);
+      const benchIndex = club.bench.indexOf(ref);
       const slot = starterIndex >= 0
         ? { area: "starter", index: starterIndex }
         : benchIndex >= 0 ? { area: "bench", index: benchIndex } : null;
@@ -961,7 +962,7 @@
       openCardSaleDialog(player, salePrice => {
         const currentClub = guestProgress.club;
         const key = slot.area === "starter" ? "starters" : "bench";
-        if (!currentClub || !currentClub.confirmed || currentClub[key][slot.index] !== player.n) {
+        if (!currentClub || !currentClub.confirmed || currentClub[key][slot.index] !== ref) {
           return toast("اللاعب لم يعد في هذا المكان");
         }
         if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
@@ -969,7 +970,7 @@
         }
         const previous = snapshotClubProgress();
         currentClub[key][slot.index] = null;
-        delete currentClub.assetCosts.players[player.n];
+        delete currentClub.assetCosts.players[ref];
         guestProgress.coins += salePrice;
         selectedSquadSlot = null;
         showBench = slot.area === "bench";

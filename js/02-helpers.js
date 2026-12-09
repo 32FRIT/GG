@@ -22,10 +22,11 @@
     const GUEST_PROGRESS_KEY = "gg_guest_progress_v1";
 
     /* Pack cards are resolved before the base catalog so a pack version wins
-       over a same-named base card after it is claimed. */
-    function findPlayer(name) {
-      if (typeof name !== "string" || !name) return null;
-      return packRoster[name] || PLAYER_BY_NAME.get(name) || null;
+       over a same-named base card after it is claimed.
+       المدخل ممكن يكون id كارت (الشكل الجديد) أو اسم (حفظة قديمة). */
+    function findPlayer(ref) {
+      if (typeof ref !== "string" || !ref) return null;
+      return packRoster[ref] || cardOf(ref) || null;
     }
 
     const tournamentFlags = {};
@@ -53,7 +54,7 @@
 
     function emptyGuestProgress() {
       return {
-        version: 7,
+        version: 8,
         record: { played: 0, wins: 0, draws: 0, losses: 0, bestRating: 0 },
         lastTeam: null,
         coins: STARTING_COINS,
@@ -68,10 +69,19 @@
         record.wins + record.draws + record.losses === record.played);
     }
 
+    /* مراجع آخر فريق محفوظ (الشكل الجديد cardIds، والقديم names) */
+    function lastTeamRefs(lastTeam) {
+      if (!lastTeam) return [];
+      if (Array.isArray(lastTeam.cardIds)) return lastTeam.cardIds;
+      return Array.isArray(lastTeam.names) ? lastTeam.names : [];
+    }
+
     function validLastTeam(lastTeam) {
-      return lastTeam === null || !!(lastTeam &&
-        Array.isArray(lastTeam.names) && lastTeam.names.length === 11 &&
-        lastTeam.names.every(name => !!findPlayer(name)) &&
+      if (lastTeam === null) return true;
+      const refs = lastTeamRefs(lastTeam);
+      return !!(lastTeam && refs.length === 11 &&
+        refs.every(ref => !!findPlayer(ref)) &&
+        new Set(refs.map(personOf)).size === refs.length &&
         FORMATIONS.some(formation => formation.id === lastTeam.formation) &&
         COACHES.some(coach => coach.n === lastTeam.coach) &&
         Number.isInteger(lastTeam.rating) && lastTeam.rating >= 1 && lastTeam.rating <= 99);
@@ -109,13 +119,13 @@
         (club.coach !== null && (!club.coaches.includes(club.coach) ||
           !COACHES.some(coach => coach.n === club.coach)))) return false;
 
-      const starters = formationSlots(club.formation);
-      const names = [...club.starters, ...club.bench].filter(name => name !== null);
+      const refs = [...club.starters, ...club.bench].filter(ref => ref !== null);
       const costs = club.assetCosts;
-      if (names.some(name => !findPlayer(name)) ||
-        new Set(names).size !== names.length ||
+      /* القيد على اللاعب مش على الكارت: تملك كذا كارت لنفس اللاعب، بس واحد بس في التشكيلة */
+      if (refs.some(ref => !findPlayer(ref)) ||
+        new Set(refs.map(personOf)).size !== refs.length ||
         !costs ||
-        !validCostTable(costs.players, names) ||
+        !validCostTable(costs.players, refs) ||
         !validCostTable(costs.coaches, club.coaches) ||
         !validCostTable(costs.formations, club.ownedFormations)) return false;
       /* أي لاعب ينفع في أي خانة (بما فيها الحارس): اللعبة بتعلّم الخانة الغلط
@@ -140,11 +150,13 @@
 
     function normalizeSavedTeam(lastTeam) {
       if (!lastTeam) return null;
+      const refs = lastTeamRefs(lastTeam);
       const candidate = {
         ...lastTeam,
-        names: Array.isArray(lastTeam.names) ? lastTeam.names.map(coherenceName) : lastTeam.names,
+        cardIds: refs.map(ref => cardIdOfRef(coherenceName(ref))),
         coach: coherenceName(lastTeam.coach)
       };
+      delete candidate.names;
       return validLastTeam(candidate) ? candidate : null;
     }
 
@@ -169,6 +181,23 @@
       };
     }
 
+    /* كروت زيادة لنفس اللاعب: بتتشال للأضافي بدل ما تضيع.
+       بتتجمّع هنا لأن شاشة أضافي (05b-club-store) بتتحمّل بعد الملف ده. */
+    let clubOverflowRefs = [];
+    let unknownClubRefs = [];
+    function takeClubOverflow() { const out = clubOverflowRefs.slice(); clubOverflowRefs = []; return out; }
+    function takeUnknownClubRefs() { const out = unknownClubRefs.slice(); unknownClubRefs = []; return out; }
+
+    /* مرجع محفوظ في التشكيلة → id كارت. أي حاجة مش معروفة بتتسجل بدل ما تختفي. */
+    function savedClubRef(ref) {
+      if (ref === null || ref === undefined) return null;
+      if (typeof ref !== "string" || !ref) return null;
+      const id = cardIdOfRef(coherenceName(ref));
+      if (id) return id;
+      unknownClubRefs.push(ref);
+      return null;
+    }
+
     function sanitizeSavedClub(club) {
       if (club === null) return null;
       club = migrateClubFormations(club);
@@ -178,29 +207,41 @@
 
       club = {
         ...club,
-        starters: club.starters.map(coherenceName),
-        bench: club.bench.map(coherenceName),
+        /* الاسم القديم بيتحول لـid كارت هنا، مرة واحدة، وكل اللي بعده بيشتغل بالـid */
+        starters: club.starters.map(savedClubRef),
+        bench: club.bench.map(savedClubRef),
         coaches: Array.isArray(club.coaches) ? club.coaches.map(coherenceName) : club.coaches,
         coach: coherenceName(club.coach)
       };
 
+      /* لاعب واحد بس في التشكيلة: أول خانة تحتفظ بالكارت، وأي نسخة تانية لنفس
+         اللاعب في الأساسي أو الاحتياطي تتشال للأضافي (مش بتترمي). */
+      const seenPeople = new Set();
+      const keepOnePerPerson = list => list.map(ref => {
+        if (!ref) return null;
+        const person = personOf(ref);
+        if (!seenPeople.has(person)) { seenPeople.add(person); return ref; }
+        clubOverflowRefs.push(ref);
+        return null;
+      });
+      club.starters = keepOnePerPerson(club.starters);
+      club.bench = keepOnePerPerson(club.bench);
+
       const positions = formationSlots(club.formation);
-      const resolved = names => Array.isArray(names) && names.every(name =>
-        name === null || typeof name === "string" && !!findPlayer(name));
-      const unique = names => new Set(names.filter(Boolean)).size === names.filter(Boolean).length;
+      const resolved = refs => Array.isArray(refs) && refs.every(ref =>
+        ref === null || typeof ref === "string" && !!findPlayer(ref));
       let starters, bench;
-      if (resolved(club.starters) && resolved(club.bench) &&
-        unique([...club.starters, ...club.bench])) {
+      if (resolved(club.starters) && resolved(club.bench)) {
         /* التشكيلة سليمة زي ما هي: بنسيب ترتيب اللاعب زي ما حفظه، أي خانة كانت.
            (إعادة التوزيع بالمركز بتلغي اختياره وبتضيّع أي لاعب مالوش خانة) */
         starters = club.starters.slice();
         bench = club.bench.slice();
       } else {
         const candidates = [...new Set([...club.starters, ...club.bench]
-          .filter(name => typeof name === "string" && !!findPlayer(name)))];
+          .filter(ref => typeof ref === "string" && !!findPlayer(ref)))];
         const takePlayer = requiredPosition => {
-          let index = candidates.findIndex(name =>
-            !requiredPosition || playsGroup(findPlayer(name), requiredPosition));
+          let index = candidates.findIndex(ref =>
+            !requiredPosition || playsGroup(findPlayer(ref), requiredPosition));
           if (index === -1) index = 0; /* مفيش حد مناسب للخانة: أي حد أحسن من إنه يضيع */
           return index < 0 ? null : candidates.splice(index, 1)[0];
         };
@@ -219,8 +260,15 @@
         ? [...new Set(club.coaches.filter(name => COACHES.some(coach => coach.n === name)))]
         : [];
       if (activeCoach && !coaches.includes(activeCoach)) coaches.unshift(activeCoach);
-      const playerNames = [...starters, ...bench].filter(name => name !== null);
+      const playerRefs = [...starters, ...bench].filter(ref => ref !== null);
       const savedCosts = club.assetCosts || {};
+      /* جدول التكاليف القديم كان مفتاحه اسم اللاعب؛ بنحوّله لـid كارت قبل الحساب */
+      const savedPlayerCosts = {};
+      Object.entries(savedCosts.players && typeof savedCosts.players === "object" ? savedCosts.players : {})
+        .forEach(([key, cost]) => {
+          const id = cardIdOfRef(coherenceName(key)) || key;
+          if (!Object.prototype.hasOwnProperty.call(savedPlayerCosts, id)) savedPlayerCosts[id] = cost;
+        });
       const costsFor = (table, keys, fallback) => Object.fromEntries(keys.map(key => {
         const savedCost = table && table[key];
         const defaultCost = fallback(key);
@@ -237,7 +285,7 @@
         coaches,
         coach: activeCoach,
         assetCosts: {
-          players: costsFor(savedCosts.players, playerNames, name => findPlayer(name)?.price),
+          players: costsFor(savedPlayerCosts, playerRefs, ref => findPlayer(ref)?.price),
           coaches: costsFor(savedCosts.coaches, coaches, name => coachPrice(COACHES.find(coach => coach.n === name))),
           formations: costsFor(savedCosts.formations, ownedFormations,
             id => id === ownedFormations[0] ? 0 : FORMATION_PRICE)
@@ -260,20 +308,20 @@
         const club = sanitizeSavedClub(saved.club);
         if (saved.version === 1 || saved.version === 2) {
           return {
-            version: 7,
+            version: 8,
             record: saved.record,
             lastTeam,
             coins: STARTING_COINS,
             club
           };
         }
-        if (![3, 4, 5, 6, 7].includes(saved.version) || !Number.isSafeInteger(saved.coins) || saved.coins < 0) {
+        if (![3, 4, 5, 6, 7, 8].includes(saved.version) || !Number.isSafeInteger(saved.coins) || saved.coins < 0) {
           console.warn("Saved guest progress is invalid; starting a new local record.");
           toast("بيانات التقدم المحفوظ غير صالحة، بدأنا سجلًا جديدًا");
           return emptyGuestProgress();
         }
         return {
-          version: 7,
+          version: 8,
           record: saved.record,
           lastTeam,
           coins: saved.coins,
@@ -288,6 +336,42 @@
 
     let guestProgress = loadGuestProgress();
     let clubProgressCommitHook = null;
+
+    /* ترحيل مرة واحدة: أي حفظة قديمة بتتكتب بالشكل الجديد (id كارت) فورًا،
+       وبنسخة احتياطية من الخام قبلها. */
+    (function persistMigratedProgress() {
+      try {
+        const raw = localStorage.getItem(GUEST_PROGRESS_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || saved.version === guestProgress.version) return;
+        try {
+          if (!localStorage.getItem("gg_backup_pre_cardid_v1")) {
+            localStorage.setItem("gg_backup_pre_cardid_v1", raw);
+          }
+        } catch (_) { }
+        /* تقرير المراجعة بيقارن مفاتيح الكروت: بعد التحويل للـid لازم نبدأ من جديد
+           عشان أول تقرير مايبانش كأن كل الكروت القديمة ضاعت. */
+        try { localStorage.removeItem("gg_audit_v1"); } catch (_) { }
+        saveGuestProgress();
+      } catch (_) { }
+    })();
+
+    /* أي مرجع كارت مش معروف في بيانات اللعبة بيتسجل في مفتاح مستقل بدل ما يختفي. */
+    function noteUnknownCards(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      try { console.warn("GG: كروت مش موجودة في بيانات اللعبة:", list); } catch (_) { }
+      try {
+        const key = "gg_cards_unknown_v1";
+        let prev = [];
+        try { prev = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { prev = []; }
+        localStorage.setItem(key, JSON.stringify([...new Set([...(Array.isArray(prev) ? prev : []), ...list])]));
+      } catch (_) { }
+    }
+
+    (function reportUnknownCards() {
+      try { noteUnknownCards(takeUnknownClubRefs()); } catch (_) { }
+    })();
 
     function saveGuestProgress() {
       try {
@@ -364,7 +448,7 @@
         else guestProgress.record.losses++;
         guestProgress.record.bestRating = Math.max(guestProgress.record.bestRating, match.avg);
         guestProgress.lastTeam = {
-          names: match.names,
+          cardIds: (match.names || []).map(name => cardIdOfRef(name)).filter(Boolean),
           formation: match.formation,
           coach: match.coach.n,
           rating: match.avg

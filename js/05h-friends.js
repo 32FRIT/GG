@@ -70,12 +70,40 @@
     try { var v = JSON.parse(localStorage.getItem(READ_KEY) || "{}"); return v && typeof v === "object" ? v : {}; }
     catch (e) { return {}; }
   }
+  /* العلامة على السيرفر كمان: تقرا من أي جهاز، الرسالة تفضل مقروءة على كل الأجهزة.
+     لو جدول gg_reads لسه مش متعمل، الكتابة بتفشل بهدوء والعلامة المحلية شغالة زي الأول. */
+  function saveServerMark(friendId, id) {
+    var me = myId();
+    if (!me || !friendId) return;
+    api("/rest/v1/gg_reads", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: { user_id: me, friend_id: friendId, last_id: Number(id), updated_at: new Date().toISOString() }
+    }).catch(function () { });
+  }
+
+  function loadServerMarks() {
+    var me = myId();
+    if (!me) return Promise.resolve({});
+    return api("/rest/v1/gg_reads?select=friend_id,last_id&user_id=eq." + encodeURIComponent(me))
+      .then(function (rows) {
+        var marks = {};
+        (rows || []).forEach(function (r) { marks[r.friend_id] = Number(r.last_id) || 0; });
+        return marks;
+      }).catch(function () { return {}; });
+  }
+
   function setMark(friendId, id) {
+    var last = Number(id) || 0;
+    if (!friendId || !last) return;
     try {
       var m = readMarks();
-      m[friendId] = id;
-      localStorage.setItem(READ_KEY, JSON.stringify(m));
+      if (Number(m[friendId] || 0) < last) {
+        m[friendId] = last;
+        localStorage.setItem(READ_KEY, JSON.stringify(m));
+      }
     } catch (e) { }
+    saveServerMark(friendId, last);
   }
   /* أول لحظة بنقرا منها في الشات: دلوقتي ناقص 7 أيام */
   function msgCutoff() { return new Date(Date.now() - MSG_TTL_MS).toISOString(); }
@@ -162,8 +190,16 @@
     var club = p && p.club ? p.club : null;
     var last = p && p.lastTeam ? p.lastTeam : null;
     var names = [];
-    if (club && Array.isArray(club.starters)) names = club.starters.slice(0, 11);
-    if (!names.length && last && Array.isArray(last.names)) names = last.names.slice();
+    /* الشكل اللي بيتبعت للسيرفر لازم يفضل أسماء لاعبين (زي النسخ القديمة على أجهزة تانية)،
+       فبنحوّل هوية الكارت لاسم هنا. */
+    var refToName = function (ref) {
+      try {
+        var card = typeof findPlayer === "function" ? findPlayer(ref) : null;
+        return card ? card.n : null;
+      } catch (e) { return null; }
+    };
+    if (club && Array.isArray(club.starters)) names = club.starters.slice(0, 11).map(refToName).filter(Boolean);
+    if (!names.length && last && typeof lastTeamRefs === "function") names = lastTeamRefs(last).slice(0, 11).map(refToName).filter(Boolean);
     var formation = (club && club.formation) || (last && last.formation) || "";
     var coach = (club && club.coach) || (last && last.coach) || "";
     var rating = 0;
@@ -240,16 +276,26 @@
   function loadUnread() {
     var me = myId();
     if (!me) return Promise.resolve();
-    return api("/rest/v1/gg_messages?select=id,from_id&to_id=eq." + encodeURIComponent(me) + "&created_at=gte." + msgCutoff() + "&order=id.desc&limit=300")
-      .then(function (rows) {
-        var marks = readMarks();
-        var counts = {};
-        (rows || []).forEach(function (r) {
-          if (Number(r.id) > Number(marks[r.from_id] || 0)) counts[r.from_id] = (counts[r.from_id] || 0) + 1;
-        });
-        state.unread = counts;
-        paintBadge();
-      }).catch(function () { });
+    return Promise.all([
+      api("/rest/v1/gg_messages?select=id,from_id&to_id=eq." + encodeURIComponent(me) + "&created_at=gte." + msgCutoff() + "&order=id.desc&limit=300"),
+      loadServerMarks()
+    ]).then(function (res) {
+      var rows = res[0] || [], server = res[1] || {};
+      var local = readMarks();
+      /* الأبعد بين المحلي والسيرفر: جهاز تاني قريت منه يبقى مقروء هنا كمان */
+      var marks = {};
+      Object.keys(server).forEach(function (k) { marks[k] = Number(server[k]) || 0; });
+      Object.keys(local).forEach(function (k) {
+        marks[k] = Math.max(Number(local[k]) || 0, Number(marks[k]) || 0);
+      });
+      var counts = {};
+      rows.forEach(function (r) {
+        if (Number(r.id) > Number(marks[r.from_id] || 0)) counts[r.from_id] = (counts[r.from_id] || 0) + 1;
+      });
+      try { localStorage.setItem(READ_KEY, JSON.stringify(marks)); } catch (e) { }
+      state.unread = counts;
+      paintBadge();
+    }).catch(function () { });
   }
 
   function loadMessages(friend) {
@@ -1195,6 +1241,7 @@
     document.documentElement.classList.add("ggf-chat-open");
     document.body.classList.add("ggf-chat-open");
     app.innerHTML = '<main class="ggf-wrap ggf-chat ggf-chat-screen">' + chatHeader(friend) +
+      '<div class="ggf-sub" style="white-space:normal;text-align:center;padding:6px 12px 0">الرسايل بتتحفظ ' + MSG_TTL_DAYS + ' أيام وبعدها بتتمسح</div>' +
       '<div class="ggf-msgs" id="ggf-msgs"></div>' +
       '<div class="ggf-send">' +
       '<input class="ggf-input" id="ggf-text" placeholder="اكتب رسالة" maxlength="400">' +
@@ -1208,6 +1255,7 @@
       if (state.chatFrom === "team" && state.team) { state.chatFrom = ""; renderTeam(); return; }
       state.chatFrom = "";
       screenFriends();
+      loadUnread().then(function () { if (!state.chat && !state.team) renderFriends(); });
     };
     document.getElementById("ggf-chal").onclick = function () { chooseChallenge(friend); };
     var send = document.getElementById("ggf-send");
@@ -1243,6 +1291,10 @@
       if (last > state.lastId) {
         state.lastId = last;
         setMark(friend.user_id, last);
+        /* اللي اتقرا ميتعدش جديد: العداد بيتشال في نفس اللحظة مش بعد 30 ثانية */
+        if (state.unread[friend.user_id]) {
+          delete state.unread[friend.user_id];
+        }
         paintBadge();
       }
       if (first) paintMessages(); else paintMessages(true);

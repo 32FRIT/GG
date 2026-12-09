@@ -110,8 +110,8 @@
           return true;
         }
         const payload = { activeTournament, rounds: tournamentRounds, tournamentTeam: tournamentTeam ? {
-          names: tournamentTeam.team.map(player => player.n),
-          benchNames: (tournamentTeam.bench || Array(12).fill(null)).map(player => player ? player.n : null),
+          names: tournamentTeam.team.map(player => cardRef(player)),
+          benchNames: (tournamentTeam.bench || Array(12).fill(null)).map(player => player ? cardRef(player) : null),
           formation: tournamentTeam.formation, coach: tournamentTeam.coach.n
         } : null, tournamentResult, eventTournamentRoundLabel };
         localStorage.setItem(config.storageKey, JSON.stringify(payload));

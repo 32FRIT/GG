@@ -10,7 +10,7 @@
       const target = marketContext.target;
       const replaceName = target && target.kind === "player" && target.replaceName || null;
       const activeCopy = club && clubHasOtherVersion(club, player, replaceName);
-      const sameCardTarget = !!replaceName && replaceName === player.n;
+      const sameCardTarget = !!replaceName && replaceName === cardRef(player);
       const forceToStore = !!(activeCopy || sameCardTarget);
       const slot = forceToStore ? null : findPlayerSlot(player, target);
       /* التشكيلة كاملة: الشراء بيتحفظ في أضافي اللاعبين بدل ما يترفض */
@@ -53,8 +53,9 @@
       }
       if (oldName) swapDifference = player.price - oldCost;
       if (oldName) delete club.assetCosts.players[oldName];
-      club[slot.key][slot.index] = player.n;
-      club.assetCosts.players[player.n] = player.price;
+      const newRef = cardRef(player);
+      club[slot.key][slot.index] = newRef;
+      club.assetCosts.players[newRef] = player.price;
       if (slot.key === "bench") showBench = true;
       if (!commitClubProgress(previous)) return screenMarket();
       toast(oldName
@@ -249,7 +250,7 @@
           }).join("")
           : items.map(player => {
             const replacingPlayer = target && target.kind === "player" && target.replaceName;
-            const sameCardTarget = !!replacingPlayer && target.replaceName === player.n;
+            const sameCardTarget = !!replacingPlayer && target.replaceName === cardRef(player);
             const activeCopy = !!guestProgress.club &&
               clubHasOtherVersion(guestProgress.club, player, replacingPlayer ? target.replaceName : null);
             const forceToStore = activeCopy || sameCardTarget;

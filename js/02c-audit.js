@@ -11,11 +11,11 @@
       const out = [];
       const club = guestProgress && guestProgress.club;
       if (club) {
-        for (const name of [].concat(club.starters || [], club.bench || [])) if (name) out.push(String(name));
+        for (const ref of [].concat(club.starters || [], club.bench || [])) if (ref) out.push(String(ref));
         for (const name of club.coaches || []) out.push("coach:" + name);
         for (const id of club.ownedFormations || []) out.push("form:" + id);
       }
-      try { if (typeof loadClubStore === "function") for (const name of loadClubStore()) out.push(String(name)); } catch (_) { }
+      try { if (typeof loadClubStore === "function") for (const ref of loadClubStore()) out.push(String(ref)); } catch (_) { }
       return out.sort();
     }
     function ggAuditDiff(before, after) {

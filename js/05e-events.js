@@ -85,7 +85,7 @@
 
       const team = club.starters.map(name => findPlayer(name));
       const bench = club.bench.map(name => name ? findPlayer(name) : null);
-      if (team.some(player => !player) || new Set(team.map(player => player.n)).size !== 11) {
+      if (team.some(player => !player) || new Set(team.map(personOf)).size !== 11) {
         toast("راجع لاعبي التشكيلة الأساسية قبل اللعب");
         screenMyTeam();
         return null;

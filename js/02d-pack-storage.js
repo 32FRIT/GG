@@ -3,9 +3,22 @@
    بيتحمّل قبل 02-helpers لأن findPlayer بيقرأ رستر الحزم، وحمل تقدّم اللاعب بيستعمل findPlayer.
    بيستعمل readFlag/writeFlag/grantTournamentGift من 01b-tournaments.js. */
 
-    /* اسم موجود في الكتالوج أو في رستر الحزم (بدون الاعتماد على 02-helpers) */
-    function findPlayer(name) {
-      return typeof name === "string" && (!!packRoster[name] || PLAYER_BY_NAME.has(name));
+    /* كارت موجود في الرستر أو في الكتالوج (بدون الاعتماد على 02-helpers).
+       المدخل ممكن يكون id كارت أو اسم (حفظة قديمة). بيرجع كارت أو null. */
+    function findPlayer(ref) {
+      if (typeof ref !== "string" || !ref) return null;
+      return packRoster[ref] || cardOf(ref) || null;
+    }
+    /* أي مرجع محفوظ (اسم قديم أو id) → id كارت. الرستر بياخد الأولوية. */
+    function packRefOf(ref) {
+      if (typeof ref !== "string" || !ref) return "";
+      if (packRoster[ref]) return ref;
+      const byName = packRosterByName.get(ref);
+      if (byName) return byName;
+      return cardIdOfRef(ref);
+    }
+    function packHasPlayer(ref) {
+      return !!findPlayer(packRefOf(ref) || ref);
     }
     const PACK_CHANCES_KEY = "gg_pack_chances_v1";
     const STAR_KEEPER_PACK_KEY = "gg_star_keeper_pack_v1";
@@ -19,12 +32,18 @@
     const PACK_CLAIMS_KEY = "gg_pack_claims_v1";
     const PACK_PENDING_KEY = "gg_pack_pending_v1";
     let packRoster = {};
+    let packRosterByName = new Map();
     let packClaims = {};
     let packPending = [];
+    function indexPackRoster() {
+      packRosterByName = new Map(Object.values(packRoster).filter(player => player && player.n).map(player => [player.n, player.id]));
+    }
 
-    function validPackPlayer(player, name) {
-      return !!player && typeof player === "object" && typeof player.n === "string" &&
-        player.n === name && ["G", "D", "M", "F"].includes(player.p) &&
+    function validPackPlayer(player, ref) {
+      const refOk = ref === undefined || ref === null || ref === "" ||
+        cardIdFor(player) === ref || (!!player && player.n === ref);
+      return !!player && typeof player === "object" && typeof player.n === "string" && refOk &&
+        ["G", "D", "M", "F"].includes(player.p) &&
         typeof player.role === "string" && !!POSITION_GROUP[player.role] &&
         Number.isInteger(player.r) && player.r >= 1 && player.r <= 99 &&
         typeof player.nat === "string" && typeof player.club === "string";
@@ -55,71 +74,108 @@
     }
 
     (() => {
+      let migrated = false;
       const savedRoster = readStoredJSON(PACK_ROSTER_KEY, {});
       if (savedRoster && typeof savedRoster === "object" && !Array.isArray(savedRoster)) {
-        Object.entries(savedRoster).forEach(([name, player]) => {
-          if (validPackPlayer(player, name)) packRoster[name] = player;
+        Object.entries(savedRoster).forEach(([key, player]) => {
+          if (!player || typeof player !== "object") return;
+          /* المفتاح القديم كان اسم اللاعب؛ الجديد id كارت. بنقبل الاتنين ونخزّن بالـid. */
+          if (!validPackPlayer(player, player.n)) return;
+          const id = (typeof key === "string" && CARD_BY_ID.has(key)) ? key : cardIdFor(player);
+          if (!id) return;
+          if (key !== id) migrated = true;
+          packRoster[id] = { ...player, id };
         });
+        indexPackRoster();
       }
       const savedClaims = readStoredJSON(PACK_CLAIMS_KEY, {});
       if (savedClaims && typeof savedClaims === "object" && !Array.isArray(savedClaims)) {
-        Object.entries(savedClaims).forEach(([id, names]) => {
-          if (Array.isArray(names)) packClaims[id] = [...new Set(names.filter(name => typeof name === "string" && name))];
+        Object.entries(savedClaims).forEach(([id, refs]) => {
+          if (!Array.isArray(refs)) return;
+          const converted = [...new Set(refs.map(packRefOf).filter(Boolean))];
+          if (JSON.stringify(converted) !== JSON.stringify(refs)) migrated = true;
+          packClaims[id] = converted;
         });
       }
       const savedPending = readStoredJSON(PACK_PENDING_KEY, []);
       if (Array.isArray(savedPending)) {
-        packPending = savedPending.filter(entry => entry && typeof entry.id === "string" &&
-          typeof entry.n === "string" && !!findPlayer(entry.n));
+        packPending = savedPending.map(entry => {
+          if (!entry || typeof entry.id !== "string") return null;
+          const ref = packRefOf(entry.ref || entry.cardId || entry.n);
+          return ref && findPlayer(ref) ? { id: entry.id, ref } : null;
+        }).filter(Boolean);
+        if (JSON.stringify(packPending) !== JSON.stringify(savedPending)) migrated = true;
+      }
+      /* بنكتب الشكل الجديد على الجهاز مرة واحدة بدل ما نفضل نحوّل كل مرة */
+      if (migrated) {
+        if (Object.keys(packRoster).length) savePackRoster();
+        if (Object.keys(packClaims).length) savePackClaims();
+        if (packPending.length) savePackPending();
       }
     })();
 
     function registerPackPlayer(player) {
       if (!validPackPlayer(player, player && player.n)) return false;
-      packRoster[player.n] = { ...player, alt: Array.isArray(player.alt) ? player.alt.slice() : [] };
+      const id = cardIdFor(player);
+      if (!id) return false;
+      packRoster[id] = { ...player, id, alt: Array.isArray(player.alt) ? player.alt.slice() : [] };
+      indexPackRoster();
       return savePackRoster();
     }
 
     function claimPackPlayer(packId, player) {
       if (typeof packId !== "string" || !packId || !registerPackPlayer(player)) return false;
       const won = packClaims[packId] || (packClaims[packId] = []);
-      if (!won.includes(player.n)) won.push(player.n);
+      const ref = cardIdFor(player);
+      if (ref && !won.includes(ref)) won.push(ref);
       savePackClaims();
       return true;
     }
 
-    function packWonName(packId, name) {
-      return !!(packClaims[packId] || []).includes(name);
+    function packWonName(packId, ref) {
+      const id = packRefOf(ref);
+      return !!(packClaims[packId] || []).includes(id || ref);
     }
 
 
     function pendingPackPlayers(packId) {
       return packPending.filter(entry => !packId || entry.id === packId)
-        .map(entry => findPlayer(entry.n)).filter(Boolean);
+        .map(entry => findPlayer(entry.ref)).filter(Boolean);
     }
 
-    function setPackPending(packId, name, pending) {
-      packPending = packPending.filter(entry => !(entry.id === packId && entry.n === name));
-      if (pending) packPending.push({ id: packId, n: name });
+    function setPackPending(packId, ref, pending) {
+      const id = packRefOf(ref) || ref;
+      packPending = packPending.filter(entry => !(entry.id === packId && entry.ref === id));
+      if (pending) packPending.push({ id: packId, ref: id });
       return savePackPending();
     }
 
-    function clearPackPending(name) {
+    function clearPackPending(ref) {
+      const id = packRefOf(ref) || ref;
       const before = packPending.length;
-      packPending = packPending.filter(entry => entry.n !== name);
+      packPending = packPending.filter(entry => entry.ref !== id);
       if (packPending.length !== before) savePackPending();
     }
 
     let starKeeperPack = null, starKeeperPackOpened = false, starKeeperPackWinner = null;
     let starKeeperWonPlayers = [], starKeeperPendingPlayers = [];
+    let starKeeperClaimsMigrated = false;
     try {
       starKeeperPack = JSON.parse(localStorage.getItem(STAR_KEEPER_PACK_KEY) || "null");
       starKeeperPackOpened = localStorage.getItem(STAR_KEEPER_PACK_OPENED_KEY) === "true";
-      starKeeperPackWinner = localStorage.getItem(STAR_KEEPER_PACK_WINNER_KEY) || null;
+      const savedWinnerRef = localStorage.getItem(STAR_KEEPER_PACK_WINNER_KEY) || null;
+      starKeeperPackWinner = savedWinnerRef ? (packRefOf(savedWinnerRef) || null) : null;
       const savedWinners = JSON.parse(localStorage.getItem(STAR_KEEPER_WON_PLAYERS_KEY) || "[]");
       const savedPending = JSON.parse(localStorage.getItem(STAR_KEEPER_PENDING_PLAYERS_KEY) || "[]");
-      starKeeperWonPlayers = Array.isArray(savedWinners) ? [...new Set(savedWinners.filter(name => !!packHasPlayer(name)))] : [];
-      starKeeperPendingPlayers = Array.isArray(savedPending) ? [...new Set(savedPending.filter(name => starKeeperWonPlayers.includes(name) && !!packHasPlayer(name)))] : [];
+      starKeeperWonPlayers = Array.isArray(savedWinners)
+        ? [...new Set(savedWinners.map(packRefOf).filter(ref => !!ref && !!packHasPlayer(ref)))] : [];
+      starKeeperPendingPlayers = Array.isArray(savedPending)
+        ? [...new Set(savedPending.map(packRefOf).filter(ref => !!ref && starKeeperWonPlayers.includes(ref) && !!packHasPlayer(ref)))] : [];
+      if (JSON.stringify(starKeeperWonPlayers) !== JSON.stringify(savedWinners) ||
+        JSON.stringify(starKeeperPendingPlayers) !== JSON.stringify(savedPending)) {
+        /* الحفظة القديمة كانت بالأسماء: بنكتبها بالـid مرة واحدة */
+        starKeeperClaimsMigrated = true;
+      }
     } catch (_) {
       starKeeperPack = null;
       starKeeperPackOpened = false; starKeeperPackWinner = null; starKeeperWonPlayers = []; starKeeperPendingPlayers = [];
@@ -140,6 +196,7 @@
         return true;
       } catch (error) { console.warn("Could not save Star Keeper players.", error); return false }
     }
+    if (starKeeperClaimsMigrated) { starKeeperClaimsMigrated = false; saveStarKeeperPlayerClaims(); }
     if (starKeeperPackWinner && packHasPlayer(starKeeperPackWinner) && !starKeeperWonPlayers.includes(starKeeperPackWinner)) {
       starKeeperWonPlayers.push(starKeeperPackWinner);
       starKeeperPendingPlayers.push(starKeeperPackWinner);

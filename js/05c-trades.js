@@ -302,16 +302,17 @@
       const previous = snapshotClubProgress();
       const storeBefore = loadClubStore();
       let removed = false;
+      const ref = cardRef(player);
       if (source.kind === "store") {
-        if (!storeBefore.includes(player.n)) return toast("الكارت مش في أضافي اللاعبين");
-        removed = saveClubStore(removeOneClubStoreCopy(storeBefore, player.n));
+        if (!storeBefore.includes(ref)) return toast("الكارت مش في أضافي اللاعبين");
+        removed = saveClubStore(removeOneClubStoreCopy(storeBefore, ref));
       } else {
         const club = guestProgress.club;
         const key = source.area === "starter" ? "starters" : "bench";
         if (!club || !club.confirmed) return toast("لا يمكن العرض قبل تأكيد التشكيلة");
-        if (!club[key] || club[key][source.index] !== player.n) return toast("اللاعب لم يعد في هذا المكان");
+        if (!club[key] || club[key][source.index] !== ref) return toast("اللاعب لم يعد في هذا المكان");
         club[key][source.index] = null;
-        delete club.assetCosts.players[player.n];
+        delete club.assetCosts.players[ref];
         selectedSquadSlot = null;
         removed = commitClubProgress(previous);
       }

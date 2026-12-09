@@ -359,7 +359,7 @@
     <div class="row"><span class="n">أعلى تقييم فريق</span><span class="v">${record.bestRating || "—"}</span></div>
   </div>
   ${lastTeam ? `
-  ${formationHTML(lastTeam.names.map(name => findPlayer(name)).filter(Boolean), lastTeam.formation, "آخر فريق أونلاين")}
+  ${formationHTML(lastTeamRefs(lastTeam).map(ref => findPlayer(ref)).filter(Boolean), lastTeam.formation, "آخر فريق أونلاين")}
   <div class="rows">
     <div class="row"><span class="n">المدرب</span><span class="v">${esc(lastTeam.coach)}</span></div>
     <div class="row"><span class="n">التقييم</span><span class="v">${lastTeam.rating}</span></div>

@@ -232,10 +232,11 @@
       const statuses = [];
       for (const player of players) {
         if (clubHasOtherVersion(club, player, null)) { statuses.push("already-owned"); continue; }
+        const ref = cardRef(player);
         const index = groupStarterIndex(player, group);
         if (index !== -1) {
-          club.starters[index] = player.n;
-          club.assetCosts.players[player.n] = 0;
+          club.starters[index] = ref;
+          club.assetCosts.players[ref] = 0;
           statuses.push("added");
           continue;
         }
@@ -246,8 +247,8 @@
           statuses.push(addToClubStore(player) ? "storage" : "full");
           continue;
         }
-        club.bench[reserve] = player.n;
-        club.assetCosts.players[player.n] = 0;
+        club.bench[reserve] = ref;
+        club.assetCosts.players[ref] = 0;
         showBench = true;
         statuses.push("bench");
       }
@@ -379,76 +380,21 @@
       const status = addPlayersToClub([player], player.p)[0];
       if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
       ggBell(`حزمة ${pack.label} · كسبت ${player.n} · تقييم ${player.r}`);
+      /* رقمين واضحين: قيمة الكارت في السوق، وسعر التخلي الحقيقي (30٪) */
+      const releasePrice = cardSalePrice(player);
+      const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
+        (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
       showPlayersReveal(`🃏 حزمة <bdi dir="ltr">${pack.label}</bdi>`, tierOf(player.r), [player],
-        status === "added" ? `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙`
+        status === "added" ? addedNote
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
               : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
-        () => status === "full" ? showPackFullChoice(player)
+        () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: () => screenMarket() })
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
     }
 
-    /* التشكيلة ممتلئة وأضافي اتحفظ فيه اللاعب ميكانيكيًا فشل: استبدال لاعب (القديم يتخلى عنه بـ 30٪) أو التخلي عن المكشوف */
-    function showPackFullChoice(player) {
-      document.getElementById("pack-full-choice")?.remove();
-      const overlay = document.createElement("div");
-      overlay.id = "pack-full-choice";
-      overlay.className = "pick-overlay sale-overlay";
-      const sellPrice = cardSalePrice(player);
-      overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true">
-        <div class="pick-dialog-title">كسبت ${esc(player.n)} · ${player.r}</div>
-        <p class="note">تشكيلتك ممتلئة. القديم يتخلى عنه بـ 30٪ من سعره.</p>
-        <button class="btn w" id="pack-replace-open">استبدال لاعب من التشكيلة</button>
-        <button class="btn g w mt-s" id="pack-sell-won">تخلي عن ${esc(player.n)} · ${formatCoins(sellPrice)} 🪙</button>
-      </div>`;
-      document.body.appendChild(overlay);
-      $("pack-replace-open").onclick = () => showPackReplacementList(player, overlay);
-      $("pack-sell-won").onclick = () => {
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - sellPrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
-        guestProgress.coins += sellPrice;
-        if (!saveGuestProgress()) { guestProgress.coins -= sellPrice; return }
-        overlay.remove();
-        toast(`تم التخلي عن ${player.n} · +${formatCoins(sellPrice)} 🪙`);
-        screenMarket();
-      };
-    }
-
-    function showPackReplacementList(player, overlay) {
-      const club = guestProgress.club;
-      const slots = [...club.starters.map((name, index) => ({ name, area: "starter", index })),
-        ...club.bench.map((name, index) => ({ name, area: "bench", index }))]
-        .filter(slot => slot.name).map(slot => ({ ...slot, player: findPlayer(slot.name) }))
-        .filter(slot => slot.player && cardSalePrice(slot.player) > 0 && canPlayerUseSlot(player.n, slot));
-      overlay.querySelector(".pick-dialog").innerHTML = `
-        <div class="pick-dialog-title">اختار لاعبًا للاستبدال</div>
-        <p class="note">اللاعب القديم هيتخلى عنه بـ 30٪ من سعره.</p>
-        ${slots.length ? "" : `<p class="note">مفيش خانة مناسبة للاستبدال؛ بِع اللاعب الجديد.</p>`}
-        <div class="rows">${slots.map(slot => `<button class="row" data-pack-area="${slot.area}" data-pack-index="${slot.index}"><span class="n">${esc(slot.player.n)} · ${slot.player.r}</span><span class="v">بيع ${formatCoins(cardSalePrice(slot.player))} 🪙</span></button>`).join("")}</div>
-        <button class="btn g w mt" id="pack-replace-back">رجوع</button>`;
-      $("pack-replace-back").onclick = () => { overlay.remove(); showPackFullChoice(player); };
-      overlay.querySelectorAll("[data-pack-area]").forEach(button => button.onclick = () =>
-        packReplacePlayer(player, button.dataset.packArea, Number(button.dataset.packIndex), overlay));
-    }
-
-    function packReplacePlayer(player, area, index, overlay) {
-      const club = guestProgress.club;
-      const key = area === "starter" ? "starters" : "bench";
-      const oldName = club && club[key][index];
-      const oldPlayer = oldName && findPlayer(oldName);
-      if (!club || !oldPlayer || !canPlayerUseSlot(player.n, { area, index })) return toast("اختار مكانًا مناسبًا");
-      const salePrice = cardSalePrice(oldPlayer);
-      if (!salePrice) return toast("سعر التخلي عن اللاعب المحدد غير متاح");
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
-      const previous = snapshotClubProgress();
-      guestProgress.coins += salePrice;
-      delete club.assetCosts.players[oldName];
-      club[key][index] = player.n;
-      club.assetCosts.players[player.n] = 0;
-      if (!commitClubProgress(previous)) return;
-      overlay.remove();
-      toast(`اتضاف ${player.n} واتباع ${oldName} · +${formatCoins(salePrice)} 🪙`);
-      screenMarket();
-    }
+    /* التشكيلة ممتلئة وأضافي مليان كمان: نفس مسار "كسبت لاعب" الوحيد في js/05d-packs.js
+       (استبدال بـ 30٪ أو تخلي عن اللاعب الفائز) عشان مفيش نسخة تالتة تختلف في السعر. */
 
     /* --- الواجهة --- */
     function render() {

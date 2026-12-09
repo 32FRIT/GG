@@ -5,32 +5,53 @@
     const CLUB_STORE_KEY = "gg_club_store_v1";
     const storeFilter = { query: "", ratingSort: "", roles: [], filtersOpen: false, searchOpen: false };
 
+    /* أضافي اللاعبين بيتخزن بـid الكارت. الأسماء القديمة بتتحول هنا وقت القراءة،
+       وأي كارت مش معروف بيتسجل في gg_cards_unknown_v1 بدل ما يختفي. */
     function loadClubStore() {
       try {
         const saved = JSON.parse(localStorage.getItem(CLUB_STORE_KEY) || "[]");
         if (!Array.isArray(saved)) return [];
-        return saved.filter(name => typeof name === "string" && !!findPlayer(name));
+        const refs = [], unknown = [];
+        saved.forEach(ref => {
+          if (typeof ref !== "string" || !ref) return;
+          const id = cardIdOfRef(ref);
+          if (id) refs.push(id); else unknown.push(ref);
+        });
+        if (unknown.length && typeof noteUnknownCards === "function") noteUnknownCards(unknown);
+        return refs;
       } catch (_) { return []; }
     }
 
-    function saveClubStore(names) {
+    function saveClubStore(refs) {
       try {
-        localStorage.setItem(CLUB_STORE_KEY, JSON.stringify(names.filter(name => typeof name === "string" && !!findPlayer(name))));
+        localStorage.setItem(CLUB_STORE_KEY, JSON.stringify(refs.filter(ref => typeof ref === "string" && !!findPlayer(ref))));
         return true;
       } catch (_) { toast("تعذر حفظ أضافي اللاعبين على هذا الجهاز"); return false; }
     }
 
-    function removeOneClubStoreCopy(names, name) {
-      const next = names.slice();
-      const index = next.indexOf(name);
+    function removeOneClubStoreCopy(refs, ref) {
+      const next = refs.slice();
+      const index = next.indexOf(ref);
       if (index !== -1) next.splice(index, 1);
       return next;
     }
 
     function addToClubStore(player) {
-      const names = loadClubStore();
-      return saveClubStore([...names, player.n]);
+      const refs = loadClubStore();
+      const id = cardRef(player);
+      return !!id && saveClubStore([...refs, id]);
     }
+
+    /* كروت زيادة لنفس اللاعب شالتها التشكيلة (لاعب واحد بس في الأساسي+الاحتياطي)
+       بتروح الأضافي بدل ما تضيع. */
+    (function flushClubOverflow() {
+      try {
+        if (typeof takeClubOverflow !== "function") return;
+        const overflow = takeClubOverflow();
+        if (!overflow.length) return;
+        saveClubStore([...loadClubStore(), ...overflow]);
+      } catch (_) { }
+    })();
 
 
     /* اللاعبون اللي معاك ومش في الأساسي: احتياطي التشكيلة + أضافي */
@@ -171,13 +192,14 @@
 
     function activeVersionSlotFor(club, player) {
       if (!club || !player || !Array.isArray(club.starters) || !Array.isArray(club.bench)) return null;
+      const person = personOf(player), own = cardRef(player);
       const slots = [
-        ...club.starters.map((name, index) => ({ name, area: "starter", index })),
-        ...club.bench.map((name, index) => ({ name, area: "bench", index }))
+        ...club.starters.map((ref, index) => ({ ref, area: "starter", index })),
+        ...club.bench.map((ref, index) => ({ ref, area: "bench", index }))
       ];
-      const match = slots.find(slot => slot.name && slot.name !== player.n &&
-        pidOfName(slot.name) === player.pid && canPlayerUseSlot(player.n, slot));
-      return match ? { area: match.area, index: match.index, player: findPlayer(match.name) } : null;
+      const match = slots.find(slot => slot.ref && slot.ref !== own &&
+        personOf(slot.ref) === person && canPlayerUseSlot(slot.ref, slot));
+      return match ? { area: match.area, index: match.index, player: findPlayer(match.ref) } : null;
     }
 
     function openStoreVersionSwapPreview(entry, slot) {
@@ -194,13 +216,13 @@
       if (!entry) return;
       const player = entry.player;
       const club = guestProgress.club;
-      const activeCopy = club && clubHasOtherVersion(club, player, entry.place === "bench" ? player.n : null);
+      const activeCopy = club && clubHasOtherVersion(club, player, entry.place === "bench" ? cardRef(player) : null);
       const activeVersionSlot = entry.place === "store" && activeCopy
         ? activeVersionSlotFor(club, player)
         : null;
       const starterIndex = club && !activeCopy ? bestStarterIndex(player, club.formation, club.starters) : -1;
       /* أضافي بيتربط بالاحتياطي كمان: لو فيه خانة فاضية مناسبة في الاحتياطي نظهر زرارها */
-      const benchTarget = club && !activeCopy && entry.place === "store" ? firstEmptySquadSlot("bench", player.n) : null;
+      const benchTarget = club && !activeCopy && entry.place === "store" ? firstEmptySquadSlot("bench", cardRef(player)) : null;
       const salePrice = cardSalePrice(player);
       const hasPrice = Number.isSafeInteger(player.price) && player.price > 0;
       const value = hasPrice ? player.price : player.suggestedPrice;
@@ -242,9 +264,9 @@
       });
       /* اعرض معاينة الكارتين قبل نقل اللاعب الخارج من الاحتياطي إلى أضافي اللاعبين */
       const benchRows = club && !activeCopy ? club.bench.map((name, index) => {
-        if (!name || name === player.n) return null;
+        if (!name || name === cardRef(player)) return null;
         const benchPlayer = findPlayer(name);
-        if (!benchPlayer || !canPlayerUseSlot(player.n, { area: "bench", index })) return null;
+        if (!benchPlayer || !canPlayerUseSlot(cardRef(player), { area: "bench", index })) return null;
         if (pendingUnpaidSlot(club, name)) return null;
         return { index, player: benchPlayer };
       }).filter(Boolean) : [];
@@ -421,28 +443,29 @@
       const club = guestProgress.club;
       if (!club || !entry) return toast("اختار تشكيلتك الأول");
       const player = entry.player;
+      const id = cardRef(player);
       const index = bestStarterIndex(player, club.formation, club.starters);
       if (index === -1) return toast("مفيش خانة مناسبة في الأساسي");
-      if (clubHasOtherVersion(club, player, entry.place === "bench" ? player.n : null)) {
+      if (clubHasOtherVersion(club, player, entry.place === "bench" ? id : null)) {
         return toast("لازم تتخلى عن النسخة الإضافية قبل إضافة اللاعب للتشكيلة");
       }
       const previousStore = loadClubStore();
       const previous = snapshotClubProgress();
       if (entry.place === "store") {
-        if (!previousStore.includes(player.n)) return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
-        if (!saveClubStore(removeOneClubStoreCopy(previousStore, player.n))) {
+        if (!previousStore.includes(id)) return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
+        if (!saveClubStore(removeOneClubStoreCopy(previousStore, id))) {
           restoreClubProgress(previous);
           return;
         }
       }
       if (entry.place === "bench") {
-        const benchIndex = club.bench.indexOf(player.n);
+        const benchIndex = club.bench.indexOf(id);
         if (benchIndex !== -1) club.bench[benchIndex] = null;
-        club.assetCosts.players[player.n] = club.assetCosts.players[player.n] || 0;
+        club.assetCosts.players[id] = club.assetCosts.players[id] || 0;
       } else {
-        club.assetCosts.players[player.n] = 0;
+        club.assetCosts.players[id] = 0;
       }
-      club.starters[index] = player.n;
+      club.starters[index] = id;
       if (!commitClubProgress(previous)) {
         if (entry.place === "store") saveClubStore(previousStore);
         return;
@@ -459,18 +482,19 @@
       const player = entry.player;
       const key = target.area === "starter" ? "starters" : "bench";
       if (club[key][target.index] !== null) { toast("المكان لم يعد فارغًا"); return done(); }
-      if (!canPlayerUseSlot(player.n, target)) return toast("اللاعب مش مناسب للمكان ده");
-      if (clubHasOtherVersion(club, player, entry.place === "bench" ? player.n : null)) {
+      const id = cardRef(player);
+      if (!canPlayerUseSlot(id, target)) return toast("اللاعب مش مناسب للمكان ده");
+      if (clubHasOtherVersion(club, player, entry.place === "bench" ? id : null)) {
         return toast("اللاعب موجود بالفعل في التشكيلة النشطة");
       }
       const previousStore = loadClubStore();
       const previous = snapshotClubProgress();
-      if (entry.place === "store" && !previousStore.includes(player.n)) {
+      if (entry.place === "store" && !previousStore.includes(id)) {
         return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
       }
-      club[key][target.index] = player.n;
-      club.assetCosts.players[player.n] = 0;
-      if (entry.place === "store" && !saveClubStore(removeOneClubStoreCopy(previousStore, player.n))) {
+      club[key][target.index] = id;
+      club.assetCosts.players[id] = 0;
+      if (entry.place === "store" && !saveClubStore(removeOneClubStoreCopy(previousStore, id))) {
         restoreClubProgress(previous);
         return;
       }
@@ -484,7 +508,7 @@
     function storeMoveToBench(entry) {
       const club = guestProgress.club;
       if (!club || !entry) return toast("اختار تشكيلتك الأول");
-      const target = firstEmptySquadSlot("bench", entry.player.n);
+      const target = firstEmptySquadSlot("bench", cardRef(entry.player));
       if (!target) return toast("مفيش خانة فاضية في الاحتياطي");
       storeMoveToSquadSlot(entry, target, screenClubStore);
     }
@@ -498,14 +522,14 @@
       const candidates = [];
       club.starters.forEach((name, index) => {
         const slotPlayer = name && findPlayer(name);
-        if (slotPlayer && canPlayerUseSlot(player.n, { area: "starter", index })) {
+        if (slotPlayer && canPlayerUseSlot(cardRef(player), { area: "starter", index })) {
           candidates.push({ area: "starter", index, player: slotPlayer });
         }
       });
       club.bench.forEach((name, index) => {
-        if (!name || name === player.n) return;
+        if (!name || name === cardRef(player)) return;
         const slotPlayer = findPlayer(name);
-        if (slotPlayer && canPlayerUseSlot(player.n, { area: "bench", index })) {
+        if (slotPlayer && canPlayerUseSlot(cardRef(player), { area: "bench", index })) {
           candidates.push({ area: "bench", index, player: slotPlayer });
         }
       });
@@ -541,10 +565,11 @@
       const player = entry && entry.player;
       if (!club || !player || !slot) return toast("اختار مكانًا مناسبًا");
       const key = slot.area === "starter" ? "starters" : "bench";
-      const oldName = club[key][slot.index];
-      const oldPlayer = oldName && findPlayer(oldName);
-      if (!oldPlayer || oldName === player.n || !canPlayerUseSlot(player.n, slot)) return toast("اختار مكانًا مناسبًا");
-      if (entry.place === "store" && clubHasOtherVersion(club, player, oldName)) {
+      const id = cardRef(player);
+      const oldRef = club[key][slot.index];
+      const oldPlayer = oldRef && findPlayer(oldRef);
+      if (!oldPlayer || oldRef === id || !canPlayerUseSlot(id, slot)) return toast("اختار مكانًا مناسبًا");
+      if (entry.place === "store" && clubHasOtherVersion(club, player, oldRef)) {
         return toast("اللاعب موجود بالفعل في التشكيلة النشطة");
       }
       const salePrice = cardSalePrice(oldPlayer);
@@ -553,35 +578,35 @@
       if (mode === "sell" && guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
       const previousStore = loadClubStore();
       const previous = snapshotClubProgress();
-      if (entry.place === "store" && !previousStore.includes(player.n)) {
+      if (entry.place === "store" && !previousStore.includes(id)) {
         return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
       }
       let nextStore = entry.place === "store"
-        ? removeOneClubStoreCopy(previousStore, player.n)
+        ? removeOneClubStoreCopy(previousStore, id)
         : previousStore.slice();
       if (mode === "sell") {
         guestProgress.coins += salePrice;
-        delete club.assetCosts.players[oldName];
+        delete club.assetCosts.players[oldRef];
       } else {
         /* اللاعب الخارج بيتحفظ في أضافي بدل البيع */
-        delete club.assetCosts.players[oldName];
-        nextStore = [...nextStore, oldName];
+        delete club.assetCosts.players[oldRef];
+        nextStore = [...nextStore, oldRef];
       }
       if (entry.place === "bench") {
-        const benchIndex = club.bench.indexOf(player.n);
+        const benchIndex = club.bench.indexOf(id);
         if (benchIndex !== -1) club.bench[benchIndex] = null;
-        club.assetCosts.players[player.n] = club.assetCosts.players[player.n] || 0;
+        club.assetCosts.players[id] = club.assetCosts.players[id] || 0;
       } else {
-        club.assetCosts.players[player.n] = 0;
+        club.assetCosts.players[id] = 0;
       }
-      club[key][slot.index] = player.n;
+      club[key][slot.index] = id;
       if (!saveClubStore(nextStore)) { restoreClubProgress(previous); return; }
       if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
       if (typeof closeDialog === "function") closeDialog();
       else overlay.remove();
       toast(mode === "sell"
-        ? `اتضاف ${player.n} واتباع ${oldName} · +${formatCoins(salePrice)} 🪙`
-        : `اتضاف ${player.n} و${oldName} اتحفظ في أضافي`);
+        ? `اتضاف ${player.n} واتباع ${oldPlayer.n} · +${formatCoins(salePrice)} 🪙`
+        : `اتضاف ${player.n} و${oldPlayer.n} اتحفظ في أضافي`);
       screenClubStore();
     }
 
@@ -594,16 +619,17 @@
       const club = guestProgress.club;
       const previousStore = loadClubStore();
       const previous = snapshotClubProgress();
-      if (entry.place !== "bench" && !previousStore.includes(player.n)) {
+      const id = cardRef(player);
+      if (entry.place !== "bench" && !previousStore.includes(id)) {
         return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
       }
       guestProgress.coins += price;
       if (entry.place === "bench" && club) {
-        const benchIndex = club.bench.indexOf(player.n);
+        const benchIndex = club.bench.indexOf(id);
         if (benchIndex !== -1) club.bench[benchIndex] = null;
-        delete club.assetCosts.players[player.n];
+        delete club.assetCosts.players[id];
       } else {
-        if (!saveClubStore(removeOneClubStoreCopy(previousStore, player.n))) {
+        if (!saveClubStore(removeOneClubStoreCopy(previousStore, id))) {
           restoreClubProgress(previous);
           return;
         }

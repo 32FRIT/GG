@@ -302,13 +302,13 @@
       overlay.querySelector("#swap-to-market").onclick = () => {
         overlay.remove();
         const slotGroup = squadSlotPosition(slot) || player.p;
-        openMarket(slotGroup, { kind: "player", area: slot.area, index: slot.index, position: squadSlotRole(slot) || slotGroup, replaceName: player.n }, "team");
+        openMarket(slotGroup, { kind: "player", area: slot.area, index: slot.index, position: squadSlotRole(slot) || slotGroup, replaceName: cardRef(player) }, "team");
       };
       overlay.querySelectorAll("[data-swap-opt]").forEach(button => button.onclick = () => {
         const o = options[Number(button.dataset.swapOpt)];
         overlay.remove();
         if (!o) return;
-        if (o.from === "store") return swapSlotWithStorePlayer(slot, o.p.n);
+        if (o.from === "store") return swapSlotWithStorePlayer(slot, cardRef(o.p));
         selectedSquadSlot = slot;
         moveSelectedSquadPlayer({ area: o.from, index: o.index });
       });
@@ -509,7 +509,7 @@
         selectedSquadSlot = { area: item.place, index: item.index };
         return moveSelectedSquadPlayer(current);
       }
-      if (item.place === "store") return swapSlotWithStorePlayer(current, item.player.n);
+      if (item.place === "store") return swapSlotWithStorePlayer(current, cardRef(item.player));
       selectedSquadSlot = { area: item.place, index: item.index };
       return moveSelectedSquadPlayer(current);
     }

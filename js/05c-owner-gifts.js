@@ -160,19 +160,20 @@
       var player = resolvePlayer(card);
       if (!player) { out.unknown.push((card && card.n) || "?"); return; }
       /* عنده نسخة من اللاعب في التشكيلة (نفس الشخص بأي نسخة)؟ يبقى الزيادة بتروح أضافي */
-      var inSquad = taken.indexOf(player.n) >= 0 ||
+      var ref = cardRef(player);
+      var inSquad = taken.indexOf(ref) >= 0 ||
         (typeof clubHasOtherVersion === "function" && clubHasOtherVersion(club, player, null));
       var slot = inSquad ? null : freeSlot(starters, bench, groups, player);
       if (slot) {
-        if (slot.area === "starters") starters[slot.index] = player.n; else bench[slot.index] = player.n;
-        taken.push(player.n);
-        out.players.push({ name: player.n, area: slot.area, index: slot.index });
+        if (slot.area === "starters") starters[slot.index] = ref; else bench[slot.index] = ref;
+        taken.push(ref);
+        out.players.push({ name: ref, area: slot.area, index: slot.index });
         return;
       }
       /* التشكيلة كاملة أو عنده نسخة بالفعل: بتتحفظ في أضافي اللاعبين كنسخة زيادة (زي اللعبة) */
-      out.store.push(player.n);
-      if (inSquad) out.dups.push(player.n);
-      else if (inStore(player.n)) out.extra.push(player.n);
+      out.store.push(ref);
+      if (inSquad) out.dups.push(ref);
+      else if (inStore(ref)) out.extra.push(ref);
     });
     return out;
   }
