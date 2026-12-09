@@ -12263,5 +12263,650 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Manchester City",
     "league": "Premier League"
+  },
+  {
+    "n": "Igor Thiago",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 84,
+      "mid": 73,
+      "def": 37,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-igor-thiago-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mamadou Sangaré",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-mamadou-sangare-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Michael Kayode",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-michael-kayode-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Caoimhín Kelleher",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-caoimhin-kelleher-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mathias Jensen",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-mathias-jensen-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mikkel Damsgaard",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-mikkel-damsgaard-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dango Ouattara",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "ST",
+      "RW"
+    ],
+    "nat": "Burkina Faso",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-dango-ouattara-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kevin Schade",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-kevin-schade-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nathan Collins",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-nathan-collins-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Vitaly Janelt",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-vitaly-janelt-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Sepp van den Berg",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-sepp-van-den-berg-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Keane Lewis-Potter",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "RM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-keane-lewis-potter-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kristoffer Ajer",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB",
+      "LB"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-kristoffer-ajer-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Rico Henry",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Jamaica",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rico-henry-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jaidon Anthony",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jaidon-anthony-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Callum Wilson",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-callum-wilson-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Aaron Hickey",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aaron-hickey-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Fábio Carvalho",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fabio-carvalho-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Antoni Milambo",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-antoni-milambo-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Josh Dasilva",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josh-dasilva-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Hákon Valdimarsson",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Iceland",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 19,
+      "def": 35,
+      "gk": 69
+    },
+    "art": "./assets/custom-cards/custom-hakon-valdimarsson-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jannik Schuster",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Austria",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 29,
+      "mid": 46,
+      "def": 67,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jannik-schuster-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kaye Furo",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 56,
+      "def": 20,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kaye-furo-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kim Ji Soo",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Korea Republic",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kim-ji-soo-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Benjamin Fredrick",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 25,
+      "mid": 42,
+      "def": 63,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-benjamin-fredrick-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
   }
 ];
