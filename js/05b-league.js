@@ -188,6 +188,7 @@
   function grantCoins(amount) {
     const n = Math.max(0, Math.round(Number(amount) || 0));
     if (!n || typeof guestProgress === "undefined" || !guestProgress) return 0;
+    ggCoinTag("earn", "league_season");
     guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, (Number(guestProgress.coins) || 0) + n);
     if (typeof saveGuestProgress === "function") saveGuestProgress();
     return n;

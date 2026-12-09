@@ -111,6 +111,7 @@
           if (!r.locked) {
             if (guestProgress.coins > Number.MAX_SAFE_INTEGER - r.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
             const before = guestProgress.coins;
+            ggCoinTag("earn", "daily_gift");
             guestProgress.coins += r.reward;
             if (!saveGuestProgress()) { guestProgress.coins = before; return; }
           }
@@ -127,6 +128,7 @@
         if (c) return claimDailyServer(c, after);
         if (guestProgress.coins > Number.MAX_SAFE_INTEGER - info.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
         const before = guestProgress.coins;
+        ggCoinTag("earn", "daily_gift_local");
         guestProgress.coins += info.reward;
         if (!saveGuestProgress()) { guestProgress.coins = before; return; }
         writeJSON(DAILY_KEY, { last: today(), streak: info.nextStreak });
@@ -177,6 +179,7 @@
         const coins = r.coins || 0, packs = r.packs || 0;
         if (coins) {
           if (guestProgress.coins > Number.MAX_SAFE_INTEGER - coins) { toast("رصيدك وصل للحد الأقصى للكوينز"); return false; }
+          ggCoinTag("earn", "pass_tier");
           guestProgress.coins += coins;
           if (!saveGuestProgress()) { guestProgress.coins -= coins; return false; }
         }
@@ -244,18 +247,18 @@
             if (!c) { addLocalSeasonPoints(goalsFor, goalsAgainst); return result; }
             /* اللاعب مسجّل دخول: المكافأة ونقط الباس بيعتمدها السيرفر (حد يومي). بنشيل المكافأة المحلية ونستنى رده. */
             const localReward = guestProgress.coins - coinsBefore;
-            if (localReward > 0) { guestProgress.coins = coinsBefore; saveGuestProgress(); }
+            if (localReward > 0) { ggCoinTag("earn", "match_reward_adjust"); guestProgress.coins = coinsBefore; saveGuestProgress(); }
             const outcome = goalsFor > goalsAgainst ? "win" : goalsFor === goalsAgainst ? "draw" : "loss";
             c.rpc("gg_report_match", { p_mode: match.mode, p_result: outcome }).then(r => {
               if (!r || !r.ok) throw new Error("report_failed");
               if (r.state) applySeasonFromServer(r.state);
-              if (!r.locked && r.reward > 0) { guestProgress.coins += r.reward; saveGuestProgress(); }
+              if (!r.locked && r.reward > 0) { ggCoinTag("earn", "match_reward"); guestProgress.coins += r.reward; saveGuestProgress(); }
               if (r.capped) toast("وصلت الحد اليومي لمكافآت المباريات، المباراة دي من غير مكافأة");
               else if (r.reward !== localReward) toast(`المكافأة المعتمدة: +${r.reward.toLocaleString("en-US")} 🪙`);
               refreshBadges();
             }).catch(() => {
               /* السيرفر مش متاح: بنرجّع المكافأة المحلية زي ما كانت */
-              if (localReward > 0) { guestProgress.coins += localReward; saveGuestProgress(); }
+              if (localReward > 0) { ggCoinTag("earn", "match_reward_offline"); guestProgress.coins += localReward; saveGuestProgress(); }
               addLocalSeasonPoints(goalsFor, goalsAgainst);
               refreshBadges();
             });

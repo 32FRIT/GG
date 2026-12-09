@@ -439,6 +439,7 @@
       const previousCoins = guestProgress.coins;
       const previousRecord = online ? { ...guestProgress.record } : null;
       const previousTeam = online ? guestProgress.lastTeam : null;
+      ggCoinTag("earn", online ? "match_online" : "match_ai");
       guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, previousCoins + reward);
 
       if (online) {
