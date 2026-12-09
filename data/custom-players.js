@@ -17747,5 +17747,494 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Sunderland",
     "league": "Premier League"
+  },
+  {
+    "n": "Lewis Hall",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 45,
+      "mid": 62,
+      "def": 83,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-lewis-hall-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tino Livramento",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-tino-livramento-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Malick Thiaw",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-malick-thiaw-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joelinton",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-joelinton-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Harvey Barnes",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "RW",
+      "LM",
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-harvey-barnes-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Yoane Wissa",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-yoane-wissa-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Anthony Elanga",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-anthony-elanga-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dan Burn",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-dan-burn-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jacob Ramsey",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-jacob-ramsey-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nick Pope",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-nick-pope-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Bazoumana Touré",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "CAM",
+      "CM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bazoumana-toure-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lewis Miley",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RB",
+      "CDM",
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-lewis-miley-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lukáš Horníček",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-lukas-hornicek-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Amar Dedić",
+    "p": "D",
+    "role": "RB",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amar-dedic-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joe Willock",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joe-willock-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "William Osula",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-william-osula-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Sean Steur",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sean-steur-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Aladji Bamba",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aladji-bamba-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ewen Jaouen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 20,
+      "def": 36,
+      "gk": 70
+    },
+    "art": "./assets/custom-cards/custom-ewen-jaouen-new.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Newcastle United",
+    "league": "Premier League"
   }
 ];
