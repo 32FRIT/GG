@@ -11405,5 +11405,242 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Villarreal",
     "league": "LaLiga"
+  },
+  {
+    "n": "David Soria",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-david-soria-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Martín Satriano",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-martin-satriano-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Dakonam Djené",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB",
+      "CDM",
+      "CM"
+    ],
+    "nat": "Togo",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-dakonam-djene-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Zaid Romero",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-zaid-romero-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Borja Mayoral",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-borja-mayoral-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Orel Mangala",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-orel-mangala-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Terrats",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-terrats-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Kiko Femenía",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "CDM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kiko-femenia-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Davinchi",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-davinchi-get27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Getafe CF",
+    "league": "LaLiga"
   }
 ];
