@@ -20029,5 +20029,394 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Chelsea",
     "league": "Premier League"
+  },
+  {
+    "n": "Federico Chiesa",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "ST",
+      "RW"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-federico-chiesa-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ronald Araujo",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-ronald-araujo-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Conor Bradley",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Northern Ireland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-conor-bradley-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Víctor Muñoz",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "RW",
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-victor-munoz-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joe Gomez",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB",
+      "LB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-joe-gomez-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Wataru Endo",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-wataru-endo-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jérémy Jacquet",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jeremy-jacquet-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kostas Tsimikas",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Greece",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kostas-tsimikas-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Rio Ngumoha",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rio-ngumoha-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Freddie Woodman",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 21,
+      "def": 37,
+      "gk": 71
+    },
+    "art": "./assets/custom-cards/custom-freddie-woodman-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Giovanni Leoni",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giovanni-leoni-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lewis Koumas",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lewis-koumas-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "James McConnell",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-james-mcconnell-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Trey Nyoni",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-trey-nyoni-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
+  },
+  {
+    "n": "Harvey Davies",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 11,
+      "def": 27,
+      "gk": 61
+    },
+    "art": "./assets/custom-cards/custom-harvey-davies-liv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Liverpool",
+    "league": "Premier League"
   }
 ];
