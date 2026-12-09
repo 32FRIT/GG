@@ -20418,5 +20418,546 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Liverpool",
     "league": "Premier League"
+  },
+  {
+    "n": "Senne Lammens",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 7,
+      "mid": 32,
+      "def": 48,
+      "gk": 82
+    },
+    "art": "./assets/custom-cards/custom-senne-lammens-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marcus Rashford",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "ST"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 84,
+      "mid": 73,
+      "def": 37,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-marcus-rashford-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Benjamin Šeško",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Slovenia",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 84,
+      "mid": 73,
+      "def": 37,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-benjamin-sesko-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kobbie Mainoo",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-kobbie-mainoo-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Andrey Santos",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-andrey-santos-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Noussair Mazraoui",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-noussair-mazraoui-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Luke Shaw",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-luke-shaw-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Amad",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB",
+      "RW"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-amad-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Patrick Dorgu",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-patrick-dorgu-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Diogo Dalot",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-diogo-dalot-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mason Mount",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-mason-mount-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Leny Yoro",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-leny-yoro-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Manuel Ugarte",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-manuel-ugarte-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joshua Zirkzee",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joshua-zirkzee-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Karl Darlow",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Wales",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-karl-darlow-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ayden Heaven",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ayden-heaven-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Harry Amass",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-harry-amass-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tom Heaton",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 17,
+      "def": 33,
+      "gk": 67
+    },
+    "art": "./assets/custom-cards/custom-tom-heaton-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tyler Fletcher",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tyler-fletcher-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Shea Lacey",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-shea-lacey-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jack Fletcher",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 56,
+      "mid": 64,
+      "def": 41,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jack-fletcher-mun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester United",
+    "league": "Premier League"
   }
 ];
