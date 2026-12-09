@@ -18800,5 +18800,521 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Aston Villa",
     "league": "Premier League"
+  },
+  {
+    "n": "Bart Verbruggen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 6,
+      "mid": 31,
+      "def": 47,
+      "gk": 81
+    },
+    "art": "./assets/custom-cards/custom-bart-verbruggen-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Luka Vušković",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-luka-vuskovic-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ferdi Kadıoğlu",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB",
+      "CM"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-ferdi-kad-oglu-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Yankuba Minteh",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Gambia",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-yankuba-minteh-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Yasin Ayari",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-yasin-ayari-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mats Wieffer",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CDM",
+      "CM",
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-mats-wieffer-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Pascal Groß",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-pascal-gro-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Maxim De Cuyper",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-maxim-de-cuyper-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Diego Gómez",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "RM",
+      "CDM"
+    ],
+    "nat": "Paraguay",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-diego-gomez-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Olivier Boscagli",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-olivier-boscagli-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Georginio Rutter",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-georginio-rutter-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matt O'Riley",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-matt-o-riley-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lewis Dunk",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-lewis-dunk-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Pascal Struijk",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-pascal-struijk-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Evan Ferguson",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-evan-ferguson-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jason Steele",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-jason-steele-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ibrahim Osman",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ibrahim-osman-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Malick Yalcouyé",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-malick-yalcouye-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mark O'Mahony",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 54,
+      "def": 18,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mark-o-mahony-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tom McGill",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Canada",
+    "era": "C",
+    "r": 62,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 12,
+      "def": 28,
+      "gk": 62
+    },
+    "art": "./assets/custom-cards/custom-tom-mcgill-bha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brighton",
+    "league": "Premier League"
   }
 ];
