@@ -15029,5 +15029,493 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Nottingham Forest",
     "league": "Premier League"
+  },
+  {
+    "n": "Harry Wilson",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "CAM"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 83,
+      "mid": 72,
+      "def": 36,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-harry-wilson-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Anton Stach",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-anton-stach-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ethan Ampadu",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-ethan-ampadu-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "James Trafford",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-james-trafford-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dominic Calvert-Lewin",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-dominic-calvert-lewin-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Gabriel Gudmundsson",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-gabriel-gudmundsson-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Noah Okafor",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "ST",
+      "LM",
+      "CAM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-noah-okafor-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jaka Bijol",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Slovenia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jaka-bijol-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joe Rodon",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Wales",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-joe-rodon-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ao Tanaka",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ao-tanaka-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Brenden Aaronson",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM",
+      "CM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-brenden-aaronson-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jayden Bogle",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jayden-bogle-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "James Justin",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "CB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-james-justin-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Sean Longstaff",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sean-longstaff-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lukas Nmecha",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lukas-nmecha-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Daniel James",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniel-james-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ilia Gruev",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Bulgaria",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ilia-gruev-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tarik Muharemović",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tarik-muharemovic-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jayden Lienou",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 60,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 22,
+      "mid": 39,
+      "def": 60,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jayden-lienou-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
   }
 ];
