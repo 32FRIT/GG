@@ -21770,5 +21770,135 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Elche CF",
     "league": "LaLiga"
+  },
+  {
+    "n": "Quilindschy Hartman",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-quilindschy-hartman-esp.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Espanyol",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Omar El Hilali",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-omar-el-hilali-esp.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Espanyol",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Tyrhys Dolan",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "LM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tyrhys-dolan-esp.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Espanyol",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Gabriel Moscardo",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gabriel-moscardo-esp.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Espanyol",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Marcos Fernández",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-marcos-fernandez-esp.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Espanyol",
+    "league": "LaLiga"
   }
 ];
