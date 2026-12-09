@@ -7,12 +7,12 @@
     const BUNDLED = !!(window.Capacitor || window.cordova) || !/^https?:$/.test(location.protocol);
     const ASSET_STATE_KEY = "gg_assets_v1";
     const ASSET_SIZE_LABEL = "حوالي 100 ميجا";
-    /* كل نصوص شاشة التحميل الإجباري هنا في مكان واحد عشان تتغير بسهولة. */
+    /* كل نصوص شاشة التحديث هنا في مكان واحد عشان تتغير بسهولة. */
     const ASSET_TEXT = {
-      title: "لحظات وهنبدأ",
-      sub: "مرة واحدة بس، ولازم تخلص قبل ما تدخل",
-      verify: "بنراجع صورك ونحدّث اللي اتغير بس",
-      download: "بنحمّل الصور",
+      /* اسم الشاشة «تحديث»، وشارة «إجباري» جنبها قبل ما التنزيل يبدأ،
+         وبس لما يكون فيه صور جديدة فعلًا محتاجة تتنزّل. */
+      title: "تحديث",
+      mandatory: "إجباري",
       failTitle: "التحميل لم يكتمل",
       failNet: "تعذر تحميل بعض الصور. تأكد من اتصال الإنترنت وجرّب تاني.",
       failSpace: "مساحة الجهاز مش كافية لتخزين كل الصور.",
@@ -30,7 +30,7 @@
       ].filter(path => typeof path === "string" && path.length))]
         .map(path => new URL(path, document.baseURI).href);
 
-      const state = { bytesDone: 0, bytesTotal: 0, running: false, mode: null, done: 0, failed: [], missing: [], uncached: 0, refresh: false, cache: null, blocking: false, strict: false };
+      const state = { bytesDone: 0, bytesTotal: 0, running: false, mode: null, done: 0, failed: [], missing: [], uncached: 0, refresh: false, cache: null, blocking: false, strict: false, update: false };
       /* بصمة SHA-1 (أول 10 حروف) لمحتوى الصورة، نفس اللي assets-manifest.json بيسجلها */
       async function sha10(buffer) {
         if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return "";
@@ -346,7 +346,15 @@
         const pct = percent();
         const text = overlay.querySelector("#asset-progress-text");
         const bar = overlay.querySelector("#asset-progress-bar");
-        if (text) text.innerHTML = `<b dir="ltr">${pct}%</b>` + (state.bytesTotal ? `<br><small dir="ltr">${mb(state.bytesDone)} / ${mb(state.bytesTotal)} MB</small>` : "") + (state.blocking ? `<br><small>${state.strict && stored.at ? ASSET_TEXT.verify : ASSET_TEXT.download}</small>` : "");
+        /* مؤشر التحميل وبس: النسبة، وقد إيه اتحمّل من الإجمالي، وقد إيه فاضل */
+        if (text) {
+          const done = mb(state.bytesDone);
+          const total = mb(state.bytesTotal);
+          const left = mb(Math.max(0, state.bytesTotal - state.bytesDone));
+          text.innerHTML = `<b dir="ltr">${pct}%</b>` + (state.bytesTotal
+            ? `<small>${done} من ${total} ميجا</small><small>فاضل ${left} ميجا</small>`
+            : "");
+        }
         if (bar) bar.style.width = pct + "%";
       }
 
@@ -356,9 +364,11 @@
         overlay.className = "pick-overlay sale-overlay";
         overlay.setAttribute("data-asset-progress", "");
         if (state.blocking) overlay.style.zIndex = "99990";
-        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-live="polite" aria-label="تحميل صور اللعبة">
-      <div class="asset-dialog-title">${ASSET_TEXT.title}</div>
-      ${state.blocking ? `<p class="note">${ASSET_TEXT.sub}</p>` : ""}
+        /* شارة «إجباري» بتتكتب هنا مع أول رسم للشاشة، يعني قبل ما أي صورة تتنزّل */
+        const update = state.blocking && state.update;
+        const label = ASSET_TEXT.title + (update ? " " + ASSET_TEXT.mandatory : "");
+        overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-live="polite" aria-label="${label}">
+      <div class="asset-dialog-title">${ASSET_TEXT.title}${update ? `<span class="asset-update-badge">${ASSET_TEXT.mandatory}</span>` : ""}</div>
       <p class="asset-progress-text" id="asset-progress-text"></p>
       <div class="asset-track"><i id="asset-progress-bar"></i></div>
       ${state.blocking ? "" : `<div class="pick-actions"><button class="btn g w" id="asset-background" type="button">كمّل في الخلفية</button></div>`}
@@ -565,6 +575,9 @@
         if (done) return;
         /* مفيش manifest (أوفلاين) والصور اتحملت قبل كده: مش هنقدر نراجع، فبنفتح اللعبة */
         if (!manifest && stored.at) return;
+        /* شارة «إجباري» بس لو اللاعب حمّل الصور قبل كده وفيه صور اتغيرت أو جديدة فعلًا؛
+           أول تحميل بيبقى من غير شارة، والفتحة اللي بتراجع بس من غير أي تنزيل كمان. */
+        state.update = !!stored.at && staleUrls().length > 0;
         /* غير كده: شاشة تحميل إجبارية لحد ما الصور تخلص */
         state.blocking = true;
         start("foreground");
