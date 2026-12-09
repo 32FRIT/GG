@@ -14,7 +14,8 @@
         const refs = [], unknown = [];
         saved.forEach(ref => {
           if (typeof ref !== "string" || !ref) return;
-          const id = cardIdOfRef(ref);
+          /* packRefOf الأول عشان كروت الحزم تفضل في أضافي (مش في كتالوج اللعبة) */
+          const id = (typeof packRefOf === "function" ? packRefOf(ref) : "") || cardIdOfRef(ref);
           if (id) refs.push(id); else unknown.push(ref);
         });
         if (unknown.length && typeof noteUnknownCards === "function") noteUnknownCards(unknown);

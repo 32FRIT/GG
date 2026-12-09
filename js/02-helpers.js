@@ -192,7 +192,9 @@
     function savedClubRef(ref) {
       if (ref === null || ref === undefined) return null;
       if (typeof ref !== "string" || !ref) return null;
-      const id = cardIdOfRef(coherenceName(ref));
+      /* packRefOf الأول: كارت الحزمة (زي قلوب الدفاع) مش في كتالوج اللعبة،
+         فـcardIdOfRef لوحده كان بيرجّع "" والخانة كانت بتفضى مع كل تحميل. */
+      const id = (typeof packRefOf === "function" ? packRefOf(coherenceName(ref)) : "") || cardIdOfRef(coherenceName(ref));
       if (id) return id;
       unknownClubRefs.push(ref);
       return null;
