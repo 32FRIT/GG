@@ -16479,5 +16479,469 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Coventry City",
     "league": "Premier League"
+  },
+  {
+    "n": "Adam Wharton",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-adam-wharton-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ismaïla Sarr",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 83,
+      "mid": 72,
+      "def": 36,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-ismaila-sarr-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Chris Richards",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "United States",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-chris-richards-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Daichi Kamada",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-daichi-kamada-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tyrick Mitchell",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-tyrick-mitchell-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Yeremy Pino",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "RW",
+      "LM",
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-yeremy-pino-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Anan Khalaili",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB",
+      "RW"
+    ],
+    "nat": "Israel",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-anan-khalaili-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Walter Benítez",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-walter-benitez-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Evann Guessand",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "ST"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-evann-guessand-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jørgen Strand Larsen",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Norway",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-j-rgen-strand-larsen-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Will Hughes",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-will-hughes-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jefferson Lerma",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jefferson-lerma-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dwight McNeil",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dwight-mcneil-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Cheick Doucouré",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cheick-doucoure-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Takehiro Tomiyasu",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB",
+      "CB",
+      "CM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-takehiro-tomiyasu-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jaydee Canvot",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jaydee-canvot-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Eddie Nketiah",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-eddie-nketiah-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Chadi Riad",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-chadi-riad-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
   }
 ];
