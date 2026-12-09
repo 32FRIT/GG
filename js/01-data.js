@@ -33,7 +33,7 @@
         console.warn("Ignoring invalid custom player record:", index + 1);
         return;
       }
-      playerCatalog.set(name.toLowerCase(), {
+      const record = {
         ...player,
         n: name,
         p: CUSTOM_POSITION_GROUP[role],
@@ -43,7 +43,11 @@
         club: typeof player.club === "string" ? player.club : "Custom",
         art,
         isCustom: true
-      });
+      };
+      /* المفتاح هو id الكارت (من اسم ملف الصورة) مش الاسم: نسختين لنفس اللاعب
+         بيبقوا كرتين مختلفين بدل ما التانية تدوس على الأولى. لو مفيش صورة
+         (مسار احتياطي مش بيوصل هنا لأن الصورة شرط في التحقق) الاسم هو المفتاح. */
+      playerCatalog.set(cardIdFor(record), record);
     });
     const P = [...playerCatalog.values()].map(player => {
       const role = String(player.role || player.p || "").toUpperCase();
