@@ -6563,7 +6563,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "nat": "England",
     "era": "C",
-    "r": 82,
+    "r": 85,
     "price": 16000,
     "suggestedPrice": null,
     "rarity": "gold",
