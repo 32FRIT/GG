@@ -17329,5 +17329,423 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Everton",
     "league": "Premier League"
+  },
+  {
+    "n": "Robin Roefs",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 6,
+      "mid": 31,
+      "def": 47,
+      "gk": 81
+    },
+    "art": "./assets/custom-cards/custom-robin-roefs-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nordi Mukiele",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-nordi-mukiele-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Omar Alderete",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Paraguay",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-omar-alderete-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Noah Sadiki",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-noah-sadiki-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Enzo Le Fée",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-enzo-le-fee-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Thomas Meunier",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-thomas-meunier-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Trai Hume",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM"
+    ],
+    "nat": "Northern Ireland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-trai-hume-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Brian Brobbey",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-brian-brobbey-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Habib Diarra",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-habib-diarra-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Chemsdine Talbi",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-chemsdine-talbi-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Wilson Isidor",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Haiti",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-wilson-isidor-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Chris Rigg",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-chris-rigg-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Luke O'Nien",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luke-o-nien-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nilson Angulo",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Ecuador",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nilson-angulo-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alan Browne",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "RM",
+      "CAM"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alan-browne-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jocelin Ta Bi",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jocelin-ta-bi-sun.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sunderland",
+    "league": "Premier League"
   }
 ];
