@@ -21425,5 +21425,82 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Tottenham Hotspur",
     "league": "Premier League"
+  },
+  {
+    "n": "Alfonso Herrero",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 25,
+      "def": 41,
+      "gk": 75
+    },
+    "art": "./assets/custom-cards/custom-alfonso-herrero-mal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Malaga CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Adrián Niño",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adrian-nino-mal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Malaga CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Haitam Abaida",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LW",
+      "RM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 54,
+      "def": 18,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-haitam-abaida-mal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Malaga CF",
+    "league": "LaLiga"
   }
 ];
