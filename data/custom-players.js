@@ -10938,5 +10938,472 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Valencia CF",
     "league": "LaLiga"
+  },
+  {
+    "n": "Moleiro",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-moleiro-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Nicolas Pépé",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "ST",
+      "RM",
+      "CAM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 83,
+      "mid": 72,
+      "def": 36,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-nicolas-pepe-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Carlos Romero",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-carlos-romero-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Pape Gueye",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-pape-gueye-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Ayoze",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ayoze-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Sergi Cardona",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-sergi-cardona-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Santi Comesaña",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-santi-comesana-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Georges Mikautadze",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Georgia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-georges-mikautadze-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Juan Foyth",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-juan-foyth-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Renato Veiga",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-renato-veiga-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Santiago Mouriño",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-santiago-mourino-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Luiz Júnior",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-luiz-junior-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Tajon Buchanan",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Canada",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tajon-buchanan-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Logan Costa",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Cape Verde Islands",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-logan-costa-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Ilias Akhomach",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ilias-akhomach-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Pau Navarro",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB",
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-pau-navarro-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Alex Freeman",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alex-freeman-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Tani Oluwaseyi",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Canada",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tani-oluwaseyi-vil27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Villarreal",
+    "league": "LaLiga"
   }
 ];
