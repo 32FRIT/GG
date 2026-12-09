@@ -16,16 +16,6 @@
        بيقارنها بالكتالوج بتاعه. الكارت اللي معروض في تريد لسه ملكنا على السيرفر،
        عشان كده بنزوّده في الصورة قبل ما تتبعت. */
     const TRADE_MINE_KEY = "gg_trade_mine_refs_v1";
-    /* الكروت اللي مابتدخلش تريد: 11 قلوب دفاع من باك، ونفس القائمة موجودة على
-       السيرفر في gg_card_catalog.pack_only وهو اللي بيرفض فعلًا. */
-    const TRADE_PACK_ONLY = new Set([
-      "27-202695.eea22d7221c2846bf830bc837cf6d124940dcd2b4a441f05ab85bf0abad7dcb0", "27-208920.cbbcf151944deaed405ae8b832a43cc857d8c363d1c5910b7eacc8e27cc57e5c",
-      "27-232756.967e60812240e8add4d50400909fe48c374e1c81006c985f67cee4259ba66e3b", "27-235149.781a3a94d6cafa287c2930f320b5e7784346440ff55aeca9171a6345d99e8f79",
-      "27-238160.a9d6a7b82461e5569056e82259c5a12ce68c939dec574d0d5745c9707d2b5589", "27-240277.7da59cb6da686cb495dcdfdfe118c900550fae4f793e6bd9e109f1d007b7cfcb",
-      "27-253163.1688c009fa34c27593cb7e7808ea960788131a777179f84eeb5440e123433937", "27-258781.5841ae073d927b0fd3b92073d6751f3f288b0b8d882ec0d02df35839c60e1070",
-      "27-50579467.94ec04c91db4eaec41680a154e2580ec9aff167aacb6069cd4f908e0b072fdfc", "27-67346247.b71f5e2b91d7dc71e51dc91aa9fb9f396e3ba5031bcadc7e297ea1e139418157",
-      "27-83887168.2342498b0d6736e4b19b608fe64b82a3c2572aae76b4ff084bb297d80a64486f"
-    ]);
     const tradeInvState = { busy: false, dirty: false, at: 0 };
 
     function tradeMineRefs() {
@@ -63,10 +53,6 @@
       } catch (_) { }
       try { if (typeof cardIdOfRef === "function") return cardIdOfRef(raw) || ""; } catch (_) { }
       return "";
-    }
-
-    function tradePackOnly(player) {
-      try { return TRADE_PACK_ONLY.has(cardRef(player)); } catch (_) { return false; }
     }
 
     /* صورة النادي: التشكيلة + أضافي + اللي معروض في تريد. */
@@ -235,8 +221,41 @@
       return window.ggCloud.rpc(name, body || {});
     }
 
-    function tradePlayerOf(name) {
-      try { return findPlayer(name) || null; } catch (_) { return null; }
+    /* العرض بيرجّع card (id الكارت) وplayer (الاسم). كارت الحزمة مش في كتالوج
+       اللعبة باسمه، فبنحل بالـid الأول؛ ولو الجهاز ده ماشافهوش قبل كده بنسجّله
+       من بيانات الحزمة نفسها عشان نقدر نعرضه ونستلمه في أضافي. */
+    function tradePackCardOf(ref) {
+      if (!ref || typeof ref !== "string") return null;
+      try {
+        if (typeof GG_PACKS === "undefined" || !GG_PACKS || typeof cardIdFor !== "function") return null;
+        const packs = Object.keys(GG_PACKS);
+        for (let p = 0; p < packs.length; p++) {
+          const players = GG_PACKS[packs[p]] && GG_PACKS[packs[p]].players;
+          if (!Array.isArray(players)) continue;
+          for (let i = 0; i < players.length; i++) {
+            if (cardIdFor(players[i]) !== ref) continue;
+            if (typeof registerPackPlayer === "function") registerPackPlayer(players[i]);
+            return findPlayer(ref);
+          }
+        }
+      } catch (_) { }
+      return null;
+    }
+
+    function tradePlayerOf(row) {
+      try {
+        const cardId = row && typeof row === "object" ? row.card : null;
+        if (cardId) {
+          const held = findPlayer(cardId);
+          if (held) return held;
+          const fromPack = tradePackCardOf(cardId);
+          if (fromPack) return fromPack;
+        }
+        const name = row && typeof row === "object" ? row.player : row;
+        if (typeof name !== "string" || !name) return null;
+        const ref = typeof packRefOf === "function" ? packRefOf(name) : "";
+        return (ref && findPlayer(ref)) || findPlayer(name) || null;
+      } catch (_) { return null; }
     }
 
     function tradeErrorText(error) {
@@ -320,7 +339,7 @@
 
     /* كارت تريد بشكل كارت النادي نفسه: وش الكارت، وتحته السعر والزرار. */
     function tradeCardHTML(row, mine) {
-      const player = tradePlayerOf(row.player);
+      const player = tradePlayerOf(row);
       const price = Math.floor(Number(row.price)) || 0;
       const id = esc(String(row.id));
       if (!player) {
@@ -377,7 +396,6 @@
     function openTradeListDialog(player, onConfirm) {
       ensureTradeStyle();
       if (!tradeSession()) return toast("سجّل الدخول الأول عشان تستخدم تريد");
-      if (tradePackOnly(player)) return toast("الكارت ده مش بيتعرض في تريد");
       const band = tradeBand(player);
       if (!band) return toast("سعر الكارت غير متاح");
       document.getElementById("gg-trade-dialog")?.remove();
@@ -424,7 +442,6 @@
       const storeBefore = loadClubStore();
       let removed = false;
       const ref = cardRef(player);
-      if (tradePackOnly(player)) return toast("الكارت ده مش بيتعرض في تريد");
       if (source.kind === "store") {
         if (!storeBefore.includes(ref)) return toast("الكارت مش في أضافي اللاعبين");
         removed = saveClubStore(removeOneClubStoreCopy(storeBefore, ref));
@@ -468,7 +485,7 @@
     function tradeBuy(listing) {
       if (!listing || tradeState.busy) return;
       if (!guestProgress.club) return toast("اختار تشكيلتك الأول");
-      const player = tradePlayerOf(listing.player);
+      const player = tradePlayerOf(listing);
       if (!player) return toast("الكارت ده مش موجود في اللعبة");
       const price = Math.floor(Number(listing.price));
       if (!(price > 0)) return toast("سعر العرض غير صالح");
@@ -518,7 +535,7 @@
 
     function tradeCancel(listing) {
       if (!listing || tradeState.busy) return;
-      const player = tradePlayerOf(listing.player);
+      const player = tradePlayerOf(listing);
       tradeState.busy = true;
       tradeRpc("gg_trade_cancel", { p_id: listing.id }).then(result => {
         tradeState.busy = false;
