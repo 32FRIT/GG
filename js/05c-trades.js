@@ -362,6 +362,7 @@
     function openTradeListDialog(player, onConfirm) {
       ensureTradeStyle();
       if (!tradeSession()) return toast("سجّل الدخول الأول عشان تستخدم تريد");
+      if (tradePackOnly(player)) return toast("الكارت ده مش بيتعرض في تريد");
       const band = tradeBand(player);
       if (!band) return toast("سعر الكارت غير متاح");
       document.getElementById("gg-trade-dialog")?.remove();
@@ -408,6 +409,7 @@
       const storeBefore = loadClubStore();
       let removed = false;
       const ref = cardRef(player);
+      if (tradePackOnly(player)) return toast("الكارت ده مش بيتعرض في تريد");
       if (source.kind === "store") {
         if (!storeBefore.includes(ref)) return toast("الكارت مش في أضافي اللاعبين");
         removed = saveClubStore(removeOneClubStoreCopy(storeBefore, ref));
