@@ -105,16 +105,15 @@
           dailyBusy = false;
           if (!r) return srvDown();
           if (!r.ok) {
-            if (r.reason === "already") { writeJSON(DAILY_KEY, { last: String(r.last || ""), streak: safeInt(r.streak) }); toast("استلمت هدية النهاردة، تعالى بكرة"); refreshBadges(); }
+            if (r.reason === "already") {
+              writeJSON(DAILY_KEY, { last: String(r.last || ""), streak: safeInt(r.streak) });
+              if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
+              toast("استلمت هدية النهاردة، تعالى بكرة"); refreshBadges();
+            }
             return;
           }
-          if (!r.locked) {
-            if (guestProgress.coins > Number.MAX_SAFE_INTEGER - r.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
-            const before = guestProgress.coins;
-            ggCoinTag("earn", "daily_gift");
-            guestProgress.coins += r.reward;
-            if (!saveGuestProgress()) { guestProgress.coins = before; return; }
-          }
+          /* الكوينز بقت من السيرفر: بناخد رصيده هو، مش بنزوّد على الموبايل */
+          if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
           writeJSON(DAILY_KEY, { last: String(r.last), streak: r.streak });
           toast(`هدية اليوم ${r.streak}: +${formatCoins(r.reward)} 🪙`);
           ggBell(`هدية اليوم ${r.streak}: +${formatCoins(r.reward)} 🪙`);
@@ -201,7 +200,9 @@
             return screenSeason(true);
           }
           const reward = track === "pro" ? SEASON_TIERS[index].pro : SEASON_TIERS[index].free;
-          if (!grantReward({ coins: r.locked ? 0 : (r.coins || 0), packs: r.packs || 0 })) return;
+          /* كوينز الجايزة بقت من السيرفر (r.balance)، والموبايل بياخد الباكات بس */
+          if (Number.isFinite(Number(r.balance)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.balance));
+          if (!grantReward({ coins: 0, packs: r.packs || 0 })) return;
           toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}`);
           ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}`);
           screenSeason(true);
@@ -249,17 +250,21 @@
             const localReward = guestProgress.coins - coinsBefore;
             if (localReward > 0) { ggCoinTag("earn", "match_reward_adjust"); guestProgress.coins = coinsBefore; saveGuestProgress(); }
             const outcome = goalsFor > goalsAgainst ? "win" : goalsFor === goalsAgainst ? "draw" : "loss";
-            c.rpc("gg_report_match", { p_mode: match.mode, p_result: outcome }).then(r => {
-              if (!r || !r.ok) throw new Error("report_failed");
+            /* بنبعت السكور، والسيرفر هو اللي يستنتج النتيجة ويدفع المكافأة.
+               مفيش مكافأة بتتضاف من الموبايل للاعب المسجّل، حتى لو السيرفر ماردش. */
+            c.rpc("gg_report_match", {
+              p_mode: match.mode, p_result: outcome,
+              p_goals_for: goalsFor, p_goals_against: goalsAgainst
+            }).then(r => {
+              if (!r || !r.ok) throw new Error(String((r && r.reason) || "report_failed"));
               if (r.state) applySeasonFromServer(r.state);
-              if (!r.locked && r.reward > 0) { ggCoinTag("earn", "match_reward"); guestProgress.coins += r.reward; saveGuestProgress(); }
-              if (r.capped) toast("وصلت الحد اليومي لمكافآت المباريات، المباراة دي من غير مكافأة");
-              else if (r.reward !== localReward) toast(`المكافأة المعتمدة: +${r.reward.toLocaleString("en-US")} 🪙`);
+              if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
+              if (r.reward > 0) toast(`مكافأة الماتش: +${r.reward.toLocaleString("en-US")} 🪙`);
               refreshBadges();
-            }).catch(() => {
-              /* السيرفر مش متاح: بنرجّع المكافأة المحلية زي ما كانت */
-              if (localReward > 0) { ggCoinTag("earn", "match_reward_offline"); guestProgress.coins += localReward; saveGuestProgress(); }
-              addLocalSeasonPoints(goalsFor, goalsAgainst);
+            }).catch(err => {
+              const why = String((err && err.message) || "");
+              if (why === "too_fast") toast("ماتشين ورا بعض أوي، الماتش ده ماتحسبش");
+              else toast("الماتش ماتسجّلش، اتأكد من النت");
               refreshBadges();
             });
           } catch (error) { console.error("GG season:", error); }
@@ -528,5 +533,6 @@
         };
       }
     })();
+
 
 
