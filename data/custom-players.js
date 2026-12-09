@@ -21502,5 +21502,137 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Malaga CF",
     "league": "LaLiga"
+  },
+  {
+    "n": "Toni Martínez",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-toni-martinez-ala.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Deportivo Alaves",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Lucas Boyé",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lucas-boye-ala.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Deportivo Alaves",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Denis Suárez",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "LM",
+      "CDM",
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-denis-suarez-ala.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Deportivo Alaves",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Ángel Pérez",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB",
+      "LM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-angel-perez-ala.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Deportivo Alaves",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Hugo Novoa",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 57,
+      "mid": 65,
+      "def": 42,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hugo-novoa-ala.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Deportivo Alaves",
+    "league": "LaLiga"
   }
 ];
