@@ -352,6 +352,66 @@ function hashRoll(seed, minute, salt) {
     return (h >>> 0) / 4294967296;
   }
 
+/* ===== إحصائيات الكارت (ATK/MID/DEF/GK) في المحاكاة =====
+   كل لاعب بيدخل حساب قوة فريقه بالإحصائية اللي بتخص المركز اللي بيلعب فيه:
+   مهاجم → ATK، وسط → MID، مدافع → DEF، حارس → GK.
+   اللي بيتحرك هو الفرق بين إحصائية اللاعب ومتوسط نفس الإحصائية لنفس مركزه في الكتالوج،
+   مش الإحصائية نفسها: الكارت اللي إحصائياته زي باقي مركزه بيفضل زي ما هو فالتوازن ما بيتكسرش،
+   والكارت اللي إحصائياته معدّلة (زي نجوم تاريك) بيفرق فعلًا.
+   الكروت اللي مش من الكارت ميكر (مفيش عندها stats) بتاخد صفر، يعني نفس اللعب القديم بالظبط. */
+const STAT_KEY_BY_GROUP = { F: "atk", M: "mid", D: "def", G: "gk" };
+const STAT_W = 0.5;        /* وزن فرق الإحصائية عن متوسط مركزها */
+const STAT_CAP = 6;        /* أقصى فرق (بالزيادة أو النقص) على تقييم اللاعب في الخط */
+const STAT_GOAL_W = 0.015; /* تأثير ATK على مين بيسجل جوه الفريق */
+let STAT_MEAN = null;
+
+/* متوسط (إحصائية - تقييم) لكل مركز ولكل إحصائية، بيتحسب من الكتالوج نفسه مرة واحدة */
+function statMeans() {
+    if (STAT_MEAN) return STAT_MEAN;
+    const acc = {};
+    (typeof P !== "undefined" && Array.isArray(P) ? P : []).forEach(player => {
+      if (!player || !player.stats || !Number.isFinite(player.r)) return;
+      const group = player.p || "M";
+      ["atk", "mid", "def", "gk"].forEach(key => {
+        const value = Number(player.stats[key]);
+        if (!Number.isFinite(value)) return;
+        const id = group + ":" + key;
+        (acc[id] || (acc[id] = [])).push(value - player.r);
+      });
+    });
+    STAT_MEAN = {};
+    Object.keys(acc).forEach(id => {
+      const list = acc[id];
+      STAT_MEAN[id] = list.reduce((sum, value) => sum + value, 0) / list.length;
+    });
+    return STAT_MEAN;
+  }
+
+/* فرق إحصائية معيّنة للاعب عن متوسط نفس الإحصائية لمركزه الأصلي */
+function statGap(player, key) {
+    const stats = player && player.stats;
+    if (!key || !stats || !Number.isFinite(player.r)) return 0;
+    const value = Number(stats[key]);
+    if (!Number.isFinite(value)) return 0;
+    const mean = statMeans()[(player.p || "M") + ":" + key];
+    if (!Number.isFinite(mean)) return 0;
+    return clampNum(value, 1, 99) - (player.r + mean);
+  }
+
+/* تقييم اللاعب في الخط اللي بيلعبه، معدّل بفرق إحصائية المركز ده */
+function statRating(player, group, rating) {
+    const base = Number.isFinite(rating) ? rating : (player && player.r);
+    if (!player || !Number.isFinite(base)) return base;
+    const key = STAT_KEY_BY_GROUP[group] || STAT_KEY_BY_GROUP[player.p] || null;
+    return base + clampNum(statGap(player, key) * STAT_W, -STAT_CAP, STAT_CAP);
+  }
+
+/* مين بيسجل: صاحب ATK أعلى من متوسط مركزه بياخد نصيب أكبر من أهداف فريقه */
+function statGoalMul(player) {
+    if (!player) return 1;
+    return clampNum(1 + statGap(player, "atk") * STAT_GOAL_W, 0.9, 1.12);
+  }
+
 function lineAverages(players, slots, roles) {
     const acc = { G: [], D: [], M: [], F: [] };
     (players || []).forEach((player, index) => {
@@ -359,7 +419,7 @@ function lineAverages(players, slots, roles) {
       const group = slots[index] || player.p || "M";
       const role = roles ? roles[index] : null;
       const value = typeof slotEffectiveRating === "function" ? slotEffectiveRating(player, role, group) : player.r;
-      const rating = Number.isFinite(value) ? value : player.r;
+      const rating = statRating(player, group, Number.isFinite(value) ? value : player.r);
       (acc[group] || (acc[group] = [])).push(rating);
     });
     const mean = list => list.length ? list.reduce((sum, value) => sum + value, 0) / list.length : null;
@@ -414,7 +474,7 @@ function sideProfile(players, slots, roles) {
       const group = (slots && slots[index]) || player.p || "M";
       const role = roles ? roles[index] : null;
       const value = typeof slotEffectiveRating === "function" ? slotEffectiveRating(player, role, group) : player.r;
-      const rating = Number.isFinite(value) ? value : player.r;
+      const rating = statRating(player, group, Number.isFinite(value) ? value : player.r);
       all.push(rating);
       if (WIDE_CODES[role]) wide.push(rating);
       if (CENTRAL_CODES[role]) central.push(rating);
@@ -1049,7 +1109,7 @@ function goalPool(mine, sentOff) {
       const group = slots[index] || player.p || "M";
       const weight = group === "F" ? 10 : group === "M" ? 3.2 : group === "D" ? 0.35 : 0;
       if (weight <= 0) return null;
-      const base = weight * (player.r / 90);
+      const base = weight * (player.r / 90) * statGoalMul(player);
       return { name: player.n, weight: base * roleMul(SCORE_ROLE, tactics, player.n) * focusMul(tactics, player.n), assistWeight: base * roleMul(ASSIST_ROLE, tactics, player.n) };
     }).filter(Boolean);
   }
@@ -1334,7 +1394,7 @@ function ownGoalPool(mine, sentOff) {
 
 function keeperRating(mine) {
     const gk = (mine ? CG.players : oppPlayers()).filter(player => player && player.p === "G");
-    if (gk.length) return gk[0].r;
+    if (gk.length) return statRating(gk[0], "G", gk[0].r);
     return 88;
   }
 
