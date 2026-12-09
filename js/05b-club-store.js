@@ -585,6 +585,7 @@
         ? removeOneClubStoreCopy(previousStore, id)
         : previousStore.slice();
       if (mode === "sell") {
+        ggCoinTag("release", "club_store");
         guestProgress.coins += salePrice;
         delete club.assetCosts.players[oldRef];
       } else {
@@ -623,6 +624,7 @@
       if (entry.place !== "bench" && !previousStore.includes(id)) {
         return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
       }
+      ggCoinTag("release", "club_store");
       guestProgress.coins += price;
       if (entry.place === "bench" && club) {
         const benchIndex = club.bench.indexOf(id);

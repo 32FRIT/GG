@@ -844,6 +844,7 @@
           return toast("رصيد الكوينز لم يعد كافيًا");
         }
         const previous = snapshotClubProgress();
+        ggCoinTag("spend", "club_confirm");
         guestProgress.coins -= currentCosts.total;
         club.confirmed = true;
         if (!commitClubProgress(previous)) {
@@ -971,6 +972,7 @@
         const previous = snapshotClubProgress();
         currentClub[key][slot.index] = null;
         delete currentClub.assetCosts.players[ref];
+        ggCoinTag("release", "club_player");
         guestProgress.coins += salePrice;
         selectedSquadSlot = null;
         showBench = slot.area === "bench";
@@ -998,6 +1000,7 @@
         currentClub.coaches = currentClub.coaches.filter(name => name !== coach.n);
         delete currentClub.assetCosts.coaches[coach.n];
         if (currentClub.coach === coach.n) currentClub.coach = currentClub.coaches[0] || null;
+        ggCoinTag("release", "club_coach");
         guestProgress.coins += salePrice;
         if (!commitClubProgress(previous)) return screenClubCoaches();
         toast(`تم التخلي عن ${coach.n} · +${formatCoins(salePrice)} 🪙`);

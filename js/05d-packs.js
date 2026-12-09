@@ -103,6 +103,7 @@
       if (!price) { toast("سعر التخلي غير متاح"); return null }
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return null }
       const previous = guestProgress.coins;
+      ggCoinTag("release", "pack_release");
       guestProgress.coins += price;
       if (!saveGuestProgress()) { guestProgress.coins = previous; return null }
       toast(`تم التخلي عن ${player.n} · +${formatCoins(price)} 🪙`);
@@ -124,6 +125,7 @@
       if (!price) { toast("سعر التخلي عن اللاعب المحدد غير متاح"); return null }
       if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return null }
       const previous = snapshotClubProgress();
+      ggCoinTag("release", "pack_swap");
       guestProgress.coins += price;
       delete club.assetCosts.players[oldName];
       club[key][slot.index] = ref;
