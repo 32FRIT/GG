@@ -16062,5 +16062,422 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Hull City",
     "league": "Premier League"
+  },
+  {
+    "n": "Carl Rushworth",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-carl-rushworth-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matt Grimes",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-matt-grimes-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Frank Onyeka",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-frank-onyeka-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jack Rudoni",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jack-rudoni-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Milan van Ewijk",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-milan-van-ewijk-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ephron Mason-Clark",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Jamaica",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ephron-mason-clark-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tatsuhiro Sakamoto",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tatsuhiro-sakamoto-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Bobby Thomas",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bobby-thomas-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Aurèle Amenda",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aurele-amenda-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Victor Torp",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-victor-torp-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Brandon Thomas-Asante",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-brandon-thomas-asante-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jay Dasilva",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jay-dasilva-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Loum Tchaouna",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "ST"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-loum-tchaouna-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kaine Kesler-Hayden",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "LB",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kaine-kesler-hayden-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ellis Simms",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ellis-simms-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joel Latibeaudiere",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Jamaica",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joel-latibeaudiere-cov.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Coventry City",
+    "league": "Premier League"
   }
 ];
