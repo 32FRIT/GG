@@ -15517,5 +15517,550 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Leeds United",
     "league": "Premier League"
+  },
+  {
+    "n": "Konstantinos Tzolakis",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-konstantinos-tzolakis-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Hidemasa Morita",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-hidemasa-morita-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nobel Mendy",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nobel-mendy-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Oli McBurnie",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oli-mcburnie-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Elliot Stroud",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-elliot-stroud-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Joe Gelhardt",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joe-gelhardt-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mohamed Belloumi",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mohamed-belloumi-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ryan Giles",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ryan-giles-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Regan Slater",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-regan-slater-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Paddy McNair",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Northern Ireland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-paddy-mcnair-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matt Targett",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "CB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-matt-targett-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "John Egan",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-john-egan-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matt Crooks",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-matt-crooks-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lucas Gourna-Douath",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lucas-gourna-douath-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Óscar Zambrano",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Ecuador",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oscar-zambrano-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lewie Coyle",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lewie-coyle-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Semi Ajayi",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-semi-ajayi-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Abdülkadir Ömür",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "CM",
+      "RB"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdulkadir-omur-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jens Hjertø-Dahl",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jens-hjert-dahl-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kieran Dowell",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kieran-dowell-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lucas Herrington",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Australia",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lucas-herrington-hul.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hull City",
+    "league": "Premier League"
   }
 ];
