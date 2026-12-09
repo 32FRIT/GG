@@ -12032,5 +12032,236 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Celta Vigo",
     "league": "LaLiga"
+  },
+  {
+    "n": "Elliot Anderson",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 85,
+      "def": 62,
+      "gk": 9
+    },
+    "art": "./assets/custom-cards/custom-elliot-anderson-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jérémy Doku",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "RW",
+      "RM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 86,
+      "mid": 75,
+      "def": 39,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-jeremy-doku-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nico O'Reilly",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 45,
+      "mid": 62,
+      "def": 83,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-nico-o-reilly-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matheus Nunes",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 45,
+      "mid": 62,
+      "def": 83,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-matheus-nunes-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Abdukodir Khusanov",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Uzbekistan",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-abdukodir-khusanov-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Gerónimo Rulli",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-geronimo-rulli-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Rico Lewis",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "CM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-rico-lewis-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Vitor Reis",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-vitor-reis-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marcus Bettinelli",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 19,
+      "def": 35,
+      "gk": 69
+    },
+    "art": "./assets/custom-cards/custom-marcus-bettinelli-mci27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Manchester City",
+    "league": "Premier League"
   }
 ];
