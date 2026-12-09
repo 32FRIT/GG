@@ -9332,5 +9332,754 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Sevilla",
     "league": "LaLiga"
+  },
+  {
+    "n": "Cesc Fàbregas",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM",
+      "ST"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-cesc-fabregas.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 81,
+      "mid": 89,
+      "def": 66,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Arjen Robben",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-arjen-robben.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 92,
+      "mid": 81,
+      "def": 45,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Davor Šuker",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Croatia",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-davor-suker.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 89,
+      "mid": 78,
+      "def": 42,
+      "gk": 10
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Ahmed Hassan",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "RM"
+    ],
+    "nat": "Egypt",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-ahmed-hassan.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 80,
+      "mid": 88,
+      "def": 65,
+      "gk": 12
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Alfredo Di Stéfano",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Argentina",
+    "era": "L",
+    "r": 92,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-alfredo-di-stefano.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 94,
+      "mid": 83,
+      "def": 47,
+      "gk": 15
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "David Silva",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-david-silva.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 81,
+      "mid": 89,
+      "def": 66,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Gerard Piqué",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-gerard-pique.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 50,
+      "mid": 67,
+      "def": 88,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Eusébio",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "L",
+    "r": 91,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-eusebio.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 93,
+      "mid": 82,
+      "def": 46,
+      "gk": 14
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Jordi Alba",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-jordi-alba.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 49,
+      "mid": 66,
+      "def": 87,
+      "gk": 12
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "George Weah",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Liberia",
+    "era": "L",
+    "r": 89,
+    "price": 1300000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-george-weah.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 91,
+      "mid": 80,
+      "def": 44,
+      "gk": 12
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Hossam Hassan",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Egypt",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-hossam-hassan.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 89,
+      "mid": 78,
+      "def": 42,
+      "gk": 10
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Lev Yashin",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Russia",
+    "era": "L",
+    "r": 92,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-lev-yashin.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 17,
+      "mid": 42,
+      "def": 58,
+      "gk": 92
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Mohamed Barakat",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "RM"
+    ],
+    "nat": "Egypt",
+    "era": "L",
+    "r": 85,
+    "price": 600000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-mohamed-barakat.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 78,
+      "mid": 86,
+      "def": 63,
+      "gk": 10
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Mohamed El Shenawy",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Egypt",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-mohamed-el-shenawy.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Al Ahly",
+    "league": "Egyptian Premier League"
+  },
+  {
+    "n": "Romário",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 91,
+    "price": 2500000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-romario.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 93,
+      "mid": 82,
+      "def": 46,
+      "gk": 14
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Víctor Valdés",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "L",
+    "r": 85,
+    "price": 600000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-victor-valdes.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 10,
+      "mid": 35,
+      "def": 51,
+      "gk": 85
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Patrick Kluivert",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-patrick-kluivert.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 89,
+      "mid": 78,
+      "def": 42,
+      "gk": 10
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Pedro Rodríguez",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 84,
+    "price": 650000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-pedro-rodriguez.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 86,
+      "mid": 75,
+      "def": 39,
+      "gk": 7
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Wesley Sneijder",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM",
+      "LW"
+    ],
+    "nat": "Netherlands",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-wesley-sneijder.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 81,
+      "mid": 89,
+      "def": 66,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Mohamed Aboutrika",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "ST"
+    ],
+    "nat": "Egypt",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-mohamed-aboutrika.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 81,
+      "mid": 89,
+      "def": 66,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Michel Platini",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "ST"
+    ],
+    "nat": "France",
+    "era": "L",
+    "r": 92,
+    "price": 3000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-michel-platini.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 85,
+      "mid": 93,
+      "def": 70,
+      "gk": 17
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Mesut Özil",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM"
+    ],
+    "nat": "Germany",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-mesut-ozil.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 80,
+      "mid": 88,
+      "def": 65,
+      "gk": 12
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Jay-Jay Okocha",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "ST",
+      "RW"
+    ],
+    "nat": "Nigeria",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-jay-jay-okocha.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 81,
+      "mid": 89,
+      "def": 66,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Javier Mascherano",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Argentina",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-javier-mascherano.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 50,
+      "mid": 67,
+      "def": 88,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Ivan Rakitić",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Croatia",
+    "era": "L",
+    "r": 86,
+    "price": 650000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-ivan-rakitic.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 79,
+      "mid": 87,
+      "def": 64,
+      "gk": 11
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Essam El Hadary",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Egypt",
+    "era": "L",
+    "r": 86,
+    "price": 650000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-essam-el-hadary.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 11,
+      "mid": 36,
+      "def": 52,
+      "gk": 86
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
   }
 ];
