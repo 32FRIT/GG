@@ -131,7 +131,12 @@
       P.forEach((player, i) => { player.pid = "p:" + rootName.get(find(i)); });
     })();
     const PID_BY_NAME = new Map(P.map(player => [player.n, player.pid]));
-    const pidOfName = name => PID_BY_NAME.get(name) || "n:" + name;
+    /* ref = id كارت أو اسم. الاسم المتكرر بيرجع لنفس اللاعب (نفس الـpid)،
+       والـid بيرجع لصاحبه بالظبط مهما كان الاسم متكرر. */
+    const pidOfName = ref => {
+      const card = cardOf(ref);
+      return (card && (card.person || card.pid)) || PID_BY_NAME.get(ref) || "n:" + ref;
+    };
     const personUsed = (set, player) => !!player && !!set && (set.has(player.n) || set.has("#" + player.pid));
     function personMark(set, player) { if (set && player) { set.add(player.n); set.add("#" + player.pid); } return set; }
 
@@ -158,11 +163,16 @@
       if (CARD_BY_ID.has(player.id)) fatalStartup("في كرتين بنفس الهوية: " + player.id);
       CARD_BY_ID.set(player.id, player);
     });
-    /* الاسم بيتحل بكارت واحد بس. لو الاسم بقى متكرر (نسخ لنفس اللاعب) الماب
-       مابيشاورش على حاجة، وكل الكود لازم يمشي بالـid من ساعتها. */
+    /* الاسم بيتحل لكارت واحد: أول كارت بالاسم ده في الكتالوج. الاسم بقى ممكن
+       يتكرر (نسخة الإضافي ونسخة الدهبي لنفس اللاعب)، والحفظة القديمة كان فيها
+       الاسم لوحده، فبتتحل لنفس الكارت اللي كانت بتتحل له قبل ما الاسم يتكرر.
+       أي حاجة بتفرّق بين النسختين لازم تمشي بالـid. */
     const CARD_ID_BY_NAME = new Map();
+    const CARD_IDS_BY_NAME = new Map();
     P.forEach(player => {
-      CARD_ID_BY_NAME.set(player.n, CARD_ID_BY_NAME.has(player.n) ? null : player.id);
+      if (!CARD_ID_BY_NAME.has(player.n)) CARD_ID_BY_NAME.set(player.n, player.id);
+      const ids = CARD_IDS_BY_NAME.get(player.n);
+      if (ids) ids.push(player.id); else CARD_IDS_BY_NAME.set(player.n, [player.id]);
     });
     /* ref = id كارت (الشكل الجديد) أو اسم لاعب (حفظة قديمة). الاتنين بيرجعوا كارت. */
     function cardOf(ref) {

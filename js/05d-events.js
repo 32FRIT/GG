@@ -219,13 +219,17 @@
     /* إعادة بناء الخصم من الحفظ: نفس اللاعيبة ونفس الخطة ونفس المدرب اللي اتوروا قبل الجولة. */
     function opponentFromPreview(preview, config) {
       if (!preview || !Array.isArray(preview.names) || preview.names.length !== 11) return null;
-      const players = preview.names.map(name => findPlayer(name));
+      /* حفظة جديدة فيها id الكروت، فبترجع لنفس الكروت بالظبط؛ حفظة قديمة بالاسم بس. */
+      const refs = Array.isArray(preview.ids) && preview.ids.length === 11 ? preview.ids : preview.names;
+      const players = refs.map(ref => findPlayer(ref));
       if (players.some(player => !player)) return null;
       const formation = FORMATIONS.find(item => item.id === preview.formation);
       const coach = COACHES.find(item => item.n === preview.coach);
       if (!formation || !coach) return null;
       return {
-        avg: preview.avg, baseAvg: preview.baseAvg, names: preview.names.slice(),
+        avg: preview.avg, baseAvg: preview.baseAvg,
+        names: players.map(player => player.n),
+        ids: players.map(player => player.id),
         name: `الكمبيوتر · ${config.level.name}`, formation: formation.id,
         slots: formationSlots(formation.id), coach
       };
@@ -238,7 +242,8 @@
       try {
         const computer = aiClubTeam(config.level);
         entry.opponent = {
-          names: computer.names.slice(), formation: computer.formation, coach: computer.coach.n,
+          names: computer.names.slice(), ids: computer.ids.slice(),
+          formation: computer.formation, coach: computer.coach.n,
           avg: Number.isInteger(config.fixedAvg) ? config.fixedAvg : computer.baseAvg,
           baseAvg: Number.isInteger(config.fixedAvg) ? config.fixedAvg : computer.baseAvg
         };

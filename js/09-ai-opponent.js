@@ -15,7 +15,7 @@
     }
 
     function aiTeam(formationId) {
-      let sum = 0; const names = [], sws = [], pools = [], used = new Set();
+      let sum = 0; const names = [], ids = [], sws = [], pools = [], used = new Set();
       const slots = formationSlots(formationId);
       const roles = formationRoleSlots(formationId);
       roles.forEach(role => {
@@ -27,11 +27,12 @@
         pools.push(c.map(z => z.n));
         personMark(used, x);
         names.push(x.n);
+        ids.push(x.id);
         sum += x.r;
       });
       const baseAvg = Math.round(sum / 11);
       const coach = COACHES[Math.floor(Math.random() * COACHES.length)];
-      return { avg: coachAdjustedPower(baseAvg, coach), baseAvg, names, sws, pools, name: "الكمبيوتر", formation: formationId, slots, coach };
+      return { avg: coachAdjustedPower(baseAvg, coach), baseAvg, names, ids, sws, pools, name: "الكمبيوتر", formation: formationId, slots, coach };
     }
 
     function aiClubTeam(difficulty) {
@@ -39,7 +40,7 @@
       const slots = formationSlots(formation.id);
       const roles = formationRoleSlots(formation.id);
       const used = new Set();
-      const names = roles.map(role => {
+      const picks = roles.map(role => {
         const exact = P.filter(player => playsRole(player, role) && !personUsed(used, player));
         const available = exact.length ? exact : P.filter(player => playsGroup(player, POSITION_GROUP[role]) && !personUsed(used, player));
         const inRange = available.filter(player => player.r >= difficulty.min && player.r <= difficulty.max);
@@ -50,10 +51,13 @@
         if (!candidates.length) throw new Error(`No computer players available for position ${role}.`);
         const player = candidates[Math.floor(Math.random() * candidates.length)];
         personMark(used, player);
-        return player.n;
+        return player;
       });
-      const players = names.map(name => P.find(player => player.n === name));
-      const baseAvg = Math.round(players.reduce((sum, player) => sum + player.r, 0) / players.length);
+      /* الكارت اللي اتاختار هو اللي بيلعب: بنشيل الـid مع الاسم عشان الاسم
+         المتكرر مايبدّلش الكارت بعدين. */
+      const names = picks.map(player => player.n);
+      const ids = picks.map(player => player.id);
+      const baseAvg = Math.round(picks.reduce((sum, player) => sum + player.r, 0) / picks.length);
       const coachCandidates = COACHES.slice()
         .sort((a, b) => Math.abs(a.r - difficulty.coachTarget) - Math.abs(b.r - difficulty.coachTarget))
         .slice(0, 12);
@@ -62,6 +66,7 @@
         avg: coachAdjustedPower(baseAvg, coach),
         baseAvg,
         names,
+        ids,
         name: `الكمبيوتر · ${difficulty.name}`,
         formation: formation.id,
         slots,

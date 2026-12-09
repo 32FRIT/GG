@@ -481,14 +481,14 @@
       let activeVariantSwapSlotFound = false;
       if (variantPlayer && activeVariant) {
         const benchIndex = BENCH_SLOT_POSITIONS.findIndex((_, index) =>
-          canPlayerUseSlot(variantPlayer.n, { area: "bench", index }) &&
-          canPlayerUseSlot(activeVariant.n, { area: "bench", index }));
+          canPlayerUseSlot(variantPlayer.id, { area: "bench", index }) &&
+          canPlayerUseSlot(activeVariant.id, { area: "bench", index }));
         if (benchIndex !== -1) {
           const variantClub = {
             starters: Array(11).fill(null),
             bench: Array(12).fill(null)
           };
-          variantClub.bench[benchIndex] = activeVariant.n;
+          variantClub.bench[benchIndex] = activeVariant.id;
           const slot = activeVersionSlotFor(variantClub, variantPlayer);
           activeVariantSwapSlotFound = !!slot && slot.area === "bench" &&
             slot.index === benchIndex && slot.player.n === activeVariant.n;
@@ -517,11 +517,27 @@
 
       const centerBacksLevel = EVENT_TOURNAMENTS["center-backs"] && EVENT_TOURNAMENTS["center-backs"].level;
       let centerBacksRatings = [];
-      try { centerBacksRatings = aiClubTeam(centerBacksLevel).names.map(name => findPlayer(name)).filter(Boolean).map(player => player.r); } catch (_) { }
+      try {
+        const centerBacksTeam = aiClubTeam(centerBacksLevel);
+        centerBacksRatings = (centerBacksTeam.ids || centerBacksTeam.names)
+          .map(ref => findPlayer(ref)).filter(Boolean).map(player => player.r);
+      } catch (_) { }
       add("كمبيوتر بطولة قلوب الدفاع من 88 لـ91",
         !!centerBacksLevel && centerBacksLevel.min === 88 && centerBacksLevel.max === 91 &&
         centerBacksRatings.length === 11 && centerBacksRatings.every(rating => rating >= 88 && rating <= 91),
         centerBacksRatings.length ? Math.min(...centerBacksRatings) + "–" + Math.max(...centerBacksRatings) : "غير متاح");
+
+      const duplicateName = [...CARD_IDS_BY_NAME.entries()].find(([, ids]) => ids.length > 1);
+      const duplicateOk = !duplicateName || (() => {
+        const [name, ids] = duplicateName;
+        const cards = ids.map(id => findPlayer(id)).filter(Boolean);
+        return cards.length === ids.length &&
+          new Set(cards.map(card => card.id)).size === cards.length &&
+          cards.every(card => card.n === name && personOf(card.id) === personOf(ids[0])) &&
+          (!cardOf(name) || cardOf(name).id === ids[0]);
+      })();
+      add("كروت الاسم المتكرر لسه كل واحد بكارت لوحده", duplicateOk,
+        duplicateName ? duplicateName[0] + " × " + duplicateName[1].length : "مفيش اسم متكرر");
 
       const me = aiTeam("4-3-3"), opp = aiTeam("4-4-2");
       me.seed = 123456789;
