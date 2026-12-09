@@ -21634,5 +21634,141 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Deportivo Alaves",
     "league": "LaLiga"
+  },
+  {
+    "n": "Facundo Buonanotte",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-facundo-buonanotte-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Gonzalo Villar",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gonzalo-villar-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Fer Niño",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fer-nino-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Lucas Cepeda",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "CM",
+      "CAM",
+      "LM"
+    ],
+    "nat": "Chile",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lucas-cepeda-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Buba Sangaré",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-buba-sangare-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
   }
 ];
