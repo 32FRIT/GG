@@ -75,6 +75,19 @@
         ggWalletWrite();
       }).catch(() => { /* مفيش نت: بنكمل باللي عندنا ونجرب تاني */ });
     }
+    /* السيرفر رجّع الرصيد بعد حركة عملها هو نفسه (تريد): بنعتمده فورًا، من غير
+       نداء تاني ولا حساب على الموبايل. */
+    function ggWalletAdoptServer(n) {
+      const value = Number(n);
+      if (!Number.isFinite(value) || value < 0) return false;
+      ggWalletServer = value;
+      ggWalletConfirmed = value;
+      ggWalletSyncAt = ggAuditLastSync();
+      ggWalletAdoptCoins(value);
+      ggWalletWrite();
+      return true;
+    }
+    window.ggWalletAdoptServer = ggWalletAdoptServer;
     function ggWalletSchedule(ms) {
       if (ggWalletTimer || !ggWalletQueue.length) return;
       ggWalletTimer = setTimeout(() => { ggWalletTimer = null; ggWalletFlush(); }, ms);

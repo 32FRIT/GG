@@ -10,6 +10,112 @@
     const tradeState = { loading: false, error: "", open: [], mine: [], loadedAt: 0, busy: false, claimAt: 0,
       sub: "players", timer: null, polling: false, pollStarted: false };
 
+    /* ================= ملكية الكروت على السيرفر ================= */
+    /* السيرفر بقى عنده عدّاد لكل كارت مع كل لاعب (gg_inventory)، وهو اللي بيقول
+       الكارت ده بتاعك ولا لأ. اللعبة بتبعتله صورة كاملة للنادي بعد أي تغيير، وهو
+       بيقارنها بالكتالوج بتاعه. الكارت اللي معروض في تريد لسه ملكنا على السيرفر،
+       عشان كده بنزوّده في الصورة قبل ما تتبعت. */
+    const TRADE_MINE_KEY = "gg_trade_mine_refs_v1";
+    /* الكروت اللي مابتدخلش تريد: 11 قلوب دفاع من باك، ونفس القائمة موجودة على
+       السيرفر في gg_card_catalog.pack_only وهو اللي بيرفض فعلًا. */
+    const TRADE_PACK_ONLY = new Set([
+      "27-202695.eea22d7221c2846bf830bc837cf6d124940dcd2b4a441f05ab85bf0abad7dcb0", "27-208920.cbbcf151944deaed405ae8b832a43cc857d8c363d1c5910b7eacc8e27cc57e5c",
+      "27-232756.967e60812240e8add4d50400909fe48c374e1c81006c985f67cee4259ba66e3b", "27-235149.781a3a94d6cafa287c2930f320b5e7784346440ff55aeca9171a6345d99e8f79",
+      "27-238160.a9d6a7b82461e5569056e82259c5a12ce68c939dec574d0d5745c9707d2b5589", "27-240277.7da59cb6da686cb495dcdfdfe118c900550fae4f793e6bd9e109f1d007b7cfcb",
+      "27-253163.1688c009fa34c27593cb7e7808ea960788131a777179f84eeb5440e123433937", "27-258781.5841ae073d927b0fd3b92073d6751f3f288b0b8d882ec0d02df35839c60e1070",
+      "27-50579467.94ec04c91db4eaec41680a154e2580ec9aff167aacb6069cd4f908e0b072fdfc", "27-67346247.b71f5e2b91d7dc71e51dc91aa9fb9f396e3ba5031bcadc7e297ea1e139418157",
+      "27-83887168.2342498b0d6736e4b19b608fe64b82a3c2572aae76b4ff084bb297d80a64486f"
+    ]);
+    const tradeInvState = { busy: false, dirty: false, at: 0 };
+
+    function tradeMineRefs() {
+      try {
+        const value = JSON.parse(localStorage.getItem(TRADE_MINE_KEY) || "[]");
+        return Array.isArray(value) ? value.filter(ref => typeof ref === "string" && ref) : [];
+      } catch (_) { return []; }
+    }
+    function tradeMineRefsWrite(refs) {
+      try { localStorage.setItem(TRADE_MINE_KEY, JSON.stringify(refs)); } catch (_) { }
+    }
+    function tradeMineRefAdd(ref) {
+      if (typeof ref !== "string" || !ref) return;
+      const refs = tradeMineRefs();
+      if (refs.indexOf(ref) === -1) { refs.push(ref); tradeMineRefsWrite(refs); }
+    }
+    function tradeMineRefDrop(ref) {
+      const refs = tradeMineRefs();
+      const index = refs.indexOf(ref);
+      if (index === -1) return;
+      refs.splice(index, 1);
+      tradeMineRefsWrite(refs);
+    }
+
+    function tradePackOnly(player) {
+      try { return TRADE_PACK_ONLY.has(cardRef(player)); } catch (_) { return false; }
+    }
+
+    /* صورة النادي: التشكيلة + أضافي + اللي معروض في تريد. */
+    function clubInventoryCounts() {
+      const counts = Object.create(null);
+      const add = ref => { if (typeof ref === "string" && ref) counts[ref] = (counts[ref] || 0) + 1; };
+      try {
+        const club = guestProgress.club;
+        if (club) { (club.starters || []).forEach(add); (club.bench || []).forEach(add); }
+      } catch (_) { }
+      try { loadClubStore().forEach(add); } catch (_) { }
+      tradeMineRefs().forEach(add);
+      return counts;
+    }
+
+    /* رفع الصورة. لو فيه طلب شغال بنعلّم "متسخ" وبنعيد بعد ما يخلص. */
+    function tradeInvSync(force) {
+      if (!tradeSession()) return Promise.resolve(false);
+      if (tradeInvState.busy) { tradeInvState.dirty = true; return Promise.resolve(false); }
+      if (!force && tradeInvState.at && Date.now() - tradeInvState.at < 5000) return Promise.resolve(false);
+      tradeInvState.busy = true;
+      return tradeRpc("gg_inventory_sync", { p_items: clubInventoryCounts() }).then(res => {
+        tradeInvState.busy = false;
+        tradeInvState.at = Date.now();
+        if (tradeInvState.dirty) { tradeInvState.dirty = false; setTimeout(() => { try { tradeInvSync(true); } catch (_) { } }, 1200); }
+        return res;
+      }, () => { tradeInvState.busy = false; return false; });
+    }
+
+    /* العكس: بناخد من السيرفر أي كارت بقى معانا (شراء من جهاز تاني مثلًا) ونحطه في
+       الأضافي. الكارت المعروض عندنا محسوب في العدّاد، فبنحسبه "معانا" هنا عشان
+       مايتضافش تاني كنسخة زيادة. */
+    function tradeInvMerge() {
+      if (!tradeSession()) return Promise.resolve(0);
+      return tradeRpc("gg_inventory_get", {}).then(rows => {
+        if (!Array.isArray(rows)) return 0;
+        const held = Object.create(null);
+        const add = ref => { if (typeof ref === "string" && ref) held[ref] = (held[ref] || 0) + 1; };
+        try {
+          const club = guestProgress.club;
+          if (club) { (club.starters || []).forEach(add); (club.bench || []).forEach(add); }
+        } catch (_) { }
+        const store = loadClubStore();
+        store.forEach(add);
+        tradeMineRefs().forEach(add);
+        let added = 0;
+        rows.forEach(row => {
+          const ref = row && row.card_ref;
+          const qty = Math.max(0, Math.floor(Number(row && row.qty) || 0));
+          if (!ref || !qty) return;
+          let missing = qty - (held[ref] || 0);
+          while (missing > 0) {
+            missing--;
+            if (typeof findPlayer === "function" && !findPlayer(ref)) break;
+            store.push(ref);
+            held[ref] = (held[ref] || 0) + 1;
+            added++;
+          }
+        });
+        if (added && saveClubStore(store)) return added;
+        return 0;
+      }, () => 0);
+    }
+
     /* آخر حالة شفناها لكل عرض بتاعنا: عشان نعرف امتى العرض اتباع ونبعت إشعار. */
     const TRADE_SEEN_KEY = "gg_trade_seen_v1";
     function tradeSeenRead() {

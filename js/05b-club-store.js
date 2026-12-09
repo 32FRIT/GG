@@ -25,6 +25,8 @@
     function saveClubStore(refs) {
       try {
         localStorage.setItem(CLUB_STORE_KEY, JSON.stringify(refs.filter(ref => typeof ref === "string" && !!findPlayer(ref))));
+        /* الملكية بقت على السيرفر: أي تغيير في أضافي بيتبعت صورة جديدة للنادي */
+        try { if (typeof tradeInvSync === "function") tradeInvSync(); } catch (_) { }
         return true;
       } catch (_) { toast("تعذر حفظ أضافي اللاعبين على هذا الجهاز"); return false; }
     }

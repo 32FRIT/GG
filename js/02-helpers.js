@@ -422,7 +422,11 @@
         restoreClubProgress(snapshot);
         return false;
       }
-      if (saveGuestProgress()) return true;
+      if (saveGuestProgress()) {
+        /* الملكية بقت على السيرفر: أي تغيير في التشكيلة بيتبعت صورة جديدة للنادي */
+        try { if (typeof tradeInvSync === "function") tradeInvSync(); } catch (_) { }
+        return true;
+      }
       restoreClubProgress(snapshot);
       if (typeof rollbackHook === "function") rollbackHook();
       return false;
