@@ -16943,5 +16943,391 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Crystal Palace",
     "league": "Premier League"
+  },
+  {
+    "n": "Kiernan Dewsbury-Hall",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-kiernan-dewsbury-hall-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "James Tarkowski",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-james-tarkowski-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Christian Nørgaard",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-christian-n-rgaard-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jarrad Branthwaite",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-jarrad-branthwaite-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Hayden Hackney",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-hayden-hackney-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Vitaliy Mykolenko",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-vitaliy-mykolenko-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jake O'Brien",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "RM"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jake-o-brien-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Thierno Barry",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-thierno-barry-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Michael Keane",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-michael-keane-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Merlin Röhl",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-merlin-rohl-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tyler Dibling",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tyler-dibling-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Harrison Armstrong",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-harrison-armstrong-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mark Travers",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 22,
+      "def": 38,
+      "gk": 72
+    },
+    "art": "./assets/custom-cards/custom-mark-travers-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tyrique George",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "ST",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tyrique-george-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tom King",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Wales",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 14,
+      "def": 30,
+      "gk": 64
+    },
+    "art": "./assets/custom-cards/custom-tom-king-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
   }
 ];
