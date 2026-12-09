@@ -82,6 +82,20 @@
 .gg-card-cards{display:grid;gap:8px;justify-items:center;margin:8px 0}
 .gg-card-cards>*{width:100%;max-width:200px}
 .card-dialog-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+/* نافذة بتناسب شاشة الفون: الكارت مصغّر، الأزرار في عمودين، والنافذة مش بتسكرول —
+   القايمة اللي جوه بس هي اللي بتسكرول. */
+.gg-card-box.fit{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;padding:12px 12px 10px}
+.gg-card-box.fit .gg-card-title{font-size:14.5px;margin-bottom:4px}
+.gg-card-box.fit .gg-card-cards{margin:2px 0 4px}
+.gg-card-box.fit .gg-card-cards>*{width:100%;max-width:128px}
+@media (max-height:700px){.gg-card-box.fit .gg-card-cards>*{max-width:100px}}
+.gg-card-box.fit .gg-card-note{font-size:11px;margin:2px 0 0;line-height:1.5}
+.gg-card-box.fit .gg-dialog-swap{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
+.gg-card-box.fit .card-dialog-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;flex:0 0 auto}
+.gg-card-box.fit .card-dialog-actions .btn{min-height:34px;padding:6px 8px;font-size:12.5px;line-height:1.25;white-space:normal;border-radius:10px}
+/* الإجراء الأساسي (النقل) بعرض الصف، والباقي اتنين في صف */
+.gg-card-box.fit .card-dialog-actions .btn[data-dialog-act="move"]{grid-column:1/-1}
+.gg-card-box.fit>.btn.mt-s{min-height:32px;padding:5px;font-size:12px;margin-top:6px;flex:0 0 auto}
 .gg-dialog-swap{margin-top:12px;text-align:right}
 .gg-dialog-swap-title{font-size:11.5px;font-weight:900;color:var(--mu);margin:0 0 6px}
 .row.swap-opt-row.gg-bench-swap{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:7px 9px;box-sizing:border-box;text-align:right;justify-content:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px}
@@ -106,14 +120,16 @@
       </div>`;
     }
 
-    /* نافذة كارت في نص الشاشة (نفس شكل كشف الحزمة): الكارت كبير وتحته أزرار الإجراءات */
-    function openCenteredCardDialog({ title, cardMarkup, note, buttons, extraMarkup, bind }) {
+    /* نافذة كارت في نص الشاشة (نفس شكل كشف الحزمة): الكارت وتحته أزرار الإجراءات.
+       fit: نسخة بتناسب شاشة الفون — الكارت مصغّر والأزرار في عمودين، والنافذة نفسها
+       مش بتسكرول؛ القايمة اللي جواها (المناسبين/الاحتياطي) هي اللي بتسكرول. */
+    function openCenteredCardDialog({ title, cardMarkup, note, buttons, extraMarkup, bind, fit }) {
       ensureStoreStyle();
       document.getElementById("gg-card-dialog")?.remove();
       const overlay = document.createElement("div");
       overlay.id = "gg-card-dialog";
       overlay.className = "gg-card-overlay";
-      overlay.innerHTML = `<div class="gg-card-box" role="dialog" aria-modal="true">
+      overlay.innerHTML = `<div class="gg-card-box${fit ? " fit" : ""}" role="dialog" aria-modal="true">
         <div class="gg-card-title">${title}</div>
         <div class="gg-card-cards" style="grid-template-columns:1fr">${cardMarkup}</div>
         ${note ? `<p class="gg-card-note">${note}</p>` : ""}
@@ -122,9 +138,12 @@
         <button class="btn g w mt-s" type="button" data-dialog-close>إغلاق</button>
       </div>`;
       document.body.appendChild(overlay);
+      /* نافذة بتناسب الفون: الصفحة اللي وراها مبتسكرولش وهي مفتوحة */
+      if (fit) document.body.style.overflow = "hidden";
       const close = () => {
         overlay.remove();
         document.removeEventListener("keydown", handleKeydown);
+        if (fit) document.body.style.overflow = "";
       };
       const handleKeydown = event => { if (event.key === "Escape") close(); };
       overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
@@ -285,6 +304,7 @@
         note: `${entry.place === "bench" ? "احتياطي" : "أضافي"} · ${esc(playerPosLabel(player))} · القيمة ${formatCoins(value)} 🪙`,
         buttons,
         extraMarkup,
+        fit: true,
         bind: (overlay, close) => {
           overlay.querySelectorAll("[data-bench-swap]").forEach(button => button.onclick = () => {
             const row = benchRows[Number(button.dataset.benchSwap)];
@@ -361,6 +381,7 @@
         note: `${slot.area === "starter" ? "أساسي" : "احتياطي"} · ${POS_NAME[role] || esc(playerPosLabel(player))} · القيمة ${formatCoins(value)} 🪙`,
         buttons,
         extraMarkup: suitableMarkup,
+        fit: true,
         bind: (overlay, close) => {
           overlay.querySelectorAll("[data-suit-pick]").forEach(button => button.onclick = () => {
             const item = suitableRows[Number(button.dataset.suitPick)];

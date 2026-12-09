@@ -482,6 +482,12 @@
 .gg-dialog-suit{margin-top:12px;text-align:right}
 .gg-dialog-suit .sp-list{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;padding-inline-end:2px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gg-dialog-suit-title{font-size:11.5px;font-weight:900;color:var(--mu);margin:0 2px 6px}
+/* جوه النافذة اللي بتناسب الفون: القايمة هي الوحيدة اللي بتسكرول، والكروت بحجم السوق */
+.gg-card-box.fit .gg-dialog-suit{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:6px}
+.gg-card-box.fit .gg-dialog-suit-title{font-size:11px;margin:0 2px 4px}
+.gg-card-box.fit .gg-dialog-suit .sp-list{flex:1 1 auto;min-height:0;max-height:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px;padding-bottom:6px}
+.gg-card-box.fit .gg-dialog-suit .sp-card .market-price{min-height:28px;padding:3px 4px;font-size:11px;border-radius:9px}
+.gg-card-box.fit .gg-dialog-suit .sp-card .market-item-price{font-size:9px;padding:1px 0}
 `;
       document.head.appendChild(style);
     }
