@@ -9714,7 +9714,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 74,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "art": "./assets/custom-cards/custom-mohamed-el-shenawy.webp",
     "noTop": true,
