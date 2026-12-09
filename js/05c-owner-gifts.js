@@ -264,9 +264,11 @@
       /* كروت الهدية ملك اللاعب: لو اتشالت من التشكيلة قبل التأكيد ترجع لأضافي */
       p.players.forEach(function (item) { if (typeof ggMarkOwned === "function") ggMarkOwned(item.name); });
       (p.store || []).forEach(function (ref) { if (typeof ggMarkOwned === "function") ggMarkOwned(ref); });
-      if (coins > 0) ggCoinTag("owner_gift", "gift:" + id);
-      if (coins > 0) {
-        guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, (Number(guestProgress.coins) || 0) + Math.round(coins));
+      /* كوينز الهدية بقى السيرفر هو اللي بيحوّلها (مصدر owner_gift) وبيرجّع الرصيد
+         الجديد في balance، فمفيش إضافة محلية ومفيش دفع من الموبايل. */
+      var newBalance = row.balance === null || row.balance === undefined ? null : Number(row.balance);
+      if (newBalance !== null && isFinite(newBalance) && typeof window.ggWalletAdoptServer === "function") {
+        window.ggWalletAdoptServer(newBalance);
       }
       p.players.forEach(function (item) {
         if (guestProgress.club[item.area][item.index] !== null) return;
