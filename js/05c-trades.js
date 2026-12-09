@@ -189,6 +189,7 @@
         const amount = Math.floor(Number(total) || 0);
         if (!(amount > 0)) return 0;
         if (guestProgress.coins > Number.MAX_SAFE_INTEGER - amount) return 0;
+        ggCoinTag("market_sale", "trade_claim");
         guestProgress.coins += amount;
         if (!saveGuestProgress()) { guestProgress.coins -= amount; return 0; }
         toast(`وصل لك ${formatCoins(amount)} 🪙 من بيع في تريد`);
@@ -363,6 +364,7 @@
       if (tradeState.busy) return;
       const previous = snapshotClubProgress();
       const storeBefore = loadClubStore();
+      ggCoinTag("market_purchase", "trade_buy");
       guestProgress.coins -= price;
       if (!addToClubStore(player) || !commitClubProgress(previous)) {
         saveClubStore(storeBefore);

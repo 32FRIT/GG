@@ -213,6 +213,7 @@
         return null;
       }
       var coins = Number(row.coins) || 0;
+      if (coins > 0) ggCoinTag("owner_gift", "gift:" + id);
       if (coins > 0) {
         guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, (Number(guestProgress.coins) || 0) + Math.round(coins));
       }
