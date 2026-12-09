@@ -496,6 +496,7 @@
         /* الرصيد اللي رجع هو رقم السيرفر بعد الخصم — بنعتمده زي ما هو */
         const coins = Number(result && result.coins);
         if (Number.isFinite(coins) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(coins);
+        ggMarkOwned(cardRef(player));
         const previous = snapshotClubProgress();
         if (!addToClubStore(player) || !commitClubProgress(previous)) {
           /* العمليه تمت على السيرفر: الكارت عندنا هناك، واللعبة هتجيبه في المزامنة الجاية */

@@ -188,6 +188,33 @@
     function takeClubOverflow() { const out = clubOverflowRefs.slice(); clubOverflowRefs = []; return out; }
     function takeUnknownClubRefs() { const out = unknownClubRefs.slice(); unknownClubRefs = []; return out; }
 
+    /* الكروت اللي اتحصل عليها فعلًا: شراء من تريد، هدية، أو حزمة. كروت الدرافت
+       المجانية مش هنا. الفرق بيهم إن الكارت المدفوع مايصحّش يضيع لما يتشال من
+       التشكيلة قبل التأكيد — بيرجع لأضافي. */
+    const OWNED_CARDS_KEY = "gg_owned_cards_v1";
+    function ggOwnedRead() {
+      try {
+        const value = JSON.parse(localStorage.getItem(OWNED_CARDS_KEY) || "[]");
+        return Array.isArray(value) ? value.filter(ref => typeof ref === "string" && ref) : [];
+      } catch (_) { return []; }
+    }
+    function ggOwnedId(ref) {
+      if (typeof ref !== "string" || !ref) return "";
+      return (typeof packRefOf === "function" ? packRefOf(ref) : "") || cardIdOfRef(ref) || "";
+    }
+    function ggMarkOwned(ref) {
+      const id = ggOwnedId(ref);
+      if (!id) return;
+      const list = ggOwnedRead();
+      if (list.indexOf(id) !== -1) return;
+      list.push(id);
+      try { localStorage.setItem(OWNED_CARDS_KEY, JSON.stringify(list.slice(-2000))); } catch (_) { }
+    }
+    function ggIsOwned(ref) {
+      const id = ggOwnedId(ref);
+      return !!id && ggOwnedRead().indexOf(id) !== -1;
+    }
+
     /* مرجع محفوظ في التشكيلة → id كارت. أي حاجة مش معروفة بتتسجل بدل ما تختفي. */
     function savedClubRef(ref) {
       if (ref === null || ref === undefined) return null;

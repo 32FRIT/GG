@@ -261,6 +261,9 @@
         return null;
       }
       var coins = Number(row.coins) || 0;
+      /* كروت الهدية ملك اللاعب: لو اتشالت من التشكيلة قبل التأكيد ترجع لأضافي */
+      p.players.forEach(function (item) { if (typeof ggMarkOwned === "function") ggMarkOwned(item.name); });
+      (p.store || []).forEach(function (ref) { if (typeof ggMarkOwned === "function") ggMarkOwned(ref); });
       if (coins > 0) ggCoinTag("owner_gift", "gift:" + id);
       if (coins > 0) {
         guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, (Number(guestProgress.coins) || 0) + Math.round(coins));

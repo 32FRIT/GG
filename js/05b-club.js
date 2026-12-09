@@ -430,6 +430,15 @@
       selectedSquadSlot = null;
       showBench = slot.area === "bench";
       if (!commitClubProgress(previous)) return screenMyTeam();
+      /* كارت مدفوع (شراء أو هدية أو حزمة) مايضيعش: بيرجع لأضافي اللاعبين.
+         كروت الدرافت المجانية بتتشال زي الأول. */
+      if (typeof ggIsOwned === "function" && ggIsOwned(playerName)) {
+        const ownedPlayer = findPlayer(playerName);
+        if (ownedPlayer && typeof addToClubStore === "function" && addToClubStore(ownedPlayer)) {
+          toast("اتشال من التشكيلة ورجع لأضافي اللاعبين");
+          return screenMyTeam();
+        }
+      }
       toast("تمت إزالة اللاعب بدون خصم");
       screenMyTeam();
     }

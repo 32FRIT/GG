@@ -48,6 +48,7 @@
       club[slot.key][slot.index] = ref;
       club.assetCosts.players[ref] = 0;
       if (!commitClubProgress(previous)) return "save-failed";
+      if (typeof ggMarkOwned === "function") ggMarkOwned(ref);
       starKeeperPendingPlayers = starKeeperPendingPlayers.filter(pending => pending !== ref);
       saveStarKeeperPlayerClaims();
       return "added";
@@ -131,6 +132,7 @@
       club[key][slot.index] = ref;
       club.assetCosts.players[ref] = 0;
       if (!commitClubProgress(previous)) return null;
+      if (typeof ggMarkOwned === "function") ggMarkOwned(ref);
       toast(`اتضاف ${player.n} واتخلى عن ${oldPlayer.n} · +${formatCoins(price)} 🪙`);
       return price;
     }
@@ -367,6 +369,7 @@
       club[slot.key][slot.index] = ref;
       club.assetCosts.players[ref] = 0;
       if (!commitClubProgress(previous)) return "save-failed";
+      if (typeof ggMarkOwned === "function") ggMarkOwned(ref);
       clearPackPending(ref);
       return "added";
     }
