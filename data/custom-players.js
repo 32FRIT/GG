@@ -19316,5 +19316,185 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Brighton",
     "league": "Premier League"
+  },
+  {
+    "n": "Riccardo Calafiori",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CB",
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-riccardo-calafiori-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
+  },
+  {
+    "n": "Christos Tzolis",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Greece",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 84,
+      "mid": 73,
+      "def": 37,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-christos-tzolis-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
+  },
+  {
+    "n": "Noni Madueke",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-noni-madueke-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kepa",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-kepa-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
+  },
+  {
+    "n": "Myles Lewis-Skelly",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-myles-lewis-skelly-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
+  },
+  {
+    "n": "Cristhian Mosquera",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-cristhian-mosquera-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
+  },
+  {
+    "n": "Illan Meslier",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 21,
+      "def": 37,
+      "gk": 71
+    },
+    "art": "./assets/custom-cards/custom-illan-meslier-ars.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Arsenal",
+    "league": "Premier League"
   }
 ];
