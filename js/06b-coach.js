@@ -320,7 +320,8 @@
 .ggm-ovr{display:inline-flex;align-items:center;gap:3px;margin-inline-start:6px;padding:0 6px;border:1px solid rgba(245,196,81,.45);border-radius:999px;background:rgba(245,196,81,.1);color:#f5c451}
 .ggm-ovr small{font-size:8.5px;font-weight:900;letter-spacing:.04em;opacity:.85}
 .ggm-ovr b{font-size:12px;font-weight:900;color:inherit}
-.ggm-result-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:2px}
+/* صف الأزرار في شاشة نهاية المباراة مثبّت أسفل الشاشة: المحتوى بينتهي فوقه (مش تحته) ومراعي الحافة الآمنة */
+.ggm-result-actions{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px -2px 0;padding:10px 2px calc(env(safe-area-inset-bottom,0px) + 8px);background:linear-gradient(to top,var(--bg) 78%,rgba(7,19,13,0))}
 .ggm-result-actions .btn{width:100%;font-size:11.5px;padding:0 4px;min-height:46px;line-height:1.25}
 .ggm-live b{color:var(--ac);display:inline-flex;align-items:center;gap:5px}
 .ggm-live b i{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:pulse 1.1s infinite}
