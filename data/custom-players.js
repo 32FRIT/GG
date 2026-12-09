@@ -11877,5 +11877,160 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Rayo Vallecano",
     "league": "LaLiga"
+  },
+  {
+    "n": "Borja Iglesias",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-borja-iglesias-cel27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Ilaix Moriba",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Guinea",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ilaix-moriba-cel27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Carl Starfelt",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-carl-starfelt-cel27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Javi Rueda",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-javi-rueda-cel27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Javi Rodríguez",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-javi-rodriguez-cel27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Ferran Jutglà",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "LW",
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ferran-jutgla-cel27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
   }
 ];
