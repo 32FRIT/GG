@@ -19496,5 +19496,538 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Arsenal",
     "league": "Premier League"
+  },
+  {
+    "n": "João Pedro",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 85,
+      "mid": 74,
+      "def": 38,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-joao-pedro-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Maxence Lacroix",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-maxence-lacroix-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Pedro Neto",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-pedro-neto-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Levi Colwill",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-levi-colwill-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Danny Welbeck",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-danny-welbeck-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Pep Chavarría",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-pep-chavarria-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Malo Gusto",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-malo-gusto-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Valentín Barco",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-valentin-barco-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Wesley Fofana",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-wesley-fofana-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marco Palestra",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-marco-palestra-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jordan Henderson",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-jordan-henderson-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mike Penders",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-mike-penders-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jorrel Hato",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CB",
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-jorrel-hato-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Roméo Lavia",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-romeo-lavia-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Emanuel Emegha",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-emanuel-emegha-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jamie Gittens",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jamie-gittens-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Geovany Quenda",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-geovany-quenda-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Josh Acheampong",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josh-acheampong-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Aarón Anselmino",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aaron-anselmino-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Gabriel Slonina",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "United States",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 18,
+      "def": 34,
+      "gk": 68
+    },
+    "art": "./assets/custom-cards/custom-gabriel-slonina-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
+  },
+  {
+    "n": "Teddy Sharman-Lowe",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 14,
+      "def": 30,
+      "gk": 64
+    },
+    "art": "./assets/custom-cards/custom-teddy-sharman-lowe-che.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Chelsea",
+    "league": "Premier League"
   }
 ];
