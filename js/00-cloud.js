@@ -541,6 +541,7 @@
     var next = typeof cloud.set === "number" ? cloud.set : coins + (Number(cloud.delta) || 0);
     if (!(next >= 0)) next = coins;
     progress.coins = Math.min(Math.round(next), Number.MAX_SAFE_INTEGER);
+    try { if (typeof window.ggWalletOwnerGrant === "function") window.ggWalletOwnerGrant(progress.coins); } catch (e) { }
     var merged = {};
     Object.keys(localData).forEach(function (k) { merged[k] = localData[k]; });
     merged["gg_guest_progress_v1"] = JSON.stringify(progress);

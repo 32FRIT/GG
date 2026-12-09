@@ -3,6 +3,16 @@
    (gg_coins_apply). بيتحمّل بعد 02-helpers لأنه بيستخدم ggAuditLastSync. */
 
     const GG_WALLET_KEY = "gg_wallet_v1";
+    /* مصدر كل حركة كوينز. السيرفر بيسجّل المصدر مع كل حركة، وأي حركة من غير
+       مصدر معروف تتحسب "من غير مصدر" وبتظهر في استعلام المراجعة. الوسم بيفضل
+       شغال لحد ما حاجة تانية تعلّمه، عشان حركة بترجع (rollback) تاخد نفس مصدرها. */
+    const GG_COIN_SOURCES = { earn: 1, spend: 1, refund: 1, release: 1, owner_gift: 1, market_sale: 1, market_purchase: 1 };
+    function ggCoinTag(source, ref) {
+      if (!GG_COIN_SOURCES[source]) return;
+      window.__ggCoinReason = source;
+      window.__ggCoinRef = ref === undefined ? "" : String(ref);
+    }
+    window.ggCoinTag = ggCoinTag;
     let ggWalletServer = null;      /* الرصيد المتوقع بعد كل التغييرات اللي في الطابور · null = لسه بنسأل */
     let ggWalletConfirmed = null;   /* آخر رقم قاله السيرفر نفسه (بنرجعله لو رفض) */
     let ggWalletQueue = [];         /* تغييرات لسه ماوصلتش للسيرفر */
@@ -74,7 +84,7 @@
       if (!window.ggCloud || typeof window.ggCloud.rpc !== "function") return;
       const item = ggWalletQueue[0];
       ggWalletBusy = true;
-      window.ggCloud.rpc("gg_coins_apply", { p_delta: item.d, p_reason: item.r || "" }).then(res => {
+      window.ggCloud.rpc("gg_coins_apply", { p_delta: item.d, p_reason: item.r || "", p_ref: item.ref || "" }).then(res => {
         const n = Number(res && res.coins);
         ggWalletQueue.shift();
         if (Number.isFinite(n) && n >= 0) {
@@ -85,11 +95,14 @@
         ggWalletWrite();
       }).catch(err => {
         const msg = String((err && (err.message || err)) || "");
-        if (/insufficient|earn_too_big|earn_daily_cap|spend_too_big|bad_delta|no_session/.test(msg)) {
+        /* رفض من السيرفر: بناخده فورًا بدل ما نعيد المحاولة. كل أكواد الرفض
+           لازم تكون هنا، وإلا الحركة بتتحسب مشكلة نت وتتكرر. */
+        if (/insufficient|earn_too_big|earn_daily_cap|spend_too_big|release_too_big|release_daily_cap|refund_too_big|owner_gift_too_big|owner_gift_daily_cap|market_sale_too_big|market_purchase_too_big|untagged_too_big|untagged_daily_cap|bad_delta|bad_source|source_not_allowed|no_session/.test(msg)) {
           ggWalletQueue.shift();                     /* السيرفر رفض: بناخد رقمه هو */
           ggWalletServer = ggWalletConfirmed;
           if (ggWalletConfirmed !== null) ggWalletAdoptCoins(ggWalletConfirmed);
           if (/insufficient/.test(msg)) { try { toast("الرصيد مش كفاية"); } catch (_) { } }
+          else if (/daily_cap|too_big/.test(msg)) { try { toast("وصلت الحد اليومي للكوينز"); } catch (_) { } }
         } else {
           item.tries = (item.tries || 0) + 1;        /* مشكلة نت: بنجرب تاني بعد شوية */
           if (item.tries > 6) ggWalletQueue.shift();
@@ -111,7 +124,7 @@
          الرصيد لورا، عشان أي زيادة اللاعب خدها في اللعبة ماتضيعش. */
       const delta = coins - (ggWalletBase(coins) + ggWalletSumQ());
       if (delta) {
-        ggWalletQueue.push({ d: delta, r: window.__ggCoinReason || "", tries: 0 });
+        ggWalletQueue.push({ d: delta, r: window.__ggCoinReason || "", ref: window.__ggCoinRef || "", tries: 0 });
         if (ggWalletQueue.length > 60) ggWalletQueue.splice(0, ggWalletQueue.length - 60);
         ggWalletWrite();
       }
@@ -122,6 +135,18 @@
       }
       ggWalletSchedule(delta ? 300 : 600);
     }
+
+    /* زيادة جاية من لوحة المالك (marker gg_owner_edit_v1): بتتحط في الطابور بمصدر
+       owner_gift بدل ما تتحسب فرق مجهول المصدر بعد الـ reload. */
+    function ggWalletOwnerGrant(newCoins) {
+      if (!Number.isSafeInteger(newCoins) || newCoins < 0) return;
+      const base = ggWalletBase(newCoins);
+      const delta = newCoins - (base + ggWalletSumQ());
+      if (!delta) return;
+      ggWalletQueue.push({ d: delta, r: "owner_gift", ref: "owner_panel", tries: 0 });
+      ggWalletWrite();
+    }
+    window.ggWalletOwnerGrant = ggWalletOwnerGrant;
 
     /* رصيد السيرفر: بنسأل أول ما اللعبة تفتح وبعد ما تسجيل الدخول يبقى جاهز */
     window.addEventListener("load", () => { setTimeout(ggWalletPull, 1200); setTimeout(ggWalletPull, 6000); });
