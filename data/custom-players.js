@@ -21900,5 +21900,31 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Espanyol",
     "league": "LaLiga"
+  },
+  {
+    "n": "Thiago Fernández",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-thiago-fernandez-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Levante UD",
+    "league": "LaLiga"
   }
 ];
