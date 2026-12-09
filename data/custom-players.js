@@ -12908,5 +12908,601 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Brentford",
     "league": "Premier League"
+  },
+  {
+    "n": "Alex Scott",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-alex-scott-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Adrien Truffert",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-adrien-truffert-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Eli Junior Kroupi",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-eli-junior-kroupi-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marcus Tavernier",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "CAM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-marcus-tavernier-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tyler Adams",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-tyler-adams-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Đorđe Petrović",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-or-e-petrovic-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Justin Kluivert",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-justin-kluivert-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Bafodé Diakité",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-bafode-diakite-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ryan Christie",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ryan-christie-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lewis Cook",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "RB",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lewis-cook-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "James Hill",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-james-hill-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Amine Adli",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW",
+      "CAM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-amine-adli-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "António Silva",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-antonio-silva-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Juanlu Sánchez",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-juanlu-sanchez-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "David Brooks",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-david-brooks-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Álvaro Rodríguez",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alvaro-rodriguez-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Julián Araujo",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Mexico",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-julian-araujo-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alex Tóth",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Hungary",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alex-toth-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ben Gannon-Doak",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ben-gannon-doak-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Fraser Forster",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 21,
+      "def": 37,
+      "gk": 71
+    },
+    "art": "./assets/custom-cards/custom-fraser-forster-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Max Aarons",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-max-aarons-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Julio Soler",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-julio-soler-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
+  },
+  {
+    "n": "Daniel Jebbison",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Canada",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniel-jebbison-bou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AFC Bournemouth",
+    "league": "Premier League"
   }
 ];
