@@ -20959,5 +20959,471 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Manchester United",
     "league": "Premier League"
+  },
+  {
+    "n": "Marcos Senesi",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-marcos-senesi-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mohammed Kudus",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "ST",
+      "CAM"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-mohammed-kudus-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jan Paul van Hecke",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-jan-paul-van-hecke-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mateus Fernandes",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-mateus-fernandes-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Andrew Robertson",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-andrew-robertson-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Destiny Udogie",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-destiny-udogie-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Rodrigo Bentancur",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-rodrigo-bentancur-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dominic Solanke",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-dominic-solanke-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Conor Gallagher",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-conor-gallagher-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lucas Bergvall",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lucas-bergvall-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Richarlison",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-richarlison-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mathys Tel",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "ST",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-mathys-tel-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Wilson Odobert",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "RM",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-wilson-odobert-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Martin Dúbravka",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Slovakia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-martin-dubravka-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Antonín Kinský",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-antonin-kinsky-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Archie Gray",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CB",
+      "RB",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-archie-gray-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ben Davies",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Wales",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ben-davies-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
+  },
+  {
+    "n": "Brandon Austin",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 17,
+      "def": 33,
+      "gk": 67
+    },
+    "art": "./assets/custom-cards/custom-brandon-austin-tot.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Tottenham Hotspur",
+    "league": "Premier League"
   }
 ];
