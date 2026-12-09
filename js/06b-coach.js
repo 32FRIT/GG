@@ -1992,6 +1992,22 @@
     gameLive = false;
   }
 
+  /* تذكرة الماتش: السيرفر بيسجّل بداية الماتش والتشكيلة اللي بتلعب بيها،
+     فمكافأة الماتش مابقتش تتحسب غير مرة واحدة وبتشكيلة معروفة عنده. */
+  function requestMatchTicket(mode) {
+    window.__ggMatchTicket = null;
+    try {
+      if (!window.ggCloud || typeof window.ggCloud.rpc !== "function" || !window.ggCloud.session || !window.ggCloud.session()) return;
+      const refs = [];
+      const add = raw => { try { const id = typeof window.ggTradeCardId === "function" ? window.ggTradeCardId(raw) : ""; if (id) refs.push(id); } catch (_) { } };
+      let club = null;
+      try { club = (typeof guestProgress !== "undefined" && guestProgress) ? guestProgress.club : null; } catch (_) { }
+      if (club) (club.starters || []).forEach(add);
+      window.ggCloud.rpc("gg_match_start", { p_mode: mode, p_lineup: refs.length ? refs : null }).then(r => {
+        if (r && r.ok && r.ticket) window.__ggMatchTicket = { id: r.ticket, mode: mode };
+      }).catch(() => { });
+    } catch (_) { }
+  }
   function startMatch(levelId, online) {
     const setup = getClubMatchSetup();
     if (!setup) return;
@@ -2023,6 +2039,7 @@
       CG.oppIdentity = null;
       CG.compLabel = `ضد الخصم · ${level.name || ""}`;
     }
+    requestMatchTicket(CG.online ? "online" : "ai");
     const pickedFormation = preparedLineup ? preparedLineup.formation : pickedFormationFor(setup);
     CG.players = preparedLineup ? preparedLineup.players : playersForFormation(setup, pickedFormation);
     CG.names = CG.players.map(player => player.n);
@@ -2990,3 +3007,4 @@
 
   window.ggCoach = { open: screenCoachHome, home: screenCoachHome, start: startMatch, state: CG, onNet: onlineOnNet, onNetClosed: onlineOnClosed, lobby: onlineQuick, linked: onlineLinked };
 })();
+

@@ -54,6 +54,8 @@
       try { if (typeof cardIdOfRef === "function") return cardIdOfRef(raw) || ""; } catch (_) { }
       return "";
     }
+    /* نسخة عامة: بدء الماتش بيبعت التشكيلة للسيرفر بنفس الـid */
+    window.ggTradeCardId = tradeCardId;
 
     /* صورة النادي: التشكيلة + أضافي + اللي معروض في تريد. */
     function clubInventoryCounts() {
@@ -568,3 +570,4 @@
       };
       setTimeout(tick, 8000);
     })();
+

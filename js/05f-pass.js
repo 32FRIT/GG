@@ -252,8 +252,10 @@
             const outcome = goalsFor > goalsAgainst ? "win" : goalsFor === goalsAgainst ? "draw" : "loss";
             /* بنبعت السكور، والسيرفر هو اللي يستنتج النتيجة ويدفع المكافأة.
                مفيش مكافأة بتتضاف من الموبايل للاعب المسجّل، حتى لو السيرفر ماردش. */
+            const ticket = (window.__ggMatchTicket && window.__ggMatchTicket.mode === match.mode) ? window.__ggMatchTicket.id : null;
+            window.__ggMatchTicket = null;
             c.rpc("gg_report_match", {
-              p_mode: match.mode, p_result: outcome,
+              p_mode: match.mode, p_result: outcome, p_ticket: ticket,
               p_goals_for: goalsFor, p_goals_against: goalsAgainst
             }).then(r => {
               if (!r || !r.ok) throw new Error(String((r && r.reason) || "report_failed"));
@@ -264,6 +266,7 @@
             }).catch(err => {
               const why = String((err && err.message) || "");
               if (why === "too_fast") toast("ماتشين ورا بعض أوي، الماتش ده ماتحسبش");
+              else if (why === "lineup_not_owned") toast("في كروت في التشكيلة مش بتاعتك، الماتش ماتحسبش");
               else toast("الماتش ماتسجّلش، اتأكد من النت");
               refreshBadges();
             });
