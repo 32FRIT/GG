@@ -10081,5 +10081,527 @@ window.GG_CUSTOM_PLAYERS = [
       "x": 50.0,
       "y": 50.0
     }
+  },
+  {
+    "n": "Dani Alves",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Brazil",
+    "era": "L",
+    "r": 88,
+    "price": 900000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-dani-alves.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 50,
+      "mid": 67,
+      "def": 88,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Luis Suárez",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-luis-suarez.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Inter Miami",
+    "league": "MLS"
+  },
+  {
+    "n": "David Villa",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 87,
+    "price": 750000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-david-villa.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 89,
+      "mid": 78,
+      "def": 42,
+      "gk": 10
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Marc Casadó",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-marc-casado.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Deportivo La Coruña",
+    "league": "LaLiga 2"
+  },
+  {
+    "n": "Ansu Fati",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "ST"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-ansu-fati.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Monaco",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Emam Ashour",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Egypt",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-emam-ashour.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Al Ahly",
+    "league": "Egyptian Premier League"
+  },
+  {
+    "n": "Zizo",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "LW"
+    ],
+    "nat": "Egypt",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-zizo.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Al Ahly",
+    "league": "Egyptian Premier League"
+  },
+  {
+    "n": "Hussein El Shahat",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "ST"
+    ],
+    "nat": "Egypt",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-hussein-el-shahat.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Al Ahly",
+    "league": "Egyptian Premier League"
+  },
+  {
+    "n": "Trézéguet",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "RW",
+      "LM"
+    ],
+    "nat": "Egypt",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-trezeguet.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Al Riyadh",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Mostafa Mohamed",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Egypt",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-mostafa-mohamed.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Konyaspor",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Mohamed Elneny",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Egypt",
+    "era": "L",
+    "r": 74,
+    "price": 600000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-mohamed-elneny.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Thomas Müller",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-thomas-muller.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Vancouver Whitecaps",
+    "league": "MLS"
+  },
+  {
+    "n": "Karim Benzema",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "L",
+    "r": 90,
+    "price": 2000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-karim-benzema.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 92,
+      "mid": 81,
+      "def": 45,
+      "gk": 13
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Eden Hazard",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "CAM"
+    ],
+    "nat": "Belgium",
+    "era": "L",
+    "r": 89,
+    "price": 1300000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "art": "./assets/custom-cards/custom-eden-hazard.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 82,
+      "mid": 90,
+      "def": 67,
+      "gk": 14
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    }
+  },
+  {
+    "n": "Riyad Mahrez",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "CAM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-riyad-mahrez.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 86,
+      "mid": 75,
+      "def": 39,
+      "gk": 7
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Al Shamal",
+    "league": "Qatar Stars League"
+  },
+  {
+    "n": "Dani Carvajal",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-dani-carvajal.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Getafe",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Casemiro",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "art": "./assets/custom-cards/custom-casemiro.webp",
+    "noTop": true,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "isCustom": true,
+    "frame": {
+      "zoom": 100,
+      "x": 50.0,
+      "y": 50.0
+    },
+    "club": "Inter Miami",
+    "league": "MLS"
   }
 ];
