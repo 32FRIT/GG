@@ -14018,5 +14018,575 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Fulham",
     "league": "Premier League"
+  },
+  {
+    "n": "Daizen Maeda",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "ST",
+      "CAM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-daizen-maeda-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Saša Lukić",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-sasa-lukic-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kjell Scherpen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-kjell-scherpen-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jaden Philogene",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jaden-philogene-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Leif Davis",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-leif-davis-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Abdul Fatawu",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdul-fatawu-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jack Clarke",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jack-clarke-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dara O'Shea",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dara-o-shea-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Issa Diop",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-issa-diop-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Emersonn",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-emersonn-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jacob Greaves",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jacob-greaves-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Cédric Kipré",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cedric-kipre-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marcelino Núñez",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "Chile",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-marcelino-nunez-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Christian Walton",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-christian-walton-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Darnell Furlong",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-darnell-furlong-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Abdoul Ouattara",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CM",
+      "RB",
+      "CDM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdoul-ouattara-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jack Taylor",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jack-taylor-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Anis Mehmeti",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Albania",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-anis-mehmeti-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kasey McAteer",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "CAM",
+      "CM"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kasey-mcateer-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alex Palmer",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 21,
+      "def": 37,
+      "gk": 71
+    },
+    "art": "./assets/custom-cards/custom-alex-palmer-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Chuba Akpom",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-chuba-akpom-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Sindre Walle Egeli",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sindre-walle-egeli-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
   }
 ];
