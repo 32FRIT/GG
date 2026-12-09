@@ -101,7 +101,7 @@
       BENCH_SLOT_POSITIONS.forEach((position, index) => {
         if (!position || bench[index] !== null) return;
         const player = inventory
-          .filter(item => remaining.has(item.n) && playsGroup(item, position))
+          .filter(item => remaining.has(item.id) && playsGroup(item, position))
           .sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))[0];
         if (player) {
           bench[index] = player.id;
