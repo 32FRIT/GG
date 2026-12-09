@@ -18236,5 +18236,569 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Newcastle United",
     "league": "Premier League"
+  },
+  {
+    "n": "John McGinn",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-john-mcginn-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Amadou Onana",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-amadou-onana-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matty Cash",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-matty-cash-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Pau Torres",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-pau-torres-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Johan Manzambi",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-johan-manzambi-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Emiliano Buendía",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-emiliano-buendia-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ian Maatsen",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-ian-maatsen-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Matteo Ruggeri",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-matteo-ruggeri-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "João Gomes",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-joao-gomes-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Aaron Wan-Bissaka",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-aaron-wan-bissaka-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marco Bizot",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-marco-bizot-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ross Barkley",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-ross-barkley-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alejandro Garnacho",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-alejandro-garnacho-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tammy Abraham",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tammy-abraham-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Victor Lindelöf",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-victor-lindelof-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tyrone Mings",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-tyrone-mings-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Zion Suzuki",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Japan",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-zion-suzuki-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lamare Bogarde",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "RB"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lamare-bogarde-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alysson",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alysson-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Modou Kéba Cissé",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-modou-keba-cisse-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "George Hemmings",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-george-hemmings-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
+  },
+  {
+    "n": "Brian Madjo",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 56,
+      "def": 20,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-brian-madjo-avl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Aston Villa",
+    "league": "Premier League"
   }
 ];
