@@ -10603,5 +10603,266 @@ window.GG_CUSTOM_PLAYERS = [
     },
     "club": "Inter Miami",
     "league": "MLS"
+  },
+  {
+    "n": "Iñaki Williams",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "ST",
+      "RM"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-inaki-williams-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Yuri Berchiche",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-yuri-berchiche-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Berenguer",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LM",
+      "CAM",
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-berenguer-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Guruzeta",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-guruzeta-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Robert Navarro",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "LW",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-robert-navarro-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Hugo Rincón",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hugo-rincon-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Peio Canales",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-peio-canales-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Maroan",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-maroan-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Álex Padilla",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Mexico",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 19,
+      "def": 35,
+      "gk": 69
+    },
+    "art": "./assets/custom-cards/custom-alex-padilla-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Johaneko",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 23,
+      "mid": 40,
+      "def": 61,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-johaneko-ath27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Athletic Club",
+    "league": "LaLiga"
   }
 ];
