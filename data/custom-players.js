@@ -4368,7 +4368,7 @@ window.GG_CUSTOM_PLAYERS = [
     "ea_fc27": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 72,
@@ -7877,7 +7877,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 78,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 3,
@@ -7923,7 +7923,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 41,
@@ -7946,7 +7946,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 41,
@@ -8015,7 +8015,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 78,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 71,
@@ -8038,7 +8038,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 81,
@@ -8383,7 +8383,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 2,
@@ -8407,7 +8407,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 76,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 1,
@@ -8431,7 +8431,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 76,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 38,
@@ -8455,7 +8455,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 41,
@@ -8479,7 +8479,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 41,
@@ -8503,7 +8503,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 41,
@@ -8527,7 +8527,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 39,
@@ -8575,7 +8575,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 76,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 38,
@@ -8695,7 +8695,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 70,
@@ -8719,7 +8719,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 75,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 68,
@@ -8743,7 +8743,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 78,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 71,
@@ -8767,7 +8767,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 81,
@@ -8815,7 +8815,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 76,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 78,
@@ -8839,7 +8839,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 78,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 80,
@@ -8863,7 +8863,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 79,
@@ -8935,7 +8935,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 66,
@@ -8959,7 +8959,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 39,
@@ -8983,7 +8983,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 39,
@@ -9007,7 +9007,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 78,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 71,
@@ -9031,7 +9031,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 39,
@@ -9103,7 +9103,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 79,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 81,
@@ -9127,7 +9127,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 76,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 38,
@@ -9151,7 +9151,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 77,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 39,
@@ -9295,7 +9295,7 @@ window.GG_CUSTOM_PLAYERS = [
     "r": 76,
     "price": 650,
     "suggestedPrice": null,
-    "rarity": "gold",
+    "rarity": "silver",
     "isIcon": false,
     "stats": {
       "atk": 69,
