@@ -2689,16 +2689,16 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "nat": "Spain",
     "era": "C",
-    "r": 88,
+    "r": 86,
     "price": 1100000,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 74,
-      "mid": 79,
-      "def": 89,
-      "gk": 8
+      "atk": 48,
+      "mid": 65,
+      "def": 86,
+      "gk": 11
     },
     "art": "./assets/custom-cards/custom-marc-cucurella-q3uu00.webp", "noTop": true,
     "isCustom": true,
@@ -4175,16 +4175,16 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "nat": "Germany",
     "era": "C",
-    "r": 86,
+    "r": 83,
     "price": 700,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
       "atk": 45,
-      "mid": 65,
-      "def": 86,
-      "gk": 13
+      "mid": 62,
+      "def": 83,
+      "gk": 8
     },
     "art": "./assets/custom-cards/custom-antonio-r-diger-1r2jtne.webp", "noTop": true,
     "isCustom": true,
@@ -4271,15 +4271,15 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "nat": "France",
     "era": "C",
-    "r": 86,
+    "r": 84,
     "price": 700,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 47,
-      "mid": 61,
-      "def": 88,
+      "atk": 46,
+      "mid": 63,
+      "def": 84,
       "gk": 9
     },
     "art": "./assets/custom-cards/custom-ibrahima-konat-1iwmdsy.webp", "noTop": true,
@@ -4892,16 +4892,16 @@ window.GG_CUSTOM_PLAYERS = [
     ],
     "nat": "Brazil",
     "era": "C",
-    "r": 85,
+    "r": 84,
     "price": 1000,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
       "atk": 86,
-      "mid": 76,
-      "def": 42,
-      "gk": 8
+      "mid": 75,
+      "def": 39,
+      "gk": 7
     },
     "art": "./assets/custom-cards/custom-rodrygo-qrcnod.webp", "noTop": true,
     "isCustom": true,
@@ -5099,10 +5099,10 @@ window.GG_CUSTOM_PLAYERS = [
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 60,
-      "mid": 86,
-      "def": 82,
-      "gk": 8
+      "atk": 77,
+      "mid": 85,
+      "def": 62,
+      "gk": 9
     },
     "art": "./assets/custom-cards/custom-aur-lien-tchouam-ni-1wrhyfb.webp", "noTop": true,
     "isCustom": true,
@@ -5126,10 +5126,10 @@ window.GG_CUSTOM_PLAYERS = [
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 71,
-      "mid": 86,
-      "def": 67,
-      "gk": 11
+      "atk": 77,
+      "mid": 85,
+      "def": 62,
+      "gk": 9
     },
     "art": "./assets/custom-cards/custom-bernardo-silva-mhllxf.webp", "noTop": true,
     "isCustom": true,
@@ -6118,16 +6118,16 @@ window.GG_CUSTOM_PLAYERS = [
     ],
     "nat": "Morocco",
     "era": "C",
-    "r": 82,
+    "r": 81,
     "price": 650,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 78,
-      "mid": 78,
-      "def": 48,
-      "gk": 9
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
     },
     "art": "./assets/custom-cards/custom-brahim-12gy5xi.webp", "noTop": true,
     "isCustom": true,
@@ -6238,16 +6238,16 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "nat": "Spain",
     "era": "C",
-    "r": 82,
+    "r": 81,
     "price": 650,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 45,
-      "mid": 57,
-      "def": 84,
-      "gk": 13
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
     },
     "art": "./assets/custom-cards/custom-dean-huijsen-sl5feb.webp", "noTop": true,
     "isCustom": true,
@@ -7237,17 +7237,16 @@ window.GG_CUSTOM_PLAYERS = [
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 44,
-      "mid": 59,
-      "def": 83,
-      "gk": 12
+      "atk": 46,
+      "mid": 63,
+      "def": 84,
+      "gk": 9
     },
     "isCustom": true,
     "club": "Real Madrid",
     "alt": [],
     "league": "LaLiga",
-    "art": "./assets/custom-cards/custom-eder-militao.webp", "noTop": true,
-    "frame": {"zoom": 120, "x": 50, "y": 57.7}
+    "art": "./assets/custom-cards/custom-eder-militao.webp", "noTop": true
   },
   {
     "n": "Arda Güler",
@@ -7255,23 +7254,22 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "RM",
     "nat": "Türkiye",
     "era": "C",
-    "r": 84,
+    "r": 83,
     "price": 90000,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 84,
-      "mid": 80,
-      "def": 47,
-      "gk": 12
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
     },
     "isCustom": true,
     "club": "Real Madrid",
     "alt": [],
     "league": "LaLiga",
-    "art": "./assets/custom-cards/custom-arda-guler.webp", "noTop": true,
-    "frame": {"zoom": 120, "x": 50, "y": 58.4}
+    "art": "./assets/custom-cards/custom-arda-guler.webp", "noTop": true
   },
   {
     "n": "Eduardo Camavinga",
@@ -7279,23 +7277,22 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "CM",
     "nat": "France",
     "era": "C",
-    "r": 83,
+    "r": 81,
     "price": 750,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 76,
-      "mid": 87,
-      "def": 62,
-      "gk": 12
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
     },
     "isCustom": true,
     "club": "Real Madrid",
     "alt": [],
     "league": "LaLiga",
-    "art": "./assets/custom-cards/custom-eduardo-camavinga.webp", "noTop": true,
-    "frame": {"zoom": 120, "x": 50, "y": 55.7}
+    "art": "./assets/custom-cards/custom-eduardo-camavinga.webp", "noTop": true
   },
   {
     "n": "Trent Alexander-Arnold",
@@ -7303,23 +7300,22 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "RB",
     "nat": "England",
     "era": "C",
-    "r": 86,
+    "r": 84,
     "price": 6500,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 71,
-      "mid": 80,
-      "def": 82,
-      "gk": 12
+      "atk": 46,
+      "mid": 63,
+      "def": 84,
+      "gk": 9
     },
     "isCustom": true,
     "club": "Real Madrid",
     "alt": [],
     "league": "LaLiga",
-    "art": "./assets/custom-cards/custom-trent-alexander-arnold.webp", "noTop": true,
-    "frame": {"zoom": 120, "x": 50, "y": 56.3}
+    "art": "./assets/custom-cards/custom-trent-alexander-arnold.webp", "noTop": true
   },
   {
     "n": "Denzel Dumfries",
@@ -7327,23 +7323,22 @@ window.GG_CUSTOM_PLAYERS = [
     "role": "RB",
     "nat": "Netherlands",
     "era": "C",
-    "r": 84,
+    "r": 83,
     "price": 700,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 68,
-      "mid": 75,
-      "def": 81,
-      "gk": 12
+      "atk": 45,
+      "mid": 62,
+      "def": 83,
+      "gk": 8
     },
     "isCustom": true,
     "club": "Real Madrid",
     "alt": [],
     "league": "LaLiga",
-    "art": "./assets/custom-cards/custom-denzel-dumfries.webp", "noTop": true,
-    "frame": {"zoom": 120, "x": 50, "y": 56.8}
+    "art": "./assets/custom-cards/custom-denzel-dumfries.webp", "noTop": true
   },
   {
     "n": "Hugo Ekitiké",
