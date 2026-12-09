@@ -58,7 +58,8 @@
       const uniq = list => new Set(list).size === list.length;
 
       add("بيانات اللاعبين موجودة", P.length > 0, P.length + " لاعب");
-      add("أسماء اللاعبين فريدة", uniq(P.map(p => p.n)), uniq(P.map(p => p.n)) ? "" : "في تكرار في الأسماء");
+      add("هويات الكروت فريدة", P.every(p => !!p.id) && uniq(P.map(p => p.id)),
+        uniq(P.map(p => p.id)) ? "" : "في تكرار في هوية الكارت");
       add("تقييمات اللاعبين صالحة", P.every(p => Number.isInteger(p.r) && p.r >= 1 && p.r <= 99));
       add("بيانات المدربين موجودة", COACHES.length >= 40, COACHES.length + " مدرب");
       add("أسماء المدربين فريدة", uniq(COACHES.map(c => c.n)));
@@ -73,7 +74,8 @@
         invalidCustomCards.map(player => player.n).slice(0, 5).join(", "));
       const customRecords = Array.isArray(window.GG_CUSTOM_PLAYERS) ? window.GG_CUSTOM_PLAYERS : [];
       const invalidCustomRecords = customRecords.filter(record => {
-        const player = record && PLAYER_BY_NAME.get(record.n);
+        /* بالـid مش بالاسم: ممكن يكون في أكتر من كارت لنفس اللاعب، والاسم لوحده مش بيفرّق بينهم */
+        const player = record ? CARD_BY_ID.get(cardIdFor(record)) : null;
         return !player || !player.isCustom || player.r !== record.r ||
           player.price !== record.price || player.role !== record.role || player.art !== record.art;
       });
