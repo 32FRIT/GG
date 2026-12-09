@@ -146,8 +146,7 @@ const PEN_REASONS = [
     { name: "لمسة يد", weight: 22 },
     { name: "دفع", weight: 16 },
     { name: "إعاقة", weight: 14 },
-    { name: "تدخل متأخر", weight: 12 },
-    { name: "عرقلة الحارس", weight: 6 }
+    { name: "تدخل متأخر", weight: 12 }
   ];
 
 const CARD_REASONS = [
@@ -1226,7 +1225,12 @@ function recompute(fromMinute) {
     CG.split = teamSplit();
     CG.oppSplit = oppSplit();
     /* المحاكي بيستخدم للإنذارات والطرد بس؛ الأهداف بتيجي من موديل الهجوم/الدفاع فوق */
-    const incidents = aggressionIncidents(result.ev.filter(event => event.type !== "goal"), result);
+    /* الحارس مبياخدش إنذار ولا طرد (ولا بيجيب ركلة جزاء بخطأ): أي كارت على حارس بيتشال هنا كمان،
+       لو حارس بديل دخل. الحارس = مركزه الأساسي G في تشكيلة الفريق ده. */
+    const keeperNames = new Set();
+    [CG.players || [], oppPlayers() || []].forEach(list => list.forEach(player => { if (player && player.p === "G") keeperNames.add(player.n); }));
+    const incidents = aggressionIncidents(result.ev.filter(event => event.type !== "goal"), result)
+      .filter(event => !((event.type === "yellow" || event.type === "red") && keeperNames.has(event.who)));
     /* خروج اللاعبين (طرد/تبديل) بيتحدد قبل حساب الأفعال، عشان إحصائياته تقف عند الخروج.
        المفتاح فريق + اسم، فنيمار عندي غير نيمار عند الخصم */
     CG.offAt = {};
@@ -1337,6 +1341,10 @@ function penaltyReason(minute, who, type) {
 
 function penaltyFromFoul(event, mine) {
     if (!(event.type === "yellow" || event.type === "red")) return false;
+    {
+      const keepers = (mine ? (CG.players || []) : oppPlayers()).filter(p => p && p.p === "G");
+      if (keepers.some(p => p.n === event.who)) return false;
+    }
     const fouler = CG.online ? ((mine ? (CG.players || []) : oppPlayers()).find(p => p && p.n === event.who) || null) : (mine ? findPlayer(event.who) : null);
     const group = fouler && fouler.p ? fouler.p : "M";
     let chance = PEN_CHANCE;
@@ -1415,7 +1423,7 @@ function textOf(event) {
     if (event.type === "yellow") return `إنذار · ${esc(event.who)}${event.reason ? " · " + esc(event.reason) : ""}`;
     if (event.type === "red") return `طرد · ${esc(event.who)}${event.second ? " (إنذارين)" : ""}${event.reason ? " · " + esc(event.reason) : ""}`;
     if (event.type === "act") {
-      if (event.kind === "tackle") return `تدخل ناجح · ${esc(event.who)}`;
+      if (event.kind === "tackle") return `${event.how === "cut" ? "قطع تمريرة" : event.how === "regain" ? "استرجاع الكرة" : "تدخل ناجح"} · ${esc(event.who)}`;
       if (event.kind === "keypass") return `تمريرة مفتاحية ضائعة · ${esc(event.who)}`;
       if (event.kind === "save") return event.pen ? `تصدي ركلة جزاء · ${esc(event.who)}` : `تصدٍّ · ${esc(event.who)}`;
       if (event.kind === "error") return `خطأ في التمرير · ${esc(event.who)}`;
@@ -1432,7 +1440,7 @@ function newsTitle(event) {
     if (event.type === "red") return "طرد";
     if (event.type === "sub") return "تبديل";
     if (event.type === "act") {
-      if (event.kind === "tackle") return "تدخل ناجح";
+      if (event.kind === "tackle") return event.how === "cut" ? "قطع تمريرة" : event.how === "regain" ? "استرجاع الكرة" : "تدخل ناجح";
       if (event.kind === "save") return event.pen ? "تصدي ركلة جزاء" : "تصدٍّ";
       if (event.kind === "keypass") return "تمريرة مفتاحية";
       if (event.kind === "error") return "خطأ في التمرير";
@@ -1444,7 +1452,7 @@ function newsTitle(event) {
 function newsSub(event) {
     if (event.type === "sub") return `${esc(event.for || "")} ↑ · ${esc(event.who || "")} ↓`;
     if (event.type === "act" && event.kind === "combo") return `${esc(event.who)} ➜ ${esc(event.to)}`;
-    if (event.type === "act" && event.kind === "tackle" && event.with) return `${esc(event.who)} تدخّل على ${esc(event.with)}`;
+    if (event.type === "act" && event.kind === "tackle" && event.with) return event.how === "cut" ? `${esc(event.who)} قطع تمريرة ${esc(event.with)}` : event.how === "regain" ? `${esc(event.who)} استرجع الكرة من ${esc(event.with)}` : `${esc(event.who)} تدخّل على ${esc(event.with)}`;
     if (event.type === "act" && event.kind === "save" && event.by && event.pen) return `ركلة جزاء ${esc(event.by)} · تصدّى لها ${esc(event.who)}`;
     if (event.type === "act" && event.kind === "save" && event.by) return `تسديدة ${esc(event.by)} · تصدّى لها ${esc(event.who)}`;
     if (event.type === "act" && event.kind === "keypass" && event.with) return `${esc(event.who)} ➜ ${esc(event.with)}`;
@@ -1459,7 +1467,7 @@ function newsSub(event) {
 function newsPair(event) {
     if (event.type === "goal" && event.assist) return [event.who, event.assist, "هدف", "أسيست"];
     if (event.type === "act" && event.kind === "combo" && event.to) return [event.who, event.to, "تمريرة", "استلام"];
-    if (event.type === "act" && event.kind === "tackle" && event.with) return [event.who, event.with, "تدخل", "فقد الكرة"];
+    if (event.type === "act" && event.kind === "tackle" && event.with) return [event.who, event.with, event.how === "cut" ? "قطع" : event.how === "regain" ? "استرجاع" : "تدخل", "فقد الكرة"];
     if (event.type === "act" && event.kind === "save" && event.by && event.pen) return [event.by, event.who, "ركلة جزاء", "تصدٍّ"];
     if (event.type === "act" && event.kind === "save" && event.by) return [event.by, event.who, "تسديدة", "تصدٍّ"];
     if (event.type === "act" && event.kind === "keypass" && event.with) return [event.who, event.with, "تمريرة مفتاحية", "تسديدة"];
@@ -2275,7 +2283,7 @@ function buildActions(goals) {
               player => interceptWeight(player) * Math.max(0.15, duelFit(player, passerPlayer)));
             const rrow = recover ? stats.get(sk(!side.mine, recover)) : null;
             if (rrow) { addStat(rrow, minute, "tackles", 1); addStat(rrow, minute, "tacklesWon", 1); }
-            if (recover) commentary.push({ m: minute, type: "act", kind: "tackle", who: recover, with: passerName, me: !side.mine, wm: side.mine });
+            if (recover) commentary.push({ m: minute, type: "act", kind: "tackle", how: "cut", who: recover, with: passerName, me: !side.mine, wm: side.mine });
           } else if (chain < 0.68) {
             const keeper = keeperOf(side);
             const taker = pickPlayer(rival, hashRoll(seed, minute, 650 + side.salt + idx * 47), shotWeight);
@@ -2426,7 +2434,7 @@ function buildActions(goals) {
               if (!recoverer) return;
               const rrow = stats.get(sk(cur.mine, recoverer.name));
               if (rrow) { addStat(rrow, minute, "tackles", 1); addStat(rrow, minute, "tacklesWon", 1); }
-              commentary.push({ m: minute, type: "act", kind: "tackle", who: recoverer.name, with: winner.name, me: cur.mine });
+              commentary.push({ m: minute, type: "act", kind: "tackle", how: "regain", who: recoverer.name, with: winner.name, me: cur.mine });
               playChain(minute, false, cur, opp, recoverer, level + 1);    /* استرجاع: نفس الهجمة تكمل من اللاعب التاني */
             }
             return;
@@ -2503,7 +2511,22 @@ function buildActions(goals) {
     CG.stats = stats;
     /* حماية أخيرة: أي تدخل لازم يكون من فريقين مختلفين. لو اتولد بالغلط من نفس الفريق
        بنشيل اسم اللاعب التاني والحدث يفضل تدخل فردي بدل ما يطلع زميل بيدخل على زميله. */
-    CG.commentary = commentary.filter(event => event.who).map(event => {
+    /* مفيش تدخلين متتاليين في نفس الدقيقة، ومفيش "فقد الكرة" وبعدها "استرجعها" في نفس اللحظة
+       (نفس اللاعب يظهر مرتين: مرة بيقطع ومرة بيتقطع منه)، ولا نفس الزوج في دقيقتين ورا بعض. */
+    const seenTackleMin = {};
+    const lastPair = {};
+    const dedupedCommentary = commentary.slice().sort((a, b) => a.m - b.m).filter(event => {
+      if (!event.who) return false;
+      if (event.type !== "act" || event.kind !== "tackle") return true;
+      if (seenTackleMin[event.m]) return false;
+      const pairKey = event.who + "|" + (event.with || "");
+      const prevMin = lastPair[pairKey];
+      if (prevMin !== undefined && event.m - prevMin <= 2) return false;
+      lastPair[pairKey] = event.m;
+      seenTackleMin[event.m] = true;
+      return true;
+    });
+    CG.commentary = dedupedCommentary.map(event => {
       if (event.type !== "act" || event.kind !== "tackle" || !event.with) return event;
       const withMine = typeof event.wm === "boolean" ? event.wm : !event.me;
       if (event.with === event.who || !!withMine === !!event.me) {

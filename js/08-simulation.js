@@ -95,6 +95,14 @@
             pushEvent({ m: minute, s: side, type: "sub", who: outgoing.n, for: incoming.n, impact: (incoming.r - outgoing.r) * 0.06 });
           }
         }
+        /* الحارس مبياخدش إنذار ولا طرد على أخطاء لعب (ركلة الجزاء من الحارس مش مطلوبة) */
+        const teamSlotsForCards = team.slots || formationSlots(team.formation);
+        const notKeeper = name => {
+          if (teamSlotsForCards[team.names.indexOf(name)] === "G") return false;
+          const pl = resolve(name);
+          const gs = pl ? playerGroups(pl) : [];
+          return !(gs.length && gs.every(group => group === "G"));
+        };
         const yellowedPlayers = new Set();
         const yellowCards = [];
         if (r() < 0.78) {
@@ -102,7 +110,7 @@
           for (let i = 0; i < count; i++) {
             const minute = pickFreeMinute(12, 88);
             if (minute === null) break;
-            const available = team.names.filter(name => !yellowedPlayers.has(name) && (subbedOut.get(name) ?? 91) > minute);
+            const available = team.names.filter(name => notKeeper(name) && !yellowedPlayers.has(name) && (subbedOut.get(name) ?? 91) > minute);
             if (!available.length) break;
             const who = available[Math.floor(r() * available.length)];
             yellowedPlayers.add(who);
@@ -124,7 +132,7 @@
         if (r() < 0.075) {
           const minute = pickFreeMinute(8, 85);
           if (minute !== null) {
-            const available = team.names.filter(name => !sentOff.has(name) && !yellowedPlayers.has(name) && (subbedOut.get(name) ?? 91) > minute);
+            const available = team.names.filter(name => notKeeper(name) && !sentOff.has(name) && !yellowedPlayers.has(name) && (subbedOut.get(name) ?? 91) > minute);
             if (available.length) {
               const who = available[Math.floor(r() * available.length)];
               pushEvent({ m: minute, s: side, type: "red", who });
