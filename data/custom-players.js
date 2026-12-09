@@ -11642,5 +11642,240 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Getafe CF",
     "league": "LaLiga"
+  },
+  {
+    "n": "Álvaro García",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "ST",
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 83,
+      "mid": 72,
+      "def": 36,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-alvaro-garcia-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Andrei Rațiu",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "RW"
+    ],
+    "nat": "Romania",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-andrei-ratiu-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Augusto Batalla",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-augusto-batalla-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Florian Lejeune",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-florian-lejeune-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Pathé Ciss",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-pathe-ciss-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Luiz Felipe",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luiz-felipe-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Iván Balliu",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "Albania",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ivan-balliu-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Sergio Camello",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sergio-camello-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Giorgi Tsitaishvili",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LB",
+      "LW"
+    ],
+    "nat": "Georgia",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giorgi-tsitaishvili-ray27.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
   }
 ];
