@@ -14588,5 +14588,446 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Ipswich Town",
     "league": "Premier League"
+  },
+  {
+    "n": "Ousmane Diomande",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-ousmane-diomande-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Neco Williams",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Wales",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-neco-williams-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ola Aina",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-ola-aina-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Xaver Schlager",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-xaver-schlager-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nicolás Domínguez",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "LM",
+      "LW"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-nicolas-dominguez-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ibrahim Sangaré",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ibrahim-sangare-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Callum Hudson-Odoi",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-callum-hudson-odoi-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Arnaud Kalimuendo",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM",
+      "RM",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-arnaud-kalimuendo-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dan Ndoye",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-dan-ndoye-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Igor Jesus",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-igor-jesus-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nicolò Savona",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicolo-savona-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Ryan Yates",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ryan-yates-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jair Cunha",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jair-cunha-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Luca Netz",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luca-netz-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "James McAtee",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-james-mcatee-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "John Victor",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 21,
+      "def": 37,
+      "gk": 71
+    },
+    "art": "./assets/custom-cards/custom-john-victor-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Steven Benda",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 18,
+      "def": 34,
+      "gk": 68
+    },
+    "art": "./assets/custom-cards/custom-steven-benda-nfo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
   }
 ];
