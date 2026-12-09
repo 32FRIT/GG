@@ -50,6 +50,21 @@
       tradeMineRefsWrite(refs);
     }
 
+    /* أي مدخل محفوظ (id كارت أو اسم من حفظة قديمة) → id كارت، بنفس ترتيب
+       findPlayer: رستر الحزم الأول، بعدين الكتالوج. الحفظات القديمة عند بعض
+       اللاعبين لسه أسماء، والسيرفر مايعرفش غير الـid. */
+    function tradeCardId(raw) {
+      if (typeof raw !== "string" || !raw) return "";
+      try {
+        if (typeof packRefOf === "function") {
+          const packRef = packRefOf(raw);
+          if (packRef) return packRef;
+        }
+      } catch (_) { }
+      try { if (typeof cardIdOfRef === "function") return cardIdOfRef(raw) || ""; } catch (_) { }
+      return "";
+    }
+
     function tradePackOnly(player) {
       try { return TRADE_PACK_ONLY.has(cardRef(player)); } catch (_) { return false; }
     }
@@ -57,7 +72,7 @@
     /* صورة النادي: التشكيلة + أضافي + اللي معروض في تريد. */
     function clubInventoryCounts() {
       const counts = Object.create(null);
-      const add = ref => { if (typeof ref === "string" && ref) counts[ref] = (counts[ref] || 0) + 1; };
+      const add = raw => { const ref = tradeCardId(raw); if (ref) counts[ref] = (counts[ref] || 0) + 1; };
       try {
         const club = guestProgress.club;
         if (club) { (club.starters || []).forEach(add); (club.bench || []).forEach(add); }
@@ -89,7 +104,7 @@
       return tradeRpc("gg_inventory_get", {}).then(rows => {
         if (!Array.isArray(rows)) return 0;
         const held = Object.create(null);
-        const add = ref => { if (typeof ref === "string" && ref) held[ref] = (held[ref] || 0) + 1; };
+        const add = raw => { const ref = tradeCardId(raw); if (ref) held[ref] = (held[ref] || 0) + 1; };
         try {
           const club = guestProgress.club;
           if (club) { (club.starters || []).forEach(add); (club.bench || []).forEach(add); }
@@ -417,7 +432,9 @@
         const club = guestProgress.club;
         const key = source.area === "starter" ? "starters" : "bench";
         if (!club || !club.confirmed) return toast("لا يمكن العرض قبل تأكيد التشكيلة");
-        if (!club[key] || club[key][source.index] !== ref) return toast("اللاعب لم يعد في هذا المكان");
+        const slotRef = club[key] ? club[key][source.index] : null;
+        if (!slotRef || tradeCardId(slotRef) !== ref) return toast("اللاعب لم يعد في هذا المكان");
+        delete club.assetCosts.players[slotRef];   /* تكلفة اللاعب مسجلة بمفتاحه القديم */
         club[key][source.index] = null;
         delete club.assetCosts.players[ref];
         selectedSquadSlot = null;
