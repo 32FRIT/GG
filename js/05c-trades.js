@@ -7,7 +7,7 @@
        نفس العرض مايتشتراش مرتين. الكوينز والملكية لسه على الموبايل (ده قبل نقل
        الاقتصاد للسيرفر). مفيش أي نسبة مئوية في الواجهة: لو السعر بعيد عن قيمة
        الكارت الخانة بتحمر والعرض بيترفض. */
-    const tradeState = { loading: false, error: "", open: [], mine: [], loadedAt: 0, busy: false, claimAt: 0,
+    const tradeState = { loading: false, error: "", open: [], mine: [], loadedAt: 0, busy: false, walletAt: 0,
       sub: "players", timer: null, polling: false, pollStarted: false };
 
     /* ================= ملكية الكروت على السيرفر ================= */
@@ -176,8 +176,11 @@
         if (before === "open" && row.status === "sold") {
           notified++;
           const price = Math.floor(Number(row.price)) || 0;
+          /* السيرفر كتب صافي البيع في العرض نفسه ودفعه للبائع وقت الشراء */
+          const net = Math.floor(Number(row.seller_net) || Math.floor(price * (100 - TRADE_FEE_PERCENT) / 100));
           ggBell(`اتباع ${row.player} · ${formatCoins(price)} 🪙 في تريد`);
-          toast(`اتباع ${row.player} في تريد · +${formatCoins(Math.floor(price * (100 - TRADE_FEE_PERCENT) / 100))} 🪙`);
+          toast(`اتباع ${row.player} في تريد · +${formatCoins(net)} 🪙`);
+          if (typeof ggWalletPull === "function") ggWalletPull();
         }
       });
       if (changed) tradeSeenWrite(seen);
@@ -201,6 +204,7 @@
       if (tradeState.pollStarted) return;
       tradeState.pollStarted = true;
       setTimeout(() => { try { tradePollMine(); } catch (_) { } }, 6000);
+      setTimeout(() => { try { tradeInvMerge(); } catch (_) { } }, 6500);
       setInterval(() => { try { if (!document.hidden) tradePollMine(); } catch (_) { } }, 90000);
     }
 
@@ -226,6 +230,11 @@
       if (/already_listed/.test(message)) return "الكارت معروض بالفعل في تريد";
       if (/no_session|no-session/.test(message)) return "سجّل الدخول الأول عشان تستخدم تريد";
       if (/bad_price|bad_player/.test(message)) return "بيانات العرض غير صالحة";
+      if (/not_tradeable/.test(message)) return "الكارت ده مش بيتعرض في تريد";
+      if (/not_owned/.test(message)) return "الكارت مش مسجل باسمك على السيرفر";
+      if (/seller_missing_card/.test(message)) return "الكارت مش مع صاحب العرض دلوقتي";
+      if (/insufficient/.test(message)) return "رصيد الكوينز غير كافٍ";
+      if (/own_listing/.test(message)) return "العرض ده بتاعك";
       return "مش قادر أوصل للتريد دلوقتي، جرّب تاني";
     }
 
@@ -281,29 +290,18 @@
         tradeState.loading = false;
         tradeState.loadedAt = Date.now();
         if (marketContext.section === "trade") screenMarket();
-        return tradeClaimPayouts();
+        /* الرصيد بقى بيتصرف على السيرفر وقت البيع، فمش بنستلم حاجة هنا: بنسأل
+           السيرفر عن رصيدنا كل دقيقة بس عشان الرقم اللي على الشاشة يفضل صح. */
+        if (Date.now() - (tradeState.walletAt || 0) > 60000) {
+          tradeState.walletAt = Date.now();
+          if (typeof ggWalletPull === "function") ggWalletPull();
+        }
+        return 0;
       });
     }
 
-    /* فلوس البائع: السيرفر بيرجّع إجمالي اللي اتباع ولسه ماتستلمش ويقفله،
-       واللعبة بتضيفه للرصيد مرة واحدة. */
-    function tradeClaimPayouts() {
-      if (!tradeSession()) return Promise.resolve(0);
-      if (tradeState.claimAt && Date.now() - tradeState.claimAt < 60000) return Promise.resolve(0);
-      tradeState.claimAt = Date.now();
-      return tradeRpc("gg_trade_claim").then(total => {
-        const amount = Math.floor(Number(total) || 0);
-        if (!(amount > 0)) return 0;
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - amount) return 0;
-        ggCoinTag("market_sale", "trade_claim");
-        guestProgress.coins += amount;
-        if (!saveGuestProgress()) { guestProgress.coins -= amount; return 0; }
-        toast(`وصل لك ${formatCoins(amount)} 🪙 من بيع في تريد`);
-        ggBell(`تريد: ${formatCoins(amount)} 🪙 دخلت رصيدك`);
-        if (marketContext.section === "trade") screenMarket();
-        return amount;
-      }).catch(() => 0);
-    }
+    /* مفيش «مطالبة بالأرباح» خلاص: gg_trade_buy بيحوّل فلوس البائع في نفس اللحظة
+       اللي الكارت بيتحوّل فيها، فمفيش حاجة تتستلم بعدين. */
 
     /* كارت تريد بشكل كارت النادي نفسه: وش الكارت، وتحته السعر والزرار. */
     function tradeCardHTML(row, mine) {
@@ -429,8 +427,10 @@
         return toast("مش قادر أسجّل العرض");
       }
       tradeState.busy = true;
-      tradeRpc("gg_trade_list", { p_player: player.n, p_price: price }).then(() => {
+      tradeRpc("gg_trade_list", { p_card: ref, p_price: price }).then(() => {
         tradeState.busy = false;
+        tradeMineRefAdd(ref);      /* الكارت لسه ملكنا على السيرفر، بس محجوز للعرض */
+        tradeInvSync(true);
         toast(`الكارت معروض في تريد · ${formatCoins(price)} 🪙`);
         ggBell(`تريد: عرضت ${player.n} · ${formatCoins(price)} 🪙`);
         marketContext.section = "trade";
@@ -466,20 +466,23 @@
       });
     }
 
+    /* الشراء بيبدأ من السيرفر: هو اللي بيخصم الكوينز، ويدفع للبائع، وينقل الكارت،
+       وكل ده في خطوة واحدة. الموبايل مابيخصمش ولا بيضيف حاجة قبل ما السيرفر يقول
+       إن العمليه نجحت، عشان مايبقاش فيه رصيد أو كارت على الجهاز مش على السيرفر. */
     function applyTradeBuy(listing, player, price) {
       if (tradeState.busy) return;
-      const previous = snapshotClubProgress();
-      const storeBefore = loadClubStore();
-      ggCoinTag("market_purchase", "trade_buy");
-      guestProgress.coins -= price;
-      if (!addToClubStore(player) || !commitClubProgress(previous)) {
-        saveClubStore(storeBefore);
-        restoreClubProgress(previous);
-        return toast("مش قادر أحفظ الكارت");
-      }
       tradeState.busy = true;
-      tradeRpc("gg_trade_buy", { p_id: listing.id }).then(() => {
+      tradeRpc("gg_trade_buy", { p_id: listing.id }).then(result => {
         tradeState.busy = false;
+        /* الرصيد اللي رجع هو رقم السيرفر بعد الخصم — بنعتمده زي ما هو */
+        const coins = Number(result && result.coins);
+        if (Number.isFinite(coins) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(coins);
+        const previous = snapshotClubProgress();
+        if (!addToClubStore(player) || !commitClubProgress(previous)) {
+          /* العمليه تمت على السيرفر: الكارت عندنا هناك، واللعبة هتجيبه في المزامنة الجاية */
+          toast("الكارت اتشترى. افتح اللعبة تاني لو مش ظاهر");
+        }
+        tradeInvSync(true);
         toast(`اشتريت ${player.n} من تريد · ${formatCoins(price)} 🪙`);
         ggBell(`تريد: اشتريت ${player.n} · ${formatCoins(price)} 🪙`);
         tradeState.loadedAt = 0;
@@ -487,8 +490,6 @@
         tradeRefresh(true);
       }).catch(error => {
         tradeState.busy = false;
-        saveClubStore(storeBefore);
-        restoreClubProgress(previous);
         toast(tradeErrorText(error));
         tradeState.loadedAt = 0;
         tradeRefresh(true);
@@ -504,7 +505,8 @@
         const cancelled = String(result || "").replace(/"/g, "") === "cancelled";
         if (!cancelled) {
           toast("العرض مش متاح للإلغاء");
-        } else if (player && addToClubStore(player)) {
+        } else if (player && (tradeMineRefDrop(cardRef(player)), addToClubStore(player))) {
+          tradeInvSync(true);
           toast(`رجّعت ${player.n} لأضافي اللاعبين`);
         } else {
           toast("تم إلغاء العرض");
@@ -517,3 +519,15 @@
         toast(tradeErrorText(error));
       });
     }
+
+    /* أول ما اللعبة تفتح والسيرفر جاهز: بنجيب اللي السيرفر بيقوله إننا بنملكه،
+       وبنرفع صورة النادي. لو اللاعب سجّل دخول بعد شوية، بنستنى شوية كمان. */
+    (function tradeInvBoot() {
+      let tries = 0;
+      const tick = () => {
+        tries++;
+        if (!tradeSession()) { if (tries < 40) setTimeout(tick, 3000); return; }
+        tradeInvMerge().then(() => tradeInvSync(true)).catch(() => { });
+      };
+      setTimeout(tick, 8000);
+    })();
