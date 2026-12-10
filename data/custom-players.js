@@ -33965,5 +33965,215 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "VfB Stuttgart",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Vladimír Coufal",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-vladimir-coufal-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Fisnik Asllani",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-fisnik-asllani-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Ozan Kabak",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ozan-kabak-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Adam Hložek",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adam-hlozek-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Adam Daghim",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "ST",
+      "RW",
+      "CAM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adam-daghim-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Nathan De Cat",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nathan-de-cat-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Bambasé Conté",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bambase-conte-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Luis Engelns",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luis-engelns-hof.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "TSG Hoffenheim",
+    "league": "Bundesliga"
   }
 ];
