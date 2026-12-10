@@ -34790,5 +34790,421 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Hamburger SV",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Youri Baas",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-youri-baas-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Marcos Leonardo",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-marcos-leonardo-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Caio Henrique",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-caio-henrique-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Kasper Dolberg",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kasper-dolberg-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Oscar Gloukh",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "CM",
+      "LM"
+    ],
+    "nat": "Israel",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-oscar-gloukh-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Davy Klaassen",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-davy-klaassen-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Steven Berghuis",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM",
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-steven-berghuis-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Daley Blind",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daley-blind-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Tolu Arokodare",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tolu-arokodare-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Owen Wijndal",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-owen-wijndal-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Jorthy Mokio",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "LB"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jorthy-mokio-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Maarten Paes",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 21,
+      "def": 37,
+      "gk": 71
+    },
+    "art": "./assets/custom-cards/custom-maarten-paes-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Rayane Bounida",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 60,
+      "def": 24,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rayane-bounida-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Aaron Bouwman",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aaron-bouwman-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Abdellah Ouazane",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "CM",
+      "LM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdellah-ouazane-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Jofre Torrents",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 26,
+      "mid": 43,
+      "def": 64,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jofre-torrents-aja.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ajax",
+    "league": "Eredivisie"
   }
 ];
