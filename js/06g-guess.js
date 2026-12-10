@@ -829,6 +829,22 @@ body.ggq-modal-open{overflow:hidden}
     return html || `<div class="ggq-empty">كل أسئلة المكتبة اتسألت في الماتش ده</div>`;
   }
 
+  /* القايمة بتترسم من الأول مع كل دور (innerHTML جديد)، فمكان السكرول بيرجع لأولها.
+     بنثبّتها على آخر صف (أحدث سؤال) بعد كل رسم: إعادة الحساب على أكتر من فريم
+     وبعد تحميل صور الكروت، لأن ارتفاع البورد بيتغيّر بعد الرسم وبيغيّر ارتفاع القايمة. */
+  function pinQListBottom() {
+    const list = document.getElementById("ggq-qlist");
+    if (!list) return;
+    const apply = () => { list.scrollTop = list.scrollHeight; };
+    apply();
+    let frames = 0;
+    const tick = () => { apply(); if (++frames < 14) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    document.querySelectorAll("img").forEach(img => {
+      if (!img.complete) { img.addEventListener("load", apply, { once: true }); img.addEventListener("error", apply, { once: true }); }
+    });
+    setTimeout(apply, 260);
+  }
   function screenPlay() {
     if (G.over) return;
     G.answerFlash = null;
@@ -891,6 +907,8 @@ body.ggq-modal-open{overflow:hidden}
     if ($("ggq-yes")) $("ggq-yes").onclick = () => answerPending(true);
     if ($("ggq-no")) $("ggq-no").onclick = () => answerPending(false);
     if (myTurn) startTimer();
+    /* الأسئلة (ووقت الرد) بتفضل على أحدث صف. تاب المكتبة بيفضل من أوله عشان تختار منه. */
+    if (answering || tab === "asked") pinQListBottom();
   }
 
   /* السطر اللي تحت الكومبوزر: بيقول للسؤال المكتوب هل هيتحقق ولا لأ */
