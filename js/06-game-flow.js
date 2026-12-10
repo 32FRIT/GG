@@ -13,6 +13,9 @@
       advanceTimer = null;
       clearTimeout(phaseTimeout);
       phaseTimeout = null;
+      /* جولة جديدة: اختيار الجولة اللي فاتت خلص دوره ومفيش انتظار قديم شغال */
+      pickOutClear();
+      oppWaitReset();
       if (S.i >= 11) return startCoachDraft();
       /* reset عند كل جولة — عشان restart متورث بيانات قديمة */
       S.multiSeen = new Set();
@@ -333,9 +336,9 @@
       stopTimer();
       S.team.push(x);
       personMark(S.used, x);
-      if (conn && conn.open) {
-        try { conn.send({ t: "pick", i: S.i, n: x.n, s: [...S.shown][0] || null, p: S.pool.map(y => y.n) }) } catch (e) { }
-      }
+      /* مفيش إرسال مباشر ولا ابتلاع للأخطاء: sendPickReliable بتحتفظ بالاختيار
+         لحد ما يوصل إقرار من الطرف التاني، وبتعيد لو القناة مقفولة */
+      if (conn) sendPickReliable({ t: "pick", i: S.i, n: x.n, s: [...S.shown][0] || null, p: S.pool.map(y => y.n) });
       revealAll(k);
     }
 
@@ -362,6 +365,7 @@
 
     function oppPhase() {
       S.phase = "opp";
+      oppWaitReset();
       app.innerHTML = headerHTML() +
         `<div class="sec-title">اختيارك</div>
      <div class="fcwrap" style="max-width:180px;margin:0 auto">${cardHTML(S.team[S.i], "win")}</div>
@@ -378,6 +382,7 @@
           if (conn) {
             const box = $("op");
             if (box) box.innerHTML = `<p class="note">مستني اختيار الخصم...</p>`;
+            askForOppPick();
             return;
           }
           const pool = OPPP[S.i] || S.pool.map(y => y.n);
@@ -389,6 +394,57 @@
         phaseTimeout = null;
         settle();
       }, 900);
+    }
+
+    /* ---------- انتظار اختيار الخصم: مطابقة، وبعدين حل الجولة ---------- */
+    let oppWaitTimer = null;
+    let oppWaitTries = 0;
+
+    function oppWaitReset() {
+      if (oppWaitTimer) { clearTimeout(oppWaitTimer); oppWaitTimer = null; }
+      oppWaitTries = 0;
+    }
+
+    /* كل 2.5 ثانية: بنطلب مطابقة (تلات مرات). لو لسه مفيش اختيار بعد حوالي
+       ١٠ ثواني الجولة بتتحل محليًا بدل ما تتعلّق للأبد. */
+    function askForOppPick() {
+      if (!S || S.phase !== "opp") return;
+      if (oppWaitTimer) return;
+      if (oppWaitTries >= 4) { resolveOppPickLocally(); return; }
+      if (oppWaitTries < 3) sendResync();
+      oppWaitTries++;
+      oppWaitTimer = setTimeout(() => {
+        oppWaitTimer = null;
+        if (!S || S.phase !== "opp") return;
+        if (OPPK[S.i]) { paintOpp(); return; }
+        askForOppPick();
+      }, 2500);
+    }
+
+    /* أسوأ الحالات: بنختار للخصم من مجموعته اللي بعتها في الجولة اللي فاتت
+       (أو من مجموعتنا، أو أي لاعب يليق بالمركز) ونكمّل. حل محلي أرحم من
+       تعليق الاتنين على شاشة "مستني اختيار الخصم" للأبد. */
+    function resolveOppPickLocally() {
+      if (!S || S.phase !== "opp") return;
+      const mine = (S.pool || []).map(y => y.n);
+      const prev = OPPP[S.i] && OPPP[S.i].length ? OPPP[S.i] : (OPPP[S.i - 1] || []);
+      const pool = (prev.length ? prev : mine).filter(Boolean);
+      let role = null;
+      try { role = formationRoleSlots(opponentFormation)[S.i]; } catch (e) { role = null; }
+      const fits = role ? pool.filter(n => {
+        const p = PLAYER_BY_NAME.get(n);
+        return !!p && (playsRole(p, role) || playsGroup(p, POSITION_GROUP[role]));
+      }) : [];
+      let from = fits.length ? fits : pool;
+      let pick = from.length ? from[Math.floor(Math.random() * from.length)] : null;
+      if (!pick && role && typeof P !== "undefined") {
+        const any = P.filter(p => playsRole(p, role) || playsGroup(p, POSITION_GROUP[role]));
+        if (any.length) pick = any[Math.floor(Math.random() * any.length)].n;
+      }
+      if (pick) { OPPK[S.i] = pick; OPPS[S.i] = null; }
+      /* بنقولها للاعب بصراحة: اختيار الخصم في الجولة دي مش اختياره */
+      try { toast("الاتصال اتقطع، واختيار الخصم في الجولة دي اتعمل عشوائي") } catch (e) { }
+      paintOpp();
     }
 
     function paintOpp() {

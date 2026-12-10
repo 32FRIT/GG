@@ -9,6 +9,8 @@
       netGraceCleanup();
       stopNetMonitor();
       stopTeamResultRetry();
+      pickOutClear();
+      oppWaitReset();
       localTeamResult = null;
       try { conn && conn.close() } catch (e) { }
       try { peer && peer.destroy() } catch (e) { }
@@ -271,10 +273,9 @@
       return true;
     }
     function validOpponentPick(d) {
-      /* الاختيار لازم يكون للجولة الحالية بالظبط — الاختيارات المتأخرة أو المستقبلة مرفوضة. */
+      /* فحص شكل الرسالة بس. مفيش اشتراط إن d.i يساوي جولتنا الحالية: الرسالة
+         اللي بتوصل بدري أو بعد ما الجولة اتحلت بتتخزن أو بتتجاهل، مش بترجع. */
       if (!d || !Number.isInteger(d.i) || d.i < 0 || d.i >= 11) return false;
-      if (S && typeof S.i === "number" && d.i !== S.i) return false;
-      if (!S && OPPK.slice(0, 11).some(Boolean)) return false;
       if (typeof d.n !== "string" || !Array.isArray(d.p)) return false;
       if (d.p.length !== 4 || new Set(d.p).size !== 4) return false;
       const roundRole = formationRoleSlots(opponentFormation)[d.i];
@@ -288,6 +289,64 @@
         typeof d.s === "string" && d.s !== d.n && d.p.includes(d.s))) return false;
       return !OPPK.slice(0, 11).some((name, index) => index !== d.i && name === d.n);
     }
+    /* ---------- تسليم اختيار الدريفت: طابور + إقرار + إعادة إرسال ----------
+       الاختيار مابيتسلمش مرة واحدة وبس: بنحتفظ بيه لحد ما الطرف التاني يبعت
+       pick-ack. أول إرسال فوري، وبعد كده إعادة كل PICK_RETRY_MS من غير حد
+       أقصى لحد ما الإقرار يوصل، ولو القناة مقفولة بنحتفظ بيه وبيتبعت أول ما
+       تفتح. المنطق كله هنا في مكان واحد. */
+    const PICK_RETRY_MS = 1200;
+    let pickOut = null;                 /* { msg, timer } */
+
+    function pickOutClear() {
+      if (pickOut && pickOut.timer) clearTimeout(pickOut.timer);
+      pickOut = null;
+    }
+
+    function pickOutArm() {
+      if (!pickOut || pickOut.timer) return;
+      pickOut.timer = setTimeout(() => { pickOut.timer = null; pickOutSend(); }, PICK_RETRY_MS);
+    }
+
+    /* بيبعت فورًا، وبيفضل يبعت كل PICK_RETRY_MS لحد ما ييجي pick-ack.
+       مفيش حد أقصى للمحاولات: طالما الاختيار لسه مش متأكد، بيتعاد. */
+    function pickOutSend() {
+      if (!pickOut) return;
+      const msg = pickOut.msg;
+      if (conn && conn.open) {
+        try { conn.send(msg) }
+        catch (e) { /* القناة اتقفلت في اللحظة دي: بنحتفظ بالاختيار وبنعيد بعد شوية */ }
+      }
+      if (pickOut && pickOut.msg === msg) pickOutArm();
+    }
+
+    /* بيتنادى من keepPick بدل الإرسال المباشر */
+    function sendPickReliable(msg) {
+      pickOutClear();
+      pickOut = { msg, timer: null };
+      pickOutSend();
+    }
+
+    function pickAck(i) {
+      if (pickOut && pickOut.msg && pickOut.msg.i === i) pickOutClear();
+    }
+
+    /* مطابقة الجولة: كل طرف بيبعت رقم جولته والاختيارات اللي عنده، والتاني
+       بيلزق اللي ناقص عنده. تكرارها مش بيضر لأننا بنملأ الفاضي بس. */
+    function sendResync() {
+      if (!conn || !conn.open || !S) return;
+      try { conn.send({ t: "resync", i: S.i, opp: OPPK.slice() }) }
+      catch (e) { /* لو الإرسال فشل، محاولة المطابقة الجاية هتغطي */ }
+    }
+
+    function mergeOppPicks(arr) {
+      if (!Array.isArray(arr)) return false;
+      let changed = false;
+      for (let i = 0; i < 11; i++) {
+        if (arr[i] && !OPPK[i]) { OPPK[i] = arr[i]; changed = true; }
+      }
+      return changed;
+    }
+
     function link(isHost, gameType = "draft") {
       if (!conn) return;
       const connection = conn;
@@ -410,10 +469,31 @@
           toast("الخصم عدّل التشكيلة ولم يعد مستعدًا");
           return;
         }
-        if (d.t === "pick") {
-          if (!validOpponentPick(d) || OPPK[d.i] && OPPK[d.i] !== d.n) return;
-          OPPK[d.i] = d.n; OPPS[d.i] = d.s || null; OPPP[d.i] = d.p.slice();
+        if (d.t === "pick-ack") {
+          pickAck(d.i);
+          return;
+        }
+        if (d.t === "resync") {
+          mergeOppPicks(d.opp);
+          try { connection.send({ t: "resync-state", i: S ? S.i : -1, opp: OPPK.slice() }) }
+          catch (e) { /* الطرف التاني هيعيد الطلب */ }
           if (S && S.phase === "opp") paintOpp();
+          return;
+        }
+        if (d.t === "resync-state") {
+          mergeOppPicks(d.opp);
+          if (S && S.phase === "opp") paintOpp();
+          return;
+        }
+        if (d.t === "pick") {
+          /* شكل الرسالة بس هو اللي بيتفلتر هنا؛ جولة متأخرة أو مكررة مش خطأ:
+             بنخزنها في مكانها وبنرد إقرار، والتكرار بيتم تجاهله بهدوء. */
+          if (!validOpponentPick(d)) return;
+          if (!OPPK[d.i]) { OPPK[d.i] = d.n; OPPS[d.i] = d.s || null; OPPP[d.i] = d.p.slice(); }
+          try { connection.send({ t: "pick-ack", i: d.i }) }
+          catch (e) { /* الإقرار مش حرج: المرسل هيعيد الإرسال ونرد تاني */ }
+          if (S && S.phase === "opp") paintOpp();
+          return;
         }
         if (d.t === "team") {
           const coach = COACHES.find(item => item.n === d.coach);
@@ -494,6 +574,10 @@
         if (conn !== connection) return;
         startNetMonitor(connection);
         go();
+        /* اتصال جديد (أو رجع تاني): بنبعت الاختيار المعلّق ونطابق الجولة، فلو
+           الطرفين مش على نفس الرقم بيتصلحوا على طول بدل ما يستنوا بعض */
+        pickOutSend();
+        sendResync();
       };
       if (connection.open) onOpen(); else connection.on("open", onOpen);
     }
