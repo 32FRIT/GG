@@ -570,7 +570,11 @@
       S.roles = formationRoleSlots(S.formation);
       S.i = 11;
       S.matchSeed = Math.floor(Math.random() * 0x100000000);
-      OPP = aiTeam(opponentFormation || S.formation);
+      /* أونلاين: OPP بيفضل فاضي لحد ما بيانات الخصم توصل في رسالة team — نفس
+         اللي بيحصل في مسار إعادة المباراة (07-game-end). لو حطينا فريق كمبيوتر
+         هنا، شاشة الماتش بتترسم بيه على طول ورسالة team اللي بعدها مش بتحدّثها،
+         فبتظهر «الكمبيوتر» بدل «الخصم» في درافت الاختيار. */
+      if (!(conn && conn.open)) OPP = aiTeam(opponentFormation || S.formation);
       endGame();
     }
 
