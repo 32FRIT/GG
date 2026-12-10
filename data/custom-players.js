@@ -27302,7 +27302,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Palermo",
-    "league": "Serie A"
+    "league": "Serie B"
   },
   {
     "n": "Fabio Miretti",
@@ -27607,7 +27607,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "AC Milan",
-    "league": "Premier League"
+    "league": "Serie A"
   },
   {
     "n": "Dilane Bakwa",
@@ -27867,7 +27867,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Girona",
-    "league": "LaLiga"
+    "league": "LaLiga 2"
   },
   {
     "n": "Lucas Perri",
@@ -27891,7 +27891,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Torino",
-    "league": "Premier League"
+    "league": "Serie A"
   },
   {
     "n": "Wilfried Gnonto",
@@ -28071,7 +28071,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Racing Santander",
-    "league": "Serie A"
+    "league": "LaLiga"
   },
   {
     "n": "Ximo Navarro",
@@ -39751,7 +39751,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Al Wasl",
-    "league": "Super League Greece"
+    "league": "UAE Pro League"
   },
   {
     "n": "Rodrigo Zalazar",
@@ -43605,7 +43605,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Aris",
-    "league": "Liga Portugal"
+    "league": "Super League Greece"
   },
   {
     "n": "Pepê",
