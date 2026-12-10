@@ -577,6 +577,25 @@
       });
     }
 
+    /* ===== مصغّرات الكروت (tools/build-thumbs.mjs) =====
+       السوق بيرسم كارت صغير (~١١٠px)، فبيستخدم مصغرة ٢٠٠px بدل الصورة الكاملة ٥٦٠×٦٨٣.
+       لو المصغرة مش موجودة في assets/thumbs-manifest.json بنرجع للأصل زي ما هو. */
+    let THUMB_MAP = null;
+    function thumbArt(path) {
+      if (!path || !THUMB_MAP) return path;
+      const key = String(path).replace(/^\.\//, "");
+      const thumb = THUMB_MAP[key];
+      return thumb ? "./" + thumb : path;
+    }
+    (function loadThumbManifest() {
+      if (typeof fetch !== "function") return;
+      fetch("./assets/thumbs-manifest.json", { cache: "force-cache" })
+        .then(response => response.ok ? response.json() : null)
+        .then(json => {
+          if (json && json.files && typeof json.files === "object") THUMB_MAP = json.files;
+        })
+        .catch(() => { });
+    })();
     function tier(x) {
       if (x.era === "L") return "t-icon";
       if (x.r >= 90) return "t-elite";
@@ -590,6 +609,8 @@
          المركز بيتغيّر للمركز اللي بيلعب فيه، والرقم بيبقى تقييمه في الخانة - من غير شارة زيادة. */
       const slotRating = slotCardRating(x, role);
       let cardArt = x.art, swapAttr = "";
+      /* كروت السوق بتاخد المصغرة؛ التشكيلة وفتح الكارت بيفضلوا على الصورة الأصلية. */
+      const marketThumb = !!(cls && /market-player-card/.test(cls));
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);
@@ -598,8 +619,11 @@
         if (swappedCardCache.has(key)) cardArt = swappedCardCache.get(key);
         else { swapAttr = ` data-swap-key="${key}"`; requestSwappedCard(x, role) }
       }
+      /* لو المصغرة نفسها مش موجودة على السيرفر (404) بنرجع للأصل على طول. */
+      const thumbSrc = marketThumb ? thumbArt(cardArt) : cardArt;
+      const thumbFallback = thumbSrc !== cardArt ? ` onerror="this.onerror=null;this.src='${cardArt}'"` : "";
       const cardContent = cardArt
-        ? `<img class="fc-card-art" ${swapAttr} src="${cardArt}" alt="كارت ${esc(x.n)}" loading="eager" decoding="async"><span class="sr">${esc(x.n)}</span>`
+        ? `<img class="fc-card-art" ${swapAttr} src="${thumbSrc}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
         : `
     <div class="fc-top"><b>${slotRating === null ? x.r : slotRating}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
     <div class="fc-era">${x.era === "L" ? "ICON" : esc(x.era)}</div>

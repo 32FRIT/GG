@@ -1,6 +1,12 @@
 /* ================= SCREENS · 05c-market.js ================= */
     /* تسجيل إشعار في جرز الشاشة الرئيسية: بيشتغل بعد ما وحدة الإشعارات (آخر الملف) تتحمل */
     const ggBell = text => { if (typeof window.ggNotify === "function") window.ggNotify(text); };
+    /* فهرس اللاعبين: بيستخدم بدل P.indexOf جوه رندر السوق (كان O(n²) على ١٧٩٦ كارت) */
+    const PLAYER_INDEX = new Map(P.map((player, index) => [player, index]));
+    /* نص البحث لكل عنصر في السوق: الاسم والنادي والدوري والجنسية */
+    const marketSearchText = item => item
+      ? [item.n, item.id, item.club, item.league, item.nat].filter(value => typeof value === "string" && value).join(" ")
+      : "";
 
 
 
@@ -210,8 +216,7 @@
           </div>
           ${!isPacksMarket && !isCoachMarket && !isFormationMarket ? `<div class="market-position-choices" aria-label="اختيار المراكز">${roleFilters.map(([role,label,title]) => `<button type="button" class="market-position-choice ${marketContext.roles.includes(role) ? "active" : ""}" data-market-role="${role}" title="${title}" aria-pressed="${marketContext.roles.includes(role)}">${label}</button>`).join("")}</div>` : ""}
           ${filterCount ? `<button type="button" class="market-filter-clear" id="clear-market-filters">مسح التحديدات</button>` : ""}
-        </div></div>`;      const marketItems = isTrade ? tradePanelHTML() : isBagsMarket ? SlotPacks.renderBags() : isPacksMarket ? SlotPacks.render() : isCoachMarket
-        ? items.map(coach => {
+        </div></div>`;      const coachItemHTML = coach => {
           const price = coachPrice(coach);
           const owned = guestProgress.club && guestProgress.club.coaches.includes(coach.n);
           const hasPrice = Number.isSafeInteger(price) && price > 0;
@@ -229,14 +234,12 @@
           const priceText = hasPrice
             ? `السعر ${formatCoins(price)}${replacing ? ` · ${difference < 0 ? `استرداد ${formatCoins(-difference)}` : `فرق ${formatCoins(difference)}`}` : ""}`
             : `بدون سعر حاليًا · المقترح ${formatCoins(coach.suggestedPrice)}`;
-          return `<div class="market-item player-market-card coach-market-card" data-market-search-item>
+          return `<div class="market-item player-market-card coach-market-card" data-market-search-item data-vlist-item>
             ${coachCardHTML(coach, "market-coach-card")}
             <small class="market-item-price">${priceText}</small>
             <button class="btn g sm market-price ${owned ? "owned" : ""}" data-buy-coach="${COACHES.indexOf(coach)}" ${guestProgress.club && (owned || !hasPrice || !canAfford) ? "disabled" : ""}>${label}</button>
-          </div>`;
-        }).join("")
-        : isFormationMarket
-          ? items.map(formation => {
+          </div>`;};
+      const formationItemHTML = formation => {
             const owned = guestProgress.club && guestProgress.club.ownedFormations.includes(formation.id);
             const active = guestProgress.club && guestProgress.club.formation === formation.id;
             const canAfford = !guestProgress.club || !guestProgress.club.confirmed ||
@@ -244,13 +247,12 @@
             const label = active ? "الخطة الحالية" : owned ? "مملوكة" :
               !guestProgress.club ? "اختار تشكيلتك" : !canAfford ? "رصيد غير كافٍ" :
                 `${guestProgress.club.confirmed ? "شراء" : "إضافة"} · ${formatCoins(FORMATION_PRICE)} 🪙`;
-            return `<div class="market-item" data-market-search-item>
+            return `<div class="market-item" data-market-search-item data-vlist-item>
               <div class="market-item-info">${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b><small>السعر ${formatCoins(FORMATION_PRICE)} 🪙</small></div>
               <button class="btn g sm market-price ${owned ? "owned" : ""}" data-buy-formation="${FORMATIONS.indexOf(formation)}"
                 ${guestProgress.club && (active || owned || !canAfford) ? "disabled" : ""}>${label}</button>
-            </div>`;
-          }).join("")
-          : items.map(player => {
+            </div>`;};
+      const playerItemHTML = player => {
             const replacingPlayer = target && target.kind === "player" && target.replaceName;
             const sameCardTarget = !!replacingPlayer && target.replaceName === cardRef(player);
             const activeCopy = !!guestProgress.club &&
@@ -274,16 +276,18 @@
                   !canAfford ? "رصيد غير كافٍ" :
                     forceToStore ? "شراء نسخة" : !slot ? "للأضافي" :
                       `${replacing ? "تبديل" : guestProgress.club.confirmed ? "شراء" : "اختيار"}`;
-            const actionAttribute = `data-buy-player="${P.indexOf(player)}"`;
+            const actionAttribute = `data-buy-player="${PLAYER_INDEX.get(player)}"`;
             const disabled = guestProgress.club && (!hasPrice || !canAfford) ? "disabled" : "";
-            return `<div class="market-item player-market-card" data-market-search-item data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}">
+            return `<div class="market-item player-market-card" data-market-search-item data-vlist-item data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}">
             ${cardHTML(player, "market-player-card")}
             <small class="market-item-price">${hasPrice
                 ? `السعر ${formatCoins(player.price)} 🪙${replacing ? ` · ${difference < 0 ? `استرداد ${formatCoins(-difference)}` : `الفرق ${formatCoins(difference)}`}` : ""}`
                 : `السعر غير متاح · المقترح ${formatCoins(player.suggestedPrice)} 🪙`}</small>
             <button class="btn g sm market-price" ${actionAttribute} ${disabled}>${label}</button>
-          </div>`;
-          }).join("");
+          </div>`;};
+      const listItemHTML = item => isCoachMarket ? coachItemHTML(item) : isFormationMarket ? formationItemHTML(item) : playerItemHTML(item);
+      const isListMarket = !isTrade && !isBagsMarket && !isPacksMarket;
+      const marketItems = isTrade ? tradePanelHTML() : isBagsMarket ? SlotPacks.renderBags() : isPacksMarket ? SlotPacks.render() : "";
       app.innerHTML = `
   <div class="market-sticky">
   <div class="hdr market-hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isTrade ? "تريد" : isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
@@ -300,9 +304,8 @@
     <button class="btn w" id="market-create-club" type="button">ابدأ باختيار تشكيلتك</button>
   </div>` : ""}
   <div class="market-list ${!isTrade && !isPacksMarket && !isFormationMarket ? "player-grid" : ""}" id="market-list">
-    ${marketItems
-          ? marketItems
-          : `<div class="rows" data-market-empty><div class="row"><span class="n">مفيش عناصر متاحة في القسم ده.</span></div></div>`}
+    ${marketItems}
+    ${isListMarket && !items.length ? `<div class="rows" data-market-empty><div class="row"><span class="n">مفيش عناصر متاحة في القسم ده.</span></div></div>` : ""}
     <div class="rows market-search-empty" id="market-search-empty" hidden><div class="row"><span class="n">مفيش نتائج مطابقة للبحث.</span></div></div>
   </div>`;
       $("bk").onclick = returnTo === "coaches" ? screenClubCoaches :
@@ -312,17 +315,18 @@
       const marketWallet = $("market-wallet");
       if (marketWallet) marketWallet.onclick = () => { if (typeof window.screenTopup === "function") window.screenTopup(); };
       const marketSearch = $("market-search");
+      let marketVirtual = null;
+      /* البحث بيفلتر الداتا وبيعيد رسم أول صفحة بس — مش بيلف على ١٧٩٦ عنصر DOM كل حرف */
       const applyMarketSearch = () => {
         const query = marketSearch ? marketSearch.value.trim().toLocaleLowerCase() : "";
         if (marketSearch) marketContext.query = marketSearch.value;
-        let hasMatch = false;
-        app.querySelectorAll("[data-market-search-item]").forEach(item => {
-          const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
-          item.hidden = !matches; if (matches) hasMatch = true;
-        });
-        const emptyMarket = app.querySelector("[data-market-empty]");
-        if (emptyMarket) emptyMarket.hidden = !!query;
-        const emptySearch = $("market-search-empty"); if (emptySearch) emptySearch.hidden = !query || hasMatch;
+        if (!marketVirtual) return;
+        const matches = !query
+          ? items
+          : items.filter(item => marketSearchText(item).toLocaleLowerCase().includes(query));
+        marketVirtual.setItems(matches);
+        const emptySearch = $("market-search-empty");
+        if (emptySearch) emptySearch.hidden = !query || matches.length > 0;
       };
       if (marketSearch) marketSearch.oninput = applyMarketSearch;
       applyMarketSearch();
@@ -352,21 +356,38 @@
         screenMarket();
       });
       const clearFilters = $("clear-market-filters"); if (clearFilters) clearFilters.onclick = () => { Object.assign(marketContext,{roles:[],ratingSort:"",priceSort:""}); screenMarket(); };
-      app.querySelectorAll("[data-buy-player]").forEach(button => {
-        button.onclick = () => guestProgress.club
-          ? buyMarketPlayer(P[Number(button.dataset.buyPlayer)])
-          : screenClubFormations();
-      });
-      app.querySelectorAll("[data-buy-coach]").forEach(button => {
-        button.onclick = () => guestProgress.club
-          ? buyMarketCoach(COACHES[Number(button.dataset.buyCoach)])
-          : screenClubFormations();
-      });
-      app.querySelectorAll("[data-buy-formation]").forEach(button => {
-        button.onclick = () => guestProgress.club
-          ? buyMarketFormation(FORMATIONS[Number(button.dataset.buyFormation)])
-          : screenClubFormations();
-      });
+      /* زراير الشراء بتتسمع مرة واحدة على القايمة (event delegation) عشان الكروت اللي بتتضاف
+         وقت السكرول تشتغل من غير ما نربط كل زرار لوحده. */
+      const marketListEl = $("market-list");
+      if (marketListEl) marketListEl.onclick = event => {
+        const button = event.target && event.target.closest
+          ? event.target.closest("[data-buy-player],[data-buy-coach],[data-buy-formation]")
+          : null;
+        if (!button || button.disabled) return;
+        if (button.dataset.buyPlayer !== undefined) {
+          const player = P[Number(button.dataset.buyPlayer)];
+          if (!player) return;
+          return guestProgress.club ? buyMarketPlayer(player) : screenClubFormations();
+        }
+        if (button.dataset.buyCoach !== undefined) {
+          const coach = COACHES[Number(button.dataset.buyCoach)];
+          if (!coach) return;
+          return guestProgress.club ? buyMarketCoach(coach) : screenClubFormations();
+        }
+        const formation = FORMATIONS[Number(button.dataset.buyFormation)];
+        if (!formation) return;
+        return guestProgress.club ? buyMarketFormation(formation) : screenClubFormations();
+      };
+      /* قايمة السوق الطويلة: بترسم صفحة صغيرة وتزوّد باقي الكروت مع السكرول (02e-virtual-list.js) */
+      if (isListMarket && marketListEl) {
+        marketVirtual = window.GGVirtualList.create({
+          container: marketListEl,
+          pageSize: 48,
+          renderItem: listItemHTML
+        });
+        marketVirtual.setItems(items);
+        if (marketSearch) applyMarketSearch();
+      }
       app.querySelectorAll("[data-market-section]").forEach(button => button.onclick = () => {
         const next = button.dataset.marketSection === "trade" ? "trade" : "shop";
         if ((marketContext.section === "trade" ? "trade" : "shop") === next) return;
