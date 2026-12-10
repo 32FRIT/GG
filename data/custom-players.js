@@ -26643,5 +26643,233 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Parma",
     "league": "Serie A"
+  },
+  {
+    "n": "Nemanja Matić",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-nemanja-matic-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Ismaël Koné",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Canada",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ismael-kone-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jay Idzes",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jay-idzes-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Arijanet Murić",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-arijanet-muric-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Josh Doig",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josh-doig-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Cristian Volpato",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Australia",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cristian-volpato-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Vasilije Adžić",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Montenegro",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-vasilije-adzic-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Kieron Bowie",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 58,
+      "def": 22,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kieron-bowie-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Darryl Bakola",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-darryl-bakola-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
   }
 ];
