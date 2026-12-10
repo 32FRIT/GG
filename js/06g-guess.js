@@ -60,12 +60,19 @@
 .ggq-timer::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(180deg,#0d231a,#07130d);border:1px solid rgba(255,255,255,.07)}
 .ggq-timer b{position:relative;font-size:31px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;direction:ltr;letter-spacing:-.5px;z-index:1}
 .ggq-timer small{position:absolute;left:0;right:0;bottom:14px;z-index:1;display:block;font-size:10px;font-weight:900;color:#8aa79a;text-align:center;line-height:1;white-space:nowrap}
+#ggq-join-retry[hidden]{display:none}
+.ggq-joinstatus{min-height:18px;font-size:12px;font-weight:900;color:#9dbdb0;text-align:center;padding:0 6px;line-height:1.35}
 .ggq-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#9dbdb0;padding:0 3px}
 .ggq-list{display:flex;flex-direction:column;gap:8px}
 .ggq.play{height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);overflow:hidden}
 /* مفيش سكرول في شاشة اللعب: الصفحة مقفولة، والبوكس بتاع الأسئلة هو اللي بيتحرك.
    الشاشة بتاخد ارتفاع #app الفعلي (بعد ما شريط التابات ياخد مكانه) فالكومبوزر
    مش بيتغطى ولا بيتقطع. */
+body:has(.ggq){overflow:hidden;overscroll-behavior:none}
+#app:has(.ggq){height:100dvh;min-height:0;overflow:hidden}
+/* أي شاشة تانية في المود بتاخد ارتفاع #app الفعلي، ولو مش لاقية مكان بتسكرول
+   جواها هي — الصفحة نفسها مش بتتحرك */
+#app:has(.ggq:not(.spread):not(.play))>main.ggq{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 body:has(.ggq.play){overflow:hidden;overscroll-behavior:none}
 #app:has(.ggq.play){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
 #app:has(.ggq.play)>main.ggq.play{flex:1 1 auto;height:auto;max-height:100%;min-height:0}
@@ -796,8 +803,18 @@ body.ggq-modal-open{overflow:hidden}
     }).join("");
   }
 
+  /* اللي بيتشال من مكتبتي هو اللي أنا سألته بس.
+     أسئلة الخصم بتفضل ظاهرة زي الأول، عشان قاعدة السؤال المحروق تشتغل: اللاعب يدوس عليها
+     فيطلع له نفس التنبيه القديم، السؤال مبيتحسبش، والخصم بياخد دورين. */
+  function myAskedIds() {
+    const ids = new Set();
+    (G.myAsked || []).forEach(id => { if (id) ids.add(id); });
+    (G.log || []).forEach(r => { if (r && r.by === "me" && r.id) ids.add(r.id); });
+    return ids;
+  }
+
   function libRows() {
-    const asked = new Set(allAskedIds());
+    const asked = myAskedIds();
     const html = E().library().map(g => {
       const items = g.items.filter(q => !asked.has(q.id));
       if (!items.length) return "";
@@ -893,13 +910,19 @@ body.ggq-modal-open{overflow:hidden}
     if (!id || !E().isCheckable(id)) return;
     /* سؤال محروق: الخصم سأله قبلك — مبيتحسبش على اللاعب، والخصم بياخد دورين */
     if ((G.oppAnswers || []).some(a => a.id === id)) {
-      stopTimer();
+      if (G.mode !== "online") stopTimer();
       if (!G.myAsked.includes(id)) G.myAsked.push(id);
-      toast("السؤال ده الخصم سأله قبلك — مبيتحسبش، والخصم بياخد دورين");
       G.oppQueue = 2;
       G.turn = "opp";
+      /* دور جديد: الرقم لازم يتغيّر عشان اللي عليه الدور يعيد ضبط الوقت،
+         وإلا الدوارية تقف على 0:00 للأبد */
+      G.turnNo = (G.turnNo || 1) + 1;
+      /* أونلاين: من غير الرسالة دي الخصم مايعرفش إن الدور رجعله */
+      if (G.mode === "online") send({ t: "g-burn", n: 2, id: id });
       screenPlay();
       opponentTurn();
+      /* بعد الرسم عشان التوست يفضل ظاهر على شاشة اللي سأل */
+      toast("السؤال ده الخصم سأله قبلك — مبيتحسبش، والخصم بياخد دورين");
       return;
     }
     const text = E().questionText(id) || id;
@@ -1423,6 +1446,13 @@ body.ggq-modal-open{overflow:hidden}
     $("ggq-code").onclick = () => { closeNet(); go(() => screenOnline("code")); };
   }
 
+  /* حالة الدخول بتتكتب تحت الزرار: مفيش سكوت، وأي فشل بيقول سببه */
+  function setJoinState(text, showRetry) {
+    const el = $("ggq-join-state");
+    if (el) el.textContent = text || "";
+    const rt = $("ggq-join-retry");
+    if (rt) rt.hidden = !showRetry;
+  }
   function screenJoin() {
     app.innerHTML = `
   <main class="ggq">
@@ -1430,15 +1460,24 @@ body.ggq-modal-open{overflow:hidden}
     <div class="ggq-searchbox">
       <input type="text" id="ggq-code-in" placeholder="كود الغرفة" dir="ltr" autocomplete="off" maxlength="8" style="text-align:center;letter-spacing:4px;font-weight:900">
     </div>
-    <div class="ggq-spacer"></div>
     <button class="btn w" type="button" id="ggq-go">دخول</button>
+    <div class="ggq-joinstatus" id="ggq-join-state"></div>
+    <button class="btn g w" type="button" id="ggq-join-retry" hidden>جرّب تاني</button>
   </main>`;
     $("ggq-bk").onclick = () => { closeNet(); go(screenHome); };
-    $("ggq-go").onclick = () => {
+    const submit = () => {
       const code = ($("ggq-code-in").value || "").trim().toLowerCase();
-      if (code.length < 4) return toast("اكتب الكود صح");
+      if (code.length < 4) { setJoinState("اكتب الكود كامل (٤ حروف على الأقل)"); return; }
+      setJoinState("بنوصل بسيرفر اللعب…");
       joinRoom(code);
     };
+    $("ggq-go").onclick = submit;
+    $("ggq-join-retry").onclick = submit;
+    const inp = $("ggq-code-in");
+    if (inp) {
+      inp.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); submit(); } };
+      try { inp.focus(); } catch (e) { }
+    }
   }
 
   function peerSetup() {
@@ -1497,34 +1536,59 @@ body.ggq-modal-open{overflow:hidden}
   function joinRoom(code, attempt) {
     if (!peerSetup()) return;
     attempt = attempt || 1;
+    const say = t => {
+      if ($("ggq-join-state")) setJoinState(t);
+      const st = $("ggq-state"); if (st) st.textContent = t;
+    };
+    if (attempt === 1) say("بنوصل بسيرفر اللعب…");
     const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
     Promise.resolve(opts).then(config => {
       const peer = new Peer(undefined, config || {});
       G.net = { peer, conn: null };
+      let joined = false;
+      const giveUp = msg => {
+        if (joined) return;
+        try { peer.destroy(); } catch (e) { }
+        if ($("ggq-join-state")) setJoinState(msg, true);
+        else say(msg);
+        toast(msg);
+      };
+      /* سيرفر ساكت = مش هنقعد نستنى للأبد من غير ما نقول حاجة */
+      const failTimer = setTimeout(() => giveUp("مفيش رد من سيرفر اللعب — اتأكد من النت وجرّب تاني"), 14000);
       peer.on("open", () => {
+        say("بندخل الغرفة…");
         const c = peer.connect("ggq-" + code, { reliable: true });
         G.net.conn = c;
         c.on("open", () => {
+          joined = true; clearTimeout(failTimer);
           netHostSide = false;
           clockPing();
+          if ($("ggq-join-state")) setJoinState("اتوصلنا — بنبدأ");
           const st = $("ggq-state"); if (st) st.textContent = "اتوصلنا";
           try { c.send({ t: "g-card", card: G.myCard }) } catch (e) { }
         });
         c.on("data", d => onNet(d));
-        c.on("close", () => toast("الخصم خرج"));
+        c.on("close", () => { if (!G.over) toast("الخصم خرج"); });
       });
-      peer.on("error", () => {
-        /* غرفة صاحبك لسه بتتجهز: نجرّب تاني بدل ما نطرده */
-        if (attempt < 6 && !(G.net && G.net.conn && G.net.conn.open)) {
+      peer.on("error", err => {
+        if (joined) return;
+        clearTimeout(failTimer);
+        const type = (err && err.type) || "";
+        /* الغرفة لسه بتتجهز عند صاحبك: محاولة تانية، وإحنا بنقول اللي بيحصل */
+        if ((type === "peer-unavailable" || type === "network" || type === "server-error") && attempt < 4) {
+          say("الغرفة لسه بتتجهز… بنحاول تاني (" + attempt + "/3)");
           try { peer.destroy(); } catch (e) { }
-          const st = $("ggq-state");
-          if (st) st.textContent = "بنجهز الغرفة...";
-          setTimeout(() => joinRoom(code, attempt + 1), 2000);
+          setTimeout(() => joinRoom(code, attempt + 1), 1800);
           return;
         }
-        toast("مش قادر أدخل الغرفة — اتأكد من الكود");
+        giveUp(type === "peer-unavailable"
+          ? "مفيش غرفة بالكود ده — اتأكد من الكود تاني"
+          : "مش قادر أوصل بسيرفر اللعب — اتأكد من النت");
       });
-    }).catch(() => toast("مش قادر أدخل الغرفة"));
+    }).catch(() => {
+      if ($("ggq-join-state")) setJoinState("مش قادر أوصل بسيرفر اللعب — جرّب تاني", true);
+      toast("مش قادر أوصل بسيرفر اللعب");
+    });
   }
 
   /* ===== تحدي من قايمة الأصدقاء: نفس الغرفة، من غير كود على الشاشة ===== */
@@ -1577,6 +1641,18 @@ body.ggq-modal-open{overflow:hidden}
       stopAllResend();
       G.turn = "me";
       screenPlay();
+      return;
+    }
+    /* الخصم سأل سؤال محروق: الدور رجعلي، وليّا دورين ورا بعض */
+    if (d.t === "g-burn") {
+      if (G.over) return;
+      const n = Number(d.n) === 2 ? 2 : 1;
+      G.pendingAsk = null; G.pendingAns = null;
+      stopAllResend();
+      G.turnNo = (G.turnNo || 1) + 1;
+      G.turn = "me";
+      screenPlay();
+      toast(n > 1 ? "الخصم سأل سؤال محروق — الدور عليك، وليك دورين" : "الخصم سأل سؤال محروق — الدور عليك");
       return;
     }
     if (d.t === "g-card") {
