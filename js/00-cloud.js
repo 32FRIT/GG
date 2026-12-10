@@ -999,6 +999,7 @@
       if (!app || !app.childElementCount) return;            /* الشاشة لسه بتتبني */
       if (!document.querySelector(".start-screen")) return;   /* الرئيسية لسه */
       if (busyOverlay()) return;                              /* التحديث/الداتا أو نافذة تانية */
+      if (document.querySelector("main.ggq")) return;         /* جوه «مين اللاعب»: مش بنقاطع اللعب */
       if (Date.now() - started < 1000) return;
       clearInterval(timer);
       showLoginPopup();
@@ -1008,6 +1009,7 @@
 
   function showLoginPopup() {
     if (state.session || document.querySelector("[data-ggc-login]")) return;
+    if (document.querySelector("main.ggq")) return;   /* مفيش بوب فوق شاشة لعب */
     var lastUser = "";
     try { lastUser = localStorage.getItem(LAST_USER_KEY) || ""; } catch (e) { }
     var overlay = document.createElement("div");
@@ -1109,6 +1111,14 @@
     };
     var guestBtn = overlay.querySelector("#ggc-lp-guest");
     if (guestBtn) guestBtn.onclick = function () { markPopupSeen(); overlay.remove(); };
+    /* دوسة برّه الكارت بتقفل البوب برضه، ومفيش بوب بيفضل فوق ماتش شغال */
+    overlay.addEventListener("click", function (ev) {
+      if (ev.target === overlay) { markPopupSeen(); overlay.remove(); }
+    });
+    var playWatch = setInterval(function () {
+      if (!document.body.contains(overlay)) { clearInterval(playWatch); return; }
+      if (document.querySelector("main.ggq")) { clearInterval(playWatch); overlay.remove(); }
+    }, 400);
     var passField = overlay.querySelector("#ggc-lp-pass");
     if (passField) passField.addEventListener("keydown", function (e) { if (e.key === "Enter") run(false); });
   }

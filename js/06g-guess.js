@@ -1760,9 +1760,12 @@ body.ggq-modal-open{overflow:hidden}
       return;
     }
     if (d.t === "gend") {
+      /* who جاية من ناحية اللي بعت: "me" يعني الخصم هو اللي كسب. النقط بتتحسب
+         هنا مرة واحدة بس (لو الاتنين احتسبوا، الرقم بيبقى 1/1 على الطرفين). */
+      const senderWon = d.who === "me";
+      if (!G.over) { if (senderWon) G.scoreOpp++; else G.scoreMe++; }
       G.over = true;
-      if (d.who === "me") G.scoreMe++; else G.scoreOpp++;
-      screenResult(d.who === "opp");
+      screenResult(!senderWon);
       return;
     }
     if (d.t === "gnext") {
