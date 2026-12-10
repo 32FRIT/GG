@@ -25494,5 +25494,235 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Torino",
     "league": "Serie A"
+  },
+  {
+    "n": "Oumar Solet",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-oumar-solet-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nicolò Zaniolo",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicolo-zaniolo-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mërgim Vojvoda",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mergim-vojvoda-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Maduka Okoye",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-maduka-okoye-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Keinan Davis",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-keinan-davis-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jesper Karlström",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jesper-karlstrom-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giorgi Chakvetadze",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "ST"
+    ],
+    "nat": "Georgia",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giorgi-chakvetadze-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lennon Miller",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lennon-miller-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
+  },
+  {
+    "n": "James Abankwah",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-james-abankwah-udi.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Udinese",
+    "league": "Serie A"
   }
 ];
