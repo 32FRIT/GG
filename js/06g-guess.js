@@ -27,6 +27,9 @@
 </g>
 </svg>`;
 
+  const ART_CPU = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="40" height="32" rx="11" fill="#0d2c1f" stroke="#9fe9c6" stroke-width="2"/><circle cx="25" cy="31" r="4.2" fill="#5dffb0"/><circle cx="39" cy="31" r="4.2" fill="#5dffb0"/><path d="M25 41 h14" stroke="#8dffc8" stroke-width="2.6" stroke-linecap="round"/><path d="M32 16 V9 M22 16 V12 M42 16 V12" stroke="#5cf0a8" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  const ART_ONLINE = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="26" r="8" fill="none" stroke="#f2fff8" stroke-width="2.6"/><path d="M10 48 c1-8 7-12 14-12 s13 4 14 12" fill="none" stroke="#f2fff8" stroke-width="2.6" stroke-linecap="round"/><circle cx="45" cy="24" r="6.4" fill="none" stroke="#5dffb0" stroke-width="2.4"/><path d="M34 44 c.8-6 5.4-9 11-9 s10 3 11 9" fill="none" stroke="#5dffb0" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
   const CSS = `
 .ggq{display:flex;flex-direction:column;gap:11px;direction:rtl;min-height:calc(100dvh - 44px)}
 .ggq.spread{justify-content:space-around}
@@ -176,6 +179,28 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 .ggq-goldline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:16px;background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.24);font-size:12px;font-weight:900;color:#ffd98a}
 .ggq-code{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:20px;background:linear-gradient(165deg,#12271d,#0a1710);border:1px dashed rgba(46,224,138,.4)}
 .ggq-code b{font-size:30px;font-weight:900;letter-spacing:6px;color:#5dffb0;direction:ltr}
+/* اختيار المود: شريط أونلاين / AI */
+.ggq-modepick{display:flex;gap:4px;padding:3px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ggq-modepick .ggq-mchoice{background:transparent;border-color:transparent}
+.ggq-modepick .ggq-mchoice.on{background:linear-gradient(180deg,#2ee08a,#17b46c);color:#062015;border-color:transparent;box-shadow:0 6px 14px -8px rgba(46,224,138,.9)}
+/* كارتك: اختيار الكارت بالبحث */
+.ggq-pickwrap{position:relative}
+.ggq-pickclear{flex:0 0 auto;padding:7px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cfe6da;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.ggq-pickclear[hidden]{display:none}
+.ggq-picklist{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:16px;
+  background:#0b2016;border:1px solid rgba(46,224,138,.32);box-shadow:0 26px 46px -18px rgba(0,0,0,.92)}
+.ggq-picklist[hidden]{display:none}
+.ggq-pickscrim{position:fixed;inset:0;z-index:55;background:rgba(3,10,6,.62)}
+.ggq-pickscrim[hidden]{display:none}
+.ggq-pickrow{display:flex;align-items:center;gap:10px;width:100%;padding:6px 7px;border-radius:12px;background:transparent;border:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.ggq-pickrow:active,.ggq-pickrow.on{background:rgba(46,224,138,.14)}
+.ggq-pickrow .thumb{flex:0 0 auto;width:34px}
+.ggq-pickrow .col{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ggq-pickrow b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ggq-pickrow small{font-size:10.5px;font-weight:800;color:#8fb8a4}
+.ggq-pick-empty{padding:14px 10px;text-align:center;font-size:11.5px;font-weight:800;color:#8fb8a4}
+.ggq-hero .h-side .fc.custom-player-card,.ggq-pickrow .fc.custom-player-card{width:100%!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.ggq-hero .h-side .fc-card-art,.ggq-pickrow .fc-card-art{background:none!important;animation:none!important}
 /* كارت المود في شاشة ابدأ اللعب */
 `;
   function injectCSS() {
@@ -195,8 +220,9 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 
   const G = {
     poolSize: 16,
-    mode: "cpu", level: "normal", pool: [], myTarget: null, oppTarget: null, rounds: 3, turnSecs: 20,
-    myAnswers: [], oppAnswers: [], turn: "me", myQ: 8, oppQ: 8, myG: 3, oppG: 3,
+    mode: "cpu", playMode: "cpu", onlinePick: "random", level: "normal", myCard: null, pickOutside: false,
+    pool: [], myTarget: null, oppTarget: null, rounds: 3, turnSecs: 20,
+    myAnswers: [], myAsked: [], oppAnswers: [], turn: "me", myQ: 8, oppQ: 8, myG: 3, oppG: 3,
     scoreMe: 0, scoreOpp: 0, round: 1, timer: null, secs: 20, over: false,
     answerFlash: null, net: null, host: false, code: null
   };
@@ -232,34 +258,162 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
   const ROUNDS = [1, 3, 5, 7];
   const TIMERS = [15, 20, 30, 45, 0];
 
+  /* اختيار المود: أونلاين على اليمين و AI على الشمال، في نفس مكان كارت الكمبيوتر */
+  function subPicksHTML() {
+    return G.playMode === "online"
+      ? [["random", "لاعب عشوائي"], ["code", "كود صاحبك"]].map(x => `<span class="ggq-mchoice${(G.onlinePick || "random") === x[0] ? " on" : ""}" data-pick="${x[0]}">${x[1]}</span>`).join("")
+      : [["easy", "سهل"], ["normal", "متوسط"], ["hard", "صعب"]].map(x => `<span class="ggq-mchoice${(G.level || "normal") === x[0] ? " on" : ""}" data-pick="${x[0]}">${x[1]}</span>`).join("");
+  }
+  function modeCardHTML() {
+    const online = G.playMode === "online";
+    return `
+    <button class="ggq-mode ggq-modecard" type="button" data-mode="${online ? "online" : "cpu"}">
+      <span class="art">${online ? ART_ONLINE : ART_CPU}</span>
+      <span class="col">
+        <span class="txt"><b id="ggq-mode-title">${online ? "أونلاين" : "الكمبيوتر"}</b><small id="ggq-mode-sub">${online ? "لاعب عشوائي ولا كود صاحبك" : "بيلعب معاك ويجاوب على أسئلتك"}</small></span>
+        <span class="ggq-modes ggq-modepick"><span class="ggq-mchoice${online ? " on" : ""}" data-playmode="online">أونلاين</span><span class="ggq-mchoice${online ? "" : " on"}" data-playmode="cpu">AI</span></span>
+        <span class="ggq-modes" id="ggq-subpicks">${subPicksHTML()}</span>
+      </span>
+    </button>`;
+  }
+  function bindSubPicks() {
+    document.querySelectorAll("#ggq-subpicks [data-pick]").forEach(el => {
+      el.onclick = ev => {
+        ev.stopPropagation();
+        const pick = el.getAttribute("data-pick");
+        el.parentElement.querySelectorAll(".ggq-mchoice").forEach(x => x.classList.remove("on"));
+        el.classList.add("on");
+        if (pick === "easy" || pick === "normal" || pick === "hard") G.level = pick;
+        else G.onlinePick = pick;
+      };
+    });
+  }
+  function setPlayMode(mode) {
+    if (mode !== "online" && mode !== "cpu") return;
+    G.playMode = mode;
+    const card = document.querySelector(".ggq-modecard");
+    if (!card) return;
+    const online = mode === "online";
+    card.setAttribute("data-mode", online ? "online" : "cpu");
+    const art = card.querySelector(".art");
+    if (art) art.innerHTML = online ? ART_ONLINE : ART_CPU;
+    const t = $("ggq-mode-title"), sb = $("ggq-mode-sub"), sub = $("ggq-subpicks");
+    if (t) t.textContent = online ? "أونلاين" : "الكمبيوتر";
+    if (sb) sb.textContent = online ? "لاعب عشوائي ولا كود صاحبك" : "بيلعب معاك ويجاوب على أسئلتك";
+    card.querySelectorAll("[data-playmode]").forEach(x => x.classList.toggle("on", x.getAttribute("data-playmode") === mode));
+    if (sub) { sub.innerHTML = subPicksHTML(); bindSubPicks(); }
+  }
+  function bindModeCard() {
+    const card = document.querySelector(".ggq-modecard");
+    if (!card) return;
+    card.onclick = () => {
+      if (G.playMode === "online") { const pick = G.onlinePick || "random"; go(() => screenOnline(pick)); }
+      else startLocal(G.level);
+    };
+    card.querySelectorAll("[data-playmode]").forEach(el => {
+      el.onclick = ev => { ev.stopPropagation(); setPlayMode(el.getAttribute("data-playmode")); };
+    });
+    bindSubPicks();
+  }
+
+  /* كارتك: بحث بالاسم واختيار الكارت اللي هتلعب بيه */
+  function pickRows(query) {
+    const finder = window.GGSearch;
+    const q = finder ? finder.norm(query) : String(query || "").toLowerCase();
+    const head = [], rest = [];
+    E().players().forEach(p => {
+      const hay = finder ? finder.blob(p) : String(p.n || "").toLowerCase();
+      if (hay.indexOf(q) < 0) return;
+      const name = finder ? finder.norm(p.n) : String(p.n || "").toLowerCase();
+      (name.indexOf(q) === 0 ? head : rest).push(p);
+    });
+    return head.concat(rest).slice(0, 40).map(p => `
+      <button class="ggq-pickrow${G.myCard === p.n ? " on" : ""}" type="button" data-pickname="${esc(p.n)}">
+        <span class="thumb">${cardHTML(p, "ggq-pick-card")}</span>
+        <span class="col"><b>${esc(p.n)}</b><small>${esc(p.club || "")}${p.r ? " · " + p.r : ""}</small></span>
+      </button>`).join("");
+  }
+  function closePick() {
+    const list = $("ggq-picklist"), scrim = $("ggq-pickscrim");
+    if (list) { list.hidden = true; list.innerHTML = ""; }
+    if (scrim) scrim.hidden = true;
+  }
+  function pickCard(name) {
+    const p = E().player(name);
+    if (!p) return;
+    G.myCard = p.n;
+    const slot = $("ggq-my-back");
+    if (slot) slot.innerHTML = cardHTML(p, "ggq-hero-card");
+    const inp = $("ggq-pick-in"), clr = $("ggq-pick-clear");
+    if (inp) inp.value = "";
+    if (clr) clr.hidden = false;
+    closePick();
+  }
+  function clearPick() {
+    G.myCard = null;
+    const slot = $("ggq-my-back");
+    if (slot) slot.innerHTML = backCard();
+    const inp = $("ggq-pick-in"), clr = $("ggq-pick-clear");
+    if (inp) inp.value = "";
+    if (clr) clr.hidden = true;
+    closePick();
+  }
+  function bindPick() {
+    const inp = $("ggq-pick-in"), list = $("ggq-picklist");
+    if (!inp || !list) return;
+    const openList = () => {
+      const q = String(inp.value || "").trim();
+      if (!q) { closePick(); return; }
+      const rows = pickRows(q);
+      list.innerHTML = rows || `<div class="ggq-pick-empty">مفيش كارت بالاسم ده</div>`;
+      list.hidden = false;
+      const scrim = $("ggq-pickscrim");
+      if (scrim) scrim.hidden = false;
+      list.querySelectorAll("[data-pickname]").forEach(el => {
+        el.onclick = ev => { ev.stopPropagation(); pickCard(el.getAttribute("data-pickname")); };
+      });
+    };
+    inp.oninput = openList;
+    inp.onfocus = () => { if (String(inp.value || "").trim()) openList(); };
+    inp.onkeydown = ev => { if (ev.key === "Escape") { closePick(); inp.blur(); } };
+    const clr = $("ggq-pick-clear");
+    if (clr) clr.onclick = ev => { ev.stopPropagation(); clearPick(); };
+    const scrim = $("ggq-pickscrim");
+    if (scrim) scrim.onclick = ev => { ev.stopPropagation(); closePick(); inp.blur(); };
+    if (!G.pickOutside) {
+      G.pickOutside = true;
+      document.addEventListener("click", ev => {
+        const l = $("ggq-picklist");
+        if (!l || l.hidden) return;
+        if (ev.target && ev.target.closest && ev.target.closest(".ggq-pickwrap")) return;
+        closePick();
+      });
+    }
+  }
+
   function screenHome() {
     stopTimer();
     G.over = false;
     if (typeof _origPush === "function") _origPush(screenHome);
-    const modeBtn = (id, art, title, sub, chips) => `
-    <button class="ggq-mode" type="button" data-mode="${id}">
-      <span class="art">${art}</span>
-      <span class="col">
-        <span class="txt"><b>${title}</b><small>${sub}</small></span>
-        <span class="ggq-modes">${chips.map(c => `<span class="ggq-mchoice${c.on ? " on" : ""}" data-pick="${c.v}">${c.t}</span>`).join("")}</span>
-      </span>
-    </button>`;
+    const chosen = G.myCard ? E().player(G.myCard) : null;
     app.innerHTML = `
   <main class="ggq spread">
     <div class="ggq-head"><h1>مين اللاعب؟</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
     <div class="ggq-hero">
-      <div class="h-side"><span id="ggq-my-back"></span><small>كارتك</small></div>
+      <div class="h-side"><span id="ggq-my-back">${chosen ? cardHTML(chosen, "ggq-hero-card") : backCard()}</span><small>كارتك</small></div>
       <span class="vs">VS</span>
-      <div class="h-side"><span id="ggq-op-back"></span><small>كارت الخصم</small></div>
+      <div class="h-side"><span id="ggq-op-back">${backCard()}</span><small>كارت الخصم</small></div>
     </div>
-    ${modeBtn("cpu", `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="40" height="32" rx="11" fill="#0d2c1f" stroke="#9fe9c6" stroke-width="2"/><circle cx="25" cy="31" r="4.2" fill="#5dffb0"/><circle cx="39" cy="31" r="4.2" fill="#5dffb0"/><path d="M25 41 h14" stroke="#8dffc8" stroke-width="2.6" stroke-linecap="round"/><path d="M32 16 V9 M22 16 V12 M42 16 V12" stroke="#5cf0a8" stroke-width="2.4" stroke-linecap="round"/></svg>`,
-      "الكمبيوتر", "بيلعب معاك ويجاوب على أسئلتك", [
-        { t: "سهل", v: "easy" }, { t: "متوسط", v: "normal", on: true }, { t: "صعب", v: "hard" }
-      ])}
-    ${modeBtn("online", `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="26" r="8" fill="none" stroke="#f2fff8" stroke-width="2.6"/><path d="M10 48 c1-8 7-12 14-12 s13 4 14 12" fill="none" stroke="#f2fff8" stroke-width="2.6" stroke-linecap="round"/><circle cx="45" cy="24" r="6.4" fill="none" stroke="#5dffb0" stroke-width="2.4"/><path d="M34 44 c.8-6 5.4-9 11-9 s10 3 11 9" fill="none" stroke="#5dffb0" stroke-width="2.4" stroke-linecap="round"/></svg>`,
-      "أونلاين", "لاعب عشوائي ولا كود صاحبك", [
-        { t: "لاعب عشوائي", v: "random", on: true }, { t: "كود صاحبك", v: "code" }
-      ])}
+    <div class="ggq-pickwrap">
+      <div class="ggq-searchbox">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg>
+        <input type="search" id="ggq-pick-in" placeholder="ابحث عن كارتك بالاسم" autocomplete="off">
+        <button class="ggq-pickclear" id="ggq-pick-clear" type="button"${chosen ? "" : " hidden"}>مسح</button>
+      </div>
+      <div class="ggq-pickscrim" id="ggq-pickscrim" hidden></div>
+      <div class="ggq-picklist" id="ggq-picklist" hidden></div>
+    </div>
+    ${modeCardHTML()}
     <div class="ggq-set">
       <div class="ggq-setrow"><span class="ggq-setlab">عدد اللاعبين</span><span class="ggq-sizes">${E().POOL_SIZES.map(v => `<span class="ggq-size${(G.poolSize === v) ? " on" : ""}" data-size="${v}">${v ? v : "كل اللاعبين"}</span>`).join("")}</span></div>
       <div class="ggq-setrow"><span class="ggq-setlab">عدد الأسئلة</span><span class="ggq-sizes"><span class="ggq-val" id="ggq-qlabel">${E().questionsFor(G.poolSize)} سؤال · 3 تخمينات</span></span></div>
@@ -269,9 +423,9 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     <div class="ggq-goldline"><span>3 تخمينات لكل دور</span><span id="ggq-rlabel">${G.rounds === 1 ? "جولة واحدة" : "ماتش من " + G.rounds + " جولات"}</span></div>
     <button class="btn g w" type="button" id="ggq-how">طريقة اللعب</button>
   </main>`;
-    $("ggq-my-back").innerHTML = backCard();
-    $("ggq-op-back").innerHTML = backCard();
     $("ggq-bk").onclick = () => go(screenInfo);
+    bindModeCard();
+    bindPick();
     $("ggq-how").onclick = () => go(screenHow);
     document.querySelectorAll(".ggq-size").forEach(el => {
       el.onclick = ev => {
@@ -301,22 +455,6 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
         el.classList.add("on");
       };
     });
-    document.querySelectorAll(".ggq-mchoice").forEach(el => {
-      el.onclick = ev => {
-        ev.stopPropagation();
-        const pick = el.getAttribute("data-pick");
-        const group = el.parentElement;
-        group.querySelectorAll(".ggq-mchoice").forEach(x => x.classList.remove("on"));
-        el.classList.add("on");
-        if (["easy", "normal", "hard"].includes(pick)) G.level = pick;
-        else G.onlinePick = pick;
-      };
-    });
-    document.querySelector('[data-mode="cpu"]').onclick = () => startLocal(G.level);
-    document.querySelector('[data-mode="online"]').onclick = () => {
-      const pick = G.onlinePick || "random";
-      go(() => screenOnline(pick));
-    };
   }
 
   /* ================= طريقة اللعب ================= */
@@ -340,10 +478,10 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 
   /* ================= بداية الجولة ================= */
   function newRound(myTarget, oppTarget) {
-    const r = E().makeRound(G.poolSize);
+    const r = E().makeRound(G.poolSize, null, myTarget || G.myCard || null);
     G.pool = r.pool;
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-    G.myTarget = myTarget || pick(G.pool);
+    G.myTarget = myTarget || r.target || pick(G.pool);
     let other = oppTarget;
     if (!other) {
       other = pick(G.pool);
@@ -352,6 +490,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     }
     G.oppTarget = other;
     G.myAnswers = [];
+    G.myAsked = [];
     G.oppAnswers = [];
     G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
     G.myQTotal = G.myQ;
@@ -372,7 +511,8 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 
   /* ================= شاشة اللعب ================= */
   function poolLeft() { return E().remaining(G.pool, G.myAnswers); }
-  function askedIds() { return G.myAnswers.map(a => a.id); }
+  /* كل سؤال سأله اللاعب بيتشال من قايمته — حتى لو كان محروق. أسئلة الكمبيوتر مالهاش علاقة. */
+  function askedIds() { return (G.myAsked || []).slice(); }
 
   function startTimer() {
     stopTimer();
@@ -483,6 +623,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 
   function applyFreeAnswer(text, ok) {
     stopTimer();
+    G.myAsked.push("free");
     G.myAnswers.push({ id: "free", text, ok });
     G.myQ--;
     if (G.net) send({ t: "gq", id: "free", text, ok });
@@ -549,6 +690,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     /* سؤال محروق: الخصم سأله قبلك — مبيتحسبش على اللاعب، والخصم بياخد دورين */
     if ((G.oppAnswers || []).some(a => a.id === id)) {
       stopTimer();
+      if (!G.myAsked.includes(id)) G.myAsked.push(id);
       toast("السؤال ده الخصم سأله قبلك — مبيتحسبش، والخصم بياخد دورين");
       G.oppQueue = 2;
       G.turn = "opp";
@@ -558,6 +700,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     }
     stopTimer();
     const ok = E().answerFor(id, G.oppTarget);
+    G.myAsked.push(id);
     G.myAnswers.push({ id, ok });
     G.myQ--;
     G.turnNo = (G.turnNo || 1) + 1;
@@ -858,9 +1001,9 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       peer.on("connection", c => {
         G.net.conn = c;
         c.on("open", () => {
-          const r = E().makeRound(G.poolSize);
+          const r = E().makeRound(G.poolSize, null, G.myCard || null);
           G.pool = r.pool;
-          G.myTarget = G.pool[Math.floor(Math.random() * G.pool.length)];
+          G.myTarget = r.target || G.pool[Math.floor(Math.random() * G.pool.length)];
           send({ t: "g-hello", size: G.poolSize || G.pool.length, target: G.myTarget, rounds: G.rounds, turnSecs: G.turnSecs });
           const st = $("ggq-state");
           if (st) st.textContent = "اتوصلنا";
@@ -942,8 +1085,8 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       G.pool = poolOfSize(G.poolSize, G.oppTarget);
       E().setQuestions(E().buildQuestions(G.pool, G.poolSize));
       if (!G.pool.length) return;
-      G.myTarget = G.pool[Math.floor(Math.random() * G.pool.length)];
-      G.myAnswers = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
+      G.myTarget = (G.myCard && G.pool.indexOf(G.myCard) >= 0) ? G.myCard : G.pool[Math.floor(Math.random() * G.pool.length)];
+      G.myAnswers = []; G.myAsked = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
       G.myQTotal = G.myQ;
       G.scoreMe = 0; G.scoreOpp = 0; G.round = 1; G.over = false;
       send({ t: "g-ready", target: G.myTarget });
@@ -953,7 +1096,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     }
     if (d.t === "g-ready") {
       G.oppTarget = typeof d.target === "string" ? d.target : G.oppTarget;
-      G.myAnswers = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
+      G.myAnswers = []; G.myAsked = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
       G.myQTotal = G.myQ;
       G.scoreMe = 0; G.scoreOpp = 0; G.round = 1; G.over = false;
       G.turn = "me";

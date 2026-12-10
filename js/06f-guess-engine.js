@@ -156,11 +156,13 @@
   const rnd = () => Math.random();
 
   /* ---------- الجولة: هدف مخفي + بول بالحجم المختار ---------- */
-  function makeRound(size, rand) {
+  function makeRound(size, rand, targetName) {
     if (typeof size === "function") { rand = size; size = DEFAULT_POOL_SIZE; }
     const random = typeof rand === "function" ? rand : rnd;
     const all = players();
-    const target = all[Math.floor(random() * all.length)];
+    /* targetName: الكارت اللي اللاعب اختاره بنفسه — البول بيتبني حواليه */
+    const forced = targetName ? all.find(p => p.n === targetName) : null;
+    const target = forced || all[Math.floor(random() * all.length)];
     const want = Number(size) > 0 ? Math.min(Number(size), all.length) : all.length;
     let names;
     if (want >= all.length) {
