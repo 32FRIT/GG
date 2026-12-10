@@ -24832,5 +24832,211 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Atalanta",
     "league": "Serie A"
+  },
+  {
+    "n": "Álex Jiménez",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-alex-jimenez-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Franco Mastantuono",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "CAM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-franco-mastantuono-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Arthur Atta",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-arthur-atta-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nicolò Fagioli",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicolo-fagioli-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Radu Drăgușin",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Romania",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-radu-dragusin-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Cher Ndour",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cher-ndour-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mateo Pellegrino",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mateo-pellegrino-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Víctor Valdepeñas",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-victor-valdepenas-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
   }
 ];
