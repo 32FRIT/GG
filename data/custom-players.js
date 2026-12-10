@@ -35630,5 +35630,471 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "PSV Eindhoven",
     "league": "Eredivisie"
+  },
+  {
+    "n": "Tsuyoshi Watanabe",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Japan",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-tsuyoshi-watanabe-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Luciano Valente",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-luciano-valente-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Sem Steijn",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-sem-steijn-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Anis Hadj Moussa",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-anis-hadj-moussa-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Jordan Bos",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Australia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jordan-bos-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Givairo Read",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-givairo-read-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Oussama Targhalline",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oussama-targhalline-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Mika Mármol",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mika-marmol-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Gjivai Zechiël",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CB"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gjivai-zechiel-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Javi López",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-javi-lopez-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Nacho Ferri",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nacho-ferri-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Shaqueel van Persie",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 56,
+      "def": 20,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-shaqueel-van-persie-fey.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Feyenoord",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Jordy Clasie",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jordy-clasie-az.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AZ Alkmaar",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Kees Smit",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kees-smit-az.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AZ Alkmaar",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Peer Koopmeiners",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-peer-koopmeiners-az.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AZ Alkmaar",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Mexx Meerdink",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mexx-meerdink-az.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AZ Alkmaar",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Jari De Busser",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-jari-de-busser-az.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AZ Alkmaar",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Mateo Chávez",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Mexico",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mateo-chavez-az.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AZ Alkmaar",
+    "league": "Eredivisie"
   }
 ];
