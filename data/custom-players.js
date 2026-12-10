@@ -30577,5 +30577,779 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Nice",
     "league": "Ligue 1"
+  },
+  {
+    "n": "Matthieu Udol",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-matthieu-udol-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Robin Risser",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 6,
+      "mid": 31,
+      "def": 47,
+      "gk": 81
+    },
+    "art": "./assets/custom-cards/custom-robin-risser-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Odsonne Édouard",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-odsonne-edouard-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Saud Abdulhamid",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Saudi Arabia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-saud-abdulhamid-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Ismaëlo Ganiou",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-ismaelo-ganiou-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Ruben Aguilar",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-ruben-aguilar-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Amadou Haidara",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amadou-haidara-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Thorgan Hazard",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "ST",
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-thorgan-hazard-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Franjo Ivanović",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-franjo-ivanovic-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Florian Sotoca",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "CAM",
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-florian-sotoca-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Abdallah Sima",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdallah-sima-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Yacine Titraoui",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yacine-titraoui-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Michaël Cuisance",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-michael-cuisance-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Michał Skóraś",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-micha-skoras-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Kyllian Antonio",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kyllian-antonio-len.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lens",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Filip Jörgensen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-filip-jorgensen-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Martial Godo",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-martial-godo-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Samir El Mourabet",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samir-el-mourabet-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Sebastian Nanasi",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sebastian-nanasi-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Gessime Yassine",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gessime-yassine-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Karim Coulibaly",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-karim-coulibaly-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Maxi Oyedele",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-maxi-oyedele-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Sékou Mara",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sekou-mara-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jeyland Mitchell",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Costa Rica",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jeyland-mitchell-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Omari Kellyman",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "ST",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-omari-kellyman-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jacobo Ortega",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 55,
+      "def": 19,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jacobo-ortega-str.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Strasbourg",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Guillaume Restes",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-guillaume-restes-tou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Toulouse",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "David Odogu",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-david-odogu-tou.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Toulouse",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Romain Faivre",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-romain-faivre-aux.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Auxerre",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Danny Namaso",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "CAM",
+      "LW"
+    ],
+    "nat": "Cameroon",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-danny-namaso-aux.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Auxerre",
+    "league": "Ligue 1"
   }
 ];
