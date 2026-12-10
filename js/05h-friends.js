@@ -422,11 +422,26 @@
     return out;
   }
 
-  /* بنبعت الطلب وبنمشي: مفيش غرفة بتتفتح غير لما صاحبك يقبل */
-  function challenge(friend, gameType) {
+  /* بنبعت الطلب وبنمشي: مفيش غرفة بتتفتح غير لما صاحبك يقبل.
+     opts.draftMode: "hidden" أو "choice" — بنبعتها مع الدعوة عشان الطرف التاني
+     يفتح الغرفة بنفس نوع الدريفت، وإلا الاتصال بيترفض (نوع الدريفت مختلف). */
+  function challenge(friend, gameType, opts) {
     closeSheet();
+    opts = opts || {};
     var code = (typeof newRoomCode === "function") ? newRoomCode() : randomCode();
-    var payload = JSON.stringify({ code: code, game: gameType, ts: Date.now(), t: "ch" });
+    var body = { code: code, game: gameType, ts: Date.now(), t: "ch" };
+    var dm = gameType === "draft" ? (opts.draftMode === "choice" ? "choice" : "hidden") : "";
+    if (dm) {
+      body.dm = dm;
+      if (dm === "choice") {
+        var mins = [3, 5, 10].indexOf(choiceMatchMinutes) >= 0 ? choiceMatchMinutes : 5;
+        body.cm = mins;
+        try { choiceMatchMinutes = mins; } catch (e) { }
+      }
+      /* نفس الاختيار محليًا: إحنا اللي بندخل الغرفة بعد القبول، فلازم نوع الدريفت يطابق */
+      try { draftMode = dm; } catch (e) { }
+    }
+    var payload = JSON.stringify(body);
     var pending = { code: code, game: gameType, id: friend.user_id, name: friend.username || "", ts: Date.now() };
     state.pendingInvite = pending;
     savePending(pending);
@@ -437,7 +452,7 @@
     sendMessage(friend, "invite", payload).then(function () {
       state.busy = false;
       stopChatPolling();
-      sentSheet(friend, gameType);
+      sentSheet(friend, gameType, dm);
     }).catch(function (err) {
       state.busy = false;
       state.pendingInvite = null;
@@ -459,13 +474,13 @@
   }
 
   /* "تم إرسال التحدي" — ويقدر يقفل ويكمل اللي هو فيه */
-  function sentSheet(friend, gameType) {
+  function sentSheet(friend, gameType, dm) {
     var overlay = document.createElement("div");
     overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-sent", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">تم إرسال التحدي</div>' +
-      '<div class="ggf-sub">@' + esc(friend.username) + ' هيجيله بوب بـ' + esc(inviteLabel(gameType)) +
+      '<div class="ggf-sub">@' + esc(friend.username) + ' هيجيله بوب بـ' + esc(inviteLabel(gameType, { dm: dm })) +
       '. أول ما يقبل هتخشوا الماتش على طول، وتقدر تكمّل عادي لحد ما يرد.</div>' +
       '<button class="ggf-btn" id="ggf-sent-ok">تمام</button>' +
       '</div></div>';
@@ -495,8 +510,11 @@
       .then(function (rows) { return (rows && rows[0] && rows[0].username) || "صاحبك"; })
       .catch(function () { return "صاحبك"; });
   }
-  function inviteLabel(game) {
-    return game === "coach" ? "وضع المدرب" : game === "club" ? "ماتش بتشكيلتي" : "درافت كروت";
+  function inviteLabel(game, data) {
+    if (game === "coach") return "وضع المدرب";
+    if (game === "club") return "ماتش بتشكيلتي";
+    if (game === "guess") return "مين اللاعب؟";
+    return data && data.dm === "choice" ? "دريفت اختار لاعب" : "دريفت كروت مخفية";
   }
   function hasClub() {
     return !!(typeof guestProgress !== "undefined" && guestProgress && guestProgress.club);
@@ -513,7 +531,7 @@
 
   function showInvitePopup(fromId, username, data) {
     if (document.querySelector("[data-ggf-invite]") || document.querySelector("[data-ggc-login]")) return;
-    var label = inviteLabel(data.game);
+    var label = inviteLabel(data.game, data);
     var overlay = document.createElement("div");
     /* ggf-top: البوب لازم يطلع فوق الشات كمان، مش وراه */
     overlay.className = "pick-overlay ggf-top";
@@ -537,10 +555,26 @@
         toastSafe("محتاج تشكيلة الأول عشان تلعب " + label);
         return;
       }
+      /* نوع الدريفت ووقت التشكيلة جايين في الدعوة: الغرفة لازم تتفتح بيهم
+         وإلا صاحبك هيلاقي "نوع الدريفت مختلف" */
+      if (data.game === "draft") {
+        try { draftMode = data.dm === "choice" ? "choice" : "hidden"; } catch (e) { }
+        if (data.dm === "choice") {
+          var mins = Number(data.cm);
+          if ([3, 5, 10].indexOf(mins) >= 0) { try { choiceMatchMinutes = mins; } catch (e) { } }
+        }
+      }
       overlay.remove();
       /* بنفتح الغرفة الأول، ولما تبقى جاهزة فعلاً بنقوله "قبلت" وهو بيدخل علينا */
       state.hostingInvite = data.code;
       setTimeout(function () { if (state.hostingInvite === data.code) state.hostingInvite = null; }, INVITE_MS);
+      if (data.game === "guess") {
+        if (!(window.GGGuess && typeof window.GGGuess.hostChallenge === "function")) { toastSafe("مش قادر أفتح الغرفة"); return; }
+        toastSafe("بنجهز الغرفة، استنى صاحبك ثانية");
+        leaveChatForMatch();
+        window.GGGuess.hostChallenge(data.code, function () { sendInviteReply(fromId, data, "yes"); });
+        return;
+      }
       if (typeof hostRoom === "function") {
         toastSafe("بنجهز الغرفة، استنى صاحبك ثانية");
         leaveChatForMatch();
@@ -629,6 +663,11 @@
       }
       toastSafe("@" + (q.name || "") + " قبل! بندخل الماتش");
       leaveChatForMatch();
+      if (data.game === "guess") {
+        if (window.GGGuess && typeof window.GGGuess.joinChallenge === "function") window.GGGuess.joinChallenge(data.code);
+        else toastSafe("مش قادر أدخل الغرفة");
+        return;
+      }
       if (typeof joinRoom === "function") joinRoom(data.code, data.game || "draft");
       else toastSafe("مش قادر أدخل الغرفة");
       return;
@@ -1185,28 +1224,66 @@
     if (del) del.onclick = function () { removeFriend(friend); };
   }
 
+  /* قايمة التحدي (من غير ديفيجن): دريفت الكروت · تحديات · مود المدرب · تشكيلتي */
   function chooseChallenge(friend) {
     closeSheet();
-    var hasClub = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club);
+    sheetButtons(friend, "تحدي <span dir=\"ltr\">@" + esc(friend.username) + "</span>",
+      "اختار نوع الماتش. صاحبك هيجيله بوب قبول أو رفض.", [
+        { label: "دريفت الكروت", go: function () { draftModesSheet(friend); } },
+        { label: "تحديات", go: function () { infoSheet(friend); } },
+        { label: "مود المدرب", go: function () { clubOnlyChallenge(friend, "coach", "وضع المدرب"); } },
+        { label: "تشكيلتي", go: function () { clubOnlyChallenge(friend, "club", "ماتش بتشكيلتي"); } }
+      ]);
+  }
+
+  /* دريفت الكروت: اختيارين بس — كروت مخفية أو اختار لاعب */
+  function draftModesSheet(friend) {
+    sheetButtons(friend, "دريفت الكروت", "اختار نوع الدريفت اللي هتحدى بيه صاحبك.", [
+      { label: "كروت مخفية", go: function () { challenge(friend, "draft", { draftMode: "hidden" }); } },
+      { label: "اختار لاعب", go: function () { challenge(friend, "draft", { draftMode: "choice" }); } }
+    ]);
+  }
+
+  /* تحديات: مين اللاعب حاليًا، والباقي لما يتعمل */
+  function infoSheet(friend) {
+    sheetButtons(friend, "تحديات", "اختار التحدي اللي هتبعته لصاحبك.", [
+      { label: "مين اللاعب؟", go: function () { challenge(friend, "guess"); } }
+    ]);
+  }
+
+  /* مود المدرب وتشكيلتي محتاجين تشكيلة محفوظة عنده */
+  function clubOnlyChallenge(friend, gameType, label) {
+    if (!hasClub()) { toastSafe("محتاج تشكيلة الأول عشان تلعب " + label); return; }
+    challenge(friend, gameType);
+  }
+
+  /* شيت أزرار عام: كل زرار بيفتح حاجة، وآخر زرار بيرجع للقايمة اللي فوقه */
+  function sheetButtons(friend, title, sub, entries) {
+    closeSheet();
     var overlay = document.createElement("div");
     overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-sheet", "");
-    overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
-      '<div class="ggf-nm">تحدي <span dir="ltr">@' + esc(friend.username) + '</span></div>' +
-      '<div class="ggf-sub">اختار نوع الماتش. صاحبك هيجيله بوب قبول أو رفض.</div>' +
-      '<button class="ggf-btn" id="ggf-c-draft">درافت كروت</button>' +
-      (hasClub ? '<button class="ggf-btn g" id="ggf-c-club">بتشكيلتي</button>' : '') +
-      (hasClub ? '<button class="ggf-btn g" id="ggf-c-coach">وضع المدرب</button>' : '') +
-      '<button class="ggf-btn g" id="ggf-c-cancel">إلغاء</button>' +
+    var html = '<div class="pick-dialog"><div class="ggf-sheet">' +
+      '<div class="ggf-nm">' + title + '</div>' +
+      '<div class="ggf-sub">' + esc(sub) + '</div>';
+    for (var i = 0; i < entries.length; i++) {
+      html += '<button class="ggf-btn' + (i ? " g" : "") + '" type="button" data-i="' + i + '">' + esc(entries[i].label) + '</button>';
+    }
+    html += '<button class="ggf-btn g" type="button" data-back="1">رجوع</button>' +
       '</div></div>';
+    overlay.innerHTML = html;
     overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
     document.body.appendChild(overlay);
-    document.getElementById("ggf-c-cancel").onclick = function () { overlay.remove(); };
-    document.getElementById("ggf-c-draft").onclick = function () { overlay.remove(); challenge(friend, "draft"); };
-    var club = document.getElementById("ggf-c-club");
-    if (club) club.onclick = function () { overlay.remove(); challenge(friend, "club"); };
-    var coachBtn = document.getElementById("ggf-c-coach");
-    if (coachBtn) coachBtn.onclick = function () { overlay.remove(); challenge(friend, "coach"); };
+    Array.prototype.forEach.call(overlay.querySelectorAll("[data-i]"), function (b) {
+      b.onclick = function () {
+        var entry = entries[Number(b.getAttribute("data-i"))];
+        if (!entry) return;
+        overlay.remove();
+        entry.go();
+      };
+    });
+    var backBtn = overlay.querySelector("[data-back]");
+    if (backBtn) backBtn.onclick = function () { overlay.remove(); chooseChallenge(friend); };
   }
 
   /* ---------- الشات ---------- */

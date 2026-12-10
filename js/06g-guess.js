@@ -844,7 +844,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     if (typeof Peer === "undefined") { toast("مكتبة الاتصال لسه بتحمّل، جرّب تاني"); return null; }
     return true;
   }
-  function hostRoom(code) {
+  function hostRoom(code, onReady) {
     if (!peerSetup()) return;
     const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
     Promise.resolve(opts).then(config => {
@@ -853,6 +853,7 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       peer.on("open", () => {
         const st = $("ggq-state");
         if (st) st.textContent = "الغرفة جاهزة";
+        if (typeof onReady === "function") { try { onReady() } catch (e) { } }
       });
       peer.on("connection", c => {
         G.net.conn = c;
@@ -873,8 +874,9 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       });
     }).catch(() => toast("مش قادر أفتح الغرفة"));
   }
-  function joinRoom(code) {
+  function joinRoom(code, attempt) {
     if (!peerSetup()) return;
+    attempt = attempt || 1;
     const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
     Promise.resolve(opts).then(config => {
       const peer = new Peer(undefined, config || {});
@@ -882,12 +884,50 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       peer.on("open", () => {
         const c = peer.connect("ggq-" + code, { reliable: true });
         G.net.conn = c;
-        c.on("open", () => { });
+        c.on("open", () => { const st = $("ggq-state"); if (st) st.textContent = "اتوصلنا"; });
         c.on("data", d => onNet(d));
         c.on("close", () => toast("الخصم خرج"));
       });
-      peer.on("error", () => toast("مش قادر أدخل الغرفة — اتأكد من الكود"));
+      peer.on("error", () => {
+        /* غرفة صاحبك لسه بتتجهز: نجرّب تاني بدل ما نطرده */
+        if (attempt < 6 && !(G.net && G.net.conn && G.net.conn.open)) {
+          try { peer.destroy(); } catch (e) { }
+          const st = $("ggq-state");
+          if (st) st.textContent = "بنجهز الغرفة...";
+          setTimeout(() => joinRoom(code, attempt + 1), 2000);
+          return;
+        }
+        toast("مش قادر أدخل الغرفة — اتأكد من الكود");
+      });
     }).catch(() => toast("مش قادر أدخل الغرفة"));
+  }
+
+  /* ===== تحدي من قايمة الأصدقاء: نفس الغرفة، من غير كود على الشاشة ===== */
+  function screenChallengeWait(joining) {
+    app.innerHTML = `
+  <main class="ggq">
+    <div class="ggq-head"><h1>مين اللاعب؟</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
+    <div class="ggq-spacer"></div>
+    <div class="ggq-lab"><span>${joining ? "بندخل على صاحبك" : "مستني صاحبك"}</span><span id="ggq-state">${joining ? "بنوصل..." : "بنجهز الغرفة..."}</span></div>
+    <div class="ggq-spacer"></div>
+  </main>`;
+    $("ggq-bk").onclick = () => { closeNet(); back(); };
+  }
+  /* اللي بيقبل التحدي بيفتح الغرفة، وبيبعت "قبلت" لما الغرفة تبقى جاهزة */
+  function hostChallenge(code, onReady) {
+    injectCSS();
+    stopTimer();
+    G.mode = "online"; G.host = true; G.code = code; G.over = false;
+    screenChallengeWait(false);
+    hostRoom(String(code).toLowerCase(), onReady);
+  }
+  /* اللي بعت التحدي بيدخل غرفة صاحبه */
+  function joinChallenge(code) {
+    injectCSS();
+    stopTimer();
+    G.mode = "online"; G.host = false; G.code = code; G.over = false;
+    screenChallengeWait(true);
+    joinRoom(String(code).toLowerCase());
   }
 
   function onNet(d) {
@@ -970,5 +1010,5 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     }
   }
 
-  window.GGGuess = { open, info, art: ART, home: () => { injectCSS(); screenHome(); }, onNet };
+  window.GGGuess = { open, info, art: ART, home: () => { injectCSS(); screenHome(); }, onNet, hostChallenge, joinChallenge };
 })();
