@@ -23989,5 +23989,262 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Lazio",
     "league": "Serie A"
+  },
+  {
+    "n": "Piotr Zieliński",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-piotr-zielinski-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Carlos Augusto",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CB",
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-carlos-augusto-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Curtis Jones",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-curtis-jones-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Benjamin Pavard",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-benjamin-pavard-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Djed Spence",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-djed-spence-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Luis Henrique",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-luis-henrique-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Andy Diouf",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-andy-diouf-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Aleksandar Stanković",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aleksandar-stankovic-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Josep Martínez",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-josep-martinez-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
+  },
+  {
+    "n": "Raffaele Di Gennaro",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 18,
+      "def": 34,
+      "gk": 68
+    },
+    "art": "./assets/custom-cards/custom-raffaele-di-gennaro-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter",
+    "league": "Serie A"
   }
 ];
