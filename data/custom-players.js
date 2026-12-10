@@ -24495,5 +24495,342 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "West Ham United",
     "league": "Premier League"
+  },
+  {
+    "n": "Davide Zappacosta",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RB",
+      "LB"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-davide-zappacosta-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mario Pašalić",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-mario-pasalic-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Odilon Kossounou",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-odilon-kossounou-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giorgio Scalvini",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-giorgio-scalvini-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Raoul Bellanova",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-raoul-bellanova-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nicola Zalewski",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-nicola-zalewski-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Sead Kolašinac",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-sead-kolasinac-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lazar Samardžić",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lazar-samardzic-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giacomo Raspadori",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM",
+      "LW",
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giacomo-raspadori-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Gianluca Scamacca",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gianluca-scamacca-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Eljif Elmas",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "North Macedonia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-eljif-elmas-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nikola Krstović",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Montenegro",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nikola-krstovic-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Kamaldeen Sulemana",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "ST",
+      "LW"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kamaldeen-sulemana-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
   }
 ];
