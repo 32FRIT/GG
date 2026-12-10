@@ -27507,5 +27507,468 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Levante UD",
     "league": "LaLiga"
+  },
+  {
+    "n": "Alemão",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alemao-ray.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Raúl De Tomás",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-raul-de-tomas-ray.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Etienne Eto'o",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Cameroon",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 54,
+      "def": 18,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-etienne-eto-o-ray.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Rayo Vallecano",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Omari Hutchinson",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-omari-hutchinson-not.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Dilane Bakwa",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dilane-bakwa-not.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Zach Abbott",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 25,
+      "mid": 42,
+      "def": 63,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-zach-abbott-not.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nottingham Forest",
+    "league": "Premier League"
+  },
+  {
+    "n": "Marten de Roon",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-marten-de-roon-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Honest Ahanor",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-honest-ahanor-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mitchel Bakker",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mitchel-bakker-ata.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atalanta",
+    "league": "Serie A"
+  },
+  {
+    "n": "Moise Kean",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 84,
+      "mid": 73,
+      "def": 37,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-moise-kean-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Albert Guðmundsson",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "nat": "Iceland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-albert-gu-mundsson-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Rolando Mandragora",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-rolando-mandragora-fio.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fiorentina",
+    "league": "Serie A"
+  },
+  {
+    "n": "Javi Galán",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-javi-galan-cel.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Carles Pérez",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-carles-perez-cel.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Celta Vigo",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Lucas Perri",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-lucas-perri-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Wilfried Gnonto",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "RW",
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-wilfried-gnonto-lee.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Leeds United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Neil El Aynaoui",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-neil-el-aynaoui-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AS Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Robinio Vaz",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-robinio-vaz-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AS Roma",
+    "league": "Serie A"
   }
 ];
