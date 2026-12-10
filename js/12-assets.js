@@ -591,6 +591,9 @@
       };
       guarded.__ggAssetGuarded = true;
       guarded.__ggAssetOriginal = fn;
+      /* اسم الدالة لازم يفضل زي الأصل: شريط التابات بيعرف الشاشة من الاسم
+         (screenModes)، ولو الاسم اتغيّر لـ"guarded" الشريط بيختفي. */
+      try { Object.defineProperty(guarded, "name", { value: name || fn.name || "guarded", configurable: true }) } catch (_) { }
       return guarded;
     }
     if (window.GGGames && typeof window.GGGames.screen === "function") {
