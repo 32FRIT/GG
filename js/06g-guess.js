@@ -201,6 +201,49 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 .ggq-pick-empty{padding:14px 10px;text-align:center;font-size:11.5px;font-weight:800;color:#8fb8a4}
 .ggq-hero .h-side .fc.custom-player-card,.ggq-pickrow .fc.custom-player-card{width:100%!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .ggq-hero .h-side .fc-card-art,.ggq-pickrow .fc-card-art{background:none!important;animation:none!important}
+/* كارتك في لوحة الماتش: نفس مقاس كارت الخصم */
+.ggq-side .fc.custom-player-card{width:88px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.ggq-side .fc-card-art{background:none!important;animation:none!important}
+/* زرارين تحت في شاشة البداية: طريقة اللعب + ابدأ اللعب */
+.ggq-cta{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch;flex:0 0 auto}
+.ggq-cta .btn{width:100%;min-height:clamp(44px,7dvh,56px);font-size:clamp(13px,1.9dvh,15px)!important}
+.ggq-cta .ggq-help{width:clamp(52px,8.6dvh,60px)!important;min-width:0;padding:0!important;display:grid;place-items:center;border-radius:16px}
+.ggq-cta .ggq-help svg{width:clamp(22px,3.5dvh,26px);height:auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+/* طريقة اللعب بقت بوب فوق شاشة البداية */
+.ggq-modal{position:fixed;inset:0;z-index:960;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,10,6,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ggq-modal[hidden]{display:none}
+.ggq-modal-card{width:100%;max-width:430px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;gap:clamp(6px,1.1dvh,10px);padding:13px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(165deg,#12271d,#08160f);border:1px solid rgba(46,224,138,.34);box-shadow:0 30px 60px -24px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.ggq-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto}
+.ggq-modal-head b{font-size:clamp(14px,2.2dvh,17px);font-weight:900}
+.ggq-modal .ggq-steps{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;gap:clamp(4px,.9dvh,9px)}
+.ggq-modal .ggq-step{padding:clamp(6px,1.3dvh,14px) 12px;border-radius:clamp(12px,2dvh,17px);gap:clamp(8px,1.3dvh,11px)}
+.ggq-modal .ggq-step span{font-size:clamp(10.5px,1.55dvh,13px);line-height:1.32}
+.ggq-modal .ggq-step i{width:clamp(22px,3.6dvh,30px);height:clamp(22px,3.6dvh,30px);font-size:clamp(10px,1.7dvh,14px);border-radius:clamp(8px,1.4dvh,11px)}
+body.ggq-modal-open{overflow:hidden}
+/* ===== ملاءمة شاشة البداية لارتفاع الشاشة: مفيش سكرول والزرارين ظاهرين ===== */
+#app:has(.ggq.spread){height:100dvh;min-height:0;overflow:hidden}
+.ggq.spread{height:100%;min-height:0!important;overflow:hidden;justify-content:space-around;gap:clamp(4px,.9dvh,11px)}
+.ggq.spread>.ggq-hero{flex:0 1 auto;min-height:84px;max-height:150px;overflow:hidden;padding:clamp(6px,1.3dvh,12px) 12px!important}
+.ggq.spread>.ggq-hero .h-side>span,.ggq.spread>.ggq-hero .h-side .fc{width:clamp(50px,9.2dvh,92px)!important}
+.ggq.spread>.ggq-hero .vs{width:clamp(28px,4.6dvh,44px)!important;height:clamp(28px,4.6dvh,44px)!important;font-size:clamp(9px,1.4dvh,12px)!important}
+.ggq.spread>.ggq-hero .h-side small{font-size:clamp(9px,1.25dvh,10.5px)}
+.ggq.spread>.ggq-mode{flex:0 0 auto;padding:clamp(7px,1.5dvh,12px) 13px!important;border-radius:clamp(16px,2.4dvh,20px)!important;gap:clamp(6px,1.1dvh,9px)!important}
+.ggq.spread>.ggq-mode .art{width:clamp(38px,6.8dvh,56px)!important;height:clamp(38px,6.8dvh,56px)!important}
+.ggq.spread>.ggq-mode .col{gap:clamp(4px,.9dvh,7px)!important}
+.ggq.spread>.ggq-mode .txt b{font-size:clamp(13px,1.9dvh,15.5px)!important}
+.ggq.spread>.ggq-mode .txt small{font-size:clamp(9.5px,1.3dvh,10.5px)!important}
+.ggq.spread>.ggq-mode .ggq-mchoice{padding:clamp(4px,.8dvh,6px) 4px!important;font-size:clamp(10px,1.35dvh,11px)!important}
+.ggq.spread>.ggq-pickwrap .ggq-searchbox input{padding:clamp(7px,1.5dvh,13px) 0}
+.ggq.spread>.ggq-set{flex:0 0 auto;gap:clamp(3px,.7dvh,6px)}
+.ggq.spread>.ggq-set .ggq-setrow{padding:clamp(2px,.65dvh,5px) 8px!important}
+.ggq.spread>.ggq-set .ggq-setrow .ggq-size{padding:clamp(2px,.6dvh,5px) 7px!important;font-size:clamp(9.5px,1.35dvh,10.5px)!important}
+.ggq.spread>.ggq-set .ggq-setlab,.ggq.spread>.ggq-set .ggq-val{font-size:clamp(9.5px,1.35dvh,10.5px)!important}
+@media (max-height:520px){
+  #app:has(.ggq.spread){height:auto;overflow:visible}
+  .ggq.spread{height:auto;min-height:calc(100dvh - 44px);overflow:visible;justify-content:flex-start}
+  .ggq.spread>.ggq-set{overflow:visible}
+}
 /* كارت المود في شاشة ابدأ اللعب */
 `;
   function injectCSS() {
@@ -303,13 +346,15 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     card.querySelectorAll("[data-playmode]").forEach(x => x.classList.toggle("on", x.getAttribute("data-playmode") === mode));
     if (sub) { sub.innerHTML = subPicksHTML(); bindSubPicks(); }
   }
+  /* زرار «ابدأ اللعب» بيمشي على المود المختار: أونلاين يفتح غرفة، AI يبدأ ماتش */
+  function startSelectedMode() {
+    if (G.playMode === "online") { const pick = G.onlinePick || "random"; go(() => screenOnline(pick)); }
+    else startLocal(G.level);
+  }
   function bindModeCard() {
     const card = document.querySelector(".ggq-modecard");
     if (!card) return;
-    card.onclick = () => {
-      if (G.playMode === "online") { const pick = G.onlinePick || "random"; go(() => screenOnline(pick)); }
-      else startLocal(G.level);
-    };
+    card.onclick = startSelectedMode;
     card.querySelectorAll("[data-playmode]").forEach(el => {
       el.onclick = ev => { ev.stopPropagation(); setPlayMode(el.getAttribute("data-playmode")); };
     });
@@ -420,13 +465,13 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       <div class="ggq-setrow"><span class="ggq-setlab">عدد الجولات</span><span class="ggq-sizes">${ROUNDS.map(v => `<span class="ggq-size${(G.rounds === v) ? " on" : ""}" data-rounds="${v}">${v}</span>`).join("")}</span></div>
       <div class="ggq-setrow"><span class="ggq-setlab">تايمر الدور</span><span class="ggq-sizes">${TIMERS.map(v => `<span class="ggq-size${(G.turnSecs === v) ? " on" : ""}" data-timer="${v}">${v ? v + " ث" : "من غير تايمر"}</span>`).join("")}</span></div>
     </div>
-    <div class="ggq-goldline"><span>3 تخمينات لكل دور</span><span id="ggq-rlabel">${G.rounds === 1 ? "جولة واحدة" : "ماتش من " + G.rounds + " جولات"}</span></div>
-    <button class="btn g w" type="button" id="ggq-how">طريقة اللعب</button>
+    <div class="ggq-cta"><button class="btn" type="button" id="ggq-start">ابدأ اللعب</button><button class="btn g ggq-help" type="button" id="ggq-how" aria-label="طريقة اللعب" title="طريقة اللعب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.4c-.8.35-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/></svg></button></div>
   </main>`;
     $("ggq-bk").onclick = () => go(screenInfo);
     bindModeCard();
     bindPick();
-    $("ggq-how").onclick = () => go(screenHow);
+    $("ggq-how").onclick = openHow;
+    $("ggq-start").onclick = startSelectedMode;
     document.querySelectorAll(".ggq-size").forEach(el => {
       el.onclick = ev => {
         ev.stopPropagation();
@@ -443,8 +488,6 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
         G.rounds = Number(el.getAttribute("data-rounds")) || 1;
         document.querySelectorAll("[data-rounds]").forEach(x => x.classList.remove("on"));
         el.classList.add("on");
-        const rl = document.getElementById("ggq-rlabel");
-        if (rl) rl.textContent = G.rounds === 1 ? "جولة واحدة" : "ماتش من " + G.rounds + " جولات";
       };
     });
     document.querySelectorAll("[data-timer]").forEach(el => {
@@ -457,23 +500,34 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
     });
   }
 
-  /* ================= طريقة اللعب ================= */
-  function screenHow() {
-    stopTimer();
-    app.innerHTML = `
-  <main class="ggq spread">
-    <div class="ggq-head"><h1>طريقة اللعب</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
-    <div class="ggq-howart">${ART}</div>
+  /* ================= طريقة اللعب (بوب فوق شاشة البداية) ================= */
+  function openHow() {
+    closeHow();
+    const box = document.createElement("div");
+    box.className = "ggq-modal";
+    box.id = "ggq-how-modal";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "طريقة اللعب");
+    box.innerHTML = `
+  <div class="ggq-modal-card">
+    <div class="ggq-modal-head"><b>طريقة اللعب</b><button class="btn g sm" type="button" id="ggq-how-close">تمام</button></div>
     <div class="ggq-steps">
       <div class="ggq-step"><i>1</i><span>كل واحد بياخد كارت مخفي، ومحدش يشوف كارت التاني.</span></div>
       <div class="ggq-step"><i>2</i><span>كل جولة بتسحب ${G.poolSize ? G.poolSize + " لاعب" : "كل اللاعبين"}، والكارت المخفي واحد منهم.</span></div>
       <div class="ggq-step"><i>3</i><span>اسأل من القايمة، والرد نعم أو لا من بيانات اللاعب. عندك لحد ${E().questionsFor(G.poolSize)} سؤال و3 تخمينات.</span></div>
       <div class="ggq-step"><i>4</i><span>أول واحد يخمّن صح ياخد النقطة، وأول 3 نقط يكسب.</span></div>
     </div>
-    <button class="btn w" type="button" id="ggq-play">يلا نلعب</button>
-  </main>`;
-    $("ggq-bk").onclick = () => go(screenHome);
-    $("ggq-play").onclick = () => startLocal(G.level);
+  </div>`;
+    document.body.appendChild(box);
+    document.body.classList.add("ggq-modal-open");
+    box.addEventListener("click", ev => { if (ev.target === box) closeHow(); });
+    $("ggq-how-close").onclick = closeHow;
+  }
+  function closeHow() {
+    const box = $("ggq-how-modal");
+    if (box) box.remove();
+    document.body.classList.remove("ggq-modal-open");
   }
 
   /* ================= بداية الجولة ================= */
@@ -587,7 +641,8 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
       <button class="btn g" type="button" id="ggq-rand" ${G.turn === "me" ? "" : "disabled"}>سؤال عشوائي</button>
     </div>
   </main>`;
-    $("ggq-my-card").innerHTML = backCard();
+    const myP = E().player(G.myTarget);
+    $("ggq-my-card").innerHTML = myP ? cardHTML(myP, "ggq-board-card") : backCard();
     $("ggq-op-card").innerHTML = backCard();
     document.querySelectorAll("[data-q]").forEach(el => {
       el.onclick = () => askQuestion(el.getAttribute("data-q"));
