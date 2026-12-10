@@ -63,6 +63,12 @@
 .ggq-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#9dbdb0;padding:0 3px}
 .ggq-list{display:flex;flex-direction:column;gap:8px}
 .ggq.play{height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);overflow:hidden}
+/* مفيش سكرول في شاشة اللعب: الصفحة مقفولة، والبوكس بتاع الأسئلة هو اللي بيتحرك.
+   الشاشة بتاخد ارتفاع #app الفعلي (بعد ما شريط التابات ياخد مكانه) فالكومبوزر
+   مش بيتغطى ولا بيتقطع. */
+body:has(.ggq.play){overflow:hidden;overscroll-behavior:none}
+#app:has(.ggq.play){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+#app:has(.ggq.play)>main.ggq.play{flex:1 1 auto;height:auto;max-height:100%;min-height:0}
 .ggq.play .ggq-list{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding-bottom:2px}
 .ggq.play .ggq-spacer{display:none}
 .ggq-soon{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:20px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.02);color:#8fb8a4}
@@ -633,6 +639,9 @@ body.ggq-modal-open{overflow:hidden}
     G.roundSeed = Math.floor(Math.random() * 1e9);
     G.oppQueue = 1; G.turnNo = 1;
     G.deadline = 0; G.deadlineSeq = 0; G.deadlineTurn = -1;
+    stopAllResend();
+    G.lastAnswered = null;
+    G.lastAnsQ = null;
   }
 
   /* ================= بداية الجولة ================= */
@@ -680,10 +689,11 @@ body.ggq-modal-open{overflow:hidden}
     stopTimer();
     const total = Number(G.turnSecs) || 0;
     const secsEl = $("ggq-secs"), ring = $("ggq-ring");
-    const myTurn = G.turn === "me" && !G.pendingAns && !G.pendingAsk;
-    const oppTurn = G.turn === "opp" && !G.pendingAns && !G.pendingAsk;
-    /* في وسط سؤال/رد مفيش تايمر، وفي دور الكمبيوتر كمان */
-    const live = total > 0 && (myTurn || (oppTurn && G.mode === "online"));
+    const online = G.mode === "online";
+    const owner = G.turn === "me";          // الدور دوري؟
+    /* العد بيمشي طول الدور: على دوري، وعلى دور الخصم، وفي وسط السؤال والرد.
+       في الكمبيوتر بس بيفضل زي الأول: بيعد على دوري أنا. */
+    const live = total > 0 && !G.over && (online || owner);
     if (!live) {
       /* مفيش شرطة في أي حالة: بنعرض آخر رقم معروف بدل ما الرقم يختفي */
       if (secsEl) secsEl.textContent = "0:" + String(G.secs || total || 0).padStart(2, "0");
@@ -692,24 +702,28 @@ body.ggq-modal-open{overflow:hidden}
     }
     /* اللحظة المشتركة: صاحب الدور بيعتمدها بوقت المضيف، واللي مستني بياخدها منه
        عشان الاتنين يشوفوا نفس الرقم ويقفلوا في نفس اللحظة */
-    if (myTurn) {
-      if (G.deadlineTurn !== G.turnNo || !G.deadline || G.deadline <= netMono()) {
-        G.deadlineTurn = G.turnNo;
-        G.deadline = announceTurnDeadline(total * 1000, "guess", send);
-        G.deadlineSeq = sharedSeq;
+    if (online) {
+      if (owner) {
+        if (G.deadlineTurn !== G.turnNo || !G.deadline || G.deadline <= netMono()) {
+          G.deadlineTurn = G.turnNo;
+          G.deadline = announceTurnDeadline(total * 1000, "guess", send);
+          G.deadlineSeq = sharedSeq;
+        }
+      } else {
+        const shared = netSharedDeadline("guess");
+        if (shared && shared.seq > (G.deadlineSeq || 0) && shared.deadline > netMono()) {
+          G.deadlineSeq = shared.seq;
+          G.deadline = shared.deadline;
+        } else if (!G.deadline || G.deadline <= netMono()) {
+          /* إعلان الخصم لسه في السكة: بنعرض المدة الكاملة لحد ما يوصل */
+          G.deadline = netMono() + total * 1000;
+        }
       }
     } else {
-      const shared = netSharedDeadline("guess");
-      if (shared && shared.seq > (G.deadlineSeq || 0) && shared.deadline > netMono()) {
-        G.deadlineSeq = shared.seq;
-        G.deadline = shared.deadline;
-      } else if (!G.deadline || G.deadline <= netMono()) {
-        /* إعلان الخصم لسه في السكة: بنعرض المدة الكاملة لحد ما يوصل */
-        G.deadline = netMono() + total * 1000;
-      }
+      G.deadline = netMono() + total * 1000;
     }
     const tick = () => {
-      if (!myTurn) {
+      if (online && !owner) {
         const shared = netSharedDeadline("guess");
         if (shared && shared.seq > (G.deadlineSeq || 0) && shared.deadline > netMono()) {
           G.deadlineSeq = shared.seq;
@@ -726,10 +740,12 @@ body.ggq-modal-open{overflow:hidden}
       if (left > 0) return;
       stopTimer();
       /* اللي مستني بيفتح الدور برسالة الخصم، مش بساعته */
-      if (!myTurn || G.over) return;
+      if (!owner || G.over) return;
+      /* مستني رد على سؤالي: مش دور حد، والرقم بيقف على صفر عند الاتنين */
+      if (online && (G.pendingAsk || G.pendingAns)) return;
       toast("الوقت خلص — الدور للخصم");
       /* من غير الرسالة دي كان الخصم يفضل مستني للأبد */
-      if (G.mode === "online") send({ t: "g-timeout" });
+      if (online) send({ t: "g-timeout" });
       G.turnNo = (G.turnNo || 1) + 1;
       G.turn = "opp";
       screenPlay();
@@ -809,16 +825,16 @@ body.ggq-modal-open{overflow:hidden}
     const footer = answering
       ? `<div class="ggq-answerbar"><button class="btn" type="button" id="ggq-yes">نعم</button><button class="btn g" type="button" id="ggq-no">لا</button></div>`
       : waiting
-        ? `<div class="ggq-waitline"><span class="spin"></span>مستني رد الخصم…</div>`
+        ? `<div class="ggq-waitline"><span class="spin"></span>${G.netBad ? "الاتصال واقف — بنحاول نوصل تاني…" : "مستني رد الخصم…"}</div>`
         : myTurn
           ? `<div class="ggq-verify" id="ggq-verify"></div><div class="ggq-composer"><input id="ggq-ask-in" type="text" placeholder="اكتب سؤالك أو اختار من المكتبة…" maxlength="70" autocomplete="off"><button class="btn" type="button" id="ggq-ask-go">اسأل</button></div>`
-          : `<div class="ggq-waitline">دور الخصم…</div>`;
+          : `<div class="ggq-waitline">${G.netBad ? "الاتصال واقف — بنحاول نوصل تاني…" : "دور الخصم…"}</div>`;
     app.innerHTML = `
   <main class="ggq play">
     <div class="ggq-head"><h1>مين اللاعب؟</h1><span style="display:flex;gap:6px;align-items:center"><span class="ggq-chip">دور ${G.turnNo || 1}</span><button class="btn g sm" id="ggq-exit" type="button">خروج</button></span></div>
     <div class="ggq-board">
       <div class="ggq-side${myTurn ? " turn" : ""}"><span class="lab">أنت</span><span id="ggq-my-card"></span><span class="sc">${G.scoreMe}</span></div>
-      <div class="ggq-timer" id="ggq-ring"><b id="ggq-secs">0:${String(G.turnSecs || 20).padStart(2, "0")}</b><small>${answering ? "ردّك" : myTurn ? "دورك" : "الخصم"}</small></div>
+      <div class="ggq-timer" id="ggq-ring"><b id="ggq-secs">0:${String(G.turnSecs || 20).padStart(2, "0")}</b><small>${G.pendingAns ? "ردّك" : G.turn === "me" ? "دورك" : "الخصم"}</small></div>
       <div class="ggq-side${G.turn === "opp" && !answering ? " turn" : ""}"><span class="lab">الخصم</span><span id="ggq-op-card"></span><span class="sc">${G.scoreOpp}</span></div>
     </div>
     <div class="ggq-datalab">بيانات كارتك — منها بجاوب على أسئلة الخصم</div>
@@ -848,6 +864,8 @@ body.ggq-modal-open{overflow:hidden}
       $("ggq-ask-in").onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); askTyped(); } };
       $("ggq-ask-in").oninput = verifyLine;
     }
+    /* الأونلاين: الساعة بتمشي على الشاشة دي طول الماتش، مش بس على دوري */
+    if (G.mode === "online" && !G.over) { startTimer(); netWatchStart(); }
     if ($("ggq-yes")) $("ggq-yes").onclick = () => answerPending(true);
     if ($("ggq-no")) $("ggq-no").onclick = () => answerPending(false);
     if (myTurn) startTimer();
@@ -885,11 +903,14 @@ body.ggq-modal-open{overflow:hidden}
       return;
     }
     const text = E().questionText(id) || id;
-    stopTimer();
+    if (G.mode !== "online") stopTimer();
     G.pendingAsk = { id, text, checkable: true };
     if (!G.myAsked.includes(id)) G.myAsked.push(id);
     G.boxTab = "asked";
-    if (G.mode === "online") send({ t: "gq", id, text, checkable: true });
+    if (G.mode === "online") {
+      send({ t: "gq", id, text, checkable: true });
+      startResend("ask", () => ({ t: "gq", id, text, checkable: true }));
+    }
     screenPlay();
     if (G.mode !== "online") scheduleAiAnswer();
   }
@@ -902,10 +923,13 @@ body.ggq-modal-open{overflow:hidden}
     const id = E().resolveText(text);
     if (id) return askById(id);
     if (G.mode === "online" && !(G.net && G.net.conn && G.net.conn.open)) return toast("مفيش اتصال بالخصم");
-    stopTimer();
+    if (G.mode !== "online") stopTimer();
     G.pendingAsk = { id: null, text, checkable: false };
     G.boxTab = "asked";
-    if (G.mode === "online") send({ t: "gq", id: null, text, checkable: false });
+    if (G.mode === "online") {
+      send({ t: "gq", id: null, text, checkable: false });
+      startResend("ask", () => ({ t: "gq", id: null, text, checkable: false }));
+    }
     screenPlay();
     if (G.mode !== "online") scheduleAiAnswer();
   }
@@ -936,7 +960,12 @@ body.ggq-modal-open{overflow:hidden}
   /* وصلني رد على سؤالي — بتراجعه على كارت الخصم المخفي */
   function receiveAnswer(msg) {
     const q = G.pendingAsk;
-    if (!q) return;
+    if (!q) {
+      /* تكرار لرد وصل قبل كده: بنأكده تاني عشان الطرف التاني يبطّل يبعت */
+      const last = G.lastAnswered;
+      if (last && last.text === (msg.text || last.text) && !!msg.ok === last.ok) send({ t: "gack" });
+      return;
+    }
     const checkable = !!q.checkable && !!q.id && E().isCheckable(q.id);
     const truth = checkable ? E().answerOf(q.id, G.oppTarget) : null;
     const lie = checkable && truth !== null && !!msg.ok !== truth;
@@ -944,6 +973,9 @@ body.ggq-modal-open{overflow:hidden}
     G.myAnswers.push({ id: q.id || "free", text, ok: !!msg.ok, lie, truth });
     G.log.push({ by: "me", id: q.id || null, text, ans: !!msg.ok, checkable, lie, truth });
     G.pendingAsk = null;
+    stopResend("ask");
+    G.lastAnswered = { text: text, ok: !!msg.ok };
+    send({ t: "gack" });
     G.myQ = Math.max(0, (G.myQ || 0) - 1);
     if (lie) { G.myQ += 2; toast("الخصم كدب — خدت سؤالين زيادة"); }
     G.turnNo = (G.turnNo || 1) + 1;
@@ -954,7 +986,7 @@ body.ggq-modal-open{overflow:hidden}
 
   /* سؤال وصلني من الخصم: بعرضه وبرد بإيدي */
   function showAnswerPrompt(q) {
-    stopTimer();
+    if (G.mode !== "online") stopTimer();
     G.pendingAns = {
       id: q.id || null,
       text: q.text || (q.id ? E().questionText(q.id) : ""),
@@ -975,7 +1007,13 @@ body.ggq-modal-open{overflow:hidden}
     G.oppQ = Math.max(0, (G.oppQ || 0) - 1);
     if (lie) G.oppQ += 2;      /* اللي سأل بياخد سؤالين — واللي كدب مش بياخد حاجة */
     G.pendingAns = null;
-    if (G.mode === "online") send({ t: "ga", id: q.id, ok: !!ok, text: q.text });
+    if (G.mode === "online") {
+      const payload = { t: "ga", id: q.id, ok: !!ok, text: q.text };
+      G.lastAnsQ = { id: q.id || null, text: q.text };
+      G.lastAnsOk = !!ok;
+      send(payload);
+      startResend("ans", () => payload);
+    }
     if ((G.oppQueue || 1) > 1) {
       G.oppQueue--;
       G.turn = "opp";
@@ -1170,6 +1208,8 @@ body.ggq-modal-open{overflow:hidden}
     return Array.from({ length: 5 }, () => A[Math.floor(Math.random() * A.length)]).join("");
   }
   function closeNet() {
+    stopAllResend();
+    netWatchStop();
     try { if (G.net && G.net.conn) G.net.conn.close(); } catch (e) { }
     try { if (G.net && G.net.peer) G.net.peer.destroy(); } catch (e) { }
     G.net = null;
@@ -1200,6 +1240,45 @@ body.ggq-modal-open{overflow:hidden}
 
   function send(msg) {
     try { if (G.net && G.net.conn && G.net.conn.open) G.net.conn.send(msg); } catch (e) { }
+  }
+  /* ===== تسليم مؤكد =====
+     قناة الويب-آر-تي سي بتبان مفتوحة وهي مش بتوصل، وساعتها الطرف التاني بيفضل
+     مستني للأبد. فالسؤال والرد بيتعادوا كل شوية لحد ما يوصل إشعار بالوصول. */
+  const RESEND_MS = 2200;
+  function startResend(kind, makeMsg) {
+    stopResend(kind);
+    G["rs_" + kind] = setInterval(() => {
+      if (!(G.net && G.net.conn && G.net.conn.open)) return;
+      try { send(makeMsg()); } catch (e) { }
+    }, RESEND_MS);
+  }
+  function stopResend(kind) {
+    const k = "rs_" + kind;
+    if (G[k]) { clearInterval(G[k]); G[k] = null; }
+  }
+  function stopAllResend() { stopResend("ask"); stopResend("ans"); }
+  /* ===== نبض الاتصال =====
+     القناة ممكن تفضل "مفتوحة" ومفيش حاجة بتوصل. بنبعت نبض كل ٤ ثواني، ولو
+     مفيش أي حاجة وصلت ١٤ ثانية بنقولها على الشاشة بدل الانتظار في صمت. */
+  function netWatchStart() {
+    if (G.netWatch) return;
+    G.lastIn = Date.now();
+    G.netWatch = setInterval(() => {
+      if (G.mode !== "online" || G.over || !G.net || !G.net.conn) {
+        clearInterval(G.netWatch); G.netWatch = null; return;
+      }
+      if (!G.net.conn.open) return;
+      send({ t: "ping", c: netMono() });
+      if (Date.now() - (G.lastIn || 0) > 14000 && !G.netBad) {
+        G.netBad = true;
+        try { if (G.net.peer && G.net.peer.disconnected) G.net.peer.reconnect(); } catch (e) { }
+        if (!G.over) screenPlay();
+      }
+    }, 4000);
+  }
+  function netWatchStop() {
+    if (G.netWatch) { clearInterval(G.netWatch); G.netWatch = null; }
+    G.netBad = false;
   }
   /* تبادل ping/pong على نفس القناة: منه بنقيس فرق عدّاد الضيف عن المضيف */
   function clockPing() { send({ t: "ping", c: netMono() }); }
@@ -1478,6 +1557,9 @@ body.ggq-modal-open{overflow:hidden}
 
   function onNet(d) {
     if (!d || typeof d !== "object" || !d.t) return;
+    G.lastIn = Date.now();
+    G.netBad = false;
+    if (d.t === "gack") { stopResend("ans"); return; }
     if (d.t === "ping") { send({ t: "pong", c: d.c, hr: netMono(), hs: netMono() }); return; }
     if (d.t === "pong") {
       if (!netHostSide && typeof d.c === "number" && typeof d.hr === "number" && typeof d.hs === "number") {
@@ -1492,6 +1574,7 @@ body.ggq-modal-open{overflow:hidden}
       toast("خلص وقت الخصم — الدور ليك");
       G.turnNo = (G.turnNo || 1) + 1;
       G.pendingAsk = null; G.pendingAns = null;
+      stopAllResend();
       G.turn = "me";
       screenPlay();
       return;
@@ -1550,6 +1633,14 @@ body.ggq-modal-open{overflow:hidden}
     /* الخصم بيسأل: بنعرض السؤال واللاعب بيرد بإيده */
     if (d.t === "gq") {
       const id = typeof d.id === "string" ? d.id : null;
+      const qText = typeof d.text === "string" ? d.text.slice(0, 120) : "";
+      /* نفس السؤال تاني (بعت نفسه): مش بنعيد عرضه ولا بنضيّع رد اتقال */
+      if (G.pendingAns && (G.pendingAns.id || null) === id && G.pendingAns.text === (qText || G.pendingAns.text)) return;
+      /* نسخة متأخرة من سؤال رديت عليه خلاص: بنبعت الرد تاني بدل ما نفتح السؤال من جديد */
+      if (G.lastAnsQ && (G.lastAnsQ.id || null) === id && G.lastAnsQ.text === qText) {
+        send({ t: "ga", id: id, ok: !!(G.lastAnsOk), text: G.lastAnsQ.text });
+        return;
+      }
       const text = typeof d.text === "string" && d.text ? d.text.slice(0, 120) : (id ? E().questionText(id) : "");
       if (!text) return;
       showAnswerPrompt({ id, text, checkable: !!id && d.checkable !== false });
