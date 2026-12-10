@@ -38815,5 +38815,589 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Porto",
     "league": "Liga Portugal"
+  },
+  {
+    "n": "Barış Alper Yılmaz",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "ST",
+      "LW"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-bar-s-alper-y-lmaz-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Gabriel Sara",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-gabriel-sara-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Uğurcan Çakır",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-ugurcan-cak-r-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Davinson Sánchez",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-davinson-sanchez-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Leroy Sané",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-leroy-sane-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Yunus Akgün",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "LM",
+      "RW"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-yunus-akgun-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Abdülkerim Bardakcı",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-abdulkerim-bardakc-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Mario Lemina",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Gabon",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-mario-lemina-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Roland Sallai",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Hungary",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-roland-sallai-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Wilfried Singo",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-wilfried-singo-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "İlkay Gündoğan",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ilkay-gundogan-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Lesley Ugochukwu",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lesley-ugochukwu-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Ismail Jakobs",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ismail-jakobs-gal.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Galatasaray",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Marco Asensio",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-marco-asensio-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Vedat Muriqi",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 83,
+      "mid": 72,
+      "def": 36,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-vedat-muriqi-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Nathan Aké",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-nathan-ake-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Kerem Aktürkoğlu",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW",
+      "CAM"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-kerem-akturkoglu-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Nélson Semedo",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-nelson-semedo-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Dorgeles Nene",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dorgeles-nene-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Oğuz Aydın",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oguz-ayd-n-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "İrfan Can Kahveci",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CDM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-irfan-can-kahveci-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
+  },
+  {
+    "n": "Archie Brown",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-archie-brown-fen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fenerbahçe",
+    "league": "Super Lig"
   }
 ];
