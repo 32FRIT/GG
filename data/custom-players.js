@@ -41034,5 +41034,463 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Real Betis",
     "league": "LaLiga"
+  },
+  {
+    "n": "Romano Schmid",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-romano-schmid-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Farès Ghedjemis",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fares-ghedjemis-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Antonio Raimondo",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-antonio-raimondo-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Luis Hasa",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Albania",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luis-hasa-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giorgi Kvernadze",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Georgia",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 60,
+      "def": 24,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giorgi-kvernadze-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lorenzo Palmisani",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 19,
+      "def": 35,
+      "gk": 69
+    },
+    "art": "./assets/custom-cards/custom-lorenzo-palmisani-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Seydou Fini",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-seydou-fini-fro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Frosinone",
+    "league": "Serie A"
+  },
+  {
+    "n": "Patrick Cutrone",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-patrick-cutrone-mon.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Monza",
+    "league": "Serie A"
+  },
+  {
+    "n": "Gustavo Varela",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gustavo-varela-mon.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Monza",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jay Robinson",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "RM",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jay-robinson-mon.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Monza",
+    "league": "Serie A"
+  },
+  {
+    "n": "Omari Forson",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-omari-forson-mon.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Monza",
+    "league": "Serie A"
+  },
+  {
+    "n": "Eddy Kouadio",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 62,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 24,
+      "mid": 41,
+      "def": 62,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-eddy-kouadio-mon.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Monza",
+    "league": "Serie A"
+  },
+  {
+    "n": "Albion Rrahmani",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-albion-rrahmani-ven.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Venezia",
+    "league": "Serie A"
+  },
+  {
+    "n": "Gianluca Busio",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gianluca-busio-ven.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Venezia",
+    "league": "Serie A"
+  },
+  {
+    "n": "Filip Stanković",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-filip-stankovic-ven.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Venezia",
+    "league": "Serie A"
+  },
+  {
+    "n": "John Yeboah",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Ecuador",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-john-yeboah-ven.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Venezia",
+    "league": "Serie A"
+  },
+  {
+    "n": "Redouane Halhal",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-redouane-halhal-ven.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Venezia",
+    "league": "Serie A"
+  },
+  {
+    "n": "Kouadio Manu Koné",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-kouadio-manu-kone-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AS Roma",
+    "league": "Serie A"
   }
 ];
