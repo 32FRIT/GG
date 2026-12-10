@@ -38087,5 +38087,733 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Abha Club",
     "league": "Saudi Pro League"
+  },
+  {
+    "n": "Fredrik Aursnes",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-fredrik-aursnes-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Anatoliy Trubin",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-anatoliy-trubin-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Dodi Lukébakio",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "LW",
+      "LM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-dodi-lukebakio-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Andreas Schjelderup",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-andreas-schjelderup-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Alexander Bah",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-alexander-bah-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Jhon Durán",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jhon-duran-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Tomás Araújo",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-tomas-araujo-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Leandro Barreiro",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Luxembourg",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-leandro-barreiro-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Jakub Kamiński",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "RM",
+      "LB"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jakub-kaminski-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Enzo Barrenechea",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-enzo-barrenechea-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Clément Lenglet",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-clement-lenglet-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Samuel Dahl",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samuel-dahl-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Gianluca Prestianni",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "CAM",
+      "ST"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gianluca-prestianni-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Alessandro Circati",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Australia",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alessandro-circati-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Samuel Soares",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 20,
+      "def": 36,
+      "gk": 70
+    },
+    "art": "./assets/custom-cards/custom-samuel-soares-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Victor Froholdt",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-victor-froholdt-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Jakub Kiwior",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-jakub-kiwior-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Jan Bednarek",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Poland",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-jan-bednarek-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Gabri Veiga",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-gabri-veiga-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Alan Varela",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-alan-varela-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Alberto Costa",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-alberto-costa-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Pablo Rosario",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Dominican Republic",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-pablo-rosario-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "André Silva",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-andre-silva-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "William Gomes",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LW",
+      "RM",
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-william-gomes-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Borja Sainz",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-borja-sainz-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Hwang In Beom",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Korea Republic",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hwang-in-beom-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Nehuén Pérez",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nehuen-perez-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Oskar Pietuszewski",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "RM",
+      "RW"
+    ],
+    "nat": "Poland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oskar-pietuszewski-prt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
   }
 ];
