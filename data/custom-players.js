@@ -23687,5 +23687,307 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Roma",
     "league": "Serie A"
+  },
+  {
+    "n": "Davide Frattesi",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-davide-frattesi-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Danilho Doekhi",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-danilho-doekhi-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Kenneth Taylor",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-kenneth-taylor-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nuno Tavares",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nuno-tavares-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Gustav Isaksen",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gustav-isaksen-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Josip Šutalo",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josip-sutalo-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Fisayo Dele-Bashiru",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fisayo-dele-bashiru-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Matteo Cancellieri",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-matteo-cancellieri-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Tijjani Noslin",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tijjani-noslin-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Christos Mandas",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-christos-mandas-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Oliver Provstgaard",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oliver-provstgaard-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Reda Belahyane",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-reda-belahyane-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
   }
 ];
