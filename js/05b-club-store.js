@@ -115,7 +115,7 @@
       const player = entry.player;
       const hasPrice = Number.isSafeInteger(player.price) && player.price > 0;
       const value = hasPrice ? player.price : player.suggestedPrice;
-      return `<div class="market-item player-market-card" data-store-item data-store-open="${index}" data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}" role="button" tabindex="0" aria-label="${esc(player.n)} · اضغط لعرض الإجراءات">
+      return `<div class="market-item player-market-card" data-store-item data-store-open="${index}" data-market-player data-search="${esc(window.GGSearch ? window.GGSearch.blob(player) : "")}" data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}" role="button" tabindex="0" aria-label="${esc(player.n)} · اضغط لعرض الإجراءات">
         ${cardHTML(player, "market-player-card")}
         <small class="market-item-price">${entry.place === "bench" ? "احتياطي" : "أضافي"} · ${formatCoins(value)} 🪙</small>
       </div>`;
@@ -428,11 +428,15 @@
       $("bk").onclick = screenHome;
       const search = $("store-search");
       const applyStoreFilters = () => {
-        const query = search ? search.value.trim().toLocaleLowerCase() : "";
+        const query = search ? search.value : "";
         if (search) storeFilter.query = search.value;
+        const finder = window.GGSearch;
         let hasMatch = false;
         app.querySelectorAll("[data-store-item]").forEach(item => {
-          const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
+          const hay = item.getAttribute("data-search");
+          const matches = !query.trim() || (finder
+            ? finder.hit(hay || item.textContent, query)
+            : item.textContent.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
           item.hidden = !matches;
           if (matches) hasMatch = true;
         });

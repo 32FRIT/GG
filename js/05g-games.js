@@ -198,6 +198,12 @@
 .pm-card small{font-size:12px;color:#9dbdb0;font-weight:800}
 .pm-card-art{flex:1;display:grid;place-items:center;width:100%;filter:drop-shadow(0 14px 20px rgba(0,0,0,.55))}
 .pm-card-art svg{width:120px;height:120px;display:block}
+.pm-info-card{flex-direction:row;align-items:center;gap:12px;min-height:104px;padding:12px 14px;text-align:right}
+.pm-info-card .pm-card-art{flex:0 0 auto;width:78px;height:78px;display:grid;place-items:center}
+.pm-info-card .pm-card-art svg{width:78px;height:78px}
+.pm-info-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pm-info-txt b{font-size:17px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.pm-info-txt small{font-size:12px;font-weight:800;color:#9dbdb0}
 .pm-gold{position:relative;display:block;width:100%;min-height:108px;padding:0;border-radius:24px;cursor:pointer;text-align:right;overflow:hidden;border:1px solid rgba(255,214,120,.6);
   background:
     radial-gradient(70% 120% at 12% 0%,rgba(255,225,150,.45),transparent 70%),
@@ -249,6 +255,11 @@
         <b>دريفت الكروت</b><small>كوّن تشكيلتك</small>
       </button>
     </div>
+    <button class="pm-card pm-info-card" id="mInfo" type="button">
+      <span class="pm-tag">جديد</span>
+      <span class="pm-card-art">${window.GGGuess ? GGGuess.art : ""}</span>
+      <span class="pm-info-txt"><b>تحديات</b><small>أسئلة وتحديات كورة</small></span>
+    </button>
     <button class="pm-gold" id="mEvents" type="button">
       <span class="pm-tag gold">موسمي</span>
       <span class="pm-gold-art">${PM_ART.trophy}</span>
@@ -262,6 +273,10 @@
       };
       $("mDraft").onclick = screenDraftModes;
       $("mEvents").onclick = screenEvents;
+      $("mInfo").onclick = () => {
+        if (window.GGGuess && typeof window.GGGuess.info === "function") window.GGGuess.info();
+        else if (window.GGGuess) window.GGGuess.open();
+      };
     }
 
     /* الوحدة: نفس الشاشة من مكان واحد واضح */

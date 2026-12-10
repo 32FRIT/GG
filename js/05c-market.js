@@ -318,12 +318,17 @@
       let marketVirtual = null;
       /* البحث بيفلتر الداتا وبيعيد رسم أول صفحة بس — مش بيلف على ١٧٩٦ عنصر DOM كل حرف */
       const applyMarketSearch = () => {
-        const query = marketSearch ? marketSearch.value.trim().toLocaleLowerCase() : "";
+        const query = marketSearch ? marketSearch.value : "";
         if (marketSearch) marketContext.query = marketSearch.value;
         if (!marketVirtual) return;
-        const matches = !query
+        const norm = window.GGSearch ? window.GGSearch.norm : (v => String(v == null ? "" : v).trim().toLowerCase());
+        const q = norm(query);
+        const matches = !q
           ? items
-          : items.filter(item => marketSearchText(item).toLocaleLowerCase().includes(query));
+          : items.filter(item => {
+              const ar = window.GGSearch ? window.GGSearch.ar(item.n) : "";
+              return norm(marketSearchText(item) + " " + ar).includes(q);
+            });
         marketVirtual.setItems(matches);
         const emptySearch = $("market-search-empty");
         if (emptySearch) emptySearch.hidden = !query || matches.length > 0;

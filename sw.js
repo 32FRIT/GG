@@ -3,7 +3,7 @@
    الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
 /* إشعارات الدفع: ملف منفصل عشان سكربت البناء مايلمسوش. لو فشل تحميله اللعبة بتشتغل عادي. */
 try { importScripts("./push-sw.js"); } catch (e) { }
-const SHELL_VERSION = "9ed8488d";
+const SHELL_VERSION = "5b26a6f5";
 const CACHE = "gg-shell-" + SHELL_VERSION;
 const IMAGE_CACHE = "gg-images-v1";
 const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من assetManager وبعدين يتمسح */
@@ -17,12 +17,14 @@ const SHELL = [
   "./manifest.webmanifest",
   "./css/app.css",
   "./data/custom-players.js",
+  "./data/players-ar.js",
   "./data/coaches.js",
   "./data/coach-art.js",
   "./packs/gg-packs.js",
   "./js/00-cloud.js",
   "./js/01-data.js",
   "./js/01b-tournaments.js",
+  "./js/01c-search.js",
   "./js/02-helpers.js",
   "./js/02b-wallet.js",
   "./js/02c-audit.js",
@@ -51,6 +53,8 @@ const SHELL = [
   "./js/06b-coach.js",
   "./js/06c-engines.js",
   "./js/06d-league-season.js",
+  "./js/06f-guess-engine.js",
+  "./js/06g-guess.js",
   "./js/07-game-end.js",
   "./js/08-simulation.js",
   "./js/09-ai-opponent.js",
