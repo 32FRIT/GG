@@ -36516,5 +36516,1576 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "SC Telstar",
     "league": "Eredivisie"
+  },
+  {
+    "n": "Salem Al Dawsari",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Saudi Arabia",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-salem-al-dawsari-hil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Hilal",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Crysencio Summerville",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RW",
+      "LW",
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-crysencio-summerville-hil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Hilal",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Saïmon Bouabré",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "RM",
+      "LW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-saimon-bouabre-hil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Hilal",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Yusuf Akçiçek",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yusuf-akcicek-hil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Hilal",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Youssef En-Nesyri",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-youssef-en-nesyri-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Houssem Aouar",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM",
+      "ST"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-houssem-aouar-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Steven Bergwijn",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-steven-bergwijn-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Predrag Rajković",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-predrag-rajkovic-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Roger Fernandes",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-roger-fernandes-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "George Ilenikhena",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-george-ilenikhena-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Jan-Carlo Simić",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jan-carlo-simic-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Mukhtar Ali",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Saudi Arabia",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mukhtar-ali-itt.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ittihad",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "João Félix",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "LW",
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-joao-felix-nas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Nassr",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Iñigo Martínez",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 45,
+      "mid": 62,
+      "def": 83,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-inigo-martinez-nas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Nassr",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Bento",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-bento-nas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Nassr",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Samú Costa",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-samu-costa-nas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Nassr",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Abdullah Al Hamdan",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Saudi Arabia",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 57,
+      "def": 21,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdullah-al-hamdan-nas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Nassr",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Édouard Mendy",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 6,
+      "mid": 31,
+      "def": 47,
+      "gk": 81
+    },
+    "art": "./assets/custom-cards/custom-edouard-mendy-ahl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ahli",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Merih Demiral",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-merih-demiral-ahl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ahli",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Artem Bondarenko",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-artem-bondarenko-ahl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ahli",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Valentin Atangana",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-valentin-atangana-ahl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ahli",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Eduard Spertsyan",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "RW",
+      "CM"
+    ],
+    "nat": "Armenia",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-eduard-spertsyan-ahl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ahli",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Matheus Gonçalves",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "CAM",
+      "LW"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-matheus-goncalves-ahl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ahli",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Thomas Partey",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Ghana",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-thomas-partey-sha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Shabab",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Roger Martínez",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-roger-martinez-sha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Shabab",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Yacine Adli",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yacine-adli-sha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Shabab",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Daniel Podence",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniel-podence-sha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Shabab",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Josh Brownhill",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josh-brownhill-sha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Shabab",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Hammam Al Hammami",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Saudi Arabia",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 57,
+      "mid": 65,
+      "def": 42,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hammam-al-hammami-sha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Shabab",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Malang Sarr",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-malang-sarr-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Saïd Benrahma",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW",
+      "CAM",
+      "CM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-said-benrahma-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Marcin Bułka",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Poland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-marcin-bu-ka-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Alexandre Lacazette",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alexandre-lacazette-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Georgios Masouras",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "ST",
+      "LW"
+    ],
+    "nat": "Greece",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-georgios-masouras-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Nathan Zézé",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nathan-zeze-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Amadou Koné",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amadou-kone-neo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Neom",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Idrissa Gueye",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-idrissa-gueye-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Berat Djimsiti",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Albania",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-berat-djimsiti-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Gaëtan Laborde",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gaetan-laborde-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Darwin Núñez",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-darwin-nunez-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Enzo Millot",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-enzo-millot-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Nikola Vasilj",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-nikola-vasilj-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Chancel Mbemba",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-chancel-mbemba-dir.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Diriyah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Jack Hendry",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jack-hendry-ett.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ettifaq",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Bersant Celina",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CM",
+      "LW",
+      "CDM"
+    ],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bersant-celina-ett.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ettifaq",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Moussa Dembélé",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-moussa-dembele-ett.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ettifaq",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Rayane Messi",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rayane-messi-ett.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Ettifaq",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Julián Quiñones",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "nat": "Mexico",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 86,
+      "mid": 75,
+      "def": 39,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-julian-quinones-qad.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Qadsiah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Julian Weigl",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-julian-weigl-qad.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Qadsiah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Nahitan Nández",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RM",
+      "RB",
+      "CAM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-nahitan-nandez-qad.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Qadsiah",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Abderrazak Hamdallah",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abderrazak-hamdallah-taa.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Taawoun",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Nedim Bajrami",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "RM",
+      "CM"
+    ],
+    "nat": "Albania",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nedim-bajrami-taa.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Taawoun",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Joshua King",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joshua-king-kha.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Khaleej",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "John Buckley",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-john-buckley-kho.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Kholood",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Afimico Pululu",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-afimico-pululu-haz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Hazem",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Théo Bongonda",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-theo-bongonda-fai.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Faisaly",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Christian Bassogog",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "ST",
+      "CAM"
+    ],
+    "nat": "Cameroon",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-christian-bassogog-fai.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Al Faisaly",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Nabil Fekir",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-nabil-fekir-abh.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Abha Club",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Michy Batshuayi",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-michy-batshuayi-abh.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Abha Club",
+    "league": "Saudi Pro League"
+  },
+  {
+    "n": "Abdou Diallo",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-abdou-diallo-abh.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Abha Club",
+    "league": "Saudi Pro League"
   }
 ];
