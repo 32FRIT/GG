@@ -32328,5 +32328,272 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Metz",
     "league": "Ligue 1"
+  },
+  {
+    "n": "Ismael Saibari",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "ST",
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-ismael-saibari-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Aleksandar Pavlović",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-aleksandar-pavlovic-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Serge Gnabry",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "ST",
+      "LW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-serge-gnabry-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Nathaniel Brown",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-nathaniel-brown-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Josip Stanišić",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "LB",
+      "RM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-josip-stanisic-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Tom Bischof",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "LB"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-tom-bischof-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Hiroki Ito",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-hiroki-ito-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Lennart Karl",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW",
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-lennart-karl-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Sacha Boey",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sacha-boey-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Sven Ulreich",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-sven-ulreich-bay.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayern Munich",
+    "league": "Bundesliga"
   }
 ];
