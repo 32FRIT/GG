@@ -285,6 +285,15 @@ body.ggq-modal-open{overflow:hidden}
 .ggq-cell{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 7px;border-radius:10px;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .ggq-cell i{font-style:normal;font-size:9px;font-weight:800;color:#8fb8a4;white-space:nowrap}
 .ggq-cell b{font-size:9.5px;font-weight:900;color:#eaf6ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* تاريخ النوادي: سطر واحد بيتسكرول أفقي (من الأحدث للأقدم)، مش بياخد طول من الشاشة */
+.ggq-hist{display:flex;align-items:center;gap:6px;margin-top:5px;padding:4px 6px;border-radius:11px;flex:0 0 auto;min-width:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.ggq-hist>i{font-style:normal;font-size:8.5px;font-weight:900;color:#8fb8a4;white-space:nowrap;flex:0 0 auto}
+.ggq-histrow{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to left,#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 18px),transparent)}
+.ggq-histrow::-webkit-scrollbar{display:none}
+.ggq-hchip{display:inline-flex;align-items:baseline;gap:4px;flex:0 0 auto;padding:2px 6px;border-radius:8px;white-space:nowrap;background:rgba(46,224,138,.10);border:1px solid rgba(46,224,138,.22)}
+.ggq-hchip b{font-size:9px;font-weight:900;color:#eaf6ef;unicode-bidi:isolate}
+.ggq-hchip u{text-decoration:none;font-size:8px;font-weight:800;color:#8fb8a4;direction:ltr;unicode-bidi:isolate}
+.ggq-hchip em{font-style:normal;font-size:8px;font-weight:900;color:#ffcf70}
 .ggq-qbox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
   background:linear-gradient(165deg,#12271d,#08160f);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .ggq-qhead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -337,6 +346,9 @@ body.ggq-modal-open{overflow:hidden}
   .ggq-cell{padding:3px 6px}
   .ggq-cell i{font-size:8.5px}
   .ggq-cell b{font-size:9px}
+  .ggq-hist{margin-top:4px;padding:3px 5px;gap:5px}
+  .ggq-hchip b{font-size:8.5px}
+  .ggq-hchip u,.ggq-hchip em{font-size:7.5px}
   .ggq-data{gap:3px}
   .ggq-qhead{padding:4px 6px}
   .ggq-tab{padding:4px 8px;font-size:10px}
@@ -805,6 +817,23 @@ body.ggq-modal-open{overflow:hidden}
     return cells.map(c => `<span class="ggq-cell"><i>${esc(c[0])}</i><b>${esc(c[1])}</b></span>`).join("");
   }
 
+  /* النوادي اللي لعب فيها اللاعب قبل ناديه الحالي — سطر واحد، من الأحدث للأقدم.
+     الأسماء من نفس قاموس الأسماء العربي؛ اللي مالوش اسم عربي بيفضل لاتيني زي باقي البيانات. */
+  function histYears(h) {
+    const span = (a, b) => (a === b ? String(a) : a + "–" + b);
+    const parts = [span(h.from, h.to)];
+    (h.also || []).forEach(x => parts.push(span(x[0], x[1])));
+    return parts.join("، ");
+  }
+  function historyRow(p) {
+    const list = p && window.GG_CLUB_HISTORY ? window.GG_CLUB_HISTORY[p.n] : null;
+    if (!list || !list.length) return "";
+    const chips = list.slice().reverse().map(h =>
+      `<span class="ggq-hchip"><b>${esc(arName("club", h.c))}</b><u>${esc(histYears(h))}</u>${h.loan ? "<em>إعارة</em>" : ""}</span>`
+    ).join("");
+    return `<div class="ggq-hist"><i>قبل كده</i><div class="ggq-histrow">${chips}</div></div>`;
+  }
+
   function logRows() {
     const rows = (G.log || []).slice().reverse();
     if (!rows.length) return `<div class="ggq-empty">لسه مفيش أسئلة في الماتش ده — اختار من المكتبة أو اكتب سؤالك</div>`;
@@ -889,6 +918,7 @@ body.ggq-modal-open{overflow:hidden}
     </div>
     <div class="ggq-datalab">بيانات كارتك — منها بجاوب على أسئلة الخصم</div>
     <div class="ggq-data">${dataCells()}</div>
+    ${historyRow(E().player(G.myTarget))}
     <div class="ggq-qbox">
       <div class="ggq-qhead">
         <span class="ggq-tabs"><span class="ggq-tab${tab === "asked" ? " on" : ""}" data-tab="asked">الأسئلة (${(G.log || []).length})</span><span class="ggq-tab${tab === "lib" ? " on" : ""}" data-tab="lib">المكتبة</span></span>
