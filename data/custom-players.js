@@ -26871,5 +26871,29 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Sassuolo",
     "league": "Serie A"
+  },
+  {
+    "n": "Willem Geubbels",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-willem-geubbels-lec.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lecce",
+    "league": "Serie A"
   }
 ];
