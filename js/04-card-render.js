@@ -1,4 +1,9 @@
 /* ================= CARD RENDER ================= */
+    /* تهريب آمن لمسار الصورة لما يتحط جوه خاصية HTML: نفس تهريب esc وبيتهرب
+       كمان من علامة التنصيص المفردة، وjsStr بتهرّب الشرطة المايلة والتنصيص
+       عشان المسار يبقى سليم جوه onerror اللي بيتنفّذ كـ JS. */
+    const escAttr = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const jsStr = s => String(s == null ? "" : s).replace(/[\\'\r\n]/g, c => ({ "\\": "\\\\", "'": "\\'", "\r": "\\r", "\n": "\\n" }[c]));
     const swappedCardCache = new Map();
     const swappedCardPending = new Set();
     function swappedPositions(x, role) {
@@ -617,13 +622,13 @@
       if (cardArt && !topFromData && (swappedPositions(x, role) || slotRating !== null)) {
         const key = slotCardKey(x, role, slotRating);
         if (swappedCardCache.has(key)) cardArt = swappedCardCache.get(key);
-        else { swapAttr = ` data-swap-key="${key}"`; requestSwappedCard(x, role) }
+        else { swapAttr = ` data-swap-key="${escAttr(key)}"`; requestSwappedCard(x, role) }
       }
       /* لو المصغرة نفسها مش موجودة على السيرفر (404) بنرجع للأصل على طول. */
       const thumbSrc = marketThumb ? thumbArt(cardArt) : cardArt;
-      const thumbFallback = thumbSrc !== cardArt ? ` onerror="this.onerror=null;this.src='${cardArt}'"` : "";
+      const thumbFallback = thumbSrc !== cardArt ? ` onerror="this.onerror=null;this.src='${escAttr(jsStr(cardArt))}'"` : "";
       const cardContent = cardArt
-        ? `<img class="fc-card-art" ${swapAttr} src="${thumbSrc}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
+        ? `<img class="fc-card-art" ${swapAttr} src="${escAttr(thumbSrc)}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
         : `
     <div class="fc-top"><b>${slotRating === null ? x.r : slotRating}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
     <div class="fc-era">${x.era === "L" ? "ICON" : esc(x.era)}</div>

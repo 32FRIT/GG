@@ -268,8 +268,11 @@
       if (!["G", "D", "M", "F"].includes(player.p) || typeof player.role !== "string" || !POSITION_GROUP[player.role]) return false;
       if (!Number.isInteger(player.r) || player.r < 1 || player.r > 99) return false;
       if (player.alt != null && (!Array.isArray(player.alt) || player.alt.some(role => !POSITION_GROUP[role]))) return false;
+      /* مسار صورة بس: من غير تنصيص ولا أقواس ولا مسافات ولا خطة URL،
+         وبيخلص بامتداد صورة معروف — كده مينفعش يخرج بره خاصية الـ src. */
       if (player.art != null && (typeof player.art !== "string" || player.art.length > 300 ||
-        /(^|\/)\.\.(\/|$)/.test(player.art) || /^[a-z][a-z0-9+.-]*:/i.test(player.art))) return false;
+        !/^(?:\.\/)?[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.(?:webp|png|jpe?g)$/.test(player.art) ||
+        /(^|\/)\.\.(\/|$)/.test(player.art))) return false;
       return true;
     }
     function validOpponentPick(d) {
