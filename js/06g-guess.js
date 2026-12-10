@@ -142,6 +142,18 @@ main.ggq>.btn.w{padding:11px 14px!important;font-size:14px!important}
 .ggq-cand .x{display:none}
 .ggq-cand.out .x{display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
   background:rgba(255,93,93,.92);color:#fff;font-size:16px;font-style:normal;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+/* شاشة اختيار الكارت (خمّن اللاعب): شبكة صفحات، مفيش سكرول لا في الصفحة ولا جوه الشبكة.
+   عدد الصفوف بيتحسب من ارتفاع الشاشة وبيتقسم على طوله بالتساوي، فمفيش فراغ ولا قطع. */
+#app:has(.ggq.ggq-pickgrid)>main.ggq.ggq-pickgrid{height:100%;min-height:0;overflow:hidden!important}
+.ggq.ggq-pickgrid .ggq-cands{flex:1 1 auto;min-height:0;overflow:hidden;align-content:stretch}
+/* الكارت في نص خانته، وعرضه بيتحسب من ارتفاع الصف عشان الصفوف تملأ الشاشة بالظبط من غير ما يتشوه الكارت */
+.ggq.ggq-pickgrid .ggq-cand{display:flex;align-items:center;justify-content:center;height:100%;min-height:0}
+.ggq.ggq-pickgrid .ggq-cand .fc{width:var(--ggq-pk-cardw,100%)}
+.ggq-pknav{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:1px 0}
+.ggq-pknav .ggq-pkbtn{flex:0 0 auto;min-width:68px;min-height:40px;padding:0 12px;font-size:19px;font-weight:900;line-height:1}
+.ggq-pknav .ggq-pkbtn[disabled]{opacity:.35}
+.ggq-pknav .ggq-pkbtn svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ggq-pkcount{min-width:60px;text-align:center;font-size:12px;font-weight:900;color:#9dbdb0;direction:ltr;font-variant-numeric:tabular-nums}
 .ggq-result{display:flex;flex-direction:column;align-items:center;gap:12px;padding:2px 0}
 .ggq-win{font-size:30px;font-weight:900;color:#5dffb0;text-shadow:0 6px 26px rgba(46,224,138,.4);line-height:1;text-align:center}
 .ggq-win.lose{color:#ff9c9c;text-shadow:0 6px 26px rgba(255,93,93,.3)}
@@ -1105,28 +1117,71 @@ body.ggq-modal-open{overflow:hidden}
   }
 
   /* ================= شاشة التخمين ================= */
+  /* شبكة كروت بصفحات: الصفوف بتتحسب من ارتفاع الشاشة الفعلي فالصفحة مالية الشاشة بالظبط،
+     ومفيش سكرول لا في الصفحة ولا جوه الشبكة. التنقّل بأسهم، والبحث بيرجّع لأول صفحة. */
   function screenGuessList() {
     stopTimer();
     const left = poolLeft();
-    const render = query => {
-      const finder = window.GGSearch;
-      const q = (query || "").trim();
-      const cards = G.pool.map(name => {
-        const p = E().player(name);
-        if (!p) return "";
-        const out = !left.includes(name);
-        const hit = !q || (finder ? finder.hit(finder.blob(p), q)
-          : [p.n, p.club, p.league, p.nat].some(v => String(v || "").toLowerCase().includes(q.toLowerCase())));
-        if (!hit) return "";
-        return `<button class="ggq-cand${out ? " out" : ""}" type="button" data-name="${esc(p.n)}">${cardHTML(p, "")}<i class="x">✗</i></button>`;
-      }).join("");
-      $("ggq-cands").innerHTML = cards || `<div class="ggq-q" style="grid-column:1/-1">مفيش لاعب بالاسم ده في الجولة</div>`;
-      document.querySelectorAll("[data-name]").forEach(el => {
-        el.onclick = () => submitGuess(el.getAttribute("data-name"));
+    const finder = window.GGSearch;
+    let page = 0, query = "";
+    let fit = { size: 3 };
+    const gridEl = () => $("ggq-cands");
+    const matchList = q => {
+      const needle = String(q || "").trim();
+      return G.pool.map(name => E().player(name)).filter(p => {
+        if (!p) return false;
+        if (!needle) return true;
+        return finder ? finder.hit(finder.blob(p), needle)
+          : [p.n, p.club, p.league, p.nat].some(v => String(v || "").toLowerCase().includes(needle.toLowerCase()));
       });
     };
+    /* ارتفاع الصف هو اللي بيحدد عرض الكارت (نسبة الكارت ثابتة 700x854)،
+       فبنحسب كام صف يملأ الارتفاع المتاح من غير سكرول ولا فراغ. */
+    const fitRows = () => {
+      const g = gridEl();
+      if (!g) return;
+      const cs = getComputedStyle(g);
+      const gap = parseFloat(cs.rowGap || cs.gap) || 9;
+      const W = g.clientWidth, H = g.clientHeight;
+      if (!W || !H) return;
+      /* 3 أعمدة زي الشبكة الحالية، وعدد الصفوف الأقرب لملء الارتفاع،
+         وارتفاع الصف هو اللي بيحدد عرض الكارت (نسبة 700x854) فمفيش فراغ ومفيش سكرول. */
+      const cols = 3;
+      const cellW0 = (W - gap * (cols - 1)) / cols;
+      const cardH0 = cellW0 * (854 / 700);
+      const rows = Math.max(1, Math.round((H + gap) / (cardH0 + gap)));
+      const cellH = (H - gap * (rows - 1)) / rows;
+      const cardW = Math.min(cellW0, cellH * (700 / 854));
+      fit = { size: cols * rows };
+      g.style.gridTemplateColumns = `repeat(${cols},minmax(0,1fr))`;
+      g.style.gridTemplateRows = `repeat(${rows},minmax(0,1fr))`;
+      g.style.setProperty("--ggq-pk-cardw", cardW.toFixed(2) + "px");
+      g.style.alignContent = "stretch";
+    };
+    const paint = () => {
+      const list = matchList(query);
+      const pages = Math.max(1, Math.ceil(list.length / fit.size));
+      if (page > pages - 1) page = pages - 1;
+      if (page < 0) page = 0;
+      const slice = list.slice(page * fit.size, page * fit.size + fit.size);
+      const g = gridEl();
+      if (!g) return;
+      g.innerHTML = slice.length
+        ? slice.map(p => {
+          const out = !left.includes(p.n);
+          return `<button class="ggq-cand${out ? " out" : ""}" type="button" data-name="${esc(p.n)}">${cardHTML(p, "")}<i class="x">✗</i></button>`;
+        }).join("")
+        : `<div class="ggq-q" style="grid-column:1/-1">مفيش لاعب بالاسم ده في الجولة</div>`;
+      g.querySelectorAll("[data-name]").forEach(el => {
+        el.onclick = () => submitGuess(el.getAttribute("data-name"));
+      });
+      const cnt = $("ggq-pk-count"), prev = $("ggq-pk-prev"), next = $("ggq-pk-next");
+      if (cnt) cnt.textContent = `${page + 1} / ${pages}`;
+      if (prev) prev.disabled = page <= 0;
+      if (next) next.disabled = page >= pages - 1;
+    };
     app.innerHTML = `
-  <main class="ggq">
+  <main class="ggq ggq-pickgrid">
     <div class="ggq-head"><h1>خمّن اللاعب</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
     <div class="ggq-searchbox">
       <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg>
@@ -1136,11 +1191,20 @@ body.ggq-modal-open{overflow:hidden}
       <span class="ggq-dots">${[0, 1, 2].map(i => `<span class="ggq-dot${i < G.myG ? " on" : ""}"></span>`).join("")}</span>
     </div>
     <div class="ggq-cands" id="ggq-cands"></div>
-    <div class="ggq-spacer"></div>
+    <div class="ggq-pknav">
+      <button class="btn g sm ggq-pkbtn" type="button" id="ggq-pk-prev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="ggq-pkcount" id="ggq-pk-count">1 / 1</span>
+      <button class="btn g sm ggq-pkbtn" type="button" id="ggq-pk-next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
   </main>`;
-    render("");
     $("ggq-bk").onclick = () => go(screenPlay);
-    $("ggq-search").oninput = ev => render(ev.target.value);
+    $("ggq-search").oninput = ev => { query = ev.target.value; page = 0; paint(); };
+    $("ggq-pk-prev").onclick = () => { if (page > 0) { page--; paint(); } };
+    $("ggq-pk-next").onclick = () => { if (!$("ggq-pk-next").disabled) { page++; paint(); } };
+    fitRows();
+    paint();
+    /* أول ما الصور تتحمّل مفيش تغيير في الارتفاع (نسبة الكارت ثابتة)، بس لو الشاشة اتغيّر مقاسها بنعيد الحساب */
+    window.addEventListener("resize", () => { fitRows(); paint(); }, { once: true });
   }
 
   function guessMatches(text, name) {
