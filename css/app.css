@@ -3387,3 +3387,18 @@ html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-scr
       color: #ffd75e; font-family: Cairo, system-ui, sans-serif; font-weight: 900;
       font-size: 10px; line-height: 1;
     }
+
+/* ===== معاينة فريق صاحبك (ggf-team): كروت التشكيلة بالإحداثيات بتتقاس من ارتفاع الملعب =====
+   جدول FORMATION_COORDS (js/01-data.js) بيرسم الصفوف بنِسَب من طول الملعب، وحساب CARD_H في
+   js/05b-club.js مفترض إن الكارت صغير نسبيًا (13.75%). قاعدة .coord-pitch كانت بتحدد عرض الكارت من
+   عرض الشاشة (min(32cqw,128px)) فالكارت طلع أطول من المسافة بين صفّين: الوسط بيركب على الهجوم،
+   والحارس بيركب على الدفاع وعلى شريط الأزرار، والأطراف بتخرج بره الشاشة.
+   هنا العرض بيتحسب من ارتفاع المساحة بين الشريط العلوي وشريط الأزرار بنفس نسبة الجدول، والطبقة
+   بتبدأ بعد الشريط العلوي وتقف قبل شريط الأزرار. الشاشة دي بس؛ شاشة فريقك أنت زي ما هي. */
+.squad-screen.ggf-team .squad-pitch.coord-pitch,
+.squad-screen.ggf-team .squad-pitch.coord-pitch[data-rows="4"] {
+  --card-w: min(22cqw, calc(88cqw / var(--cols, 4)),
+    calc((100dvh - 18px - var(--gg-bar-h, 68px) - var(--gg-bar-gap, 12px) - var(--sat, 0px) - var(--sab, 0px) - 34px) * .0983));
+}
+/* الكارت الأخير (الحارس) يقعد على بعد كام بيكسل من شريط الأزرار بدل ما يلزق فيه */
+.squad-screen.ggf-team .coord-pitch .coord-layer { top: 26px; bottom: 8px }
