@@ -22978,5 +22978,360 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Juventus",
     "league": "Serie A"
+  },
+  {
+    "n": "Leonardo Spinazzola",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-leonardo-spinazzola-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Vanja Milinković-Savić",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-vanja-milinkovic-savic-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Matteo Politano",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-matteo-politano-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Noa Lang",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-noa-lang-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Rasmus Højlund",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rasmus-h-jlund-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mathías Olivera",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CB",
+      "LM"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-mathias-olivera-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Benoît Badiashile",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-benoit-badiashile-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Rafa Marín",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rafa-marin-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Billy Gilmour",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-billy-gilmour-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lorenzo Lucca",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lorenzo-lucca-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alisson Santos",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alisson-santos-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giovane",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giovane-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Antonio Vergara",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-antonio-vergara-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
+  },
+  {
+    "n": "Costantino Favasuli",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-costantino-favasuli-nap.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Napoli",
+    "league": "Serie A"
   }
 ];
