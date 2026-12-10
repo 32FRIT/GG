@@ -4482,8 +4482,8 @@ window.GG_CUSTOM_PLAYERS = [
     },
     "art": "./assets/custom-cards/custom-rafael-le-o-1rneiwp.webp", "noTop": true,
     "isCustom": true,
-    "club": "Galatasaray",
-    "league": "Super Lig"
+    "club": "AC Milan",
+    "league": "Serie A"
   },
   {
     "n": "Rúben Dias",
@@ -4715,7 +4715,7 @@ window.GG_CUSTOM_PLAYERS = [
     },
     "art": "./assets/custom-cards/custom-iliman-ndiaye-10ene59.webp", "noTop": true,
     "isCustom": true,
-    "club": "Manchester City",
+    "club": "Everton",
     "league": "Premier League"
   },
   {
@@ -8908,22 +8908,22 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [],
     "nat": "Canada",
     "era": "C",
-    "r": 84,
-    "price": 650,
+    "r": 80,
+    "price": 675,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
     "stats": {
-      "atk": 86,
-      "mid": 78,
-      "def": 34,
-      "gk": 9
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
     },
     "art": "./assets/custom-cards/custom-jonathan-david-atm27.webp",
     "noTop": true,
     "isCustom": true,
-    "club": "Atlético Madrid",
-    "league": "LaLiga"
+    "club": "Juventus",
+    "league": "Serie A"
   },
   {
     "n": "Marc Pubill",
@@ -9330,8 +9330,8 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-youssouf-fofana-sev27.webp",
     "noTop": true,
     "isCustom": true,
-    "club": "Sevilla",
-    "league": "LaLiga"
+    "club": "AC Milan",
+    "league": "Serie A"
   },
   {
     "n": "Cesc Fàbregas",
