@@ -129,38 +129,46 @@
         "المباراة اتوقفت. جرّب تاني، وخلّوا الاتنين على نفس شبكة الواي فاي، واتأكدوا إن النت شغال عندكم الاتنين.",
         netRoomRetry, screenModes);
     }
-    /* TURN للضيف (اللي بيدخل بكود من غير حساب): مفيش مصدر بيانات صالح دلوقتي.
-       وركر Cloudflare بيرفض أي طلب من غير تسجيل دخول (401 login_required)،
-       و TURN العام بتاع PeerJS (eu-0/us-0.turn.peerjs.com) بقى من غير DNS
-       خالص (اتأكدنا من ريزولفرين)، يعني مش relay شغال. حط هنا بيانات حساب
-       TURN بنملكه لو اتعمل، وساعتها الضيف بياخد relay من غير تسجيل دخول. */
-    const NET_GUEST_TURN = null;
+    /* بيانات TURN مؤقتة من وركر Cloudflare، والضيف (من غير حساب) بياخدها كمان:
+       الوركر بقى بيصدر بيانات من غير تسجيل دخول، بحد 5 طلبات لكل IP كل 10
+       دقايق و 2000 طلب في اليوم. أي رفض (429 أو غيره) أو تعذر وصول بنكمل
+       بعده على STUN بس، عشان الغرفة تفتح في كل الأحوال. */
+    const NET_TURN_TIMEOUT_MS = 5000;
     async function peerOptions(label) {
       const stun = [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:global.stun.twilio.com:3478" }
       ];
       let turn = null;
-      /* بيانات TURN مؤقتة من وركر Cloudflare، للاعب المسجل دخوله بس. */
       try {
         const session = window.ggCloud && typeof window.ggCloud.session === "function"
           ? window.ggCloud.session() : null;
-        if (session && session.access_token) {
+        /* الضيف مابعتش Authorization خالص، والوركر بيقبل الطلب ده كضيف. */
+        const headers = { "Content-Type": "application/json" };
+        if (session && session.access_token) headers.Authorization = "Bearer " + session.access_token;
+        /* لو الوركر اتأخر، منستناش أكتر من 5 ثواني: نكمل على STUN بدل ما
+           إنشاء الغرفة يتعلّق قبل ما الـ Peer يتعمل. */
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), NET_TURN_TIMEOUT_MS) : null;
+        try {
           const response = await fetch(NET_TURN_CREDENTIALS_URL, {
             method: "POST",
-            headers: { "Authorization": "Bearer " + session.access_token, "Content-Type": "application/json" },
+            headers: headers,
             body: "{}",
-            cache: "no-store"
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined
           });
           if (response.ok) {
             const data = await response.json();
             if (data && Array.isArray(data.iceServers) && data.iceServers.length) turn = data.iceServers;
           }
+        } finally {
+          if (timer) clearTimeout(timer);
         }
-      } catch (_) { /* لو تعذر جلب TURN، بنكمل على STUN بس */ }
+      } catch (_) { /* الوركر مش متاح أو رفض الطلب: بنكمل على STUN بس */ }
       /* config هنا بيستبدل إعداد PeerJS الافتراضي بالكامل (شامل TURN بتاعه
          و sdpSemantics)، عشان كده بنحدد الاتنين بأنفسنا. */
-      const servers = stun.concat(turn || (NET_GUEST_TURN ? [NET_GUEST_TURN] : []));
+      const servers = stun.concat(turn || []);
       /* سطر واحد للتشخيص: الاتصال ده ماشي على TURN ولا STUN بس. */
       const turnCount = servers.filter(s => JSON.stringify(s.urls).indexOf("turn:") >= 0).length;
       console.log("[gg-net] ice " + (label || "peer") + ": stun=" + (servers.length - turnCount) + " turn=" + turnCount);
