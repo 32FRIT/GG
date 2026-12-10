@@ -843,7 +843,7 @@ window.GG_CUSTOM_PLAYERS = [
     ],
     "nat": "Spain",
     "era": "L",
-    "r": 94,
+    "r": 95,
     "price": 4500000,
     "suggestedPrice": null,
     "rarity": "icon",
