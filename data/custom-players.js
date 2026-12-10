@@ -26388,5 +26388,155 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Genoa",
     "league": "Serie A"
+  },
+  {
+    "n": "Elia Caprile",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-elia-caprile-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
+  },
+  {
+    "n": "Yerry Mina",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yerry-mina-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
+  },
+  {
+    "n": "Daniel Maldini",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniel-maldini-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
+  },
+  {
+    "n": "Harry Winks",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-harry-winks-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alessandro Romano",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alessandro-romano-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
+  },
+  {
+    "n": "Paul Mendy",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 56,
+      "def": 20,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-paul-mendy-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
   }
 ];
