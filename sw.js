@@ -3,7 +3,7 @@
    الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
 /* إشعارات الدفع: ملف منفصل عشان سكربت البناء مايلمسوش. لو فشل تحميله اللعبة بتشتغل عادي. */
 try { importScripts("./push-sw.js"); } catch (e) { }
-const SHELL_VERSION = "43b70624";
+const SHELL_VERSION = "23031c91";
 const CACHE = "gg-shell-" + SHELL_VERSION;
 const IMAGE_CACHE = "gg-images-v1";
 const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من assetManager وبعدين يتمسح */
@@ -46,6 +46,7 @@ const SHELL = [
   "./js/05d-packs.js",
   "./js/05e-events.js",
   "./js/05f-pass.js",
+  "./js/05g-games-fit.js",
   "./js/05g-games.js",
   "./js/05h-friends.js",
   "./js/06-game-flow.js",
