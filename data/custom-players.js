@@ -43262,5 +43262,296 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Lommel SK",
     "league": "1A Pro League"
+  },
+  {
+    "n": "Sascha Horvath",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sascha-horvath-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Robert Ljubičić",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RM",
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-robert-ljubicic-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Moses Usor",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-moses-usor-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Andrés Andrade",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Panama",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-andres-andrade-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Xavier Mbuyamba",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-xavier-mbuyamba-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "George Bello",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "LW"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-george-bello-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Melayro Bogarde",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "RB",
+      "CB"
+    ],
+    "nat": "Suriname",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-melayro-bogarde-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Samuel Adeniran",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "United States",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 60,
+      "def": 24,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samuel-adeniran-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Christoph Lang",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-christoph-lang-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Miguel Freckleton",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-miguel-freckleton-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Yvan Dibango",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Cameroon",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yvan-dibango-lask.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "LASK",
+    "league": "Austrian Bundesliga"
   }
 ];
