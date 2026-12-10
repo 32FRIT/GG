@@ -10,6 +10,7 @@
       stopNetMonitor();
       stopTeamResultRetry();
       pickOutClear();
+      readyOutClear();
       oppWaitReset();
       localTeamResult = null;
       try { conn && conn.close() } catch (e) { }
@@ -375,6 +376,45 @@
       if (pickOut && pickOut.msg && pickOut.msg.i === i) pickOutClear();
     }
 
+    /* ---------- تسليم رسايل الاستعداد (دريفت الاختيار): طابور + إقرار + إعادة ----------
+       choice-ready / choice-unready / choice-timeout كانت بتتبعت مرة واحدة بـtry/catch
+       فاضي: لو رسالة "مستعد" ضاعت، الطرف التاني مابيعرفش أبدًا والاتنين يفضلوا واقفين
+       "مستني خصمك". دلوقتي الرسالة بتتحفظ وتتعاد كل READY_RETRY_MS لحد ما ييجي
+       ready-ack، وآخر حالة بس هي اللي بتتبعت (مستعد/مش مستعد بيلغي اللي قبله). */
+    const READY_RETRY_MS = 1200;
+    let readyOut = null;                /* { msg, timer } */
+
+    function readyOutClear() {
+      if (readyOut && readyOut.timer) clearTimeout(readyOut.timer);
+      readyOut = null;
+    }
+
+    function readyOutArm() {
+      if (!readyOut || readyOut.timer) return;
+      readyOut.timer = setTimeout(() => { readyOut.timer = null; readyOutSend(); }, READY_RETRY_MS);
+    }
+
+    function readyOutSend() {
+      if (!readyOut) return;
+      const msg = readyOut.msg;
+      if (conn && conn.open) {
+        try { conn.send(msg) }
+        catch (e) { /* القناة اتقفلت في اللحظة دي: بنحتفظ بالرسالة وبنعيد بعد شوية */ }
+      }
+      if (readyOut && readyOut.msg === msg) readyOutArm();
+    }
+
+    /* بيتنادى بدل conn.send المباشر لرسايل الاستعداد */
+    function sendReadyReliable(msg) {
+      readyOutClear();
+      readyOut = { msg, timer: null };
+      readyOutSend();
+    }
+
+    function readyAck(kind) {
+      if (readyOut && readyOut.msg && readyOut.msg.t === kind) readyOutClear();
+    }
+
     /* مطابقة الجولة: كل طرف بيبعت رقم جولته والاختيارات اللي عنده، والتاني
        بيلزق اللي ناقص عنده. تكرارها مش بيضر لأننا بنملأ الفاضي بس. */
     function sendResync() {
@@ -507,6 +547,8 @@
           else startGame();
         }
         if (d.t === "choice-timeout") {
+          try { connection.send({ t: "ready-ack", k: "choice-timeout" }) }
+          catch (e) { /* الإقرار مش حرج */ }
           stopChoiceDeadline();
           toast("خصمك انتهى وقته — كسبت المباراة");
           gameLive = false;
@@ -516,15 +558,22 @@
           screenModes();
           return;
         }
+        if (d.t === "ready-ack") {
+          readyAck(d.k);
+          return;
+        }
         if (d.t === "choice-ready") {
-          choiceReadyRemote = true;
-          toast("الخصم مستعد");
-          if (choiceReadyLocal && S && S.draftMode === "choice") finishChoiceDraft();
+          /* إقرار أول حاجة: الرسالة ممكن تكون وصلت قبل كده وضاع الإقرار بس */
+          try { connection.send({ t: "ready-ack", k: "choice-ready" }) }
+          catch (e) { /* الإقرار مش حرج: المرسل هيعيد ونرد تاني */ }
+          if (!choiceReadyRemote) { choiceReadyRemote = true; toast("الخصم مستعد"); }
+          if (choiceReadyLocal && S && S.draftMode === "choice" && S.phase !== "choice-result") finishChoiceDraft();
           return;
         }
         if (d.t === "choice-unready") {
-          choiceReadyRemote = false;
-          toast("الخصم عدّل التشكيلة ولم يعد مستعدًا");
+          try { connection.send({ t: "ready-ack", k: "choice-unready" }) }
+          catch (e) { /* نفس السبب: إعادة الإرسال بتغطي */ }
+          if (choiceReadyRemote) { choiceReadyRemote = false; toast("الخصم عدّل التشكيلة ولم يعد مستعدًا"); }
           return;
         }
         if (d.t === "pick-ack") {

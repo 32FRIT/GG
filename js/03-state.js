@@ -214,9 +214,7 @@
     function choiceDraftTimedOut() {
       stopChoiceDeadline();
       if (!S || S.draftMode !== "choice") return;
-      if (conn && conn.open) {
-        try { conn.send({ t: "choice-timeout" }); } catch (_) {}
-      }
+      if (conn) sendReadyReliable({ t: "choice-timeout" });
       quitActiveGame();
       toast(conn && conn.open ? "انتهى وقت تجهيز التشكيلة" : "انتهى وقت تجهيز التشكيلة");
       screenModes();

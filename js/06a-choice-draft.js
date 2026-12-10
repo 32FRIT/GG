@@ -72,7 +72,7 @@
       S.team = S.starters.filter(Boolean);
       if (choiceReadyLocal) {
         choiceReadyLocal = false;
-        if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) { }
+        if (conn) sendReadyReliable({ t: "choice-unready" });
       }
       buzz(8);
       drawChoiceLineup(true);
@@ -92,7 +92,7 @@
       S.team = S.starters.filter(Boolean);
       if (choiceReadyLocal) {
         choiceReadyLocal = false;
-        if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+        if (conn) sendReadyReliable({ t: "choice-unready" });
       }
       buzz(6);
       drawChoiceLineup(true);
@@ -386,7 +386,7 @@
             S.team = S.starters.filter(Boolean);
             if (choiceReadyLocal) {
               choiceReadyLocal = false;
-              if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+              if (conn) sendReadyReliable({ t: "choice-unready" });
             }
             buzz(6);
             drawChoiceLineup();
@@ -424,7 +424,7 @@
             S.team = S.starters.filter(Boolean);
             if (choiceReadyLocal) {
               choiceReadyLocal = false;
-              if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+              if (conn) sendReadyReliable({ t: "choice-unready" });
             }
             buzz(6);
             drawChoiceLineup();
@@ -479,7 +479,7 @@
       S.team = S.starters.filter(Boolean);
       if (choiceReadyLocal) {
         choiceReadyLocal = false;
-        if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+        if (conn) sendReadyReliable({ t: "choice-unready" });
       }
       personMark(S.used, player);
       if (player.r >= 90) S.choiceStrongCount++;
@@ -494,8 +494,9 @@
       if (!S.bench || S.bench.slice(0,4).filter(Boolean).length < 4) return toast("اختار أربعة احتياطيين أولًا");
       choiceReadyLocal = true;
       buzz(10);
-      if (conn && conn.open) {
-        try { conn.send({ t: "choice-ready" }); } catch (_) { return netFail("تعذر إرسال حالة الاستعداد", screenModes); }
+      if (conn) {
+        /* طابور + إعادة لحد ready-ack: رسالة "مستعد" ضايعة كانت بتخلي الطرفين واقفين */
+        sendReadyReliable({ t: "choice-ready" });
         toast(choiceReadyRemote ? "الطرفان مستعدان — بنبدأ المباراة" : "انت مستعد — مستني خصمك");
       }
       drawChoiceLineup(true);
@@ -549,7 +550,7 @@
           personMark(S.used, player);
           if (choiceReadyLocal) {
             choiceReadyLocal = false;
-            if (conn && conn.open) try { conn.send({ t: "choice-unready" }); } catch (_) {}
+            if (conn) sendReadyReliable({ t: "choice-unready" });
           }
           buzz(10); sfxGood();
           drawChoiceBenchRound();
@@ -559,6 +560,9 @@
 
     function finishChoiceDraft() {
       stopChoiceDeadline();
+      /* ملاحظة: مابنلغيش طابور الاستعداد هنا. لو رسالة "مستعد" ضاعت، الإلغاء
+         كان هيسيب الخصم واقف للأبد — الإرسال بيفضل يتكرر لحد ready-ack
+         (أو لحد killNet لو القناة اتقفلت). */
       S.phase = "choice-result";
       S.team = S.starters.filter(Boolean);
       S.bench = S.bench.map(player => player || null);
