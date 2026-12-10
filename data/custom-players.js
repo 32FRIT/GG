@@ -34663,5 +34663,132 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Borussia Monchengladbach",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Albert Sambi Lokonga",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-albert-sambi-lokonga-hsv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hamburger SV",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Bilal Nadir",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bilal-nadir-hsv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hamburger SV",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Terem Moffi",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "RM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-terem-moffi-hsv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hamburger SV",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Yussuf Poulsen",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yussuf-poulsen-hsv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hamburger SV",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Patson Daka",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Zambia",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-patson-daka-hsv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hamburger SV",
+    "league": "Bundesliga"
   }
 ];
