@@ -6,7 +6,61 @@
     const TIMER_TICK_MS = 200;                // دورة عداد التايمر الرئيسي
     let S = null;
     let TM = 30;                 // seconds per pick
-    let tmr = null, tEnd = 0, tCb = null;
+    let tmr = null, tEnd = 0, tCb = null, tTag = "", tSeq = 0;
+
+    /* ===== ساعة مشتركة بين اللاعبين =====
+       مصدر الوقت عدّاد رتيب من تحميل الصفحة (performance.now)، مش ساعة الجهاز:
+       مش بيتأثر بوقت الجهاز ولا بتغييره. المضيف هو المرجع، والضيف بيقيس فرق
+       عدّاده عن عدّاد المضيف من تبادل ping/pong ويحوّل بيه لحظة النهاية، فالطرفين
+       بيقفلوا على نفس اللحظة ونفس الثواني المعروضة. */
+    const NET_MONO_EPOCH = Date.now();
+    function netMono() {
+      return (window.performance && typeof performance.now === "function")
+        ? performance.now()
+        : Date.now() - NET_MONO_EPOCH;
+    }
+    let netHostSide = false;                        // بيتحدد في link() وقت الاتصال
+    let clockOffset = 0, clockOffsetKnown = false, clockBestRtt = Infinity;
+    let sharedDeadline = 0, sharedSeq = 0, sharedTag = "";
+    /* وقت المضيف دلوقتي، من غير أي اعتماد على ساعة الجهاز */
+    function clockNowHost() { return netMono() + (clockOffsetKnown ? clockOffset : 0); }
+    function clockRtt() { return clockBestRtt === Infinity ? 0 : clockBestRtt; }
+    /* عيّنة من تبادل ping/pong: بنحتفظ بأسرع عيّنة (أقل RTT) لأنها الأدق */
+    function clockSample(localSend, hostRecv, hostSend, localRecv) {
+      const rtt = (localRecv - localSend) - (hostSend - hostRecv);
+      if (!(rtt >= 0) || rtt > clockBestRtt) return;
+      clockBestRtt = rtt;
+      clockOffset = ((hostRecv - localSend) + (hostSend - localRecv)) / 2;
+      clockOffsetKnown = true;
+    }
+    /* إعلان لحظة نهاية دور: بتتبعت بوقت المضيف، والطرف اللي بيستقبلها بيحوّلها لعدّاده */
+    function announceTurnDeadline(ms, tag, sender) {
+      const d = Math.max(0, Math.round(Number(ms) || 0));
+      sharedSeq++;
+      sharedTag = tag || "";
+      /* محليًا بنقفل على عدّادنا إحنا (نفس اللحظة، بس بوحدتنا)، والباقي بياخد وقت المضيف */
+      sharedDeadline = netMono() + d;
+      const msg = { t: "turn-deadline", tag: sharedTag, at: clockNowHost(), d: d, s: sharedSeq };
+      /* sender للقنوات اللي مش على conn العام (زي مين اللاعب) */
+      if (typeof sender === "function") { try { sender(msg) } catch (_) { } }
+      else if (conn && conn.open) { try { conn.send(msg) } catch (_) { } }
+      return sharedDeadline;
+    }
+    function applyTurnDeadline(msg) {
+      const d = Number(msg.d), at = Number(msg.at);
+      if (!isFinite(d) || !isFinite(at)) return;
+      /* قبل ما الفرق يتقاس: بنعتمد على وقت الوصول ونص الـ RTT، وبعد أول عيّنة بنبقى بالظبط */
+      /* المضيف هو المرجع: وقت الإعلان بتوقيته أصلاً. الضيف بيحوّله بعدّاده. */
+      if (netHostSide) sharedDeadline = at + d;
+      else if (clockOffsetKnown) sharedDeadline = at + d - clockOffset;
+      else sharedDeadline = netMono() + Math.max(0, d - clockRtt() / 2);
+      sharedSeq = Number(msg.s) || (sharedSeq + 1);
+      sharedTag = typeof msg.tag === "string" ? msg.tag : "";
+    }
+    function netSharedDeadline(tag) {
+      if (!sharedSeq || sharedTag !== tag) return null;
+      return { deadline: sharedDeadline, seq: sharedSeq };
+    }
     let phaseTimeout = null, advanceTimer = null, advanceAt = 0;
     let netHeartbeat = null, lastNetMessage = 0;
     let teamRetryTimer = null, pendingTeamResult = null, localTeamResult = null;
@@ -72,7 +126,7 @@
           handleOpponentDisconnect(connection);
           return;
         }
-        try { connection.send({ t: "ping" }) }
+        try { connection.send({ t: "ping", c: netMono() }) }
         catch (e) { handleOpponentDisconnect(connection) }
       }, NET_HEARTBEAT_INTERVAL_MS);
     }
@@ -199,15 +253,21 @@
       tick();
       if (S && S.phase === "opp") advanceTimer = setInterval(tick, PHASE_ADVANCE_TICK_MS);
     }
-    function startTimer(sec, cb) {
+    function startTimer(sec, cb, tag) {
       stopTimer();
-      tEnd = Date.now() + sec * 1000;
+      tTag = tag || "";
+      /* بنبدأ من رقم الإعلان الحالي: الإعلان القديم بتاع الدور اللي فات مبيتحسبش */
+      tSeq = sharedSeq;
+      tEnd = netMono() + sec * 1000;
       tCb = cb;
       paintTimer();
       tmr = setInterval(paintTimer, TIMER_TICK_MS);
     }
     function paintTimer() {
-      const left = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
+      /* لو الخصم أعلن لحظة نهاية أحدث لدور من نفس النوع، بنقفل عليها */
+      const shared = netSharedDeadline(tTag);
+      if (shared && shared.seq > tSeq) { tSeq = shared.seq; tEnd = shared.deadline; }
+      const left = Math.max(0, Math.ceil((tEnd - netMono()) / 1000));
       const t = $("tm"), b = $("bar");
       if (t) { t.textContent = left; t.classList.toggle("warn", left <= 10) }
       if (b) { b.style.width = (left / TM * 100) + "%"; b.classList.toggle("warn", left <= 10) }

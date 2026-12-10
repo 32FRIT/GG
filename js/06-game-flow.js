@@ -25,7 +25,7 @@
       S.sw = 1;
       S.phase = "pick";
       S.sel = null;
-      tEnd = Date.now() + TM * 1000;
+      tEnd = netMono() + TM * 1000;
       drawPick();
       startTimer(TM, () => {
         if (S.phase !== "pick") return;
@@ -36,7 +36,9 @@
           ? S.sel
           : available[Math.floor(Math.random() * available.length)];
         if (k != null) keepPick(k);
-      });
+      }, "draft");
+      /* المضيف هو مرجع الساعة: بيعلن لحظة النهاية بوقته، والضيف بيقفل عليها */
+      if (netHostSide) announceTurnDeadline(TM * 1000, "draft");
     }
 
     function mkPool(role, used) {
@@ -56,7 +58,7 @@
 
     function headerHTML() {
       const live = S.phase === "pick";
-      const left = live ? Math.max(0, Math.ceil((tEnd - Date.now()) / 1000)) : 0;
+      const left = live ? Math.max(0, Math.ceil((tEnd - netMono()) / 1000)) : 0;
       return `<div class="hdr">
     <div class="l"><span class="pos">${POS_SHORT[S.roles[S.i]]} · ${POS_NAME[S.roles[S.i]]}</span><span class="cnt">الاختيار ${S.i + 1} من 11 · ${formationById(S.formation).id}</span></div>
     <div class="timer ${live && left <= 10 ? "warn" : ""}" id="tm">${live ? left : "—"}</div>
@@ -66,7 +68,7 @@
     }
 
     function coachHeaderHTML() {
-      const left = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
+      const left = Math.max(0, Math.ceil((tEnd - netMono()) / 1000));
       return `<div class="hdr">
     <div class="l"><span class="pos">اختيار المدرب</span><span class="cnt">الاختيار 12 من 12 · ${formationById(S.formation).id}</span></div>
     <div class="timer ${left <= 10 ? "warn" : ""}" id="tm">${left}</div>
@@ -218,7 +220,8 @@
             : available[Math.floor(Math.random() * available.length)];
           if (k != null) chooseCoach(k);
         }
-      });
+      }, "coach");
+      if (netHostSide) announceTurnDeadline(TM * 1000, "coach");
     }
 
     function drawCoachPick() {

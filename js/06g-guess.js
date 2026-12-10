@@ -55,11 +55,11 @@
 .ggq-side .sc{font-size:20px;font-weight:900;line-height:1;color:#eafff5;font-variant-numeric:tabular-nums}
 .ggq-side.turn .lab{color:#5dffb0}
 .ggq-side.turn .fc{box-shadow:0 0 0 2px rgba(46,224,138,.5),0 0 26px rgba(46,224,138,.32)}
-.ggq-timer{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;
+.ggq-timer{position:relative;width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:conic-gradient(#2ee08a 0 64%,rgba(255,255,255,.09) 64% 100%);box-shadow:0 0 26px rgba(46,224,138,.22)}
 .ggq-timer::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(180deg,#0d231a,#07130d);border:1px solid rgba(255,255,255,.07)}
-.ggq-timer b{position:relative;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
-.ggq-timer small{position:relative;display:block;font-size:9.5px;font-weight:900;color:#8aa79a;text-align:center;margin-top:3px;white-space:nowrap}
+.ggq-timer b{position:relative;font-size:31px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;direction:ltr;letter-spacing:-.5px;z-index:1}
+.ggq-timer small{position:absolute;left:0;right:0;bottom:14px;z-index:1;display:block;font-size:10px;font-weight:900;color:#8aa79a;text-align:center;line-height:1;white-space:nowrap}
 .ggq-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#9dbdb0;padding:0 3px}
 .ggq-list{display:flex;flex-direction:column;gap:8px}
 .ggq.play{height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);overflow:hidden}
@@ -303,9 +303,9 @@ body.ggq-modal-open{overflow:hidden}
   .ggq-side{gap:4px}
   .ggq-side .lab{font-size:9.5px}
   .ggq-side .sc{font-size:16px}
-  .ggq-timer{width:72px;height:72px}
-  .ggq-timer b{font-size:18px}
-  .ggq-timer small{font-size:8.5px;margin-top:2px}
+  .ggq-timer{width:74px;height:74px}
+  .ggq-timer b{font-size:26px}
+  .ggq-timer small{font-size:9px;bottom:11px}
   .ggq-board{padding:9px 8px 8px;border-radius:22px}
   .ggq-datalab{display:none}
   .ggq-cell{padding:3px 6px}
@@ -632,6 +632,7 @@ body.ggq-modal-open{overflow:hidden}
     G.log = []; G.pendingAsk = null; G.pendingAns = null; G.boxTab = "asked";
     G.roundSeed = Math.floor(Math.random() * 1e9);
     G.oppQueue = 1; G.turnNo = 1;
+    G.deadline = 0; G.deadlineSeq = 0; G.deadlineTurn = -1;
   }
 
   /* ================= بداية الجولة ================= */
@@ -678,32 +679,64 @@ body.ggq-modal-open{overflow:hidden}
   function startTimer() {
     stopTimer();
     const total = Number(G.turnSecs) || 0;
-    G.secs = total;
     const secsEl = $("ggq-secs"), ring = $("ggq-ring");
-    if (!total) {
-      if (secsEl) secsEl.textContent = "—";
+    const myTurn = G.turn === "me" && !G.pendingAns && !G.pendingAsk;
+    const oppTurn = G.turn === "opp" && !G.pendingAns && !G.pendingAsk;
+    /* في وسط سؤال/رد مفيش تايمر، وفي دور الكمبيوتر كمان */
+    const live = total > 0 && (myTurn || (oppTurn && G.mode === "online"));
+    if (!live) {
+      /* مفيش شرطة في أي حالة: بنعرض آخر رقم معروف بدل ما الرقم يختفي */
+      if (secsEl) secsEl.textContent = "0:" + String(G.secs || total || 0).padStart(2, "0");
       if (ring) ring.style.background = "conic-gradient(rgba(255,255,255,.16) 0 100%)";
       return;
     }
-    if (secsEl) secsEl.textContent = "0:" + String(total).padStart(2, "0");
-    if (ring) ring.style.background = "conic-gradient(#2ee08a 0 100%)";
-    G.timer = setInterval(() => {
-      G.secs--;
-      const el = $("ggq-secs");
-      const pct = Math.max(0, Math.min(100, (G.secs / total) * 100));
-      if (el) el.textContent = "0:" + String(Math.max(0, G.secs)).padStart(2, "0");
-      const rg = $("ggq-ring");
-      if (rg) rg.style.background = `conic-gradient(${G.secs <= 6 ? "#ff8f70" : "#2ee08a"} 0 ${pct}%,rgba(255,255,255,.09) ${pct}% 100%)`;
-      if (G.secs <= 0) {
-        stopTimer();
-        if (G.turn === "me" && !G.over) {
-          toast("الوقت خلص — الدور للخصم");
-          G.turn = "opp";
-          screenPlay();
-          opponentTurn();
+    /* اللحظة المشتركة: صاحب الدور بيعتمدها بوقت المضيف، واللي مستني بياخدها منه
+       عشان الاتنين يشوفوا نفس الرقم ويقفلوا في نفس اللحظة */
+    if (myTurn) {
+      if (G.deadlineTurn !== G.turnNo || !G.deadline || G.deadline <= netMono()) {
+        G.deadlineTurn = G.turnNo;
+        G.deadline = announceTurnDeadline(total * 1000, "guess", send);
+        G.deadlineSeq = sharedSeq;
+      }
+    } else {
+      const shared = netSharedDeadline("guess");
+      if (shared && shared.seq > (G.deadlineSeq || 0) && shared.deadline > netMono()) {
+        G.deadlineSeq = shared.seq;
+        G.deadline = shared.deadline;
+      } else if (!G.deadline || G.deadline <= netMono()) {
+        /* إعلان الخصم لسه في السكة: بنعرض المدة الكاملة لحد ما يوصل */
+        G.deadline = netMono() + total * 1000;
+      }
+    }
+    const tick = () => {
+      if (!myTurn) {
+        const shared = netSharedDeadline("guess");
+        if (shared && shared.seq > (G.deadlineSeq || 0) && shared.deadline > netMono()) {
+          G.deadlineSeq = shared.seq;
+          G.deadline = shared.deadline;
         }
       }
-    }, 1000);
+      const left = Math.max(0, Math.ceil((G.deadline - netMono()) / 1000));
+      G.secs = left;
+      const el = $("ggq-secs");
+      const pct = Math.max(0, Math.min(100, (left / total) * 100));
+      if (el) el.textContent = "0:" + String(left).padStart(2, "0");
+      const rg = $("ggq-ring");
+      if (rg) rg.style.background = `conic-gradient(${left <= 6 ? "#ff8f70" : "#2ee08a"} 0 ${pct}%,rgba(255,255,255,.09) ${pct}% 100%)`;
+      if (left > 0) return;
+      stopTimer();
+      /* اللي مستني بيفتح الدور برسالة الخصم، مش بساعته */
+      if (!myTurn || G.over) return;
+      toast("الوقت خلص — الدور للخصم");
+      /* من غير الرسالة دي كان الخصم يفضل مستني للأبد */
+      if (G.mode === "online") send({ t: "g-timeout" });
+      G.turnNo = (G.turnNo || 1) + 1;
+      G.turn = "opp";
+      screenPlay();
+      opponentTurn();
+    };
+    tick();
+    G.timer = setInterval(tick, 200);
   }
 
   /* ================= شاشة اللعب ================= */
@@ -785,7 +818,7 @@ body.ggq-modal-open{overflow:hidden}
     <div class="ggq-head"><h1>مين اللاعب؟</h1><span style="display:flex;gap:6px;align-items:center"><span class="ggq-chip">دور ${G.turnNo || 1}</span><button class="btn g sm" id="ggq-exit" type="button">خروج</button></span></div>
     <div class="ggq-board">
       <div class="ggq-side${myTurn ? " turn" : ""}"><span class="lab">أنت</span><span id="ggq-my-card"></span><span class="sc">${G.scoreMe}</span></div>
-      <div class="ggq-timer" id="ggq-ring"><b id="ggq-secs">${myTurn && G.turnSecs ? "0:" + String(G.turnSecs).padStart(2, "0") : "—"}</b><small>${answering ? "ردّك" : myTurn ? "دورك" : "الخصم"}</small></div>
+      <div class="ggq-timer" id="ggq-ring"><b id="ggq-secs">0:${String(G.turnSecs || 20).padStart(2, "0")}</b><small>${answering ? "ردّك" : myTurn ? "دورك" : "الخصم"}</small></div>
       <div class="ggq-side${G.turn === "opp" && !answering ? " turn" : ""}"><span class="lab">الخصم</span><span id="ggq-op-card"></span><span class="sc">${G.scoreOpp}</span></div>
     </div>
     <div class="ggq-datalab">بيانات كارتك — منها بجاوب على أسئلة الخصم</div>
@@ -817,7 +850,7 @@ body.ggq-modal-open{overflow:hidden}
     }
     if ($("ggq-yes")) $("ggq-yes").onclick = () => answerPending(true);
     if ($("ggq-no")) $("ggq-no").onclick = () => answerPending(false);
-    if (myTurn) startTimer(); else stopTimer();
+    if (myTurn) startTimer();
   }
 
   /* السطر اللي تحت الكومبوزر: بيقول للسؤال المكتوب هل هيتحقق ولا لأ */
@@ -1168,6 +1201,8 @@ body.ggq-modal-open{overflow:hidden}
   function send(msg) {
     try { if (G.net && G.net.conn && G.net.conn.open) G.net.conn.send(msg); } catch (e) { }
   }
+  /* تبادل ping/pong على نفس القناة: منه بنقيس فرق عدّاد الضيف عن المضيف */
+  function clockPing() { send({ t: "ping", c: netMono() }); }
 
   function screenOnline(pick) {
     stopTimer();
@@ -1364,6 +1399,8 @@ body.ggq-modal-open{overflow:hidden}
       peer.on("connection", c => {
         G.net.conn = c; G.guestCard = null; G.hostDealt = false;
         c.on("open", () => {
+          netHostSide = true;
+          clockPing();
           const st = $("ggq-state");
           if (st) st.textContent = "اتوصلنا";
           /* بنستنى كارت الضيف شوية عشان البول يشيل الكارتين */
@@ -1389,6 +1426,8 @@ body.ggq-modal-open{overflow:hidden}
         const c = peer.connect("ggq-" + code, { reliable: true });
         G.net.conn = c;
         c.on("open", () => {
+          netHostSide = false;
+          clockPing();
           const st = $("ggq-state"); if (st) st.textContent = "اتوصلنا";
           try { c.send({ t: "g-card", card: G.myCard }) } catch (e) { }
         });
@@ -1439,6 +1478,24 @@ body.ggq-modal-open{overflow:hidden}
 
   function onNet(d) {
     if (!d || typeof d !== "object" || !d.t) return;
+    if (d.t === "ping") { send({ t: "pong", c: d.c, hr: netMono(), hs: netMono() }); return; }
+    if (d.t === "pong") {
+      if (!netHostSide && typeof d.c === "number" && typeof d.hr === "number" && typeof d.hs === "number") {
+        clockSample(d.c, d.hr, d.hs, netMono());
+      }
+      return;
+    }
+    if (d.t === "turn-deadline") { applyTurnDeadline(d); return; }
+    if (d.t === "g-timeout") {
+      /* الخصم وقته خلص: الدور بيتحول ليّا، ومش بنستنى ساعتي */
+      if (G.over) return;
+      toast("خلص وقت الخصم — الدور ليك");
+      G.turnNo = (G.turnNo || 1) + 1;
+      G.pendingAsk = null; G.pendingAns = null;
+      G.turn = "me";
+      screenPlay();
+      return;
+    }
     if (d.t === "g-card") {
       if (typeof d.card !== "string" || !d.card) return;
       G.guestCard = d.card;

@@ -373,6 +373,11 @@
       if (!conn) return;
       const connection = conn;
       const returnScreen = roomReturnScreen(gameType);
+      netHostSide = !!isHost;
+      /* بنقيس فرق العدّاد بدري، عشان أول دور يبقى على نفس اللحظة عند الاتنين */
+      const pingNow = () => { try { connection.send({ t: "ping", c: netMono() }) } catch (_) { } };
+      pingNow();
+      try { connection.on("open", pingNow) } catch (_) { }
       connection.on("data", d => {
         if (conn !== connection || !d || typeof d !== "object" || !d.t) return;
         lastNetMessage = Date.now();
@@ -380,11 +385,19 @@
         if (d.t !== "ping" && d.t !== "pong") clearHandshakeTimer();
         if (netGraceConn === connection) netGraceRecovered();
         if (d.t === "ping") {
-          try { connection.send({ t: "pong" }) }
+          /* بنرد بوقت الاستقبال ووقت الإرسال: اللي برّه بيحسب بيهم فرق عدّاده عن المضيف */
+          const received = netMono();
+          try { connection.send({ t: "pong", c: d.c, hr: received, hs: netMono() }) }
           catch (e) { handleOpponentDisconnect(connection) }
           return;
         }
-        if (d.t === "pong") return;
+        if (d.t === "pong") {
+          if (!netHostSide && typeof d.c === "number" && typeof d.hr === "number" && typeof d.hs === "number") {
+            clockSample(d.c, d.hr, d.hs, netMono());
+          }
+          return;
+        }
+        if (d.t === "turn-deadline") { applyTurnDeadline(d); return; }
         if (typeof d.t === "string" && d.t.indexOf("coach-") === 0) {
           if (gameType === "coach" && window.ggCoach && window.ggCoach.onNet) window.ggCoach.onNet(d, isHost);
           return;
