@@ -279,7 +279,7 @@ body.ggq-modal-open{overflow:hidden}
 .ggq-tabs{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .ggq-tab{padding:5px 10px;border-radius:9px;font-size:10.5px;font-weight:900;color:#cfe6da;cursor:pointer}
 .ggq-tab.on{background:linear-gradient(180deg,#2ee08a,#17b46c);color:#062015}
-.ggq-qlist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px;display:flex;flex-direction:column;gap:6px}
+.ggq-qlist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px 7px 11px;scroll-padding-bottom:11px;display:flex;flex-direction:column;gap:6px}
 .ggq-qrow{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
 .ggq-qrow.mine{background:rgba(46,224,138,.07);border-color:rgba(46,224,138,.22)}
 .ggq-qrow.pending{border-style:dashed}
@@ -306,7 +306,8 @@ body.ggq-modal-open{overflow:hidden}
 .ggq-verify{flex:0 0 auto;padding:0 10px 6px;font-size:9.5px;font-weight:900;color:#8dffc8}
 .ggq-verify.warn{color:#ffd98a}
 .ggq-verify:empty{display:none}
-.ggq-answerbar{flex:0 0 auto;display:flex;gap:6px;padding:7px}
+/* بار نعم/لا بار ثابت تحت القايمة: خط فاصل وخلفية زي الكومبوزر عشان يبان بار لوحده مش غطا على القايمة */
+.ggq-answerbar{flex:0 0 auto;display:flex;gap:6px;padding:7px 8px;margin-top:4px;border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
 .ggq-answerbar .btn{flex:1 1 auto}
 .ggq-waitline{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:11.5px;font-weight:900;color:#9dbdb0;border-top:1px solid rgba(255,255,255,.07)}
 /* شاشات الموبايل القصيرة (360x640): بورد أصغر عشان بوكس الأسئلة ياخد مساحة أكبر */
@@ -329,7 +330,11 @@ body.ggq-modal-open{overflow:hidden}
   .ggq-tab{padding:4px 8px;font-size:10px}
   .ggq-composer{padding:5px 6px}
   .ggq-composer input{padding:7px 9px;font-size:11px}
-  .ggq-qlist{padding:6px;gap:5px}
+  .ggq-qlist{padding:6px 6px 10px;scroll-padding-bottom:10px;gap:5px}
+  /* البار بياخد مساحته من ارتفاع البوكس، فبنسيبه أقصر شوية على 640 عشان القايمة تكبر */
+  .ggq-answerbar{padding:5px 6px}
+  .ggq-answerbar .btn{min-height:42px;padding:0 12px;font-size:13px}
+  .ggq-waitline{padding:9px}
 }
 /* كارت المود في شاشة ابدأ اللعب */
 `;
