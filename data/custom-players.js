@@ -33050,5 +33050,451 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Borussia Dortmund",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Miguel Gutiérrez",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-miguel-gutierrez-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Ibrahim Maza",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-ibrahim-maza-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Malik Tillman",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LW",
+      "CDM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-malik-tillman-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Facundo Medina",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-facundo-medina-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Robert Andrich",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-robert-andrich-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Afonso Moreira",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-afonso-moreira-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Nathan Tella",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "ST",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-nathan-tella-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Mark Flekken",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-mark-flekken-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Jarell Quansah",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jarell-quansah-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Martin Terrier",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "ST",
+      "LW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-martin-terrier-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Christian Kofane",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Cameroon",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-christian-kofane-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Loïc Badé",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-loic-bade-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Jonas Hofmann",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jonas-hofmann-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Victor Boniface",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-victor-boniface-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Lucas Vázquez",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lucas-vazquez-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Eliesse Ben Seghir",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-eliesse-ben-seghir-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Kennet Eichhorn",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kennet-eichhorn-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bayer Leverkusen",
+    "league": "Bundesliga"
   }
 ];
