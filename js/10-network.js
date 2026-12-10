@@ -23,6 +23,27 @@
       setTimeout(returnScreen, NET_FAIL_DELAY_MS);
     }
     const NET_TURN_CREDENTIALS_URL = "https://gg-turn-credentials.gg-32frit.workers.dev/";
+    /* سيرفر الإشارات بقى بتاعنا على Cloudflare (متوافق مع PeerJS) بدل السيرفر العام:
+       PeerJS بيبني من الخيارات دي عنوان الويب سوكت والـ id:
+         wss://<host>:<port><path>peerjs?key=<key>&id=...
+         https://<host>:<port><path><key>/id
+       path لازم يفضل "/" لأن الـ path بيتحط قبل "peerjs" على طول، فلو حطينا
+       "/peerjs" الطلبات تبقى /peerjspeerjs و /peerjspeerjs/id ومش هتوصل.
+       key لازم يفضل "peerjs" لأنه جزء من المسار على السيرفر. */
+    const NET_SIGNAL_OPTIONS = {
+      host: "gg-signal.gg-32frit.workers.dev",
+      port: 443,
+      secure: true,
+      path: "/",
+      key: "peerjs"
+    };
+    /* على localhost بس نقدر نوجّه الإشارات على سيرفر تاني للاختبار
+       (window.GG_SIGNAL قبل ما الـ script ده يشتغل). الإنتاج مش بيتأثر. */
+    function signalPeerOptions() {
+      const override = window.GG_SIGNAL;
+      if (override && typeof override === "object") return Object.assign({}, NET_SIGNAL_OPTIONS, override);
+      return NET_SIGNAL_OPTIONS;
+    }
     const NET_JOIN_TIMEOUT_MS = 20000;        // أقصى وقت لفتح الاتصال بعد دخول الغرفة
     const NET_JOIN_RETRY_MS = 2000;           // مهلة بين محاولات الدخول لو الغرفة لسه بتتجهز
     const NET_JOIN_TRIES = 6;
@@ -172,7 +193,9 @@
       /* سطر واحد للتشخيص: الاتصال ده ماشي على TURN ولا STUN بس. */
       const turnCount = servers.filter(s => JSON.stringify(s.urls).indexOf("turn:") >= 0).length;
       console.log("[gg-net] ice " + (label || "peer") + ": stun=" + (servers.length - turnCount) + " turn=" + turnCount);
-      return { config: { iceServers: servers, sdpSemantics: "unified-plan" } };
+      /* host/port/path/secure/key بتروح مع نفس الكائن: كل اللي بيعمل Peer
+         (الأونلاين، الدوري، «مين اللاعب») بياخد ناتج الدالة دي زي ما هو. */
+      return Object.assign({ config: { iceServers: servers, sdpSemantics: "unified-plan" } }, signalPeerOptions());
     }
     function joinErrorText(e) {
       const type = e && e.type;
