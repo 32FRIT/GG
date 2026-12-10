@@ -346,11 +346,9 @@
         const bar = overlay.querySelector("#asset-progress-bar");
         /* مؤشر التحميل وبس: النسبة، وقد إيه اتحمّل من الإجمالي، وقد إيه فاضل */
         if (text) {
-          const done = mb(state.bytesDone);
-          const total = mb(state.bytesTotal);
           const left = mb(Math.max(0, state.bytesTotal - state.bytesDone));
           text.innerHTML = `<b dir="ltr">${pct}%</b>` + (state.bytesTotal
-            ? `<small>${done} من ${total} ميجا</small><small>فاضل ${left} ميجا</small>`
+            ? `<small>فاضل ${left} ميجا</small>`
             : "");
         }
         if (bar) bar.style.width = pct + "%";
@@ -361,7 +359,12 @@
         overlay = document.createElement("div");
         overlay.className = "pick-overlay sale-overlay";
         overlay.setAttribute("data-asset-progress", "");
-        if (state.blocking) overlay.style.zIndex = "99990";
+        if (state.blocking) {
+          overlay.style.zIndex = "99990";
+          overlay.style.pointerEvents = "auto";
+          overlay.style.touchAction = "none";
+          overlay.tabIndex = -1;
+        }
         overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" aria-live="polite" aria-label="${ASSET_TEXT.title}">
       <div class="asset-dialog-title">${ASSET_TEXT.title}</div>
       <p class="asset-progress-text" id="asset-progress-text"></p>
@@ -542,9 +545,11 @@
 
       async function boot() {
         booted = true;
+        /* أثناء مراجعة manifest والكاش ما نسمحش بدخول اللعب؛ نرفع الحجب قبل أي انتظار ونشيله فقط لما نثبت إن الأصول جاهزة. */
+        state.blocking = true;
         /* من أول الإقلاع لحد ما كل الروابط (الباكات والشعارات) تتضاف، منقارنش البصمة: المقارنة بروابط ناقصة كانت بتقلب "تم التحميل" لـ "لسه" في كل فتحة. */
         holdRefresh = true;
-        if (BUNDLED) { holdRefresh = false; done = true; renderPanel(); return; }
+        if (BUNDLED) { holdRefresh = false; done = true; state.blocking = false; renderPanel(); return; }
         await migrateLegacy();
         await loadManifest();
         if (!window.GG_PACKS && typeof loadPacks === "function") {
@@ -567,9 +572,9 @@
         if (done && !stored.verifiedV2 && manifest) { done = false; writeState({ done: false }); }
         renderPanel();
         /* كل حاجة محدّثة: ندخل على طول من غير أي شاشة */
-        if (done) return;
+        if (done) { state.blocking = false; return }
         /* مفيش manifest (أوفلاين) والصور اتحملت قبل كده: مش هنقدر نراجع، فبنفتح اللعبة */
-        if (!manifest && stored.at) return;
+        if (!manifest && stored.at) { state.blocking = false; return }
         /* غير كده: شاشة تحميل إجبارية لحد ما الصور تخلص */
         state.blocking = true;
         start("foreground");
@@ -577,6 +582,47 @@
 
       return { urls, state, boot, start, renderPanel, done: () => done, addPackArt };
     })();
+    /* بوابة الأصول: امنع شاشات اللعب عند نقطة دخولها قبل أي تغيير في الشاشة أو حالة المباراة. */
+    function guardAssetEntrypoint(name, fn) {
+      if (typeof fn !== "function" || fn.__ggAssetGuarded) return fn;
+      const guarded = function (...args) {
+        if (assetManager.state.blocking) return false;
+        return fn.apply(this, args);
+      };
+      guarded.__ggAssetGuarded = true;
+      guarded.__ggAssetOriginal = fn;
+      return guarded;
+    }
+    if (window.GGGames && typeof window.GGGames.screen === "function") {
+      window.GGGames.screen = guardAssetEntrypoint("screenModes", window.GGGames.screen);
+    }
+    [
+      "screenModes", "screenDraftModes", "screenClubDifficulties", "screenFormations",
+      "screenRoom", "screenWait", "screenEvents", "screenTournamentBracket",
+      "screenTable", "startAIGame", "startClubMatch", "startGame", "startChoiceDraft",
+      "startTournamentMatch"
+    ].forEach(name => {
+      if (typeof window[name] === "function") window[name] = guardAssetEntrypoint(name, window[name]);
+    });
+    if (window.ggLeague) {
+      ["open", "play", "table"].forEach(key => {
+        if (typeof window.ggLeague[key] === "function") window.ggLeague[key] = guardAssetEntrypoint("league." + key, window.ggLeague[key]);
+      });
+    }
+    if (window.ggCoach) {
+      ["open", "home", "start", "lobby", "linked"].forEach(key => {
+        if (typeof window.ggCoach[key] === "function") window.ggCoach[key] = guardAssetEntrypoint("coach." + key, window.ggCoach[key]);
+      });
+    }
+    ["pointerdown", "pointerup", "click", "touchstart", "touchend", "keydown", "submit", "change", "contextmenu"].forEach(type => {
+      document.addEventListener(type, event => {
+        if (!assetManager.state.blocking) return;
+        const modal = document.querySelector('[data-asset-progress] .pick-dialog');
+        if (modal && modal.contains(event.target)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+    });
     window.assetManager = assetManager;
     window.renderAssetPanel = assetManager.renderPanel;
     if (!/[?&]smoke=/.test(location.search)) {
