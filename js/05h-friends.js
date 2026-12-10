@@ -461,7 +461,7 @@
   /* "تم إرسال التحدي" — ويقدر يقفل ويكمل اللي هو فيه */
   function sentSheet(friend, gameType) {
     var overlay = document.createElement("div");
-    overlay.className = "pick-overlay";
+    overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-sent", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">تم إرسال التحدي</div>' +
@@ -477,7 +477,7 @@
     var data = null;
     try { data = JSON.parse(raw); } catch (e) { data = null; }
     if (!data || !data.code) { toastSafe("الدعوة مش صالحة"); return; }
-    stopChatPolling();
+    leaveChatForMatch();
     if (typeof joinRoom === "function") joinRoom(data.code, data.game || "draft");
     else toastSafe("مش قادر أدخل الغرفة");
   }
@@ -515,7 +515,8 @@
     if (document.querySelector("[data-ggf-invite]") || document.querySelector("[data-ggc-login]")) return;
     var label = inviteLabel(data.game);
     var overlay = document.createElement("div");
-    overlay.className = "pick-overlay";
+    /* ggf-top: البوب لازم يطلع فوق الشات كمان، مش وراه */
+    overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-invite", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">@' + esc(username) + ' بيتحداك</div>' +
@@ -524,6 +525,8 @@
       '<button class="ggf-btn g" id="ggf-inv-no">رفض</button>' +
       '</div></div>';
     document.body.appendChild(overlay);
+    /* دوسة بره البوب = بعده دلوقتي، والدعوة تفضل في الشات زرار "انضم" */
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
     document.getElementById("ggf-inv-no").onclick = function () {
       overlay.remove();
       sendInviteReply(fromId, data, "no");
@@ -540,6 +543,7 @@
       setTimeout(function () { if (state.hostingInvite === data.code) state.hostingInvite = null; }, INVITE_MS);
       if (typeof hostRoom === "function") {
         toastSafe("بنجهز الغرفة، استنى صاحبك ثانية");
+        leaveChatForMatch();
         hostQuiet(data.code, data.game || "draft", function () { sendInviteReply(fromId, data, "yes"); });
       } else toastSafe("مش قادر أفتح الغرفة");
     };
@@ -565,7 +569,7 @@
   function showDeclined(username) {
     if (document.querySelector("[data-ggf-declined]")) return;
     var overlay = document.createElement("div");
-    overlay.className = "pick-overlay";
+    overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-declined", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">@' + esc(username || "صاحبك") + ' رفض التحدي</div>' +
@@ -585,7 +589,7 @@
   function showBusyNotice() {
     if (document.querySelector("[data-ggf-busy]")) return;
     var overlay = document.createElement("div");
-    overlay.className = "pick-overlay";
+    overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-busy", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">صاحبك في جيم دلوقتي</div>' +
@@ -624,6 +628,7 @@
         return;
       }
       toastSafe("@" + (q.name || "") + " قبل! بندخل الماتش");
+      leaveChatForMatch();
       if (typeof joinRoom === "function") joinRoom(data.code, data.game || "draft");
       else toastSafe("مش قادر أدخل الغرفة");
       return;
@@ -703,6 +708,8 @@
       ".ggf-crest{width:34px;height:34px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05);display:grid;place-items:center}",
       ".ggf-msgs{display:flex;flex-direction:column;gap:12px;padding:14px;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid rgba(177,220,197,.22);border-radius:20px;background:rgba(5,27,18,.34)}",
       "html.ggf-chat-open,body.ggf-chat-open{height:100%;overflow:hidden!important;overscroll-behavior:none!important}",
+      /* بوب التحدي وشيتس الأصدقاء فوق أي طبقة في اللعبة: الشات 1000، أوفرلايات الهدايا 9999/10050، شيتات المدرب 99998، أشيفال السحب 100000 */
+      ".pick-overlay.ggf-top{z-index:100000}",
       ".ggf-chat-screen{position:fixed!important;inset:0!important;z-index:1000;box-sizing:border-box;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);gap:12px;background:var(--bg,#07130d)}",
       ".ggf-chat-screen>.hdr{flex:0 0 auto;min-height:54px}",
       ".ggf-chat-screen .ggf-msgs{flex:1 1 0;min-height:0;max-height:none;}",
@@ -1182,7 +1189,7 @@
     closeSheet();
     var hasClub = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club);
     var overlay = document.createElement("div");
-    overlay.className = "pick-overlay";
+    overlay.className = "pick-overlay ggf-top";
     overlay.setAttribute("data-ggf-sheet", "");
     overlay.innerHTML = '<div class="pick-dialog"><div class="ggf-sheet">' +
       '<div class="ggf-nm">تحدي <span dir="ltr">@' + esc(friend.username) + '</span></div>' +
@@ -1205,6 +1212,18 @@
   /* ---------- الشات ---------- */
   function stopChatPolling() {
     if (state.chatTimer) { clearInterval(state.chatTimer); state.chatTimer = null; }
+  }
+
+  /* بنسيب الشات لما ندخل ماتش: كلاسات ggf-chat-open بتقفل تمرير الصفحة،
+     فلو فضلت الشاشة الجديدة (الماتش) مش هتتحرك */
+  function leaveChatForMatch() {
+    stopChatPolling();
+    state.chat = null;
+    state.chatFrom = "";
+    try {
+      document.documentElement.classList.remove("ggf-chat-open");
+      document.body.classList.remove("ggf-chat-open");
+    } catch (e) { }
   }
 
   function openChat(friend) {
