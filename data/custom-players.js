@@ -26538,5 +26538,110 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Cagliari",
     "league": "Serie A"
+  },
+  {
+    "n": "Mandela Keita",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mandela-keita-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Parma",
+    "league": "Serie A"
+  },
+  {
+    "n": "El Bilal Touré",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-el-bilal-toure-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Parma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Benjamin Cremaschi",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "RM",
+      "RW"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-benjamin-cremaschi-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Parma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giovanni Daffara",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 17,
+      "def": 33,
+      "gk": 67
+    },
+    "art": "./assets/custom-cards/custom-giovanni-daffara-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Parma",
+    "league": "Serie A"
   }
 ];
