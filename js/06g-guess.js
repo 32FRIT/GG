@@ -59,7 +59,7 @@
   background:conic-gradient(#2ee08a 0 64%,rgba(255,255,255,.09) 64% 100%);box-shadow:0 0 26px rgba(46,224,138,.22)}
 .ggq-timer::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(180deg,#0d231a,#07130d);border:1px solid rgba(255,255,255,.07)}
 .ggq-timer b{position:relative;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;direction:ltr}
-.ggq-timer small{position:relative;display:block;font-size:9.5px;font-weight:900;color:#8aa79a;text-align:center;margin-top:3px}
+.ggq-timer small{position:relative;display:block;font-size:9.5px;font-weight:900;color:#8aa79a;text-align:center;margin-top:3px;white-space:nowrap}
 .ggq-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#9dbdb0;padding:0 3px}
 .ggq-list{display:flex;flex-direction:column;gap:8px}
 .ggq.play{height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);overflow:hidden}
@@ -253,6 +253,71 @@ body.ggq-modal-open{overflow:hidden}
   border:1px solid rgba(46,224,138,.28)}
 .ggq-wait b{font-size:16px;font-weight:900}
 .ggq-wait small{font-size:11.5px;font-weight:800;color:#9dbdb0;line-height:1.7}
+/* ===== بوكس الأسئلة في شاشة اللعب ===== */
+.ggq.play{gap:clamp(4px,.9dvh,9px)}
+.ggq-datalab{font-size:9px;font-weight:900;color:#8fb8a4;padding:0 3px;margin:-4px 0 -2px}
+.ggq-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:0 0 auto}
+.ggq-cell{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 7px;border-radius:10px;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ggq-cell i{font-style:normal;font-size:9px;font-weight:800;color:#8fb8a4;white-space:nowrap}
+.ggq-cell b{font-size:9.5px;font-weight:900;color:#eaf6ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ggq-qbox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+  background:linear-gradient(165deg,#12271d,#08160f);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ggq-qhead{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ggq-tabs{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ggq-tab{padding:5px 10px;border-radius:9px;font-size:10.5px;font-weight:900;color:#cfe6da;cursor:pointer}
+.ggq-tab.on{background:linear-gradient(180deg,#2ee08a,#17b46c);color:#062015}
+.ggq-qlist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px;display:flex;flex-direction:column;gap:6px}
+.ggq-qrow{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.ggq-qrow.mine{background:rgba(46,224,138,.07);border-color:rgba(46,224,138,.22)}
+.ggq-qrow.pending{border-style:dashed}
+.ggq-qrow .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ggq-qrow .who{font-size:9px;font-weight:900;color:#8fb8a4}
+.ggq-qrow b{font-size:11.5px;font-weight:900;color:#eaf6ef;line-height:1.35}
+.ggq-ans{flex:0 0 auto;font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:999px;background:rgba(46,224,138,.16);color:#8dffc8;border:1px solid rgba(46,224,138,.3)}
+.ggq-ans.no{background:rgba(255,93,93,.14);color:#ffb3b3;border-color:rgba(255,93,93,.32)}
+.ggq-ans.free{background:rgba(255,255,255,.06);color:#cfe6da;border-color:rgba(255,255,255,.16)}
+.ggq-qrow.lie{border-color:rgba(255,93,93,.45);background:rgba(255,93,93,.07)}
+.ggq-truth{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;color:#ffd98a}
+.ggq-badge{font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;background:rgba(245,196,81,.16);color:#ffd98a;border:1px solid rgba(245,196,81,.34)}
+.ggq-freenote{font-size:9px;font-weight:800;color:#9dbdb0}
+.ggq-grp{display:flex;align-items:center;justify-content:space-between;padding:6px 3px 2px;font-size:9.5px;font-weight:900;color:#5dffb0}
+.ggq-grp span{font-size:9px;color:#7f9e8e}
+.ggq-librow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:11px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);font-family:inherit;font-size:11.5px;font-weight:900;color:#eaf6ef;text-align:right;cursor:pointer}
+.ggq-librow i{font-style:normal;flex:0 0 auto;font-size:9.5px;font-weight:900;color:#062015;padding:4px 9px;border-radius:999px;background:linear-gradient(180deg,#2ee08a,#17b46c)}
+.ggq-empty{padding:16px 10px;text-align:center;font-size:11px;font-weight:800;color:#8fb8a4}
+.ggq-composer{flex:0 0 auto;display:flex;gap:6px;padding:7px 8px;border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.ggq-composer input{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;
+  color:#eaf6ef;font-family:inherit;font-size:11.5px;font-weight:800;padding:9px 11px;text-align:right;outline:0}
+.ggq-composer .btn{flex:0 0 auto;padding:0 14px;min-height:0;border-radius:12px;font-size:12px}
+.ggq-verify{flex:0 0 auto;padding:0 10px 6px;font-size:9.5px;font-weight:900;color:#8dffc8}
+.ggq-verify.warn{color:#ffd98a}
+.ggq-verify:empty{display:none}
+.ggq-answerbar{flex:0 0 auto;display:flex;gap:6px;padding:7px}
+.ggq-answerbar .btn{flex:1 1 auto}
+.ggq-waitline{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:11.5px;font-weight:900;color:#9dbdb0;border-top:1px solid rgba(255,255,255,.07)}
+/* شاشات الموبايل القصيرة (360x640): بورد أصغر عشان بوكس الأسئلة ياخد مساحة أكبر */
+@media (max-height:700px){
+  .ggq-side .fc{width:74px}
+  .ggq-side .fc.custom-player-card{width:74px!important}
+  .ggq-side{gap:4px}
+  .ggq-side .lab{font-size:9.5px}
+  .ggq-side .sc{font-size:16px}
+  .ggq-timer{width:72px;height:72px}
+  .ggq-timer b{font-size:18px}
+  .ggq-timer small{font-size:8.5px;margin-top:2px}
+  .ggq-board{padding:9px 8px 8px;border-radius:22px}
+  .ggq-datalab{display:none}
+  .ggq-cell{padding:3px 6px}
+  .ggq-cell i{font-size:8.5px}
+  .ggq-cell b{font-size:9px}
+  .ggq-data{gap:3px}
+  .ggq-qhead{padding:4px 6px}
+  .ggq-tab{padding:4px 8px;font-size:10px}
+  .ggq-composer{padding:5px 6px}
+  .ggq-composer input{padding:7px 9px;font-size:11px}
+  .ggq-qlist{padding:6px;gap:5px}
+}
 /* كارت المود في شاشة ابدأ اللعب */
 `;
   function injectCSS() {
@@ -558,6 +623,13 @@ body.ggq-modal-open{overflow:hidden}
     document.body.classList.remove("ggq-modal-open");
   }
 
+  /* حالة بوكس الأسئلة: لازم تتصفّر في كل مسار بداية (لوكال أو أونلاين) */
+  function resetAskState() {
+    G.log = []; G.pendingAsk = null; G.pendingAns = null; G.boxTab = "asked";
+    G.roundSeed = Math.floor(Math.random() * 1e9);
+    G.oppQueue = 1; G.turnNo = 1;
+  }
+
   /* ================= بداية الجولة ================= */
   function newRound(myTarget, oppTarget) {
     const r = E().makeRound(G.poolSize, null, myTarget || G.myCard || null);
@@ -575,6 +647,8 @@ body.ggq-modal-open{overflow:hidden}
     G.myAnswers = [];
     G.myAsked = [];
     G.oppAnswers = [];
+    E().setPool(G.pool);
+    resetAskState();
     G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
     G.myQTotal = G.myQ;
     G.turn = "me";
@@ -628,149 +702,140 @@ body.ggq-modal-open{overflow:hidden}
     }, 1000);
   }
 
-  function questionRows(list) {
-    return list.map(q => `<button class="ggq-q${q.next ? " next" : ""}" type="button" data-q="${q.id}"><span class="ic">؟</span>${esc(q.text)}</button>`).join("");
+  /* ================= شاشة اللعب ================= */
+  /* كل الأسئلة اللي اتسألت في الماتش (أنا والخصم) — بتتشال من المكتبة */
+  function allAskedIds() {
+    const ids = [];
+    (G.myAsked || []).forEach(id => { if (id) ids.push(id); });
+    (G.oppAnswers || []).forEach(a => { if (a && a.id) ids.push(a.id); });
+    (G.log || []).forEach(r => { if (r && r.id) ids.push(r.id); });
+    return ids;
+  }
+
+  function dataCells() {
+    const p = E().player(G.myTarget);
+    if (!p) return "";
+    const POS = { F: "مهاجم", M: "وسط", D: "مدافع", G: "حارس" };
+    const RAR = { silver: "فضي", gold: "دهبي", icon: "أيقونة", special: "سبيشيال", legendary: "سبيشيال" };
+    const cells = [
+      ["المركز", (POS[p.p] || "—") + (p.role ? " · " + p.role : "")],
+      ["النادي", p.club || "—"],
+      ["الدوري", p.league || "—"],
+      ["الجنسية", p.nat || "—"],
+      ["التقييم", p.r != null ? String(p.r) : "—"],
+      ["نوع الكارت", RAR[p.rarity] || "—"]
+    ];
+    return cells.map(c => `<span class="ggq-cell"><i>${esc(c[0])}</i><b>${esc(c[1])}</b></span>`).join("");
+  }
+
+  function logRows() {
+    const rows = (G.log || []).slice().reverse();
+    if (!rows.length) return `<div class="ggq-empty">لسه مفيش أسئلة في الماتش ده — اختار من المكتبة أو اكتب سؤالك</div>`;
+    return rows.map(r => {
+      const who = r.by === "me" ? "أنت سألت" : "الخصم سأل";
+      const ansCls = r.checkable === false ? " free" : (r.ans ? "" : " no");
+      return `<div class="ggq-qrow${r.by === "me" ? " mine" : ""}${r.lie ? " lie" : ""}">
+      <div class="top"><span class="who">${who}</span><span class="ggq-ans${ansCls}">${r.ans ? "نعم" : "لا"}</span></div>
+      <b>${esc(r.text)}</b>
+      ${r.lie ? `<div class="ggq-truth">⚠️ ${r.by === "me" ? "الخصم كدب" : "إجابتك كانت غلط"} — الصح ${r.truth ? "نعم" : "لا"}<span class="ggq-badge">${r.by === "me" ? "+2 أسئلة" : "+2 للخصم"}</span></div>` : ""}
+      ${r.checkable === false ? `<div class="ggq-freenote">سؤال مكتوب — مش مربوط ببيانات الكارت، فمفيش تحقق</div>` : ""}
+    </div>`;
+    }).join("");
+  }
+
+  function libRows() {
+    const asked = new Set(allAskedIds());
+    const html = E().library().map(g => {
+      const items = g.items.filter(q => !asked.has(q.id));
+      if (!items.length) return "";
+      return `<div class="ggq-grp">${esc(g.title)}<span>${items.length} سؤال</span></div>` +
+        items.map(q => `<button class="ggq-librow" type="button" data-lib="${esc(q.id)}">${esc(q.text)}<i>اسأل</i></button>`).join("");
+    }).join("");
+    return html || `<div class="ggq-empty">كل أسئلة المكتبة اتسألت في الماتش ده</div>`;
   }
 
   function screenPlay() {
     if (G.over) return;
     G.answerFlash = null;
-    const remainingIds = E().questions().map(q => q.id).filter(id => !askedIds().includes(id));
-    const best = E().bestQuestion(poolLeft(), askedIds());
-    const shown = remainingIds.map(id => ({
-      id, text: E().questionText(id), next: id === best
-    }));
-    const left = poolLeft().length;
-    const log = G.myAnswers.slice(-6).map(a =>
-      `<span class="ggq-pill${a.ok ? "" : " no"}">${esc(ansText(a))} ${a.ok ? "✓" : "✗"}</span>`).join("") +
-      G.oppAnswers.slice(-2).map(a =>
-        `<span class="ggq-pill opp">الخصم: ${esc(ansText(a))} ${a.ok ? "✓" : "✗"}</span>`).join("");
+    const myTurn = G.turn === "me" && !G.pendingAns && !G.pendingAsk;
+    const waiting = !!G.pendingAsk;
+    const answering = !!G.pendingAns;
+    const tab = G.boxTab === "lib" ? "lib" : "asked";
+    const pendingRow = answering
+      ? `<div class="ggq-qrow mine pending"><div class="top"><span class="who">الخصم سأل</span><span class="ggq-ans">منتظر ردك</span></div><b>${esc(G.pendingAns.text)}</b></div>`
+      : waiting
+        ? `<div class="ggq-qrow mine pending"><div class="top"><span class="who">أنت سألت</span><span class="ggq-ans">مستني الرد</span></div><b>${esc(G.pendingAsk.text)}</b></div>`
+        : "";
+    const body = answering
+      ? pendingRow + `<div class="ggq-freenote" style="padding:0 4px">${G.pendingAns.checkable ? "ردّ انت بنفسك — واللعبة بتراجع ردك على كارته المخفي" : "سؤال مكتوب — مش مربوط ببيانات الكارت، فمفيش تحقق"}</div>` + logRows()
+      : (tab === "lib" && myTurn ? libRows() : pendingRow + logRows());
+    const footer = answering
+      ? `<div class="ggq-answerbar"><button class="btn" type="button" id="ggq-yes">نعم</button><button class="btn g" type="button" id="ggq-no">لا</button></div>`
+      : waiting
+        ? `<div class="ggq-waitline"><span class="spin"></span>مستني رد الخصم…</div>`
+        : myTurn
+          ? `<div class="ggq-verify" id="ggq-verify"></div><div class="ggq-composer"><input id="ggq-ask-in" type="text" placeholder="اكتب سؤالك أو اختار من المكتبة…" maxlength="70" autocomplete="off"><button class="btn" type="button" id="ggq-ask-go">اسأل</button></div>`
+          : `<div class="ggq-waitline">دور الخصم…</div>`;
     app.innerHTML = `
-  <main class="ggq play" style="height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);overflow:hidden">
+  <main class="ggq play">
     <div class="ggq-head"><h1>مين اللاعب؟</h1><span style="display:flex;gap:6px;align-items:center"><span class="ggq-chip">دور ${G.turnNo || 1}</span><button class="btn g sm" id="ggq-exit" type="button">خروج</button></span></div>
     <div class="ggq-board">
-      <div class="ggq-side${G.turn === "me" ? " turn" : ""}"><span class="lab">أنت</span><span id="ggq-my-card"></span><span class="sc">${G.scoreMe}</span></div>
-      <div class="ggq-timer" id="ggq-ring"><b id="ggq-secs">${G.turn === "me" && G.turnSecs ? "0:" + String(G.turnSecs).padStart(2, "0") : "—"}</b><small>${G.turn === "me" ? "دورك · سؤال" : "دور الخصم"}</small></div>
-      <div class="ggq-side${G.turn === "opp" ? " turn" : ""}"><span class="lab">الخصم</span><span id="ggq-op-card"></span><span class="sc">${G.scoreOpp}</span></div>
+      <div class="ggq-side${myTurn ? " turn" : ""}"><span class="lab">أنت</span><span id="ggq-my-card"></span><span class="sc">${G.scoreMe}</span></div>
+      <div class="ggq-timer" id="ggq-ring"><b id="ggq-secs">${myTurn && G.turnSecs ? "0:" + String(G.turnSecs).padStart(2, "0") : "—"}</b><small>${answering ? "ردّك" : myTurn ? "دورك" : "الخصم"}</small></div>
+      <div class="ggq-side${G.turn === "opp" && !answering ? " turn" : ""}"><span class="lab">الخصم</span><span id="ggq-op-card"></span><span class="sc">${G.scoreOpp}</span></div>
     </div>
-    <div class="ggq-lab"><span>${G.turn === "me" ? "دورك — سؤال واحد" : "مستني الخصم"}</span><span>${G.myAnswers.some(a => a.id === "free") ? "" : left + " من " + (G.poolSize || G.pool.length) + " لاعب · "}${G.myQ} سؤال</span></div>
-    ${log ? `<div class="ggq-log">${log}</div>` : ""}
-    ${G.turn === "me" ? `<div class="ggq-list" style="overflow-y:auto;min-height:0;flex:1 1 auto">${questionRows(shown)}</div>
-    ${G.mode === "online" ? `<div class="ggq-freebox">
-      <input id="ggq-free-in" type="text" placeholder="اكتب سؤالك لخصمك..." maxlength="60" autocomplete="off">
-      <button class="btn" id="ggq-free-go" type="button">اسأل</button>
-    </div>` : ""}` : `<div class="ggq-list"><div class="ggq-q"><span class="ic">…</span>الخصم بيسأل دلوقتي</div></div>`}
-    ${G.turn === "me" ? `<div class="ggq-guessbox">
-      <input id="ggq-guess-in" type="text" placeholder="اكتب اسم كارت الخصم (عربي أو إنجليزي)" maxlength="40" autocomplete="off">
-      <button class="btn g" id="ggq-guess-go" type="button">خمّن</button>
-    </div>` : ""}
-    <div class="ggq-spacer"></div>
-    <div class="ggq-actions two">
-      <button class="btn" type="button" id="ggq-guess" ${G.turn === "me" ? "" : "disabled"}>كل الكروت</button>
-      <button class="btn g" type="button" id="ggq-rand" ${G.turn === "me" ? "" : "disabled"}>سؤال عشوائي</button>
+    <div class="ggq-datalab">بيانات كارتك — منها بجاوب على أسئلة الخصم</div>
+    <div class="ggq-data">${dataCells()}</div>
+    <div class="ggq-qbox">
+      <div class="ggq-qhead">
+        <span class="ggq-tabs"><span class="ggq-tab${tab === "asked" ? " on" : ""}" data-tab="asked">الأسئلة (${(G.log || []).length})</span><span class="ggq-tab${tab === "lib" ? " on" : ""}" data-tab="lib">المكتبة</span></span>
+        <button class="btn g sm" type="button" id="ggq-guess"${myTurn ? "" : " disabled"}>خمّن</button>
+      </div>
+      <div class="ggq-qlist" id="ggq-qlist">${body}</div>
+      ${footer}
     </div>
   </main>`;
     const myP = E().player(G.myTarget);
     $("ggq-my-card").innerHTML = myP ? cardHTML(myP, "ggq-board-card") : backCard();
     $("ggq-op-card").innerHTML = backCard();
-    document.querySelectorAll("[data-q]").forEach(el => {
-      el.onclick = () => askQuestion(el.getAttribute("data-q"));
-    });
     $("ggq-exit").onclick = () => { closeNet(); back(); };
     $("ggq-guess").onclick = () => go(screenGuessList);
-    if ($("ggq-free-go")) $("ggq-free-go").onclick = askFree;
-    if ($("ggq-guess-go")) $("ggq-guess-go").onclick = () => submitGuessName($("ggq-guess-in").value);
-    if ($("ggq-guess-in")) $("ggq-guess-in").onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); submitGuessName($("ggq-guess-in").value); } };
-    if ($("ggq-free-in")) $("ggq-free-in").onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); askFree(); } };
-    $("ggq-rand").onclick = () => {
-      const ids = E().questions().map(q => q.id).filter(id => !askedIds().includes(id));
-      if (!ids.length) return toast("مفيش أسئلة فاضلة");
-      askQuestion(ids[Math.floor(Math.random() * ids.length)]);
-    };
-    if (G.turn === "me") startTimer();
-    else stopTimer();
+    document.querySelectorAll("[data-tab]").forEach(el => {
+      el.onclick = () => { G.boxTab = el.getAttribute("data-tab"); screenPlay(); };
+    });
+    document.querySelectorAll("[data-lib]").forEach(el => {
+      el.onclick = () => askById(el.getAttribute("data-lib"));
+    });
+    if ($("ggq-ask-go")) $("ggq-ask-go").onclick = askTyped;
+    if ($("ggq-ask-in")) {
+      $("ggq-ask-in").onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); askTyped(); } };
+      $("ggq-ask-in").oninput = verifyLine;
+    }
+    if ($("ggq-yes")) $("ggq-yes").onclick = () => answerPending(true);
+    if ($("ggq-no")) $("ggq-no").onclick = () => answerPending(false);
+    if (myTurn) startTimer(); else stopTimer();
   }
 
-  /* السؤال الحر: أونلاين بس — الخصم البشري هو اللي بيقرأ السؤال ويرد نعم/لا.
-     ضد الكمبيوتر مفيش بوكس كتابة خالص. */
-  function askFree() {
-    if (G.turn !== "me" || G.over || G.mode !== "online") return;
-    const inp = $("ggq-free-in");
-    const text = ((inp && inp.value) || "").trim();
-    if (!text) return;
-    if (!(G.net && G.net.conn && G.net.conn.open)) return toast("مفيش اتصال بالخصم");
-    stopTimer();
-    send({ t: "gfq", text });
-    G.waitingFree = text;
-    screenFreeWait(text);
+  /* السطر اللي تحت الكومبوزر: بيقول للسؤال المكتوب هل هيتحقق ولا لأ */
+  function verifyLine() {
+    const el = $("ggq-verify"), inp = $("ggq-ask-in");
+    if (!el || !inp) return;
+    const text = String(inp.value || "").trim();
+    if (!text) { el.textContent = ""; el.className = "ggq-verify"; return; }
+    const id = E().resolveText(text);
+    if (id) {
+      el.className = "ggq-verify";
+      el.textContent = "✓ سؤال بيتحقق من بيانات الكارت — لو الخصم كدب بتاخد انت سؤالين وهنوريك الصح";
+    } else {
+      el.className = "ggq-verify warn";
+      el.textContent = "⚠️ السؤال ده مش مربوط ببيانات الكارت — هيتبعت والخصم هيرد، ومش هنقدر نتحقق من رده";
+    }
   }
 
-  function applyFreeAnswer(text, ok) {
-    stopTimer();
-    G.myAsked.push("free");
-    G.myAnswers.push({ id: "free", text, ok });
-    G.myQ--;
-    if (G.net) send({ t: "gq", id: "free", text, ok });
-    screenAnswerFree(text, ok);
-  }
-
-  function screenFreeWait(text) {
-    app.innerHTML = `
-  <main class="ggq">
-    <div class="ggq-head"><h1>مين اللاعب؟</h1><span class="ggq-chip">الجولة ${G.round}</span></div>
-    <div class="ggq-answer"><q>${esc(text)}</q><b>…</b><small>مستني رد الخصم</small></div>
-  </main>`;
-  }
-
-  function screenAnswerFree(text, ok) {
-    app.innerHTML = `
-  <main class="ggq">
-    <div class="ggq-head"><h1>مين اللاعب؟</h1><span class="ggq-chip">الجولة ${G.round}</span></div>
-    <div class="ggq-answer${ok ? "" : " no"}">
-      <q>${esc(text)}</q>
-      <b>${ok ? "نعم" : "لا"}</b>
-      <small>رد الخصم على سؤالك</small>
-    </div>
-    <div class="ggq-lab"><span>سجل الأسئلة</span><span>${G.myAnswers.length} من ${G.myQTotal || E().questionsFor(G.poolSize)}</span></div>
-    <div class="ggq-log2">
-      ${G.myAnswers.slice(-4).reverse().map(a => `<div class="ggq-lg"><span>${esc(ansText(a))}</span><b class="${a.ok ? "" : "no"}">${a.ok ? "نعم" : "لا"}</b></div>`).join("")}
-    </div>
-    <div class="ggq-spacer"></div>
-    <div class="ggq-actions two">
-      <button class="btn" type="button" id="ggq-guess">خمّن اللاعب</button>
-      <button class="btn g" type="button" id="ggq-next">سؤال تاني</button>
-    </div>
-  </main>`;
-    $("ggq-guess").onclick = () => go(screenGuessList);
-    $("ggq-next").onclick = () => { G.turn = "opp"; screenPlay(); opponentTurn(); };
-    setTimeout(() => {
-      if (!document.getElementById("ggq-next")) return;
-      G.turn = "opp";
-      screenPlay();
-      opponentTurn();
-    }, 1600);
-  }
-
-  /* الخصم البشري: بيشوف السؤال المكتوب ويرد بنفسه */
-  function screenFreePrompt(text) {
-    stopTimer();
-    app.innerHTML = `
-  <main class="ggq">
-    <div class="ggq-head"><h1>سؤال من الخصم</h1><span class="ggq-chip gold">رد عليه</span></div>
-    <div class="ggq-answer"><q>${esc(text)}</q><small>جاوب من كارتك اللي مخبّيه</small></div>
-    <div class="ggq-spacer"></div>
-    <div class="ggq-actions two">
-      <button class="btn" type="button" id="ggq-yes">نعم</button>
-      <button class="btn g" type="button" id="ggq-no">لا</button>
-    </div>
-  </main>`;
-    const reply = ok => { send({ t: "gfa", ok }); G.turn = "me"; screenPlay(); };
-    $("ggq-yes").onclick = () => reply(true);
-    $("ggq-no").onclick = () => reply(false);
-  }
-
-  function askQuestion(id) {
-    if (G.turn !== "me" || G.over) return;
+  /* ================= السؤال والرد ================= */
+  function askById(id) {
+    if (G.turn !== "me" || G.over || G.pendingAsk || G.pendingAns) return;
+    if (!id || !E().isCheckable(id)) return;
     /* سؤال محروق: الخصم سأله قبلك — مبيتحسبش على اللاعب، والخصم بياخد دورين */
     if ((G.oppAnswers || []).some(a => a.id === id)) {
       stopTimer();
@@ -782,44 +847,109 @@ body.ggq-modal-open{overflow:hidden}
       opponentTurn();
       return;
     }
+    const text = E().questionText(id) || id;
     stopTimer();
-    const ok = E().answerFor(id, G.oppTarget);
-    G.myAsked.push(id);
-    G.myAnswers.push({ id, ok });
-    G.myQ--;
-    G.turnNo = (G.turnNo || 1) + 1;
-    if (G.net) send({ t: "gq", id, ok });
-    screenAnswer(id, ok);
+    G.pendingAsk = { id, text, checkable: true };
+    if (!G.myAsked.includes(id)) G.myAsked.push(id);
+    G.boxTab = "asked";
+    if (G.mode === "online") send({ t: "gq", id, text, checkable: true });
+    screenPlay();
+    if (G.mode !== "online") scheduleAiAnswer();
   }
 
-  function screenAnswer(id, ok) {
-    const left = poolLeft().length;
-    app.innerHTML = `
-  <main class="ggq">
-    <div class="ggq-head"><h1>مين اللاعب؟</h1><span class="ggq-chip">الجولة ${G.round}</span></div>
-    <div class="ggq-answer${ok ? "" : " no"}">
-      <q>${esc(E().questionText(id))}</q>
-      <b>${ok ? "نعم" : "لا"}</b>
-      <small>باقي ${left} لاعب محتمل</small>
-    </div>
-    <div class="ggq-lab"><span>سجل الأسئلة</span><span>${G.myAnswers.length} من ${G.myQTotal || E().questionsFor(G.poolSize)}</span></div>
-    <div class="ggq-log2">
-      ${G.myAnswers.slice(-4).reverse().map(a => `<div class="ggq-lg"><span>${esc(ansText(a))}</span><b class="${a.ok ? "" : "no"}">${a.ok ? "نعم" : "لا"}</b></div>`).join("")}
-    </div>
-    <div class="ggq-spacer"></div>
-    <div class="ggq-actions two">
-      <button class="btn" type="button" id="ggq-guess">خمّن اللاعب</button>
-      <button class="btn g" type="button" id="ggq-next">سؤال تاني</button>
-    </div>
-  </main>`;
-    $("ggq-guess").onclick = () => go(screenGuessList);
-    $("ggq-next").onclick = () => { G.turn = "opp"; screenPlay(); opponentTurn(); };
+  function askTyped() {
+    if (G.turn !== "me" || G.over || G.pendingAsk || G.pendingAns) return;
+    const inp = $("ggq-ask-in");
+    const text = ((inp && inp.value) || "").trim();
+    if (!text) return;
+    const id = E().resolveText(text);
+    if (id) return askById(id);
+    if (G.mode === "online" && !(G.net && G.net.conn && G.net.conn.open)) return toast("مفيش اتصال بالخصم");
+    stopTimer();
+    G.pendingAsk = { id: null, text, checkable: false };
+    G.boxTab = "asked";
+    if (G.mode === "online") send({ t: "gq", id: null, text, checkable: false });
+    screenPlay();
+    if (G.mode !== "online") scheduleAiAnswer();
+  }
+
+  /* الكمبيوتر بيرد من نفس مسار رد الخصم البشري.
+     صعب ومتوسط: بيدق دايماً صح. سهل: ممكن يكدب بنسبة محسوبة من بذرة الجولة
+     (ثابتة، مش عشوائية كل رد) عشان اللاعب يمسكه. */
+  const AI_LIE_PERCENT = 18;
+  function aiLieHash(seed, id, n) {
+    let h = (2166136261 ^ (Number(seed) || 1)) >>> 0;
+    const str = String(id || "") + "|" + n;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function scheduleAiAnswer() {
     setTimeout(() => {
-      if (!document.getElementById("ggq-next")) return;
+      const q = G.pendingAsk;
+      if (!q || G.over || G.mode === "online") return;
+      const truth = q.checkable && q.id ? E().answerOf(q.id, G.oppTarget) : null;
+      let ok = truth === null ? true : !!truth;
+      if (G.level === "easy" && truth !== null && q.checkable) {
+        if (aiLieHash(G.roundSeed, q.id, (G.log || []).length) % 100 < AI_LIE_PERCENT) ok = !truth;
+      }
+      receiveAnswer({ id: q.id, ok, text: q.text, checkable: !!q.checkable });
+    }, 1200);
+  }
+
+  /* وصلني رد على سؤالي — بتراجعه على كارت الخصم المخفي */
+  function receiveAnswer(msg) {
+    const q = G.pendingAsk;
+    if (!q) return;
+    const checkable = !!q.checkable && !!q.id && E().isCheckable(q.id);
+    const truth = checkable ? E().answerOf(q.id, G.oppTarget) : null;
+    const lie = checkable && truth !== null && !!msg.ok !== truth;
+    const text = q.text || (q.id ? E().questionText(q.id) : "") || "سؤالك";
+    G.myAnswers.push({ id: q.id || "free", text, ok: !!msg.ok, lie, truth });
+    G.log.push({ by: "me", id: q.id || null, text, ans: !!msg.ok, checkable, lie, truth });
+    G.pendingAsk = null;
+    G.myQ = Math.max(0, (G.myQ || 0) - 1);
+    if (lie) { G.myQ += 2; toast("الخصم كدب — خدت سؤالين زيادة"); }
+    G.turnNo = (G.turnNo || 1) + 1;
+    G.turn = "opp";
+    screenPlay();
+    opponentTurn();
+  }
+
+  /* سؤال وصلني من الخصم: بعرضه وبرد بإيدي */
+  function showAnswerPrompt(q) {
+    stopTimer();
+    G.pendingAns = {
+      id: q.id || null,
+      text: q.text || (q.id ? E().questionText(q.id) : ""),
+      checkable: !!q.id && !!q.checkable && E().isCheckable(q.id)
+    };
+    G.turn = "opp";
+    G.boxTab = "asked";
+    screenPlay();
+  }
+
+  function answerPending(ok) {
+    const q = G.pendingAns;
+    if (!q) return;
+    const truth = q.checkable && q.id ? E().answerOf(q.id, G.myTarget) : null;
+    const lie = q.checkable && truth !== null && !!ok !== truth;
+    G.oppAnswers.push({ id: q.id || "free", text: q.text, ok: !!ok });
+    G.log.push({ by: "opp", id: q.id || null, text: q.text, ans: !!ok, checkable: q.checkable, lie, truth });
+    G.oppQ = Math.max(0, (G.oppQ || 0) - 1);
+    if (lie) G.oppQ += 2;      /* اللي سأل بياخد سؤالين — واللي كدب مش بياخد حاجة */
+    G.pendingAns = null;
+    if (G.mode === "online") send({ t: "ga", id: q.id, ok: !!ok, text: q.text });
+    if ((G.oppQueue || 1) > 1) {
+      G.oppQueue--;
       G.turn = "opp";
       screenPlay();
       opponentTurn();
-    }, 1400);
+      return;
+    }
+    G.oppQueue = 1;
+    G.turn = "me";
+    screenPlay();
+    startTimer();
   }
 
   /* ================= دور الخصم ================= */
@@ -837,15 +967,8 @@ body.ggq-modal-open{overflow:hidden}
         move = { type: "ask", id: ids[Math.floor(Math.random() * ids.length)] };
       }
       if (move.type === "ask" && move.id) {
-        const ok = E().answerFor(move.id, G.myTarget);
-        G.oppAnswers.push({ id: move.id, ok });
-        G.oppQ--;
         G.turnNo = (G.turnNo || 1) + 1;
-        toast(`الخصم سأل: ${E().questionText(move.id)} — ${ok ? "نعم" : "لا"}`);
-        if ((G.oppQueue || 1) > 1) { G.oppQueue--; screenPlay(); opponentTurn(); return; }
-        G.oppQueue = 1;
-        G.turn = "me";
-        screenPlay();
+        showAnswerPrompt({ id: move.id, text: E().questionText(move.id), checkable: true });
         return;
       }
       const name = move.name;
@@ -1334,6 +1457,7 @@ body.ggq-modal-open{overflow:hidden}
       /* البول بيشيل كارته وكارت الضيف، ومفيش استبدال */
       G.pool = poolWith(G.poolSize, [G.oppTarget, G.myCard]);
       E().setQuestions(E().buildQuestions(G.pool, G.poolSize));
+      E().setPool(G.pool);
       if (!G.pool.length) return;
       if (!G.myCard || G.pool.indexOf(G.myCard) < 0) {
         send({ t: "g-fail", why: "card" });
@@ -1345,6 +1469,7 @@ body.ggq-modal-open{overflow:hidden}
       G.myTarget = G.myCard;
       G.myAnswers = []; G.myAsked = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
       G.myQTotal = G.myQ;
+      resetAskState();
       G.scoreMe = 0; G.scoreOpp = 0; G.round = 1; G.over = false;
       send({ t: "g-ready", target: G.myTarget });
       G.turn = "opp";
@@ -1355,35 +1480,23 @@ body.ggq-modal-open{overflow:hidden}
       G.oppTarget = typeof d.target === "string" ? d.target : G.oppTarget;
       G.myAnswers = []; G.myAsked = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
       G.myQTotal = G.myQ;
+      resetAskState();
       G.scoreMe = 0; G.scoreOpp = 0; G.round = 1; G.over = false;
       G.turn = "me";
       go(screenPlay);
       return;
     }
+    /* الخصم بيسأل: بنعرض السؤال واللاعب بيرد بإيده */
     if (d.t === "gq") {
-      if (typeof d.id !== "string" || typeof d.ok !== "boolean") return;
-      const text = d.id === "free" && typeof d.text === "string" ? d.text.slice(0, 120) : E().questionText(d.id);
-      G.oppAnswers.push({ id: d.id, text, ok: d.ok });
-      G.oppQ--;
-      toast(`الخصم سأل: ${text || E().questionText(d.id)} — ${d.ok ? "نعم" : "لا"}`);
-      G.turn = "me";
-      screenPlay();
+      const id = typeof d.id === "string" ? d.id : null;
+      const text = typeof d.text === "string" && d.text ? d.text.slice(0, 120) : (id ? E().questionText(id) : "");
+      if (!text) return;
+      showAnswerPrompt({ id, text, checkable: !!id && d.checkable !== false });
       return;
     }
-    if (d.t === "gfq") {
-      if (typeof d.text !== "string") return;
-      G.pendingFree = d.text.slice(0, 120);
-      G.turn = "opp";
-      screenFreePrompt(G.pendingFree);
-      return;
-    }
-    if (d.t === "gfa") {
-      if (typeof d.ok !== "boolean") return;
-      G.myAnswers.push({ id: "free", text: G.waitingFree || "سؤالك", ok: d.ok });
-      G.myQ--;
-      G.waitingFree = null;
-      G.turn = "opp";
-      screenAnswerFree(G.myAnswers[G.myAnswers.length - 1].text, d.ok);
+    /* رد الخصم على سؤالي: بنراجعه على كارته المخفي */
+    if (d.t === "ga") {
+      receiveAnswer({ id: typeof d.id === "string" ? d.id : null, ok: !!d.ok, text: typeof d.text === "string" ? d.text.slice(0, 120) : "" });
       return;
     }
     if (d.t === "gg") {
