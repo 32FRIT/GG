@@ -25724,5 +25724,519 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Udinese",
     "league": "Serie A"
+  },
+  {
+    "n": "Nico Paz",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 85,
+      "def": 62,
+      "gk": 9
+    },
+    "art": "./assets/custom-cards/custom-nico-paz-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Luis Milla",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-luis-milla-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Trevoh Chalobah",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-trevoh-chalobah-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Martin Baturina",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-martin-baturina-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jean Butez",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-jean-butez-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lucas Da Cunha",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lucas-da-cunha-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Maxence Caqueret",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-maxence-caqueret-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Máximo Perrone",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-maximo-perrone-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Yan Couto",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "RW"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-yan-couto-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Assane Diao",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-assane-diao-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Marc-Oliver Kempf",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-marc-oliver-kempf-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jesús Rodríguez",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jesus-rodriguez-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jacobo Ramón",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jacobo-ramon-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Álex Valle",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alex-valle-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Ivan Smolčić",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ivan-smolcic-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alberto Dossena",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alberto-dossena-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Edoardo Goldaniga",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-edoardo-goldaniga-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jayden Addai",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jayden-addai-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mattia Liberali",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mattia-liberali-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Adrian Lahdo",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 60,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 53,
+      "mid": 61,
+      "def": 38,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adrian-lahdo-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
   }
 ];
