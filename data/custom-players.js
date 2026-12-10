@@ -22459,5 +22459,524 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "AC Milan",
     "league": "Serie A"
+  },
+  {
+    "n": "Kenan Yıldız",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "ST",
+      "LW"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 85,
+      "def": 62,
+      "gk": 9
+    },
+    "art": "./assets/custom-cards/custom-kenan-y-ld-z-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Pierre Kalulu",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-pierre-kalulu-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Weston McKennie",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "RM",
+      "RW"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-weston-mckennie-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Andrea Cambiaso",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB",
+      "LM",
+      "RM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-andrea-cambiaso-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Guglielmo Vicario",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-guglielmo-vicario-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Francisco Conceição",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "ST",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-francisco-conceicao-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Zeki Çelik",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "RM"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-zeki-celik-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Federico Gatti",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-federico-gatti-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Teun Koopmeiners",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CDM",
+      "CB",
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-teun-koopmeiners-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Douglas Luiz",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-douglas-luiz-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jérémie Boga",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-jeremie-boga-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Edon Zhegrova",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Kosovo",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-edon-zhegrova-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lloyd Kelly",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-lloyd-kelly-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Randal Kolo Muani",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-randal-kolo-muani-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jhon Lucumí",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jhon-lucumi-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Arkadiusz Milik",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Poland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-arkadiusz-milik-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Daniele Rugani",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniele-rugani-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Kerim Alajbegović",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "LW",
+      "ST"
+    ],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kerim-alajbegovic-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Carlo Pinsoglio",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 18,
+      "def": 34,
+      "gk": 68
+    },
+    "art": "./assets/custom-cards/custom-carlo-pinsoglio-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jeff Ekhator",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jeff-ekhator-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
   }
 ];
