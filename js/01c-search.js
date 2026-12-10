@@ -22,8 +22,15 @@
     if (!player) return "";
     return norm([player.n, ar(player.n), player.club, player.league, player.nat].filter(Boolean).join(" "));
   }
+  /* إدخال البحث بيتقبل بالشكلين: «مبابي» و«إمبابي» */
+  const INPUT_FIX = [[/(^|[^ا])مبابي/g, "$1امبابي"]];
+  function fixInput(value) {
+    let q = norm(value);
+    for (let i = 0; i < INPUT_FIX.length; i++) q = q.replace(INPUT_FIX[i][0], INPUT_FIX[i][1]);
+    return q;
+  }
   function hit(haystack, query) {
-    const q = norm(query);
+    const q = fixInput(query);
     return !q || norm(haystack).indexOf(q) >= 0;
   }
   function attach() {
@@ -34,5 +41,5 @@
     }
   }
   attach();
-  window.GGSearch = { norm, ar, blob, hit, attach };
+  window.GGSearch = { norm, ar, blob, hit, attach, fixInput };
 })();

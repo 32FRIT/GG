@@ -333,6 +333,10 @@ body.ggq-modal-open{overflow:hidden}
   const $ = id => document.getElementById(id);
   const cardHTML = (x, cls) => (typeof window.cardHTML === "function" ? window.cardHTML(x, cls || "") : "");
   const ansText = a => (a && (a.text || E().questionText(a.id))) || "";
+  /* الاسم العربي من قاموس data/gg-ar-names.js، ولو مش موجود بيفضل لاتيني */
+  const arName = (kind, value) => (typeof window.GGArName === "function" ? window.GGArName(kind, value) : value);
+  /* الشكل القصير للدوري عشان يبقى «الدوري | تركي» مش «الدوري | الدوري التركي» */
+  const arShort = (kind, value) => (typeof window.GGArShort === "function" ? window.GGArShort(kind, value) : arName(kind, value));
   const backCard = () => (typeof window.backHTML === "function" ? window.backHTML(0, false) : "");
 
   const G = {
@@ -719,9 +723,9 @@ body.ggq-modal-open{overflow:hidden}
     const RAR = { silver: "فضي", gold: "دهبي", icon: "أيقونة", special: "سبيشيال", legendary: "سبيشيال" };
     const cells = [
       ["المركز", (POS[p.p] || "—") + (p.role ? " · " + p.role : "")],
-      ["النادي", p.club || "—"],
-      ["الدوري", p.league || "—"],
-      ["الجنسية", p.nat || "—"],
+      ["النادي", p.club ? arName("club", p.club) : "—"],
+      ["الدوري", p.league ? arShort("league", p.league) : "—"],
+      ["الجنسية", p.nat ? arName("nat", p.nat) : "—"],
       ["التقييم", p.r != null ? String(p.r) : "—"],
       ["نوع الكارت", RAR[p.rarity] || "—"]
     ];

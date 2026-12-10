@@ -18,6 +18,8 @@
   const GUESSES_PER_ROUND = 3;
 
   const BIG5 = ["Premier League", "LaLiga", "Serie A", "Bundesliga", "Ligue 1"];
+  /* الاسم العربي من قاموس data/gg-ar-names.js، ولو مش موجود بيفضل لاتيني */
+  const arName = (kind, value) => (typeof window.GGArName === "function" ? window.GGArName(kind, value) : value);
   const BIG5_AR = {
     "Premier League": "إنجلترا", "LaLiga": "إسبانيا", "Serie A": "إيطاليا",
     "Bundesliga": "ألمانيا", "Ligue 1": "فرنسا"
@@ -78,14 +80,13 @@
     };
     const qs = [];
     top(ps.map(p => p.league)).slice(0, 24).forEach(lg => {
-      const ar = BIG5_AR[lg];
-      qs.push({ id: "lg:" + lg, text: ar ? "هل بيلعب في " + ar + "؟" : "هل بيلعب في دوري " + lg + "؟", test: p => p.league === lg });
+      qs.push({ id: "lg:" + lg, text: "هل بيلعب في " + arName("league", lg) + "؟", test: p => p.league === lg });
     });
     top(ps.map(p => p.nat)).slice(0, 60).forEach(nt => {
-      qs.push({ id: "nat:" + nt, text: "هل جنسيته " + nt + "؟", test: p => p.nat === nt });
+      qs.push({ id: "nat:" + nt, text: "هل جنسيته " + arName("nat", nt) + "؟", test: p => p.nat === nt });
     });
     top(ps.map(p => p.club)).slice(0, 80).forEach(cl => {
-      qs.push({ id: "club:" + cl, text: "هل بيلعب في " + cl + "؟", test: p => p.club === cl });
+      qs.push({ id: "club:" + cl, text: "هل بيلعب في " + arName("club", cl) + "؟", test: p => p.club === cl });
     });
     return qs;
   }
