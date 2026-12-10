@@ -26238,5 +26238,155 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Como",
     "league": "Serie A"
+  },
+  {
+    "n": "Djibril Sow",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-djibril-sow-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Leo Østigård",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Norway",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-leo-stigard-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Justin Bijlow",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 25,
+      "def": 41,
+      "gk": 75
+    },
+    "art": "./assets/custom-cards/custom-justin-bijlow-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Johan Vásquez",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Mexico",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-johan-vasquez-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Junior Messias",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-junior-messias-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Samuel Wiafe",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 62,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 55,
+      "mid": 63,
+      "def": 40,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samuel-wiafe-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
   }
 ];
