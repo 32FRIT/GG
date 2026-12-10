@@ -39752,5 +39752,504 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Olympiacos",
     "league": "Super League Greece"
+  },
+  {
+    "n": "Rodrigo Zalazar",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "RW"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-rodrigo-zalazar-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Maximiliano Araújo",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LB",
+      "LW"
+    ],
+    "nat": "Uruguay",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-maximiliano-araujo-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Gonçalo Inácio",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-goncalo-inacio-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Geny Catamo",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Mozambique",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-geny-catamo-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Zeno Debast",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-zeno-debast-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Eduardo Quaresma",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-eduardo-quaresma-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Fotis Ioannidis",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fotis-ioannidis-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Georgios Vagiannidis",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Greece",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-georgios-vagiannidis-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Silas Andersen",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-silas-andersen-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Issa Doumbia",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-issa-doumbia-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Luis Guilherme",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "CAM",
+      "LW"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luis-guilherme-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Nestory Irankunda",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "ST",
+      "LM",
+      "RW"
+    ],
+    "nat": "Australia",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nestory-irankunda-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Jesse Derry",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jesse-derry-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Flávio Gonçalves",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "CM",
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-flavio-goncalves-spo.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sporting CP",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "João Moutinho",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-joao-moutinho-brg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Braga",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Pau Víctor",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "CAM",
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-pau-victor-brg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Braga",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Jonas Wind",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jonas-wind-brg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Braga",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Gonçalo Paciência",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-goncalo-paciencia-stc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Santa Clara",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Renato Marin",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 20,
+      "def": 36,
+      "gk": 70
+    },
+    "art": "./assets/custom-cards/custom-renato-marin-nac.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nacional",
+    "league": "Liga Portugal"
   }
 ];
