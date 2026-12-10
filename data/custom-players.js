@@ -34175,5 +34175,234 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "TSG Hoffenheim",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Kaishū Sano",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-kaishu-sano-mai.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Mainz 05",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Nadiem Amiri",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-nadiem-amiri-mai.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Mainz 05",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Lee Jae Sung",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Korea Republic",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lee-jae-sung-mai.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Mainz 05",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Rani Khedira",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Tunisia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rani-khedira-uni.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Berlin",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Oliver Burke",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oliver-burke-uni.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Berlin",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Emmanuel Latte Lath",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-emmanuel-latte-lath-uni.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Berlin",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Niclas Füllkrug",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-niclas-fullkrug-wer.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Werder Bremen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Karl Hein",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Estonia",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-karl-hein-wer.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Werder Bremen",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Cedric Itten",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cedric-itten-wer.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Werder Bremen",
+    "league": "Bundesliga"
   }
 ];
