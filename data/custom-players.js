@@ -33709,5 +33709,261 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Eintracht Frankfurt",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Ermedin Demirović",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ermedin-demirovic-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Jamie Leweling",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-jamie-leweling-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Chris Führich",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-chris-fuhrich-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Bilal El Khannouss",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-bilal-el-khannouss-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Josha Vagnoman",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-josha-vagnoman-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Dženan Pejčinović",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dzenan-pejcinovic-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Finn Jeltsch",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-finn-jeltsch-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Leo Sauer",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Slovakia",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-leo-sauer-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Dan-Axel Zagadou",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dan-axel-zagadou-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Dennis Seimen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 22,
+      "def": 38,
+      "gk": 72
+    },
+    "art": "./assets/custom-cards/custom-dennis-seimen-vfb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga"
   }
 ];
