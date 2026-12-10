@@ -32595,5 +32595,460 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Bayern Munich",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Julian Ryerson",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-julian-ryerson-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Joey Veerman",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 83,
+      "def": 60,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-joey-veerman-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Maximilian Beier",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "LM",
+      "LW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-maximilian-beier-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Ramy Bensebaini",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "LM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-ramy-bensebaini-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Giannis Konstantelias",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LW",
+      "LM",
+      "CM"
+    ],
+    "nat": "Greece",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-giannis-konstantelias-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Carney Chukwuemeka",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-carney-chukwuemeka-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Fábio Silva",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM",
+      "LW",
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fabio-silva-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Jobe Bellingham",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jobe-bellingham-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Konstantinos Karetsas",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Greece",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-konstantinos-karetsas-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Samuele Inácio",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samuele-inacio-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Joane Gadou",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joane-gadou-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Kauã Prates",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CB",
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 29,
+      "mid": 46,
+      "def": 67,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kaua-prates-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Luca Reggiani",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 29,
+      "mid": 46,
+      "def": 67,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luca-reggiani-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Justin Lerma",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM"
+    ],
+    "nat": "Ecuador",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-justin-lerma-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Mathis Albert",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW",
+      "CM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mathis-albert-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Filippo Mané",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-filippo-mane-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Enzo dos Santos",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Luxembourg",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 54,
+      "mid": 62,
+      "def": 39,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-enzo-dos-santos-bvb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga"
   }
 ];
