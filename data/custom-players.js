@@ -40251,5 +40251,788 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Nacional",
     "league": "Liga Portugal"
+  },
+  {
+    "n": "Odysseas Vlachodimos",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-odysseas-vlachodimos-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Rubén Vargas",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "CAM",
+      "RW",
+      "LM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ruben-vargas-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Chidera Ejuke",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-chidera-ejuke-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Juan Iglesias",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-juan-iglesias-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Arouna Sangante",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-arouna-sangante-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Marcão",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-marcao-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Andrés Castrín",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-andres-castrin-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Robbie Ure",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-robbie-ure-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Manu Bueno",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-manu-bueno-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Miguel Sierra",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LW",
+      "RM",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 56,
+      "def": 20,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-miguel-sierra-sev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sevilla",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Yan Diomande",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "LW",
+      "RM",
+      "LM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 84,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 86,
+      "mid": 75,
+      "def": 39,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-yan-diomande-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Álvaro Carreras",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CB",
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-alvaro-carreras-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Andriy Lunin",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-andriy-lunin-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Endrick",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RW",
+      "CAM",
+      "RM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-endrick-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Carlos Espí",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-carlos-espi-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Thiago Pitarch",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-thiago-pitarch-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Daniel Yáñez",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 55,
+      "def": 19,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniel-yanez-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Sergio Mestre",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 60,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 10,
+      "def": 26,
+      "gk": 60
+    },
+    "art": "./assets/custom-cards/custom-sergio-mestre-rma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Takefusa Kubo",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-takefusa-kubo-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Carlos Soler",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-carlos-soler-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Yangel Herrera",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Venezuela",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-yangel-herrera-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Sergio Gómez",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-sergio-gomez-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Jon Martín",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-jon-martin-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Luka Sučić",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "ST"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luka-sucic-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Arsen Zakharyan",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CM",
+      "LM",
+      "RW"
+    ],
+    "nat": "Russia",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-arsen-zakharyan-rso.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Sociedad",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Juan Musso",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 7,
+      "mid": 32,
+      "def": 48,
+      "gk": 82
+    },
+    "art": "./assets/custom-cards/custom-juan-musso-atm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atlético Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Johnny Cardoso",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-johnny-cardoso-atm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atlético Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Lee Kang In",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM",
+      "CM"
+    ],
+    "nat": "Korea Republic",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lee-kang-in-atm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Atlético Madrid",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Álvaro Cortés",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alvaro-cortes-fcb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Barcelona",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Giovani Lo Celso",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-giovani-lo-celso-bet.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Real Betis",
+    "league": "LaLiga"
   }
 ];
