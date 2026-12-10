@@ -43553,5 +43553,86 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "LASK",
     "league": "Austrian Bundesliga"
+  },
+  {
+    "n": "Richard Ríos",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-richard-rios-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Bruma",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bruma-ben.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Benfica",
+    "league": "Liga Portugal"
+  },
+  {
+    "n": "Pepê",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM",
+      "LW",
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-pepe-por.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Porto",
+    "league": "Liga Portugal"
   }
 ];
