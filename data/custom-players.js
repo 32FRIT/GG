@@ -33496,5 +33496,218 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Bayer Leverkusen",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Ritsu Doan",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RB",
+      "CM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-ritsu-doan-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Robin Koch",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-robin-koch-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Raphael Onyedika",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-raphael-onyedika-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Can Uzun",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "CM"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-can-uzun-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Mario Götze",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-mario-gotze-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Farès Chaïbi",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LM",
+      "CDM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fares-chaibi-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Oscar Højlund",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oscar-h-jlund-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Younes Ebnoutalib",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-younes-ebnoutalib-sge.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Eintracht Frankfurt",
+    "league": "Bundesliga"
   }
 ];
