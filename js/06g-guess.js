@@ -255,7 +255,7 @@ body.ggq-modal-open{overflow:hidden}
   }
 
   const E = () => window.GGGuessEngine;
-  const esc = s => (typeof window.esc === "function" ? window.esc(s) : String(s == null ? "" : s));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = id => document.getElementById(id);
   const cardHTML = (x, cls) => (typeof window.cardHTML === "function" ? window.cardHTML(x, cls || "") : "");
   const ansText = a => (a && (a.text || E().questionText(a.id))) || "";
@@ -1160,7 +1160,7 @@ body.ggq-modal-open{overflow:hidden}
     }
     if (d.t === "gq") {
       if (typeof d.id !== "string" || typeof d.ok !== "boolean") return;
-      const text = typeof d.text === "string" ? d.text.slice(0, 120) : "";
+      const text = d.id === "free" && typeof d.text === "string" ? d.text.slice(0, 120) : E().questionText(d.id);
       G.oppAnswers.push({ id: d.id, text, ok: d.ok });
       G.oppQ--;
       toast(`الخصم سأل: ${text || E().questionText(d.id)} — ${d.ok ? "نعم" : "لا"}`);
