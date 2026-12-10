@@ -30211,5 +30211,371 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Lyon",
     "league": "Ligue 1"
+  },
+  {
+    "n": "Benjamin André",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-benjamin-andre-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Romain Perraud",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-romain-perraud-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Nabil Bentaleb",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-nabil-bentaleb-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Nathan Ngoy",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-nathan-ngoy-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Olivier Giroud",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-olivier-giroud-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Hamza Igamane",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hamza-igamane-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Gaëtan Perrin",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gaetan-perrin-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Tanguy Nianzou",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tanguy-nianzou-lil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jonathan Clauss",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-jonathan-clauss-nic.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nice",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Sofiane Diop",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "CAM",
+      "CM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sofiane-diop-nic.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nice",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Gauthier Hein",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "ST",
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gauthier-hein-nic.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nice",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Axel Witsel",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-axel-witsel-nic.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nice",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Hicham Boudaoui",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hicham-boudaoui-nic.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nice",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Morgan Sanson",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-morgan-sanson-nic.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Nice",
+    "league": "Ligue 1"
   }
 ];
