@@ -41653,5 +41653,675 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Troyes",
     "league": "Ligue 1"
+  },
+  {
+    "n": "Robin Gosens",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-robin-gosens-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Edin Džeko",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-edin-dzeko-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Loris Karius",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-loris-karius-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Soufiane El-Faouzi",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-soufiane-el-faouzi-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Maximilian Wöber",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-maximilian-wober-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Adil Aouchiche",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adil-aouchiche-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Nikola Katić",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nikola-katic-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Junior Adamu",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Austria",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-junior-adamu-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Satoshi Tanaka",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CB",
+      "CM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-satoshi-tanaka-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Tomáš Kalas",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tomas-kalas-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Emil Højlund",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 52,
+      "def": 16,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-emil-h-jlund-shl.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Schalke 04",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Saïd El Mala",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW",
+      "CAM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-said-el-mala-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Ellyes Skhiri",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Tunisia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ellyes-skhiri-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Thijs Dallinga",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-thijs-dallinga-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Ron-Robert Zieler",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-ron-robert-zieler-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Jahmai Simpson-Pusey",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jahmai-simpson-pusey-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Paul Okon-Engstler",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Australia",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-paul-okon-engstler-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Reigan Heskey",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "RW",
+      "LM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 54,
+      "def": 18,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-reigan-heskey-kln.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Köln",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Lukas Petkov",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Bulgaria",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lukas-petkov-elv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elversberg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Francis Onyeka",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-francis-onyeka-elv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elversberg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Maurice Krattenmacher",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "CM",
+      "CDM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-maurice-krattenmacher-elv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elversberg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Noah Darvich",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW",
+      "ST"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-noah-darvich-elv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elversberg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Cole Campbell",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cole-campbell-elv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elversberg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Nicholas Mickelson",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB",
+      "LM",
+      "RM"
+    ],
+    "nat": "Thailand",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicholas-mickelson-elv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elversberg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Mio Backhaus",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-mio-backhaus-frb.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Freiburg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Santiago Castañeda",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-santiago-castaneda-pdr.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paderborn",
+    "league": "Bundesliga"
   }
 ];
