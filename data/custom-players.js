@@ -26895,5 +26895,617 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Lecce",
     "league": "Serie A"
+  },
+  {
+    "n": "Christopher Nkunku",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-christopher-nkunku-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Samuele Ricci",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-samuele-ricci-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Santiago Giménez",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Mexico",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-santiago-gimenez-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Matías Dituro",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-matias-dituro-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "David Affengruber",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Austria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-david-affengruber-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Federico Redondo",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-federico-redondo-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Grady Diangana",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-grady-diangana-elc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Elche CF",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Daniel Muñoz",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 82,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 44,
+      "mid": 61,
+      "def": 82,
+      "gk": 7
+    },
+    "art": "./assets/custom-cards/custom-daniel-munoz-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Justin Devenny",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RW",
+      "LM",
+      "CAM"
+    ],
+    "nat": "Northern Ireland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-justin-devenny-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Borna Sosa",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-borna-sosa-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Romain Esse",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-romain-esse-cry.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Crystal Palace",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tim Iroegbunam",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tim-iroegbunam-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Nathan Patterson",
+    "p": "D",
+    "role": "RB",
+    "alt": [],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nathan-patterson-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Adam Aznou",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 29,
+      "mid": 46,
+      "def": 67,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adam-aznou-eve.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Everton",
+    "league": "Premier League"
+  },
+  {
+    "n": "Michele Di Gregorio",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-michele-di-gregorio-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mattia Perin",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-mattia-perin-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Fabio Miretti",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-fabio-miretti-juv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Juventus",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alessio Romagnoli",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-alessio-romagnoli-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Boulaye Dia",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-boulaye-dia-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Samuel Gigot",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samuel-gigot-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Petar Ratkov",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-petar-ratkov-laz.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lazio",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mathew Ryan",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Australia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-mathew-ryan-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Levante UD",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Carlos Álvarez",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CAM",
+      "RW",
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-carlos-alvarez-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Levante UD",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Iván Romero",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LM",
+      "LW",
+      "CAM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ivan-romero-lev.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Levante UD",
+    "league": "LaLiga"
   }
 ];
