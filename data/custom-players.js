@@ -39399,5 +39399,358 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Fenerbahçe",
     "league": "Super Lig"
+  },
+  {
+    "n": "Thomas Strakosha",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Albania",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-thomas-strakosha-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Luka Jović",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luka-jovic-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Barnabás Varga",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Hungary",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-barnabas-varga-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Răzvan Marin",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Romania",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-razvan-marin-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Lovro Majer",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lovro-majer-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Kervin Arriaga",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Honduras",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kervin-arriaga-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Domagoj Vida",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-domagoj-vida-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Stavros Pilios",
+    "p": "D",
+    "role": "LB",
+    "alt": [],
+    "nat": "Albania",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-stavros-pilios-aek.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AEK Athens",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Ayoub El Kaabi",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-ayoub-el-kaabi-oly.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Olympiacos",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Santiago Hezze",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-santiago-hezze-oly.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Olympiacos",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Gelson Martins",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-gelson-martins-oly.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Olympiacos",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Panagiotis Retsos",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-panagiotis-retsos-oly.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Olympiacos",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Rodinei",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB",
+      "RW"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-rodinei-oly.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Olympiacos",
+    "league": "Super League Greece"
+  },
+  {
+    "n": "Mehdi Taremi",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Iran",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mehdi-taremi-oly.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Olympiacos",
+    "league": "Super League Greece"
   }
 ];
