@@ -31,12 +31,12 @@
   var CSS = [
     ":root{--gg-bar-h:68px;--gg-bar-gap:12px}",
     ".gg-tabbar{position:fixed;left:14px;right:14px;bottom:calc(var(--gg-bar-gap) + env(safe-area-inset-bottom,0px));height:var(--gg-bar-h);display:none;gap:4px;align-items:center;padding:6px;border-radius:28px;direction:ltr;z-index:900;max-width:520px;margin-inline:auto;",
-    "background:linear-gradient(180deg,rgba(40,120,90,.34),rgba(10,50,40,.52));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(150,255,210,.26);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}",
+    "background:linear-gradient(180deg,#11603f 0%,#083a25 62%,#052a1a 100%);border:3px solid #04281a;box-shadow:0 12px 26px -6px rgba(0,0,0,.6),0 4px 0 rgba(2,20,13,.55),inset 0 2px 0 rgba(255,255,255,.20)}",
     "body.gg-bar-on .gg-tabbar{display:flex}",
-    ".gg-tab{flex:1;height:56px;border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 10.5px Cairo,sans-serif;color:rgba(220,245,235,.72);background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}",
+    ".gg-tab{flex:1;height:56px;border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 10.5px Cairo,sans-serif;color:#a7e6c9;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}",
     ".gg-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}",
-    ".gg-tab.on{color:#5dffb0;background:linear-gradient(180deg,rgba(60,230,150,.28),rgba(40,190,120,.16));box-shadow:inset 0 0 0 1px rgba(110,255,190,.35),0 0 14px rgba(60,230,150,.25)}",
-    ".gg-tab.on svg{fill:rgba(93,255,176,.22)}",
+    ".gg-tab.on{color:#04281a;background:linear-gradient(180deg,#8df9bf 0%,#33d98c 40%,#14ab6d 100%);border:2.5px solid #04281a;box-shadow:0 4px 0 #04281a,inset 0 2px 0 rgba(255,255,255,.62)}",
+    ".gg-tab.on svg{fill:rgba(4,40,26,.28);stroke:#04281a}",
     /* مساحة سفلية لكل الشاشات اللي عليها الشريط */
     "body.gg-bar-on #app{padding-bottom:calc(var(--gg-bar-h) + var(--gg-bar-gap) + 16px + env(safe-area-inset-bottom,0px)) !important}",
     /* مفيش رجوع جوه التبويب الأساسي */
