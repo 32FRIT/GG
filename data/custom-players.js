@@ -24246,5 +24246,254 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Inter",
     "league": "Serie A"
+  },
+  {
+    "n": "Taty Castellanos",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-taty-castellanos-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Konstantinos Mavropanos",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-konstantinos-mavropanos-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kyle Walker-Peters",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kyle-walker-peters-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Jean-Clair Todibo",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jean-clair-todibo-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Tomáš Souček",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tomas-soucek-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Alphonse Areola",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 25,
+      "def": 41,
+      "gk": 75
+    },
+    "art": "./assets/custom-cards/custom-alphonse-areola-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Mads Hermansen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-mads-hermansen-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Maximilian Kilman",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-maximilian-kilman-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Soungoutou Magassa",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-soungoutou-magassa-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
+  },
+  {
+    "n": "Lewis Orford",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 54,
+      "mid": 62,
+      "def": 39,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lewis-orford-whu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "West Ham United",
+    "league": "Premier League"
   }
 ];
