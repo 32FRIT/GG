@@ -25038,5 +25038,207 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Fiorentina",
     "league": "Serie A"
+  },
+  {
+    "n": "Artem Dovbyk",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-artem-dovbyk-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lewis Ferguson",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-lewis-ferguson-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Juan Miranda",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-juan-miranda-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nicolò Cambiaghi",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicolo-cambiaghi-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Federico Bernardeschi",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-federico-bernardeschi-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Torbjørn Heggem",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Norway",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-torbj-rn-heggem-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Tommaso Pobega",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tommaso-pobega-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Massimo Pessina",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 62,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 12,
+      "def": 28,
+      "gk": 62
+    },
+    "art": "./assets/custom-cards/custom-massimo-pessina-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
   }
 ];
