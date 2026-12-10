@@ -1117,6 +1117,7 @@ body.ggq-modal-open{overflow:hidden}
   }
 
   /* ================= شاشة التخمين ================= */
+  let _pkResize = null, _pkRaf = 0, _pkObs = null, _pkBox = "";
   /* شبكة كروت بصفحات: الصفوف بتتحسب من ارتفاع الشاشة الفعلي فالصفحة مالية الشاشة بالظبط،
      ومفيش سكرول لا في الصفحة ولا جوه الشبكة. التنقّل بأسهم، والبحث بيرجّع لأول صفحة. */
   function screenGuessList() {
@@ -1144,6 +1145,7 @@ body.ggq-modal-open{overflow:hidden}
       const gap = parseFloat(cs.rowGap || cs.gap) || 9;
       const W = g.clientWidth, H = g.clientHeight;
       if (!W || !H) return;
+      _pkBox = W + "x" + H;
       /* 3 أعمدة زي الشبكة الحالية، وعدد الصفوف الأقرب لملء الارتفاع،
          وارتفاع الصف هو اللي بيحدد عرض الكارت (نسبة 700x854) فمفيش فراغ ومفيش سكرول. */
       const cols = 3;
@@ -1204,7 +1206,44 @@ body.ggq-modal-open{overflow:hidden}
     fitRows();
     paint();
     /* أول ما الصور تتحمّل مفيش تغيير في الارتفاع (نسبة الكارت ثابتة)، بس لو الشاشة اتغيّر مقاسها بنعيد الحساب */
-    window.addEventListener("resize", () => { fitRows(); paint(); }, { once: true });
+    /* المقاس بيتغيّر والشاشة مفتوحة (كيبورد البحث على الموبايل، أو دوران الشاشة):
+       بنعيد الحساب على resize وvisualViewport.resize بفريم واحد كحد أقصى عشان مفيش رعشة.
+       اللسنر بيتشال أول ما الشاشة تتقفل عشان ميفضلش شغال على عنصر قديم. */
+    const onResize = () => {
+      if (!document.getElementById("ggq-cands")) {
+        window.removeEventListener("resize", onResize);
+        if (window.visualViewport) window.visualViewport.removeEventListener("resize", onResize);
+        if (_pkResize === onResize) _pkResize = null;
+        return;
+      }
+      if (_pkRaf) cancelAnimationFrame(_pkRaf);
+      /* فريمين: الأول بيرسم بعد ما المتصفح يعرف المقاس الجديد، والتاني بيثبّت الحساب
+         بعد ما ارتفاع الشبكة يستقر (ساعات أول فريم بيلحق الارتفاع القديم). */
+      _pkRaf = requestAnimationFrame(() => {
+        fitRows(); paint();
+        _pkRaf = requestAnimationFrame(() => { _pkRaf = 0; fitRows(); paint(); });
+      });
+    };
+    if (_pkResize) {
+      window.removeEventListener("resize", _pkResize);
+      if (window.visualViewport) window.visualViewport.removeEventListener("resize", _pkResize);
+    }
+    _pkResize = onResize;
+    window.addEventListener("resize", onResize);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize);
+    /* ResizeObserver على الشبكة نفسها: بيشتغل بعد ما المتصفح يحسب الارتفاع الجديد،
+       فمش بيلحق المقاس القديم زي ما بيحصل مع فريم الـ resize. البوابة على _pkBox بتمنع أي لفة. */
+    if (_pkObs) { _pkObs.disconnect(); _pkObs = null; }
+    if (window.ResizeObserver) {
+      _pkObs = new ResizeObserver(() => {
+        const g = gridEl();
+        if (!g) { if (_pkObs) { _pkObs.disconnect(); _pkObs = null; } return; }
+        if (g.clientWidth + "x" + g.clientHeight === _pkBox) return;
+        if (_pkRaf) cancelAnimationFrame(_pkRaf);
+        _pkRaf = requestAnimationFrame(() => { _pkRaf = 0; fitRows(); paint(); });
+      });
+      _pkObs.observe(gridEl());
+    }
   }
 
   function guessMatches(text, name) {
