@@ -25240,5 +25240,259 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Bologna",
     "league": "Serie A"
+  },
+  {
+    "n": "Nikola Vlašić",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-nikola-vlasic-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Duván Zapata",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Colombia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 81,
+      "mid": 70,
+      "def": 34,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-duvan-zapata-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Ché Adams",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Scotland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-che-adams-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Giovanni Simeone",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-giovanni-simeone-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Cesare Casadei",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cesare-casadei-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Zakaria Aboukhlal",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "LM",
+      "CM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-zakaria-aboukhlal-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Gvidas Gineitis",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Lithuania",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-gvidas-gineitis-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Kian Fitz-Jim",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kian-fitz-jim-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Pietro Pellegri",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-pietro-pellegri-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alessio Cacciamani",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alessio-cacciamani-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
   }
 ];
