@@ -27970,5 +27970,437 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "AS Roma",
     "league": "Serie A"
+  },
+  {
+    "n": "Nicolas Kühn",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicolas-kuhn-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Noel Törnqvist",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 23,
+      "def": 39,
+      "gk": 73
+    },
+    "art": "./assets/custom-cards/custom-noel-tornqvist-com.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Como",
+    "league": "Serie A"
+  },
+  {
+    "n": "Brooke Norton-Cuffy",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-brooke-norton-cuffy-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Aarón Martín",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-aaron-martin-gen.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Genoa",
+    "league": "Serie A"
+  },
+  {
+    "n": "Ximo Navarro",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ximo-navarro-dep.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Deportivo La Coruna",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Marko Dmitrović",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-marko-dmitrovic-esp.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Espanyol",
+    "league": "LaLiga"
+  },
+  {
+    "n": "Ethan Pinnock",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Jamaica",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ethan-pinnock-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brentford",
+    "league": "Premier League"
+  },
+  {
+    "n": "Chiedozie Ogbene",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-chiedozie-ogbene-ips.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Ipswich Town",
+    "league": "Premier League"
+  },
+  {
+    "n": "Kristjan Asllani",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Albania",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kristjan-asllani-int.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Inter Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Jonathan Rowe",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jonathan-rowe-bol.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Bologna",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alieu Njie",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 56,
+      "def": 20,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alieu-njie-tor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Torino",
+    "league": "Serie A"
+  },
+  {
+    "n": "Sebastiano Esposito",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sebastiano-esposito-cag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cagliari",
+    "league": "Serie A"
+  },
+  {
+    "n": "Rafik Belghali",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rafik-belghali-hel.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Hellas Verona",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lameck Banda",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Zambia",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lameck-banda-lec.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lecce",
+    "league": "Serie A"
+  },
+  {
+    "n": "Oliver Sørensen",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oliver-s-rensen-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Parma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Andrea Pinamonti",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-andrea-pinamonti-sas.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Sassuolo",
+    "league": "Serie A"
+  },
+  {
+    "n": "Henrik Meister",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 60,
+      "def": 24,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-henrik-meister-pis.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Pisa",
+    "league": "Serie A"
   }
 ];
