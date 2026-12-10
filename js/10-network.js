@@ -23,7 +23,7 @@
       setTimeout(returnScreen, NET_FAIL_DELAY_MS);
     }
     const NET_TURN_CREDENTIALS_URL = "https://gg-turn-credentials.gg-32frit.workers.dev/";
-    /* سيرفر الإشارات بقى بتاعنا على Cloudflare (متوافق مع PeerJS) بدل السيرفر العام:
+    /* سيرفر الإشارات بقى بتاعنا على Cloudflare (متوافق مع PeerJS):
        PeerJS بيبني من الخيارات دي عنوان الويب سوكت والـ id:
          wss://<host>:<port><path>peerjs?key=<key>&id=...
          https://<host>:<port><path><key>/id
