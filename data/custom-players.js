@@ -21926,5 +21926,538 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Levante UD",
     "league": "LaLiga"
+  },
+  {
+    "n": "Mario Gila",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-mario-gila-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alexis Saelemaekers",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-alexis-saelemaekers-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Gonçalo Ramos",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-goncalo-ramos-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Fikayo Tomori",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-fikayo-tomori-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Matteo Gabbia",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-matteo-gabbia-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Ruben Loftus-Cheek",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-ruben-loftus-cheek-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Diego Moreira",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RB",
+      "LB"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-diego-moreira-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Pervis Estupiñán",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Ecuador",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-pervis-estupinan-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Strahinja Pavlović",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-strahinja-pavlovic-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Samuel Chukwueze",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "RW",
+      "LW"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-samuel-chukwueze-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Ardon Jashari",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ardon-jashari-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Pietro Terracciano",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-pietro-terracciano-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Koni De Winter",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-koni-de-winter-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Davide Bartesaghi",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-davide-bartesaghi-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Yunus Musah",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-yunus-musah-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Filippo Terracciano",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "RB"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-filippo-terracciano-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Sankhoun Diawara",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sankhoun-diawara-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Alphadjo Cissè",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alphadjo-cisse-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Francesco Camarda",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 57,
+      "def": 21,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-francesco-camarda-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Christian Comotto",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 58,
+      "mid": 66,
+      "def": 43,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-christian-comotto-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lorenzo Torriani",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 62,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 12,
+      "def": 28,
+      "gk": 62
+    },
+    "art": "./assets/custom-cards/custom-lorenzo-torriani-acm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "AC Milan",
+    "league": "Serie A"
   }
 ];
