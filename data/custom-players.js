@@ -36096,5 +36096,425 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "AZ Alkmaar",
     "league": "Eredivisie"
+  },
+  {
+    "n": "Mohamed Ihattaren",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mohamed-ihattaren-for.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fortuna Sittard",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Édouard Michut",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 61,
+      "mid": 69,
+      "def": 46,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-edouard-michut-for.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fortuna Sittard",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Ole Romeny",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ole-romeny-for.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fortuna Sittard",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Justin Hubner",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-justin-hubner-for.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Fortuna Sittard",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Artem Stepanov",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-artem-stepanov-fcu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Utrecht",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Miliano Jonathans",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "CAM",
+      "RM",
+      "CM"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 57,
+      "def": 21,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-miliano-jonathans-fcu.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Utrecht",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Wout Weghorst",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-wout-weghorst-fct.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Twente",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Ruud Nijstad",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ruud-nijstad-fct.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Twente",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Marko Pjaca",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "ST",
+      "LM",
+      "CAM"
+    ],
+    "nat": "Croatia",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-marko-pjaca-fct.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Twente",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Dušan Tadić",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "ST",
+      "CM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-dusan-tadic-nec.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "N.E.C. Nijmegen",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Tjaronn Chery",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Suriname",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tjaronn-chery-nec.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "N.E.C. Nijmegen",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Emre Mor",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "ST",
+      "RW"
+    ],
+    "nat": "Turkey",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-emre-mor-nec.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "N.E.C. Nijmegen",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Alireza Jahanbakhsh",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Iran",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 59,
+      "def": 23,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alireza-jahanbakhsh-exc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Excelsior",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Dean James",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 31,
+      "mid": 48,
+      "def": 69,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dean-james-goa.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Go Ahead Eagles",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Nathan Tjoe-A-On",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nathan-tjoe-a-on-wil.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Willem II",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Ronald Koeman Jr.",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 22,
+      "def": 38,
+      "gk": 72
+    },
+    "art": "./assets/custom-cards/custom-ronald-koeman-jr-sct.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "SC Telstar",
+    "league": "Eredivisie"
   }
 ];
