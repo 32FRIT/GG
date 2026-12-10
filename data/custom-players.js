@@ -35206,5 +35206,429 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Ajax",
     "league": "Eredivisie"
+  },
+  {
+    "n": "Mauro Júnior",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "CDM",
+      "RB",
+      "LM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-mauro-junior-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Jerdy Schouten",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-jerdy-schouten-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Sergiño Dest",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-sergino-dest-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Guus Til",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST",
+      "CM",
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-guus-til-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Lutsharel Geertruida",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB",
+      "CDM",
+      "RM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lutsharel-geertruida-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Ricardo Pepi",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "United States",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ricardo-pepi-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Filip Kostić",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-filip-kostic-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Dennis Man",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Romania",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dennis-man-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Kodai Sano",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-kodai-sano-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Alassane Pléa",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM",
+      "LW",
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-alassane-plea-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Sven Mijnans",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-sven-mijnans-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Matěj Kovář",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Czech Republic",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-matej-kovar-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Paul Wanner",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "RW",
+      "CDM"
+    ],
+    "nat": "Austria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-paul-wanner-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Esmir Bajraktarević",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-esmir-bajraktarevic-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Ruben van Bommel",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ruben-van-bommel-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
+  },
+  {
+    "n": "Armando Obispo",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Curaçao",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-armando-obispo-psv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "PSV Eindhoven",
+    "league": "Eredivisie"
   }
 ];
