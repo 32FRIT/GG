@@ -764,7 +764,16 @@
     searchUI("بندور على لاعب", "");
     resetOpponent(); killNet();
     activeRoomType = "coach";
-    try { peer = new Peer(peerId); } catch (e) { return cancelSearch("مشكلة في الاتصال"); }
+    /* نفس إعدادات الاتصال بتاعة باقي المودات (STUN + TURN). قبل كده المضيف
+       كان بيعتمد على إعداد PeerJS الافتراضي بس، من غير TURN بتاعنا. */
+    peerOptions("league").then(options => {
+      if (SEARCH !== me) return;
+      try { peer = new Peer(peerId, options); } catch (e) { return cancelSearch("مشكلة في الاتصال"); }
+      wireLeaguePeer(me);
+    }).catch(() => { if (SEARCH === me) cancelSearch("مشكلة في الاتصال"); });
+  }
+
+  function wireLeaguePeer(me) {
     peer.on("connection", c => {
       if (me.dead || conn) { try { c.close(); } catch (e) { } return; }
       conn = c; link(true, "coach");

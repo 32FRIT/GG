@@ -129,12 +129,19 @@
         "المباراة اتوقفت. جرّب تاني، وخلّوا الاتنين على نفس شبكة الواي فاي، واتأكدوا إن النت شغال عندكم الاتنين.",
         netRoomRetry, screenModes);
     }
-    async function peerOptions() {
-      const iceServers = [
+    /* TURN للضيف (اللي بيدخل بكود من غير حساب): مفيش مصدر بيانات صالح دلوقتي.
+       وركر Cloudflare بيرفض أي طلب من غير تسجيل دخول (401 login_required)،
+       و TURN العام بتاع PeerJS (eu-0/us-0.turn.peerjs.com) بقى من غير DNS
+       خالص (اتأكدنا من ريزولفرين)، يعني مش relay شغال. حط هنا بيانات حساب
+       TURN بنملكه لو اتعمل، وساعتها الضيف بياخد relay من غير تسجيل دخول. */
+    const NET_GUEST_TURN = null;
+    async function peerOptions(label) {
+      const stun = [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:global.stun.twilio.com:3478" }
       ];
-      /* بيانات TURN مؤقتة، ولا تُطلب إلا للاعب المسجل دخوله. */
+      let turn = null;
+      /* بيانات TURN مؤقتة من وركر Cloudflare، للاعب المسجل دخوله بس. */
       try {
         const session = window.ggCloud && typeof window.ggCloud.session === "function"
           ? window.ggCloud.session() : null;
@@ -147,13 +154,17 @@
           });
           if (response.ok) {
             const data = await response.json();
-            if (data && Array.isArray(data.iceServers) && data.iceServers.length) {
-              return { config: { iceServers: iceServers.concat(data.iceServers) } };
-            }
+            if (data && Array.isArray(data.iceServers) && data.iceServers.length) turn = data.iceServers;
           }
         }
-      } catch (_) { /* لو تعذر جلب TURN، نكمل عبر STUN */ }
-      return { config: { iceServers } };
+      } catch (_) { /* لو تعذر جلب TURN، بنكمل على STUN بس */ }
+      /* config هنا بيستبدل إعداد PeerJS الافتراضي بالكامل (شامل TURN بتاعه
+         و sdpSemantics)، عشان كده بنحدد الاتنين بأنفسنا. */
+      const servers = stun.concat(turn || (NET_GUEST_TURN ? [NET_GUEST_TURN] : []));
+      /* سطر واحد للتشخيص: الاتصال ده ماشي على TURN ولا STUN بس. */
+      const turnCount = servers.filter(s => JSON.stringify(s.urls).indexOf("turn:") >= 0).length;
+      console.log("[gg-net] ice " + (label || "peer") + ": stun=" + (servers.length - turnCount) + " turn=" + turnCount);
+      return { config: { iceServers: servers, sdpSemantics: "unified-plan" } };
     }
     function joinErrorText(e) {
       const type = e && e.type;
@@ -186,7 +197,7 @@
       killNet();
       activeRoomType = gameType;
       const setupGeneration = netSetupGeneration;
-      peerOptions().then(options => {
+      peerOptions("host:" + gameType).then(options => {
         if (setupGeneration !== netSetupGeneration) return;
         try { peer = new Peer(roomPeerId(code, gameType), options) } catch (e) { return netFail(undefined, returnScreen) }
         peer.on("open", () => {
@@ -225,7 +236,7 @@
       activeRoomType = gameType;
       screenWait("بندخل الغرفة", "بنوصل بصاحبك...", undefined, returnScreen);
       const setupGeneration = netSetupGeneration;
-      peerOptions().then(options => {
+      peerOptions("join:" + gameType).then(options => {
         if (setupGeneration !== netSetupGeneration) return;
         try { peer = new Peer(undefined, options) } catch (e) { return netFail(undefined, returnScreen) }
         const myPeer = peer;
