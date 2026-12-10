@@ -42323,5 +42323,944 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Paderborn",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Hans Vanaken",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-hans-vanaken-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Brandon Mechele",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 40,
+      "mid": 57,
+      "def": 78,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-brandon-mechele-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Jan Virgili",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM",
+      "RM",
+      "RW"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jan-virgili-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Joel Ordoñez",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Ecuador",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joel-ordonez-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Carlos Forbs",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "LW",
+      "LM"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-carlos-forbs-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Nicolò Tresoldi",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 77,
+      "mid": 66,
+      "def": 30,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nicolo-tresoldi-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Joaquin Seys",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "RB",
+      "LM",
+      "RM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joaquin-seys-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Félix Lemaréchal",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-felix-lemarechal-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Freddie Potts",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-freddie-potts-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Romeo Vermant",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-romeo-vermant-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Kyriani Sabbe",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "RM",
+      "LM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kyriani-sabbe-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Lee Han Beom",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Korea Republic",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lee-han-beom-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Hugo Vetlesen",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "RW",
+      "CM",
+      "RM"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hugo-vetlesen-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Cheveyo Tsawa",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "RM",
+      "CDM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-cheveyo-tsawa-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Tian Nai Koren",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Slovenia",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 56,
+      "mid": 64,
+      "def": 41,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tian-nai-koren-bclub.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Club Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Oliver Antman",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "Finland",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-oliver-antman-brsca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "RSC Anderlecht",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Danylo Sikan",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-danylo-sikan-brsca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "RSC Anderlecht",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Mihajlo Cvetković",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "LM"
+    ],
+    "nat": "Serbia",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mihajlo-cvetkovic-brsca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "RSC Anderlecht",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Ali Maamar",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "LB",
+      "LM",
+      "CM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 27,
+      "mid": 44,
+      "def": 65,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ali-maamar-brsca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "RSC Anderlecht",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Jules Ahoka",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Congo DR",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 54,
+      "mid": 62,
+      "def": 39,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jules-ahoka-broya.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Royal Antwerp FC",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Junya Ito",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "LW",
+      "LM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-junya-ito-bkrcg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "KRC Genk",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Lucca Brughmans",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 61,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 11,
+      "def": 27,
+      "gk": 61
+    },
+    "art": "./assets/custom-cards/custom-lucca-brughmans-bkrcg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "KRC Genk",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Christian Burgess",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "England",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-christian-burgess-bkaag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "KAA Gent",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Max Dean",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-max-dean-bkaag.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "KAA Gent",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Leo Kokubo",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Japan",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-leo-kokubo-bstvv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "STVV",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Samed Baždar",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Bosnia and Herzegovina",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 58,
+      "def": 22,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samed-bazdar-bstvv.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "STVV",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Norman Bassette",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 58,
+      "def": 22,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-norman-bassette-bkvcw.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "KVC Westerlo",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Tayo Adaramola",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Republic of Ireland",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 28,
+      "mid": 45,
+      "def": 66,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tayo-adaramola-bcerc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Cercle Brugge",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Hervé Koffi",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Burkina Faso",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 4,
+      "mid": 29,
+      "def": 45,
+      "gk": 79
+    },
+    "art": "./assets/custom-cards/custom-herve-koffi-busg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Saint-Gilloise",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Adem Zorgane",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-adem-zorgane-busg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Saint-Gilloise",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Kevin Mac Allister",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 41,
+      "mid": 58,
+      "def": 79,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-kevin-mac-allister-busg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Saint-Gilloise",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Besfort Zeneli",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Sweden",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-besfort-zeneli-busg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Saint-Gilloise",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Relebohile Mofokeng",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "ST",
+      "LW"
+    ],
+    "nat": "South Africa",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-relebohile-mofokeng-busg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Saint-Gilloise",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Nikki Havenaar",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Japan",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nikki-havenaar-busg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Union Saint-Gilloise",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Sverre Nypan",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "ST"
+    ],
+    "nat": "Norway",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 62,
+      "mid": 70,
+      "def": 47,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-sverre-nypan-blomm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lommel SK",
+    "league": "1A Pro League"
+  },
+  {
+    "n": "Joey Pelupessy",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joey-pelupessy-blomm.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lommel SK",
+    "league": "1A Pro League"
   }
 ];
