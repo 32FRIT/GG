@@ -31351,5 +31351,982 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Auxerre",
     "league": "Ligue 1"
+  },
+  {
+    "n": "Ludovic Ajorque",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ludovic-ajorque-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Romain Del Castillo",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-romain-del-castillo-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Kenny Lala",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kenny-lala-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Bradley Locko",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bradley-locko-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Kamory Doumbia",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-kamory-doumbia-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Mama Baldé",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "ST",
+      "LM"
+    ],
+    "nat": "Guinea-Bissau",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mama-balde-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Lucas Tousart",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lucas-tousart-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Egil Selvik",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Norway",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 20,
+      "def": 36,
+      "gk": 70
+    },
+    "art": "./assets/custom-cards/custom-egil-selvik-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Raphaël Le Guen",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-raphael-le-guen-bre.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Brest",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Mory Diaw",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-mory-diaw-hav.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Havre",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Amir Richardson",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amir-richardson-hav.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Havre",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jordan Lefort",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Mauritania",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jordan-lefort-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Anthony Lopes",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 25,
+      "def": 41,
+      "gk": 75
+    },
+    "art": "./assets/custom-cards/custom-anthony-lopes-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Branco van den Boomen",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-branco-van-den-boomen-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Amine Sbaï",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "ST",
+      "LW"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amine-sbai-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jacques Ekomié",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Gabon",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jacques-ekomie-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Amine El Ouazzani",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amine-el-ouazzani-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Joseph Kalulu",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 29,
+      "mid": 46,
+      "def": 67,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joseph-kalulu-ang.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Angers",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Yvon Mvogo",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 2,
+      "mid": 27,
+      "def": 43,
+      "gk": 77
+    },
+    "art": "./assets/custom-cards/custom-yvon-mvogo-lor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lorient",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Isaak Touré",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 32,
+      "mid": 49,
+      "def": 70,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-isaak-toure-lor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lorient",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Noah Mbamba",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM",
+      "CB"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 67,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 60,
+      "mid": 68,
+      "def": 45,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-noah-mbamba-lor.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Lorient",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Kevin Trapp",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 3,
+      "mid": 28,
+      "def": 44,
+      "gk": 78
+    },
+    "art": "./assets/custom-cards/custom-kevin-trapp-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Pierre Lees-Melou",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-pierre-lees-melou-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Lassine Sinayoko",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-lassine-sinayoko-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Ilan Kebbal",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW",
+      "CAM",
+      "CM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-ilan-kebbal-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Moses Simon",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-moses-simon-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Pablo Pagis",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "LM",
+      "CM",
+      "LW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-pablo-pagis-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Hamari Traoré",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hamari-traore-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Maxime Lopez",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-maxime-lopez-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jonathan Ikoné",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jonathan-ikone-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Diego Coppola",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-diego-coppola-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Rudy Matondo",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-rudy-matondo-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jean-Philippe Krasso",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 75,
+      "mid": 64,
+      "def": 28,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jean-philippe-krasso-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Luca Koleosho",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RM",
+      "LW",
+      "RW"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 73,
+      "def": 50,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-luca-koleosho-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Patrick Zabi",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-patrick-zabi-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Samir Chergui",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "RB"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 33,
+      "mid": 50,
+      "def": 71,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-samir-chergui-pfc.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris FC",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Habib Diallo",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-habib-diallo-met.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Metz",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Bouna Sarr",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Senegal",
+    "era": "C",
+    "r": 68,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 30,
+      "mid": 47,
+      "def": 68,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bouna-sarr-met.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Metz",
+    "league": "Ligue 1"
   }
 ];
