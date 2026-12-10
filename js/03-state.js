@@ -76,6 +76,13 @@
         catch (e) { handleOpponentDisconnect(connection) }
       }, NET_HEARTBEAT_INTERVAL_MS);
     }
+    /* لما اللاعب يرجع للتطبيق بعد ما الشاشة اتقفلت أو خرج منه: نبلّغ إننا موجودين
+       قبل ما عدّاد الصمت يحسب الوقت اللي التطبيق كان واقف فيه */
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible" || !conn || !conn.open) return;
+      lastNetMessage = Date.now();
+      try { conn.send({ t: "ping" }) } catch (e) { }
+    });
     function gameInProgress() {
       return gameLive && !!S;
     }
@@ -92,6 +99,12 @@
     }
     function handleOpponentDisconnect(connection) {
       if (conn !== connection) return;
+      /* فيه شاشة فشل ظاهرة بالفعل — مش محتاجين توست فوقيها بيقول نفس الكلام */
+      if (document.getElementById("nwf-retry")) return;
+      /* قبل ما الماتش يبدأ: شاشة واضحة فيها «جرّب تاني» بدل ما نرجع اللاعب من غير ما يفهم */
+      if (!S && typeof netWaitingFail === "function" && netWaitingFail()) return;
+      /* وسط الماتش: مهلة قصيرة ونقول للاعب إن الاتصال اتقطع، بدل ما اللعبة تتقفل فجأة */
+      if (S && typeof netDropGrace === "function" && netDropGrace(connection)) return;
       const inGame = !!S;
       const coachRoom = activeRoomType === "coach";
       const returnScreen = screenModes;

@@ -5,6 +5,8 @@
     let netSetupGeneration = 0;
     function killNet() {
       netSetupGeneration++;
+      clearHandshakeTimer();
+      netGraceCleanup();
       stopNetMonitor();
       stopTeamResultRetry();
       localTeamResult = null;
@@ -22,6 +24,109 @@
     const NET_JOIN_TIMEOUT_MS = 20000;        // أقصى وقت لفتح الاتصال بعد دخول الغرفة
     const NET_JOIN_RETRY_MS = 2000;           // مهلة بين محاولات الدخول لو الغرفة لسه بتتجهز
     const NET_JOIN_TRIES = 6;
+    const NET_HOST_LOBBY_TIMEOUT_MS = 30000;   // أقصى وقت لانتظار لاعب في الأونلاين العام
+    const NET_HANDSHAKE_TIMEOUT_MS = 18000;    // أقصى وقت بعد فتح الاتصال لحد ما الاتنين يدخلوا الماتش
+    const NET_WAIT_TITLE = "مش قادرين نوصل بينكم";
+    const NET_WAIT_SUB = "جرّب تاني. ولو المشكلة بتتكرر، خلّوا الاتنين على نفس شبكة الواي فاي، واتأكدوا إن النت شغال عندكم الاتنين.";
+    let netHandshakeTimer = null;
+    let netWaitRetry = null, netWaitBack = null;
+    function clearHandshakeTimer() {
+      if (netHandshakeTimer) { clearTimeout(netHandshakeTimer); netHandshakeTimer = null; }
+      netWaitRetry = null; netWaitBack = null;
+    }
+    /* لو الاتصال فتح بس اللعبة مابدأتش، بنقول للاعب بوضوح بدل سبينر مالوش نهاية */
+    function armHandshakeTimer(retry, returnScreen) {
+      clearHandshakeTimer();
+      netWaitRetry = retry; netWaitBack = returnScreen;
+      netHandshakeTimer = setTimeout(() => {
+        netHandshakeTimer = null;
+        if (!document.querySelector(".spin")) return;   /* اللعب بدأ خلاص */
+        netWaitFail(NET_WAIT_TITLE, NET_WAIT_SUB, retry, returnScreen);
+      }, NET_HANDSHAKE_TIMEOUT_MS);
+    }
+    /* نفس الشاشة لو الاتصال قطع قبل ما الماتش يبدأ (شاشة الانتظار لسه ظاهرة) */
+    function netWaitingFail() {
+      if (!netWaitRetry) return false;
+      if (!document.querySelector(".spin")) return false;
+      const retry = netWaitRetry, back = netWaitBack;
+      netWaitFail(NET_WAIT_TITLE, NET_WAIT_SUB, retry, back);
+      return true;
+    }
+    /* شاشة فشل واضحة: سبب مفهوم + «جرّب تاني» + رجوع. من غير أي كلام تقني. */
+    function netWaitFail(title, sub, retry, returnScreen) {
+      killNet();
+      document.querySelectorAll(".toast").forEach(t => t.remove());
+      const backScreen = typeof returnScreen === "function" ? returnScreen : screenModes;
+      const host = document.getElementById("app");
+      if (!host) { toast(title); return; }
+      host.innerHTML =
+        '<div class="center" style="padding-top:40px">' +
+        '<div style="font-size:34px;line-height:1;margin-bottom:12px">⚠️</div>' +
+        '<h2 style="font-size:19px;font-weight:900">' + title + '</h2>' +
+        '<p class="mu" style="font-size:13.5px;margin-top:10px;line-height:1.95;max-width:300px;margin-inline:auto">' + sub + '</p>' +
+        '<div style="margin:24px auto 0;max-width:280px;display:flex;flex-direction:column;gap:10px">' +
+        '<button class="btn w" type="button" id="nwf-retry">جرّب تاني</button>' +
+        '<button class="btn g w" type="button" id="nwf-back">رجوع</button>' +
+        '</div></div>';
+      const r = document.getElementById("nwf-retry");
+      const b = document.getElementById("nwf-back");
+      if (r) r.onclick = () => { if (typeof retry === "function") retry(); else backScreen(); };
+      if (b) b.onclick = () => { try { backScreen(); } catch (e) { } };
+    }
+    /* وسط الماتش: لو الاتصال قطع، منقفلش اللعبة على طول — ندي فرصة قصيرة ونقول للاعب إيه بيحصل */
+    const NET_DROP_GRACE_MS = 20000;
+    let netGraceTimer = null, netGraceConn = null, netGraceTick = null, netGraceEndAt = 0;
+    let netRoomRetry = null;   /* إعادة فتح نفس الغرفة لو المباراة اتوقفت */
+    function netGraceCleanup() {
+      if (netGraceTimer) { clearTimeout(netGraceTimer); netGraceTimer = null; }
+      if (netGraceTick) { clearInterval(netGraceTick); netGraceTick = null; }
+      netGraceConn = null;
+      const el = document.getElementById("netdrop");
+      if (el) el.remove();
+    }
+    function netDropOverlay() {
+      if (document.getElementById("netdrop")) return;
+      const el = document.createElement("div");
+      el.id = "netdrop";
+      el.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(6,20,14,.94);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center";
+      el.innerHTML = '<div><div class="spin" style="margin:0 auto 14px"></div>' +
+        '<h2 style="font-size:19px;font-weight:900;color:#fff">الاتصال اتقطع</h2>' +
+        '<p style="font-size:13.5px;color:#9fb3a8;margin-top:10px;line-height:1.9">بنحاول نرجّع اللعبة… <span id="netdrop-secs">' +
+        Math.ceil(NET_DROP_GRACE_MS / 1000) + '</span></p></div>';
+      document.body.appendChild(el);
+      const secs = el.querySelector("#netdrop-secs");
+      netGraceTick = setInterval(() => {
+        if (!secs) return;
+        secs.textContent = Math.max(0, Math.ceil((netGraceEndAt - Date.now()) / 1000));
+      }, 500);
+    }
+    function netDropGrace(connection) {
+      if (netGraceConn === connection) return true;   /* مستنيين نفس الاتصال يرجع */
+      if (!S) return false;
+      netGraceConn = connection;
+      netGraceEndAt = Date.now() + NET_DROP_GRACE_MS;
+      netDropOverlay();
+      if (netGraceTimer) clearTimeout(netGraceTimer);
+      netGraceTimer = setTimeout(netDropGiveUp, NET_DROP_GRACE_MS);
+      return true;
+    }
+    /* وصل كلام تاني على نفس الاتصال — اللعبة رجعت */
+    function netGraceRecovered() {
+      if (!netGraceConn) return;
+      netGraceCleanup();
+      toast("رجعت اللعبة تاني");
+    }
+    function netDropGiveUp() {
+      netGraceCleanup();
+      gameLive = false;
+      cancelGameTimers();
+      S = null;
+      killNet();
+      resetOpponent();
+      netWaitFail("الاتصال اتقطع",
+        "المباراة اتوقفت. جرّب تاني، وخلّوا الاتنين على نفس شبكة الواي فاي، واتأكدوا إن النت شغال عندكم الاتنين.",
+        netRoomRetry, screenModes);
+    }
     async function peerOptions() {
       const iceServers = [
         { urls: "stun:stun.l.google.com:19302" },
@@ -71,6 +176,7 @@
       return screenModes;
     }
     function hostRoom(code, lobby, gameType = "draft", onReady) {
+      netRoomRetry = () => hostRoom(code, lobby, gameType, onReady);
       resetOpponent();
       const returnScreen = roomReturnScreen(gameType);
       if ((gameType === "club" || gameType === "coach") && !getClubMatchSetup()) return;
@@ -85,10 +191,21 @@
           if (typeof onReady === "function") { try { onReady() } catch (_) { } }
           if (lobby) screenWait("بندور على لاعب", "هنتوصل بأول لاعب متاح...", undefined, returnScreen);
           else screenWait("الغرفة جاهزة", "ابعت الكود لصاحبك", code, returnScreen);
+          if (lobby) {
+            setTimeout(() => {
+              if (setupGeneration !== netSetupGeneration) return;
+              if (conn) return;
+              if (!document.querySelector(".spin")) return;
+              netWaitFail("مفيش لاعب جاهز دلوقتي",
+                "مقدرناش نلاقي حد يلعب معاك في الوقت ده. جرّب تاني بعد شوية، أو اعمل غرفة وابعت الكود لصاحبك.",
+                () => hostRoom(code, true, gameType, onReady), returnScreen);
+            }, NET_HOST_LOBBY_TIMEOUT_MS);
+          }
         });
         peer.on("connection", c => {
           if (conn) { try { c.close() } catch (_) { } return; }
           conn = c; link(true, gameType);
+          armHandshakeTimer(() => hostRoom(code, lobby, gameType, onReady), returnScreen);
         });
         peer.on("error", e => {
           if (lobby && e && e.type === "unavailable-id") joinRoom(code, gameType);
@@ -97,6 +214,7 @@
       }).catch(() => netFail("مش قادر أفتح الغرفة", returnScreen));
     }
     function joinRoom(code, gameType = "draft") {
+      netRoomRetry = () => joinRoom(code, gameType);
       resetOpponent();
       const returnScreen = roomReturnScreen(gameType);
       if ((gameType === "club" || gameType === "coach") && !getClubMatchSetup()) return;
@@ -115,13 +233,20 @@
           tries++;
           try { conn && conn.close() } catch (_) { }
           conn = myPeer.connect(roomPeerId(code, gameType), { reliable: true });
+          const thisConn = conn;
+          try {
+            thisConn.on("open", () => {
+              if (conn === thisConn) armHandshakeTimer(() => joinRoom(code, gameType), returnScreen);
+            });
+          } catch (_) { }
           link(false, gameType);
         };
         myPeer.on("open", () => {
           attempt();
           /* لو الاتصال ماتفتحش في الوقت ده، نقول للاعب بدل ما يفضل مستني */
           setTimeout(() => {
-            if (peer === myPeer && !(conn && conn.open)) netFail("الاتصال بصاحبك ماتمش، جرّب تاني أو غيّر الشبكة", returnScreen);
+            if (peer !== myPeer || (conn && conn.open)) return;
+            netWaitFail(NET_WAIT_TITLE, NET_WAIT_SUB, () => joinRoom(code, gameType), returnScreen);
           }, NET_JOIN_TIMEOUT_MS);
         });
         myPeer.on("error", e => {
@@ -170,6 +295,9 @@
       connection.on("data", d => {
         if (conn !== connection || !d || typeof d !== "object" || !d.t) return;
         lastNetMessage = Date.now();
+        /* وصل كلام حقيقي من الخصم — مفيش داعي لشاشة الفشل (الـ ping لوحده مش بداية لعب) */
+        if (d.t !== "ping" && d.t !== "pong") clearHandshakeTimer();
+        if (netGraceConn === connection) netGraceRecovered();
         if (d.t === "ping") {
           try { connection.send({ t: "pong" }) }
           catch (e) { handleOpponentDisconnect(connection) }
