@@ -28402,5 +28402,810 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Pisa",
     "league": "Serie A"
+  },
+  {
+    "n": "Warren Zaïre-Emery",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "RB",
+      "CDM",
+      "RM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 84,
+      "def": 61,
+      "gk": 8
+    },
+    "art": "./assets/custom-cards/custom-warren-zaire-emery-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Matvey Safonov",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Russia",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 8,
+      "mid": 33,
+      "def": 49,
+      "gk": 83
+    },
+    "art": "./assets/custom-cards/custom-matvey-safonov-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Maghnes Akliouche",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "RM",
+      "CM",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-maghnes-akliouche-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Lucas Chevalier",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 5,
+      "mid": 30,
+      "def": 46,
+      "gk": 80
+    },
+    "art": "./assets/custom-cards/custom-lucas-chevalier-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Lucas Digne",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-lucas-digne-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Illia Zabarnyi",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Ukraine",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-illia-zabarnyi-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Senny Mayulu",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "ST",
+      "CDM",
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-senny-mayulu-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Lucas Beraldo",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CB",
+      "CM"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-lucas-beraldo-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Mika Godts",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Belgium",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 80,
+      "mid": 69,
+      "def": 33,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-mika-godts-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Dro Fernández",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM",
+      "CDM"
+    ],
+    "nat": "Spain",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 66,
+      "mid": 74,
+      "def": 51,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-dro-fernandez-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Quentin Ndjantou",
+    "p": "F",
+    "role": "LW",
+    "alt": [
+      "CAM",
+      "LM",
+      "CM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-quentin-ndjantou-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Alessandro Longoni",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 65,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 15,
+      "def": 31,
+      "gk": 65
+    },
+    "art": "./assets/custom-cards/custom-alessandro-longoni-par.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Paris Saint-Germain",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Amine Gouiri",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 82,
+      "mid": 71,
+      "def": 35,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-amine-gouiri-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Pierre-Emile Højbjerg",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Denmark",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-pierre-emile-h-jbjerg-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Nayef Aguerd",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 42,
+      "mid": 59,
+      "def": 80,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-nayef-aguerd-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Igor Paixão",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "LW"
+    ],
+    "nat": "Brazil",
+    "era": "C",
+    "r": 79,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 80,
+      "def": 57,
+      "gk": 4
+    },
+    "art": "./assets/custom-cards/custom-igor-paixao-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Timothy Weah",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "RB"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-timothy-weah-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Emerson Palmieri",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-emerson-palmieri-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Geoffrey Kondogbia",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CB",
+      "CM"
+    ],
+    "nat": "Central African Republic",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 69,
+      "mid": 77,
+      "def": 54,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-geoffrey-kondogbia-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Angel Gomes",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "England",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-angel-gomes-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Himad Abdelli",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "CDM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-himad-abdelli-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Bamo Meïté",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Côte d'Ivoire",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 37,
+      "mid": 54,
+      "def": 75,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-bamo-meite-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jeffrey de Lange",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-jeffrey-de-lange-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Amine Harit",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CM",
+      "LW",
+      "CDM"
+    ],
+    "nat": "Morocco",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-amine-harit-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Neal Maupay",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "France",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 76,
+      "mid": 65,
+      "def": 29,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-neal-maupay-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Derek Cornelius",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Canada",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-derek-cornelius-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Ulisses Garcia",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM"
+    ],
+    "nat": "Switzerland",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ulisses-garcia-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Tochukwu Nnadi",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Nigeria",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 63,
+      "mid": 71,
+      "def": 48,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tochukwu-nnadi-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Keyliane Abdallah",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "ST",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-keyliane-abdallah-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Tadjidine Mmadi",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "CAM",
+      "LW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 57,
+      "mid": 65,
+      "def": 42,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-tadjidine-mmadi-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Nouhoum Kamissoko",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Mali",
+    "era": "C",
+    "r": 64,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 57,
+      "mid": 65,
+      "def": 42,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-nouhoum-kamissoko-mar.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Marseille",
+    "league": "Ligue 1"
   }
 ];
