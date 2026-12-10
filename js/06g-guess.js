@@ -1256,9 +1256,24 @@ body.ggq-modal-open{overflow:hidden}
   function closeNet() {
     stopAllResend();
     netWatchStop();
-    try { if (G.net && G.net.conn) G.net.conn.close(); } catch (e) { }
-    try { if (G.net && G.net.peer) G.net.peer.destroy(); } catch (e) { }
+    const net = G.net;
     G.net = null;
+    if (!net) return;
+    /* الاتصال بيتقفل الأول، والـ peer بعده بدورة تانية: لو قفلناهم مع بعض
+       PeerJS بيرمي استثناء (readyState على null) وسط التنضيف. */
+    try {
+      const c = net.conn;
+      if (c && c.open && c.dataChannel) c.close();
+    } catch (e) { }
+    const peer = net.peer;
+    if (peer) setTimeout(() => { try { peer.destroy(); } catch (e) { } }, 0);
+  }
+  /* فشل بداية الماتش: بنقول السبب، وبعدين بنقفل — مش العكس */
+  function netFailStart(msg, why) {
+    G.netEnd = "start";
+    if (why) send({ t: "g-fail", why: why, msg: msg });
+    toast(msg || "مش قادرين نبدأ");
+    setTimeout(() => { closeNet(); go(screenHome); }, 150);
   }
   /* بول بحجم معين لازم يحتوي كارت الخصم (بيتبني عند الضيف في الأونلاين) */
   function poolOfSize(size, mustInclude) {
@@ -1389,7 +1404,7 @@ body.ggq-modal-open{overflow:hidden}
     Promise.resolve(opts).then(config => {
       let peer;
       try { peer = new Peer(id, config || {}); } catch (e) { return lobbyTry(i + 1); }
-      G.net = { peer, conn: null };
+      G.net = { peer, conn: null }; G.netEnd = null;
       let settled = false;
       peer.on("open", () => {
         if (settled) return;
@@ -1405,7 +1420,7 @@ body.ggq-modal-open{overflow:hidden}
           G.net.conn = c; G.guestCard = null; G.hostDealt = false;
           c.on("open", () => { lobbyStatus("اتوصلنا", "بنبدأ الماتش…"); setTimeout(hostDeal, 2500); });
           c.on("data", d => onNet(d));
-          c.on("close", () => { if (!G.over) toast("الخصم خرج"); });
+          c.on("close", () => { if (!G.over && !G.netEnd) toast("الخصم خرج"); });
         });
       });
       peer.on("error", e => {
@@ -1425,7 +1440,7 @@ body.ggq-modal-open{overflow:hidden}
     Promise.resolve(opts).then(config => {
       let peer;
       try { peer = new Peer(undefined, config || {}); } catch (e) { return lobbyTry(i + 1); }
-      G.net = { peer, conn: null };
+      G.net = { peer, conn: null }; G.netEnd = null;
       G.host = false; G.code = id;
       lobbyStatus("بنوصل بلاعب…", "لحظة واحدة");
       let opened = false;
@@ -1515,8 +1530,7 @@ body.ggq-modal-open{overflow:hidden}
     const guest = G.guestCard && G.guestCard !== G.myCard ? G.guestCard : null;
     const size = G.poolSize || 0;
     if (guest && size > 0 && Number(size) < 2) {
-      send({ t: "g-fail", why: "pool" });
-      toast("مش قادرين نبدأ — زوّد عدد اللاعبين");
+      netFailStart("مش قادرين نبدأ — عدد اللاعبين " + size + "، زوّده وجرّب تاني", "pool");
       return;
     }
     const r = E().makeRound(size, null, G.myCard || null);
@@ -1531,7 +1545,7 @@ body.ggq-modal-open{overflow:hidden}
     const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
     Promise.resolve(opts).then(config => {
       const peer = new Peer("ggq-" + code, config || {});
-      G.net = { peer, conn: null };
+      G.net = { peer, conn: null }; G.netEnd = null;
       peer.on("open", () => {
         const st = $("ggq-state");
         if (st) st.textContent = "الغرفة جاهزة";
@@ -1548,7 +1562,7 @@ body.ggq-modal-open{overflow:hidden}
           setTimeout(hostDeal, 2500);
         });
         c.on("data", d => onNet(d));
-        c.on("close", () => toast("الخصم خرج"));
+        c.on("close", () => { if (!G.over && !G.netEnd) toast("الخصم خرج"); });
       });
       peer.on("error", () => {
         const st = $("ggq-state");
@@ -1567,7 +1581,7 @@ body.ggq-modal-open{overflow:hidden}
     const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
     Promise.resolve(opts).then(config => {
       const peer = new Peer(undefined, config || {});
-      G.net = { peer, conn: null };
+      G.net = { peer, conn: null }; G.netEnd = null;
       let joined = false;
       const giveUp = msg => {
         if (joined) return;
@@ -1591,7 +1605,7 @@ body.ggq-modal-open{overflow:hidden}
           try { c.send({ t: "g-card", card: G.myCard }) } catch (e) { }
         });
         c.on("data", d => onNet(d));
-        c.on("close", () => { if (!G.over) toast("الخصم خرج"); });
+        c.on("close", () => { if (!G.over && !G.netEnd) toast("الخصم خرج"); });
       });
       peer.on("error", err => {
         if (joined) return;
@@ -1685,9 +1699,7 @@ body.ggq-modal-open{overflow:hidden}
       return;
     }
     if (d.t === "g-fail") {
-      toast("مش قادرين نبدأ — زوّد عدد اللاعبين وجرّب تاني");
-      closeNet();
-      go(screenHome);
+      netFailStart(typeof d.msg === "string" && d.msg ? d.msg : "مش قادرين نبدأ — الخصم مش قادر يبدأ الماتش", null);
       return;
     }
     if (d.t === "g-hello") {
@@ -1703,10 +1715,7 @@ body.ggq-modal-open{overflow:hidden}
       E().setPool(G.pool);
       if (!G.pool.length) return;
       if (!G.myCard || G.pool.indexOf(G.myCard) < 0) {
-        send({ t: "g-fail", why: "card" });
-        toast("مش قادرين نبدأ بكارتك — جرّب عدد لاعبين أكبر");
-        closeNet();
-        go(screenHome);
+        netFailStart("مش قادرين نبدأ بكارتك — جرّب عدد لاعبين أكبر", "card");
         return;
       }
       G.myTarget = G.myCard;
