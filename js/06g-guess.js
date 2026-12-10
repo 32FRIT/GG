@@ -244,6 +244,15 @@ body.ggq-modal-open{overflow:hidden}
   .ggq.spread{height:auto;min-height:calc(100dvh - 44px);overflow:visible;justify-content:flex-start}
   .ggq.spread>.ggq-set{overflow:visible}
 }
+/* زرار «ابدأ اللعب» مقفول لحد ما يختار كارته */
+.ggq-cta .btn.ggq-off{opacity:.45;box-shadow:none;filter:grayscale(.4)}
+.ggq-pickwrap.ggq-need .ggq-searchbox{border-color:rgba(245,196,81,.8);box-shadow:0 0 0 2px rgba(245,196,81,.3)}
+/* انتظار لاعب عشوائي */
+.ggq-wait{flex:0 0 auto;margin-block:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 16px;border-radius:24px;text-align:center;
+  background:radial-gradient(80% 120% at 50% 0%,rgba(46,224,138,.18),transparent 70%),linear-gradient(165deg,#12271d,#08160f);
+  border:1px solid rgba(46,224,138,.28)}
+.ggq-wait b{font-size:16px;font-weight:900}
+.ggq-wait small{font-size:11.5px;font-weight:800;color:#9dbdb0;line-height:1.7}
 /* كارت المود في شاشة ابدأ اللعب */
 `;
   function injectCSS() {
@@ -348,8 +357,23 @@ body.ggq-modal-open{overflow:hidden}
   }
   /* زرار «ابدأ اللعب» بيمشي على المود المختار: أونلاين يفتح غرفة، AI يبدأ ماتش */
   function startSelectedMode() {
-    if (G.playMode === "online") { const pick = G.onlinePick || "random"; go(() => screenOnline(pick)); }
-    else startLocal(G.level);
+    if (!G.myCard) { needCard(); return; }
+    if (G.playMode === "online") {
+      const pick = G.onlinePick || "random";
+      go(() => (pick === "code" ? screenOnline(pick) : screenRandom()));
+    } else startLocal(G.level);
+  }
+  /* مفيش كارت مختار = مفيش بداية، واللعبة مش بتختار عنه */
+  function needCard() {
+    toast("اختار كارتك الأول قبل ما تبدأ");
+    const wrap = document.querySelector(".ggq-pickwrap");
+    if (wrap) {
+      wrap.classList.add("ggq-need");
+      setTimeout(() => wrap.classList.remove("ggq-need"), 1800);
+      try { wrap.scrollIntoView({ block: "center" }); } catch (e) { }
+    }
+    const inp = $("ggq-pick-in");
+    if (inp) { try { inp.focus(); } catch (e) { } }
   }
   function bindModeCard() {
     const card = document.querySelector(".ggq-modecard");
@@ -392,6 +416,8 @@ body.ggq-modal-open{overflow:hidden}
     const inp = $("ggq-pick-in"), clr = $("ggq-pick-clear");
     if (inp) inp.value = "";
     if (clr) clr.hidden = false;
+    const startBtn = $("ggq-start");
+    if (startBtn) startBtn.classList.remove("ggq-off");
     closePick();
   }
   function clearPick() {
@@ -401,6 +427,8 @@ body.ggq-modal-open{overflow:hidden}
     const inp = $("ggq-pick-in"), clr = $("ggq-pick-clear");
     if (inp) inp.value = "";
     if (clr) clr.hidden = true;
+    const startBtn = $("ggq-start");
+    if (startBtn) startBtn.classList.add("ggq-off");
     closePick();
   }
   function bindPick() {
@@ -465,7 +493,7 @@ body.ggq-modal-open{overflow:hidden}
       <div class="ggq-setrow"><span class="ggq-setlab">عدد الجولات</span><span class="ggq-sizes">${ROUNDS.map(v => `<span class="ggq-size${(G.rounds === v) ? " on" : ""}" data-rounds="${v}">${v}</span>`).join("")}</span></div>
       <div class="ggq-setrow"><span class="ggq-setlab">تايمر الدور</span><span class="ggq-sizes">${TIMERS.map(v => `<span class="ggq-size${(G.turnSecs === v) ? " on" : ""}" data-timer="${v}">${v ? v + " ث" : "من غير تايمر"}</span>`).join("")}</span></div>
     </div>
-    <div class="ggq-cta"><button class="btn" type="button" id="ggq-start">ابدأ اللعب</button><button class="btn g ggq-help" type="button" id="ggq-how" aria-label="طريقة اللعب" title="طريقة اللعب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.4c-.8.35-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/></svg></button></div>
+    <div class="ggq-cta"><button class="btn${G.myCard ? "" : " ggq-off"}" type="button" id="ggq-start">ابدأ اللعب</button><button class="btn g ggq-help" type="button" id="ggq-how" aria-label="طريقة اللعب" title="طريقة اللعب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.4c-.8.35-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/></svg></button></div>
   </main>`;
     $("ggq-bk").onclick = () => go(screenInfo);
     bindModeCard();
@@ -535,7 +563,8 @@ body.ggq-modal-open{overflow:hidden}
     const r = E().makeRound(G.poolSize, null, myTarget || G.myCard || null);
     G.pool = r.pool;
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-    G.myTarget = myTarget || r.target || pick(G.pool);
+    /* كارته هو أو مفيش بداية — ممنوع نختار عنه */
+    G.myTarget = myTarget || G.myCard || r.target || null;
     let other = oppTarget;
     if (!other) {
       other = pick(G.pool);
@@ -997,6 +1026,18 @@ body.ggq-modal-open{overflow:hidden}
     return pool;
   }
 
+  /* بول بحجم معيّن بيشيل كل الكروت المطلوبة (كارتك وكارت الضيف) */
+  function poolWith(size, must) {
+    const need = (must || []).filter(Boolean).filter((n, i, a) => a.indexOf(n) === i);
+    const all = E().players().map(p => p.n);
+    const want = Number(size) > 0 ? Math.min(Number(size), all.length) : all.length;
+    if (want >= all.length) return all.slice();
+    if (need.length >= want) return need.slice(0, want);
+    const rest = all.filter(n => need.indexOf(n) < 0);
+    for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
+    return rest.slice(0, want - need.length).concat(need);
+  }
+
   function send(msg) {
     try { if (G.net && G.net.conn && G.net.conn.open) G.net.conn.send(msg); } catch (e) { }
   }
@@ -1018,6 +1059,127 @@ body.ggq-modal-open{overflow:hidden}
     $("ggq-bk").onclick = () => { closeNet(); go(screenHome); };
     $("ggq-join").onclick = () => screenJoin();
     hostRoom(String(code).toLowerCase());
+  }
+
+  /* ===== أونلاين عشوائي: شظايا لوبي بمعرّفات ثابتة =====
+     نفس طريقة الأحداث ووضع المدرب: أول واحد بيلقط المعرّف بيستضيف،
+     وأي حد تاني بياخد unavailable-id بيدخل عليه كضيف. مفيش سيرفر. */
+  const LOBBY_SHARDS = 8;
+  const LOBBY_PREFIX = "ggq-lobby-";
+  const LOBBY_WAIT_MS = 30000;
+  let lobbyTimer = null;
+
+  function screenRandom() {
+    stopTimer();
+    G.mode = "online"; G.host = false; G.code = null; G.guestCard = null; G.hostDealt = false;
+    app.innerHTML = `
+  <main class="ggq">
+    <div class="ggq-head"><h1>أونلاين</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
+    <div class="ggq-wait"><div class="spin"></div><b id="ggq-lob">بندور على لاعب…</b><small id="ggq-lob-sub">هنتوصل بأول لاعب متاح</small></div>
+    <div class="ggq-spacer"></div>
+    <div class="ggq-actions"><button class="btn g w" type="button" id="ggq-cancel">إلغاء</button></div>
+  </main>`;
+    $("ggq-bk").onclick = cancelLobby;
+    $("ggq-cancel").onclick = cancelLobby;
+    lobbyTry(0);
+  }
+  function lobbyStatus(main, sub) {
+    const a = $("ggq-lob"), b = $("ggq-lob-sub");
+    if (a && main) a.textContent = main;
+    if (b && sub) b.textContent = sub;
+  }
+  function cancelLobby() {
+    if (lobbyTimer) { clearTimeout(lobbyTimer); lobbyTimer = null; }
+    closeNet();
+    go(screenHome);
+  }
+  function lobbyTry(i) {
+    if (i >= LOBBY_SHARDS) return lobbyFail("كل اللاعبين مشغولين دلوقتي", "جرّب تاني بعد شوية، أو العب بكود مع صاحبك.");
+    if (!peerSetup()) return lobbyFail("مكتبة الاتصال لسه بتحمّل", "جرّب تاني بعد لحظة.");
+    const id = LOBBY_PREFIX + i;
+    closeNet();
+    const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
+    Promise.resolve(opts).then(config => {
+      let peer;
+      try { peer = new Peer(id, config || {}); } catch (e) { return lobbyTry(i + 1); }
+      G.net = { peer, conn: null };
+      let settled = false;
+      peer.on("open", () => {
+        if (settled) return;
+        settled = true;
+        G.host = true; G.code = id;
+        lobbyStatus("بندور على لاعب…", "هنتوصل بأول لاعب متاح");
+        lobbyTimer = setTimeout(() => {
+          if (G.net && G.net.conn) return;
+          lobbyFail("مفيش لاعب جاهز دلوقتي", "مقدرناش نلاقي حد في الوقت ده. جرّب تاني، أو العب بكود مع صاحبك.");
+        }, LOBBY_WAIT_MS);
+        peer.on("connection", c => {
+          if (lobbyTimer) { clearTimeout(lobbyTimer); lobbyTimer = null; }
+          G.net.conn = c; G.guestCard = null; G.hostDealt = false;
+          c.on("open", () => { lobbyStatus("اتوصلنا", "بنبدأ الماتش…"); setTimeout(hostDeal, 2500); });
+          c.on("data", d => onNet(d));
+          c.on("close", () => { if (!G.over) toast("الخصم خرج"); });
+        });
+      });
+      peer.on("error", e => {
+        if (settled) return;
+        settled = true;
+        try { peer.destroy(); } catch (err) { }
+        if (e && e.type === "unavailable-id") { lobbyJoin(i); return; }
+        lobbyTry(i + 1);
+      });
+    }).catch(() => lobbyTry(i + 1));
+  }
+  /* الشظية فيها حد مستني: بنحاول ندخل عليه كضيف، ولو مقدرناش نكمل للشظية اللي بعدها */
+  function lobbyJoin(i) {
+    const id = LOBBY_PREFIX + i;
+    closeNet();
+    const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
+    Promise.resolve(opts).then(config => {
+      let peer;
+      try { peer = new Peer(undefined, config || {}); } catch (e) { return lobbyTry(i + 1); }
+      G.net = { peer, conn: null };
+      G.host = false; G.code = id;
+      lobbyStatus("بنوصل بلاعب…", "لحظة واحدة");
+      let opened = false;
+      peer.on("open", () => {
+        let c;
+        try { c = peer.connect(id, { reliable: true }); } catch (e) { return lobbyTry(i + 1); }
+        G.net.conn = c;
+        try {
+          c.on("open", () => {
+            opened = true;
+            try { c.send({ t: "g-card", card: G.myCard }) } catch (e) { }
+          });
+        } catch (e) { }
+        c.on("data", d => onNet(d));
+        c.on("close", () => { if (!opened && !G.over) lobbyTry(i + 1); });
+        setTimeout(() => {
+          if (opened) return;
+          try { peer.destroy(); } catch (e) { }
+          lobbyTry(i + 1);
+        }, 4000);
+      });
+      peer.on("error", () => {
+        try { peer.destroy(); } catch (e) { }
+        if (!opened) lobbyTry(i + 1);
+      });
+    }).catch(() => lobbyTry(i + 1));
+  }
+  function lobbyFail(main, sub) {
+    if (lobbyTimer) { clearTimeout(lobbyTimer); lobbyTimer = null; }
+    closeNet();
+    if (!document.querySelector("main.ggq")) return;
+    app.innerHTML = `
+  <main class="ggq">
+    <div class="ggq-head"><h1>أونلاين</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
+    <div class="ggq-wait"><div style="font-size:32px;line-height:1">⚠️</div><b>${esc(main)}</b><small>${esc(sub)}</small></div>
+    <div class="ggq-spacer"></div>
+    <div class="ggq-actions"><button class="btn w" type="button" id="ggq-again">جرّب تاني</button><button class="btn g w" type="button" id="ggq-code">افتح غرفة بكود</button></div>
+  </main>`;
+    $("ggq-bk").onclick = () => { closeNet(); go(screenHome); };
+    $("ggq-again").onclick = () => go(screenRandom);
+    $("ggq-code").onclick = () => { closeNet(); go(() => screenOnline("code")); };
   }
 
   function screenJoin() {
@@ -1042,6 +1204,25 @@ body.ggq-modal-open{overflow:hidden}
     if (typeof Peer === "undefined") { toast("مكتبة الاتصال لسه بتحمّل، جرّب تاني"); return null; }
     return true;
   }
+  /* المضيف بيوزع الجولة: البول بيشيل كارته وكارت الضيف، ومحدش بيستبدل كارته */
+  function hostDeal() {
+    if (G.hostDealt) return;
+    if (!G.net || !G.net.conn) return;
+    G.hostDealt = true;
+    const guest = G.guestCard && G.guestCard !== G.myCard ? G.guestCard : null;
+    const size = G.poolSize || 0;
+    if (guest && size > 0 && Number(size) < 2) {
+      send({ t: "g-fail", why: "pool" });
+      toast("مش قادرين نبدأ — زوّد عدد اللاعبين");
+      return;
+    }
+    const r = E().makeRound(size, null, G.myCard || null);
+    G.pool = (guest && r.pool.indexOf(guest) < 0) ? poolWith(size, [G.myCard, guest]) : r.pool;
+    G.myTarget = G.myCard || r.target || null;
+    send({ t: "g-hello", size: size || G.pool.length, target: G.myTarget, rounds: G.rounds, turnSecs: G.turnSecs });
+    const st = $("ggq-state");
+    if (st) st.textContent = "اتوصلنا";
+  }
   function hostRoom(code, onReady) {
     if (!peerSetup()) return;
     const opts = typeof peerOptions === "function" ? peerOptions() : Promise.resolve({});
@@ -1054,14 +1235,12 @@ body.ggq-modal-open{overflow:hidden}
         if (typeof onReady === "function") { try { onReady() } catch (e) { } }
       });
       peer.on("connection", c => {
-        G.net.conn = c;
+        G.net.conn = c; G.guestCard = null; G.hostDealt = false;
         c.on("open", () => {
-          const r = E().makeRound(G.poolSize, null, G.myCard || null);
-          G.pool = r.pool;
-          G.myTarget = r.target || G.pool[Math.floor(Math.random() * G.pool.length)];
-          send({ t: "g-hello", size: G.poolSize || G.pool.length, target: G.myTarget, rounds: G.rounds, turnSecs: G.turnSecs });
           const st = $("ggq-state");
           if (st) st.textContent = "اتوصلنا";
+          /* بنستنى كارت الضيف شوية عشان البول يشيل الكارتين */
+          setTimeout(hostDeal, 2500);
         });
         c.on("data", d => onNet(d));
         c.on("close", () => toast("الخصم خرج"));
@@ -1082,7 +1261,10 @@ body.ggq-modal-open{overflow:hidden}
       peer.on("open", () => {
         const c = peer.connect("ggq-" + code, { reliable: true });
         G.net.conn = c;
-        c.on("open", () => { const st = $("ggq-state"); if (st) st.textContent = "اتوصلنا"; });
+        c.on("open", () => {
+          const st = $("ggq-state"); if (st) st.textContent = "اتوصلنا";
+          try { c.send({ t: "g-card", card: G.myCard }) } catch (e) { }
+        });
         c.on("data", d => onNet(d));
         c.on("close", () => toast("الخصم خرج"));
       });
@@ -1130,6 +1312,18 @@ body.ggq-modal-open{overflow:hidden}
 
   function onNet(d) {
     if (!d || typeof d !== "object" || !d.t) return;
+    if (d.t === "g-card") {
+      if (typeof d.card !== "string" || !d.card) return;
+      G.guestCard = d.card;
+      if (G.host) hostDeal();
+      return;
+    }
+    if (d.t === "g-fail") {
+      toast("مش قادرين نبدأ — زوّد عدد اللاعبين وجرّب تاني");
+      closeNet();
+      go(screenHome);
+      return;
+    }
     if (d.t === "g-hello") {
       /* الضيف: بياخد نفس البول ويختار كارته ويرد */
       G.oppTarget = typeof d.target === "string" ? d.target : null;
@@ -1137,10 +1331,18 @@ body.ggq-modal-open{overflow:hidden}
       G.poolSize = Number(d.size) || 0;
       if (d.rounds) G.rounds = Number(d.rounds) || 3;
       if (typeof d.turnSecs === "number") G.turnSecs = d.turnSecs;
-      G.pool = poolOfSize(G.poolSize, G.oppTarget);
+      /* البول بيشيل كارته وكارت الضيف، ومفيش استبدال */
+      G.pool = poolWith(G.poolSize, [G.oppTarget, G.myCard]);
       E().setQuestions(E().buildQuestions(G.pool, G.poolSize));
       if (!G.pool.length) return;
-      G.myTarget = (G.myCard && G.pool.indexOf(G.myCard) >= 0) ? G.myCard : G.pool[Math.floor(Math.random() * G.pool.length)];
+      if (!G.myCard || G.pool.indexOf(G.myCard) < 0) {
+        send({ t: "g-fail", why: "card" });
+        toast("مش قادرين نبدأ بكارتك — جرّب عدد لاعبين أكبر");
+        closeNet();
+        go(screenHome);
+        return;
+      }
+      G.myTarget = G.myCard;
       G.myAnswers = []; G.myAsked = []; G.oppAnswers = []; G.myQ = E().questionsFor(G.poolSize); G.oppQ = G.myQ; G.myG = 3; G.oppG = 3;
       G.myQTotal = G.myQ;
       G.scoreMe = 0; G.scoreOpp = 0; G.round = 1; G.over = false;
