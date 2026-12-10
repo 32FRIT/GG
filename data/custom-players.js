@@ -23333,5 +23333,359 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Napoli",
     "league": "Serie A"
+  },
+  {
+    "n": "Donyell Malen",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Holland",
+    "era": "C",
+    "r": 83,
+    "price": 700,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 85,
+      "mid": 74,
+      "def": 38,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-donyell-malen-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Bryan Cristante",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CDM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 82,
+      "def": 59,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-bryan-cristante-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Mario Hermoso",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Spain",
+    "era": "C",
+    "r": 81,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 43,
+      "mid": 60,
+      "def": 81,
+      "gk": 6
+    },
+    "art": "./assets/custom-cards/custom-mario-hermoso-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Matías Soulé",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 80,
+    "price": 675,
+    "suggestedPrice": null,
+    "rarity": "gold",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 81,
+      "def": 58,
+      "gk": 5
+    },
+    "art": "./assets/custom-cards/custom-matias-soule-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Lorenzo Pellegrini",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 78,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 79,
+      "def": 56,
+      "gk": 3
+    },
+    "art": "./assets/custom-cards/custom-lorenzo-pellegrini-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Nahuel Molina",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM"
+    ],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-nahuel-molina-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Santiago Castro",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Argentina",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 79,
+      "mid": 68,
+      "def": 32,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-santiago-castro-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Rodrigo Mora",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "CM",
+      "LW",
+      "ST"
+    ],
+    "nat": "Portugal",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 70,
+      "mid": 78,
+      "def": 55,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-rodrigo-mora-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Konstantinos Koulierakis",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Greece",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-konstantinos-koulierakis-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Devyne Rensch",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "LM",
+      "CB",
+      "RB"
+    ],
+    "nat": "Holland",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-devyne-rensch-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Niccolò Pisilli",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 67,
+      "mid": 75,
+      "def": 52,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-niccolo-pisilli-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Pierluigi Gollini",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 24,
+      "def": 40,
+      "gk": 74
+    },
+    "art": "./assets/custom-cards/custom-pierluigi-gollini-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Daniele Ghilardi",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-daniele-ghilardi-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
+  },
+  {
+    "n": "Antonio Arena",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Italy",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 65,
+      "mid": 54,
+      "def": 18,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-antonio-arena-rom.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Roma",
+    "league": "Serie A"
   }
 ];
