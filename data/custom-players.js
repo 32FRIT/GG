@@ -41492,5 +41492,166 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "AS Roma",
     "league": "Serie A"
+  },
+  {
+    "n": "Djibril Sidibé",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "RM",
+      "CB"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-djibril-sidibe-lma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Mans",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Billal Brahimi",
+    "p": "F",
+    "role": "RW",
+    "alt": [
+      "ST",
+      "LM",
+      "RM"
+    ],
+    "nat": "Algeria",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 74,
+      "mid": 63,
+      "def": 27,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-billal-brahimi-lma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Mans",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Louis Mafouta",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Central African Republic",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 73,
+      "mid": 62,
+      "def": 26,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-louis-mafouta-lma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Mans",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Adil Bourabaa",
+    "p": "M",
+    "role": "RM",
+    "alt": [
+      "CM",
+      "RB",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 66,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 59,
+      "mid": 67,
+      "def": 44,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-adil-bourabaa-lma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Mans",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Jean Vercruysse",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 63,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 56,
+      "mid": 64,
+      "def": 41,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jean-vercruysse-lma.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Le Mans",
+    "league": "Ligue 1"
+  },
+  {
+    "n": "Renaud Ripart",
+    "p": "F",
+    "role": "ST",
+    "alt": [
+      "RM",
+      "CAM",
+      "RW"
+    ],
+    "nat": "France",
+    "era": "C",
+    "r": 69,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 71,
+      "mid": 60,
+      "def": 24,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-renaud-ripart-tro.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Troyes",
+    "league": "Ligue 1"
   }
 ];
