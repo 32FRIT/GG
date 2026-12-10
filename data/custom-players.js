@@ -34404,5 +34404,264 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "club": "Werder Bremen",
     "league": "Bundesliga"
+  },
+  {
+    "n": "Finn Dahmen",
+    "p": "G",
+    "role": "GK",
+    "alt": [],
+    "nat": "Germany",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 1,
+      "mid": 26,
+      "def": 42,
+      "gk": 76
+    },
+    "art": "./assets/custom-cards/custom-finn-dahmen-fca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Augsburg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Michael Gregoritsch",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Austria",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 78,
+      "mid": 67,
+      "def": 31,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-michael-gregoritsch-fca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Augsburg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Hennes Behrens",
+    "p": "D",
+    "role": "LB",
+    "alt": [
+      "LM",
+      "CM"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 73,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 35,
+      "mid": 52,
+      "def": 73,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-hennes-behrens-fca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Augsburg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Noahkai Banks",
+    "p": "D",
+    "role": "CB",
+    "alt": [],
+    "nat": "United States",
+    "era": "C",
+    "r": 72,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 34,
+      "mid": 51,
+      "def": 72,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-noahkai-banks-fca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Augsburg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Steve Mounié",
+    "p": "F",
+    "role": "ST",
+    "alt": [],
+    "nat": "Benin",
+    "era": "C",
+    "r": 70,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 72,
+      "mid": 61,
+      "def": 25,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-steve-mounie-fca.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "FC Augsburg",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Kevin Diks",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "LB",
+      "RB",
+      "CM"
+    ],
+    "nat": "Indonesia",
+    "era": "C",
+    "r": 77,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 39,
+      "mid": 56,
+      "def": 77,
+      "gk": 2
+    },
+    "art": "./assets/custom-cards/custom-kevin-diks-bmg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Monchengladbach",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Ko Itakura",
+    "p": "D",
+    "role": "CB",
+    "alt": [
+      "CDM",
+      "CM"
+    ],
+    "nat": "Japan",
+    "era": "C",
+    "r": 76,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 38,
+      "mid": 55,
+      "def": 76,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-ko-itakura-bmg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Monchengladbach",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Jens Castrop",
+    "p": "M",
+    "role": "LM",
+    "alt": [
+      "RB",
+      "CM",
+      "LB"
+    ],
+    "nat": "Korea Republic",
+    "era": "C",
+    "r": 75,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 68,
+      "mid": 76,
+      "def": 53,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-jens-castrop-bmg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Monchengladbach",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Joe Scally",
+    "p": "D",
+    "role": "RB",
+    "alt": [
+      "CB",
+      "RM"
+    ],
+    "nat": "United States",
+    "era": "C",
+    "r": 74,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 36,
+      "mid": 53,
+      "def": 74,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-joe-scally-bmg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Monchengladbach",
+    "league": "Bundesliga"
+  },
+  {
+    "n": "Wael Mohya",
+    "p": "M",
+    "role": "CAM",
+    "alt": [
+      "ST"
+    ],
+    "nat": "Germany",
+    "era": "C",
+    "r": 71,
+    "price": 650,
+    "suggestedPrice": null,
+    "rarity": "silver",
+    "isIcon": false,
+    "stats": {
+      "atk": 64,
+      "mid": 72,
+      "def": 49,
+      "gk": 1
+    },
+    "art": "./assets/custom-cards/custom-wael-mohya-bmg.webp",
+    "noTop": true,
+    "isCustom": true,
+    "club": "Borussia Monchengladbach",
+    "league": "Bundesliga"
   }
 ];
