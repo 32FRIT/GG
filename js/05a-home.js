@@ -302,6 +302,17 @@
           <button type="button" id="hp-aa-how"><span class="hp-aa-ic">${HP_ICONS.how}</span>طريقة اللعب</button>
           <button type="button" id="hp-aa-reset"><span class="hp-aa-ic">${HP_ICONS.trash}</span>مسح البيانات</button>`;
         host.appendChild(box);
+        /* آخر حاجة في الشاشة: لينك التواصل، صغير على الشمال، شكل لينك مش عنوان */
+        if (!host.querySelector(".ggc-contact-link")) {
+          const link = document.createElement("button");
+          link.type = "button";
+          link.className = "ggc-contact-link";
+          link.id = "ggc-contact";
+          link.dir = "ltr";
+          link.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7.5 12 13l8.5-5.5"></path></svg><span>تواصل معنا</span>';
+          link.onclick = () => { if (window.ggCloud && typeof window.ggCloud.contact === "function") window.ggCloud.contact(); };
+          host.appendChild(link);
+        }
         box.querySelector("#hp-aa-record").onclick = screenRecord;
         box.querySelector("#hp-aa-how").onclick = screenHow;
         box.querySelector("#hp-aa-reset").onclick = resetGameData;

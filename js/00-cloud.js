@@ -646,12 +646,19 @@
       ".ggc-idrow .n{font-size:12px;font-weight:800;color:var(--mu);min-width:44px}",
       ".ggc-idrow .v{flex:1;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".ggc-mini{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--mu);border-radius:10px;padding:6px 10px;font:800 11.5px Cairo,sans-serif;cursor:pointer}",
-      ".ggc-acc-user{display:flex;align-items:center;gap:10px;flex:1;min-width:0}",
+      ".ggc-idrow+.ggc-idrow{margin-top:9px;padding-top:10px;border-top:1px solid rgba(255,255,255,.05)}",
+      ".ggc-contact-link{display:block;width:100%;margin:11px 0 6px;padding:4px;border:0;background:none;color:#9fb8ab;font:900 12px Cairo,sans-serif;text-align:left;cursor:pointer}",
+      ".ggc-contact-link:active{opacity:.7}",
+      ".ggc-contact-link svg{width:13px;height:13px;vertical-align:-2px;margin-inline-end:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}",
+      ".ggc-contact-link span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(159,184,171,.55)}",
+      ".ggc-msg{min-height:84px;resize:none;line-height:1.75;text-align:right;font-weight:600;direction:rtl}",
+      ".ggc-acc-user{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}",
       ".ggc-acc-user>div:last-child{min-width:0}",
+      ".ggc-acc-logo{display:block;width:46px;height:46px;object-fit:contain;border-radius:14px}",
       ".ggc-avatar{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,#123a26,#0d2418);border:1px solid rgba(46,224,138,.35);font-size:19px;font-weight:900;color:var(--ac)}",
-      ".ggc-acc-name{font-size:16px;font-weight:900;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ggc-acc-name{font-size:16px;font-weight:900;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}",
       ".ggc-acc-sub{color:var(--mu);font-size:11.5px;font-weight:700;margin-top:2px}",
-      ".ggc-acc-id{display:flex;align-items:center;gap:5px;flex:0 1 54%;min-width:0;max-width:54%;padding:4px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);direction:ltr}",
+      ".ggc-acc-id{display:flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;max-width:54%;padding:4px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);direction:ltr}",
       ".ggc-acc-id-label{flex:0 0 auto;color:var(--mu);font-size:10px;font-weight:900}",
       ".ggc-acc-id-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.2px}",
       ".ggc-icon-btn{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:1px solid rgba(46,224,138,.55);border-radius:9px;background:rgba(46,224,138,.1);color:var(--ac);cursor:pointer}",
@@ -907,14 +914,15 @@
       '<div class="hdr"><div class="l"><span class="pos">الحساب</span></div>' + back + "</div>" +
       '<section class="ggc-account-card">' +
       '<div class="ggc-acc-head">' +
-      '<div class="ggc-acc-user"><div class="ggc-avatar">' + esc(String(session.username || "?").charAt(0).toUpperCase()) + '</div>' +
-      '<div><div class="ggc-acc-name">@' + esc(session.username || "—") + "</div>" +
-      '<div class="ggc-acc-sub">تقدمك محفوظ على السحابة</div></div></div>' +
+      '<div class="ggc-acc-user"><img class="ggc-acc-logo" src="./assets/icon-512.png" alt="GG" width="46" height="46"></div>' +
       '<div class="ggc-acc-id" dir="ltr"><span class="ggc-acc-id-label">ID</span>' +
       '<b class="ggc-acc-id-value" id="ggc-pid" dir="ltr" title="' + esc(acc.player_id || "…") + '">' + esc(acc.player_id || "…") + "</b>" +
       '<button class="ggc-icon-btn" id="ggc-copy" type="button" aria-label="نسخ ID الحساب" title="نسخ ID الحساب"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div>' +
       "</div>" +
       '<div class="ggc-idcard" id="ggc-idcard">' +
+      '<div class="ggc-idrow"><span class="n">الاسم</span>' +
+      '<b class="v" dir="ltr">@' + esc(session.username || "—") + "</b>" +
+      '<button class="ggc-mini" id="ggc-editname" type="button">تغيير</button></div>' +
       '<div class="ggc-idrow"><span class="n">الإيميل</span>' +
       '<b class="v" dir="ltr">' + esc(acc.email || "—") + "</b>" +
       '<button class="ggc-mini" id="ggc-editmail" type="button">' + (acc.email ? "تغيير" : "إضافة") + "</button></div>" +
@@ -1158,6 +1166,139 @@
         loadAccount().then(function () { ggAccountScreen(); }, function () { ggAccountScreen(); });
       }, function (e2) { err.hidden = false; err.textContent = authErrorText(e2); });
     };
+  }
+
+  /* تغيير الاسم اللي بيظهر للاعبين. مش إيميل الدخول ومش باسورد.
+     بيتحفظ على صف الحساب بنفس دالة gg_claim_account اللي بيتحفظ بيها الإيميل،
+     وبعدها بنحدّث نسخة الاسم في gg_public عشان البحث والأصدقاء يشوفوا الاسم الجديد. */
+  function usernameDialog() {
+    if (document.querySelector("[data-ggc-name]")) return;
+    closeDialog();
+    var current = (state.account && state.account.username) || (state.session && state.session.username) || "";
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-name", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      "<h2>اسم المستخدم</h2>" +
+      "<p>ده الاسم اللي بيظهر للاعبين التانيين. تقدر تغيّره وقت ما تحب، والإيميل والباسورد زي ما هما.</p>" +
+      '<div class="ggc-field"><label for="ggc-nm">الاسم</label>' +
+      '<input class="ggc-input" id="ggc-nm" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="tarik10" value="' + esc(current) + '"></div>' +
+      '<div class="ggc-err" id="ggc-nm-err" hidden></div>' +
+      '<div class="pick-actions"><button type="button" class="btn w" id="ggc-nm-save">حفظ</button>' +
+      '<button type="button" class="btn g" id="ggc-nm-cancel">إلغاء</button></div>' +
+      '<div class="ggc-note">من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _</div></div>';
+    document.body.appendChild(overlay);
+    var err = overlay.querySelector("#ggc-nm-err");
+    var field = overlay.querySelector("#ggc-nm");
+    var saveBtn = overlay.querySelector("#ggc-nm-save");
+    overlay.querySelector("#ggc-nm-cancel").onclick = function () { overlay.remove(); };
+    overlay.querySelector("#ggc-nm-save").onclick = function () {
+      var v = String(field.value || "").trim();
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(v)) {
+        err.hidden = false; err.textContent = "الاسم من 3 لـ 20 حرف: حروف إنجليزي أو أرقام أو _"; return;
+      }
+      if (v.toLowerCase() === String(current || "").toLowerCase()) { overlay.remove(); return; }
+      err.hidden = true;
+      saveBtn.disabled = true; saveBtn.textContent = "لحظة...";
+      api("/rest/v1/rpc/gg_username_available", { method: "POST", body: { p_username: v } })
+        .then(function (free) {
+          if (free === false) { var e = new Error("username_taken"); e.code = "username_taken"; throw e; }
+          return ensureToken().then(function (s) { return claimAccount(s, v, null); });
+        })
+        .then(function () {
+          var s = state.session;
+          if (s) { s.username = v; saveSession(s); }
+          if (state.account) state.account.username = v;
+          else state.account = { username: v, player_id: "", email: "" };
+          /* نسخة الاسم في gg_public (البحث والأصدقاء). لو فشلت، النبضة اللي بعدها بتحدّثها. */
+          try {
+            api("/rest/v1/gg_public?user_id=eq." + encodeURIComponent(s.user_id), {
+              method: "PATCH",
+              token: s.access_token,
+              headers: { "Prefer": "return=minimal" },
+              body: { username: v }
+            }).catch(function () { });
+          } catch (e2) { }
+          overlay.remove();
+          safeToast("الاسم اتغير");
+          ggAccountScreen();
+        }, function (e3) {
+          saveBtn.disabled = false; saveBtn.textContent = "حفظ";
+          err.hidden = false;
+          err.textContent = /taken|duplicate|23505/i.test(String((e3 && e3.code) || "") + " " + String((e3 && e3.message) || ""))
+            ? "الاسم ده محجوز، جرّب اسم تاني."
+            : authErrorText(e3);
+        });
+    };
+    if (field) {
+      field.focus();
+      try { field.setSelectionRange(field.value.length, field.value.length); } catch (e) { }
+    }
+  }
+
+  /* ---------- تواصل معنا ---------- */
+  /* الرسالة بتتسجل على السيرفر في صندوق الشكاوى والاقتراحات (gg_feedback_add).
+     اللعبة بتضيف بس ومش بتقرا حاجة، والقراءة لصاحب اللعبة من لوحة التحكم. */
+  function contactPlatform() {
+    var ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "iPhone";
+    return "Web";
+  }
+
+  function contactDialog() {
+    if (document.querySelector("[data-ggc-contact]")) return;
+    closeDialog();
+    var overlay = document.createElement("div");
+    overlay.className = "pick-overlay";
+    overlay.setAttribute("data-ggc-contact", "");
+    overlay.innerHTML = '<div class="pick-dialog ggc-dialog" role="dialog" aria-modal="true">' +
+      "<h2>تواصل معنا</h2>" +
+      "<p>اكتب المشكلة أو الاقتراح، والرسالة بتوصل لصاحب اللعبة.</p>" +
+      '<div class="ggc-field"><label for="ggc-msg">رسالتك</label>' +
+      '<textarea class="ggc-input ggc-msg" id="ggc-msg" maxlength="1200" placeholder="اكتب هنا..."></textarea></div>' +
+      '<div class="ggc-err" id="ggc-msg-err" hidden></div>' +
+      '<div class="pick-actions">' +
+      '<button type="button" class="btn w" id="ggc-msg-send">ابعت</button>' +
+      '<button type="button" class="btn g" id="ggc-msg-cancel">إلغاء</button></div></div>';
+    document.body.appendChild(overlay);
+    var err = overlay.querySelector("#ggc-msg-err");
+    var box = overlay.querySelector("#ggc-msg");
+    var sendBtn = overlay.querySelector("#ggc-msg-send");
+    overlay.querySelector("#ggc-msg-cancel").onclick = function () { overlay.remove(); };
+    overlay.querySelector("#ggc-msg-send").onclick = function () {
+      var text = String(box.value || "").trim();
+      if (text.length < 3) { err.hidden = false; err.textContent = "اكتب رسالتك الأول."; box.focus(); return; }
+      if (!state.session || !state.session.access_token) {
+        err.hidden = false; err.textContent = "سجّل دخول الأول، وبعدها ابعتلنا من حسابك.";
+        return;
+      }
+      err.hidden = true;
+      sendBtn.disabled = true; sendBtn.textContent = "بيبعت...";
+      ensureToken().then(function (s) {
+        return api("/rest/v1/rpc/gg_feedback_add", {
+          method: "POST",
+          token: s.access_token,
+          body: { p_message: text, p_platform: contactPlatform() }
+        });
+      }).then(function (res) {
+        var ok = res === true || !!(res && (res.ok === true || (Array.isArray(res) && res[0] && res[0].ok === true)));
+        if (!ok) {
+          var why = (res && (res.error || (Array.isArray(res) && res[0] && res[0].error))) || "";
+          throw Object.assign(new Error(why || "send_failed"), { code: why });
+        }
+        overlay.remove();
+        safeToast("وصلتنا رسالتك، شكرًا");
+      }).catch(function (e) {
+        sendBtn.disabled = false; sendBtn.textContent = "ابعت";
+        err.hidden = false;
+        var code = String((e && e.code) || "") + " " + String((e && e.message) || "");
+        if (/too_many/i.test(code)) err.textContent = "وصلتنا رسايل كتير من حسابك. جرّب تاني بعد شوية.";
+        else if (/not_signed_in|no_session|needs_relogin|permission|401|JWT/i.test(code)) err.textContent = "سجّل دخول الأول، وبعدها ابعتلنا من حسابك.";
+        else err.textContent = "مش قادر أبعت دلوقتي. جرّب تاني.";
+      });
+    };
+    if (box) box.focus();
   }
 
   /* ---------- نسيت الباسورد ---------- */
@@ -1418,6 +1559,8 @@
     };
     var mailBtn = document.getElementById("ggc-editmail");
     if (mailBtn) mailBtn.onclick = emailDialog;
+    var nameBtn = document.getElementById("ggc-editname");
+    if (nameBtn) nameBtn.onclick = usernameDialog;
 
     var reloginBtn = document.getElementById("ggc-relogin");
     if (reloginBtn) reloginBtn.onclick = reloginDialog;
@@ -1607,6 +1750,7 @@
 
   window.ggCloud = {
     open: openAccount,
+    contact: contactDialog,
     sync: function () { return syncFromCloud("manual"); },
     signOut: function () { clearSession(); paintBadge("guest"); },
     session: function () { return state.session; },
