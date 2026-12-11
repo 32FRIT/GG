@@ -557,7 +557,6 @@
      لو السيرفر مش متاح: رسالة واضحة والجولة ما بتتحسبش (مفيش مكافآت محلية). */
   function playSeasonMatch() {
     if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
-      toast("بنفتح الجولة من السيرفر…");
       window.ggSeasonServer.play().then(function (t) {
         window.__ggSeasonSeed = (t && t.seed ? t.seed : 0) >>> 0;
         startSeasonMatch();

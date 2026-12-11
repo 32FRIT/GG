@@ -499,7 +499,7 @@
       }
       toast(online
         ? `مكافأة المباراة: +${reward.toLocaleString("en-US")} 🪙`
-        : `مكافأة الأوفلاين: +${reward.toLocaleString("en-US")} 🪙`);
+        : `مكافأة AI عادي: +${reward.toLocaleString("en-US")} 🪙`);
     }
     /* ---- sound (only after a real user gesture) ---- */
     let AC = null, muted = true;

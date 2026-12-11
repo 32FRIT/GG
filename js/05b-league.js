@@ -293,6 +293,20 @@
 .lg-season{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6);padding:0 4px}
 .lg-season b{color:#fff;font-size:13px}
 .lg-opp-card{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;text-align:right}
+.dv-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px 14px;min-height:68vh}
+.dv-search{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.dv-spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#4df2a3;animation:dvspin .9s linear infinite}
+@keyframes dvspin{to{transform:rotate(360deg)}}
+.dv-search b{font-size:16px;font-weight:900;color:#eafff5}
+.dv-search small{font-size:12px;color:#8aa79a;font-weight:700}
+.dv-vs{display:flex;align-items:stretch;justify-content:center;gap:8px;width:100%;max-width:420px}
+.dv-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px}
+.dv-side b{font-size:13px;font-weight:900;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-side small{font-size:10px;color:#8aa79a;font-weight:800}
+.dv-side em{font-style:normal;font-size:20px;font-weight:900;color:#4df2a3;line-height:1}
+.dv-crest{width:62px;height:62px;display:flex;align-items:center;justify-content:center}
+.dv-mid{flex:0 0 32px;align-self:center;text-align:center;font-size:12px;font-weight:900;color:#8aa79a}
+@media (max-width:360px){.dv-wrap{padding:14px 8px}.dv-crest{width:54px;height:54px}.dv-side b{font-size:12px}.dv-mid{flex-basis:26px}}
 .lg-opp-card:active{transform:scale(.99);filter:brightness(1.06)}
 .lg-opp-logo{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto}
 .lg-opp-logo img{width:34px;height:34px;object-fit:contain}
@@ -363,7 +377,7 @@
   <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
     ${notes.length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
-    <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">أوفلاين</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
+    <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">AI عادي</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
     ${offlineBody(st, side, pi)}
   </div>`;
     document.getElementById("bk").onclick = screenHome;
@@ -378,7 +392,7 @@
     if (claim) claim.onclick = claimSeason;
   }
 
-  /* تاب الأوفلاين: الموسم، الديفيجن، الخصم الجاي، والترتيب */
+  /* تاب الأوفلاين: الموسم، الديفيجن، الترتيب، وزرار اللعب */
   function offlineBody(st, side, pi) {
     const se = EN ? EN.seasonInfo(st.season, Date.now()) : null;
     const over = !!(se && se.over && st.season && !st.season.claimed);
@@ -388,11 +402,6 @@
     const seasonLine = se ? `<div class="lg-season"><b>موسم ${se.index}</b><span>${se.over ? "خلص" : se.daysLeft === 1 ? "آخر يوم" : "باقي " + se.daysLeft + " يوم"}</span></div>` : "";
     const endCard = over ? seasonEndHTML(st, se) : "";
     const doneCard = EN && st.table && st.table.done ? `<div class="lg-note">خلصت مباريات الجدول${st.lastTable ? " · مركزك #" + st.lastTable.position + " من " + (EN.CFG.TEAMS) : ""}. الجدول الجاي بيبدأ لما تلعب.</div>` : "";
-    const oppCard = opp ? `<button class="lg-opp-card" id="lg-opp" type="button">
-      <span class="lg-opp-logo">${rivalCrest(opp, 34)}</span>
-      <span class="lg-opp-txt"><small>الخصم الجاي · ماتش ${played + 1} من 10</small><b>${esc2(opp.club)}</b></span>
-      <span class="lg-opp-rate"><small>ريتينج</small><b dir="ltr">${opp.rating}</b></span>
-    </button>` : "";
     const card = `<section class="lg-card">
     <div class="lg-div">ديفيجن ${side.division}</div>
     <div class="lg-rating"><small>ريتينج</small><b dir="ltr">${side.rating}</b></div>
@@ -405,7 +414,7 @@
     </div>
     ${side.form.length ? `<div class="lg-form">${side.form.map(r => `<i class="${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</i>`).join("")}</div>` : ""}
   </section>`;
-    return `${seasonLine}${endCard}${card}${doneCard}${oppCard}
+    return `${seasonLine}${endCard}${card}${doneCard}
   ${over ? "" : `<button class="btn w" id="lg-play" type="button">العب</button>`}
   ${EN ? `<button class="btn g" id="lg-table" type="button">الترتيب</button>` : ""}`;
   }
@@ -441,35 +450,47 @@
   }
 
   /* جدول الديفيجن: 11 فريق (أنت + 10)، الترتيب بالنقاط وفرق الأهداف */
+  /* ترتيب الديفيجن: لاعبيين حقيقيين بس من السيرفر. فرق الـAI مش بتظهر في أي جدول. */
   function screenTable() {
     injectStyle();
     if (typeof _origPush === "function") _origPush(screenTable);
     const st = sync().st;
     const se = EN ? EN.seasonInfo(st.season, Date.now()) : null;
-    const rows = EN && st.table ? EN.standings(st.table) : [];
     const mine = myIdentity();
-    const list = rows.map(row => {
-      const name = row.isMe ? (mine.name || "فريقي") : row.club;
-      const logo = row.isMe ? crestHTML(mine, 22) : rivalCrest({ club: row.club }, 22);
-      const cls = "lg-trow" + (row.isMe ? " me" : "") + (row.pos <= 3 ? " up" : row.pos >= rows.length - 2 ? " down" : "");
-      return `<div class="${cls}">
-        <span class="lg-tpos">${row.pos}</span>
+    const meId = (function () {
+      try { var s = JSON.parse(localStorage.getItem("ggcloud_session_v1") || "null"); return s && s.user_id ? s.user_id : null; } catch (e) { return null; }
+    })();
+    const paint = function (rows, note) {
+      const list = (rows || []).map(function (row, index) {
+        const isMe = meId && row.user_id === meId;
+        const name = isMe ? ((mine && mine.name) || "فريقي") : (row.team || row.username || ("لاعب " + String(row.user_id || "").slice(0, 4)));
+        const logo = isMe ? crestHTML(mine, 22) : rivalCrest({ club: name }, 22);
+        const cls = "lg-trow" + (isMe ? " me" : "");
+        return `<div class="${cls}">
+        <span class="lg-tpos">${index + 1}</span>
         <span class="lg-tteam">${logo}<b dir="auto">${esc2(name)}</b></span>
-        <span class="lg-tnum">${row.p}</span>
-        <span class="lg-tnum">${row.w}-${row.d}-${row.l}</span>
-        <span class="lg-tpts">${row.pts}</span>
+        <span class="lg-tnum">${row.played || 0}</span>
+        <span class="lg-tnum">${(row.w || 0)}-${(row.d || 0)}-${(row.l || 0)}</span>
+        <span class="lg-tpts">${row.pts || 0}</span>
       </div>`;
-    }).join("");
-    const reward = EN ? EN.rewardFor(st.season.bestDiv, tablePosition(st), seasonPlayed(st)) : 0;
-    app.innerHTML = `
+      }).join("");
+      app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">ترتيب الديفيجن</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
     <div class="lg-season"><b>موسم ${se ? se.index : 1} · ديفيجن ${st.off.division}</b><span>${se && !se.over ? "باقي " + se.daysLeft + " يوم" : "خلص"}</span></div>
-    <div class="lg-board">${list || `<div class="lg-row"><span class="nm">—</span></div>`}</div>
+    ${note ? `<div class="lg-note">${esc2(note)}</div>` : ""}
+    <div class="lg-board">${list || `<div class="lg-row"><span class="nm">لسه محدش تاني في ديفيجنك</span></div>`}</div>
     <div class="lg-legend">لعب · ف-ت-خ · نقاط</div>
-    <div class="lg-season"><b>مكافأة نهاية الموسم</b><span dir="ltr">${formatCoins(reward)} 🪙</span></div>
   </div>`;
-    document.getElementById("bk").onclick = () => screenLeague(null, "off");
+      const back = document.getElementById("bk");
+      if (back) back.onclick = () => screenLeague(null, "off");
+    };
+    if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
+      paint(null, "بنجيب ترتيب ديفيجنك…");
+      window.ggDivisionServer.boot().then(function (r) { paint(r && r.table, null); }, function () { paint(null, "السيرفر مش متاح دلوقتي"); });
+      return;
+    }
+    paint(null, "الترتيب بيظهر لما تكون داخل بحسابك");
   }
 
   /* مستوى الكمبيوتر بيتحط في ليستة مستويات المدرب نفسه، وبعدها بنادي ggCoach.start بنفس الـ id
@@ -482,22 +503,94 @@
     return lv;
   }
 
-  /* الديفيجن على السيرفر: البذرة والخصم من الدالة. لو السيرفر وقع بنكمل محليًا زي ما إحنا،
-     والنتيجة ساعتها بتتحسب على الجهاز بس (رسالة واضحة للاعب). */
+  /* الديفيجن: الخصم هو نفسه اللي الجدول بيديه للاعب، بس بيتعرض في شاشة «ضد» مش قبلها.
+     بحث قصير (٢.٢ ثانية) وبعده شاشة ضد، وفي نفس الوقت بنجيب البذرة من السيرفر لو متاح.
+     لو السيرفر وقع: نفس المسار بالظبط بس من غير بذرة، والنتيجة بتتحسب على الجهاز. */
+  const DIV_SEARCH_MS = 2200, DIV_VERSUS_MS = 1900;
+
   function playOffline() {
     if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
+    if (!window.ggCoach || typeof window.ggCoach.start !== "function") return toast("وضع المدرب مش جاهز");
+    const st = sync().st;
+    if (EN && st.season && EN.seasonInfo(st.season, Date.now()).over && !st.season.claimed) return toast("استلم مكافأة الموسم الأول");
+    if (EN && (!st.table || st.table.done)) { st.table = freshTable(st); save(st); }
+    const opp = EN && st.table ? EN.opponentOf(st.table) : null;
+    const t0 = Date.now();
+    let cancelled = false, ticket = null;
+    divisionSearchScreen(function () { cancelled = true; screenLeague(); });
+    const showVersus = function () {
+      if (cancelled) return;
+      const left = Math.max(0, DIV_SEARCH_MS - (Date.now() - t0));
+      setTimeout(function () {
+        if (cancelled) return;
+        divisionVersusScreen(opp, function () {
+          if (cancelled) return;
+          if (ticket && ticket.seed) { window.__ggSeasonSeed = (ticket.seed >>> 0); window.__ggDivisionMatch = true; }
+          playOfflineLocal();
+        });
+      }, left);
+    };
     if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
-      toast("بنفتح الجولة من السيرفر…");
-      window.ggDivisionServer.play().then(function (t) {
-        if (t && t.seed) { window.__ggSeasonSeed = (t.seed >>> 0); window.__ggDivisionMatch = true; }
-        playOfflineLocal();
-      }, function () {
-        toast("السيرفر مش متاح — الماتش هيتحسب على الجهاز بس");
-        playOfflineLocal();
-      });
-      return;
+      window.ggDivisionServer.play().then(function (t) { ticket = t; showVersus(); }, function () { showVersus(); });
+    } else {
+      showVersus();
     }
-    playOfflineLocal();
+  }
+
+  function divisionSearchScreen(onCancel) {
+    injectStyle();
+    app.innerHTML = `
+  <div class="dv-wrap">
+    <div class="dv-search">
+      <div class="dv-spin"></div>
+      <b>بندور على خصم في ديفيجنك…</b>
+      <small>ثانيتين</small>
+    </div>
+    <button class="btn g" id="dv-cancel" type="button">إلغاء</button>
+  </div>`;
+    const b = document.getElementById("dv-cancel");
+    if (b) b.onclick = onCancel;
+  }
+
+  /* قوة الفريق: متوسط تقييم التشكيلة الأساسية — نفس الرقم اللي اللاعب شايفه في فريقي */
+  function divisionPower() {
+    try {
+      const club = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club) || null;
+      const names = club && Array.isArray(club.starters) ? club.starters.slice(0, 11) : [];
+      const rs = names.map(function (n) { const p = typeof findPlayer === "function" ? findPlayer(n) : null; return p && p.r ? p.r : 0; }).filter(Boolean);
+      return rs.length ? Math.round(rs.reduce(function (a, b) { return a + b; }, 0) / rs.length) : null;
+    } catch (e) { return null; }
+  }
+
+  function divisionVersusScreen(opp, onGo) {
+    injectStyle();
+    const mine = myIdentity();
+    const myClub = (mine && (mine.club || mine.name)) || "فريقي";
+    const myPower = divisionPower();
+    const oppClub = (opp && opp.club) || "الخصم";
+    const oppPower = opp && opp.rating ? Math.round(72 + (Number(opp.rating) - 1000) / 40) : null;
+    app.innerHTML = `
+  <div class="dv-wrap">
+    <div class="dv-vs">
+      <div class="dv-side">
+        <div class="dv-crest">${crestHTML(mine, 62)}</div>
+        <b>${esc2(myClub)}</b>
+        <small>القوة</small><em dir="ltr">${myPower || "—"}</em>
+      </div>
+      <div class="dv-mid">ضد</div>
+      <div class="dv-side">
+        <div class="dv-crest">${rivalCrest(opp || {}, 62)}</div>
+        <b>${esc2(oppClub)}</b>
+        <small>القوة</small><em dir="ltr">${oppPower || "—"}</em>
+      </div>
+    </div>
+    <button class="btn w" id="dv-go" type="button">ابدأ الماتش</button>
+  </div>`;
+    let done = false;
+    const go = function () { if (done) return; done = true; onGo(); };
+    const b = document.getElementById("dv-go");
+    if (b) b.onclick = go;
+    setTimeout(go, DIV_VERSUS_MS);
   }
 
   function playOfflineLocal() {
@@ -549,9 +642,12 @@
        لو النداء فشل، الحساب المحلي اللي فوق بيفضل زي ما هو ومفيش شاشة بتقف. */
     if (MATCH.mode !== "on" && window.ggDivisionServer && window.ggDivisionServer.ready()) {
       const club = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club) || null;
-      const xi = club && Array.isArray(club.starters) ? club.starters.slice(0, 11) : [];
+      /* التشكيلة اللي لعبت فعلاً هي الأصح (لو الماتش اتعمل بتشكيلة مؤقتة)؛ بعدها تشكيلة النادي */
+      const played = cg && Array.isArray(cg.names) ? cg.names.filter(Boolean) : [];
+      const xi = played.length === 11 ? played.slice(0, 11)
+        : (club && Array.isArray(club.starters) ? club.starters.slice(0, 11) : []);
       if (xi.length === 11) {
-        window.ggDivisionServer.finish({ xi: xi, formation: (club && club.formation) || "4-3-3" })
+        window.ggDivisionServer.finish({ xi: xi, formation: (cg && cg.formation) || (club && club.formation) || "4-3-3" })
           .then(function (res) { if (res && res.row) reconcileDivisionRow(res.row); },
             function () { toast("النتيجة مش اتسجلت على السيرفر — الجولة محسوبة على الجهاز"); });
       }
@@ -720,7 +816,7 @@
   <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
     ${(notes || []).length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
-    <div class="lg-tabs"><button type="button" data-lg-tab="off">أوفلاين</button><button type="button" data-lg-tab="on" class="on">أونلاين</button></div>
+    <div class="lg-tabs"><button type="button" data-lg-tab="off">AI عادي</button><button type="button" data-lg-tab="on" class="on">أونلاين</button></div>
     <div id="lg-online-slot"></div>
     <button class="btn w" id="lg-search" type="button">العب</button>
     <button class="btn g" id="lg-board" type="button">الترتيب</button>
