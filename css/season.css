@@ -313,3 +313,175 @@ html:has(.ss){overflow:hidden}
 .ss-table-full{min-height:0; overflow-y:auto}
 .ss-hub{gap:8px}
 .ss-table-screen .ss-tablebox{flex:1 1 auto; min-height:0}
+
+/* ================= تشكيلة الموسم: تصميم خاص بيها =================
+   لغة التصميم من شاشة اختيار اللاعب في الدريفت (06a-choice-draft.js و .choice-draft-screen):
+   بانلات مشطوفة بالـclip-path، إطارات وألوان سماوي/تركواز، وهيدر بهوية الدوري.
+   كل حاجة متسكوبة على .ss-squad-screen، والكروت والملعب والأزرار مكوّنات اللعبة نفسها. */
+.squad-screen.ss-squad-screen{
+  --sq-cy:#5be3ff; --sq-cy2:#2bb6d9; --sq-cy-soft:rgba(91,227,255,.38);
+  --sq-p1:rgba(10,58,70,.94); --sq-p2:rgba(5,26,34,.97); --sq-ink:#02141b;
+  --sq-cut:11px;
+  background:transparent;
+}
+#app:has(.ss-squad-screen){
+  background:radial-gradient(130% 70% at 50% -12%, #0d4a5a 0%, #062b36 42%, #02141b 80%, #010b10 100%) !important;
+}
+
+/* ---------- الملعب: تربة تركواز وإطار تكنو ---------- */
+.squad-screen.ss-squad-screen .squad-pitch.fut-pitch{padding-top:106px !important; padding-bottom:44px !important}
+.squad-screen.ss-squad-screen .pitch.squad-pitch.fut-pitch{
+  border:1px solid var(--sq-cy-soft) !important;
+  border-radius:16px !important;
+  background:none !important;
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.10), inset 0 0 80px rgba(0,0,0,.62) !important;
+}
+.squad-screen.ss-squad-screen .pitch.squad-pitch.fut-pitch::before{display:none !important}
+.squad-screen.ss-squad-screen .pitch.squad-pitch.fut-pitch::after{
+  content:""; position:absolute; inset:0; width:auto; height:auto; z-index:5; display:block !important; pointer-events:none;
+  border:0 !important; border-radius:16px;
+  background:
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px top 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px top 8px / 2px 20px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px top 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px top 8px / 2px 20px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px bottom 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px bottom 8px / 2px 20px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px bottom 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px bottom 8px / 2px 20px no-repeat;
+}
+
+/* خط منتصف الملعب ودائرة المنتصف: عنصر لوحده فوق التربة وتحت الكروت */
+.ss-sq-lines{
+  position:absolute; inset:0; z-index:0; pointer-events:none; display:block;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(91,227,255,.16) 0%, rgba(91,227,255,0) 58%),
+    repeating-linear-gradient(180deg, rgba(91,227,255,.05) 0 34px, rgba(0,0,0,.18) 34px 68px),
+    radial-gradient(95% 70% at 50% 6%, #10505f 0%, #093542 46%, #04161f 100%);
+}
+.ss-sq-lines::before{
+  content:""; position:absolute; left:3%; right:3%; top:50%; height:0;
+  border-top:1px solid rgba(91,227,255,.22);
+}
+.ss-sq-lines::after{
+  content:""; position:absolute; left:50%; top:50%; width:112px; height:112px;
+  border:1px solid rgba(91,227,255,.22); border-radius:50%; transform:translate(-50%,-50%);
+}
+
+
+/* ---------- الهيدر: بار مشطوف بهوية الدوري والجولة ---------- */
+.squad-screen.ss-squad-screen .squad-topline{
+  top:6px; left:6px; right:6px;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:8px; padding:6px 8px; filter:none;
+  background:linear-gradient(180deg,var(--sq-p1),var(--sq-p2));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.42), 0 10px 22px rgba(0,0,0,.5);
+  clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.squad-screen.ss-squad-screen .ss-sq-back{
+  width:34px; height:34px; border-radius:0; font-size:22px; padding:0 1px 3px 0;
+  color:#d7f7ff; border:0; background:linear-gradient(180deg,rgba(17,80,96,.95),rgba(6,32,42,.98));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.45);
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+}
+.squad-screen.ss-squad-screen .ss-sq-back:active{transform:translateY(1px)}
+.squad-screen.ss-squad-screen .ss-sq-id{display:flex; flex-direction:column; gap:1px; min-width:0; direction:rtl; text-align:right}
+.squad-screen.ss-squad-screen .ss-sq-id b{
+  font-size:11.5px; font-weight:900; color:#e8fbff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  text-shadow:0 0 10px rgba(91,227,255,.35);
+}
+.squad-screen.ss-squad-screen .ss-sq-id span{font-size:9.5px; font-weight:800; color:rgba(151,222,238,.85)}
+
+/* ---------- OVR: كبسولة سماوي بإطار مشطوف وأرقام دهبي ---------- */
+.squad-screen.ss-squad-screen .squad-overall{
+  width:auto; height:44px; min-width:62px; padding:3px 10px 4px; gap:0; border-radius:0; justify-content:center;
+  background:linear-gradient(180deg,rgba(9,52,64,.96),rgba(4,22,30,.98)) !important;
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.55), inset 0 0 14px rgba(91,227,255,.16) !important;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+.squad-screen.ss-squad-screen .squad-overall::before{display:none}
+.squad-screen.ss-squad-screen .squad-overall span{
+  margin:0; line-height:1; font-size:8px; letter-spacing:.16em; color:#8fe6ff; font-weight:900;
+}
+.squad-screen.ss-squad-screen .squad-overall b{
+  font-size:19px !important; line-height:1.05;
+  background:linear-gradient(180deg,#fff7cf,#f5c451); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* ---------- شارة النادي ---------- */
+.squad-screen.ss-squad-screen .gg-ti-chip{
+  padding:4px 9px 4px 7px; gap:6px; border-radius:0; color:#e6fbff;
+  --tk-c1:rgba(91,227,255,.98); --tk-c2:rgba(91,227,255,.40);
+  --tk-bg1:rgba(10,58,70,.90); --tk-bg2:rgba(5,26,34,.94); --tk-glow:rgba(91,227,255,.18);
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.40) !important;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+.squad-screen.ss-squad-screen .gg-ti-chip .gg-ti-chip-name{font-size:10.5px; font-weight:900; max-width:74px}
+
+/* ---------- أزرار الموسم: بانلات مشطوفة سماوي ---------- */
+.squad-screen.ss-squad-screen .ss-sq-btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:36px; padding:0 12px; border:0; cursor:pointer; font-family:inherit;
+  font-size:12.5px; font-weight:900; color:#e9fcff; text-shadow:0 1px 6px rgba(0,0,0,.55);
+  background:
+    linear-gradient(135deg, rgba(91,227,255,.55) 0, transparent 14px) top left / 100% 100% no-repeat,
+    linear-gradient(315deg, rgba(91,227,255,.55) 0, transparent 14px) bottom right / 100% 100% no-repeat,
+    linear-gradient(180deg, rgba(12,66,80,.94), rgba(5,26,34,.97));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.42), inset 0 0 16px rgba(91,227,255,.10);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  -webkit-tap-highlight-color:transparent;
+}
+.squad-screen.ss-squad-screen .ss-sq-btn::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,255,255,.14) 50%, transparent 58%);
+}
+.squad-screen.ss-squad-screen .ss-sq-btn:active{transform:translateY(1px)}
+.squad-screen.ss-squad-screen .ss-sq-btn.ghost{
+  color:#c9f4ff;
+  background:linear-gradient(180deg, rgba(8,44,56,.92), rgba(3,18,26,.96));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.30);
+}
+
+/* ---------- شريط الأدوات تحت الهيدر ---------- */
+.squad-screen.ss-squad-screen .squad-substrip{
+  top:56px; left:6px; right:6px; display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.squad-screen.ss-squad-screen .squad-substrip .ss-sq-btn{width:100%}
+
+/* ---------- شريط تحت الملعب: الاحتياطي + المدرب ---------- */
+.squad-screen.ss-squad-screen .squad-pitch-actions{
+  bottom:6px; left:6px; right:6px; display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; height:40px;
+}
+.squad-screen.ss-squad-screen .squad-pitch-actions .ss-sq-btn{width:100%; min-height:40px; height:40px}
+.squad-screen.ss-squad-screen .ss-sq-coach{
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0;
+  min-width:0; padding:3px 10px; direction:rtl; text-align:right;
+  background:linear-gradient(180deg, rgba(70,50,8,.86), rgba(24,16,3,.94));
+  box-shadow:inset 0 0 0 1px rgba(245,196,81,.40), inset 0 0 14px rgba(245,196,81,.10);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.squad-screen.ss-squad-screen .ss-sq-coach small{font-size:8.5px; font-weight:900; letter-spacing:.1em; color:rgba(255,224,150,.72)}
+.squad-screen.ss-squad-screen .ss-sq-coach b{
+  max-width:100%; font-size:12px; font-weight:900; color:#fff3d0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* ---------- لوحة الاحتياطي ---------- */
+.squad-screen.ss-squad-screen .squad-sheet{
+  left:6px; right:6px; bottom:54px; gap:6px; padding:7px 8px 8px;
+  border:1px solid rgba(91,227,255,.34); border-radius:0;
+  background:linear-gradient(180deg, rgba(9,50,62,.96), rgba(3,20,28,.97));
+  box-shadow:0 -10px 26px rgba(0,0,0,.5), inset 0 0 0 1px rgba(91,227,255,.10);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.squad-screen.ss-squad-screen .ss-sq-bench-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.squad-screen.ss-squad-screen .ss-sq-bench-head b{font-size:11.5px; font-weight:900; color:#e8fbff}
+.squad-screen.ss-squad-screen .ss-sq-bench-head span{font-size:9px; font-weight:800; color:rgba(151,222,238,.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* زر الرجوع في تشكيلة الموسم لازم يبان (قاعدة الشريط السفلي بتخفيه في «فريقي») */
+.squad-screen.ss-squad-screen .squad-back.ss-sq-back{visibility:visible !important; pointer-events:auto !important}
+
+/* لوحة الاحتياطي قاعدة فوق آخر الملعب: بنسيب مساحة تحتها في الفريم
+   عشان الحارس وصف الدفاع مايتغطوش بالبانل (الملعب كامل باين). */
+.squad-screen.ss-squad-screen.has-squad-sheet .squad-pitch.fut-pitch{padding-bottom:186px !important}

@@ -284,8 +284,10 @@
 
   /* ---------- التشكيلة ---------- */
   /* ---------- تشكيلة الموسم ----------
-     نسخة من شاشة «فريقي» الأصلية بالحرف (نفس الكلاسات والملعب والكروت والاحتياطي)،
-     والفرق الوحيد إن المدرب للعرض بس — مدرب النادي مش بيتغيّر من هنا. */
+     نفس وظايف شاشة «فريقي» (ملعب + أفضل تشكيلة + الخطة + احتياطي + مدرب للعرض + سحب)،
+     بس بتصميم خاص بيها: هيدر بهوية الدوري والجولة، بانلات مشطوفة وألوان سماوي/تركواز
+     زي شاشة اختيار اللاعب في الدريفت (06a-choice-draft.js + .choice-draft-screen).
+     الكروت والملعب والأزرار كلها مكوّنات اللعبة نفسها — الستايل بس في css/season.css. */
   function screenSeasonSquad() {
     S = EN.load() || S;
     const me = EN.myClub(S);
@@ -296,25 +298,31 @@
     const baseAvg = ratings.length ? ratings.reduce(function (a, b) { return a + b; }, 0) / ratings.length : 0;
     let ovr = baseAvg;
     try { if (typeof coachAdjustedPower === "function" && coach) ovr = coachAdjustedPower(baseAvg, coach); } catch (e) { }
-    const chip = '<span class="gg-ti-chip" aria-disabled="true" title="نادي الموسم">' +
-      seasonCrest(me.club, 26) + '<span class="gg-ti-chip-name">' + esc2(me.club) + '</span></span>';
-    const benchHTML = '<div class="squad-sheet"><div class="bench-grid">' + bench.map(function (p, i) {
+    const rounds = EN.roundsOf(S);
+    const roundNo = Math.min(rounds, num(S.round) + (S.done ? 0 : 1));
+    const chip = '<span class="gg-ti-chip ss-sq-club" aria-disabled="true" title="نادي الموسم">' +
+      seasonCrest(me.club, 22) + '<span class="gg-ti-chip-name">' + esc2(me.club) + '</span></span>';
+    const benchHTML = '<div class="squad-sheet ss-sq-bench">' +
+      '<div class="ss-sq-bench-head"><b>الاحتياطي</b><span>' + bench.length + ' لاعب · اسحب الكارت على خانة في الملعب</span></div>' +
+      '<div class="bench-grid">' + bench.map(function (p, i) {
         const player = (typeof findPlayer === "function") ? findPlayer(p.n) : null;
         return '<button class="bench-slot owned-slot" type="button" data-squad-slot="bench" data-index="' + i + '">' +
           '<small>بديل</small>' + (player ? cardHTML(player, "bench-player-card") : '') + '</button>';
       }).join("") + '</div></div>';
-    const overlay = '<div class="squad-topline">' +
-        '<button class="squad-back" id="ssBack" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
-        '<div class="squad-overall" title="تقييم التشكيلة مع مدرب النادي"><b>' + ovr.toFixed(1) + '</b><span>OVR</span></div>' +
+    const overlay = '<span class="ss-sq-lines" aria-hidden="true"></span>' +
+      '<div class="squad-topline ss-sq-head">' +
+        '<button class="squad-back ss-sq-back" id="ssBack" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
+        '<div class="ss-sq-id"><b>' + esc2(S.leagueName || "الموسم") + '</b><span>الجولة ' + roundNo + ' من ' + rounds + '</span></div>' +
+        '<div class="squad-overall ss-sq-ovr" title="تقييم التشكيلة مع مدرب النادي"><span>OVR</span><b>' + ovr.toFixed(1) + '</b></div>' +
         chip +
       '</div>' +
-      '<div class="squad-substrip">' +
-        '<button class="btn g sm" id="ssBestXI" type="button">أفضل تشكيلة</button>' +
-        '<button class="btn g sm" id="ssFormation" type="button">الخطة · <span dir="ltr">' + esc2(me.formation) + '</span></button>' +
+      '<div class="squad-substrip ss-sq-tools">' +
+        '<button class="ss-sq-btn" id="ssBestXI" type="button">أفضل تشكيلة</button>' +
+        '<button class="ss-sq-btn" id="ssFormation" type="button">الخطة · <span dir="ltr">' + esc2(me.formation) + '</span></button>' +
       '</div>' +
-      '<div class="squad-pitch-actions">' +
-        '<button class="btn g sm" id="ssBenchToggle" type="button" aria-expanded="' + (SEASON_BENCH_OPEN ? "true" : "false") + '"><span>' + (SEASON_BENCH_OPEN ? "إخفاء الاحتياطي" : "الاحتياطي · " + bench.length) + '</span></button>' +
-        '<span class="btn g sm ss-coach-static" aria-disabled="true" title="مدرب النادي — مش بيتغيّر">' + esc2(coach ? coach.n : "بدون مدرب") + '</span>' +
+      '<div class="squad-pitch-actions ss-sq-foot">' +
+        '<button class="ss-sq-btn ghost" id="ssBenchToggle" type="button" aria-expanded="' + (SEASON_BENCH_OPEN ? "true" : "false") + '"><span>' + (SEASON_BENCH_OPEN ? "إخفاء الاحتياطي" : "الاحتياطي · " + bench.length) + '</span></button>' +
+        '<span class="ss-sq-coach" aria-disabled="true" title="مدرب النادي — مش بيتغيّر"><small>المدرب</small><b>' + esc2(coach ? coach.n : "بدون مدرب") + '</b></span>' +
       '</div>' +
       (SEASON_BENCH_OPEN ? benchHTML : '');
     const pitch = (typeof squadPitchHTML === "function")
@@ -334,6 +342,15 @@
         toast("أفضل تشكيلة");
       };
       wireSeasonDrag();
+      /* نفس تظبيط طبقة الكروت اللي في «فريقي» (ggFitCoordCards): بتصغّر التشكيلة
+         لتناسب المساحة بين شريط الأدوات ولوحة الاحتياطي، فالحارس مايتغطاش بالبانل. */
+      try {
+        if (typeof window.ggFitCoordCards === "function") {
+          const fit = function () { try { window.ggFitCoordCards(root()); } catch (e) { } };
+          fit();
+          requestAnimationFrame(fit);
+        }
+      } catch (e) { }
     });
   }
 
