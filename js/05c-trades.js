@@ -18,6 +18,47 @@
     const TRADE_MINE_KEY = "gg_trade_mine_refs_v1";
     const tradeInvState = { busy: false, dirty: false, at: 0 };
 
+    /* ================= الكروت اللي اتباعت (tombstone) ================= */
+    /* gg_inventory_sync بتضيف على السيرفر ومش بتمسح، فالكارت اللي اتباع بيفضل
+       في gg_inventory، وgg_inventory_get بترجّعه، وtradeInvMerge بتحطه تاني في
+       أضافي بعد reload والكوينز بتفضل في الحساب = بيع متكرر. هنا بنسجّل الكروت
+       اللي اتباعت على الجهاز والدمج بيتخطاها. ده احتياطي مؤقت لحد ما السيرفر
+       يمسح الصفوف اللي مش في p_items؛ مش بديل عن إصلاح السيرفر. */
+    const SOLD_REFS_KEY = "gg_sold_refs_v1";
+    const SOLD_REFS_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+    function tradeSoldRead() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SOLD_REFS_KEY) || "{}");
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (_) { return {}; }
+    }
+    function tradeSoldWrite(map) {
+      try { localStorage.setItem(SOLD_REFS_KEY, JSON.stringify(map)); } catch (_) { }
+    }
+    function tradeSoldMark(raw) {
+      const ref = tradeCardId(raw);
+      if (!ref) return;
+      const map = tradeSoldRead();
+      const now = Date.now();
+      map[ref] = now;
+      Object.keys(map).forEach(key => { if (!(map[key] > now - SOLD_REFS_MAX_AGE)) delete map[key]; });
+      tradeSoldWrite(map);
+    }
+    /* الكارت رجع ملكنا (شراء من السوق أو باكدج أو جهاز تاني): العلامة بقت قديمة. */
+    function tradeSoldPrune(counts) {
+      if (!counts) return;
+      const map = tradeSoldRead();
+      let changed = false;
+      Object.keys(map).forEach(key => { if (counts[key]) { delete map[key]; changed = true; } });
+      if (changed) tradeSoldWrite(map);
+    }
+    function tradeSoldHas(raw) {
+      const ref = tradeCardId(raw);
+      if (!ref) return false;
+      const at = tradeSoldRead()[ref];
+      return !!(at && at > Date.now() - SOLD_REFS_MAX_AGE);
+    }
+
     function tradeMineRefs() {
       try {
         const value = JSON.parse(localStorage.getItem(TRADE_MINE_KEY) || "[]");
@@ -90,7 +131,9 @@
         return Promise.resolve(false);
       }
       tradeInvState.busy = true;
-      return tradeRpc("gg_inventory_sync", { p_items: clubInventoryCounts() }).then(res => {
+      const items = clubInventoryCounts();
+      tradeSoldPrune(items);
+      return tradeRpc("gg_inventory_sync", { p_items: items }).then(res => {
         tradeInvState.busy = false;
         tradeInvState.at = Date.now();
         if (tradeInvState.dirty) { tradeInvState.dirty = false; scheduleTradeInvRetry(1200); }
@@ -119,6 +162,8 @@
           const ref = row && row.card_ref;
           const qty = Math.max(0, Math.floor(Number(row && row.qty) || 0));
           if (!ref || !qty) return;
+          /* اتباع من الجهاز ده: السيرفر لسه شايله، فمش بنرجّعه لأضافي */
+          if (tradeSoldHas(ref)) { held[ref] = (held[ref] || 0) + qty; return; }
           let missing = qty - (held[ref] || 0);
           while (missing > 0) {
             missing--;
