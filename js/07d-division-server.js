@@ -47,7 +47,7 @@
   }
 
   function boot() { return call("div_boot", {}).then(function (r) { last = r; return r; }); }
-  function play() { return call("div_play", {}).then(function (r) { last = r; return r; }); }
+  function play(mode) { return call("div_play", { mode: mode === "online" ? "online" : "ai" }).then(function (r) { last = r; return r; }); }
   function finish(payload) {
     var body = payload || {};
     body.log = takeLog();
