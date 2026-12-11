@@ -1,0 +1,12 @@
+أصول شاشة «اختار طريقة اللعب» — GG
+=====================================
+
+1) صورة الخلفية: bg.jpg
+   المصدر: Pexels — "Illuminated Stadium at Night" للمصور Ersin Baştürk
+   الرابط: https://www.pexels.com/photo/illuminated-stadium-at-night-15779126/
+   الترخيص: Pexels License — مجانية للاستخدام التجاري وغير التجاري، مفيش شرط ذكر المصدر.
+   اتقصّت واتظبطت (780×1580، JPEG) عشان تناسب شاشة الموبايل.
+
+2) أيقونات الأوضاع (stadium / ball / shield / calendar / cards / clipboard / quiz / trophy)
+   مولّدة بموديل صور لصالح GG بتاريخ 11 ديسمبر 2026، بخلفية ماجنتا اتشالت برمجياً،
+   الناتج 320×320 PNG بخلفية شفافة. مفيش حقوق طرف تالت.
