@@ -384,8 +384,6 @@
     app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
     const play = document.getElementById("lg-play");
     if (play) play.onclick = playOffline;
-    const tableBtn = document.getElementById("lg-table");
-    if (tableBtn) tableBtn.onclick = screenTable;
     const claim = document.getElementById("lg-claim");
     if (claim) claim.onclick = claimSeason;
   }
@@ -414,7 +412,7 @@
   </section>`;
     return `${seasonLine}${endCard}${card}${doneCard}
   ${over ? "" : `<button class="btn w" id="lg-play" type="button">العب</button>`}
-  ${EN ? `<button class="btn g" id="lg-table" type="button">الترتيب</button>` : ""}`;
+  `;
   }
 
   /* كارت نهاية الموسم: المكافأة والبداية الجديدة */
@@ -843,7 +841,7 @@
     document.getElementById("bk").onclick = screenHome;
     app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
     document.getElementById("lg-search").onclick = searchOnline;
-    document.getElementById("lg-board").onclick = screenBoard;
+    document.getElementById("lg-board").onclick = screenTable;
     if (!loggedIn()) {
       paint(null, "سجّل دخول من حسابي");
       return;
