@@ -830,6 +830,8 @@
       heartbeat();
     }
   }
+  try { window.screenFriends = screenFriends; } catch (_) {}
+
 
   /* ---------- إشعارات الجهاز ---------- */
   function pushSupported() {

@@ -17,12 +17,12 @@
       check: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11.2"/></svg>'
     };
 
-    const HP_CSS = `#app .start-screen.hp3 { display: flex; flex-direction: column; gap: 0; padding: 0 12px; min-height: calc(100dvh - 100px); background: radial-gradient(130% 55% at 50% 0%, #0f3f28 0%, #082017 48%, #04110b 100%) }
+    const HP_CSS = `#app .start-screen.hp3 { display: flex; flex-direction: column; gap: 0; padding: 0 12px; margin-top: calc(-14px - var(--sat, 0px)); min-height: calc(100dvh - var(--sab, 0px) - 90px); max-height: calc(100dvh - var(--sab, 0px) - 90px); background: radial-gradient(130% 55% at 50% 0%, #0f3f28 0%, #082017 48%, #04110b 100%) }
 #app .hp3 { --hp-ol: 48px; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --gold-d: #8a5a09; --cream: #fff4d6 }
-#app .hp3-hero { position: relative; flex: 1 0 auto; margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); aspect-ratio: 1958 / 1000; background: transparent }
-#app .hp3-hero::before { content: ""; position: absolute; top: calc(-14px - var(--sat, 0px)); left: -6.5%; right: -6.5%; bottom: calc(var(--hp-ol) - 44px); background: url(assets/home/hero.webp) 50% 0 / 100% auto no-repeat; pointer-events: none }
-#app .hp3-hero::after { content: none }
-#app .hp3-top { position: absolute; inset: 0 0 auto 0; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }
+#app .hp3-hero { position: relative; flex: 0 0 auto; min-height: 0; height: calc(var(--sat, 0px) + 39.20vw + 21.27px); margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); background: transparent }
+#app .hp3-hero::before { content: ""; position: absolute; top: auto; bottom: -20px; left: -6.5%; right: -6.5%; height: calc(39.20vw + 41.27px); background: url(assets/home/hero.webp) 50% 100% / 100% auto no-repeat; pointer-events: none }
+#app .hp3-hero::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 148px; background: radial-gradient(46% 96% at 9% 46%, rgba(2,9,6,.88) 0%, rgba(2,9,6,.66) 42%, rgba(2,9,6,.28) 68%, rgba(2,9,6,0) 86%); pointer-events: none; z-index: 2 }
+#app .hp3-top { position: absolute; left: 0; right: 0; top: calc(var(--sat, 0px) + 6px); z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }
 #app .hp3-user { display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: none; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent }
 #app .hp3-user:active { transform: scale(.985) }
 #app .hp3-ava { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: conic-gradient(from 200deg, #8a5a09, #ffe9a8 18%, #c98a14 42%, #ffe9a8 62%, #8a5a09 82%, #ffe9a8); box-shadow: 0 4px 14px rgba(0,0,0,.6), 0 0 14px rgba(245,196,81,.3) }
@@ -43,15 +43,15 @@
 #app .hp3-ico { position: relative; z-index: 2; width: 25px; height: 25px; padding: 0; border: 0; background: none; display: block; line-height: 0; color: #fff3d0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.95)) drop-shadow(0 0 6px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent }
 #app .hp3-ico:active { transform: scale(.92) }
 #app .hp3-ico .start-icon-badge { position: absolute; top: -5px; left: -6px; right: auto; min-width: 10px; height: 10px; padding: 0 2px; border-radius: 5px; background: linear-gradient(135deg, #ff5a4d, #d02318); color: #fff; font: 900 7px/10px Cairo, sans-serif; text-align: center; border: 1px solid #06180f; box-shadow: 0 0 6px rgba(255,90,77,.55) }
-#app .hp3-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: calc(-1 * var(--hp-ol)); margin-bottom: 0; position: relative; z-index: 2 }
-#app .hp3-card { position: relative; display: block; aspect-ratio: 1.4545; padding: 0; border: 0; background: none; border-radius: 14px; -webkit-tap-highlight-color: transparent; transition: transform .12s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) }
+#app .hp3-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 0; margin-bottom: 0; position: relative; z-index: 2 }
+#app .hp3-card { position: relative; display: block; aspect-ratio: 1.45; padding: 0; border: 0; background: none; border-radius: 14px; -webkit-tap-highlight-color: transparent; transition: transform .12s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) }
 #app .hp3-card:active { transform: scale(.97) }
 #app .hp3-card img { display: block; width: 100%; height: 100%; object-fit: fill; border-radius: 14px }
 #app .hp3-dcard { display: block; width: 100%; margin-top: 14px; padding: 0; border: 0; border-radius: 14px; background: none; -webkit-tap-highlight-color: transparent; transition: transform .12s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) }
 #app .hp3-dcard:active { transform: scale(.985) }
 #app .hp3-dcard img { display: block; width: 100%; height: auto; border-radius: 14px }
 #app .hp3-drow { display: flex; gap: 10px; margin-top: 14px; margin-bottom: 4px }
-#app .hp3-reward { flex: 2.1; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 4px; height: 88px; padding: 8px 9px 9px; border-radius: 14px; border: 1px solid rgba(245,196,81,.46); background: linear-gradient(160deg, rgba(11,33,30,.96), rgba(3,11,9,.98)); box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06); -webkit-tap-highlight-color: transparent }
+#app .hp3-reward { flex: 1.7; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 4px; height: 88px; padding: 8px 9px 9px; border-radius: 14px; border: 1px solid rgba(245,196,81,.46); background: linear-gradient(160deg, rgba(11,33,30,.96), rgba(3,11,9,.98)); box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06); -webkit-tap-highlight-color: transparent }
 #app .hp3-reward:active { transform: scale(.985) }
 #app .hp3-gift { flex: none; width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(245,196,81,.3)); -webkit-mask-image: radial-gradient(closest-side, #000 72%, rgba(0,0,0,.35) 88%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, rgba(0,0,0,.35) 88%, transparent 100%) }
 #app .hp3-rw-t { font: 800 10px/1.1 Cairo, sans-serif; color: #fff6dd; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
@@ -67,6 +67,11 @@
 #app .hp3-friends:active { transform: scale(.985) }
 #app .hp3-friends-ic { width: 19px; height: 19px; color: var(--gold-a) }
 #app .hp3-friends-t { font: 800 9px/1 Cairo, sans-serif; color: #fff6dd }
+#app .hp3-chal { position: relative; overflow: hidden; background-image: url(assets/home/tile-challenges.webp); background-size: cover; background-position: 50% 46%; background-repeat: no-repeat }
+#app .hp3-chal::after { content: ""; position: absolute; inset: auto 0 0 0; height: 74%; background: linear-gradient(180deg, rgba(2,9,6,0) 0%, rgba(2,9,6,.72) 42%, rgba(2,9,6,.97) 100%); pointer-events: none }
+#app .hp3-chal-t { position: absolute; left: 6px; right: 6px; bottom: 18px; z-index: 2; text-align: center; font: 800 10px/1 Cairo, sans-serif; color: #fff6dd; text-shadow: 0 1px 4px rgba(0,0,0,.98), 0 0 12px rgba(0,0,0,.8) }
+#app .hp3-fi-wrap { width: 24px; height: 24px; display: grid; place-items: center }
+#app .hp3-fi { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(245,196,81,.45)) }
 #app .asset-slot { margin-top: 10px }
 @media (max-width: 384px) {
   #app .hp3 { --hp-ol: 48px }
@@ -92,6 +97,14 @@
   #app .hp3-grid { gap: 13px }
   #app .hp3-reward, #app .hp3-friends { height: 94px }
 }
+
+/* إعدادات اللعبة جوّه شاشة الحساب */
+#app .hp-account-actions { margin-top: 16px; display: grid; gap: 8px }
+#app .hp-account-actions .hp-aa-title { padding: 2px 4px; color: #9fb8ab; font-size: 12px; font-weight: 900 }
+#app .hp-account-actions button { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #eafff6; font: 900 13.5px/1.2 Cairo, sans-serif; text-align: right; cursor: pointer }
+#app .hp-account-actions button .hp-aa-ic { width: 20px; height: 20px; flex: none; color: #7ef0b8 }
+#app .hp-account-actions #hp-aa-reset { color: #fb7185; border-color: rgba(251,113,133,.3) }
+#app .hp-account-actions #hp-aa-reset .hp-aa-ic { color: #fb7185 }
 `;
     function hpInjectStyle() {
       let st = document.getElementById("gg-home-pro");
@@ -281,10 +294,10 @@
         <img src="assets/home/card-clubs.webp" alt="الأندية">
       </button>
     </section>
-    <button class="hp3-dcard" id="hp-mode-daily" type="button" aria-label="التحديات اليومية">
-      <img src="assets/home/card-daily.webp" alt="التحديات اليومية">
-    </button>
     <div class="hp3-drow">
+      <button class="hp3-friends hp3-chal" id="hp-mode-daily" type="button" aria-label="التحديات اليومية">
+        <span class="hp3-chal-t">التحديات</span>
+      </button>
       <button class="hp3-reward" id="hp-daily" type="button">
         <b class="hp3-rw-t">مكافأة الدخول اليومي</b>
         <span class="hp3-rw-b">
@@ -296,7 +309,7 @@
         </span>
       </button>
       <button class="hp3-friends" id="hp-friends" type="button">
-        <span class="hp3-friends-ic">${HP_ICONS.users}</span>
+        <span class="hp3-friends-ic hp3-fi-wrap"><img class="hp3-fi" src="assets/home/icon-friends.webp" alt=""></span>
         <span class="hp3-friends-t">الأصدقاء</span>
       </button>
     </div>
@@ -311,7 +324,7 @@
         if (window.GGDaily && typeof window.GGDaily.claim === "function") window.GGDaily.claim();
         else if (typeof toast === "function") toast("الهدية اليومية مش جاهزة دلوقتي");
       });
-      hpOn("hp-friends", () => { if (typeof window.screenFriends === "function") window.screenFriends(); });
+      hpOn("hp-friends", () => { buzz(8); if (typeof window.screenFriends === "function") window.screenFriends(); else if (typeof toast === "function") toast("شاشة الأصدقاء مش متاحة"); });
       hpOn("hp-mode-draft", () => { buzz(8); if (typeof screenDraftModes === "function") screenDraftModes(); });
       hpOn("hp-mode-online", () => { buzz(8); if (typeof screenModes === "function") screenModes(); });
       hpOn("hp-mode-season", () => { buzz(8); if (window.ggLeague && typeof window.ggLeague.open === "function") window.ggLeague.open(); });
@@ -319,7 +332,7 @@
       hpOn("hp-mode-market", () => { buzz(8); openMarket("ALL", null, "home"); });
       hpOn("hp-mode-clubs", () => { buzz(8); if (typeof screenMyTeam === "function") screenMyTeam(); });
       /* التحديات اليومية: لسه مش موجودة في اللعبة — بنقول للاعب إنها جاية */
-      hpOn("hp-mode-daily", () => { buzz(8); if (typeof toast === "function") toast("التحديات اليومية جاية قريبًا"); });
+      hpOn("hp-mode-daily", () => { buzz(8); if (window.GGGuess && typeof window.GGGuess.open === "function") window.GGGuess.open(); else if (typeof toast === "function") toast("التحديات اليومية جاية قريبًا"); });
       if (typeof window.renderAssetPanel === "function") window.renderAssetPanel();
       hpMountAccountActions();
       showWelcomeGuide();
