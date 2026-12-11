@@ -13,131 +13,110 @@
       trash: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
       warn: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
       users: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.6 0 4 2 4 5"/></svg>',
-      chev: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+      chev: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+      check: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11.2"/></svg>'
     };
 
-    const HP_CSS = `
-#app .start-screen { gap: 12px; position: relative }
-#app .start-screen .start-head { padding: 2px 0 }
-#app .start-screen .start-head-icons { gap: 9px }
-#app .start-screen .start-icon-btn { position: relative; width: 42px; height: 42px; padding: 9px; border-radius: 50%; color: #7ef0b8; border: 1px solid rgba(126,240,184,.22); background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(8px); font-size: 0; transition: transform .12s }
-#app .start-screen .start-icon-btn:active { transform: scale(.92) }
-#app .start-screen .start-icon-btn.is-gift { color: #ff8aa0 }
-#app .start-screen .start-icon-btn .start-icon-badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: linear-gradient(135deg,#2ee08a,#7ef0b8); color: #04150d; font-size: 10.5px; font-weight: 900; line-height: 18px; text-align: center; border: 1.5px solid #07130d }
-#app .start-screen .wallet-badge.brand-wallet { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; border: 1px solid rgba(245,196,81,.28); background: linear-gradient(160deg, rgba(245,196,81,.12), rgba(255,255,255,.02)); box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); direction: ltr }
-#app .start-screen .hp-coin { width: 28px; height: 28px; padding: 5px; border-radius: 50%; color: #4a2f05; background: radial-gradient(circle at 30% 25%, #ffe9a8, #f5c451 55%, #c98a14); border: 1px solid rgba(255,240,190,.7); box-shadow: 0 0 10px rgba(245,196,81,.35) }
-#app .start-screen .wallet-badge b { color: #ffd97a; font-size: 14px; font-weight: 900; letter-spacing: .3px }
-#app .start-screen .start-hero { min-height: 230px; border-radius: 22px; border: 1px solid rgba(126,240,184,.3); box-shadow: 0 14px 40px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.05), inset 0 -60px 70px rgba(4,16,10,.75); justify-content: flex-end; padding: 20px 16px 26px; background-position: center 82%; background-size: 112% auto; background-repeat: no-repeat }
-#app .start-screen .start-hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 45% at 25% 0%, rgba(126,240,184,.20), transparent 70%), radial-gradient(ellipse 60% 45% at 75% 0%, rgba(94,234,212,.16), transparent 70%), linear-gradient(180deg, rgba(4,18,11,.34) 0%, rgba(4,18,11,.30) 30%, rgba(4,18,11,.72) 52%, rgba(4,18,11,.58) 70%, rgba(4,18,11,.86) 100%) }
-#app .start-screen .start-pitch { border-color: rgba(126,240,184,.38); box-shadow: 0 0 18px rgba(46,224,138,.12) }
-#app .start-screen .start-pitch::before, #app .start-screen .start-pitch::after, #app .start-screen .start-goal { border-color: rgba(126,240,184,.34) }
-#app .start-screen .start-title { margin: 0; font-size: clamp(30px, 9.2vw, 38px); line-height: 1.25; font-weight: 900; letter-spacing: 0; background: linear-gradient(180deg, #fff 30%, #b8f5d6); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 14px rgba(0,0,0,.7)) }
-#app .start-screen .start-team-summary { position: relative; min-height: 0; padding: 12px; gap: 8px; border-radius: 20px; border: 1px solid rgba(126,240,184,.2); background: linear-gradient(160deg, rgba(20,60,40,.85), rgba(9,26,18,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07) }
-#app .start-screen .start-summary-title b { font-size: 16px }
-#app .start-screen .start-summary-title b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: #2ee08a; box-shadow: 0 0 8px #2ee08a; vertical-align: middle }
-#app .start-screen .start-summary-value { min-width: 58px; padding: 7px 6px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07) }
-#app .start-screen .start-summary-value b { font-size: 16px }
-#app .start-screen .start-summary-rating { background: rgba(245,196,81,.10); border-color: rgba(245,196,81,.3) }
-#app .start-screen .start-summary-arrow { width: 16px; height: 16px; font-size: 0; color: #7ef0b8 }
-#app .start-screen .start-team-row { grid-template-columns: 72px minmax(0,1fr); gap: 8px }
-#app .start-screen .start-team-row .start-team-summary { padding: 10px; gap: 6px }
-#app .start-screen .start-team-row .start-summary-title b { font-size: 14px }
-#app .start-screen .start-team-row .start-summary-title b::before { display: none }
-#app .start-screen .start-team-row .start-summary-value { min-width: 44px; padding: 6px 4px }
-#app .start-screen .start-team-row .start-summary-value b { font-size: 14px }
-#app .start-screen .start-club-store { border-radius: 20px; border: 1px solid rgba(126,240,184,.2); background: linear-gradient(160deg, rgba(20,60,40,.85), rgba(9,26,18,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07) }
-#app .start-screen .start-club-store .ics { width: 26px; height: 26px; color: #7ef0b8 }
-#app .start-screen .start-club-store b { font-size: 11.5px }
-#app .start-screen .start-actions { gap: 10px }
-#app .start-screen .start-actions .start-play { position: relative; min-height: 64px; border-radius: 20px; font-size: 19px; border: 1px solid rgba(190,255,220,.55); background: linear-gradient(135deg,#34e896,#12a566); box-shadow: 0 10px 26px rgba(46,224,138,.28), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .12s }
-#app .start-screen .start-play .hp-play-ic { width: 28px; height: 28px; padding: 7px 8px 7px 6px; border-radius: 50%; background: rgba(4,21,13,.85); color: #7ef0b8; font-size: 0 }
-#app .start-screen .start-pass { position: relative; min-height: 64px; border-radius: 20px; gap: 6px; color: #2a1a02; font-size: 16px; letter-spacing: 1px; border: 1px solid rgba(255,236,170,.7); background: linear-gradient(135deg,#ffd36a,#e79a1c); box-shadow: 0 10px 26px rgba(231,154,28,.25), inset 0 1px 0 rgba(255,255,255,.4); flex-direction: column }
-#app .start-screen .start-pass .hp-crown { width: 16px; height: 16px; color: #5a3500 }
-#app .start-screen .start-pass.ready { border-color: #fff3c4 }
-#app .start-screen .start-shortcuts { gap: 10px }
-#app .start-screen .start-shortcut { min-height: 54px; border-radius: 18px; gap: 10px; font-size: 15px; font-weight: 900; border: 1px solid rgba(255,255,255,.10); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06) }
-#app .start-screen .start-shortcut:first-child { border-color: rgba(126,240,184,.25) }
-#app .start-screen .start-shortcut:last-child { border-color: rgba(245,196,81,.28) }
-#app .start-screen .hp-sc-ic { width: 32px; height: 32px; padding: 7px; border-radius: 11px; background: rgba(126,240,184,.12); color: #7ef0b8 }
-#app .start-screen .start-shortcut:last-child .hp-sc-ic { background: rgba(245,196,81,.14); color: #f5c451 }
-#app .start-screen .start-shortcut small { color: #f5c451; font-size: 15px; font-weight: 900 }
-#app .start-screen .start-bottom { margin-top: auto; padding: 10px 0 2px; border-top: 1px solid rgba(255,255,255,.09); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 }
-#app .start-screen .start-bottom button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; font-size: 11px; font-weight: 800; color: #9fb8ab }
-#app .start-screen .start-bottom button + button { border-right: 1px solid rgba(255,255,255,.09) }
-#app .start-screen .start-bottom .hp-nav-ic { width: 20px; height: 20px }
-#app .start-screen .start-bottom #reset-game-data { color: rgba(251,113,133,.9) }
-.hp-modal { text-align: center; max-width: 300px; border-radius: 24px; border: 1px solid rgba(251,113,133,.35); background: linear-gradient(160deg, rgba(20,44,32,.97), rgba(8,22,15,.98)) }
-.hp-modal-ic { width: 48px; height: 48px; padding: 11px; margin: 0 auto 10px; border-radius: 16px; color: #fb7185; background: rgba(251,113,133,.14); border: 1px solid rgba(251,113,133,.32) }
-.hp-modal h2 { margin: 0 0 16px; font-size: 17px; font-weight: 900 }
-.hp-modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-.hp-modal-btns button { min-height: 44px; border: 0; border-radius: 14px; font-size: 14px; font-weight: 900; color: #fff; cursor: pointer }
-.hp-m-cancel { background: rgba(255,255,255,.10) }
-.hp-m-ok { background: linear-gradient(135deg,#f43f5e,#be123c); box-shadow: 0 6px 18px rgba(244,63,94,.3) }
-
-/* ===== شاشة البداية: تخطيط زي الموكاب ===== */
-#app .start-screen .start-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
-#app .start-screen .start-head-icons { display: flex; align-items: center; gap: 9px; flex-wrap: nowrap }
-#app .start-screen .hp-stats { display: grid; grid-template-columns: 92px minmax(0,1fr); align-items: stretch; border-radius: 20px; border: 1px solid rgba(126,240,184,.2); background: linear-gradient(160deg, rgba(20,60,40,.85), rgba(9,26,18,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden }
-#app .start-screen .hp-stats .start-team-summary { border: 0; border-radius: 0; box-shadow: none; background: none; padding: 11px 10px; min-height: 0; gap: 5px }
-#app .start-screen .hp-stats .start-summary-title { flex: 0 0 auto; min-width: 0; overflow: visible; white-space: nowrap; text-overflow: clip }
-#app .start-screen .hp-stats .start-summary-value { min-width: 0; padding: 6px 5px }
-#app .start-screen .hp-stats .start-summary-value b { font-size: 14.5px }
-#app .start-screen .start-hero { flex: 0 0 auto; min-height: 0; height: clamp(190px, 33vh, 290px) }
-#app .start-screen .hp-players { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; border-left: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.035); color: #dff7ec; font-family: inherit; cursor: pointer }
-#app .start-screen .hp-players .hp-pl-ic { width: 22px; height: 22px; color: #7ef0b8 }
-#app .start-screen .hp-players b { font-size: 11.5px; font-weight: 900 }
-#app .start-screen .hp-players small { font-size: 13px; font-weight: 900; color: #f5c451; line-height: 1 }
-#app .start-screen { display: flex; flex-direction: column; height: 100dvh; max-height: 100dvh; overflow: hidden; box-sizing: border-box }
-#app .start-screen > * { flex: 0 0 auto }
-#app .start-screen .start-head { order: 0 }
-#app .start-screen .hp-stats { order: 1 }
-#app .start-screen .start-hero { order: 2 }
-#app .start-screen .start-actions { order: 3 }
-#app .start-screen .start-shortcuts { order: 4 }
-#app .start-screen #asset-slot { order: 5 }
-#app .start-screen #asset-slot { flex: 0 1 auto; min-height: 0 }
-#app .start-screen .start-hero { flex: 1 1 auto; min-height: 96px; height: auto }
-#app .start-screen .hp-stats { display: flex; align-items: center; gap: 0; width: 100%; padding: 0 10px 0 6px; border-radius: 18px; cursor: pointer;
-  border: 1px solid rgba(255,255,255,.08); background: linear-gradient(165deg,#11271d,#0a1712); box-shadow: 0 14px 30px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06) }
-#app .start-screen .hp-stats .hp-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 11px 4px }
-#app .start-screen .hp-stats .hp-stat + .hp-stat { border-right: 1px solid rgba(255,255,255,.07) }
-#app .start-screen .hp-stats .hp-stat b { font: 900 15px/1 Cairo, sans-serif; color: #eafff6 }
-#app .start-screen .hp-stats .hp-stat-r { font-size: 20px !important; color: #ffd97a !important }
-#app .start-screen .hp-stats .hp-stat small { font: 700 9.5px/1 Cairo, sans-serif; color: #7f9b8d }
-#app .start-screen .hp-stats .hp-players-chip { display: flex; align-items: center; gap: 5px; margin-right: 6px; padding: 7px 10px; border-radius: 12px; background: rgba(46,224,138,.1); border: 1px solid rgba(46,224,138,.22) }
-#app .start-screen .hp-stats .hp-players-chip .hp-pl-ic { width: 17px; height: 17px; color: #7ef0b8 }
-#app .start-screen .hp-stats .hp-players-chip b { font: 900 13px/1 Cairo, sans-serif; color: #9df7c6 }
-#app .start-screen .hp-stats .hp-stat-go { width: 16px; height: 16px; flex: none; color: #7f9b8d }
-/* الزراير بترجع لأحجامها وأبعادها الأصلية: الصورة هي اللي بتكبر بس */
-#app .start-screen .start-actions .start-play, #app .start-screen .start-actions .start-pass { min-height: 64px; border-radius: 20px }
-#app .start-screen .start-shortcut { min-height: 54px; border-radius: 18px }
-
-#app .start-screen .hp-stats .start-team-row { display: flex !important; align-items: stretch !important; min-width: 0 !important; gap: 0 !important; grid-template-columns: none !important }
-#app .start-screen .hp-stats .start-team-row .start-team-summary { flex: 1 1 auto !important; min-width: 0 !important }
-#app .start-screen .hp-stats .start-club-store { display: none !important }
-#app .start-screen .start-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-#app .start-screen .start-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-#app .start-screen .start-actions .start-play, #app .start-screen .start-actions .start-pass { min-height: 58px; font-size: 16px }
-#app .start-screen .start-shortcut { justify-content: center }
-#app .start-screen .start-shortcut small { order: -1 }
-/* إعدادات اللعبة جوّه شاشة الحساب */
-#app .hp-account-actions { margin-top: 16px; display: grid; gap: 8px }
-#app .hp-account-actions .hp-aa-title { padding: 2px 4px; color: #9fb8ab; font-size: 12px; font-weight: 900 }
-#app .hp-account-actions button { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #eafff6; font: 900 13.5px/1.2 Cairo, sans-serif; text-align: right; cursor: pointer }
-#app .hp-account-actions button .hp-aa-ic { width: 20px; height: 20px; flex: none; color: #7ef0b8 }
-#app .hp-account-actions #hp-aa-reset { color: #fb7185; border-color: rgba(251,113,133,.3) }
-#app .hp-account-actions #hp-aa-reset .hp-aa-ic { color: #fb7185 }
-/* الشريط السفلي بيغطي ابدأ اللعب والسوق والحساب: بيتخفوا هنا، وGG PASS مع الحزم في صف واحد */
-#app .start-screen #go, #app .start-screen #home-market, #app .start-screen [data-ggc-btn], #app .start-screen .start-actions { display: none !important }
-#app .start-screen .start-shortcuts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px }
-#app .start-screen .start-shortcuts #home-season.gg-pass-chip { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 18px; font: 900 15px Cairo, sans-serif; color: #ffe9b0; background: linear-gradient(180deg,rgba(255,200,90,.22),rgba(150,100,20,.18)); border: 1px solid rgba(255,200,90,.5); cursor: pointer; padding: 0 12px }
-#app .start-screen .start-shortcuts #home-season .hp-crown { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: rgba(255,200,90,.16) }
-#app .start-screen .start-shortcuts #home-season .hp-crown svg { width: 20px; height: 20px }
+    const HP_CSS = `#app .start-screen.hp3 { display: flex; flex-direction: column; gap: 0; padding: 0 12px; min-height: calc(100dvh - 100px); background: radial-gradient(130% 55% at 50% 0%, #0f3f28 0%, #082017 48%, #04110b 100%) }
+#app .hp3 { --hp-ol: 48px; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --gold-d: #8a5a09; --cream: #fff4d6 }
+#app .hp3-hero { position: relative; flex: 1 0 auto; margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); aspect-ratio: 1958 / 1000; background: transparent }
+#app .hp3-hero::before { content: ""; position: absolute; top: calc(-14px - var(--sat, 0px)); left: -6.5%; right: -6.5%; bottom: calc(var(--hp-ol) - 44px); background: url(assets/home/hero.webp) 50% 0 / 100% auto no-repeat; pointer-events: none }
+#app .hp3-hero::after { content: none }
+#app .hp3-top { position: absolute; inset: 0 0 auto 0; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }
+#app .hp3-user { display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: none; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent }
+#app .hp3-user:active { transform: scale(.985) }
+#app .hp3-ava { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: conic-gradient(from 200deg, #8a5a09, #ffe9a8 18%, #c98a14 42%, #ffe9a8 62%, #8a5a09 82%, #ffe9a8); box-shadow: 0 4px 14px rgba(0,0,0,.6), 0 0 14px rgba(245,196,81,.3) }
+#app .hp3-ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1.5px solid #06180f }
+#app .hp3-crown { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 13px; height: 13px; color: var(--gold-a); filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)) }
+#app .hp3-user-tx { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 0; max-width: 100%; flex: 0 1 auto }
+#app .hp3-user-tx b { font: 900 13px/1.1 Cairo, sans-serif; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.95); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#app .hp3-user-tx small { font: 700 9px/1 Cairo, sans-serif; color: #d8ecdf; text-shadow: 0 1px 3px rgba(0,0,0,.95); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#app .hp3-user-tx small i { font-style: normal; color: var(--gold-a); font-weight: 900 }
+#app .hp3-bar { display: block; height: 4px; border-radius: 3px; background: rgba(2,14,9,.9); box-shadow: inset 0 0 0 1px rgba(245,196,81,.3); overflow: hidden }
+#app .hp3-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #c98a14, #ffe9a8 55%, #f5c451); box-shadow: 0 0 8px rgba(245,196,81,.7) }
+#app .hp3-cur { display: flex; align-items: center; gap: 6px; flex: none; padding: 3px 4px 3px 3px; border-radius: 999px; border: 1px solid rgba(214,182,74,.45); background: linear-gradient(180deg, rgba(10,16,8,.94), rgba(4,10,6,.96)); box-shadow: 0 3px 12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06); direction: ltr }
+#app .hp3-coin { width: 21px; height: 21px; padding: 2px; border-radius: 50%; display: grid; place-items: center; color: #8a5a09; background: radial-gradient(circle at 32% 26%, #fff3c4, #f5c451 52%, #b8800f 100%); border: 1px solid #ffe9a8; box-shadow: 0 0 9px rgba(245,196,81,.5), inset 0 0 0 1.5px rgba(138,90,9,.35) }
+#app .hp3-coin svg { width: 13px; height: 13px; display: block }
+#app .hp3-cur b { font: 900 12.5px/1 Cairo, sans-serif; color: #fff; letter-spacing: .2px; text-shadow: 0 1px 3px rgba(0,0,0,.8) }
+#app .hp3-plus { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(245,196,81,.75); padding: 0 0 1px; font: 900 12px/1 Cairo, sans-serif; color: #ffe9a8; background: rgba(6,14,9,.6); box-shadow: inset 0 0 6px rgba(245,196,81,.15) }
+#app .hp3-actions { display: flex; align-items: center; gap: 13px; flex: none }
+#app .hp3-ico { position: relative; z-index: 2; width: 25px; height: 25px; padding: 0; border: 0; background: none; display: block; line-height: 0; color: #fff3d0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.95)) drop-shadow(0 0 6px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent }
+#app .hp3-ico:active { transform: scale(.92) }
+#app .hp3-ico .start-icon-badge { position: absolute; top: -5px; left: -6px; right: auto; min-width: 10px; height: 10px; padding: 0 2px; border-radius: 5px; background: linear-gradient(135deg, #ff5a4d, #d02318); color: #fff; font: 900 7px/10px Cairo, sans-serif; text-align: center; border: 1px solid #06180f; box-shadow: 0 0 6px rgba(255,90,77,.55) }
+#app .hp3-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: calc(-1 * var(--hp-ol)); margin-bottom: 0; position: relative; z-index: 2 }
+#app .hp3-card { position: relative; display: block; aspect-ratio: 1.4545; padding: 0; border: 0; background: none; border-radius: 14px; -webkit-tap-highlight-color: transparent; transition: transform .12s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) }
+#app .hp3-card:active { transform: scale(.97) }
+#app .hp3-card img { display: block; width: 100%; height: 100%; object-fit: fill; border-radius: 14px }
+#app .hp3-dcard { display: block; width: 100%; margin-top: 14px; padding: 0; border: 0; border-radius: 14px; background: none; -webkit-tap-highlight-color: transparent; transition: transform .12s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) }
+#app .hp3-dcard:active { transform: scale(.985) }
+#app .hp3-dcard img { display: block; width: 100%; height: auto; border-radius: 14px }
+#app .hp3-drow { display: flex; gap: 10px; margin-top: 14px; margin-bottom: 4px }
+#app .hp3-reward { flex: 2.1; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 4px; height: 88px; padding: 8px 9px 9px; border-radius: 14px; border: 1px solid rgba(245,196,81,.46); background: linear-gradient(160deg, rgba(11,33,30,.96), rgba(3,11,9,.98)); box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06); -webkit-tap-highlight-color: transparent }
+#app .hp3-reward:active { transform: scale(.985) }
+#app .hp3-gift { flex: none; width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(245,196,81,.3)); -webkit-mask-image: radial-gradient(closest-side, #000 72%, rgba(0,0,0,.35) 88%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, rgba(0,0,0,.35) 88%, transparent 100%) }
+#app .hp3-rw-t { font: 800 10px/1.1 Cairo, sans-serif; color: #fff6dd; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#app .hp3-rw-b { display: flex; align-items: center; gap: 7px; flex: 1; min-height: 0 }
+#app .hp3-rw-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px }
+#app .hp3-rw-l { display: flex; align-items: center; gap: 5px; font: 800 9.4px/1 Cairo, sans-serif; color: #fff6dd; white-space: nowrap; overflow: hidden }
+#app .hp3-rw-ok { flex: none; width: 17px; height: 17px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: radial-gradient(circle at 35% 28%, #3ee06f, #0aab34 62%, #077a24); box-shadow: 0 1px 3px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35) }
+#app .hp3-rw-ok svg { width: 10px; height: 10px; display: block }
+#app .hp3-rw-a { font: 700 8.6px/1 Cairo, sans-serif; color: #cfc094 }
+#app .hp3-claim { display: block; width: 100%; text-align: center; padding: 7px 0 6px; border-radius: 999px; font: 800 9.6px/1 Cairo, sans-serif; color: #2a1a02; background: linear-gradient(180deg, #ffe9a8, #f5c451 55%, #c98a14); box-shadow: 0 2px 8px rgba(245,196,81,.35), inset 0 1px 0 rgba(255,255,255,.6) }
+#app .hp3-claim.is-done { color: #dcdcdc; background: linear-gradient(180deg, #464649, #26262a); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2) }
+#app .hp3-friends { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 88px; padding: 0; border-radius: 14px; border: 1px solid rgba(245,196,81,.46); background: linear-gradient(150deg, rgba(24,52,36,.95), rgba(6,19,13,.97)); box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.07); -webkit-tap-highlight-color: transparent }
+#app .hp3-friends:active { transform: scale(.985) }
+#app .hp3-friends-ic { width: 19px; height: 19px; color: var(--gold-a) }
+#app .hp3-friends-t { font: 800 9px/1 Cairo, sans-serif; color: #fff6dd }
+#app .asset-slot { margin-top: 10px }
+@media (max-width: 384px) {
+  #app .hp3 { --hp-ol: 48px }
+  #app .hp3-grid { gap: 14px }
+  #app .hp3-top { gap: 5px; padding: 10px 10px 0 }
+  #app .hp3-user-tx b { font-size: 12px }
+  #app .hp3-user-tx small { font-size: 8.2px }
+  #app .hp3-ava { width: 40px; height: 40px }
+  #app .hp3-ico { width: 27px; height: 27px; padding: 5.5px }
+  #app .hp3-actions { gap: 3px }
+  #app .hp3-cur { padding: 2px 3px 2px 2px; gap: 5px }
+  #app .hp3-cur b { font-size: 11.5px }
+  #app .hp3-coin { width: 19px; height: 19px }
+  #app .hp3-plus { width: 16px; height: 16px; font-size: 11px }
+}
+@media (max-height: 745px) {
+  #app .hp3 { --hp-ol: 40px }
+  #app .hp3-grid { gap: 8px }
+  #app .hp3-reward, #app .hp3-friends { height: 76px }
+}
+@media (min-width: 420px) {
+  #app .hp3 { --hp-ol: 52px }
+  #app .hp3-grid { gap: 13px }
+  #app .hp3-reward, #app .hp3-friends { height: 94px }
+}
 `;
     function hpInjectStyle() {
       let st = document.getElementById("gg-home-pro");
       if (!st) { st = document.createElement("style"); st.id = "gg-home-pro"; document.head.appendChild(st); }
       st.textContent = HP_CSS;
+    }
+
+
+    /* ===== الرئيسية: بيانات كارت المكافأة اليومية ===== */
+    function dailyClaimedToday() {
+      try {
+        const raw = localStorage.getItem("gg_daily_v1");
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        const day = new Date().toDateString();
+        return !!(d && (d.lastClaim === day || d.day === day || d.date === day));
+      } catch (_) { return false; }
+    }
+    function dailyDayNumber() {
+      try {
+        const d = JSON.parse(localStorage.getItem("gg_daily_v1") || "{}");
+        const n = Number(d && (d.streak || d.day || d.count));
+        if (n > 0) return n;
+      } catch (_) { }
+      return 1;
     }
 
     function resetGameData() {
@@ -247,41 +226,100 @@
       const homeBenchCount = homeClub && Array.isArray(homeClub.bench) ? homeClub.bench.filter(Boolean).length : 0;
       const ownedCount = homeStarters.length + homeBenchCount + homeStoreCount;
       hpInjectStyle();
+      const hpName = (guestProgress && guestProgress.name) || (homeClub && (homeClub.name || homeClub.club)) || "لاعب GG";
+      const hpRating = homeRating === "—" ? 0 : Number(homeRating) || 0;
+      const hpPct = Math.max(4, Math.min(100, Math.round(hpRating)));
+      /* الديفيجن الحالي من نظام الليج (ديفيجن 10 → 1) */
+      let hpDiv = 0;
+      try {
+        const lgState = window.ggLeague && typeof window.ggLeague.load === "function" ? window.ggLeague.load() : null;
+        const lgOff = lgState && lgState.off;
+        if (lgOff && Number.isFinite(Number(lgOff.division))) hpDiv = Number(lgOff.division);
+      } catch (_) { hpDiv = 0; }
+      /* مكافأة الدخول اليومي: نفس نظام الهدية اليومية (GGDaily) — 7 أيام وبتتستلم مرة في اليوم */
+      let hpDaily = null;
+      try { hpDaily = window.GGDaily && typeof window.GGDaily.info === "function" ? window.GGDaily.info() : null; } catch (_) { hpDaily = null; }
+      const hpCanClaim = !!(hpDaily && hpDaily.canClaim);
+      const hpDay = hpDaily ? hpDaily.nextStreak : 1;
+      const hpDayReward = hpDaily ? hpDaily.reward : 0;
       app.innerHTML = `
-  <main class="start-screen" aria-label="شاشة بداية GG">
-    <header class="start-head">
-      <div class="start-head-icons"><button type="button" class="start-icon-btn" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button><button type="button" class="start-icon-btn is-gift" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button></div>
-      <div class="wallet-badge brand-wallet" aria-label="رصيد الكوينز"><span class="hp-coin">${HP_ICONS.ball}</span><b>${formatCoins(guestProgress.coins)}</b></div>
-    </header>
-    <section class="start-hero" aria-label="ابدأ رحلتك الكروية">
-      <div class="start-pitch" aria-hidden="true"><span class="start-goal top"></span><span class="start-goal bottom"></span></div>
-      <h1 class="start-title">ابني فريق أحلامك</h1>
+  <main class="start-screen hp3" aria-label="شاشة بداية GG">
+    <section class="hp3-hero" aria-label="ابدأ رحلتك الكروية">
+      <header class="hp3-top">
+        <div class="hp3-actions">
+          <button type="button" class="hp3-ico" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button>
+          <button type="button" class="hp3-ico" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button>
+        </div>
+        <div class="hp3-cur"><span class="hp3-coin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.7l5-.7z"/></svg></span><b>${formatCoins(guestProgress.coins)}</b><button type="button" class="hp3-plus" id="home-topup" aria-label="زود كوينز">+</button></div>
+        <button class="hp3-user" id="home-account" type="button" aria-label="حسابي">
+          <span class="hp3-ava"><img src="assets/icon-512.png" alt=""><span class="hp3-crown">${HP_ICONS.crown}</span></span>
+          <span class="hp3-user-tx">
+            <b>${esc(hpName)}</b>
+            <small>التقييم <i>${homeRating}</i>${hpDiv ? ` · ديفيجن ${hpDiv}` : ""}</small>
+            <span class="hp3-bar"><i style="width:${hpPct}%"></i></span>
+          </span>
+        </button>
+      </header>
     </section>
-    <button class="hp-stats" id="home-team-summary" type="button" aria-label="افتح تشكيلتي">
-      <span class="hp-stat"><b class="hp-stat-r">${homeRating}</b><small>${homeCost ? `خارج المركز <span dir="ltr" style="color:#ffb4a8">-${homeCost}</span>` : "التقييم"}</small></span>
-      <span class="hp-stat"><b dir="ltr">${homeClub ? esc(formationById(homeClub.formation).id) : "—"}</b><small>الخطة</small></span>
-      <span class="hp-stat"><b>${homeStarters.length}/11</b><small>لاعب</small></span>
-      <span class="hp-players-chip"><span class="hp-pl-ic">${HP_ICONS.users}</span><b>${ownedCount}</b></span>
-      <span class="hp-stat-go" aria-hidden="true">${HP_ICONS.chev}</span>
+    <section class="hp3-grid" aria-label="أوضاع اللعب">
+      <button class="hp3-card" id="hp-mode-draft" type="button" aria-label="دريفت">
+        <img src="assets/home/card-draft.webp" alt="دريفت">
+      </button>
+      <button class="hp3-card" id="hp-mode-online" type="button" aria-label="المباريات أونلاين">
+        <img src="assets/home/card-online.webp" alt="المباريات أونلاين">
+      </button>
+      <button class="hp3-card" id="hp-mode-season" type="button" aria-label="الموسم">
+        <img src="assets/home/card-season.webp" alt="الموسم">
+      </button>
+      <button class="hp3-card" id="hp-mode-events" type="button" aria-label="الفعاليات الخاصة">
+        <img src="assets/home/card-events.webp" alt="الفعاليات الخاصة">
+      </button>
+      <button class="hp3-card" id="hp-mode-market" type="button" aria-label="السوق">
+        <img src="assets/home/card-market.webp" alt="السوق">
+      </button>
+      <button class="hp3-card" id="hp-mode-clubs" type="button" aria-label="الأندية">
+        <img src="assets/home/card-clubs.webp" alt="الأندية">
+      </button>
+    </section>
+    <button class="hp3-dcard" id="hp-mode-daily" type="button" aria-label="التحديات اليومية">
+      <img src="assets/home/card-daily.webp" alt="التحديات اليومية">
     </button>
-    <div class="start-actions">
-      <button class="start-play" id="go"><span>ابدأ اللعب</span><span class="hp-play-ic" aria-hidden="true">${HP_ICONS.play}</span></button>
+    <div class="hp3-drow">
+      <button class="hp3-reward" id="hp-daily" type="button">
+        <b class="hp3-rw-t">مكافأة الدخول اليومي</b>
+        <span class="hp3-rw-b">
+          <span class="hp3-rw-col">
+            <span class="hp3-rw-l">${hpCanClaim ? "" : `<i class="hp3-rw-ok">${HP_ICONS.check}</i>`}<span>يوم ${hpDay}</span><span class="hp3-rw-a">+${formatCoins(hpDayReward)}</span></span>
+            <span class="hp3-claim${hpCanClaim ? "" : " is-done"}">${hpCanClaim ? "استلم" : "تم الاستلام"}</span>
+          </span>
+          <img class="hp3-gift" src="assets/home/gift.webp" alt="">
+        </span>
+      </button>
+      <button class="hp3-friends" id="hp-friends" type="button">
+        <span class="hp3-friends-ic">${HP_ICONS.users}</span>
+        <span class="hp3-friends-t">الأصدقاء</span>
+      </button>
     </div>
-    <nav class="start-shortcuts" aria-label="اختصارات اللعبة">
-      <button class="gg-pass-chip" id="home-season" type="button" aria-label="GG PASS"><span class="hp-crown" aria-hidden="true">${HP_ICONS.crown}</span><span>GG PASS</span></button>
-      <button class="start-shortcut" id="home-market"><span class="hp-sc-ic">${HP_ICONS.cart}</span><span>السوق</span></button>
-      <button class="start-shortcut" id="home-packs"><span class="hp-sc-ic">${HP_ICONS.pack}</span><span>حزم</span><small>${freePackChances}</small></button>
-    </nav>
     <div class="asset-slot" id="asset-slot"></div>
   </main>`;
-      $("go").onclick = () => { buzz(8); screenModes() };
-      $("home-team-summary").onclick = screenMyTeam;
-      $("home-market").onclick = () => openMarket("ALL", null, "home");
-      $("home-packs").onclick = () => screenPacks(false);
-      const homeNotifsBtn = $("home-notifs");
-      if (homeNotifsBtn) homeNotifsBtn.onclick = () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); };
-      const homeGiftsBtn = $("home-gifts");
-      if (homeGiftsBtn) homeGiftsBtn.onclick = () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); };
+      const hpOn = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+      hpOn("home-account", () => { if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open(); });
+      hpOn("home-topup", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
+      hpOn("home-notifs", () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); });
+      hpOn("home-gifts", () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); });
+      hpOn("hp-daily", () => {
+        if (window.GGDaily && typeof window.GGDaily.claim === "function") window.GGDaily.claim();
+        else if (typeof toast === "function") toast("الهدية اليومية مش جاهزة دلوقتي");
+      });
+      hpOn("hp-friends", () => { if (typeof window.screenFriends === "function") window.screenFriends(); });
+      hpOn("hp-mode-draft", () => { buzz(8); if (typeof screenDraftModes === "function") screenDraftModes(); });
+      hpOn("hp-mode-online", () => { buzz(8); if (typeof screenModes === "function") screenModes(); });
+      hpOn("hp-mode-season", () => { buzz(8); if (window.ggLeague && typeof window.ggLeague.open === "function") window.ggLeague.open(); });
+      hpOn("hp-mode-events", () => { buzz(8); if (typeof screenEvents === "function") screenEvents(); });
+      hpOn("hp-mode-market", () => { buzz(8); openMarket("ALL", null, "home"); });
+      hpOn("hp-mode-clubs", () => { buzz(8); if (typeof screenMyTeam === "function") screenMyTeam(); });
+      /* التحديات اليومية: لسه مش موجودة في اللعبة — بنقول للاعب إنها جاية */
+      hpOn("hp-mode-daily", () => { buzz(8); if (typeof toast === "function") toast("التحديات اليومية جاية قريبًا"); });
       if (typeof window.renderAssetPanel === "function") window.renderAssetPanel();
       hpMountAccountActions();
       showWelcomeGuide();

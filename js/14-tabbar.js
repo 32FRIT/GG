@@ -30,13 +30,14 @@
 
   var CSS = [
     ":root{--gg-bar-h:68px;--gg-bar-gap:12px}",
-    ".gg-tabbar{position:fixed;left:14px;right:14px;bottom:calc(var(--gg-bar-gap) + env(safe-area-inset-bottom,0px));height:var(--gg-bar-h);display:none;gap:4px;align-items:center;padding:6px;border-radius:28px;direction:ltr;z-index:900;max-width:520px;margin-inline:auto;",
-    "background:linear-gradient(180deg,#11603f 0%,#083a25 62%,#052a1a 100%);border:3px solid #04281a;box-shadow:0 12px 26px -6px rgba(0,0,0,.6),0 4px 0 rgba(2,20,13,.55),inset 0 2px 0 rgba(255,255,255,.20)}",
+    ".gg-tabbar{position:fixed;left:12px;right:12px;bottom:calc(var(--gg-bar-gap) + env(safe-area-inset-bottom,0px));height:var(--gg-bar-h);display:none;gap:4px;align-items:center;padding:6px;border-radius:26px;direction:ltr;z-index:900;max-width:520px;margin-inline:auto;",
+    "background:linear-gradient(180deg,rgba(15,44,30,.95) 0%,rgba(6,24,17,.97) 60%,rgba(4,16,12,.98) 100%);border:1.5px solid rgba(245,196,81,.32);box-shadow:0 18px 40px -14px rgba(0,0,0,.95),0 0 22px rgba(245,196,81,.12),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}",
     "body.gg-bar-on .gg-tabbar{display:flex}",
-    ".gg-tab{flex:1;height:56px;border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 10.5px Cairo,sans-serif;color:#a7e6c9;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}",
-    ".gg-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}",
-    ".gg-tab.on{color:#04281a;background:linear-gradient(180deg,#8df9bf 0%,#33d98c 40%,#14ab6d 100%);border:2.5px solid #04281a;box-shadow:0 4px 0 #04281a,inset 0 2px 0 rgba(255,255,255,.62)}",
-    ".gg-tab.on svg{fill:rgba(4,40,26,.28);stroke:#04281a}",
+    ".gg-tab{flex:1;height:56px;border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 10.5px Cairo,sans-serif;color:#e8d8a8;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}",
+    ".gg-tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(245,196,81,.28))}",
+    ".gg-tab.on svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}",
+    ".gg-tab.on{color:#3a2405;background:radial-gradient(120% 130% at 50% 0%,#fff3c4 0%,#f5c451 46%,#c98a14 100%);border:1px solid rgba(255,240,190,.95);box-shadow:0 0 0 1px rgba(4,21,13,.55),0 0 26px rgba(245,196,81,.6),inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 14px rgba(255,255,255,.3)}",
+    ".gg-tab.on svg{fill:rgba(58,36,5,.25);stroke:#3a2405;filter:none}",
     /* مساحة سفلية لكل الشاشات اللي عليها الشريط */
     "body.gg-bar-on #app{padding-bottom:calc(var(--gg-bar-h) + var(--gg-bar-gap) + 16px + env(safe-area-inset-bottom,0px)) !important}",
     /* مفيش رجوع جوه التبويب الأساسي */
