@@ -93,18 +93,9 @@
 
   /* ---------- الدخول ---------- */
   function open() {
-    /* موسم GG على السيرفر: الحالة بتيجي من السيرفر الأول، ولو مفيش نروح لاختيار الدوري */
-    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
-      window.ggSeasonServer.boot().then(function (res) {
-        if (res && res.state) { S = res.state; EN.save(S); return screenSeasonHub(); }
-        return screenSeasonPick();
-      }, function () {
-        S = EN.load();
-        if (!S) return screenSeasonPick();
-        return screenSeasonHub();
-      });
-      return;
-    }
+    /* مود الموسم بقى أونلاين: أول شاشة هي الليجات (كام لاعب، مين واخد أنهي فريق،
+       واللي لسه في الانتظار). الضيف بيكمل على الموسم المحلي زي الأول. */
+    if (serverReady()) return screenSeasonLeagues();
     S = EN.load();
     if (!S) return screenSeasonPick();
     if (EN.catchUp(S, Date.now())) EN.save(S);
@@ -194,7 +185,10 @@
       '<button type="button" id="ssMarket">' + icon("cart") + 'السوق</button>' +
       '</nav></main>',
       () => {
-        el("ssBack").onclick = function () { if (typeof screenModes === "function") screenModes(); };
+        el("ssBack").onclick = function () {
+          if (LOBBY && LOBBY.id) return screenSeasonLobby(LOBBY_LEAGUE);
+          if (typeof screenModes === "function") screenModes();
+        };
         el("ssBell").onclick = screenSeasonNews;
         el("ssSquad").onclick = screenSeasonSquad;
         el("ssTrain").onclick = screenSeasonTraining;
@@ -1010,8 +1004,242 @@
     paint(gf, ga);
   }
 
+  /* ================= لوبي الموسم الأونلاين =================
+     أول شاشة في المود بقت شاشة الليجات: كام لاعب، مين واخد أنهي فريق، واللي لسه في الانتظار.
+     الاسم بيظهر هنا بس — الموسم والجداول والخصوم ما بيعرفوش مين اللاعب ورا الفريق.
+     اللاعب بياخد فريق من أندية الدوري، وبعدها فترة انتظار بيجهّز فيها (تشكيلة/سوق/تدريب)،
+     ولو الأماكن فضلت فاضية بتتحول CPU عند القفل. والانسحاب بيتأكد الأول. */
+
+  let LEAGUE_ROWS = null;      /* آخر قايمة لوبيهات من السيرفر */
+  let LOBBY = null;            /* اللوبي المفتوح على الشاشة */
+  let LOBBY_LEAGUE = null;
+
+  const LOBBY_ERR = {
+    no_session: "محتاج تسجّل دخول الأول",
+    bad_lobby: "اللوبي مش موجود",
+    no_club: "اختار فريق الأول",
+    club_taken: "الفريق ده اتاخد — اختار غيره",
+    already_in_lobby: "انت في لوبي تاني لنفس الدوري — انسحب منه الأول",
+    lobby_full: "الليج اتملى",
+    prep_over: "فترة الانتظار خلصت — استنى الجولة الجاية",
+    lobby_closed: "اللوبي اتقفل والموسم بدأ",
+    lobby_live: "الليج بدأ — مش ينفع تنسحب دلوقتي",
+    not_seated: "انت مش في اللوبي",
+    prep_running: "لسه في وقت انتظار — صاحب اللوبي بس يقفل بدري",
+    network: "النت قطع — جرّب تاني",
+    timeout: "السيرفر اتأخر — جرّب تاني"
+  };
+  function lobbyErr(err) {
+    const code = err && (err.code || err.message) ? String(err.code || err.message) : "";
+    const key = code.split(":")[0].replace(/^join_|^leave_|^close_|^lobby_/, "");
+    return LOBBY_ERR[code] || LOBBY_ERR[key] || "حصلت مشكلة — جرّب تاني";
+  }
+  function serverReady() {
+    return !!(window.ggSeasonServer && typeof window.ggSeasonServer.ready === "function" && window.ggSeasonServer.ready());
+  }
+  function mySeasonDone() {
+    const local = EN.load();
+    if (!local || !LOBBY) return false;
+    return !!(local.done && local.leagueId === LOBBY.league);
+  }
+
+  /* ---------- شاشة الليجات ---------- */
+  function screenSeasonLeagues() {
+    if (!serverReady()) {
+      toast("لوبي الموسم للسجّلة بس — سجّل دخول وجرّب تاني");
+      return screenSeasonPick();
+    }
+    paint('<main class="ss ss-leagues">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الليجات</h1><span class="ss-top-sp"></span></header>' +
+      '<p class="ss-lead">اختار دوري، خد فريق، وجهّز قبل ما وقت الانتظار يخلص. الأماكن الفاضية بتبقى CPU.</p>' +
+      '<div class="ss-list" id="ssLeagueList"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
+      () => { el("ssBack").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); }; });
+    window.ggSeasonServer.lobbies().then(function (res) {
+      LEAGUE_ROWS = (res && res.lobbies) || [];
+      paintLeagues();
+    }, function (err) {
+      const box = el("ssLeagueList");
+      if (box) box.innerHTML = '<p class="ss-empty">' + esc2(lobbyErr(err)) + '</p>';
+    });
+  }
+  function lobbyOfLeague(leagueId) {
+    const rows = LEAGUE_ROWS || [];
+    return rows.find(l => l.league === leagueId && l.status === "wait") ||
+      rows.find(l => l.league === leagueId) || null;
+  }
+  function paintLeagues() {
+    const box = el("ssLeagueList");
+    if (!box) return;
+    const leagues = EN.leagues();
+    if (!leagues.length) { box.innerHTML = '<p class="ss-empty">مفيش دوري جاهز</p>'; return; }
+    box.innerHTML = leagues.map(function (l) {
+      const lobby = lobbyOfLeague(l.id);
+      const c = lobby ? EN.lobbyCounts(lobby) : null;
+      const st = lobby ? EN.lobbyStatus(lobby, mySeasonDone()) : null;
+      const sub = c
+        ? (c.humans + " لاعب · " + c.free + " مكان فاضي")
+        : "مفيش لوبي — ابدأ واحد";
+      return '<button class="ss-pick ss-lg" type="button" data-lg="' + esc2(l.id) + '">' +
+        '<img class="ss-pick-logo" src="./assets/leagues/' + esc2(l.logo) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
+        '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b>' +
+        '<small>' + l.clubs.length + ' نادي · ' + esc2(sub) + '</small></span>' +
+        '<span class="ss-lg-chip ' + (st ? st.key : 'open') + '">' + (st ? st.label : 'ابدأ') + '</span>' +
+        '</button>';
+    }).join("");
+    box.querySelectorAll("[data-lg]").forEach(function (b) {
+      b.onclick = function () { openLeagueLobby(b.dataset.lg); };
+    });
+  }
+
+  /* ---------- فتح لوبي الدوري ---------- */
+  function openLeagueLobby(leagueId) {
+    if (!serverReady()) return toast("لوبي الموسم للسجّلة بس");
+    LOBBY_LEAGUE = leagueId;
+    const known = lobbyOfLeague(leagueId);
+    const load = id => window.ggSeasonServer.lobbyState(id).then(function (st) {
+      LOBBY = st; return screenSeasonLobby(leagueId);
+    }, function (err) { toast(lobbyErr(err)); });
+    if (known && known.id) return load(known.id);
+    window.ggSeasonServer.openLobby(leagueId).then(function (res) {
+      if (!res || !res.id) return toast("مش قادر أفتح اللوبي دلوقتي");
+      return load(res.id);
+    }, function (err) { toast(lobbyErr(err)); });
+  }
+
+  /* ---------- شاشة اللوبي ---------- */
+  function screenSeasonLobby(leagueId) {
+    if (!LOBBY) return screenSeasonLeagues();
+    const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
+    const counts = EN.lobbyCounts(LOBBY);
+    const st = EN.lobbyStatus(LOBBY, mySeasonDone());
+    const mine = EN.lobbyMine(LOBBY);
+    const left = EN.lobbyPrepLeft(LOBBY);
+    const waiting = st.key === "wait";
+    const free = waiting ? EN.lobbyFreeClubs(leagueId, LOBBY) : [];
+    const taken = EN.lobbyTable(LOBBY);
+
+    const hero = '<section class="ss-hero ss-lobby-hero">' +
+      '<span class="ss-venue">' + esc2(league.ar || league.name) + ' · ' + counts.seats + ' مكان</span>' +
+      '<div class="ss-vs"><div class="ss-vs-txt"><b>' + (mine ? esc2(mine.club) : 'لسه من غير فريق') + '</b>' +
+      '<small>' + esc2(st.hint) + '</small>' +
+      (waiting && left > 0
+        ? '<em class="ss-clock" id="ssLobbyClock">' + EN.countdown(left) + '</em>'
+        : '<em class="ss-open">' + esc2(st.label) + '</em>') +
+      '</div><span class="ss-lobby-badge ' + st.key + '">' + esc2(st.label) + '</span></div>' +
+      '<div class="ss-lobby-stats">' +
+      '<span><b>' + counts.humans + '</b>لاعبين</span>' +
+      '<span><b>' + counts.free + '</b>أماكن فاضية</span>' +
+      '<span><b>' + counts.cpu + '</b>CPU</span>' +
+      '</div></section>';
+
+    const takenHTML = taken.length
+      ? taken.map(function (s) {
+        return '<div class="ss-seat' + (s.me ? ' me' : '') + '">' + crest(s.club, 28) +
+          '<span class="ss-seat-txt"><b>' + esc2(s.club) + '</b>' +
+          '<small>' + (s.cpu ? 'CPU' : esc2(s.name || 'لاعب')) + '</small></span>' +
+          (s.me ? '<span class="ss-seat-tag you">أنت</span>' : (s.cpu ? '<span class="ss-seat-tag cpu">CPU</span>' : '')) +
+          '</div>';
+      }).join("")
+      : '<p class="ss-empty">محدش خد فريق لسه</p>';
+
+    const freeHTML = free.length
+      ? free.map(function (c) {
+        return '<button class="ss-club ss-free" type="button" data-take="' + esc2(c.club) + '">' +
+          crest(c.club, 28) +
+          '<span class="ss-club-txt"><b>' + esc2(c.club) + '</b><small>' + c.depth + ' كارت</small></span>' +
+          '<span class="ss-club-ovr">' + c.rating + '</span></button>';
+      }).join("")
+      : '<p class="ss-empty">مفيش فريق فاضي</p>';
+
+    const acts = mine
+      ? '<nav class="ss-acts ss-lobby-acts">' +
+        '<button type="button" class="ss-btn" id="ssLobbyPrep">جهّز فريقك</button>' +
+        '<button type="button" class="ss-btn ghost ss-danger" id="ssLobbyLeave">انسحاب</button></nav>'
+      : '<p class="ss-lobby-hint">اختار فريق من الليستة اللي تحت عشان تاخد مكانك</p>';
+
+    paint('<main class="ss ss-lobby">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button>' +
+      '<h1>' + esc2(league.ar || league.name) + '</h1><span class="ss-top-sp"></span></header>' +
+      hero +
+      '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتاخدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
+      '<div class="ss-seats">' + takenHTML + '</div></section>' +
+      (waiting ? '<section class="ss-box"><div class="ss-box-head"><b>فرق فاضية</b><span>' + free.length + '</span></div>' +
+        '<div class="ss-free-list">' + freeHTML + '</div></section>' : '') +
+      acts + '</main>',
+      function () {
+        el("ssBack").onclick = screenSeasonLeagues;
+        const clock = el("ssLobbyClock");
+        if (clock) {
+          tickTimer = setInterval(function () {
+            const ms = EN.lobbyPrepLeft(LOBBY);
+            if (ms <= 0) { stopTick(); return screenSeasonLobby(leagueId); }
+            clock.textContent = EN.countdown(ms);
+          }, 1000);
+        }
+        const prep = el("ssLobbyPrep");
+        if (prep) prep.onclick = function () { prepSeason(mine ? mine.club : null); };
+        const leave = el("ssLobbyLeave");
+        if (leave) leave.onclick = function () { confirmWithdraw(); };
+        root().querySelectorAll("[data-take]").forEach(function (b) {
+          b.onclick = function () { joinSeat(b.dataset.take); };
+        });
+      });
+  }
+
+  /* ---------- الانضمام لفريق ---------- */
+  function joinSeat(club) {
+    if (!LOBBY || !LOBBY.id) return;
+    window.ggSeasonServer.joinLobby(LOBBY.id, club).then(function () {
+      return window.ggSeasonServer.lobbyState(LOBBY.id);
+    }).then(function (st) {
+      LOBBY = st;
+      toast("خدت " + club);
+      screenSeasonLobby(LOBBY_LEAGUE);
+    }, function (err) { toast(lobbyErr(err)); });
+  }
+
+  /* ---------- الانسحاب بتأكيد ---------- */
+  function confirmWithdraw() {
+    if (!LOBBY) return;
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>تنسحب من الليج؟</b>' +
+      '<p>فريقك ومكانك هيتسيبوا فاضيين، ولو رجعت ممكن تلاقي الفريق ده اتاخد.</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn danger" data-yes="1">انسحاب</button>' +
+      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-yes]").onclick = function () {
+      sheet.remove();
+      window.ggSeasonServer.leaveLobby(LOBBY.id).then(function () {
+        LOBBY = null;
+        toast("انسحبت من الليج");
+        screenSeasonLeagues();
+      }, function (err) { toast(lobbyErr(err)); });
+    };
+  }
+
+  /* ---------- تجهيز الفريق (نفس شاشات الموسم) ---------- */
+  function prepSeason(club) {
+    if (!club) return toast("اختار فريق الأول");
+    if (!serverReady()) return toast("السيرفر مش متاح");
+    window.ggSeasonServer.boot().then(function (res) {
+      if (res && res.state) {
+        S = res.state; EN.save(S);
+        toast("فريقك جاهز — عدّل براحتك");
+        return screenSeasonHub();
+      }
+      return startSeason(LOBBY_LEAGUE, club);
+    }, function () { return startSeason(LOBBY_LEAGUE, club); });
+  }
+
   window.ggSeason = {
     open: open, hub: screenSeasonHub, pick: screenSeasonPick, squad: screenSeasonSquad,
+    leagues: screenSeasonLeagues, lobby: screenSeasonLobby,
     report: screenSeasonReport, market: screenSeasonMarket, training: screenSeasonTraining,
     news: screenSeasonNews, end: screenSeasonEnd, play: playSeasonMatch,
     art: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>' +

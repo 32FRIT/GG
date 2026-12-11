@@ -139,6 +139,16 @@
 
   function claim() { return call("claim", {}); }
 
+
+  /* ---------- لوبي الموسم الأونلاين ---------- */
+  /* كل النداءات دي بترجع رد السيرفر زي ما هو؛ الشكل والقواعد في 07a. */
+  function lobbies(league) { return call("lobby_list", league ? { league: league } : {}); }
+  function openLobby(league) { return call("lobby_create", { league: league }); }
+  function joinLobby(id, club) { return call("lobby_join", { id: id, club: club }); }
+  function leaveLobby(id) { return call("lobby_leave", { id: id }); }
+  function lobbyState(id) { return call("lobby_state", { id: id }); }
+  function closeLobby(id) { return call("lobby_close", { id: id }); }
+
   window.ggSeasonServer = {
     ready: signedIn,
     call: call,
@@ -146,6 +156,8 @@
     boot: boot, start: start,
     saveXI: saveXI, train: train, market: market, buy: buy, sell: sell, swap: swap,
     play: play, finish: finish, claim: claim,
+    lobbies: lobbies, openLobby: openLobby, joinLobby: joinLobby, leaveLobby: leaveLobby,
+    lobbyState: lobbyState, closeLobby: closeLobby,
     logChange: logChange, takeLog: takeLog, clearLog: clearLog
   };
 })();

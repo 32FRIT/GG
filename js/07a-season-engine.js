@@ -464,6 +464,57 @@
   /* نادي اللاعب الحالي */
   function myClub(season) { return season.clubs.find(c => c.id === "me"); }
 
+  /* ---------- لوبي الموسم الأونلاين ----------
+     قواعد اللوبي عايشة هنا زي باقي منطق الموسم: عدد الأماكن، الفرق المتاحة،
+     معنى الحالة (انتظار/شغال/خلص)، والوقت الباقي من فترة الانتظار.
+     السيرفر بيخزّن الأماكن بس، والشاشات بتقرأ من الدوال دي. */
+  function leagueSeats(leagueId) {
+    const l = leagueById(leagueId);
+    return l ? l.clubs.length : 0;
+  }
+  function leagueClubs(leagueId) {
+    const l = leagueById(leagueId);
+    if (!l) return [];
+    return l.clubs.map(c => ({ club: c.club, rating: c.rating, depth: c.depth }));
+  }
+  function lobbyTable(lobby) {
+    return (lobby && Array.isArray(lobby.table)) ? lobby.table : [];
+  }
+  /* الأرقام اللي شاشة الليجات بتعرضها: كام لاعب، كام CPU، كام مكان لسه فاضي */
+  function lobbyCounts(lobby) {
+    const seats = Number(lobby && lobby.seats) || 0;
+    const table = lobbyTable(lobby);
+    /* السيرفر بيبعت العدادات جاهزة؛ لو مش موجودة بنحسبها من الأماكن */
+    const humans = Number.isFinite(Number(lobby && lobby.humans)) ? Number(lobby.humans) : table.filter(s => !s.cpu).length;
+    const cpu = Number.isFinite(Number(lobby && lobby.cpu)) ? Number(lobby.cpu) : table.filter(s => s.cpu).length;
+    const taken = table.length || (humans + cpu);
+    /* بعد القفل الأماكن كلها بقت CPU، فمفيش «مكان فاضي» */
+    const free = (lobby && lobby.status === "live") ? 0 : Math.max(0, seats - taken);
+    return { seats: seats, humans: humans, cpu: cpu, taken: Math.min(seats || taken, taken), free: free };
+  }
+  function lobbyMine(lobby) {
+    return lobbyTable(lobby).find(s => s.me) || null;
+  }
+  /* انتظار / شغال / خلص.
+     «خلص» بتتحدد من موسم اللاعب نفسه، لأن السيرفر عنده انتظار وشغال بس. */
+  function lobbyStatus(lobby, mySeasonDone) {
+    const live = !!(lobby && lobby.status === "live");
+    if (live) {
+      if (mySeasonDone) return { key: "done", label: "خلص", hint: "موسمك في الليج ده خلص" };
+      return { key: "live", label: "شغال", hint: "الليج بدأ والأماكن الفاضية بقت CPU" };
+    }
+    return { key: "wait", label: "انتظار", hint: "الكل بيجهّز فريقه" };
+  }
+  function lobbyPrepLeft(lobby, at) {
+    const until = Number(lobby && (lobby.prepUntil || lobby.prep_until)) || 0;
+    return Math.max(0, until - (at || now()));
+  }
+  /* الفرق اللي لسه فاضية: أندية الدوري ناقص اللي اتاخدوا */
+  function lobbyFreeClubs(leagueId, lobby) {
+    const taken = new Set(lobbyTable(lobby).map(s => String(s.club || "").toLowerCase()));
+    return leagueClubs(leagueId).filter(c => !taken.has(String(c.club).toLowerCase()));
+  }
+
   window.GGSeasonEngine = {
     KEY: KEY, ROUND_HOUR: ROUND_HOUR, ROUNDS: ROUNDS, CLUB_COUNT: CLUB_COUNT, TRAIN_MAX: TRAIN_MAX,
     roundsOf: roundsOf,
@@ -472,6 +523,7 @@
     condOf, condPenalty, boostOf, banOf, effectiveRating, myXI, setMyXI, squadOf, playerOf,
     train, canTrain, marketList, buy, sell, swapXI, priceOf, sellValue,
     rewardsFor, newsPush, markNewsRead, timeLabel, countdown, styleOf, keyPlayers, myClub, applyPostMatch,
-    groupOf, GROUP_AR, pickXI, attackOf
+    groupOf, GROUP_AR, pickXI, attackOf,
+    leagueSeats, leagueClubs, lobbyTable, lobbyCounts, lobbyMine, lobbyStatus, lobbyPrepLeft, lobbyFreeClubs
   };
 })();

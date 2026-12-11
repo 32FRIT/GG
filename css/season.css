@@ -496,3 +496,61 @@ html:has(.ss){overflow:hidden}
 }
 .squad-screen.ss-squad-screen .squad-sheet .bench-grid::-webkit-scrollbar{display:none}
 .squad-screen.ss-squad-screen .squad-sheet .bench-slot{flex:1 1 44px; min-width:44px; max-width:58px}
+
+/* ================= لوبي الموسم الأونلاين · ستايل (css/season.css) ================= */
+/* نفس لغة .ss: أخضر غامق، حواف مستديرة، وحدود ناعمة. مفيش أي كلاس قديم اتغير. */
+
+/* ---------- شاشة الليجات ---------- */
+.ss-leagues .ss-list{display:flex; flex-direction:column; gap:8px}
+.ss-lg{position:relative; align-items:center}
+.ss-lg-chip{flex:0 0 auto; font-size:10px; font-weight:900; padding:4px 9px; border-radius:999px;
+  border:1px solid rgba(126,240,184,.34); color:#bdf7d8; background:rgba(4,40,26,.55); white-space:nowrap}
+.ss-lg-chip.wait{color:#ffe6a6; border-color:rgba(255,216,115,.45); background:rgba(255,216,115,.12)}
+.ss-lg-chip.live{color:#04130b; border-color:transparent; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+.ss-lg-chip.done{color:#cfe6da; border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08)}
+.ss-lg-chip.open{color:#bdf7d8}
+
+/* ---------- شاشة اللوبي ---------- */
+.ss-lobby{display:flex; flex-direction:column; gap:10px}
+.ss-lobby-hero{gap:8px}
+.ss-lobby-badge{align-self:flex-start; flex:0 0 auto; font-size:10.5px; font-weight:900; padding:5px 10px;
+  border-radius:999px; border:1px solid rgba(126,240,184,.34); color:#bdf7d8; background:rgba(4,40,26,.55)}
+.ss-lobby-badge.wait{color:#ffe6a6; border-color:rgba(255,216,115,.45); background:rgba(255,216,115,.12)}
+.ss-lobby-badge.live{color:#04130b; border-color:transparent; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+.ss-lobby-badge.done{color:#cfe6da; border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08)}
+.ss-lobby-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.ss-lobby-stats span{display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px;
+  border-radius:12px; font-size:10px; font-weight:700; color:var(--soft);
+  background:rgba(4,26,18,.55); border:1px solid var(--line)}
+.ss-lobby-stats b{font-size:15px; font-weight:900; color:#eafff5}
+
+.ss-seats{display:flex; flex-direction:column; gap:6px}
+.ss-seat{display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:12px;
+  background:rgba(4,26,18,.55); border:1px solid var(--line)}
+.ss-seat.me{border-color:rgba(46,224,138,.6); background:rgba(46,224,138,.12)}
+.ss-seat-txt{flex:1; min-width:0}
+.ss-seat-txt b{display:block; font-size:12.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-seat-txt small{display:block; font-size:10.5px; color:var(--soft); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-seat-tag{flex:0 0 auto; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px}
+.ss-seat-tag.you{color:#04130b; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+.ss-seat-tag.cpu{color:#cfe6da; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16)}
+
+.ss-free-list{display:flex; flex-direction:column; gap:6px}
+.ss-free{padding:7px 10px}
+.ss-free .ss-club-ovr{width:30px; height:30px; font-size:12px}
+
+.ss-lobby-acts{margin-top:auto}
+.ss-btn.danger{background:linear-gradient(180deg,#ff9d9d,#e5484d 60%,#a32226); color:#2a0506;
+  box-shadow:0 4px 0 #2a0506, inset 0 2px 0 rgba(255,255,255,.4)}
+.ss-confirm b{font-size:15px; font-weight:900}
+.ss-confirm p{margin:0; font-size:12px; line-height:1.65; color:var(--soft)}
+.ss-confirm-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ss-lobby-hint{margin:0; padding:10px 12px; border-radius:14px; text-align:center; font-size:12px; font-weight:700;
+  color:var(--soft); background:rgba(4,26,18,.55); border:1px solid var(--line)}
+
+/* اللوبي: الصناديق تاخد طولها الطبيعي، والصفحة هي اللي بتسكرول (مش قايمة جوّه قايمة) */
+.ss-lobby .ss-box, .ss-lobby .ss-hero, .ss-lobby .ss-acts, .ss-lobby .ss-lobby-hint{flex:0 0 auto}
+/* #app مقفول على طول الشاشة، فالشاشتين دول هما اللي بيسكرولوا جواه */
+.ss-lobby, .ss-leagues{height:100dvh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+.ss-lobby{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
