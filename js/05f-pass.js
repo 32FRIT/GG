@@ -87,15 +87,87 @@
 
       /* ---------- الهدية اليومية ---------- */
       const DAILY_REWARDS = [20000, 30000, 40000, 50000, 60000, 80000, 250000];
+      /* باكة الأسبوع المميزة: يوم 7 في السلسلة بيدّي باكة واحدة تفتح.
+         للمسجل السيرفر هو اللي بيعدّها (gg_daily)، وللضيف بنعدّها على الجهاز زي باقي حاجاته. */
+      const WEEK_KEY = "gg_week_v1";
+      /* آخر حالة جاية من السيرفر: اليوم والسلسلة محسوبين بساعة السيرفر، مش ساعة الموبايل.
+         gg_daily_state بترجع: today · last · streak · day · claimed · reward · premium · next_in */
+      const DAILY_SRV_KEY = "gg_daily_srv_v1";
+      let dailySrv = readJSON(DAILY_SRV_KEY, null);
+      let dailySrvBusy = false;
+      let dailySrvAt = 0;
       function dailyState() {
         const s = readJSON(DAILY_KEY, { last: "", streak: 0 });
         return { last: typeof s.last === "string" ? s.last : "", streak: Number.isSafeInteger(s.streak) && s.streak >= 0 ? s.streak : 0 };
       }
+      function localWeek() {
+        const w = readJSON(WEEK_KEY, { pending: 0 });
+        return { pending: Number.isSafeInteger(w.pending) && w.pending > 0 ? w.pending : 0 };
+      }
+      /* كام باكة مميزة مستنية للفتح دلوقتي */
+      function weekPending() {
+        if (srv() && dailySrv) return Math.max(0, Number(dailySrv.premium) || 0);
+        return localWeek().pending;
+      }
       function dailyInfo() {
+        /* المسجل: السيرفر هو المرجع. الضيف: ساعة الجهاز زي الأول. */
+        if (srv() && dailySrv && Number.isSafeInteger(dailySrv.day)) {
+          const elapsed = Math.max(0, Math.floor((Date.now() - (Number(dailySrv.at) || Date.now())) / 1000));
+          const nextIn = Math.max(0, (Number(dailySrv.next_in) || 0) - elapsed);
+          return {
+            /* عدّى نص الليل بتوقيت السيرفر: يوم جديد حتى لو الحالة القديمة لسه مقلوبة على الجهاز */
+            canClaim: dailySrv.claimed !== true || nextIn === 0,
+            nextStreak: dailySrv.day,
+            reward: dailySrv.reward,
+            premium: weekPending(),
+            nextIn,
+            source: "server",
+            state: { last: String(dailySrv.last || ""), streak: Number(dailySrv.streak) || 0 }
+          };
+        }
         const s = dailyState();
         const canClaim = s.last !== today();
         const nextStreak = canClaim ? (s.last === yesterday() ? (s.streak % 7) + 1 : 1) : s.streak;
-        return { canClaim, nextStreak, reward: DAILY_REWARDS[nextStreak - 1], state: s };
+        return { canClaim, nextStreak, reward: DAILY_REWARDS[nextStreak - 1], premium: localWeek().pending, nextIn: 0, source: "local", state: s };
+      }
+      /* بنسأل السيرفر عن حالة اليوم. الشاشة بترسم من الكاش فورًا وبعدها بتتظبط بالحقيقة. */
+      function refreshDaily(cb, force) {
+        const c = srv();
+        if (!c) { if (typeof cb === "function") cb(); return; }
+        if (dailySrvBusy) return;
+        /* مش بنسأل السيرفر كل ما الرئيسية تترسم: مرة كل 20 ثانية كفاية، إلا لو مستعجلين بعد استلام */
+        if (!force && dailySrvAt && Date.now() - dailySrvAt < 20000) { if (typeof cb === "function") cb(); return; }
+        dailySrvBusy = true;
+        dailySrvAt = Date.now();
+        c.rpc("gg_daily_state", {}).then(st => {
+          dailySrvBusy = false;
+          if (!st || !Number.isSafeInteger(st.day)) return;
+          const before = JSON.stringify(dailySrv);
+          dailySrv = {
+            today: String(st.today || ""), last: String(st.last || ""), streak: Number(st.streak) || 0,
+            day: st.day, claimed: st.claimed === true, reward: Number(st.reward) || 0,
+            premium: Math.max(0, Number(st.premium) || 0), next_in: Math.max(0, Number(st.next_in) || 0), at: Date.now()
+          };
+          writeJSON(DAILY_SRV_KEY, dailySrv);
+          if (JSON.stringify(dailySrv) !== before) refreshBadges();
+          if (typeof cb === "function") cb();
+        }).catch(() => {
+          dailySrvBusy = false;
+          /* السيرفر ماردش (نت مقطوع أو الدالة لسه مش موجودة): بنرجع لساعة الجهاز
+             بدل ما نعلّق اللاعب على حالة قديمة. الاستلام نفسه السيرفر لسه بيراجعه. */
+          if (dailySrv) { dailySrv = null; writeJSON(DAILY_SRV_KEY, null); refreshBadges(); }
+          if (typeof cb === "function") cb();
+        });
+      }
+      /* بعد أي استلام بنحدّث الحالة فورًا من غير ما نستنى رد السيرفر */
+      function markDailyClaimed(streak, last) {
+        if (!dailySrv) return;
+        dailySrv.claimed = true;
+        dailySrv.streak = safeInt(streak);
+        dailySrv.day = safeInt(streak);
+        dailySrv.last = String(last || "");
+        dailySrv.at = Date.now();
+        writeJSON(DAILY_SRV_KEY, dailySrv);
       }
       let dailyBusy = false;
       function claimDailyServer(c, after) {
@@ -107,16 +179,21 @@
           if (!r.ok) {
             if (r.reason === "already") {
               writeJSON(DAILY_KEY, { last: String(r.last || ""), streak: safeInt(r.streak) });
+              markDailyClaimed(r.streak, r.last);
               if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
-              toast("استلمت هدية النهاردة، تعالى بكرة"); refreshBadges();
+              toast("استلمت هدية النهاردة، تعالى بكرة"); refreshBadges(); refreshDaily(null, true);
             }
             return;
           }
           /* الكوينز بقت من السيرفر: بناخد رصيده هو، مش بنزوّد على الموبايل */
           if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
           writeJSON(DAILY_KEY, { last: String(r.last), streak: r.streak });
+          markDailyClaimed(r.streak, r.last);
           toast(`هدية اليوم ${r.streak}: +${formatCoins(r.reward)} 🪙`);
           ggBell(`هدية اليوم ${r.streak}: +${formatCoins(r.reward)} 🪙`);
+          /* يوم 7: السيرفر بيدّي باكة الأسبوع المميزة. بنقرا الحالة تاني عشان الباكت تبان في الهدايا. */
+          if (safeInt(r.streak) === 7) ggBell("خلصت الأسبوع · باكة الأسبوع المميزة فتحت 🏅");
+          refreshDaily(null, true);
           (typeof after === "function" ? after : screenHome)();
         }).catch(() => { dailyBusy = false; srvDown(); });
       }
@@ -133,10 +210,46 @@
         writeJSON(DAILY_KEY, { last: today(), streak: info.nextStreak });
         toast(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
         ggBell(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
+        /* الضيف: الباكة المميزة بتتحسب على الجهاز، يوم 7 بيدّي باكة */
+        if (info.nextStreak === 7) {
+          const w = localWeek();
+          if (writeJSON(WEEK_KEY, { pending: w.pending + 1 })) ggBell("خلصت الأسبوع · باكة الأسبوع المميزة فتحت 🏅");
+        }
         (typeof after === "function" ? after : screenHome)();
       }
+      /* ---------- باكة الأسبوع المميزة ---------- */
+      let weekBusy = false;
+      /* أي خروج من غير فتح: بنقول السبب ونكمّل أي تسلسل كان شغّال (استلام الكل) */
+      function weekBail(msg, after) {
+        toast(msg);
+        if (typeof after === "function") after();
+      }
+      function claimWeek(after) {
+        if (weekBusy) return;
+        if (!guestProgress.club) return weekBail("اختار تشكيلتك الأول", after);
+        if (!window.SlotPacks || typeof SlotPacks.openPremiumPack !== "function") return weekBail("تعذر فتح الباكت، حدّث الصفحة", after);
+        if (typeof SlotPacks.premiumReady === "function" && SlotPacks.premiumReady() === 0) return weekBail("جمعت كل اللاعبين، مفيش حد يطلع في الباكت", after);
+        if (weekPending() <= 0) return weekBail("مفيش باكة مميزة مستنية، كمّل 7 أيام", after);
+        const c = srv();
+        if (!c) {
+          const w = localWeek();
+          if (w.pending <= 0) return weekBail("مفيش باكة مميزة مستنية، كمّل 7 أيام", after);
+          writeJSON(WEEK_KEY, { pending: w.pending - 1 });
+          refreshBadges();
+          return SlotPacks.openPremiumPack(after);
+        }
+        weekBusy = true;
+        c.rpc("gg_claim_week", {}).then(r => {
+          weekBusy = false;
+          if (!r) { srvDown(); if (typeof after === "function") after(); return; }
+          if (!r.ok) { refreshDaily(null, true); return weekBail("مفيش باكة مميزة مستنية، كمّل 7 أيام", after); }
+          if (dailySrv) { dailySrv.premium = Math.max(0, Number(r.left) || 0); writeJSON(DAILY_SRV_KEY, dailySrv); }
+          refreshBadges();
+          SlotPacks.openPremiumPack(after);
+        }).catch(() => { weekBusy = false; srvDown(); if (typeof after === "function") after(); });
+      }
       /* لنافذة الهدايا في الهيدر: الهدية اليومية بتتستلم من هناك */
-      window.GGDaily = { info: dailyInfo, claim: claimDaily };
+      window.GGDaily = { info: dailyInfo, claim: claimDaily, refresh: refreshDaily, premium: weekPending, claimWeek: claimWeek };
 
       /* ---------- GG ---------- */
       const DAY_MS = 86400000;
@@ -524,6 +637,8 @@
               passBtn.classList.toggle("ready", claimableCount(seasonState()) > 0);
               passBtn.onclick = screenSeason;
             }
+            /* حالة اليوم من السيرفر أول ما الرئيسية تترسم */
+            refreshDaily();
             const wallet = home.querySelector(".brand-wallet");
             if (wallet && !wallet.dataset.topupBound) {
               wallet.dataset.topupBound = "1";

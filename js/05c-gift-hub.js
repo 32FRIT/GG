@@ -56,6 +56,7 @@
         } catch (_) { }
         try { count += tourneyPendingCount(); } catch (_) { }
         try { if (window.GGDaily && typeof window.GGDaily.info === "function" && window.GGDaily.info().canClaim) count += 1; } catch (_) { }
+        try { if (window.GGDaily && typeof window.GGDaily.premium === "function") count += Math.max(0, window.GGDaily.premium() || 0); } catch (_) { }
         try { if (window.GGOwnerGifts && typeof window.GGOwnerGifts.count === "function") count += window.GGOwnerGifts.count(); } catch (_) { }
         return count;
       }
@@ -245,6 +246,9 @@
         const state = typeof SlotPacks !== "undefined" && SlotPacks && typeof SlotPacks.giftState === "function" ? SlotPacks.giftState() : null;
         const daily = window.GGDaily && typeof window.GGDaily.info === "function" ? window.GGDaily.info() : null;
         const dailyReady = !!(daily && daily.canClaim);
+        /* باكة الأسبوع المميزة: يوم 7 في الدخول اليومي */
+        const premium = window.GGDaily && typeof window.GGDaily.premium === "function" ? Math.max(0, window.GGDaily.premium() || 0) : 0;
+        const premiumLabel = typeof SlotPacks !== "undefined" && SlotPacks && SlotPacks.PREMIUM_PACK ? SlotPacks.PREMIUM_PACK.label : "87+";
         /* الهدية بتتشال من النافذة أول ما تتستلم؛ اللي اتكشفت فئتها بتتفتح لوحدها أول ما يدخل السوق */
         const pending = state ? SlotPacks.SP_GROUP_ORDER.filter(g => !state[g].opened && !state[g].tier && !state[g].claimed) : [];
         const giftTiles = pending.map(g => {
@@ -276,7 +280,7 @@
         const ownTiles = ownGifts.map(giftTile).join("");
         const earnedGiftTiles = earnedGifts.map(giftTile).join("");
         /* «الكسب» = اليومية + البطولات + حزم البداية + أي هدية مصدرها كسب */
-        const earnedTotal = (dailyReady ? 1 : 0) + pending.length + tourneys.reduce((sum, d) => sum + d.count, 0) + earnedGifts.length;
+        const earnedTotal = (dailyReady ? 1 : 0) + premium + pending.length + tourneys.reduce((sum, d) => sum + d.count, 0) + earnedGifts.length;
         const el = hubOverlay(`
           <div class="gg-hub-head"><span class="gg-hub-title">🎁 الهدايا</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
           ${ownGifts.length ? `<div class="sec-title" style="margin-top:12px">هدايا المالك · ${ownGifts.length}</div><div class="gg-gift-grid">${ownTiles}</div>` : ""}
@@ -284,16 +288,23 @@
           ${earnedGifts.length ? `<div class="gg-gift-grid">${earnedGiftTiles}</div>` : ""}
           ${dailyReady ? `<div class="sec-title">الهدية اليومية</div>
           <button type="button" class="gg-gift-daily ready" id="gg-gift-daily"><b>🎁 هدية اليوم</b><small>يوم ${daily.nextStreak} · +${formatCoins(daily.reward)} 🪙</small></button>` : ""}
+          ${premium ? `<div class="sec-title">باكة الأسبوع المميزة</div>
+          <button type="button" class="gg-gift-daily ready" id="gg-gift-week"><b>🏅 باكة الأسبوع · <bdi dir="ltr">${premiumLabel}</bdi>${premium > 1 ? ` ×${premium}` : ""}</b><small>خلّصت 7 أيام · لاعب واحد من ${premiumLabel} مجانًا</small></button>` : ""}
           ${tourneys.length ? `<div class="sec-title" style="margin-top:12px">حزم البطولات · ${packOpeningLabel(tourneys.reduce((sum, d) => sum + d.count, 0))}</div>
           <div class="gg-gift-grid">${tourneyTiles}</div>` : ""}
           ${pending.length ? `<div class="sec-title" style="margin-top:12px">هدايا البداية · ${pending.length} حزم مجانية</div>
           <div class="gg-gift-grid">${giftTiles}</div>` : ""}
-          ${dailyReady || pending.length || tourneys.length ? `<button type="button" class="btn w mt" id="gg-gift-claim-all">استلام الكل</button>` : ""}
-          ${!dailyReady && !pending.length && !tourneys.length && !ownGiftsAll.length ? `<div class="gg-hub-empty">مفيش هدايا مستنيةك دلوقتي · تعالى بكرة 🎁</div>` : ""}
+          ${dailyReady || premium || pending.length || tourneys.length ? `<button type="button" class="btn w mt" id="gg-gift-claim-all">استلام الكل</button>` : ""}
+          ${!dailyReady && !premium && !pending.length && !tourneys.length && !ownGiftsAll.length ? `<div class="gg-hub-empty">مفيش هدايا مستنيةك دلوقتي · تعالى بكرة 🎁</div>` : ""}
         `);
         el.querySelector("#gg-hub-close").onclick = () => el.remove();
         const dailyBtn = el.querySelector("#gg-gift-daily");
         if (dailyBtn && dailyReady) dailyBtn.onclick = () => window.GGDaily.claim(() => { refreshHeaderBadges(); el.remove(); openGifts(); });
+        const weekBtn = el.querySelector("#gg-gift-week");
+        if (weekBtn && premium) weekBtn.onclick = () => {
+          el.remove();
+          window.GGDaily.claimWeek(() => { refreshHeaderBadges(); openGifts(); });
+        };
         el.querySelectorAll("[data-gg-gift]").forEach(btn => btn.onclick = () => {
           const group = btn.dataset.ggGift;
           el.remove();
@@ -316,15 +327,16 @@
           else openGifts();
         });
         const allBtn = el.querySelector("#gg-gift-claim-all");
-        if (allBtn) allBtn.onclick = () => { el.remove(); claimAllSequence(dailyReady ? daily : null, pending, tourneys.map(d => d.event)); };
+        if (allBtn) allBtn.onclick = () => { el.remove(); claimAllSequence(dailyReady ? daily : null, pending, tourneys.map(d => d.event), premium); };
       }
       window.ggOpenGifts = openGifts;
 
       /* استلام الكل: بيستلم كل هدايا الصندوق ويسلّمها واحدة واحدة بالترتيب —
          الأول شاشة الهدية اليومية، وبعدها فتحات حزم البطولات، وبعدهم كل حزمة من هدايا البداية. */
-      function claimAllSequence(dailyInfo, groups, tourneyEvents) {
+      function claimAllSequence(dailyInfo, groups, tourneyEvents, premiumCount) {
         const steps = [];
         if (dailyInfo) steps.push({ kind: "daily", info: dailyInfo });
+        if (premiumCount > 0) steps.push({ kind: "week", count: premiumCount });
         (tourneyEvents || []).forEach(ev => steps.push({ kind: "tourney", event: ev }));
         groups.forEach(g => steps.push({ kind: "gift", group: g }));
         const run = i => {
@@ -336,6 +348,9 @@
               big: `يوم ${step.info.nextStreak} · +${formatCoins(step.info.reward)} 🪙`,
               btn
             }, () => run(i + 1)));
+          } else if (step.kind === "week") {
+            /* الباكت بتفتح لوحدها وتوري الكارت، وبعدها نكمل اللي بعده */
+            window.GGDaily.claimWeek(() => run(i + 1));
           } else if (step.kind === "tourney") {
             const def = claimTourneyGift(step.event);
             if (!def) return run(i + 1);

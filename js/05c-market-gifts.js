@@ -32,6 +32,9 @@
       { id: "r92", label: "92+", min: 92, max: 93, price: 5000000 }
     ];
     const STARTER_KEY = "gg_starter_gifts_v1";
+    /* باكة الأسبوع المميزة: مجانية، بتتفتح لما اللاعب يخلص 7 أيام دخول ورا بعض.
+       بتطلع لاعب واحد (أي مركز) من المدى ده. عدّل المدى من هنا بس. */
+    const PREMIUM_PACK = { label: "87+", min: 87, max: 90 };
     /* ----------------------------------------- */
 
     const tierOf = rating => SP_ORDER.find(id => rating < SP_TIERS[id].max) || "legend";
@@ -397,6 +400,36 @@
     /* التشكيلة ممتلئة وأضافي مليان كمان: نفس مسار "كسبت لاعب" الوحيد في js/05d-packs.js
        (استبدال بـ 30٪ أو تخلي عن اللاعب الفائز) عشان مفيش نسخة تالتة تختلف في السعر. */
 
+    /* --- باكة الأسبوع المميزة --- */
+    function premiumPackPool() {
+      const pool = P.filter(p => p.r >= PREMIUM_PACK.min && p.r <= PREMIUM_PACK.max && !spOwned(p));
+      /* لو معاه كل اللي في المدى: بنوسّع لفوق بدل ما الباكت تبقى فاضية */
+      return pool.length ? pool : P.filter(p => p.r >= PREMIUM_PACK.min && !spOwned(p));
+    }
+    function openPremiumPack(done) {
+      const club = guestProgress.club;
+      if (!club) { toast("اختار تشكيلتك الأول"); return false; }
+      const pool = premiumPackPool();
+      if (!pool.length) { toast("جمعت كل اللاعبين، مفيش حد يطلع في الباكت"); return false; }
+      const player = pool[Math.floor(Math.random() * pool.length)];
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const status = addPlayersToClub([player], player.p)[0];
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return false; }
+      ggBell(`باكة الأسبوع · كسبت ${player.n} · تقييم ${player.r}`);
+      const releasePrice = cardSalePrice(player);
+      const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
+        (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
+      showPlayersReveal(`🏅 باكة الأسبوع <bdi dir="ltr">${PREMIUM_PACK.label}</bdi>`, tierOf(player.r), [player],
+        status === "added" ? addedNote
+          : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
+            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
+              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
+        () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: () => screenMarket() })
+          : typeof done === "function" ? done() : screenHome(), PREMIUM_PACK.label);
+      return true;
+    }
+
     /* --- الواجهة --- */
     function render() {
       ensureStyle();
@@ -473,5 +506,5 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
+    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
     })();
