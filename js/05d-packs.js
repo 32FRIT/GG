@@ -353,6 +353,7 @@
 
     function renderPacksScreen() {
       ensureStarKeeperPack();
+      indexPackCards();
       processPendingPackPlayers();
       const packs = Object.values(window.GG_PACKS || {}).filter(validPack);
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span><span class="cnt">${freePackChances} فرصة فتح متاحة</span></div><button class="btn g sm" id="bk">رجوع</button></div>
@@ -434,13 +435,14 @@
           if (back) back.disabled = false;
           return toast(button.textContent);
         }
-        const winner = findPlayer(opened.card_ref);
+        let winner = findPlayer(opened.card_ref);
+        if (!winner) { indexPackCards(); winner = findPlayer(opened.card_ref); }
         if (!winner) {
-          /* الكارت مش معروف على الجهاز: الزرار ميفضلش واقف على «جاري فتح الحزمة…» */
+          /* الكارت مش معروف على الجهاز: بنجرّب نقراه من ملف الحزم تاني قبل ما نسيبه، والزرار ميفضلش واقف على «جاري فتح الحزمة…» */
           if (back) back.disabled = false;
           button.disabled = false; button.classList.remove("g");
           button.textContent = freePackChances ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح";
-          return toast("تعذر تحميل الكارت — جرّب تاني");
+          return toast("اتفتحت الحزمة بس الكارت مش متحمّل على الجهاز · حدّث الصفحة وافتح الحزمة تاني");
         }
         freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : Math.max(0, freePackChances - 1);
         starKeeperPackOpened = true;
@@ -518,6 +520,7 @@
       const pack = currentPack(packId);
       if (!pack) { toast("الحزمة غير متاحة"); return screenPacks() }
       _origPush(() => screenPackDetails(packId), "pack-" + packId);
+      indexPackCards();
       processPendingPackPlayers();
       const available = packEligiblePlayers(pack);
       const sortedPlayers = pack.players.slice().sort((a, b) => b.r - a.r);
@@ -557,12 +560,13 @@
           if (back) back.disabled = false;
           return toast(button.textContent);
         }
-        const winner = findPlayer(opened.card_ref);
+        let winner = findPlayer(opened.card_ref);
+        if (!winner) { indexPackCards(); winner = findPlayer(opened.card_ref); }
         if (!winner) {
           if (back) back.disabled = false;
           button.disabled = false; button.classList.remove("g");
           button.textContent = freePackChances ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح";
-          return toast("تعذر تحميل الكارت — جرّب تاني");
+          return toast("اتفتحت الحزمة بس الكارت مش متحمّل على الجهاز · حدّث الصفحة وافتح الحزمة تاني");
         }
         freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : Math.max(0, freePackChances - 1);
         setPackPending(pack.id, opened.card_ref, true);
@@ -587,4 +591,10 @@
       };
     }
 
-
+    /* كروت الحزم (زي قلوب الدفاع) مش في كتالوج اللعبة، فبتتسجّل في الرستر من ملف
+       الحزم نفسه. الملف بيتحمّل مع اللعبة، بس indexPackCards كان بيتنادى وقت فتح
+       شاشة الحزم فقط، فكان card_ref اللي السيرفر بيرجّعه مش بيتحل، والفتح يقول
+       «تعذر تحميل الكارت» والفرصة تتحرق. بنسجّلها أول ما الصفحة تفتح. */
+    if (window.GG_PACKS && typeof indexPackCards === "function") {
+      try { indexPackCards(); } catch (_) { }
+    }

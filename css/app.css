@@ -1186,6 +1186,24 @@
       max-width:82px;
       margin:auto;
     }
+    /* خانة البديل المرن الفاضية: مفيش مركز ولا حرف، مجرد خانة فاضية هادية بنفس مقاس الكروت */
+    .bench-slot .empty-slot-card.is-flex {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px dashed rgba(184,220,204,.28);
+      border-radius:10px;
+      background:rgba(255,255,255,.025);
+      box-shadow:none;
+      clip-path:none;
+      opacity:.75;
+    }
+    .bench-slot .empty-slot-card.is-flex .empty-slot-plus {
+      position:static;
+      inset:auto;
+      font-size:clamp(14px,14cqw,24px);
+      color:rgba(221,242,231,.34);
+    }
 
     .pitch.squad-pitch {
   background: radial-gradient(ellipse at 50% 48%, rgba(86,139,100,.24) 0 10%, transparent 11%), radial-gradient(ellipse at 50% 48%, rgba(8,24,16,.10) 0 24%, transparent 25%), linear-gradient(90deg, transparent 49.62%, rgba(235,248,239,.30) 49.62% 50.38%, transparent 50.38%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, rgba(0,0,0,.018) 1px 5px, transparent 5px 38px), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, rgba(0,0,0,.018) 2px 6px, transparent 6px 34px), repeating-linear-gradient(90deg, #17452f 0 12.5%, #123923 12.5% 25%); box-shadow: inset 0 0 70px rgba(2,10,6,.58), inset 0 0 18px rgba(0,0,0,.30); isolation: isolate;
@@ -1316,6 +1334,9 @@
     .squad-sheet .bench-grid::-webkit-scrollbar { display: none }
     .squad-sheet .bench-slot { flex: 0 0 58px }
     .squad-sheet .bench-slot:not(.owned-slot) { min-height: 84px; justify-content: center; text-align: center }
+    /* شريط الاحتياطي/اختيار اللاعب بيفتح فوق آخر الملعب: مقاس طبقة الكروت بيتظبط
+       في fitCoordCards عشان تبان كلها فوق الشريط بدل ما يغطي المدافعين والحارس. */
+    .squad-screen.has-squad-sheet .squad-sheet { max-height: calc(100% - 130px); overflow-y: auto }
     .squad-screen .setup-confirmation {
       flex: 0 0 auto;
       grid-template-columns: 1fr auto;

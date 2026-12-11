@@ -271,6 +271,29 @@
           if (size < 64) { size = 64; pitch.style.setProperty("--card-w", size + "px"); break; }
           pitch.style.setProperty("--card-w", size + "px");
         }
+        /* شريط الاحتياطي/اختيار اللاعب بيفتح فوق آخر الملعب: بنظبط طبقة الكروت
+           عشان تبان كلها فوق الشريط (اللاعبين كانوا بيتغطوا بالشريط). */
+        const layer = pitch.querySelector(".coord-layer");
+        if (!layer) return;
+        layer.style.transform = "";
+        const sheet = document.querySelector(".squad-screen.has-squad-sheet .squad-sheet");
+        if (!sheet) return;
+        const strip = document.querySelector(".squad-substrip");
+        const pitchBox = pitch.getBoundingClientRect();
+        const bandTop = (strip ? strip.getBoundingClientRect().bottom : pitchBox.top) + 6;
+        const bandBottom = sheet.getBoundingClientRect().top - 6;
+        const rects = slots.map(slot => slot.getBoundingClientRect());
+        const contentTop = Math.min(...rects.map(rect => rect.top));
+        const contentBottom = Math.max(...rects.map(rect => rect.bottom));
+        if (bandBottom - bandTop < 60 || contentBottom - contentTop < 10) return;
+        const scale = Math.min(1, (bandBottom - bandTop) / (contentBottom - contentTop));
+        if (scale > 0.995) return;
+        const pitchCenter = pitchBox.top + pitchBox.height / 2;
+        const contentCenter = (contentTop + contentBottom) / 2;
+        const bandCenter = (bandTop + bandBottom) / 2;
+        const shift = (bandCenter - pitchCenter - scale * (contentCenter - pitchCenter)) / scale;
+        layer.style.transformOrigin = "center center";
+        layer.style.transform = `scale(${scale.toFixed(3)}) translateY(${shift.toFixed(1)}px)`;
       });
     }
     window.ggFitCoordCards = fitCoordCards;
@@ -443,6 +466,15 @@
       screenMyTeam();
     }
 
+    /* البدلاء الأساسيين الناقصين (حارس/مدافع/وسط/مهاجم): اللعبة بتطلب الأربعة قبل
+       اللعب، واللاعب لازم يعرف ناقص إيه بالظبط بدل رسالة عامة. */
+    const BENCH_GROUP_LABELS = { G: "حارس", D: "مدافع", M: "وسط", F: "مهاجم" };
+    function missingBenchGroups(bench) {
+      return BENCH_SLOT_POSITIONS
+        .map((position, index) => position && !(bench && bench[index]) ? BENCH_GROUP_LABELS[position] : null)
+        .filter(Boolean);
+    }
+
     /* ================= أفضل تشكيلة ================= */
     let bestXIPreview = null;
 
@@ -589,11 +621,13 @@
     function bestXIBarHTML(preview, currentOverall) {
       const before = currentOverall === null ? "—" : currentOverall;
       const after = preview.overall === null ? "—" : preview.overall;
+      const missing = missingBenchGroups(preview.bench);
       return `<div class="best-xi-modal" id="best-xi-modal" role="dialog" aria-modal="true">
       <div class="best-xi-pop">
         <div class="best-xi-info">
           <b>أفضل تشكيلة · <span dir="ltr">${esc(preview.formation)}</span></b>
           <span>OVR <b dir="ltr">${after}</b> بدل <span dir="ltr">${before}</span>${preview.fromStore.length ? ` · ${preview.fromStore.length} من الأضافي` : ""}</span>
+          ${missing.length ? `<span class="best-xi-missing">لسه ناقص بدلاء: ${missing.join(" · ")} — هاتهم من السوق</span>` : ""}
         </div>
         <div class="best-xi-actions">
           <button class="btn w sm" id="best-xi-apply" type="button">طبّق</button>
@@ -617,6 +651,7 @@
 .best-xi-info b{font-size:15px}
 .best-xi-info span{opacity:.85}
 .best-xi-info span b{color:#2ee08a;font-size:15px}
+.best-xi-info .best-xi-missing{opacity:1;color:#ffc9a3;font-size:12px}
 .best-xi-actions{display:flex;gap:8px}
 .best-xi-actions .btn{flex:1}
 @keyframes bxiFade{from{opacity:0}to{opacity:1}}
@@ -694,6 +729,12 @@
       $("squad-create").onclick = () => screenClubFormations();
     }
 
+    /* خانة البديل المرن الفاضية: ملهاش مركز، فمينفعش تلبس كارت «MF / لاعب وسط»
+       زي خانات البدلاء الأساسيين — دي مجرد خانة زيادة فاضية، بتتعرض خانة فاضية هادية. */
+    function flexibleBenchSlotHTML() {
+      return `<div class="empty-slot-card is-flex" aria-hidden="true"><span class="empty-slot-plus">＋</span></div>`;
+    }
+
     function screenMyTeam() {
       if (!guestProgress.club) return screenMyTeamEmpty();
       processPendingStarKeeperPlayers();
@@ -720,7 +761,7 @@
         const selected = selectedSquadSlot && selectedSquadSlot.area === "bench" && selectedSquadSlot.index === index;
         return `<button class="bench-slot ${player ? "owned-slot" : ""} ${selected ? "selected" : ""}"
           data-squad-slot="bench" data-index="${index}" data-position="${position || "ANY"}" aria-pressed="${!!selected}">
-        ${player ? `<small>${label}</small>${cardHTML(player, "bench-player-card")}` : `${emptySlotCardHTML(position || "M")}`}
+        ${player ? `<small>${label}</small>${cardHTML(player, "bench-player-card")}` : (position ? emptySlotCardHTML(position) : flexibleBenchSlotHTML())}
         </button>`;
       }).join("")}
   </div>` : "";
@@ -741,7 +782,7 @@
       <button class="btn g sm" id="club-coach" type="button">${club.coach ? esc(club.coach) : "＋ إضافة مدرب"}</button>
     </div>
     ${selectionHTML || benchHTML ? `<div class="squad-sheet">${selectionHTML}${benchHTML}</div>` : ""}`;
-      app.innerHTML = `<div class="squad-screen">
+      app.innerHTML = `<div class="squad-screen${selectionHTML || benchHTML ? " has-squad-sheet" : ""}">
   ${rematchContext ? `<button class="btn w" id="start-rematch-edit">${rematchContext.online ? "جاهز بعد التعديل · ابدأ مع صاحبك" : "ابدأ المباراة بالتشكيلة دي"}</button>` : ""}
   ${squadPitchHTML(viewClub, pitchOverlay)}
   ${preview ? bestXIBarHTML(preview, ovrInfo.raw === null ? overall : ovrInfo.raw.toFixed(1)) : ""}

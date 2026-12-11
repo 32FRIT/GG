@@ -39,7 +39,8 @@
     /* الكوينز معروضة في أكتر من مكان: بنحدّث اللي ظاهر على الشاشة من غير ما نعيد رسمها */
     function ggRefreshCoinsUI() {
       try {
-        document.querySelectorAll("#market-wallet b, .brand-wallet b").forEach(el => {
+        /* كل مكان بيعرض الرصيد: بادج السوق، وشاشة البداية (القديمة والجديدة). */
+        document.querySelectorAll("#market-wallet b, .brand-wallet b, .hp3-cur b").forEach(el => {
           if (el && typeof formatCoins === "function") el.textContent = formatCoins(guestProgress.coins);
         });
       } catch (_) { }
@@ -160,6 +161,19 @@
     }
     window.ggWalletOwnerGrant = ggWalletOwnerGrant;
 
-    /* رصيد السيرفر: بنسأل أول ما اللعبة تفتح وبعد ما تسجيل الدخول يبقى جاهز */
-    window.addEventListener("load", () => { setTimeout(ggWalletPull, 1200); setTimeout(ggWalletPull, 6000); });
+    /* رصيد السيرفر: بنسأل أول ما اللعبة تفتح وبعد ما تسجيل الدخول يبقى جاهز.
+       الجلسة بتترجع بعد التحميل بشوية، فمحاولتين وبس كانوا بيعدّوا قبل ما
+       يكون فيه جلسة، والرصيد كان بيفضل 0 في الهيدر لحد ما اللاعب يعمل refresh. */
+    (function walletBootPull() {
+      let tries = 0;
+      const tick = () => {
+        if (ggWalletSignedIn() && window.ggCloud && typeof window.ggCloud.rpc === "function") {
+          ggWalletPull();
+          return;
+        }
+        tries++;
+        if (tries < 30) setTimeout(tick, 2000);
+      };
+      setTimeout(tick, 1200);
+    })();
     window.addEventListener("online", () => { setTimeout(ggWalletPull, 2500); });

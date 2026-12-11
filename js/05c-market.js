@@ -22,13 +22,15 @@
       /* التشكيلة كاملة: الشراء بيتحفظ في أضافي اللاعبين بدل ما يترفض */
       if (forceToStore || (!slot && !target)) {
         if (!club) return toast("اختار تشكيلتك الأول");
-        const pendingCosts = club.confirmed ? 0 : clubSetupCostBreakdown(club).total;
-        const available = club.confirmed ? guestProgress.coins : guestProgress.coins - pendingCosts;
-        if (!Number.isSafeInteger(available) || available < player.price) return toast("رصيد الكوينز غير كافٍ لشراء اللاعب");
+        /* كارت بيروح لأضافي: بيتخصم سعره مرة واحدة دلوقتي، ومش داخل في إجمالي
+           التجهيز اللي بيتخصم عند التأكيد (اللاعب اللي في التشكيلة بس هو اللي
+           ليه سعر معلّق). قبل كده كان بيخصم الإجمالي المعلّق كمان، فالكوينز
+           كانت بتنقص مرتين والفلوس ماترجعتش. */
+        if (!Number.isSafeInteger(guestProgress.coins) || guestProgress.coins < player.price) return toast("رصيد الكوينز غير كافٍ لشراء اللاعب");
         const previous = snapshotClubProgress();
         const storeBefore = loadClubStore();
         ggCoinTag("spend", "market_player");
-        guestProgress.coins = available - player.price;
+        guestProgress.coins -= player.price;
         if (!addToClubStore(player)) { restoreClubProgress(previous); saveClubStore(storeBefore); return; }
         if (!commitClubProgress(previous)) { saveClubStore(storeBefore); return; }
         ggBell(`شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`);
@@ -74,7 +76,13 @@
         : club.confirmed
           ? `تم شراء ${player.n} · ${formatCoins(player.price)} 🪙`
           : `تمت إضافة ${player.n} · السعر عند التأكيد ${formatCoins(player.price)} 🪙`);
-      ggBell(oldName ? `تبديل من السوق: ${player.n} بدل ${oldName}` : `شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`);
+      /* الإشعار بيتكتب بنفس اللي حصل فعلًا: قبل التأكيد مفيش كوينز اتخصمت،
+         فمينفعش يقول «شراء» (كان بيوصل قبل الخصم ويوهم إن الفلوس اتدفعت). */
+      ggBell(oldName
+        ? `تبديل من السوق: ${player.n} بدل ${oldName}`
+        : club.confirmed
+          ? `شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`
+          : `إضافة للتجهيز: ${player.n} · ${formatCoins(player.price)} هيتخصم عند التأكيد`);
       screenMyTeam();
     }
 
@@ -121,7 +129,11 @@
         : club.confirmed
           ? `تم شراء ${coach.n} · ${formatCoins(price)} 🪙`
           : `تمت إضافة ${coach.n} · السعر عند التأكيد ${formatCoins(price)} 🪙`);
-      ggBell(oldName ? `تبديل مدرب: ${coach.n} بدل ${oldName}` : `شراء مدرب: ${coach.n} · ${formatCoins(price)} 🪙`);
+      ggBell(oldName
+        ? `تبديل مدرب: ${coach.n} بدل ${oldName}`
+        : club.confirmed
+          ? `شراء مدرب: ${coach.n} · ${formatCoins(price)} 🪙`
+          : `إضافة مدرب للتجهيز: ${coach.n} · ${formatCoins(price)} هيتخصم عند التأكيد`);
       if (marketContext.returnTo === "coaches") screenClubCoaches();
       else screenMyTeam();
     }
@@ -142,7 +154,9 @@
       toast(club.confirmed
         ? `تم شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`
         : `تمت إضافة تشكيلة ${formation.id} · السعر عند التأكيد ${formatCoins(FORMATION_PRICE)} 🪙`);
-      ggBell(`شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`);
+      ggBell(club.confirmed
+        ? `شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`
+        : `إضافة تشكيلة ${formation.id} للتجهيز · ${formatCoins(FORMATION_PRICE)} هيتخصم عند التأكيد`);
       screenMyTeam();
     }
 
@@ -210,7 +224,7 @@
       /* زرار اللاعبين بالعرض في أول صف، وباقي الأقسام في صف واحد */
       const marketTabs = `<div class="market-main-tabs" role="tablist">${categoryOptions.map(([value,label]) => `<button type="button" role="tab" aria-selected="${activeTab === value}" class="market-main-tab ${value === "PLAYERS" ? "is-main" : ""} ${activeTab === value ? "active" : ""}" data-market-category="${value}">${label}</button>`).join("")}</div>`;
       const marketFilterControls = isTrade ? "" : `<div class="market-filter-wrap"><div class="market-actions">
-        ${isPacksMarket ? "" : `<button type="button" class="market-filter-toggle" id="market-filter-toggle" aria-expanded="${marketContext.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية السوق</span>${filterCount ? `<span class="market-filter-count">${filterCount}</span>` : ""}</button>`}${isPacksMarket ? "" : `<button type="button" class="market-search-toggle" id="market-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${marketContext.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>`}</div>${marketTabs}<div class="market-search-box" ${marketContext.searchOpen ? "" : "hidden"}><input class="market-search" id="market-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في السوق" autocomplete="off" value="${esc(marketContext.query)}"></div><div class="market-filter-panel" ${marketContext.filtersOpen ? "" : "hidden"}>
+        ${isPacksMarket || isCoachMarket || isFormationMarket ? "" : `<button type="button" class="market-filter-toggle" id="market-filter-toggle" aria-expanded="${marketContext.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية السوق</span>${filterCount ? `<span class="market-filter-count">${filterCount}</span>` : ""}</button>`}${isPacksMarket ? "" : `<button type="button" class="market-search-toggle" id="market-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${marketContext.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>`}</div>${marketTabs}<div class="market-search-box" ${marketContext.searchOpen ? "" : "hidden"}><input class="market-search" id="market-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في السوق" autocomplete="off" value="${esc(marketContext.query)}"></div><div class="market-filter-panel" ${marketContext.filtersOpen ? "" : "hidden"}>
           <div class="market-filter-fields">
             ${isPacksMarket || isCoachMarket || isFormationMarket ? "" : `<div class="market-sort-choices" aria-label="ترتيب اللاعبين"><button type="button" class="market-position-choice ${marketContext.ratingSort === "desc" ? "active" : ""}" data-market-sort-rating="desc" aria-pressed="${marketContext.ratingSort === "desc"}">الأعلى تقييمًا</button><button type="button" class="market-position-choice ${marketContext.ratingSort === "asc" ? "active" : ""}" data-market-sort-rating="asc" aria-pressed="${marketContext.ratingSort === "asc"}">الأقل تقييمًا</button><button type="button" class="market-position-choice ${marketContext.priceSort === "asc" ? "active" : ""}" data-market-sort-price="asc" aria-pressed="${marketContext.priceSort === "asc"}">الأرخص سعرًا</button><button type="button" class="market-position-choice ${marketContext.priceSort === "desc" ? "active" : ""}" data-market-sort-price="desc" aria-pressed="${marketContext.priceSort === "desc"}">الأغلى سعرًا</button></div>`}
           </div>
@@ -346,6 +360,9 @@
         marketContext.roles = [];
         marketContext.ratingSort = "";
         marketContext.priceSort = "";
+        /* لوحة التصفية ملهاش حقول في المدربين والتشكيلات: بنقفلها مع تغيير التاب
+           عشان ماتفضلش مفتوحة فاضية */
+        marketContext.filtersOpen = false;
         screenMarket();
       });
       app.querySelectorAll("[data-market-role]").forEach(button => button.onclick = () => {

@@ -62,23 +62,26 @@
         screenMyTeam();
         return null;
       }
-      if (!club.confirmed && !allowUnconfirmed) {
-        toast("أكد تشكيلتك واشتري اختياراتك قبل اللعب");
-        screenMyTeam();
-        return null;
-      }
 
+      /* بنجمع الناقص كله الأول (أساسيين/بدلاء/مدرب) ونقوله بالاسم، وبعد كده
+         التأكيد. قبل كده كان بيقول «أكد تشكيلتك» من غير ما يقول ناقص إيه،
+         واللاعب كان بيرجع لشاشة فريقي ومش عارف يعمل إيه. */
       const missingStarters = !Array.isArray(club.starters) || club.starters.length !== 11 ||
         club.starters.some(name => !name);
-      const missingFixedBench = !allowIncompleteBench && (!Array.isArray(club.bench) ||
-        BENCH_SLOT_POSITIONS.some((position, index) => position !== null && !club.bench[index]));
-      if (missingStarters || missingFixedBench) {
+      const missingBench = allowIncompleteBench ? [] : missingBenchGroups(club.bench);
+      const missingCoach = !COACHES.some(item => item.n === club.coach);
+      const missing = [];
+      if (missingStarters) missing.push("الـ11 لاعب الأساسيين");
+      if (missingBench.length) missing.push(`بدلاء (${missingBench.join(" · ")})`);
+      if (missingCoach) missing.push("المدرب");
+      const needsConfirm = !club.confirmed && !allowUnconfirmed;
+
+      if (missing.length || needsConfirm) {
         selectedSquadSlot = null;
-        showBench = missingFixedBench;
-        const missing = [];
-        if (missingStarters) missing.push("الـ11 لاعب الأساسيين");
-        if (missingFixedBench) missing.push("البدلاء الأربعة الأساسيين");
-        toast(`كمّل ${missing.join(" و")} قبل اللعب`);
+        showBench = missingBench.length > 0;
+        toast(missing.length
+          ? `كمّل ${missing.join(" و")} قبل اللعب${missingCoach ? " · المدرب من السوق" : ""}`
+          : "تشكيلتك لسه مش مؤكدة · اضغط «مراجعة وتأكيد» في فريقي");
         screenMyTeam();
         return null;
       }

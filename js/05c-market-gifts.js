@@ -98,7 +98,12 @@
       let total = 0, empty = 0;
       const emptyRoles = [];
       positions.forEach((pos, i) => { if (pos === group) { total++; if (!starters[i]) { empty++; emptyRoles.push(roles[i]); } } });
-      return { total, empty, roles: emptyRoles };
+      /* بديل زيادة لكل مركز: الحساب الجديد بياخد 11 أساسي + 4 بدلاء (حارس/مدافع/وسط/مهاجم)
+         من أول لحظة. قبل كده كان بياخد 11 بس، فكان بيتقفل على شاشة التأكيد
+         («كمّل البدلاء الأربعة») ومش قادر يلعب أي مود. الخانة اللي معاه بالفعل مش بتتكرر. */
+      const bench = (club && Array.isArray(club.bench)) ? club.bench : [];
+      const benchMissing = BENCH_SLOT_POSITIONS.some((pos, i) => pos === group && !bench[i]) ? 1 : 0;
+      return { total, empty, roles: emptyRoles, benchMissing };
     }
 
     const spOwned = player => clubHasOtherVersion(guestProgress.club, player, null);
@@ -308,10 +313,11 @@
       const state = giftState();
       if (!state || !state[group].claimed || !state[group].tier || state[group].opened) return;
       if (!guestProgress.club && !ensureGiftClub()) return;
-      const { empty, roles: giftRoles } = giftSlotCounts(group);
-      if (!empty) return toast("خانات المركز ده كلها ممتلئة");
+      const { empty, roles: giftRoles, benchMissing } = giftSlotCounts(group);
+      const wanted = empty + benchMissing;
+      if (!wanted) return toast("خانات المركز ده كلها ممتلئة");
       const tierId = state[group].tier;
-      const players = drawFromTier(group, tierId, empty, giftRoles);
+      const players = drawFromTier(group, tierId, wanted, giftRoles);
       if (!players.length) return toast("مفيش لاعبين متاحين في الحزمة دي");
       const previous = snapshotClubProgress();
       const previousStore = loadClubStore();

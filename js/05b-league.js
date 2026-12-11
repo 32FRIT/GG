@@ -457,7 +457,14 @@
       try { var s = JSON.parse(localStorage.getItem("ggcloud_session_v1") || "null"); return s && s.user_id ? s.user_id : null; } catch (e) { return null; }
     })();
     const paint = function (rows, note) {
-      const list = (rows || []).map(function (row, index) {
+      /* صفّي لازم يبان حتى لو السيرفر لسه ماسجلش مباريات: الجدول كان بيطلع
+         من غير اسم اللاعب الجديد، فكان بيحس إنه مش في الديفيجن أصلًا. */
+      const listed = (rows || []).filter(Boolean).slice();
+      if (meId && !listed.some(function (row) { return row && row.user_id === meId; })) {
+        listed.push({ user_id: meId, team: (mine && mine.name) || "فريقي", played: 0, w: 0, d: 0, l: 0, pts: 0 });
+      }
+      const ordered = listed.sort(function (a, b) { return (Number(b.pts) || 0) - (Number(a.pts) || 0); });
+      const list = ordered.map(function (row, index) {
         const isMe = meId && row.user_id === meId;
         const name = isMe ? ((mine && mine.name) || "فريقي") : (row.team || row.username || ("لاعب " + String(row.user_id || "").slice(0, 4)));
         const logo = isMe ? crestHTML(mine, 22) : rivalCrest({ club: name }, 22);
