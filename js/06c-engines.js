@@ -343,6 +343,16 @@ function oppPlayers() {
     return (o.names || []).map(name => findPlayer(name));
   }
 
+/* بشتّت بذرة واحدة لستريمين مستقلين: واحد لكل فريق. */
+function mixSeed(seed, tag) {
+    let h = (seed ^ Math.imul(tag, 0x9E3779B1)) | 0;
+    h = Math.imul(h ^ (h >>> 16), 0x85EBCA6B);
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xC2B2AE35);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+
 function hashRoll(seed, minute, salt) {
     let h = (seed ^ Math.imul(minute + 1, 0x9E3779B1) ^ Math.imul(salt, 0x85EBCA6B)) | 0;
     h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D);
@@ -1210,6 +1220,13 @@ function goalAt(minute, mine, seed, sentOff, sp) {
 
 function goalEvents(splitMe, splitOpp, events, result) {
     const seed = CG.seed;
+    /* كل فريق بيقرا من ستريم مستقل مشتق من نفس البذرة (نفس الفريق = نفس الستريم على الجهازين).
+       قبل كده الفريقين كانوا بيقروا من نفس البذرة بقناتين متجاورتين، فلما البذور تبقى مترابطة
+       القناتين كانوا يترابطوا: التعادل بيقل ونسبة الفوز بتميل لجهة واحدة. */
+    const seedFirst = mixSeed(seed, 1);
+    const seedSecond = mixSeed(seed, 2);
+    const mySeed = CG.guest ? seedSecond : seedFirst;
+    const oppSeed = CG.guest ? seedFirst : seedSecond;
     const mineOf = event => (event.s === "A") === result.mine;
     const out = [];
     /* الكرات الثابتة: مسدد الركنيات/الحرة بيصنع فرق حقيقي في عدد الأهداف من الكرات الثابتة.
@@ -1229,18 +1246,18 @@ function goalEvents(splitMe, splitOpp, events, result) {
         splitMe.att + fadeMe.att - RED_ATT * redsMe * decay, splitMe.def + fadeMe.def - RED_DEF * redsMe * decay,
         splitOpp.att + fadeOpp.att - RED_ATT * redsOpp * decay, splitOpp.def + fadeOpp.def - RED_DEF * redsOpp * decay
       );
-      const goalMe = hashRoll(seed, minute, CG.guest ? 23 : 11) < xg.xgMe / 90;
-      const goalOpp = hashRoll(seed, minute, CG.guest ? 11 : 23) < xg.xgOpp / 90;
-      const spMeGoal = hashRoll(seed, minute, CG.guest ? 35 : 15) < spRate(spMe.q);
-      const spOppGoal = hashRoll(seed, minute, CG.guest ? 15 : 35) < spRate(spOpp.q);
+      const goalMe = hashRoll(mySeed, minute, 11) < xg.xgMe / 90;
+      const goalOpp = hashRoll(oppSeed, minute, 23) < xg.xgOpp / 90;
+      const spMeGoal = hashRoll(mySeed, minute, 15) < spRate(spMe.q);
+      const spOppGoal = hashRoll(oppSeed, minute, 35) < spRate(spOpp.q);
       const spKind = (quality) => (quality.ck >= quality.fk ? "ck" : "fk");
       const addMe = () => {
-        if (goalMe) out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who))));
-        if (spMeGoal) out.push(goalAt(minute, true, seed, new Set(before.filter(mineOf).map(event => event.who)), spKind(spMe)));
+        if (goalMe) out.push(goalAt(minute, true, mySeed, new Set(before.filter(mineOf).map(event => event.who))));
+        if (spMeGoal) out.push(goalAt(minute, true, mySeed, new Set(before.filter(mineOf).map(event => event.who)), spKind(spMe)));
       };
       const addOpp = () => {
-        if (goalOpp) out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who))));
-        if (spOppGoal) out.push(goalAt(minute, false, seed, new Set(before.filter(event => !mineOf(event)).map(event => event.who)), spKind(spOpp)));
+        if (goalOpp) out.push(goalAt(minute, false, oppSeed, new Set(before.filter(event => !mineOf(event)).map(event => event.who))));
+        if (spOppGoal) out.push(goalAt(minute, false, oppSeed, new Set(before.filter(event => !mineOf(event)).map(event => event.who)), spKind(spOpp)));
       };
       if (CG.guest) { addOpp(); addMe(); } else { addMe(); addOpp(); }
     }
@@ -3203,8 +3220,19 @@ function tacticLineText() {
     const seedOf = team => Number.isSafeInteger(team.seed) && team.seed >= 0 && team.seed < 0x100000000 ? team.seed : null;
     const sa = seedOf(A), sb = seedOf(B);
     /* نفس المفتاح على الجهازين: ترتيب A/B جاي من المحاكي المشترك، فالاتنين بيحسبوا نفس الرقم */
+    /* بذرة الماتش: لو أخذنا XOR مباشر، بذور مترابطة (زي k و k+7919) بتنهار لعدد صغير جدًا
+       من القيم المختلفة، فالماتشات بتتكرر والقناتين بتترابطوا. التشتيت هنا بيخلي كل زوج بذور
+       يطلع ماتش مختلف، ولسه متماثل: الاتنين بيحسبوا نفس الرقم مهما كان الترتيب. */
+    const mixBits = (x, t) => {
+      let h = (x ^ Math.imul(t, 0x9E3779B1)) | 0;
+      h = Math.imul(h ^ (h >>> 16), 0x85EBCA6B);
+      h ^= h >>> 13;
+      h = Math.imul(h, 0xC2B2AE35);
+      h ^= h >>> 16;
+      return h >>> 0;
+    };
     const seed = sa !== null && sb !== null
-      ? ((sa ^ sb) >>> 0)
+      ? ((mixBits(sa, 11) ^ mixBits(sb, 23)) >>> 0)
       : (typeof hs === "function" ? hs(a.names.join(",") + "#" + b.names.join(",")) : 12345);
 
     const state = {
