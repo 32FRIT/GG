@@ -1142,7 +1142,7 @@
     overlay.className = "ggm-half";
     overlay.innerHTML = `<div class="ggm-half-in">
       <small>صافرة نهاية الشوط الأول</small>
-      <b dir="ltr">${CG.scoreOpp} - ${CG.scoreMe}</b>
+      <b dir="rtl">${CG.scoreMe} - ${CG.scoreOpp}</b>
       <button class="btn w" id="ggm-second" type="button">ابدأ الشوط الثاني (<span id="ggm-cd">3</span>)</button>
     </div>`;
     document.body.appendChild(overlay);
@@ -1692,6 +1692,12 @@
   
 
   function applyChange(change) {
+    /* in a season match the server replays the game, so it needs every change and its minute */
+    if (CG.seasonMatch && change.own && window.ggSeasonServer && typeof window.ggSeasonServer.logChange === "function") {
+      if (change.k === "tac") window.ggSeasonServer.logChange({ m: CG.minute, k: "tac", g: change.g || "press", v: change.v });
+      else if (change.k === "sub" && change.inn) window.ggSeasonServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
+      else if (change.k === "swap" && change.a && change.b) window.ggSeasonServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
+    }
     if (change.k === "tac") {
       const g = change.g || "press";
       if (change.own) applyOwnTactic(g, change.v);
@@ -2066,7 +2072,11 @@
       CG.seed = online.seed;
       CG.oppTactics = online.oppTactics;
     } else {
-      CG.seed = Math.floor(Math.random() * 0x100000000);
+      /* GG season on the server: the seed comes from the server, so the match played here is
+         the same one the server replays. Without a seed nothing changes. */
+      CG.seasonMatch = !!(window.__ggSeasonSeed >>> 0);
+      CG.seed = (window.__ggSeasonSeed >>> 0) || Math.floor(Math.random() * 0x100000000);
+      window.__ggSeasonSeed = 0;
       CG.oppTactics = oppTacticsFor(CG.seed);
     }
     CG.half = 1;
@@ -2871,7 +2881,7 @@
   function paintTactics() {
     const tactics = CG.tactics;
     const formationBox = el("ggt-formation");
-    if (formationBox) formationBox.textContent = formationLabel();
+    if (formationBox) { formationBox.dir = "ltr"; formationBox.textContent = formationLabel(); }
     const formationBtn = el("ggt-formation-btn");
     if (formationBtn) formationBtn.innerHTML = `الخطة · <span dir="ltr">${esc(CG.formation)}</span>`;
     const coachBtn = el("ggt-coach-btn");

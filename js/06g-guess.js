@@ -820,7 +820,7 @@ body.ggq-modal-open{overflow:hidden}
   /* النوادي اللي لعب فيها اللاعب قبل ناديه الحالي — سطر واحد، من الأحدث للأقدم.
      الأسماء من نفس قاموس الأسماء العربي؛ اللي مالوش اسم عربي بيفضل لاتيني زي باقي البيانات. */
   function histYears(h) {
-    const span = (a, b) => (a === b ? String(a) : a + "–" + b);
+    const span = (a, b) => '<bdi dir="ltr">' + (a === b ? String(a) : a + "–" + b) + "</bdi>";
     const parts = [span(h.from, h.to)];
     (h.also || []).forEach(x => parts.push(span(x[0], x[1])));
     return parts.join("، ");

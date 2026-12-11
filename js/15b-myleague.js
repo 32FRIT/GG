@@ -179,7 +179,7 @@
 .ml-fx .sd{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
 .ml-fx .sd.aw{justify-content:flex-end}
 .ml-fx .sd b{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
-.ml-fx .mid{flex:0 0 52px;text-align:center;font-size:11px;font-weight:900;color:#8aa79a;direction:ltr}
+.ml-fx .mid{flex:0 0 52px;text-align:center;font-size:11px;font-weight:900;color:#8aa79a;direction:rtl}
 .ml-fx .mid.play{color:#2ee08a;font-size:10px}
 .ml-pl{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:11px;margin-bottom:4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
 .ml-pl .rk{width:20px;flex:0 0 20px;text-align:center;font-size:10.5px;font-weight:900;color:#8aa79a}

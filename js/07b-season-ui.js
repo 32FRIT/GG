@@ -90,6 +90,18 @@
 
   /* ---------- الدخول ---------- */
   function open() {
+    /* موسم GG على السيرفر: الحالة بتيجي من السيرفر الأول، ولو مفيش نروح لاختيار الدوري */
+    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
+      window.ggSeasonServer.boot().then(function (res) {
+        if (res && res.state) { S = res.state; EN.save(S); return screenSeasonHub(); }
+        return screenSeasonPick();
+      }, function () {
+        S = EN.load();
+        if (!S) return screenSeasonPick();
+        return screenSeasonHub();
+      });
+      return;
+    }
     S = EN.load();
     if (!S) return screenSeasonPick();
     if (EN.catchUp(S, Date.now())) EN.save(S);
@@ -132,6 +144,18 @@
   }
 
   function startSeason(leagueId, club) {
+    /* الموسم بيبدأ على السيرفر لو اللاعب مسجل دخول */
+    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
+      toast("بنبدأ الموسم على السيرفر…");
+      window.ggSeasonServer.start(leagueId, club).then(function (res) {
+        S = res.state; EN.save(S);
+        toast("يلا بينا مع " + club);
+        return screenSeasonHub();
+      }, function () {
+        toast("السيرفر مش متاح — الموسم مش هيبدأ دلوقتي");
+      });
+      return;
+    }
     const season = EN.newSeason(leagueId, club);
     if (!season) return toast("مش قادر أبدأ الموسم");
     S = season; EN.save(S);
@@ -256,6 +280,7 @@
   /* ---------- التشكيلة ---------- */
   function screenSeasonSquad() {
     S = EN.load() || S;
+    const beginMatch = () => {
     const me = EN.myClub(S);
     const xi = EN.myXI(S);
     const pitch = pitchLines(me.formation, xi).map(row =>
@@ -453,6 +478,18 @@
     const rows = EN.table(S);
     const claim = () => {
       if (S.rewards && S.rewards.claimed) return;
+      /* المكافأة بتتصرف من السيرفر مرة واحدة، والعميل مابيزودش كوينز بنفسه */
+      if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
+        window.ggSeasonServer.claim().then(function (out) {
+          S.rewards = Object.assign({}, rw, { claimed: true });
+          EN.save(S);
+          toast("+" + ((out && out.amount) || rw.coins) + " كوينز");
+          try { if (window.ggCloud && typeof window.ggCloud.sync === "function") window.ggCloud.sync(); } catch (e) { }
+        }, function () {
+          toast("مش قدرنا نصرف المكافأة دلوقتي — جرّب تاني");
+        });
+        return;
+      }
       try {
         guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, num(guestProgress.coins) + rw.coins);
         if (typeof saveGuestProgress === "function") saveGuestProgress();
@@ -556,6 +593,20 @@
     MATCH = { done: false, xi: xi.slice() };
     watchResult();
     window.ggCoach.start(level.id);
+    };
+    /* موسم GG على السيرفر: البذرة والخصم من السيرفر، والنتيجة بترجع منه.
+       لو السيرفر مش متاح: رسالة واضحة والجولة ما بتتحسبش (مفيش مكافآت محلية). */
+    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
+      toast("بنفتح الجولة من السيرفر…");
+      window.ggSeasonServer.play().then(function (t) {
+        window.__ggSeasonSeed = (t && t.seed ? t.seed : 0) >>> 0;
+        beginMatch();
+      }, function () {
+        toast("السيرفر مش متاح دلوقتي — الجولة مش هتتحسب، جرّب تاني");
+      });
+      return;
+    }
+    beginMatch();
   }
   function watchResult() {
     if (OBS) return;
@@ -582,24 +633,41 @@
     const gf = Math.max(0, num(cg.scoreMe)), ga = Math.max(0, num(cg.scoreOpp));
     const feed = Array.isArray(cg.feed) ? cg.feed : [];
     const reds = feed.filter(e => e.type === "red" && e.mine).map(e => e.who).filter(Boolean);
+    const paint = (sme, sop) => {
+      const row = EN.myRow(S);
+      const res = sme > sop ? "فوز" : sme === sop ? "تعادل" : "خسارة";
+      if (box && box.parentNode) {
+        const strip = document.createElement("div");
+        strip.className = "ss-rescard";
+        strip.innerHTML = '<b>' + res + ' <span dir="ltr">' + sme + '–' + sop + '</span></b>' +
+          '<span>المركز ' + (row ? row.pos : "-") + ' · ' + (row ? row.pts : 0) + ' نقطة</span>' +
+          (S.done ? '<em>خلص الموسم — مكافأتك مستنية</em>' : '<em>الجولة الجاية بتفتح ' + EN.timeLabel(S.openAt) + '</em>');
+        box.parentNode.insertBefore(strip, box);
+      }
+      const again = document.getElementById("ggm-again");
+      if (again) {
+        again.textContent = S.done ? "شوف المكافأة" : "رجوع للموسم";
+        again.onclick = () => { MATCH = null; S.done ? screenSeasonEnd() : screenSeasonHub(); };
+      }
+    };
+    /* ماتش الموسم: بنبعت سجل التغييرات، والنتيجة اللي بتتحسب هي بتاعة السيرفر */
+    if (cg.seasonMatch && window.ggSeasonServer && window.ggSeasonServer.ready()) {
+      toast("بنسجل النتيجة على السيرفر…");
+      window.ggSeasonServer.finish().then(function (out) {
+        if (out && out.state) { S = out.state; EN.save(S); }
+        const sme = out && Number.isFinite(out.gf) ? out.gf : gf;
+        const sop = out && Number.isFinite(out.ga) ? out.ga : ga;
+        paint(sme, sop);
+      }, function () {
+        paint(gf, ga);
+        toast("النتيجة مش اتسجلت على السيرفر — الجولة مش محسوبة");
+      });
+      return;
+    }
     EN.applyPostMatch(S, { starters: MATCH.xi, reds: reds });
     EN.resolveRound(S, { gf: gf, ga: ga });
     EN.save(S);
-    const row = EN.myRow(S);
-    const res = gf > ga ? "فوز" : gf === ga ? "تعادل" : "خسارة";
-    if (box && box.parentNode) {
-      const strip = document.createElement("div");
-      strip.className = "ss-rescard";
-      strip.innerHTML = '<b>' + res + ' ' + gf + '–' + ga + '</b>' +
-        '<span>المركز ' + (row ? row.pos : "-") + ' · ' + (row ? row.pts : 0) + ' نقطة</span>' +
-        (S.done ? '<em>خلص الموسم — مكافأتك مستنية</em>' : '<em>الجولة الجاية بتفتح ' + EN.timeLabel(S.openAt) + '</em>');
-      box.parentNode.insertBefore(strip, box);
-    }
-    const again = document.getElementById("ggm-again");
-    if (again) {
-      again.textContent = S.done ? "شوف المكافأة" : "رجوع للموسم";
-      again.onclick = () => { MATCH = null; S.done ? screenSeasonEnd() : screenSeasonHub(); };
-    }
+    paint(gf, ga);
   }
 
   window.ggSeason = {

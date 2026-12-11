@@ -1,0 +1,151 @@
+/* ================= GG season on the server · js/07c-season-server.js =================
+   الوسيط بين شاشات الموسم (07b) وبين دالة السيرفر `gg-season`.
+   كل حاجة حساسة (فتح الجولة، الخصم، بذرة الماتش، النتيجة، المكافأة) بقت على السيرفر،
+   والملف ده هو المكان الوحيد اللي بيتكلم معاه. لو النت قطع أو السيرفر وقع،
+   اللعبة بتكمل زي ما هي، بس الجولة ما بتتحسبش ومفيش مكافأة محلية. */
+(function () {
+  "use strict";
+
+  var FN = "gg-season";
+  /* نفس عنوان المشروع اللي في 00-cloud.js. النداء بيمشي من ggCloud.fn لو موجود،
+     وإلا بنداء مباشر بتوكن اللاعب — عشان الملف يقف لوحده حتى لو 00-cloud ما اتظبطش. */
+  var FN_URL = "https://mprpjjfqmhfxrpgrsqai.supabase.co/functions/v1/" + FN;
+  var TIMEOUT = 15000;
+  var online = null;          /* null = لسه مش معروف، true/false بعد أول نداء */
+  var lastError = "";
+  var log = [];               /* سجل تغييرات الماتش: خطط + تبديلات، للسيرفر عشان يعيد نفس الماتش */
+  var ticket = null;          /* {round, seed, oppId, expiresAt} */
+
+  function cloud() { return window.ggCloud; }
+
+  /* اللاعب مسجل دخول؟ الموسم على السيرفر للحسابات بس. الضيف بيلعب محلي زي الأول. */
+  function signedIn() {
+    try {
+      var c = cloud();
+      var s = c && typeof c.session === "function" ? c.session() : null;
+      return !!(s && s.access_token);
+    } catch (e) { return false; }
+  }
+
+  function timeout(ms) {
+    return new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error("timeout")); }, ms);
+    });
+  }
+
+  /* نداء واحد للدالة. بيرجع Promise<object>. */
+  function call(action, body) {
+    var c = cloud();
+    var s = c && typeof c.session === "function" ? c.session() : null;
+    if (!s || !s.access_token) return Promise.reject(new Error("not_signed_in"));
+    var payload = { action: action };
+    if (body) { for (var k in body) if (body.hasOwnProperty(k)) payload[k] = body[k]; }
+    var p;
+    try {
+      if (typeof c.fn === "function") {
+        p = c.fn(FN, payload);
+      } else {
+        p = fetch(FN_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + s.access_token },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.text().then(function (text) {
+            var out = null;
+            try { out = text ? JSON.parse(text) : null; } catch (e) { out = null; }
+            if (!res.ok) {
+              var err = new Error((out && (out.error || out.message)) || ("HTTP " + res.status));
+              err.payload = out;
+              throw err;
+            }
+            return out;
+          });
+        });
+      }
+    } catch (e) { return Promise.reject(e); }
+    return Promise.race([p, timeout(TIMEOUT)]).then(function (res) {
+      online = true;
+      lastError = "";
+      if (res && res.ok === false) {
+        var err = new Error(res.error || "server_error");
+        err.payload = res;
+        throw err;
+      }
+      return res || {};
+    }, function (err) {
+      online = false;
+      lastError = (err && err.message) || "network";
+      throw err;
+    });
+  }
+
+  /* ---------- السجل: كل تغيير في الماتش بيتسجل عشان السيرفر يعيد نفس الماتش ---------- */
+  function logChange(entry) {
+    if (!entry || typeof entry !== "object") return;
+    var minute = Math.round(Number(entry.m) || 0);
+    if (!minute) return;
+    if (entry.k === "tac" && entry.g && entry.v !== undefined) {
+      log.push({ m: Math.min(90, Math.max(1, minute)), k: "tac", g: String(entry.g), v: entry.v });
+    } else if (entry.k === "sub" && entry.out && entry.inn) {
+      log.push({ m: Math.min(90, Math.max(1, minute)), k: "sub", out: String(entry.out), inn: String(entry.inn) });
+    } else if (entry.k === "swap" && entry.a && entry.b) {
+      log.push({ m: Math.min(90, Math.max(1, minute)), k: "swap", a: String(entry.a), b: String(entry.b) });
+    }
+    if (log.length > 40) log.shift();
+  }
+  function takeLog() { var out = log.slice(); log = []; return out; }
+  function clearLog() { log = []; }
+
+  /* ---------- الموسم ---------- */
+  function boot() {
+    return call("boot", {}).then(function (res) {
+      ticket = res && res.ticket ? res.ticket : null;
+      return res;
+    });
+  }
+
+  function start(league, club) {
+    return call("start", { league: league, club: club }).then(function (res) {
+      ticket = null;
+      return res;
+    });
+  }
+
+  function saveXI(xi) { return call("xi", { xi: xi }); }
+  function train(name) { return call("train", { name: name }); }
+  function market() { return call("market", {}); }
+  function buy(name) { return call("buy", { name: name }); }
+  function sell(name) { return call("sell", { name: name }); }
+  function swap(out, inn) { return call("swap", { out: out, inn: inn }); }
+
+  /* فتح الجولة: السيرفر بيرجع البذرة والخصم. من غيرهم الماتش ما يبدأش. */
+  function play() {
+    clearLog();
+    return call("play", {}).then(function (res) {
+      ticket = { round: res.round, seed: res.seed, oppId: res.oppId, expiresAt: res.expiresAt };
+      return res;
+    });
+  }
+
+  /* بعد الماتش: بنبعت السجل بس، والنتيجة بتيجي من السيرفر. */
+  function finish(extra) {
+    var body = { log: takeLog() };
+    if (extra && typeof extra === "object") { for (var k in extra) if (extra.hasOwnProperty(k)) body[k] = extra[k]; }
+    return call("finish", body).then(function (res) {
+      ticket = null;
+      return res;
+    });
+  }
+
+  function claim() { return call("claim", {}); }
+
+  window.ggSeasonServer = {
+    ready: signedIn,
+    call: call,
+    state: function () { return { online: online, error: lastError, ticket: ticket, logLength: log.length }; },
+    boot: boot, start: start,
+    saveXI: saveXI, train: train, market: market, buy: buy, sell: sell, swap: swap,
+    play: play, finish: finish, claim: claim,
+    logChange: logChange, takeLog: takeLog, clearLog: clearLog
+  };
+})();

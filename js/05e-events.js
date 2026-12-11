@@ -46,7 +46,7 @@
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="formation-grid">
     ${COMPUTER_DIFFICULTIES.map(level => `<button class="formation-option" data-club-level="${level.id}">
-      <b>${level.name}</b><small>تقييم لاعبين ${level.min}–${level.max}</small>
+      <b>${level.name}</b><small>تقييم لاعبين <bdi dir="ltr">${level.min}–${level.max}</bdi></small>
     </button>`).join("")}
   </div>`;
       $("bk").onclick = screenModes;

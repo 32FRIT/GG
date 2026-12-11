@@ -108,7 +108,7 @@
 .ss-fix{display:grid; grid-template-columns:1fr 40px 1fr; align-items:center; gap:4px; font-size:11.5px;
   padding:4px 2px; border-top:1px solid rgba(126,240,184,.08)}
 .ss-fix:first-child{border-top:0}
-.ss-fix b{text-align:center; font-size:12px; font-weight:900; color:#eafff5; direction:ltr; unicode-bidi:isolate}
+.ss-fix b{text-align:center; font-size:12px; font-weight:900; color:#eafff5; direction:rtl; unicode-bidi:isolate}
 .ss-fix b.vs{color:var(--soft); font-size:10px; font-weight:800}
 .ss-fix.me{background:rgba(46,224,138,.08); border-radius:8px}
 .ss-fix.me b{color:var(--g)}

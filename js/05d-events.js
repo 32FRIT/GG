@@ -184,7 +184,7 @@
 .ggbrk-side .o{margin-inline-start:auto;flex:0 0 auto;font-size:10.5px;font-weight:900;color:var(--mu);background:rgba(255,255,255,.07);padding:3px 5px;border-radius:7px}
 .ggbrk-side.me .o{color:var(--ac);background:rgba(46,224,138,.14)}
 .ggbrk-vs{flex:0 0 auto;text-align:center;min-width:44px}
-.ggbrk-sc{font-size:20px;font-weight:900;letter-spacing:.5px;line-height:1;direction:ltr}
+.ggbrk-sc{font-size:20px;font-weight:900;letter-spacing:.5px;line-height:1;direction:rtl}
 .ggbrk-vs small{display:block;font-size:9px;color:var(--mu);margin-top:4px;letter-spacing:.5px}
 .ggbrk-win .ggbrk-sc{color:var(--ac)}
 .ggbrk-foot{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10.5px;color:var(--mu)}

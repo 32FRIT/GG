@@ -1616,6 +1616,12 @@
         return api("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", token: s.access_token, body: body || {} });
       });
     },
+    /* nada2 Edge Function with the player token (GG season on the server). */
+    fn: function (name, body) {
+      return ensureToken().then(function (s) {
+        return api("/functions/v1/" + encodeURIComponent(name), { method: "POST", token: s.access_token, body: body || {} });
+      });
+    },
     status: function () { return { ready: state.ready, syncing: state.syncing, needsRelogin: state.needsRelogin, error: state.lastError, lastSyncAt: state.lastSyncAt }; }
   };
 

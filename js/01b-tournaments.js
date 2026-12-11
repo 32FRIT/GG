@@ -28,9 +28,9 @@
         id: "center-backs",
         name: "بطولة قلوب الدفاع",
         icon: "🛡️",
-        level: { id: "center-backs-88-91", name: "88–91", min: 88, max: 91, target: 89, coachTarget: 80 },
+        level: { id: "center-backs-88-91", name: "\u206688–91\u2069", min: 88, max: 91, target: 89, coachTarget: 80 },
         fixedAvg: null,
-        computerLabel: "مستوى الكمبيوتر 88–91",
+        computerLabel: "مستوى الكمبيوتر \u206688–91\u2069",
         storageKey: CENTER_BACKS_TOURNAMENT_KEY,
         cupWonKey: CENTER_BACKS_CUP_WON_KEY,
         rewardKey: CENTER_BACKS_CUP_OPENING_GRANTED_KEY
