@@ -99,9 +99,59 @@
         bar.id = "gg-update-bar";
         bar.setAttribute("role", "dialog");
         bar.setAttribute("aria-modal", "true");
+        bar.setAttribute("aria-label", "تحديث");
         bar.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:22px;font:600 14px Cairo,sans-serif;direction:rtl";
-        bar.innerHTML = '<div style="width:min(100%,360px);padding:24px 18px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#173b2a,#08170f);border:1px solid rgba(126,240,184,.35);box-shadow:0 22px 70px rgba(0,0,0,.55);color:#effff5"><div style="width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:rgba(46,224,138,.14);font-size:30px">⚽</div><b style="display:block;font-size:20px;margin-bottom:8px">تحديث إجباري</b><p style="margin:0 0 20px;color:#a9c8b7;line-height:1.8">التحديث إجباري. مش هتقدر تدخل اللعبة أو تكمل اللعب قبل ما تحدّثها لآخر إصدار.</p><button type="button" style="width:100%;background:linear-gradient(135deg,#45e99b,#18a96b);color:#04130b;border:0;border-radius:14px;padding:13px 14px;font:900 15px Cairo,sans-serif">تحديث الآن</button></div>';
-        bar.querySelector("button").onclick = function () { location.reload(); };
+        /* ستايل الشاشة والزرار هنا مع بعض، عشان شاشة التحديث تشتغل من غير ما تعتمد على ملف تاني */
+        if (!document.getElementById("gg-update-bar-style")) {
+          var style = document.createElement("style");
+          style.id = "gg-update-bar-style";
+          style.textContent = [
+            "#gg-update-bar .gg-update-card{width:min(100%,360px);padding:24px 18px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#173b2a,#08170f);border:1px solid rgba(126,240,184,.35);box-shadow:0 22px 70px rgba(0,0,0,.55);color:#effff5}",
+            "#gg-update-bar .gg-update-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:rgba(46,224,138,.14);font-size:30px}",
+            "#gg-update-bar .gg-update-title{display:block;font-size:20px;margin-bottom:8px;font-weight:900}",
+            "#gg-update-bar .gg-update-note{margin:0 0 20px;color:#a9c8b7;line-height:1.8;font-weight:600}",
+            "#gg-update-bar .gg-update-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#45e99b,#18a96b);color:#04130b;border:0;border-radius:14px;padding:13px 14px;font:900 15px Cairo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 18px rgba(46,224,138,.22);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}",
+            "#gg-update-bar .gg-update-btn:hover{filter:brightness(1.06)}",
+            "#gg-update-bar .gg-update-btn:active,#gg-update-bar .gg-update-btn.is-pressed{transform:scale(.955);filter:brightness(.88);box-shadow:0 2px 8px rgba(46,224,138,.16),inset 0 3px 8px rgba(0,0,0,.32)}",
+            "#gg-update-bar .gg-update-btn:focus-visible{outline:2px solid #8df5c4;outline-offset:3px}",
+            "#gg-update-bar .gg-update-btn.is-busy,#gg-update-bar .gg-update-btn.is-busy:active,#gg-update-bar .gg-update-btn.is-busy:hover,#gg-update-bar .gg-update-btn[disabled],#gg-update-bar .gg-update-btn[disabled]:active,#gg-update-bar .gg-update-btn[disabled]:hover{cursor:default;transform:none;filter:none;opacity:.92;box-shadow:none;background:linear-gradient(135deg,#2bbf7d,#118f59)}",
+            "#gg-update-bar .gg-update-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(4,19,11,.3);border-top-color:#04130b;animation:gg-update-spin .7s linear infinite}",
+            "@keyframes gg-update-spin{to{transform:rotate(360deg)}}",
+            "@media (prefers-reduced-motion:reduce){#gg-update-bar .gg-update-spin{animation-duration:2.2s}}"
+          ].join("\n");
+          document.head.appendChild(style);
+        }
+        var updateNoteText = "فيه نسخة جديدة من اللعبة. لازم تحدّثها قبل ما تدخل أو تكمّل اللعب.";
+        bar.innerHTML = '<div class="gg-update-card"><div class="gg-update-icon">⚽</div><b class="gg-update-title">تحديث</b><p class="gg-update-note">' + updateNoteText + '</p><button class="gg-update-btn" type="button">تحديث الآن</button></div>';
+        var updateBtn = bar.querySelector("button");
+        var updateNote = bar.querySelector(".gg-update-note");
+        var updateBusy = false;
+        /* دوسة الصباع: الزرار ينزل وينطفي شوية عشان اللاعب يحس إنه داس */
+        var pressOn = function () { if (!updateBusy) updateBtn.classList.add("is-pressed"); };
+        var pressOff = function () { updateBtn.classList.remove("is-pressed"); };
+        ["pointerdown", "touchstart"].forEach(function (name) { updateBtn.addEventListener(name, pressOn, { passive: true }); });
+        ["pointerup", "pointercancel", "pointerleave", "touchend", "touchcancel", "blur"].forEach(function (name) { updateBtn.addEventListener(name, pressOff, { passive: true }); });
+        updateBtn.addEventListener("click", function () {
+          if (updateBusy) return; /* ميتدعش تاني وهو شغال */
+          updateBusy = true;
+          pressOff();
+          updateBtn.disabled = true;
+          updateBtn.classList.add("is-busy");
+          updateBtn.setAttribute("aria-busy", "true");
+          updateBtn.innerHTML = '<span class="gg-update-spin" aria-hidden="true"></span><span>بنحدّث…</span>';
+          updateNote.textContent = "استنى لحظة، الصفحة هتفتح لوحدها على النسخة الجديدة.";
+          /* نستنى لحظة صغيرة عشان حالة «بنحدّث…» تبان قبل ما الصفحة تعيد التحميل */
+          setTimeout(function () { location.reload(); }, 550);
+          /* لو إعادة التحميل ما اشتغلتش لأي سبب، الزرار يرجع يشتغل بدل ما يفضل مقفول */
+          setTimeout(function () {
+            updateBusy = false;
+            updateBtn.disabled = false;
+            updateBtn.classList.remove("is-busy");
+            updateBtn.removeAttribute("aria-busy");
+            updateBtn.textContent = "تحديث الآن";
+            updateNote.textContent = updateNoteText;
+          }, 6000);
+        });
         document.body.appendChild(bar);
       });
     });

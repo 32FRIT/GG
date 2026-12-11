@@ -622,6 +622,8 @@
         if (!assetManager.state.blocking) return;
         const modal = document.querySelector('[data-asset-progress] .pick-dialog');
         if (modal && modal.contains(event.target)) return;
+        /* شاشة تحديث اللعبة (gg-update-bar في index.html) فوق البوابة: زرارها لازم يشتغل */
+        if (event.target && event.target.closest && event.target.closest("#gg-update-bar")) return;
         event.preventDefault();
         event.stopImmediatePropagation();
       }, true);
