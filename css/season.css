@@ -279,3 +279,12 @@
   color:#d8f7e7;background:rgba(255,255,255,.05);border:1px solid rgba(46,224,138,.22);cursor:pointer;direction:ltr}
 .ss-form-grid button.on{background:linear-gradient(180deg,#3ee894,#12a866);color:#04150d;border-color:transparent}
 .ss-sheet-box > .ss-btn{position:sticky;bottom:0}
+
+/* ===== سحب اللاعبين في الموسم ===== */
+.ss-drag-ghost{position:fixed;left:0;top:0;z-index:1500;pointer-events:none;transform:scale(1.08) rotate(-2deg);
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.65));opacity:.96}
+.ss-dragging{opacity:.3}
+.ss-drag-on .pitch-player[data-p],.ss-drag-on .ss-pc{cursor:grabbing}
+.ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}
+/* كروت التشكيلة في الموسم بتتسحب بالصباع: من غير touch-action:none المتصفح بيسحب الصفحة بدل السحب */
+.ss-squad .pitch-player[data-p],.ss-squad .ss-pc{touch-action:none;-webkit-user-select:none;user-select:none}

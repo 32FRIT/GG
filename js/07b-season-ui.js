@@ -84,8 +84,10 @@
     try { slots = formationSlots(formation) || []; } catch (e) { slots = []; }
     if (!slots.length) slots = ["G", "D", "D", "D", "D", "M", "M", "M", "F", "F", "F"];
     const rows = { G: [], D: [], M: [], F: [] };
-    slots.forEach((g, i) => { if (xi[i]) (rows[g] || (rows[g] = [])).push(xi[i]); });
-    return ["F", "M", "D", "G"].filter(g => rows[g].length).map(g => ({ g: g, names: rows[g] }));
+    /* بنحفظ رقم الخانة مع الاسم عشان السحب يعرف يحط اللاعب في مكانه الصح */
+    slots.forEach(function (g, i) { if (xi[i]) (rows[g] || (rows[g] = [])).push({ name: xi[i], index: i }); });
+    return ["F", "M", "D", "G"].filter(function (g) { return rows[g] && rows[g].length; })
+      .map(function (g) { return { g: g, cells: rows[g] }; });
   }
 
   /* ---------- الدخول ---------- */
@@ -293,10 +295,121 @@
       '</main>',
       function () {
         el("ssBack").onclick = screenSeasonHub;
-        root().querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { playerSheet(b.dataset.p); }; });
+        root().querySelectorAll("[data-p]").forEach(function (b) {
+          b.onclick = function () { if (!dragJustEnded()) playerSheet(b.dataset.p); };
+        });
         const f = el("ssFormation");
         if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
+        wireSeasonDrag();
       });
+  }
+
+  /* ---------- سحب اللاعبين في الموسم ----------
+     زي «فريقي» بالظبط: تسحب كارت من الاحتياطي على خانة في الملعب، أو تبدّل اتنين على الملعب،
+     أو تسحب أساسي على كارت احتياطي. الضغط العادي من غير سحب بيفتح كارت اللاعب زي الأول. */
+  let DRAG_ENDED_AT = 0;
+  let DRAG_LISTENERS = null;
+  function dragJustEnded() { return Date.now() - DRAG_ENDED_AT < 350; }
+
+  function detachSeasonDrag() {
+    if (!DRAG_LISTENERS) return;
+    document.removeEventListener("pointermove", DRAG_LISTENERS.move, true);
+    document.removeEventListener("pointerup", DRAG_LISTENERS.up, true);
+    document.removeEventListener("pointercancel", DRAG_LISTENERS.up, true);
+    DRAG_LISTENERS = null;
+  }
+
+  function wireSeasonDrag() {
+    detachSeasonDrag();
+    const surface = root();
+    if (!surface) return;
+    let drag = null;
+
+    function cardAt(x, y) {
+      const node = document.elementFromPoint(x, y);
+      return node && node.closest ? node.closest("[data-p]") : null;
+    }
+    function clearHints() {
+      surface.querySelectorAll(".ss-drop").forEach(function (n) { n.classList.remove("ss-drop"); });
+    }
+
+    surface.querySelectorAll("[data-p]").forEach(function (card) {
+      card.addEventListener("pointerdown", function (ev) {
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        const rect = card.getBoundingClientRect();
+        drag = { name: card.dataset.p, card: card, x0: ev.clientX, y0: ev.clientY, rect: rect, active: false, ghost: null };
+      });
+    });
+
+    function move(ev) {
+      if (!drag) return;
+      const dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
+      if (!drag.active) {
+        if (Math.sqrt(dx * dx + dy * dy) < 8) return;
+        drag.active = true;
+        const ghost = drag.card.cloneNode(true);
+        ghost.className = ghost.className + " ss-drag-ghost";
+        ghost.style.width = drag.rect.width + "px";
+        ghost.style.height = drag.rect.height + "px";
+        document.body.appendChild(ghost);
+        drag.ghost = ghost;
+        drag.card.classList.add("ss-dragging");
+        surface.classList.add("ss-drag-on");
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { }
+      }
+      ev.preventDefault();
+      drag.ghost.style.left = (ev.clientX - drag.rect.width / 2) + "px";
+      drag.ghost.style.top = (ev.clientY - drag.rect.height / 2) + "px";
+      clearHints();
+      const over = cardAt(ev.clientX, ev.clientY);
+      if (over && over !== drag.card) over.classList.add("ss-drop");
+    }
+
+    function up(ev) {
+      if (!drag) return;
+      const current = drag;
+      drag = null;
+      if (current.ghost) current.ghost.remove();
+      current.card.classList.remove("ss-dragging");
+      surface.classList.remove("ss-drag-on");
+      clearHints();
+      if (!current.active) return;          /* ضغطة عادية: كارت اللاعب */
+      DRAG_ENDED_AT = Date.now();
+      const over = cardAt(ev.clientX, ev.clientY);
+      if (!over || over === current.card) return;
+      dropSeasonPlayer(current.name, over);
+    }
+
+    DRAG_LISTENERS = { move: move, up: up };
+    document.addEventListener("pointermove", move, true);
+    document.addEventListener("pointerup", up, true);
+    document.addEventListener("pointercancel", up, true);
+  }
+
+  /* سحب لخانة في الملعب أو لكارت احتياطي */
+  function dropSeasonPlayer(fromName, targetEl) {
+    const me = EN.myClub(S);
+    const xi = EN.myXI(S);
+    const targetName = targetEl.dataset.p;
+    if (!targetName || targetName === fromName) return;
+    const slot = targetEl.dataset.slot !== undefined ? Number(targetEl.dataset.slot) : -1;
+    const fromIndex = xi.indexOf(fromName);
+    if (slot >= 0 && slot < 11) {
+      /* الملعب: اللاعب اللي في الخانة ينزل مكان اللي سحبناه */
+      if (fromIndex >= 0) {
+        xi[fromIndex] = targetName;
+        xi[slot] = fromName;
+      } else {
+        xi[slot] = fromName;
+      }
+      EN.setMyXI(S, xi);
+    } else {
+      const res = EN.swapXI(S, fromName, targetName);
+      if (!res || !res.ok) { toast((res && res.reason) || "مش عارف أبدّل"); return; }
+    }
+    EN.save(S);
+    screenSeasonSquad();
+    toast("اتظبطت التشكيلة");
   }
 
   function squadCard(name, club, small) {
@@ -385,9 +498,10 @@
     const rows = shape.lines.length;
     const cols = Math.max.apply(null, shape.lines.map(function (line) { return line[1]; }));
     const body = lines.map(function (line) {
-      return '<div class="pitch-row" data-line="' + line.g + '" data-count="' + line.names.length + '">' +
-        line.names.map(function (name) {
-          return '<div class="pitch-player has-player-card" data-p="' + esc2(name) + '">' + pitchCard(name, clubName, ratingOfName(name)) + '</div>';
+      return '<div class="pitch-row" data-line="' + line.g + '" data-count="' + line.cells.length + '">' +
+        line.cells.map(function (cell) {
+          return '<div class="pitch-player has-player-card" data-p="' + esc2(cell.name) + '" data-slot="' + cell.index + '">' +
+            pitchCard(cell.name, clubName, ratingOfName(cell.name)) + '</div>';
         }).join("") + '</div>';
     }).join("");
     return '<div class="match-pitch single fut-pitch" style="--match-pitch-max:' + (rows * 118) + 'px;--match-row-count:' + rows + ';--cols:' + cols + '">' + body + '</div>';
@@ -606,6 +720,68 @@
       return list.slice().sort((a, b) => Math.abs(num(a.r) - rating) - Math.abs(num(b.r) - rating))[0];
     } catch (e) { return { n: "مدرب", r: 70 }; }
   }
+  /* ---------- مدرب النادي الحقيقي ----------
+     كل نادي في الموسم بياخد مدربه الحقيقي من كتالوج المدربين بدل مدرب مخترع من التقييم.
+     الأسماء اللي مكتوبة بشكل مختلف في الكتالوج ليها جدول بدائل (سبيرز = توتنهام…). */
+  const CLUB_COACH_ALIAS = {
+    "tottenham hotspur": "spurs",
+    "nottingham forest": "nottm forest",
+    "bayern munich": "bayern munchen",
+    "sporting cp": "sporting"
+  };
+  const CLUB_STOP_WORDS = ["fc", "cf", "sc", "ac", "afc", "ssc", "as", "us", "club", "calcio", "sl", "sv", "vfl", "vfb", "tsg", "rc", "rcd", "ud", "cd", "ca", "se", "cs", "fk", "sk", "bk", "if", "ff", "aif", "de", "the", "and", "futbol", "football", "sad", "ss", "k"];
+  function clubKey(name) {
+    const raw = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/&/g, " and ").replace(/['\u2019]/g, "");
+    return raw.split(/[^a-z0-9]+/).filter(function (w) { return w && CLUB_STOP_WORDS.indexOf(w) < 0; }).join(" ");
+  }
+  let COACH_CLUB_INDEX = null;
+  function coachClubIndex() {
+    if (COACH_CLUB_INDEX) return COACH_CLUB_INDEX;
+    const map = new Map();
+    const list = (typeof COACHES !== "undefined" && Array.isArray(COACHES)) ? COACHES : [];
+    list.forEach(function (c) {
+      if (!c || !c.club) return;
+      const key = clubKey(c.club);
+      if (!key) return;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(c);
+    });
+    COACH_CLUB_INDEX = map;
+    return map;
+  }
+  function bestCoach(list) {
+    return list.slice().sort(function (a, b) { return num(b.r) - num(a.r); })[0] || null;
+  }
+  function realCoachFor(clubName, rating) {
+    const list = (typeof COACHES !== "undefined" && Array.isArray(COACHES)) ? COACHES : [];
+    const map = coachClubIndex();
+    let key = clubKey(clubName);
+    if (CLUB_COACH_ALIAS[key]) key = CLUB_COACH_ALIAS[key];
+    const direct = key ? map.get(key) : null;
+    if (direct && direct.length) return bestCoach(direct);
+    /* تطابق بالكلمات: «Benfica» مع «SL Benfica»، «Ipswich Town» مع «Ipswich» */
+    const words = key.split(" ").filter(Boolean);
+    let loose = [];
+    if (words.length) {
+      map.forEach(function (list, other) {
+        const parts = other.split(" ").filter(Boolean);
+        if (!parts.length) return;
+        const small = parts.length <= words.length ? parts : words;
+        const big = parts.length <= words.length ? words : parts;
+        if (small.every(function (w) { return big.indexOf(w) >= 0; })) loose = loose.concat(list);
+      });
+    }
+    if (loose.length) return bestCoach(loose);
+    /* النادي ملوش مدرب في الكتالوج: أقرب مدرب «بدون فريق» بالتقييم — مدرب فاضي بيستلم النادي،
+       أنضف من إننا نسلّمه مدرب نادي تاني. لو مفيش، أقرب مدرب بالتقييم. */
+    const free = list.filter(function (c) { return c && !c.club; });
+    if (free.length) return bestCoach(free.slice().sort(function (a, b) {
+      return Math.abs(num(a.r) - rating) - Math.abs(num(b.r) - rating);
+    }).slice(0, 1));
+    return coachFor(rating);
+  }
+
   function oppTeamFor(opp) {
     const names = (opp.xi || []).slice();
     const ratings = names.map(n => {
@@ -613,7 +789,7 @@
       return p ? EN.effectiveRating(S, p) : opp.rating;
     });
     const baseAvg = ratings.length ? Math.round(ratings.reduce((a, b) => a + b, 0) / ratings.length) : opp.rating;
-    const coach = coachFor(Math.max(60, opp.rating - 8));
+    const coach = realCoachFor(opp.club, Math.max(60, opp.rating - 8));
     let avg = baseAvg;
     try { if (typeof coachAdjustedPower === "function") avg = coachAdjustedPower(baseAvg, coach); } catch (e) { }
     let slots = null;
@@ -648,7 +824,7 @@
     const team = xi.map(n => matchCard(n, me));
     const benchNames = me.squad.map(p => p.n).filter(n => xi.indexOf(n) < 0).slice(0, 9);
     const bench = benchNames.map(n => matchCard(n, me));
-    const coach = coachFor(me.rating);
+    const coach = realCoachFor(me.club, me.rating);
     const level = pushLevel({
       id: "ss-" + S.seed + "-" + S.round,
       name: match.opp.club,
