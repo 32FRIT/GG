@@ -552,8 +552,22 @@
     };
     document.getElementById("ggf-inv-yes").onclick = function () {
       if ((data.game === "coach" || data.game === "club") && !hasClub()) {
+        /* من غير تشكيلة الغرفة مستحيلة تفتح، وكان البوب بيفضل مفتوح ومحدش بيرد
+           على صاحبك، فالتحدي يموت في صمت. بنقفل ونبلغه إن السبب التشكيلة. */
+        overlay.remove();
+        sendInviteReply(fromId, data, "no");
         toastSafe("محتاج تشكيلة الأول عشان تلعب " + label);
         return;
+      }
+      /* تشكيلة ناقصة أو مش مؤكدة = hostRoom بترجع من غير ما تفتح غرفة، وصاحبك
+         بيفضل مستني من غير رد. بنتأكد قبل ما نفتح أي حاجة ونرد بالرفض لو مش جاهزين. */
+      if ((data.game === "coach" || data.game === "club") && typeof getClubMatchSetup === "function") {
+        const setup = getClubMatchSetup();
+        if (!setup) {
+          overlay.remove();
+          sendInviteReply(fromId, data, "no");
+          return;
+        }
       }
       /* نوع الدريفت ووقت التشكيلة جايين في الدعوة: الغرفة لازم تتفتح بيهم
          وإلا صاحبك هيلاقي "نوع الدريفت مختلف" */

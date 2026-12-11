@@ -286,6 +286,14 @@
   function takeLock() {
     try { localStorage.setItem(LOCK_KEY, JSON.stringify({ id: state.lockId, ts: Date.now() })); } catch (e) { }
   }
+  /* القفل ده هو اللي بيمنع تابين (أو PWA + تاب) يجدّدوا بنفس الـrefresh token في
+     نفس اللحظة: سوبابيز بتدوّر التوكن، والتوكن المستعمل مرتين بيفصل العيلة كلها
+     (invalid_grant) واللاعب يلاقي نفسه بره الحساب. setItem لوحده مش كفاية:
+     الاتنين بيقروا "مفيش قفل" في نفس التيك، فبنتأكد بعد الكتابة إن القفل بتاعنا. */
+  function lockIsMine() {
+    var l = readLock();
+    return !!(l && l.id === state.lockId);
+  }
   function dropLock() {
     try {
       var l = readLock();
@@ -325,6 +333,15 @@
           var other = adoptStored();
           if (other) return other;
           takeLock();
+          if (!lockIsMine()) {
+            /* تاب تاني سبقنا بنفس اللحظة: نستنى يخلص ونجيب التوكن اللي هو جدّده */
+            return delay(900).then(function () {
+              var third = adoptStored();
+              if (third) return third;
+              if (attempt < 3) return go();
+              throw new Error("refresh_busy");
+            });
+          }
           return attemptRefresh(cur).then(function (next) { dropLock(); return next; }, function (err) {
             dropLock();
             var other2 = adoptStored();          /* تاب تاني جدّد في نفس اللحظة */

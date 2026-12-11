@@ -435,14 +435,16 @@
           if (back) back.disabled = false;
           return toast(button.textContent);
         }
-        let winner = findPlayer(opened.card_ref);
-        if (!winner) { indexPackCards(); winner = findPlayer(opened.card_ref); }
+        const winner = await resolvePackWinner(opened.card_ref);
         if (!winner) {
-          /* الكارت مش معروف على الجهاز: بنجرّب نقراه من ملف الحزم تاني قبل ما نسيبه، والزرار ميفضلش واقف على «جاري فتح الحزمة…» */
+          /* الفوز مسجل على السيرفر والكارت في الحساب. منسيبش اللاعب من غير كارت
+             ولا إشعار: بنحفظ الانتظار ونقولله اسم اللي كسبه من رد السيرفر. */
+          if (!starKeeperPendingPlayers.includes(opened.card_ref)) starKeeperPendingPlayers.push(opened.card_ref);
+          saveStarKeeperPlayerClaims();
           if (back) back.disabled = false;
           button.disabled = false; button.classList.remove("g");
           button.textContent = freePackChances ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح";
-          return toast("اتفتحت الحزمة بس الكارت مش متحمّل على الجهاز · حدّث الصفحة وافتح الحزمة تاني");
+          return toast(opened.name ? `كسبت ${opened.name} · اتسجل في حسابك وبيظهر أول ما الصفحة تتحدّث` : "اتفتحت الحزمة والكارت اتسجل في حسابك · حدّث الصفحة");
         }
         freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : Math.max(0, freePackChances - 1);
         starKeeperPackOpened = true;
@@ -507,11 +509,24 @@
       return "added";
     }
 
+    /* ملف الحزم (packs/gg-packs.js) بيتحمّل لما شاشة الحزم تفتح بس. أي فتح حزمة
+       من مكان تاني بيرجع card_ref مش معروف على الجهاز، والفوز بيتسجل على السيرفر
+       والفرصة بتتحرق من غير كارت ولا إشعار. بنحمّل الملف ونعيد المحاولة. */
+    async function resolvePackWinner(ref) {
+      let player = findPlayer(ref);
+      if (player) return player;
+      try { await loadPacks(); } catch (_) { }
+      indexPackCards();
+      return findPlayer(ref);
+    }
+
     function processPendingPackPlayers() {
       if (!guestProgress.club || !packPending.length) return;
       for (const entry of packPending.slice()) {
         const player = findPlayer(entry.ref);
-        if (!player) { clearPackPending(entry.ref); continue }
+        /* الكارت لسه مش معروف (ملف الحزم ماتحمّلش): بنسيب الانتظار مكانه بدل
+           ما نمسحه، وإلا الفوز يضيع من على الجهاز خالص. */
+        if (!player) continue;
         if (addPackPlayerToClub(player) === "full") break;
       }
     }
@@ -560,13 +575,15 @@
           if (back) back.disabled = false;
           return toast(button.textContent);
         }
-        let winner = findPlayer(opened.card_ref);
-        if (!winner) { indexPackCards(); winner = findPlayer(opened.card_ref); }
+        const winner = await resolvePackWinner(opened.card_ref);
         if (!winner) {
+          /* نفس السبب: الفوز محفوظ على السيرفر، والكارت هيتحل أول ما ملف الحزم
+             يتحدّث. بنسجّل الانتظار بدل ما الفرصة تضيع في صمت. */
+          setPackPending(pack.id, opened.card_ref, true);
           if (back) back.disabled = false;
           button.disabled = false; button.classList.remove("g");
           button.textContent = freePackChances ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح";
-          return toast("اتفتحت الحزمة بس الكارت مش متحمّل على الجهاز · حدّث الصفحة وافتح الحزمة تاني");
+          return toast(opened.name ? `كسبت ${opened.name} · اتسجل في حسابك وبيظهر أول ما الصفحة تتحدّث` : "اتفتحت الحزمة والكارت اتسجل في حسابك · حدّث الصفحة");
         }
         freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : Math.max(0, freePackChances - 1);
         setPackPending(pack.id, opened.card_ref, true);
