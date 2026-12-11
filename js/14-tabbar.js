@@ -25,7 +25,7 @@
   var RELATED = {
     screenClubFormations: 1, screenOwnedClubFormations: 1, screenClubStore: 1, screenClubCoaches: 1,
     screenPacks: 1, screenPackDetails: 1, screenStarKeeperPackDetails: 1,
-    screenSeason: 1, screenClubModes: 1, screenDraftModes: 1, screenEvents: 1, screenFriends: 1, screenRecord: 1, screenTopup: 1, screenHow: 1
+    screenSeason: 1, screenClubModes: 1, screenDraftModes: 1, screenQuickMatch: 1, screenEvents: 1, screenFriends: 1, screenRecord: 1, screenTopup: 1, screenHow: 1
   };
 
   var CSS = [

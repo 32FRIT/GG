@@ -136,6 +136,31 @@
           <rect x="59" y="88" width="18" height="2.8" rx="1.4" fill="#c8ffe4" opacity=".32"/>
         </g>
       </svg>`,
+      /* كرة بشرارة: مباراة واحدة وسريعة */
+      quick: `<svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="pqGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8dffcb" stop-opacity=".5"/><stop offset="100%" stop-color="#8dffcb" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="pqBall" x1=".18" y1="0" x2=".82" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="42%" stop-color="#c8f7e0"/><stop offset="100%" stop-color="#4f7f69"/>
+          </linearGradient>
+          <linearGradient id="pqBolt" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0%" stop-color="#fffdf0"/><stop offset="40%" stop-color="#ffd873"/><stop offset="100%" stop-color="#d9931c"/>
+          </linearGradient>
+          <filter id="pqSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <circle cx="56" cy="62" r="46" fill="url(#pqGlow)"/>
+        <ellipse cx="50" cy="104" rx="26" ry="5" fill="#000" opacity=".4" filter="url(#pqSoft)"/>
+        <circle cx="48" cy="68" r="29" fill="url(#pqBall)" stroke="#0b3b27" stroke-width="2.6"/>
+        <path d="M48 49 l12.2 8.9 -4.7 14.4 h-15 l-4.7 -14.4 z" fill="#0d3a28" opacity=".8"/>
+        <g stroke="#0d3a28" stroke-opacity=".4" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <path d="M29 59 l7.2 6"/><path d="M67 59 l-7.2 6"/>
+          <path d="M37 89 l4.2 -8.4"/><path d="M59 89 l-4.2 -8.4"/>
+        </g>
+        <ellipse cx="36" cy="53" rx="10" ry="5.4" fill="#fff" opacity=".55" transform="rotate(-30 36 53)"/>
+        <path d="M86 10 L58 60 h15 l-6 44 30 -54 h-16 z" fill="url(#pqBolt)" stroke="#fff8e0" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`,
       /* كأس ذهبي لامع */
       league: `<svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
@@ -267,6 +292,11 @@
       <span class="pm-hero-art">${PM_ART.stadium}</span>
       <span class="pm-hero-txt"><b>ديفيجن</b><small>نافس وارتقِ في الترتيب</small></span>
     </button>
+    <button class="pm-card pm-info-card pm-quick" id="mQuick" type="button">
+      <span class="pm-tag">سريع</span>
+      <span class="pm-card-art">${PM_ART.quick}</span>
+      <span class="pm-info-txt"><b>مباراة سريعة</b><small>ماتش واحد بتشكيلتك</small></span>
+    </button>
     <button class="pm-gold pm-league" id="mLeague" type="button">
       <span class="pm-tag gold">جديد</span>
       <span class="pm-gold-art">${PM_ART.league}</span>
@@ -300,6 +330,11 @@
   </main>`;
       $("bk").onclick = screenHome;
       $("mClub").onclick = () => { if (window.ggLeague) window.ggLeague.open(); else screenModes(); };
+      /* «مباراة سريعة»: ماتش واحد بتشكيلتك — الشاشة نفسها في js/05i-quick.js */
+      $("mQuick").onclick = () => {
+        if (window.ggQuick && typeof window.ggQuick.open === "function") window.ggQuick.open();
+        else toast("مباراة سريعة مش جاهزة");
+      };
       $("mCoach").onclick = () => {
         if (window.ggCoach && typeof window.ggCoach.open === "function") window.ggCoach.open();
       };
@@ -327,6 +362,7 @@
       screen: screenModes,
       modes: [
         { id: "club", label: "مباريات تشكيلتي" },
+        { id: "quick", label: "مباراة سريعة" },
         { id: "coach", label: "وضع المدرب" },
         { id: "draft", label: "دريفت الكروت" },
         { id: "events", label: "الأحداث والبطولات" }

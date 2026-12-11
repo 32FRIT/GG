@@ -38,6 +38,8 @@
 
     /* تحديات */
     ".play-menu .pm-info-card{flex:104 1 104px;max-height:116px;min-height:0!important;height:auto;padding:10px 14px;gap:12px}",
+    /* مباراة سريعة: كارت سادس بنفس عيلة كارت «تحديات»، بس أقصر شوية عشان السبعة يفضلوا جوه الشاشة */
+    ".play-menu .pm-info-card.pm-quick{flex:92 1 92px;max-height:104px}",
     ".play-menu .pm-info-card .pm-card-art{flex:0 0 auto;width:auto;height:min(78px,80%);aspect-ratio:1}",
     ".play-menu .pm-info-card .pm-card-art svg{width:100%;height:100%}",
     ".play-menu .pm-info-txt b{font-size:clamp(13px,2.1dvh,17px)}",
