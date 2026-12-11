@@ -25,6 +25,26 @@
       }
       window.ggNotify = notify;
 
+      /* إشعار رد الإدارة على رسالة اللاعب. مرة واحدة لكل رد: بنعرف الإشعار بالـ id
+         (رقم الرسالة + وقت الرد)، فلو اللعبة اتفتحت تاني مش بيتضاف تاني. */
+      function notifySupport(payload) {
+        if (!payload || !payload.id) return;
+        const list = readNotifs();
+        if (list.some(n => n && n.id === payload.id)) return;
+        list.unshift({
+          id: payload.id,
+          kind: "support",
+          t: "رد الإدارة على رسالتك",
+          ts: payload.ts || Date.now(),
+          read: false,
+          reply: String(payload.reply || ""),
+          msg: String(payload.message || "")
+        });
+        writeNotifs(list);
+        refreshHeaderBadges();
+      }
+      window.ggNotifySupport = notifySupport;
+
       /* عداد الهدايا: اللي لسه ماتستلمتش (هدايا البداية + هدايا البطولات) + الهدية اليومية لو متاحة (المستلم بيتشال من النافذة) */
       function giftsCount() {
         let count = 0;
@@ -126,6 +146,13 @@
 .gg-hub-time{display:block;font-size:10px;color:var(--mu);margin-top:2px}
 .gg-hub-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .gg-hub-empty{text-align:center;color:var(--mu);font-size:12.5px;padding:18px 0}
+.gg-hub-item-btn{width:100%;text-align:right;cursor:pointer;font:inherit;color:inherit}
+.gg-hub-item-btn:active{transform:scale(.99)}
+.gg-notif-detail{border:1px solid rgba(46,224,138,.3);border-radius:12px;background:rgba(46,224,138,.07);padding:10px 12px;margin:8px 0}
+.gg-notif-detail.msg{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.gg-notif-label{font-size:11px;font-weight:900;color:#2ee08a;margin-bottom:4px}
+.gg-notif-detail.msg .gg-notif-label{color:var(--mu)}
+.gg-notif-text{font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
 .gg-hub-note{font-size:11.5px;opacity:.75;margin:4px 0 8px;line-height:1.6}
 .gg-gift-daily{display:flex;flex-direction:column;gap:3px;width:100%;padding:10px 12px;border:1px solid rgba(255,200,60,.3);border-radius:14px;background:linear-gradient(140deg,rgba(60,48,12,.9),rgba(24,20,8,.95));color:var(--tx);font:inherit;text-align:right;cursor:pointer;margin:6px 0}
 .gg-gift-daily.ready{box-shadow:0 0 0 1px rgba(255,200,60,.6),0 0 14px rgba(255,200,60,.25)}
@@ -154,6 +181,28 @@
         return el;
       }
 
+      /* تفاصيل رد الإدارة: رسالة اللاعب وتحتها الرد، في نافذة فوق قايمة الإشعارات */
+      function openSupportDetail(n) {
+        ensureHubStyle();
+        document.getElementById("gg-notif-detail-overlay")?.remove();
+        const box = document.createElement("div");
+        box.id = "gg-notif-detail-overlay";
+        box.className = "gg-hub-overlay";
+        box.style.zIndex = "10000";
+        box.innerHTML = `<div class="gg-hub-box" role="dialog" aria-modal="true">
+          <div class="gg-hub-head"><span class="gg-hub-title">🔔 رد الإدارة</span><button type="button" class="btn g sm" id="gg-notif-detail-close">إغلاق</button></div>
+          ${n.msg ? `<div class="gg-notif-detail msg"><div class="gg-notif-label">رسالتك</div><div class="gg-notif-text">${esc(n.msg)}</div></div>` : ""}
+          <div class="gg-notif-detail"><div class="gg-notif-label">رد الإدارة</div><div class="gg-notif-text">${esc(n.reply || "")}</div></div>
+          <div class="gg-hub-actions" style="grid-template-columns:1fr"><button type="button" class="btn w sm" id="gg-notif-detail-ok">تمام</button></div>
+        </div>`;
+        box.addEventListener("click", event => { if (event.target === box) box.remove(); });
+        document.body.appendChild(box);
+        const close = () => box.remove();
+        box.querySelector("#gg-notif-detail-close").onclick = close;
+        box.querySelector("#gg-notif-detail-ok").onclick = close;
+      }
+      window.ggOpenSupportDetail = openSupportDetail;
+
       /* نافذة الإشعارات: القايمة + زرار تحت لتحديد الكل كمقروء + زرار لحذف كل الرسايل */
       function openNotifications() {
         const list = readNotifs();
@@ -163,11 +212,26 @@
         };
         const el = hubOverlay(`
           <div class="gg-hub-head"><span class="gg-hub-title">🔔 الإشعارات</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
-          ${list.length ? `<div class="gg-hub-list">${list.map(n => `<div class="gg-hub-item ${n.read ? "" : "unread"}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(n.t)}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></div>`).join("")}</div>
+          ${list.length ? `<div class="gg-hub-list">${list.map(n => n.kind === "support"
+            ? `<button type="button" class="gg-hub-item gg-hub-item-btn ${n.read ? "" : "unread"}" data-gg-notif="${esc(n.id)}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(n.t)}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></button>`
+            : `<div class="gg-hub-item ${n.read ? "" : "unread"}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(n.t)}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></div>`).join("")}</div>
           <div class="gg-hub-actions"><button type="button" class="btn g sm" id="gg-notif-read">تحديد الكل كمقروء</button><button type="button" class="btn g sm" id="gg-notif-del">حذف كل الإشعارات</button></div>`
           : `<div class="gg-hub-empty">مفيش إشعارات لسه</div>`}
         `);
         el.querySelector("#gg-hub-close").onclick = () => el.remove();
+        el.querySelectorAll("[data-gg-notif]").forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-gg-notif");
+            const item = readNotifs().find(n => n && n.id === id);
+            if (!item) return;
+            writeNotifs(readNotifs().map(n => (n && n.id === id ? Object.assign({}, n, { read: true }) : n)));
+            btn.classList.remove("unread");
+            const dot = btn.querySelector(".gg-hub-dot");
+            if (dot) dot.classList.add("read");
+            refreshHeaderBadges();
+            openSupportDetail(item);
+          };
+        });
         const readBtn = el.querySelector("#gg-notif-read");
         if (readBtn) readBtn.onclick = () => { writeNotifs(readNotifs().map(n => Object.assign({}, n, { read: true }))); refreshHeaderBadges(); el.remove(); openNotifications(); };
         const delBtn = el.querySelector("#gg-notif-del");

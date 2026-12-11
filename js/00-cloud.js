@@ -219,12 +219,15 @@
     });
   }
 
-  /* مرة واحدة كل جلسة: نتأكد إن الحساب عنده ID */
+  /* مرة واحدة كل جلسة: نتأكد إن الحساب عنده صف و ID.
+     بنستخدم الاسم اللي على السيرفر لو موجود، عشان جهاز تاني مايرجّعش الاسم القديم. */
   function ensureAccount() {
     var s = state.session;
     if (!s || !s.access_token || state.accountTried) return Promise.resolve();
     state.accountTried = true;
-    return claimAccount(s, s.username || null, null).catch(function () { });
+    if (state.account && state.account.player_id) return Promise.resolve();
+    var name = (state.account && state.account.username) || s.username || null;
+    return claimAccount(s, name, null).catch(function () { });
   }
 
   function loadAccount() {
@@ -380,8 +383,10 @@
         headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
         body: [{
           user_id: s.user_id,
-          username: s.username || "",
-          username_lower: String(s.username || "").toLowerCase(),
+          /* الاسم من صف الحساب (اللي على السيرفر) مش من الجلسة،
+             عشان جهاز قديم مايرجّعش الاسم القديم بعد ما اللاعب يغيّره من جهاز تاني. */
+          username: (state.account && state.account.username) || s.username || "",
+          username_lower: String((state.account && state.account.username) || s.username || "").toLowerCase(),
           data: data,
           device: deviceTag()
         }]
@@ -972,6 +977,7 @@
         try { localStorage.setItem(LAST_USER_KEY, next.username || user); } catch (e) { }
         overlay.remove();
         paintBadge("syncing");
+        syncSupportReplies();
         syncFromCloud("manual").then(function () { ggAccountScreen(); }, function () { ggAccountScreen(); });
       }, function (e2) { err.hidden = false; err.textContent = authErrorText(e2); });
     };
@@ -1206,10 +1212,23 @@
           return ensureToken().then(function (s) { return claimAccount(s, v, null); });
         })
         .then(function () {
+          /* بنقرا الصف من السيرفر بعد الحفظ: لو الاسم مااتغيرش (محجوز)،
+             بنقول للاعب إنه محجوز بدل ما نطمّنه واسمه زي ما هو. */
+          return loadAccount().then(function () {
+            var got = String((state.account && state.account.username) || "");
+            if (got.toLowerCase() !== v.toLowerCase()) {
+              var e5 = new Error("username_taken");
+              e5.code = "username_taken";
+              throw e5;
+            }
+          });
+        })
+        .then(function () {
           var s = state.session;
-          if (s) { s.username = v; saveSession(s); }
-          if (state.account) state.account.username = v;
-          else state.account = { username: v, player_id: "", email: "" };
+          var serverName = (state.account && state.account.username) || v;
+          if (s) { s.username = serverName; saveSession(s); }
+          if (state.account) state.account.username = serverName;
+          else state.account = { username: serverName, player_id: "", email: "" };
           /* نسخة الاسم في gg_public (البحث والأصدقاء). لو فشلت، النبضة اللي بعدها بتحدّثها. */
           try {
             api("/rest/v1/gg_public?user_id=eq." + encodeURIComponent(s.user_id), {
@@ -1299,6 +1318,55 @@
       });
     };
     if (box) box.focus();
+  }
+
+  /* ---------- ردود الإدارة: بتروح إشعار في صندوق الإشعارات العادي ---------- */
+  function feedbackItems(res) {
+    if (res && res.items) return res.items;
+    if (Array.isArray(res) && res[0] && res[0].items) return res[0].items;
+    return [];
+  }
+
+  /* ملفات اللعبة بتتحمّل بالترتيب بعد ما الصفحة تقف، فممكن صندوق الإشعارات
+     (05c-gift-hub) ميكونش جاهز أول ما بنزامن. بنستنى لحد ما يبقى موجود
+     بدل ما نبلع الإشعار. */
+  function deliverReplyNotifs(fresh, tries) {
+    tries = tries || 0;
+    if (typeof window.ggNotifySupport === "function") {
+      fresh.forEach(function (r) {
+        window.ggNotifySupport({
+          id: "fb-" + r.id + "-" + (r.replied_at || ""),
+          reply: String(r.reply_text || ""),
+          message: String(r.message || ""),
+          ts: r.replied_at ? new Date(r.replied_at).getTime() : Date.now()
+        });
+      });
+      return Promise.resolve(true);
+    }
+    if (tries >= 24) return Promise.resolve(false);
+    return new Promise(function (resolve) {
+      setTimeout(function () { resolve(deliverReplyNotifs(fresh, tries + 1)); }, 250);
+    });
+  }
+
+  /* بنقرا رسايل اللاعب من السيرفر، وكل رد جديد بيتحول إشعار محلي في الجرس
+     (مرة واحدة لكل رد — التعريف في ggNotifySupport بالـ id). وبعد ما الإشعار
+     يتحط فعلاً، بنعلّم السيرفر إن الردود اتقريت عشان مايتضافش تاني. */
+  function syncSupportReplies() {
+    var s0 = state.session;
+    if (!s0 || !s0.access_token) return Promise.resolve();
+    var token = "";
+    return ensureToken().then(function (s) {
+      token = s.access_token;
+      return api("/rest/v1/rpc/gg_feedback_mine", { method: "POST", token: token, body: {} });
+    }).then(function (res) {
+      var fresh = feedbackItems(res).filter(function (r) { return r && r.reply_text && r.unseen; });
+      if (!fresh.length) return null;
+      return deliverReplyNotifs(fresh, 0).then(function (placed) {
+        if (!placed) return null;
+        return api("/rest/v1/rpc/gg_feedback_seen", { method: "POST", token: token, body: {} });
+      });
+    }).catch(function () { });
   }
 
   /* ---------- نسيت الباسورد ---------- */
@@ -1562,6 +1630,7 @@
     var nameBtn = document.getElementById("ggc-editname");
     if (nameBtn) nameBtn.onclick = usernameDialog;
 
+
     var reloginBtn = document.getElementById("ggc-relogin");
     if (reloginBtn) reloginBtn.onclick = reloginDialog;
 
@@ -1733,7 +1802,11 @@
     setTimeout(maybeShowInstallGuide, 3000);
     state.session = readSession();
     if (state.session) saveSession(state.session);
-    if (state.session) ensureAccount();
+    if (state.session) {
+      /* بنقرا صف الحساب الأول: الاسم اللي على السيرفر هو الحقيقة،
+         فجهاز تاني بيفتح باسم اللاعب الجديد قبل أي مزامنة. */
+      loadAccount().then(function () { ensureAccount(); syncSupportReplies(); }, function () { ensureAccount(); syncSupportReplies(); });
+    }
     state.pushedSig = getMeta().pushedSig || "";
     if (!state.session) { paintBadge("guest"); startPolling(); maybeLoginPopup(); return; }
     var meta = getMeta();
@@ -1751,6 +1824,7 @@
   window.ggCloud = {
     open: openAccount,
     contact: contactDialog,
+    syncReplies: function () { return syncSupportReplies(); },
     sync: function () { return syncFromCloud("manual"); },
     signOut: function () { clearSession(); paintBadge("guest"); },
     session: function () { return state.session; },
