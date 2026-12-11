@@ -219,7 +219,9 @@
       league: coach.league,
       club: coach.club,
       price: coach.price,
-      suggestedPrice: coach.suggestedPrice
+      suggestedPrice: coach.suggestedPrice,
+      /* ميزة المدرب الخاصة (زي مرونة أنشيلوتي التكتيكية) — الكارت والمحرك بيقروا منها */
+      ability: coach.ability || null
     }));
     if (COACHES.length < 40) fatalStartup("بيانات المدربين غير مكتملة.");
     if (COACHES.some(coach => coach.price === null &&

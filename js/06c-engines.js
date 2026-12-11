@@ -982,6 +982,7 @@ function matchFx() {
       : mineProfile;
     const mine = tacticFx(CG.tactics || NEUTRAL_TACTICS, oppTactics, mineProfile, oppProfile);
     const opp = tacticFx(oppTactics, CG.tactics || NEUTRAL_TACTICS, oppProfile, mineProfile);
+
     spAdd(mine, spFx(CG.tactics || NEUTRAL_TACTICS, CG.players, CG.slots, formationRoleSlots(CG.formation)));
     if (hasOpp) spAdd(opp, spFx(oppTactics, oppPlayers(), CG.opp.slots || formationSlots(CG.opp.formation), formationRoleSlots(CG.opp.formation)));
     const me = mixFx(mine, opp), op = mixFx(opp, mine);
@@ -1087,7 +1088,39 @@ function coachStyleFx(coach, oppCoach) {
   if (me.style === "مرتدات سريعة" && opp && opp.style === "استحواذ") {
     fx.att += COACH_COUNTER_BONUS * s * opp.strength;
   }
+  /* ميزة أنشيلوتي: المرتدة القاتلة — المرتدة سلاح دائم ضد أي خصم،
+     ولما الخصم يستحوذ الدفاع بيقفل المساحة ورا الكورة */
+  if (me.style === "مرتدات سريعة" && coachAbilityOf(coach) === "counter-killer") {
+    fx.att += COACH_KILLER_ATT * s;
+    if (opp && opp.style === "استحواذ") fx.def += COACH_KILLER_DEF * s * opp.strength;
+  }
   return fx;
+}
+
+/* ===== ميزة المدرب الخاصة =====
+   المدرب اللي ليه ability بياخد تأثير زيادة على أسلوبه، والكارت بيعرض اسم الميزة.
+   الميزة الحالية: counter-killer (المرتدة القاتلة) — مرتدة أنشيلوتي.
+   أسلوبه أصلاً «مرتدات سريعة»، فالميزة مش بتكرر الأسلوب: الأسلوب بيدي مرتدة ضد الاستحواذ،
+   والميزة بتخلي المرتدة سلاح دائم ضد أي خصم + بتقفل المساحة ورا الكورة لما الخصم يستحوذ.
+   الميزة بتتقرا من الكارت نفسه (coach.ability) أو من الكتالوج بالـid/الاسم. */
+const COACH_ABILITY_TEXT = {
+  "counter-killer": { long: "المرتدة القاتلة", short: "مرتدة" }
+};
+const COACH_KILLER_ATT = 0.75;   /* من نفس وزن بونص المرتدة، بس دايماً مش ضد الاستحواذ بس */
+const COACH_KILLER_DEF = 0.5;    /* دفاع أعمق لما الخصم يستحوذ */
+
+function coachAbilityOf(coach) {
+  if (!coach) return "";
+  if (coach.ability) return coach.ability;
+  const full = Array.isArray(window.GG_COACHES)
+    ? window.GG_COACHES.find(item => item && (item.id === coach.id || item.n === coach.n))
+    : null;
+  return (full && full.ability) || "";
+}
+
+function coachAbilityText(coach) {
+  const key = coachAbilityOf(coach);
+  return key ? (COACH_ABILITY_TEXT[key] || null) : null;
 }
 
 function withCoachStyle(split, coach, oppCoach) {

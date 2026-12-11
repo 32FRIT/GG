@@ -161,3 +161,50 @@
 .fc.coach .fc-coach-plate {
   padding-top: 1.4cqw;
 }
+
+/* ===== ميزة المدرب الخاصة: شيب ذهبي مكان سطر التير ===== */
+.fc.coach .fc-coach-ability {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  gap: .9cqw;
+  max-width: 100%;
+  margin-top: .2cqw;
+  margin-bottom: .6cqw;
+  padding: .9cqw 2cqw 1cqw;
+  border-radius: 999px;
+  direction: rtl;
+  color: #2b1a02;
+  font-weight: 900;
+  font-size: clamp(6.5px, 4.3cqw, 10px);
+  line-height: 1.15;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #fff8de 0%, #ffe08a 34%, #f5c451 66%, #c8901f 100%);
+  box-shadow: 0 .3cqw 0 rgba(46, 27, 0, .6), inset 0 .2cqw 0 rgba(255, 255, 255, .92), 0 .5cqw 1.2cqw rgba(0, 0, 0, .38);
+  text-shadow: 0 .1cqw 0 rgba(255, 255, 255, .5);
+}
+
+.fc.coach .fc-coach-ability i {
+  font-style: normal;
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.fc.coach .fc-coach-ability b {
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.fc.coach .fc-coach-ability .short { display: none; }
+
+@container (max-width: 150px) {
+  .fc.coach .fc-coach-ability {
+    font-size: clamp(6px, 4.6cqw, 9px);
+    padding: .6cqw 1.4cqw .7cqw;
+    gap: .5cqw;
+  }
+
+  .fc.coach .fc-coach-ability .long { display: none; }
+  .fc.coach .fc-coach-ability .short { display: inline; }
+}

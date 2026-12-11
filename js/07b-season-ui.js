@@ -282,21 +282,23 @@
     S = EN.load() || S;
     const me = EN.myClub(S);
     const xi = EN.myXI(S);
-    const pitch = pitchLines(me.formation, xi).map(row =>
-      '<div class="ss-line">' + row.names.map(n => squadCard(n, me)).join("") + '</div>').join("");
-    const bench = me.squad.filter(p => xi.indexOf(p.n) < 0).slice(0, 12);
-    const avg = xi.length ? Math.round(xi.reduce((sum, n) => sum + ratingOf(n), 0) / xi.length) : 0;
+    const bench = me.squad.filter(function (p) { return xi.indexOf(p.n) < 0; }).slice(0, 12);
+    const avg = xi.length ? Math.round(xi.reduce(function (sum, n) { return sum + ratingOf(n); }, 0) / xi.length) : 0;
     paint('<main class="ss ss-squad">' +
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button>' +
       '<h1>تشكيلة ' + esc2(me.club) + '</h1><span class="ss-ovr">' + avg + '</span></header>' +
-      '<div class="ss-pitch">' + pitch + '</div>' +
-      '<div class="ss-bench"><b>الاحتياطي</b><div class="ss-bench-row">' + bench.map(p => squadCard(p.n, me, true)).join("") + '</div></div>' +
+      '<div class="ss-squad-formrow"><button type="button" class="ss-rep-form ss-rep-btn" id="ssFormation">الخطة · <bdi dir="ltr">' + esc2(me.formation) + '</bdi></button></div>' +
+      seasonPitch(xi, me.formation, ratingOf, me.club) +
+      '<div class="ss-bench"><b>الاحتياطي</b><div class="ss-bench-row">' + bench.map(function (p) { return squadCard(p.n, me, true); }).join("") + '</div></div>' +
       '</main>',
-      () => {
+      function () {
         el("ssBack").onclick = screenSeasonHub;
-        root().querySelectorAll("[data-p]").forEach(b => { b.onclick = () => playerSheet(b.dataset.p); });
+        root().querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { playerSheet(b.dataset.p); }; });
+        const f = el("ssFormation");
+        if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
       });
   }
+
   function squadCard(name, club, small) {
     const cond = EN.condOf(S, name);
     const boost = EN.boostOf(S, name);
@@ -364,6 +366,58 @@
     };
   }
 
+  /* ---------- ملعب حقيقي ----------
+     الموسم كان بيرسم تشكيلة الخصم جريد كروت، وتشكيلتي صفوف كروت. الاتنين بقوا على نفس
+     مكوّن الملعب اللي شاشة «فريقي» ووضع المدرب بيستخدموه (lineupPitchHTML في المحرك)،
+     عشان الملعب والخلفية والخانات تبقى واحدة في كل اللعبة. */
+  function pitchCard(name, clubName, rating) {
+    const base = (typeof findPlayer === "function") ? findPlayer(name) : null;
+    const p = base ? Object.assign({}, base) : { n: name, r: 72, role: "", p: "M", nat: "", club: clubName || "", era: "C", art: null };
+    if (Number.isFinite(rating)) p.r = rating;
+    return cardHTML(p, "squad-player-card", "", "");
+  }
+
+  /* ملعب بكروت بنفس شكل ملعب «فريقي» (نفس الكلاسات والـCSS، عشان الخلفية والخانات تبقى واحدة) */
+  function seasonPitch(xiNames, formation, ratingOfName, clubName) {
+    const shape = (typeof formationById === "function" ? formationById(formation) : null) ||
+      { id: formation || "4-3-3", lines: [["F", 3], ["M", 3], ["D", 4], ["G", 1]] };
+    const lines = pitchLines(formation, xiNames || []);
+    const rows = shape.lines.length;
+    const cols = Math.max.apply(null, shape.lines.map(function (line) { return line[1]; }));
+    const body = lines.map(function (line) {
+      return '<div class="pitch-row" data-line="' + line.g + '" data-count="' + line.names.length + '">' +
+        line.names.map(function (name) {
+          return '<div class="pitch-player has-player-card" data-p="' + esc2(name) + '">' + pitchCard(name, clubName, ratingOfName(name)) + '</div>';
+        }).join("") + '</div>';
+    }).join("");
+    return '<div class="match-pitch single fut-pitch" style="--match-pitch-max:' + (rows * 118) + 'px;--match-row-count:' + rows + ';--cols:' + cols + '">' + body + '</div>';
+  }
+
+  /* ورقة تغيير الخطة: نفس الـ٣٢ خطة بتاعة اللعبة، وبتعيد ترتيب التشكيلة على الخطة الجديدة */
+  function openSeasonFormationSheet(afterPick) {
+    const me = EN.myClub(S);
+    if (!me) return;
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-box"><b>اختار الخطة</b>' +
+      '<div class="ss-form-grid">' + FORMATIONS.map(function (f) {
+        return '<button type="button" class="' + (f.id === me.formation ? "on" : "") + '" data-f="' + esc2(f.id) + '">' + esc2(f.id) + '</button>';
+      }).join("") + '</div>' +
+      '<button type="button" class="ss-btn" id="ssSheetClose">تم</button></div>';
+    document.body.appendChild(sheet);
+    sheet.querySelectorAll("[data-f]").forEach(function (b) {
+      b.onclick = function () {
+        me.formation = b.dataset.f;
+        me.xi = EN.pickXI(me.squad, me.formation);
+        EN.save(S);
+        sheet.remove();
+        if (typeof afterPick === "function") afterPick();
+      };
+    });
+    sheet.querySelector("#ssSheetClose").onclick = function () { sheet.remove(); };
+    sheet.onclick = function (e) { if (e.target === sheet) sheet.remove(); };
+  }
+
   /* ---------- تقرير الخصم ---------- */
   function screenSeasonReport() {
     S = EN.load() || S;
@@ -373,6 +427,13 @@
     const style = EN.styleOf(opp);
     const keys = EN.keyPlayers(S, opp);
     const xi = opp.xi || [];
+    const me = EN.myClub(S);
+    const myXi = EN.myXI(S);
+    const oppRating = function (name) {
+      const p = (opp.squad || []).find(function (x) { return x.n === name; });
+      return p ? p.r : opp.rating;
+    };
+    const myOvr = myXi.length ? Math.round(myXi.reduce(function (sum, n) { return sum + ratingOf(n); }, 0) / myXi.length) : 0;
     paint('<main class="ss ss-report">' +
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>تقرير الخصم</h1><span class="ss-top-sp"></span></header>' +
       '<section class="ss-rep-head">' + crest(opp.club, 52) +
@@ -380,15 +441,21 @@
       '<span class="ss-style ' + style.key + '">' + style.label + '</span></section>' +
       '<p class="ss-hint">' + esc2(style.hint) + '</p>' +
       '<div class="ss-keys"><b>أخطر ٣ لاعبين</b><div class="ss-keys-row">' +
-      keys.map(p => '<span class="ss-key">' + cardFor(p.n, opp.club, p.r) + '<em>' + p.r + '</em></span>').join("") + '</div></div>' +
-      '<div class="ss-rep-xi"><b>تشكيلتهم</b><div class="ss-rep-grid">' +
-      xi.map(n => { const p = (opp.squad || []).find(x => x.n === n) || { n: n, r: opp.rating }; return cardFor(p.n, opp.club, p.r); }).join("") +
-      '</div></div>' +
+      keys.map(function (p) { return '<span class="ss-key">' + cardFor(p.n, opp.club, p.r) + '<em>' + p.r + '</em></span>'; }).join("") + '</div></div>' +
+      '<section class="ss-rep-block"><div class="ss-rep-bar"><b>تشكيلة ' + esc2(opp.club) + '</b>' +
+      '<span class="ss-rep-form" dir="ltr">' + esc2(opp.formation) + '</span></div>' +
+      seasonPitch(xi, opp.formation, oppRating, opp.club) + '</section>' +
+      '<section class="ss-rep-block"><div class="ss-rep-bar"><b>تشكيلتك</b>' +
+      '<button type="button" class="ss-rep-form ss-rep-btn" id="ssFormation">الخطة · <bdi dir="ltr">' + esc2(me.formation) + '</bdi></button></div>' +
+      seasonPitch(myXi, me.formation, ratingOf, me.club) +
+      '<div class="ss-rep-ovr">تقييم تشكيلتك ' + myOvr + '</div></section>' +
       '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssPlay2"' + (EN.roundOpen(S) ? '' : ' disabled') + '>' +
       (EN.roundOpen(S) ? 'ابدأ الماتش' : 'الجولة لسه مقفولة') + '</button></div></main>',
-      () => {
+      function () {
         el("ssBack").onclick = screenSeasonHub;
         const b = el("ssPlay2"); if (b && !b.disabled) b.onclick = playSeasonMatch;
+        const f = el("ssFormation");
+        if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonReport); };
       });
   }
 

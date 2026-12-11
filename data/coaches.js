@@ -1126,7 +1126,7 @@ window.GG_COACHES = [
     "league": "",
     "club": "",
     "price": 2500000,
-    "style": "مرتدات سريعة", "styleRating": 90, "suggestedPrice": null
+    "style": "مرتدات سريعة", "styleRating": 90, "ability": "counter-killer", "suggestedPrice": null
   },
   {
     "id": 9900005,
@@ -1138,7 +1138,7 @@ window.GG_COACHES = [
     "league": "",
     "club": "",
     "price": 4500000,
-    "style": null, "styleRating": null, "suggestedPrice": null
+    "style": "استحواذ", "styleRating": 90, "suggestedPrice": null
   },
   {
     "id": 9900006,
@@ -1174,7 +1174,7 @@ window.GG_COACHES = [
   {"id": 9100016, "n": "Martín Anselmi", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "LaLiga", "club": "Elche CF", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
   {"id": 9100017, "n": "Juan Francisco Funes", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Malaga Cf", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
   {"id": 9100018, "n": "Cristian Chivu", "tier": "regular", "r": 84, "quality": "gold", "nat": "Romania", "league": "Serie A", "club": "Inter Milan", "price": 467000, "style": "كرات طويلة", "styleRating": 84, "suggestedPrice": null},
-  {"id": 9100019, "n": "Ruben Amorim", "tier": "regular", "r": 83, "quality": "gold", "nat": "Portugal", "league": "Serie A", "club": "AC Milan", "price": 373000, "style": "عرضيات", "styleRating": 91, "suggestedPrice": null},
+  {"id": 9100019, "n": "Ruben Amorim", "tier": "regular", "r": 83, "quality": "gold", "nat": "Portugal", "league": "Serie A", "club": "AC Milan", "price": 373000, "style": "عرضيات", "styleRating": 90, "suggestedPrice": null},
   {"id": 9100021, "n": "Gian Piero Gasperini", "tier": "regular", "r": 83, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Roma", "price": 373000, "style": "مرتدات سريعة", "styleRating": 86, "suggestedPrice": null},
   {"id": 9100022, "n": "Maurizio Sarri", "tier": "regular", "r": 81, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Atalanta", "price": 240000, "style": "استحواذ", "styleRating": 84, "suggestedPrice": null},
   {"id": 9100024, "n": "Gennaro Gattuso", "tier": "weak", "r": 78, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Lazio", "price": 127000, "style": "عرضيات", "styleRating": 85, "suggestedPrice": null},
@@ -1273,7 +1273,7 @@ window.GG_COACHES = [
   {"id": 9100126, "n": "Michael Bradley", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "New York Red Bulls", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
   /* مدربين من eFootball مش موجودين في الداتا — المصدر: efdb.org/managers (Playstyle + Proficiency).
      من غير نادي حالي (أساطير/مدربين من غير فريق) زي Ted Lasso: club فاضي و league فاضي. */
-  {"id": 9100201, "n": "Arsène Wenger", "tier": "legendary", "r": 91, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 4000000, "style": "استحواذ", "styleRating": 87, "suggestedPrice": null},
+  {"id": 9100201, "n": "Arsène Wenger", "tier": "legendary", "r": 91, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 4000000, "style": "استحواذ", "styleRating": 90, "suggestedPrice": null},
   {"id": 9100202, "n": "Antonio Conte", "tier": "legendary", "r": 88, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 1067000, "style": "مرتدات سريعة", "styleRating": 88, "suggestedPrice": null},
   {"id": 9100203, "n": "Roberto Martínez", "tier": "legendary", "r": 88, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 1067000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
   {"id": 9100204, "n": "Ronald Koeman", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 867000, "style": "كرات طويلة", "styleRating": 86, "suggestedPrice": null},
@@ -1310,6 +1310,6 @@ window.GG_COACHES = [
     "league": "",
     "club": "",
     "price": 4500000,
-    "style": "استحواذ", "styleRating": 92, "suggestedPrice": null
+    "style": "عرضيات", "styleRating": 92, "suggestedPrice": null
   }
 ];

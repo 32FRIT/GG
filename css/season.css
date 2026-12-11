@@ -254,3 +254,28 @@
   .play-menu .pm-card-art svg{width:84px; height:84px}
   .play-menu .pm-gold{min-height:80px}
 }
+
+/* ===== تقرير الخصم: التشكيلتين على ملعب حقيقي ===== */
+.ss-rep-block{margin:10px 0 4px}
+.ss-rep-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px}
+.ss-rep-bar>b{font-size:12.5px;font-weight:900;color:#eafff4}
+.ss-rep-form{font-size:11px;font-weight:900;color:#9fe9c6;direction:ltr;letter-spacing:.02em}
+.ss-rep-btn{appearance:none;-webkit-appearance:none;border:1.5px solid rgba(46,224,138,.45);background:rgba(46,224,138,.12);color:#b9ffdc;
+  padding:6px 12px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;direction:rtl}
+.ss-rep-btn:active{transform:scale(.98)}
+.ss-rep-block .match-pitch{margin:0 0 6px;border-radius:14px}
+.ss-rep-ovr{text-align:center;font-size:11px;font-weight:800;color:#8aa79a;padding:2px 0 6px}
+.ss-squad-formrow{display:flex;justify-content:flex-start;padding:2px 0 8px}
+.ss-squad > .match-pitch{margin:0 0 10px;border-radius:14px}
+
+/* ===== ورقة تغيير الخطة ===== */
+.ss-sheet{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(2,12,8,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:12px}
+.ss-sheet-box{width:100%;max-width:520px;max-height:78vh;overflow:auto;border-radius:18px;padding:14px 12px 12px;
+  background:linear-gradient(180deg,#0d2a1f,#06170f);border:1px solid rgba(46,224,138,.3);box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.ss-sheet-box>b{display:block;font-size:13.5px;font-weight:900;color:#eafff4;margin:0 2px 10px}
+.ss-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.ss-form-grid button{appearance:none;-webkit-appearance:none;padding:10px 4px;border-radius:11px;font:inherit;font-size:12px;font-weight:900;
+  color:#d8f7e7;background:rgba(255,255,255,.05);border:1px solid rgba(46,224,138,.22);cursor:pointer;direction:ltr}
+.ss-form-grid button.on{background:linear-gradient(180deg,#3ee894,#12a866);color:#04150d;border-color:transparent}
+.ss-sheet-box > .ss-btn{position:sticky;bottom:0}
