@@ -1032,6 +1032,57 @@ function playerFade(baseFade, players, formation, mine) {
     };
   }
 
+/* ===== أسلوب المدرب: التأثير في نتيجة الماتش =====
+   رقم الأسلوب (60–96) بيتحوّل لقوة هجوم/دفاع/وسط بتتضاف على تقييم الفريق في splitOf.
+   أقصى تأثير ~٢ نقطة تقييم — بيبان في الماتش من غير ما يقلب النتيجة لوحده. */
+const COACH_STYLE_FLOOR = 68;
+const COACH_STYLE_SPAN = 24;
+const COACH_STYLE_FX = {
+  "استحواذ": { att: 1.35, def: 1.65, mid: 1.40 },
+  "مرتدات سريعة": { att: 1.60, def: 0.75, mid: 0.35 },
+  "كرات طويلة": { att: 1.70, def: 0.65, mid: -0.50 },
+  "عرضيات": { att: 1.60, def: 0.85, mid: 0.85 }
+};
+const COACH_COUNTER_BONUS = 1.15;
+
+function coachStyleOf(coach) {
+  if (!coach) return null;
+  let style = coach.style, rating = coach.styleRating;
+  if (!style || !Number.isFinite(rating)) {
+    const full = Array.isArray(window.GG_COACHES)
+      ? window.GG_COACHES.find(item => item && (item.id === coach.id || item.n === coach.n))
+      : null;
+    if (full) { style = full.style; rating = full.styleRating; }
+  }
+  if (!style || !COACH_STYLE_FX[style] || !Number.isFinite(rating)) return null;
+  return { style: style, strength: Math.max(0, Math.min(1, (rating - COACH_STYLE_FLOOR) / COACH_STYLE_SPAN)) };
+}
+
+function coachStyleFx(coach, oppCoach) {
+  const zero = { att: 0, def: 0, mid: 0 };
+  const me = coachStyleOf(coach);
+  if (!me || me.strength <= 0) return zero;
+  const table = COACH_STYLE_FX[me.style];
+  const s = me.strength;
+  const fx = { att: table.att * s, def: table.def * s, mid: table.mid * s };
+  const opp = coachStyleOf(oppCoach);
+  /* المرتدات بتزيد لما الخصم بيلعب استحواذ ويسيب مساحات */
+  if (me.style === "مرتدات سريعة" && opp && opp.style === "استحواذ") {
+    fx.att += COACH_COUNTER_BONUS * s * opp.strength;
+  }
+  return fx;
+}
+
+function withCoachStyle(split, coach, oppCoach) {
+  if (!split) return split;
+  const fx = coachStyleFx(coach, oppCoach);
+  if (!fx.att && !fx.def && !fx.mid) return split;
+  split.att += fx.att;
+  split.def += fx.def;
+  if (Number.isFinite(split.mid)) split.mid += fx.mid;
+  return split;
+}
+
 function splitOf(players, slots, formation, coach, tactics, fx, mine) {
     const roles = formationRoleSlots(formation);
     const lines = lineAverages(players, slots, roles);
@@ -1061,13 +1112,15 @@ function splitOf(players, slots, formation, coach, tactics, fx, mine) {
   }
 
 function teamSplit() {
-    return splitOf(CG.players, CG.slots, CG.formation, CG.coach, CG.tactics, matchFx().me, true);
+    const split = splitOf(CG.players, CG.slots, CG.formation, CG.coach, CG.tactics, matchFx().me, true);
+    return withCoachStyle(split, CG.coach, (CG.opp || {}).coach);
   }
 
 function oppSplit() {
     const opp = CG.opp || {};
     if (CG.oppTactics && CG.oppTactics.roles) {
-      return splitOf(oppPlayers(), opp.slots || formationSlots(opp.formation), opp.formation, opp.coach, CG.oppTactics, matchFx().opp, false);
+      const split = splitOf(oppPlayers(), opp.slots || formationSlots(opp.formation), opp.formation, opp.coach, CG.oppTactics, matchFx().opp, false);
+      return withCoachStyle(split, opp.coach, CG.coach);
     }
     const slots = opp.slots || formationSlots(opp.formation);
     const roles = formationRoleSlots(opp.formation);
@@ -1078,7 +1131,7 @@ function oppSplit() {
     const shape = CG.oppTactics
       ? tacticSplit({ build: 0, press: 0, line: 0, playersAtt: 0, playersDef: 0 }, CG.oppTactics)
       : { att: 0, def: 0 };
-    return { att: lines.att + coachBonus + shape.att + fx.att, def: lines.def + coachBonus + shape.def + fx.def, fade: playerFade(fx.fade, players, opp.formation, false), lineAtt: lines.att, lineDef: lines.def };
+    return withCoachStyle({ att: lines.att + coachBonus + shape.att + fx.att, def: lines.def + coachBonus + shape.def + fx.def, fade: playerFade(fx.fade, players, opp.formation, false), lineAtt: lines.att, lineDef: lines.def }, opp.coach, CG.coach);
   }
 
 function expectedGoals(attMe, defMe, attOpp, defOpp) {
