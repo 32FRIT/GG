@@ -482,7 +482,25 @@
     return lv;
   }
 
+  /* الديفيجن على السيرفر: البذرة والخصم من الدالة. لو السيرفر وقع بنكمل محليًا زي ما إحنا،
+     والنتيجة ساعتها بتتحسب على الجهاز بس (رسالة واضحة للاعب). */
   function playOffline() {
+    if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
+    if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
+      toast("بنفتح الجولة من السيرفر…");
+      window.ggDivisionServer.play().then(function (t) {
+        if (t && t.seed) { window.__ggSeasonSeed = (t.seed >>> 0); window.__ggDivisionMatch = true; }
+        playOfflineLocal();
+      }, function () {
+        toast("السيرفر مش متاح — الماتش هيتحسب على الجهاز بس");
+        playOfflineLocal();
+      });
+      return;
+    }
+    playOfflineLocal();
+  }
+
+  function playOfflineLocal() {
     if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
     if (!window.ggCoach || typeof window.ggCoach.start !== "function") return toast("وضع المدرب مش جاهز");
     const st = sync().st;
@@ -500,6 +518,21 @@
     window.ggCoach.start(lv.id, null, opp ? { name: opp.club, club: opp.club } : null);
   }
 
+  /* صف السيرفر هو الحقيقة: بنعيد كتابة أرقام الديفيجن المحلية عليه بعد ما يرجع */
+  function reconcileDivisionRow(row) {
+    const st = load();
+    if (!st || !st.off) return;
+    st.off.rating = Number(row.rating) || st.off.rating;
+    st.off.division = Number(row.division) || st.off.division;
+    st.off.played = Number(row.played) || 0;
+    st.off.wins = Number(row.w) || 0;
+    st.off.draws = Number(row.d) || 0;
+    st.off.losses = Number(row.l) || 0;
+    st.off.gf = Number(row.gf) || 0;
+    st.off.ga = Number(row.ga) || 0;
+    save(st);
+  }
+
   /* شاشة النتيجة بتاعت المدرب: بنلقطها ونحسب نتيجة الليج عليها */
   function applyLeagueResult() {
     if (!MATCH || MATCH.done) return false;
@@ -512,6 +545,17 @@
     const info = MATCH.mode === "on"
       ? finishOnline({ matchId: MATCH.matchId, my: gf, opp: ga, seed: cg.seed })
       : finish({ gf: gf, ga: ga, oppRating: MATCH.oppRating });
+    /* الديفيجن على السيرفر: بنبعت النتيجة، والسيرفر هو اللي بيحسب الجدول والريتينج.
+       لو النداء فشل، الحساب المحلي اللي فوق بيفضل زي ما هو ومفيش شاشة بتقف. */
+    if (MATCH.mode !== "on" && window.ggDivisionServer && window.ggDivisionServer.ready()) {
+      const club = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club) || null;
+      const xi = club && Array.isArray(club.starters) ? club.starters.slice(0, 11) : [];
+      if (xi.length === 11) {
+        window.ggDivisionServer.finish({ xi: xi, formation: (club && club.formation) || "4-3-3" })
+          .then(function (res) { if (res && res.row) reconcileDivisionRow(res.row); },
+            function () { toast("النتيجة مش اتسجلت على السيرفر — الجولة محسوبة على الجهاز"); });
+      }
+    }
     decorate(document.getElementById("app") || document.body, info);
     const again = document.getElementById("ggm-again");
     if (again) {
