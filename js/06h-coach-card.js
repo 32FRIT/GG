@@ -27,12 +27,6 @@
     if (!coach || !coach.style || !coach.styleRating) return "";
     return '<span class="fc-coach-style"><em>' + esc(coach.style) + '</em></span>';
   }
-  /* رقم الأسلوب في شريط التقييم فوق، تحت التقييم العام مباشرة */
-  function styleNumber(coach) {
-    coach = rawOf(coach);
-    if (!coach || !coach.style || !coach.styleRating) return "";
-    return '<span class="fc-coach-stylenum"><i>أسلوب</i><b>' + coach.styleRating + '</b></span>';
-  }
   function clubLine(coach) {
     var legend = !(coach && coach.club);
     return '<span class="fc-coach-club' + (legend ? " legend" : "") + '">' +
@@ -51,8 +45,6 @@
     html = html.replace(/(<span class="fc-coach-name"[\s\S]*?<\/span>)/, "$1" + clubLine(coach));
     /* الأسلوب أول حاجة في البلاكة (فوق الاسم) */
     html = html.replace('<div class="fc-coach-plate">', '<div class="fc-coach-plate">' + styleChip(coach));
-    /* رقم الأسلوب في الشريط الجانبي تحت التقييم العام */
-    html = html.replace('<span class="fc-coach-rail" aria-hidden="true"></span>', '<span class="fc-coach-rail" aria-hidden="true"></span>' + styleNumber(coach));
     return html;
   };
 

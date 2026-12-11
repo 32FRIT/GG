@@ -127,32 +127,7 @@
   line-height: 1.35;
 }
 
-/* رقم الأسلوب في الشريط الجانبي: رقمين واضحين، التقييم العام فوقه */
-.fc.coach .fc-coach-stylenum {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .2cqw;
-  line-height: 1;
-  direction: rtl;
-}
 
-.fc.coach .fc-coach-stylenum i {
-  font-style: normal;
-  font-weight: 800;
-  font-size: clamp(5px, 3.4cqw, 8px);
-  color: var(--ac);
-  opacity: .8;
-  letter-spacing: 0;
-}
-
-.fc.coach .fc-coach-stylenum b {
-  font-weight: 900;
-  font-size: clamp(10px, 9.5cqw, 20px);
-  color: var(--ac);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
 
 /* ===== شريط التقييم: جوّه الكارت ومظبوط على الحافة ===== */
 .fc.coach .fc-coach-spine {

@@ -1057,13 +1057,20 @@ const COACH_COUNTER_BONUS = 1.15;
 
 function coachStyleOf(coach) {
   if (!coach) return null;
-  let style = coach.style, rating = coach.styleRating;
-  if (!style || !Number.isFinite(rating)) {
+  let style = coach.style, rating = coach.r;
+  if (!style) {
     const full = Array.isArray(window.GG_COACHES)
       ? window.GG_COACHES.find(item => item && (item.id === coach.id || item.n === coach.n))
       : null;
-    if (full) { style = full.style; rating = full.styleRating; }
+    if (full) style = full.style;
   }
+  if (!Number.isFinite(rating)) {
+    const full = Array.isArray(window.GG_COACHES)
+      ? window.GG_COACHES.find(item => item && (item.id === coach.id || item.n === coach.n))
+      : null;
+    if (full) rating = full.r;
+  }
+  /* قوة الأسلوب بقت من رقم المدرب نفسه (التقييم العام) مش من رقم أسلوب منفصل */
   if (!style || !COACH_STYLE_FX[style] || !Number.isFinite(rating)) return null;
   return { style: style, strength: Math.max(0, Math.min(1, (rating - COACH_STYLE_FLOOR) / COACH_STYLE_SPAN)) };
 }

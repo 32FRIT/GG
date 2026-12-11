@@ -179,5 +179,6 @@ var COACH_ART = {
   9100213: "./assets/coaches/9100213.png",
   9100219: "./assets/coaches/9100219.png",
   9100221: "./assets/coaches/9100221.png",
-  9100226: "./assets/coaches/9100226.png"
+  9100226: "./assets/coaches/9100226.png",
+  9900008: "./assets/coaches/9900008.png"
 };

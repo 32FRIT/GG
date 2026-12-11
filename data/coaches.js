@@ -9,7 +9,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Serie A",
     "club": "Torino FC",
-    "price": 2500,
+    "price": 110000,
     "style": "استحواذ", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -21,7 +21,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Premier League",
     "club": "Aston Villa",
-    "price": 149000,
+    "price": 733000,
     "style": "مرتدات سريعة", "styleRating": 86, "suggestedPrice": null
   },
   {
@@ -33,7 +33,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Premier League",
     "club": "Fulham",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -45,7 +45,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga",
     "club": "Villarreal CF",
-    "price": 7500,
+    "price": 127000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -57,7 +57,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Premier League",
     "club": "Liverpool",
-    "price": 33500,
+    "price": 300000,
     "style": "مرتدات سريعة", "styleRating": 82, "suggestedPrice": null
   },
   {
@@ -69,7 +69,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "",
     "club": "",
-    "price": 23000,
+    "price": 240000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -81,7 +81,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "Premier League",
     "club": "Leeds United",
-    "price": 11000,
+    "price": 160000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -93,7 +93,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "Premier League",
     "club": "Brighton",
-    "price": 33500,
+    "price": 300000,
     "style": "مرتدات سريعة", "styleRating": 82, "suggestedPrice": null
   },
   {
@@ -105,7 +105,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "LaLiga",
     "club": "Athletic Club",
-    "price": 49000,
+    "price": 373000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -117,7 +117,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Premier League",
     "club": "Arsenal",
-    "price": 454000,
+    "price": 2500000,
     "style": "كرات طويلة", "styleRating": 89, "suggestedPrice": null
   },
   {
@@ -129,7 +129,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Super Lig",
     "club": "Beşiktaş",
-    "price": 23000,
+    "price": 240000,
     "style": "كرات طويلة", "styleRating": 74, "suggestedPrice": null
   },
   {
@@ -141,7 +141,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "LaLiga",
     "club": "FC Barcelona",
-    "price": 454000,
+    "price": 2500000,
     "style": "استحواذ", "styleRating": 87, "suggestedPrice": null
   },
   {
@@ -153,7 +153,7 @@ window.GG_COACHES = [
     "nat": "Uruguay",
     "league": "Liga Profesional de Fútbol",
     "club": "Estudiantes",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -165,7 +165,7 @@ window.GG_COACHES = [
     "nat": "Austria",
     "league": "Premier League",
     "club": "Nott'm Forest",
-    "price": 49000,
+    "price": 373000,
     "style": "مرتدات سريعة", "styleRating": 83, "suggestedPrice": null
   },
   {
@@ -177,7 +177,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Premier League",
     "club": "Spurs",
-    "price": 71000,
+    "price": 467000,
     "style": "استحواذ", "styleRating": 87, "suggestedPrice": null
   },
   {
@@ -189,7 +189,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Premier League",
     "club": "Chelsea",
-    "price": 216000,
+    "price": 867000,
     "style": "مرتدات سريعة", "styleRating": 87, "suggestedPrice": null
   },
   {
@@ -201,7 +201,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -213,7 +213,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "LaLiga",
     "club": "Atlético de Madrid",
-    "price": 313000,
+    "price": 1067000,
     "style": "كرات طويلة", "styleRating": 92, "suggestedPrice": null
   },
   {
@@ -225,7 +225,7 @@ window.GG_COACHES = [
     "nat": "Türkiye",
     "league": "",
     "club": "",
-    "price": 5500,
+    "price": 110000,
     "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -237,7 +237,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Serie A",
     "club": "SSC Napoli",
-    "price": 149000,
+    "price": 733000,
     "style": "كرات طويلة", "styleRating": 86, "suggestedPrice": null
   },
   {
@@ -249,7 +249,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga",
     "club": "Sevilla FC",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -261,7 +261,7 @@ window.GG_COACHES = [
     "nat": "Czech Republic",
     "league": "Czech First League",
     "club": "Slavia Praha",
-    "price": 16000,
+    "price": 193000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -273,7 +273,7 @@ window.GG_COACHES = [
     "nat": "Türkiye",
     "league": "Super Lig",
     "club": "Galatasaray",
-    "price": 16000,
+    "price": 193000,
     "style": "عرضيات", "styleRating": 86, "suggestedPrice": null
   },
   {
@@ -285,7 +285,7 @@ window.GG_COACHES = [
     "nat": "Serbia",
     "league": "Super League Greece",
     "club": "AEK Athens",
-    "price": 7500,
+    "price": 127000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -297,7 +297,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Liga Portugal",
     "club": "FC Porto",
-    "price": 23000,
+    "price": 240000,
     "style": "استحواذ", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -309,7 +309,7 @@ window.GG_COACHES = [
     "nat": "Portugal",
     "league": "Liga Portugal",
     "club": "SL Benfica",
-    "price": 71000,
+    "price": 467000,
     "style": "عرضيات", "styleRating": 82, "suggestedPrice": null
   },
   {
@@ -321,7 +321,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Saudi Pro League",
     "club": "Al Hilal",
-    "price": 313000,
+    "price": 1067000,
     "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null
   },
   {
@@ -333,7 +333,7 @@ window.GG_COACHES = [
     "nat": "United States",
     "league": "LaLiga",
     "club": "Real Sociedad",
-    "price": 11000,
+    "price": 160000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -345,7 +345,7 @@ window.GG_COACHES = [
     "nat": "Türkiye",
     "league": "",
     "club": "",
-    "price": 5500,
+    "price": 110000,
     "style": "استحواذ", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -357,7 +357,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Serie A",
     "club": "Como 1907",
-    "price": 11000,
+    "price": 160000,
     "style": "استحواذ", "styleRating": 89, "suggestedPrice": null
   },
   {
@@ -369,7 +369,7 @@ window.GG_COACHES = [
     "nat": "Chile",
     "league": "LaLiga",
     "club": "Real Betis",
-    "price": 71000,
+    "price": 467000,
     "style": "استحواذ", "styleRating": 84, "suggestedPrice": null
   },
   {
@@ -381,7 +381,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "Premier League",
     "club": "AFC Bournemouth",
-    "price": 33500,
+    "price": 300000,
     "style": "مرتدات سريعة", "styleRating": 82, "suggestedPrice": null
   },
   {
@@ -393,7 +393,7 @@ window.GG_COACHES = [
     "nat": "Denmark",
     "league": "Super League Greece",
     "club": "Panathinaikos",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -405,7 +405,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "Liga Profesional de Fútbol",
     "club": "Boca Juniors",
-    "price": 5500,
+    "price": 110000,
     "style": "استحواذ", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -417,7 +417,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga",
     "club": "Getafe CF",
-    "price": 16000,
+    "price": 193000,
     "style": "كرات طويلة", "styleRating": 83, "suggestedPrice": null
   },
   {
@@ -429,7 +429,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -441,7 +441,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "Saudi Pro League",
     "club": "Al Ittihad",
-    "price": 2500,
+    "price": 110000,
     "style": "مرتدات سريعة", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -453,7 +453,7 @@ window.GG_COACHES = [
     "nat": "Portugal",
     "league": "",
     "club": "",
-    "price": 23000,
+    "price": 240000,
     "style": "مرتدات سريعة", "styleRating": 69, "suggestedPrice": null
   },
   {
@@ -465,7 +465,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Premier League",
     "club": "Manchester City",
-    "price": 49000,
+    "price": 373000,
     "style": "استحواذ", "styleRating": 86, "suggestedPrice": null
   },
   {
@@ -477,7 +477,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Serie A",
     "club": "Juventus FC",
-    "price": 149000,
+    "price": 733000,
     "style": "كرات طويلة", "styleRating": 85, "suggestedPrice": null
   },
   {
@@ -489,7 +489,7 @@ window.GG_COACHES = [
     "nat": "Belgium",
     "league": "Bundesliga",
     "club": "FC Bayern München",
-    "price": 102500,
+    "price": 600000,
     "style": "استحواذ", "styleRating": 88, "suggestedPrice": null
   },
   {
@@ -501,7 +501,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Super League Greece",
     "club": "PAOK FC",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -513,7 +513,7 @@ window.GG_COACHES = [
     "nat": "Portugal",
     "league": "LaLiga",
     "club": "Levante UD",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -525,7 +525,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga",
     "club": "Rayo Vallecano",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -537,7 +537,7 @@ window.GG_COACHES = [
     "nat": "United States",
     "league": "",
     "club": "",
-    "price": 7500,
+    "price": 127000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -549,7 +549,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "",
     "club": "",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -561,19 +561,19 @@ window.GG_COACHES = [
     "nat": "France",
     "league": "",
     "club": "",
-    "price": 7500,
+    "price": 127000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
     "id": 1249948,
     "n": "Luis Enrique",
     "tier": "legendary",
-    "r": 90,
+    "r": 89,
     "quality": "gold",
     "nat": "Spain",
     "league": "Ligue 1",
     "club": "PSG",
-    "price": 658500,
+    "price": 2500000,
     "style": "استحواذ", "styleRating": 88, "suggestedPrice": null
   },
   {
@@ -585,19 +585,19 @@ window.GG_COACHES = [
     "nat": "United States",
     "league": "",
     "club": "",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
     "id": 1232425,
     "n": "José Mourinho",
     "tier": "legendary",
-    "r": 90,
+    "r": 89,
     "quality": "gold",
     "nat": "Portugal",
     "league": "LaLiga",
     "club": "Real Madrid",
-    "price": 658500,
+    "price": 2500000,
     "style": "كرات طويلة", "styleRating": 91, "suggestedPrice": null
   },
   {
@@ -609,7 +609,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "Ligue 1",
     "club": "Lyon",
-    "price": 16000,
+    "price": 193000,
     "style": "استحواذ", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -621,7 +621,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 7500,
+    "price": 127000,
     "style": "استحواذ", "styleRating": 74, "suggestedPrice": null
   },
   {
@@ -633,7 +633,7 @@ window.GG_COACHES = [
     "nat": "Brazil",
     "league": "Ligue 1",
     "club": "AS Monaco",
-    "price": 16000,
+    "price": 193000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -645,7 +645,7 @@ window.GG_COACHES = [
     "nat": "Northern Ireland",
     "league": "Saudi Pro League",
     "club": "Al Qadsiah",
-    "price": 33500,
+    "price": 300000,
     "style": "استحواذ", "styleRating": 70, "suggestedPrice": null
   },
   {
@@ -657,7 +657,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga",
     "club": "Celta",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -669,7 +669,7 @@ window.GG_COACHES = [
     "nat": "England",
     "league": "",
     "club": "",
-    "price": 11000,
+    "price": 160000,
     "style": "كرات طويلة", "styleRating": 72, "suggestedPrice": null
   },
   {
@@ -681,7 +681,7 @@ window.GG_COACHES = [
     "nat": "England",
     "league": "Premier League",
     "club": "Ipswich",
-    "price": 7500,
+    "price": 127000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -693,7 +693,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "",
     "club": "",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -705,7 +705,7 @@ window.GG_COACHES = [
     "nat": "Scotland",
     "league": "Premier League",
     "club": "Everton",
-    "price": 23000,
+    "price": 240000,
     "style": "عرضيات", "styleRating": 87, "suggestedPrice": null
   },
   {
@@ -717,7 +717,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 11000,
+    "price": 160000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -729,7 +729,7 @@ window.GG_COACHES = [
     "nat": "France",
     "league": "Premier League",
     "club": "Sunderland",
-    "price": 11000,
+    "price": 160000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -741,7 +741,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "Premier League",
     "club": "Newcastle United",
-    "price": 16000,
+    "price": 240000,
     "style": "مرتدات سريعة", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -753,7 +753,7 @@ window.GG_COACHES = [
     "nat": "Australia",
     "league": "Saudi Pro League",
     "club": "Al Nassr",
-    "price": 49000,
+    "price": 373000,
     "style": "مرتدات سريعة", "styleRating": 80, "suggestedPrice": null
   },
   {
@@ -765,7 +765,7 @@ window.GG_COACHES = [
     "nat": "Republic of Ireland",
     "league": "Premier League",
     "club": "Brentford",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -777,7 +777,7 @@ window.GG_COACHES = [
     "nat": "Portugal",
     "league": "1A Pro League",
     "club": "RSC Anderlecht",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -789,7 +789,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "Liga Profesional de Fútbol",
     "club": "Huracán",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -801,7 +801,7 @@ window.GG_COACHES = [
     "nat": "Portugal",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": "مرتدات سريعة", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -813,7 +813,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": "استحواذ", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -825,7 +825,7 @@ window.GG_COACHES = [
     "nat": "Scotland",
     "league": "Scottish Premiership",
     "club": "Rangers",
-    "price": 3500,
+    "price": 110000,
     "style": "عرضيات", "styleRating": 68, "suggestedPrice": null
   },
   {
@@ -837,7 +837,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "",
     "club": "",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -849,7 +849,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -861,7 +861,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "Austrian Bundesliga",
     "club": "RB Salzburg",
-    "price": 5500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -873,7 +873,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Serie A",
     "club": "Genoa CFC",
-    "price": 7500,
+    "price": 127000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -885,7 +885,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "",
     "club": "",
-    "price": 16000,
+    "price": 193000,
     "style": "مرتدات سريعة", "styleRating": 80, "suggestedPrice": null
   },
   {
@@ -897,7 +897,7 @@ window.GG_COACHES = [
     "nat": "Bosnia Herzegovina",
     "league": "Premier League",
     "club": "Hull City",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -909,7 +909,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "Liga Profesional de Fútbol",
     "club": "Rosario Central ",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -921,7 +921,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "Liga Profesional de Fútbol",
     "club": "Vélez Sarsfield",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -933,7 +933,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "Serie A",
     "club": "US Lecce",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -945,7 +945,7 @@ window.GG_COACHES = [
     "nat": "Ukraine",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -957,7 +957,7 @@ window.GG_COACHES = [
     "nat": "Bolivia",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -969,7 +969,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -981,7 +981,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga",
     "club": "RC Deportivo",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -993,7 +993,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "LaLiga 2",
     "club": "R. Sporting",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1005,7 +1005,7 @@ window.GG_COACHES = [
     "nat": "Italy",
     "league": "",
     "club": "",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1017,7 +1017,7 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "LaLiga 2",
     "club": "UD Almería",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1029,7 +1029,7 @@ window.GG_COACHES = [
     "nat": "Denmark",
     "league": "",
     "club": "",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1041,7 +1041,7 @@ window.GG_COACHES = [
     "nat": "Denmark",
     "league": "Danish Superliga",
     "club": "F.C. København",
-    "price": 3500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1053,7 +1053,7 @@ window.GG_COACHES = [
     "nat": "Croatia",
     "league": "1A Pro League",
     "club": "Club Brugge",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1065,7 +1065,7 @@ window.GG_COACHES = [
     "nat": "Denmark",
     "league": "Bundesliga",
     "club": "Union Berlin",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1077,7 +1077,7 @@ window.GG_COACHES = [
     "nat": "Argentina",
     "league": "Liga Profesional de Fútbol",
     "club": "Lanús",
-    "price": 2500,
+    "price": 110000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1089,55 +1089,55 @@ window.GG_COACHES = [
     "nat": "Spain",
     "league": "",
     "club": "",
-    "price": 2007000,
+    "price": 5000000,
     "style": "استحواذ", "styleRating": 92, "suggestedPrice": null
   },
   {
     "id": 9900002,
     "n": "Johan Cruyff",
     "tier": "legendary",
-    "r": 93,
+    "r": 92,
     "quality": "gold",
     "nat": "Netherlands",
     "league": "",
     "club": "",
-    "price": 2007000,
+    "price": 4500000,
     "style": "استحواذ", "styleRating": 91, "suggestedPrice": null
   },
   {
     "id": 9900003,
     "n": "Jürgen Klopp",
     "tier": "legendary",
-    "r": 92,
+    "r": 90,
     "quality": "gold",
     "nat": "Germany",
     "league": "",
     "club": "",
-    "price": 1384000,
+    "price": 2500000,
     "style": "مرتدات سريعة", "styleRating": 92, "suggestedPrice": null
   },
   {
     "id": 9900004,
     "n": "Carlo Ancelotti",
     "tier": "legendary",
-    "r": 92,
+    "r": 90,
     "quality": "gold",
     "nat": "Italy",
     "league": "",
     "club": "",
-    "price": 1384000,
+    "price": 2500000,
     "style": "مرتدات سريعة", "styleRating": 90, "suggestedPrice": null
   },
   {
     "id": 9900005,
     "n": "Zinedine Zidane",
     "tier": "legendary",
-    "r": 91,
+    "r": 92,
     "quality": "gold",
     "nat": "France",
     "league": "",
     "club": "",
-    "price": 954500,
+    "price": 4500000,
     "style": null, "styleRating": null, "suggestedPrice": null
   },
   {
@@ -1149,7 +1149,7 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "",
     "club": "",
-    "price": 454000,
+    "price": 2500000,
     "style": "استحواذ", "styleRating": 86, "suggestedPrice": null
   },
   {
@@ -1161,143 +1161,155 @@ window.GG_COACHES = [
     "nat": "Germany",
     "league": "",
     "club": "",
-    "price": 313000,
+    "price": 1067000,
     "style": "كرات طويلة", "styleRating": 85, "suggestedPrice": null
   },
   /* مدربين الأندية اللي كانت ناقصة — المصدر: صفحات موسم 2026–27 في ويكيبيديا الإنجليزية (إنجلترا/إسبانيا/إيطاليا/ألمانيا/فرنسا/هولندا/السعودية + MLS 2026، والدوري الثاني الإنجليزي/الإيطالي/الفرنسي لأندية West Ham وVerona وPisa وMetz). التقييم = تقييم النادي في اللعبة + ١ (متوسط الفرق في الـ٩٧ مدرب الموجودين)، والتير مشتق من التقييم. */
-  {"id": 9100001, "n": "Mauricio Pochettino", "tier": "regular", "r": 84, "quality": "gold", "nat": "Argentina", "league": "Premier League", "club": "Manchester United", "price": 16000, "style": "مرتدات سريعة", "styleRating": 78, "suggestedPrice": null},
-  {"id": 9100005, "n": "Frank Lampard", "tier": "weak", "r": 76, "quality": "gold", "nat": "England", "league": "Premier League", "club": "Coventry City", "price": 2500, "style": "كرات طويلة", "styleRating": 89, "suggestedPrice": null},
-  {"id": 9100006, "n": "Scott Parker", "tier": "weak", "r": 75, "quality": "gold", "nat": "England", "league": "Premier League", "club": "West Ham United", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100009, "n": "Jagoba Arrasate", "tier": "weak", "r": 78, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Osasuna", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100010, "n": "Quique Sánchez Flores", "tier": "weak", "r": 76, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Alavés", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100012, "n": "Eder Sarabia", "tier": "weak", "r": 76, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Espanyol", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100016, "n": "Martín Anselmi", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "LaLiga", "club": "Elche CF", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100017, "n": "Juan Francisco Funes", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Malaga Cf", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100018, "n": "Cristian Chivu", "tier": "regular", "r": 84, "quality": "gold", "nat": "Romania", "league": "Serie A", "club": "Inter Milan", "price": 16000, "style": "كرات طويلة", "styleRating": 84, "suggestedPrice": null},
-  {"id": 9100019, "n": "Ruben Amorim", "tier": "regular", "r": 83, "quality": "gold", "nat": "Portugal", "league": "Serie A", "club": "AC Milan", "price": 16000, "style": "عرضيات", "styleRating": 91, "suggestedPrice": null},
-  {"id": 9100021, "n": "Gian Piero Gasperini", "tier": "regular", "r": 83, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Roma", "price": 16000, "style": "مرتدات سريعة", "styleRating": 86, "suggestedPrice": null},
-  {"id": 9100022, "n": "Maurizio Sarri", "tier": "regular", "r": 81, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Atalanta", "price": 16000, "style": "استحواذ", "styleRating": 84, "suggestedPrice": null},
-  {"id": 9100024, "n": "Gennaro Gattuso", "tier": "weak", "r": 78, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Lazio", "price": 2500, "style": "عرضيات", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100025, "n": "Paolo Vanoli", "tier": "weak", "r": 76, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Fiorentina", "price": 2500, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
-  {"id": 9100026, "n": "Paolo Zanetti", "tier": "weak", "r": 76, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Udinese", "price": 2500, "style": "عرضيات", "styleRating": 74, "suggestedPrice": null},
-  {"id": 9100027, "n": "Marco Baroni", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Hellas Verona", "price": 2500, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
-  {"id": 9100028, "n": "Paolo Bianco", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Pisa", "price": 2500, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
-  {"id": 9100029, "n": "Roberto D'Aversa", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Sassuolo", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100030, "n": "Fabio Pisacane", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Cagliari", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100031, "n": "Massimiliano Alvini", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Frosinone", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100032, "n": "Ivan Jurić", "tier": "weak", "r": 75, "quality": "gold", "nat": "Croatia", "league": "Serie A", "club": "Monza", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100034, "n": "Niko Kovač", "tier": "regular", "r": 84, "quality": "gold", "nat": "Croatia", "league": "Bundesliga", "club": "Borussia Dortmund", "price": 16000, "style": "استحواذ", "styleRating": 83, "suggestedPrice": null},
-  {"id": 9100035, "n": "Carles Martínez Novell", "tier": "regular", "r": 81, "quality": "gold", "nat": "Spain", "league": "Bundesliga", "club": "Bayer Leverkusen", "price": 16000, "style": "مرتدات سريعة", "styleRating": 68, "suggestedPrice": null},
-  {"id": 9100036, "n": "Sebastian Hoeneß", "tier": "regular", "r": 80, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "VfB Stuttgart", "price": 16000, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100037, "n": "Adi Hütter", "tier": "regular", "r": 79, "quality": "gold", "nat": "Austria", "league": "Bundesliga", "club": "Eintracht Frankfurt", "price": 16000, "style": "عرضيات", "styleRating": 78, "suggestedPrice": null},
-  {"id": 9100038, "n": "Christian Ilzer", "tier": "weak", "r": 78, "quality": "gold", "nat": "Austria", "league": "Bundesliga", "club": "Hoffenheim", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100039, "n": "Urs Fischer", "tier": "weak", "r": 78, "quality": "gold", "nat": "Switzerland", "league": "Bundesliga", "club": "Mainz 05", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100040, "n": "Julian Schuster", "tier": "weak", "r": 77, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Freiburg", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100041, "n": "Alexander Blessin", "tier": "weak", "r": 76, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Borussia Monchengladbach", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100042, "n": "René Wagner", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "1. FC Köln", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100043, "n": "Manuel Baum", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "FC Augsburg", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100044, "n": "Ralf Kettemann", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Paderborn", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100047, "n": "Daniel Thioune", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Werder Bremen", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100048, "n": "Merlin Polzin", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Hamburger SV", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100050, "n": "Miron Muslić", "tier": "weak", "r": 75, "quality": "gold", "nat": "Austria", "league": "Bundesliga", "club": "Schalke 04", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100051, "n": "Vincent Wagner", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Elversberg", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100054, "n": "Didier Digard", "tier": "weak", "r": 78, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Lens", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100055, "n": "Bruno Génésio", "tier": "weak", "r": 78, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Marseille", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100057, "n": "Franck Haise", "tier": "weak", "r": 78, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Rennes", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100058, "n": "Davide Ancelotti", "tier": "weak", "r": 77, "quality": "gold", "nat": "Italy", "league": "Ligue 1", "club": "Lille", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100059, "n": "Olivier Pantaloni", "tier": "weak", "r": 77, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Nice", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100060, "n": "Liam Rosenior", "tier": "weak", "r": 77, "quality": "gold", "nat": "England", "league": "Ligue 1", "club": "Paris FC", "price": 2500, "style": "استحواذ", "styleRating": 77, "suggestedPrice": null},
-  {"id": 9100061, "n": "Will Still", "tier": "weak", "r": 76, "quality": "gold", "nat": "Belgium", "league": "Ligue 1", "club": "Auxerre", "price": 2500, "style": "استحواذ", "styleRating": 72, "suggestedPrice": null},
-  {"id": 9100062, "n": "Valérien Ismaël", "tier": "weak", "r": 76, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Le Havre", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100063, "n": "Stéphane Dumont", "tier": "weak", "r": 76, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Troyes", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100064, "n": "Julien Lachuer", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Brest", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100065, "n": "Grégory Proment", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Metz", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100066, "n": "Jens Berthel Askou", "tier": "weak", "r": 75, "quality": "gold", "nat": "Denmark", "league": "Ligue 1", "club": "Toulouse", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100067, "n": "Stéphane Gilli", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Angers", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100068, "n": "Alexandre Dujeux", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Lorient", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100069, "n": "Vítor Matos", "tier": "weak", "r": 75, "quality": "gold", "nat": "Portugal", "league": "Ligue 1", "club": "Strasbourg", "price": 2500, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
-  {"id": 9100070, "n": "Patrick Videira", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Le Mans", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100071, "n": "Míchel", "tier": "regular", "r": 79, "quality": "gold", "nat": "Spain", "league": "Eredivisie", "club": "Ajax", "price": 16000, "style": "استحواذ", "styleRating": 75, "suggestedPrice": null},
-  {"id": 9100072, "n": "Peter Bosz", "tier": "regular", "r": 79, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "PSV Eindhoven", "price": 16000, "style": "استحواذ", "styleRating": 82, "suggestedPrice": null},
-  {"id": 9100073, "n": "Giovanni van Bronckhorst", "tier": "weak", "r": 78, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Feyenoord", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100074, "n": "Lee-Roy Echteld", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "AZ Alkmaar", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100075, "n": "Dick Schreuder", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "N.E.C. Nijmegen", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100078, "n": "Ruben den Uil", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Excelsior", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100079, "n": "John van den Brom", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "FC Twente", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100080, "n": "Joseph Oosting", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Go Ahead Eagles", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100081, "n": "Robin Veldman", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "SC Heerenveen", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100082, "n": "Henk Brugge", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "SC Telstar", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100083, "n": "Mark Otten", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "FC Utrecht", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100084, "n": "Rogier Meijer", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Sparta Rotterdam", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100085, "n": "Danny Buijs", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Fortuna Sittard", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100086, "n": "Jurgen Streppel", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Willem II", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100087, "n": "Bruno Lage", "tier": "weak", "r": 78, "quality": "gold", "nat": "Portugal", "league": "Saudi Pro League", "club": "Al Diriyah", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100088, "n": "José Gomes", "tier": "weak", "r": 77, "quality": "gold", "nat": "Portugal", "league": "Saudi Pro League", "club": "Al Khaleej", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100089, "n": "Christophe Galtier", "tier": "weak", "r": 77, "quality": "gold", "nat": "France", "league": "Saudi Pro League", "club": "Neom", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100090, "n": "Jalel Kadri", "tier": "weak", "r": 76, "quality": "gold", "nat": "Tunisia", "league": "Saudi Pro League", "club": "Al Hazem", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100091, "n": "Des Buckingham", "tier": "weak", "r": 76, "quality": "gold", "nat": "England", "league": "Saudi Pro League", "club": "Al Kholood", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100092, "n": "Maurício Dulac", "tier": "weak", "r": 76, "quality": "gold", "nat": "Brazil", "league": "Saudi Pro League", "club": "Al Riyadh", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100093, "n": "Thomas Letsch", "tier": "weak", "r": 76, "quality": "gold", "nat": "Germany", "league": "Saudi Pro League", "club": "Al Shabab", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100094, "n": "Vuk Rašović", "tier": "weak", "r": 76, "quality": "gold", "nat": "Serbia", "league": "Saudi Pro League", "club": "Al Taawoun", "price": 2500, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
-  {"id": 9100095, "n": "Teo Pirija", "tier": "weak", "r": 75, "quality": "gold", "nat": "Croatia", "league": "Saudi Pro League", "club": "Abha Club", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100096, "n": "Mohamed Dahmane", "tier": "weak", "r": 75, "quality": "gold", "nat": "Tunisia", "league": "Saudi Pro League", "club": "Al Faisaly", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100097, "n": "Arthur Papas", "tier": "weak", "r": 75, "quality": "gold", "nat": "Australia", "league": "Saudi Pro League", "club": "Al Ettifaq", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100098, "n": "Kily González", "tier": "regular", "r": 79, "quality": "gold", "nat": "Argentina", "league": "MLS", "club": "Inter Miami", "price": 16000, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100099, "n": "Gregg Berhalter", "tier": "weak", "r": 76, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Chicago Fire", "price": 2500, "style": "استحواذ", "styleRating": 76, "suggestedPrice": null},
-  {"id": 9100100, "n": "Pat Noonan", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "FC Cincinnati", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100101, "n": "Eric Quill", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "FC Dallas", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100102, "n": "B.J. Callaghan", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Nashville SC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100103, "n": "Jesper Sørensen", "tier": "weak", "r": 75, "quality": "gold", "nat": "Denmark", "league": "MLS", "club": "Vancouver Whitecaps", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100104, "n": "Davy Arnaud", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Austin FC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100105, "n": "Laurent Courtois", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "MLS", "club": "Columbus Crew", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100106, "n": "René Weiler", "tier": "weak", "r": 75, "quality": "gold", "nat": "Switzerland", "league": "MLS", "club": "D.C. United", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100107, "n": "Pascal Jansen", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "MLS", "club": "New York City FC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100108, "n": "Martín Perelman", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "MLS", "club": "Orlando City SC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100109, "n": "Martí Cifuentes", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "MLS", "club": "Portland Timbers", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100110, "n": "Mikey Varas", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "San Diego FC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100111, "n": "Brian Schmetzer", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Seattle Sounders", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100112, "n": "Yoann Damet", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "MLS", "club": "St. Louis City SC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100113, "n": "Gerardo Martino", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "MLS", "club": "Atlanta United", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100114, "n": "Dean Smith", "tier": "weak", "r": 75, "quality": "gold", "nat": "England", "league": "MLS", "club": "Charlotte FC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100115, "n": "Matt Wells", "tier": "weak", "r": 75, "quality": "gold", "nat": "England", "league": "MLS", "club": "Colorado Rapids", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100116, "n": "Ben Olsen", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Houston Dynamo", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100117, "n": "Greg Vanney", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "LA Galaxy", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100118, "n": "Xavi Tamarit", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "MLS", "club": "Los Angeles FC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100119, "n": "Cameron Knowles", "tier": "weak", "r": 75, "quality": "gold", "nat": "New Zealand", "league": "MLS", "club": "Minnesota United", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100120, "n": "Marko Mitrović", "tier": "weak", "r": 75, "quality": "gold", "nat": "Serbia", "league": "MLS", "club": "New England Revolution", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100121, "n": "Bruce Arena", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "San Jose Earthquakes", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100122, "n": "Ryan Richter", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Philadelphia Union", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100123, "n": "Pablo Mastroeni", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Real Salt Lake", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100124, "n": "Robin Fraser", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Toronto FC", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100125, "n": "Philippe Eullaffroy", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "MLS", "club": "CF Montréal", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
-  {"id": 9100126, "n": "Michael Bradley", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "New York Red Bulls", "price": 2500, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100001, "n": "Mauricio Pochettino", "tier": "regular", "r": 84, "quality": "gold", "nat": "Argentina", "league": "Premier League", "club": "Manchester United", "price": 467000, "style": "مرتدات سريعة", "styleRating": 78, "suggestedPrice": null},
+  {"id": 9100005, "n": "Frank Lampard", "tier": "weak", "r": 76, "quality": "gold", "nat": "England", "league": "Premier League", "club": "Coventry City", "price": 110000, "style": "كرات طويلة", "styleRating": 89, "suggestedPrice": null},
+  {"id": 9100006, "n": "Scott Parker", "tier": "weak", "r": 75, "quality": "gold", "nat": "England", "league": "Premier League", "club": "West Ham United", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100009, "n": "Jagoba Arrasate", "tier": "weak", "r": 78, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Osasuna", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100010, "n": "Quique Sánchez Flores", "tier": "weak", "r": 76, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Alavés", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100012, "n": "Eder Sarabia", "tier": "weak", "r": 76, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Espanyol", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100016, "n": "Martín Anselmi", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "LaLiga", "club": "Elche CF", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100017, "n": "Juan Francisco Funes", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "LaLiga", "club": "Malaga Cf", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100018, "n": "Cristian Chivu", "tier": "regular", "r": 84, "quality": "gold", "nat": "Romania", "league": "Serie A", "club": "Inter Milan", "price": 467000, "style": "كرات طويلة", "styleRating": 84, "suggestedPrice": null},
+  {"id": 9100019, "n": "Ruben Amorim", "tier": "regular", "r": 83, "quality": "gold", "nat": "Portugal", "league": "Serie A", "club": "AC Milan", "price": 373000, "style": "عرضيات", "styleRating": 91, "suggestedPrice": null},
+  {"id": 9100021, "n": "Gian Piero Gasperini", "tier": "regular", "r": 83, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Roma", "price": 373000, "style": "مرتدات سريعة", "styleRating": 86, "suggestedPrice": null},
+  {"id": 9100022, "n": "Maurizio Sarri", "tier": "regular", "r": 81, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Atalanta", "price": 240000, "style": "استحواذ", "styleRating": 84, "suggestedPrice": null},
+  {"id": 9100024, "n": "Gennaro Gattuso", "tier": "weak", "r": 78, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Lazio", "price": 127000, "style": "عرضيات", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100025, "n": "Paolo Vanoli", "tier": "weak", "r": 76, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Fiorentina", "price": 110000, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
+  {"id": 9100026, "n": "Paolo Zanetti", "tier": "weak", "r": 76, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Udinese", "price": 110000, "style": "عرضيات", "styleRating": 74, "suggestedPrice": null},
+  {"id": 9100027, "n": "Marco Baroni", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Hellas Verona", "price": 110000, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
+  {"id": 9100028, "n": "Paolo Bianco", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Pisa", "price": 110000, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
+  {"id": 9100029, "n": "Roberto D'Aversa", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Sassuolo", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100030, "n": "Fabio Pisacane", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Cagliari", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100031, "n": "Massimiliano Alvini", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "Serie A", "club": "Frosinone", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100032, "n": "Ivan Jurić", "tier": "weak", "r": 75, "quality": "gold", "nat": "Croatia", "league": "Serie A", "club": "Monza", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100034, "n": "Niko Kovač", "tier": "regular", "r": 84, "quality": "gold", "nat": "Croatia", "league": "Bundesliga", "club": "Borussia Dortmund", "price": 467000, "style": "استحواذ", "styleRating": 83, "suggestedPrice": null},
+  {"id": 9100035, "n": "Carles Martínez Novell", "tier": "regular", "r": 81, "quality": "gold", "nat": "Spain", "league": "Bundesliga", "club": "Bayer Leverkusen", "price": 240000, "style": "مرتدات سريعة", "styleRating": 68, "suggestedPrice": null},
+  {"id": 9100036, "n": "Sebastian Hoeneß", "tier": "regular", "r": 80, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "VfB Stuttgart", "price": 193000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100037, "n": "Adi Hütter", "tier": "regular", "r": 79, "quality": "gold", "nat": "Austria", "league": "Bundesliga", "club": "Eintracht Frankfurt", "price": 160000, "style": "عرضيات", "styleRating": 78, "suggestedPrice": null},
+  {"id": 9100038, "n": "Christian Ilzer", "tier": "weak", "r": 78, "quality": "gold", "nat": "Austria", "league": "Bundesliga", "club": "Hoffenheim", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100039, "n": "Urs Fischer", "tier": "weak", "r": 78, "quality": "gold", "nat": "Switzerland", "league": "Bundesliga", "club": "Mainz 05", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100040, "n": "Julian Schuster", "tier": "weak", "r": 77, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Freiburg", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100041, "n": "Alexander Blessin", "tier": "weak", "r": 76, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Borussia Monchengladbach", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100042, "n": "René Wagner", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "1. FC Köln", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100043, "n": "Manuel Baum", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "FC Augsburg", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100044, "n": "Ralf Kettemann", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Paderborn", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100047, "n": "Daniel Thioune", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Werder Bremen", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100048, "n": "Merlin Polzin", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Hamburger SV", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100050, "n": "Miron Muslić", "tier": "weak", "r": 75, "quality": "gold", "nat": "Austria", "league": "Bundesliga", "club": "Schalke 04", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100051, "n": "Vincent Wagner", "tier": "weak", "r": 75, "quality": "gold", "nat": "Germany", "league": "Bundesliga", "club": "Elversberg", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100054, "n": "Didier Digard", "tier": "weak", "r": 78, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Lens", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100055, "n": "Bruno Génésio", "tier": "weak", "r": 78, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Marseille", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100057, "n": "Franck Haise", "tier": "weak", "r": 78, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Rennes", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100058, "n": "Davide Ancelotti", "tier": "weak", "r": 77, "quality": "gold", "nat": "Italy", "league": "Ligue 1", "club": "Lille", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100059, "n": "Olivier Pantaloni", "tier": "weak", "r": 77, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Nice", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100060, "n": "Liam Rosenior", "tier": "weak", "r": 77, "quality": "gold", "nat": "England", "league": "Ligue 1", "club": "Paris FC", "price": 110000, "style": "استحواذ", "styleRating": 77, "suggestedPrice": null},
+  {"id": 9100061, "n": "Will Still", "tier": "weak", "r": 76, "quality": "gold", "nat": "Belgium", "league": "Ligue 1", "club": "Auxerre", "price": 110000, "style": "استحواذ", "styleRating": 72, "suggestedPrice": null},
+  {"id": 9100062, "n": "Valérien Ismaël", "tier": "weak", "r": 76, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Le Havre", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100063, "n": "Stéphane Dumont", "tier": "weak", "r": 76, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Troyes", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100064, "n": "Julien Lachuer", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Brest", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100065, "n": "Grégory Proment", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Metz", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100066, "n": "Jens Berthel Askou", "tier": "weak", "r": 75, "quality": "gold", "nat": "Denmark", "league": "Ligue 1", "club": "Toulouse", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100067, "n": "Stéphane Gilli", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Angers", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100068, "n": "Alexandre Dujeux", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Lorient", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100069, "n": "Vítor Matos", "tier": "weak", "r": 75, "quality": "gold", "nat": "Portugal", "league": "Ligue 1", "club": "Strasbourg", "price": 110000, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
+  {"id": 9100070, "n": "Patrick Videira", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "Ligue 1", "club": "Le Mans", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100071, "n": "Míchel", "tier": "regular", "r": 79, "quality": "gold", "nat": "Spain", "league": "Eredivisie", "club": "Ajax", "price": 160000, "style": "استحواذ", "styleRating": 75, "suggestedPrice": null},
+  {"id": 9100072, "n": "Peter Bosz", "tier": "regular", "r": 79, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "PSV Eindhoven", "price": 160000, "style": "استحواذ", "styleRating": 82, "suggestedPrice": null},
+  {"id": 9100073, "n": "Giovanni van Bronckhorst", "tier": "weak", "r": 78, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Feyenoord", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100074, "n": "Lee-Roy Echteld", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "AZ Alkmaar", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100075, "n": "Dick Schreuder", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "N.E.C. Nijmegen", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100078, "n": "Ruben den Uil", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Excelsior", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100079, "n": "John van den Brom", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "FC Twente", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100080, "n": "Joseph Oosting", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Go Ahead Eagles", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100081, "n": "Robin Veldman", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "SC Heerenveen", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100082, "n": "Henk Brugge", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "SC Telstar", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100083, "n": "Mark Otten", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "FC Utrecht", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100084, "n": "Rogier Meijer", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Sparta Rotterdam", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100085, "n": "Danny Buijs", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Fortuna Sittard", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100086, "n": "Jurgen Streppel", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "Eredivisie", "club": "Willem II", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100087, "n": "Bruno Lage", "tier": "weak", "r": 78, "quality": "gold", "nat": "Portugal", "league": "Saudi Pro League", "club": "Al Diriyah", "price": 127000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100088, "n": "José Gomes", "tier": "weak", "r": 77, "quality": "gold", "nat": "Portugal", "league": "Saudi Pro League", "club": "Al Khaleej", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100089, "n": "Christophe Galtier", "tier": "weak", "r": 77, "quality": "gold", "nat": "France", "league": "Saudi Pro League", "club": "Neom", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100090, "n": "Jalel Kadri", "tier": "weak", "r": 76, "quality": "gold", "nat": "Tunisia", "league": "Saudi Pro League", "club": "Al Hazem", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100091, "n": "Des Buckingham", "tier": "weak", "r": 76, "quality": "gold", "nat": "England", "league": "Saudi Pro League", "club": "Al Kholood", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100092, "n": "Maurício Dulac", "tier": "weak", "r": 76, "quality": "gold", "nat": "Brazil", "league": "Saudi Pro League", "club": "Al Riyadh", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100093, "n": "Thomas Letsch", "tier": "weak", "r": 76, "quality": "gold", "nat": "Germany", "league": "Saudi Pro League", "club": "Al Shabab", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100094, "n": "Vuk Rašović", "tier": "weak", "r": 76, "quality": "gold", "nat": "Serbia", "league": "Saudi Pro League", "club": "Al Taawoun", "price": 110000, "style": "كرات طويلة", "styleRating": 68, "suggestedPrice": null},
+  {"id": 9100095, "n": "Teo Pirija", "tier": "weak", "r": 75, "quality": "gold", "nat": "Croatia", "league": "Saudi Pro League", "club": "Abha Club", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100096, "n": "Mohamed Dahmane", "tier": "weak", "r": 75, "quality": "gold", "nat": "Tunisia", "league": "Saudi Pro League", "club": "Al Faisaly", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100097, "n": "Arthur Papas", "tier": "weak", "r": 75, "quality": "gold", "nat": "Australia", "league": "Saudi Pro League", "club": "Al Ettifaq", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100098, "n": "Kily González", "tier": "regular", "r": 79, "quality": "gold", "nat": "Argentina", "league": "MLS", "club": "Inter Miami", "price": 160000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100099, "n": "Gregg Berhalter", "tier": "weak", "r": 76, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Chicago Fire", "price": 110000, "style": "استحواذ", "styleRating": 76, "suggestedPrice": null},
+  {"id": 9100100, "n": "Pat Noonan", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "FC Cincinnati", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100101, "n": "Eric Quill", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "FC Dallas", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100102, "n": "B.J. Callaghan", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Nashville SC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100103, "n": "Jesper Sørensen", "tier": "weak", "r": 75, "quality": "gold", "nat": "Denmark", "league": "MLS", "club": "Vancouver Whitecaps", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100104, "n": "Davy Arnaud", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Austin FC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100105, "n": "Laurent Courtois", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "MLS", "club": "Columbus Crew", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100106, "n": "René Weiler", "tier": "weak", "r": 75, "quality": "gold", "nat": "Switzerland", "league": "MLS", "club": "D.C. United", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100107, "n": "Pascal Jansen", "tier": "weak", "r": 75, "quality": "gold", "nat": "Netherlands", "league": "MLS", "club": "New York City FC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100108, "n": "Martín Perelman", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "MLS", "club": "Orlando City SC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100109, "n": "Martí Cifuentes", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "MLS", "club": "Portland Timbers", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100110, "n": "Mikey Varas", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "San Diego FC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100111, "n": "Brian Schmetzer", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Seattle Sounders", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100112, "n": "Yoann Damet", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "MLS", "club": "St. Louis City SC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100113, "n": "Gerardo Martino", "tier": "weak", "r": 75, "quality": "gold", "nat": "Argentina", "league": "MLS", "club": "Atlanta United", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100114, "n": "Dean Smith", "tier": "weak", "r": 75, "quality": "gold", "nat": "England", "league": "MLS", "club": "Charlotte FC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100115, "n": "Matt Wells", "tier": "weak", "r": 75, "quality": "gold", "nat": "England", "league": "MLS", "club": "Colorado Rapids", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100116, "n": "Ben Olsen", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Houston Dynamo", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100117, "n": "Greg Vanney", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "LA Galaxy", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100118, "n": "Xavi Tamarit", "tier": "weak", "r": 75, "quality": "gold", "nat": "Spain", "league": "MLS", "club": "Los Angeles FC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100119, "n": "Cameron Knowles", "tier": "weak", "r": 75, "quality": "gold", "nat": "New Zealand", "league": "MLS", "club": "Minnesota United", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100120, "n": "Marko Mitrović", "tier": "weak", "r": 75, "quality": "gold", "nat": "Serbia", "league": "MLS", "club": "New England Revolution", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100121, "n": "Bruce Arena", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "San Jose Earthquakes", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100122, "n": "Ryan Richter", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Philadelphia Union", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100123, "n": "Pablo Mastroeni", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Real Salt Lake", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100124, "n": "Robin Fraser", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "Toronto FC", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100125, "n": "Philippe Eullaffroy", "tier": "weak", "r": 75, "quality": "gold", "nat": "France", "league": "MLS", "club": "CF Montréal", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
+  {"id": 9100126, "n": "Michael Bradley", "tier": "weak", "r": 75, "quality": "gold", "nat": "United States", "league": "MLS", "club": "New York Red Bulls", "price": 110000, "style": null, "styleRating": null, "suggestedPrice": null},
   /* مدربين من eFootball مش موجودين في الداتا — المصدر: efdb.org/managers (Playstyle + Proficiency).
      من غير نادي حالي (أساطير/مدربين من غير فريق) زي Ted Lasso: club فاضي و league فاضي. */
-  {"id": 9100201, "n": "Arsène Wenger", "tier": "legendary", "r": 88, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 149000, "style": "استحواذ", "styleRating": 87, "suggestedPrice": null},
-  {"id": 9100202, "n": "Antonio Conte", "tier": "legendary", "r": 88, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100203, "n": "Roberto Martínez", "tier": "legendary", "r": 88, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100204, "n": "Ronald Koeman", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 149000, "style": "كرات طويلة", "styleRating": 86, "suggestedPrice": null},
-  {"id": 9100205, "n": "Didier Deschamps", "tier": "legendary", "r": 87, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 149000, "style": "استحواذ", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100206, "n": "Franz Beckenbauer", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Germany", "league": "", "club": "", "price": 149000, "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100207, "n": "Frank Rijkaard", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100208, "n": "Fabio Capello", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 149000, "style": "كرات طويلة", "styleRating": 87, "suggestedPrice": null},
-  {"id": 9100209, "n": "Rudi Garcia", "tier": "legendary", "r": 87, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 83, "suggestedPrice": null},
-  {"id": 9100210, "n": "Patrick Kluivert", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 149000, "style": "استحواذ", "styleRating": 84, "suggestedPrice": null},
-  {"id": 9100211, "n": "Ståle Solbakken", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Norway", "league": "", "club": "", "price": 149000, "style": "عرضيات", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100212, "n": "Vincenzo Montella", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 83, "suggestedPrice": null},
-  {"id": 9100213, "n": "Paulo Fonseca", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Portugal", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 84, "suggestedPrice": null},
-  {"id": 9100214, "n": "Patrick Vieira", "tier": "legendary", "r": 86, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 149000, "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100215, "n": "Steven Gerrard", "tier": "legendary", "r": 86, "quality": "gold", "nat": "England", "league": "", "club": "", "price": 149000, "style": "استحواذ", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100216, "n": "Luis de la Fuente", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 149000, "style": "استحواذ", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100217, "n": "Dragan Stojković", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Serbia", "league": "", "club": "", "price": 149000, "style": "مرتدات سريعة", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100218, "n": "Michael Skibbe", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Germany", "league": "", "club": "", "price": 149000, "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null},
-  {"id": 9100219, "n": "Lionel Scaloni", "tier": "legendary", "r": 85, "quality": "gold", "nat": "Argentina", "league": "", "club": "", "price": 149000, "style": "استحواذ", "styleRating": 87, "suggestedPrice": null},
-  {"id": 9100220, "n": "Gareth Southgate", "tier": "legendary", "r": 85, "quality": "gold", "nat": "England", "league": "", "club": "", "price": 149000, "style": "كرات طويلة", "styleRating": 87, "suggestedPrice": null},
-  {"id": 9100221, "n": "Stefano Pioli", "tier": "regular", "r": 83, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 16000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100222, "n": "Xavi Hernández", "tier": "regular", "r": 83, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 16000, "style": "استحواذ", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100223, "n": "Erik ten Hag", "tier": "regular", "r": 83, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 16000, "style": "كرات طويلة", "styleRating": 85, "suggestedPrice": null},
-  {"id": 9100224, "n": "Zico", "tier": "regular", "r": 81, "quality": "gold", "nat": "Brazil", "league": "", "club": "", "price": 16000, "style": "استحواذ", "styleRating": 83, "suggestedPrice": null},
-  {"id": 9100225, "n": "Roberto Mancini", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 2500, "style": "استحواذ", "styleRating": 75, "suggestedPrice": null},
-  {"id": 9100226, "n": "Fabio Cannavaro", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 2500, "style": "استحواذ", "styleRating": 72, "suggestedPrice": null},
-  {"id": 9100227, "n": "Paulo Sousa", "tier": "weak", "r": 75, "quality": "gold", "nat": "Portugal", "league": "", "club": "", "price": 2500, "style": "استحواذ", "styleRating": 68, "suggestedPrice": null}
+  {"id": 9100201, "n": "Arsène Wenger", "tier": "legendary", "r": 91, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 4000000, "style": "استحواذ", "styleRating": 87, "suggestedPrice": null},
+  {"id": 9100202, "n": "Antonio Conte", "tier": "legendary", "r": 88, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 1067000, "style": "مرتدات سريعة", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100203, "n": "Roberto Martínez", "tier": "legendary", "r": 88, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 1067000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100204, "n": "Ronald Koeman", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 867000, "style": "كرات طويلة", "styleRating": 86, "suggestedPrice": null},
+  {"id": 9100205, "n": "Didier Deschamps", "tier": "legendary", "r": 87, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 867000, "style": "استحواذ", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100206, "n": "Franz Beckenbauer", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Germany", "league": "", "club": "", "price": 867000, "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100207, "n": "Frank Rijkaard", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 867000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100208, "n": "Fabio Capello", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 867000, "style": "كرات طويلة", "styleRating": 87, "suggestedPrice": null},
+  {"id": 9100209, "n": "Rudi Garcia", "tier": "legendary", "r": 87, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 867000, "style": "مرتدات سريعة", "styleRating": 83, "suggestedPrice": null},
+  {"id": 9100210, "n": "Patrick Kluivert", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 867000, "style": "استحواذ", "styleRating": 84, "suggestedPrice": null},
+  {"id": 9100211, "n": "Ståle Solbakken", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Norway", "league": "", "club": "", "price": 867000, "style": "عرضيات", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100212, "n": "Vincenzo Montella", "tier": "legendary", "r": 87, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 867000, "style": "مرتدات سريعة", "styleRating": 83, "suggestedPrice": null},
+  {"id": 9100213, "n": "Paulo Fonseca", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Portugal", "league": "", "club": "", "price": 733000, "style": "مرتدات سريعة", "styleRating": 84, "suggestedPrice": null},
+  {"id": 9100214, "n": "Patrick Vieira", "tier": "legendary", "r": 86, "quality": "gold", "nat": "France", "league": "", "club": "", "price": 733000, "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100215, "n": "Steven Gerrard", "tier": "legendary", "r": 86, "quality": "gold", "nat": "England", "league": "", "club": "", "price": 733000, "style": "استحواذ", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100216, "n": "Luis de la Fuente", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 733000, "style": "استحواذ", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100217, "n": "Dragan Stojković", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Serbia", "league": "", "club": "", "price": 733000, "style": "مرتدات سريعة", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100218, "n": "Michael Skibbe", "tier": "legendary", "r": 86, "quality": "gold", "nat": "Germany", "league": "", "club": "", "price": 733000, "style": "كرات طويلة", "styleRating": 88, "suggestedPrice": null},
+  {"id": 9100219, "n": "Lionel Scaloni", "tier": "legendary", "r": 85, "quality": "gold", "nat": "Argentina", "league": "", "club": "", "price": 600000, "style": "استحواذ", "styleRating": 87, "suggestedPrice": null},
+  {"id": 9100220, "n": "Gareth Southgate", "tier": "legendary", "r": 85, "quality": "gold", "nat": "England", "league": "", "club": "", "price": 600000, "style": "كرات طويلة", "styleRating": 87, "suggestedPrice": null},
+  {"id": 9100221, "n": "Stefano Pioli", "tier": "regular", "r": 83, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 373000, "style": "مرتدات سريعة", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100222, "n": "Xavi Hernández", "tier": "regular", "r": 83, "quality": "gold", "nat": "Spain", "league": "", "club": "", "price": 373000, "style": "استحواذ", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100223, "n": "Erik ten Hag", "tier": "regular", "r": 83, "quality": "gold", "nat": "Netherlands", "league": "", "club": "", "price": 373000, "style": "كرات طويلة", "styleRating": 85, "suggestedPrice": null},
+  {"id": 9100224, "n": "Zico", "tier": "regular", "r": 81, "quality": "gold", "nat": "Brazil", "league": "", "club": "", "price": 240000, "style": "استحواذ", "styleRating": 83, "suggestedPrice": null},
+  {"id": 9100225, "n": "Roberto Mancini", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 110000, "style": "استحواذ", "styleRating": 75, "suggestedPrice": null},
+  {"id": 9100226, "n": "Fabio Cannavaro", "tier": "weak", "r": 75, "quality": "gold", "nat": "Italy", "league": "", "club": "", "price": 110000, "style": "استحواذ", "styleRating": 72, "suggestedPrice": null},
+  {"id": 9100227, "n": "Paulo Sousa", "tier": "weak", "r": 75, "quality": "gold", "nat": "Portugal", "league": "", "club": "", "price": 110000, "style": "استحواذ", "styleRating": 68, "suggestedPrice": null},
+  {
+    "id": 9900008,
+    "n": "Alex Ferguson",
+    "tier": "legendary",
+    "r": 92,
+    "quality": "gold",
+    "nat": "Scotland",
+    "league": "",
+    "club": "",
+    "price": 4500000,
+    "style": "استحواذ", "styleRating": 92, "suggestedPrice": null
+  }
 ];
