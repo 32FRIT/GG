@@ -303,7 +303,6 @@
       $("mLeague").onclick = () => {
         const ml = window.ggMyLeague;
         if (ml && typeof ml.open === "function") return ml.open();
-        if (window.ggLeague) return window.ggLeague.open();
         screenModes();
       };
       $("mDraft").onclick = screenDraftModes;
