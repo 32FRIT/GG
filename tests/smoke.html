@@ -450,6 +450,62 @@
         marketCopiesPurchased, marketCopyPlayer ? "" : "لا يوجد لاعب بسعر صالح للاختبار");
       add("بيع نسخة واحدة يبقي النسخ الأخرى في أضافي اللاعبين",
         marketCopiesSoldOneAtATime, marketCopyPlayer ? "" : "لا يوجد لاعب بسعر صالح للاختبار");
+      /* انحدار الخصم المزدوج: الكارت اللي بيروح أضافي والتشكيلة لسه مش متأكدة لازم
+         يتخصم سعره مرة واحدة بس. الكود القديم كان بيخصم (إجمالي التجهيز المعلّق + السعر)
+         فورًا، والتأكيد كان بيخصم إجمالي التجهيز تاني. */
+      let preConfirmBuyOk = false, preConfirmBuyDetail = "";
+      {
+        const originalClub = guestProgress.club;
+        const originalCoins = guestProgress.coins;
+        const originalLoadClubStore = loadClubStore;
+        const originalSaveClubStore = saveClubStore;
+        const originalSaveGuestProgress = saveGuestProgress;
+        const originalToast = toast;
+        const originalScreenMyTeam = screenMyTeam;
+        const originalTarget = marketContext.target;
+        let testStore = [];
+        try {
+          const price = marketCopyPlayer.price;
+          loadClubStore = () => testStore.slice();
+          saveClubStore = refs => { testStore = refs.slice(); return true; };
+          saveGuestProgress = () => true;
+          toast = () => {};
+          screenMyTeam = () => {};
+          marketContext.target = null;
+          guestProgress.coins = price * 3;
+          guestProgress.club = {
+            formation: "4-3-3",
+            confirmed: false,
+            ownedFormations: ["4-3-3"],
+            starters: Array(11).fill(null),
+            bench: Array(12).fill(null),
+            coaches: [],
+            coach: null,
+            assetCosts: { players: {}, coaches: {}, formations: { "4-3-3": 0 } }
+          };
+          buyMarketPlayer(marketCopyPlayer);
+          const coinsAfterFirst = guestProgress.coins;
+          const pendingAfterFirst = clubSetupCostBreakdown(guestProgress.club).total;
+          buyMarketPlayer(marketCopyPlayer);
+          const pendingAfterSecond = clubSetupCostBreakdown(guestProgress.club).total;
+          preConfirmBuyOk = coinsAfterFirst === price * 3 && pendingAfterFirst === price &&
+            guestProgress.coins === price * 2 && pendingAfterSecond === price;
+          preConfirmBuyDetail = `كوينز ${guestProgress.coins} · معلّق ${pendingAfterSecond} · سعر ${price}`;
+        } catch (error) {
+          preConfirmBuyDetail = String((error && error.message) || error);
+        } finally {
+          guestProgress.club = originalClub;
+          guestProgress.coins = originalCoins;
+          loadClubStore = originalLoadClubStore;
+          saveClubStore = originalSaveClubStore;
+          saveGuestProgress = originalSaveGuestProgress;
+          toast = originalToast;
+          screenMyTeam = originalScreenMyTeam;
+          marketContext.target = originalTarget;
+        }
+      }
+      add("الشراء قبل التأكيد مايخصمش كوينز، والكارت الزيادة بيتخصم مرة واحدة",
+        preConfirmBuyOk, preConfirmBuyDetail);
       const swapPreviewPlayer = marketCopyPlayer &&
         P.find(player => player.pid !== marketCopyPlayer.pid && player.r !== undefined);
       let swapPreviewShowsBothCards = false;

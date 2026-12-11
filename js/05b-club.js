@@ -1027,6 +1027,9 @@
         selectedSquadSlot = null;
         showBench = slot.area === "bench";
         if (!commitClubProgress(previous)) return screenMyTeam();
+        /* البيع لازم يثبت على السيرفر فورًا: الصورة العادية متجدولة/متلغية بالthrottle،
+           ولو الرفع اتأخر واللاعب عمل reload السيرفر يرجّع الكارت في tradeInvMerge. */
+        if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
         toast(`تم التخلي عن ${player.n} · +${formatCoins(salePrice)} 🪙`);
         screenMyTeam();
       });
@@ -1053,6 +1056,7 @@
         ggCoinTag("release", "club_coach");
         guestProgress.coins += salePrice;
         if (!commitClubProgress(previous)) return screenClubCoaches();
+        if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
         toast(`تم التخلي عن ${coach.n} · +${formatCoins(salePrice)} 🪙`);
         screenClubCoaches();
       });

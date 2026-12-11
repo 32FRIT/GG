@@ -71,17 +71,31 @@
     }
 
     /* رفع الصورة. لو فيه طلب شغال بنعلّم "متسخ" وبنعيد بعد ما يخلص. */
+    /* إعادة محاولة الرفع اللي اتلغى (throttle أو فشل شبكة). من غيرها الصورة اللي
+       اتلغت بتضيع خالص، والسيرفر يفضل شايف المخزون القديم: كارت اتباع بيرجع تاني
+       بعد reload لأن tradeInvMerge بتاخد كلام السيرفر. */
+    let tradeInvRetry = null;
+    function scheduleTradeInvRetry(delay) {
+      if (tradeInvRetry) return;
+      tradeInvRetry = setTimeout(() => { tradeInvRetry = null; try { tradeInvSync(true); } catch (_) { } }, Math.max(200, delay || 1200));
+    }
+
     function tradeInvSync(force) {
       if (!tradeSession()) return Promise.resolve(false);
       if (tradeInvState.busy) { tradeInvState.dirty = true; return Promise.resolve(false); }
-      if (!force && tradeInvState.at && Date.now() - tradeInvState.at < 5000) return Promise.resolve(false);
+      if (!force && tradeInvState.at && Date.now() - tradeInvState.at < 5000) {
+        /* اتلغى بالthrottle: لازم يتجدول، مش يتساب */
+        tradeInvState.dirty = true;
+        scheduleTradeInvRetry(5200 - (Date.now() - tradeInvState.at));
+        return Promise.resolve(false);
+      }
       tradeInvState.busy = true;
       return tradeRpc("gg_inventory_sync", { p_items: clubInventoryCounts() }).then(res => {
         tradeInvState.busy = false;
         tradeInvState.at = Date.now();
-        if (tradeInvState.dirty) { tradeInvState.dirty = false; setTimeout(() => { try { tradeInvSync(true); } catch (_) { } }, 1200); }
+        if (tradeInvState.dirty) { tradeInvState.dirty = false; scheduleTradeInvRetry(1200); }
         return res;
-      }, () => { tradeInvState.busy = false; return false; });
+      }, () => { tradeInvState.busy = false; tradeInvState.dirty = true; scheduleTradeInvRetry(2500); return false; });
     }
 
     /* العكس: بناخد من السيرفر أي كارت بقى معانا (شراء من جهاز تاني مثلًا) ونحطه في

@@ -665,6 +665,9 @@
         }
       }
       if (!commitClubProgress(previous)) { saveClubStore(previousStore); return; }
+      /* نفس سبب sellOwnedSquadPlayer: البيع من أضافي لازم يثبت على السيرفر فورًا،
+         وإلا الكارت يرجع تاني بعد reload من tradeInvMerge. */
+      if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
       toast(`تم التخلي عن ${player.n} · +${formatCoins(price)} 🪙`);
       screenClubStore();
     }
