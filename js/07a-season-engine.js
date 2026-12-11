@@ -9,8 +9,8 @@
 
   const KEY = "gg_season_v1";
   const ROUND_HOUR = 21;          /* الجولة بتفتح ٩ بالليل بتوقيت الجهاز */
-  const CLUB_COUNT = 10;
-  const ROUNDS = 9;
+  const CLUB_COUNT = 10;          /* احتياطي لو الدوري أصغر من كده */
+  const ROUNDS = 9;               /* احتياطي: عدد الجولات = عدد أندية الدوري - ١ */
   const START_BUDGET = 6000;
   const TRAIN_MAX = 3;            /* أقصى تقوية للاعب الواحد في الموسم */
   const FORMATION_POOL = ["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "4-3-3 (2)"];
@@ -92,7 +92,8 @@
   /* ---------- الجدولات: طريقة الدايرة ---------- */
   function fixturesFor(ids) {
     const teams = ids.slice();
-    if (teams.length % 2) teams.push("BYE");
+    /* عدد أندية فردي: BYE بينحط في مكان مش قصاد نادي اللاعب، عشان ماياخدش راحة أول جولة */
+    if (teams.length % 2) teams.splice(1, 0, "BYE");
     const n = teams.length, rounds = [];
     let order = teams.slice();
     for (let r = 0; r < n - 1; r++) {
@@ -106,6 +107,10 @@
     }
     return rounds;
   }
+  function roundsOf(season) {
+    const n = season && season.fixtures ? season.fixtures.length : 0;
+    return n || ROUNDS;
+  }
   function blankRow() { return { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }; }
 
   /* ---------- بداية الموسم ---------- */
@@ -115,16 +120,10 @@
     const all = league.clubs.slice();
     const mine = all.find(c => c.club === clubName);
     if (!mine) return null;
-    /* ٩ أندية تانية: الأقرب لمستوى نادي اللاعب، مع تنويع عشان الجدول يبقى فيه الأقوى والأضعف */
-    const others = all.filter(c => c.club !== clubName)
-      .sort((a, b) => Math.abs(a.rating - mine.rating) - Math.abs(b.rating - mine.rating))
-      .slice(0, 16);
-    const picked = [];
-    const step = Math.max(1, Math.floor(others.length / (CLUB_COUNT - 1)));
-    for (let i = 0; i < others.length && picked.length < CLUB_COUNT - 1; i += step) picked.push(others[i]);
-    for (let i = 0; i < others.length && picked.length < CLUB_COUNT - 1; i++) {
-      if (!picked.includes(others[i])) picked.push(others[i]);
-    }
+    /* كل أندية الدوري بتلعب الموسم — الجدول بيبقى جدول الدوري كامل،
+       وعدد الجولات بيتحسب من عدد الأندية (دوري من ٢١ نادي = ٢٠ جولة). */
+    const picked = all.filter(c => c.club !== clubName)
+      .sort((a, b) => b.rating - a.rating);
     const clubs = [{ id: "me", club: mine.club, rating: mine.rating, mine: true }]
       .concat(picked.map((c, i) => ({ id: "c" + (i + 1), club: c.club, rating: c.rating })));
     const squadByName = {};
@@ -467,6 +466,7 @@
 
   window.GGSeasonEngine = {
     KEY: KEY, ROUND_HOUR: ROUND_HOUR, ROUNDS: ROUNDS, CLUB_COUNT: CLUB_COUNT, TRAIN_MAX: TRAIN_MAX,
+    roundsOf: roundsOf,
     leagues, leagueById, newSeason, load, save, clear,
     table, myRow, myMatch, roundFixtures, roundOpen, nextOpenAt, catchUp, resolveRound,
     condOf, condPenalty, boostOf, banOf, effectiveRating, myXI, setMyXI, squadOf, playerOf,
