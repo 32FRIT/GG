@@ -19,10 +19,8 @@
 
     const HP_CSS = `#app .start-screen.hp3 { display: flex; flex-direction: column; gap: 0; padding: 0 12px; margin-top: calc(-14px - var(--sat, 0px)); min-height: calc(100dvh - var(--sab, 0px) - 90px); max-height: calc(100dvh - var(--sab, 0px) - 90px); background: radial-gradient(130% 55% at 50% 0%, #0f3f28 0%, #082017 48%, #04110b 100%) }
 #app .hp3 { --hp-ol: 48px; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --gold-d: #8a5a09; --cream: #fff4d6 }
-#app .hp3-hero { position: relative; flex: 0 0 auto; min-height: 0; height: calc(var(--sat, 0px) + 39.20vw + 21.27px); margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); background: transparent }
-#app .hp3-hero::before { content: ""; position: absolute; top: auto; bottom: -20px; left: -6.5%; right: -6.5%; height: calc(39.20vw + 41.27px); background: url(assets/home/hero.webp) 50% 100% / 100% auto no-repeat; pointer-events: none }
-#app .hp3-hero::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 148px; background: radial-gradient(46% 96% at 9% 46%, rgba(2,9,6,.88) 0%, rgba(2,9,6,.66) 42%, rgba(2,9,6,.28) 68%, rgba(2,9,6,0) 86%); pointer-events: none; z-index: 2 }
-#app .hp3-top { position: absolute; left: 0; right: 0; top: calc(var(--sat, 0px) + 6px); z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }
+#app .hp3-hero { position: relative; flex: 0 0 auto; min-height: 0; height: auto; padding-top: calc(var(--sat, 0px) + 6px); margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); background: transparent }
+#app .hp3-top { position: relative; left: 0; right: 0; top: auto; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }
 #app .hp3-user { display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: none; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent }
 #app .hp3-user:active { transform: scale(.985) }
 #app .hp3-ava { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: conic-gradient(from 200deg, #8a5a09, #ffe9a8 18%, #c98a14 42%, #ffe9a8 62%, #8a5a09 82%, #ffe9a8); box-shadow: 0 4px 14px rgba(0,0,0,.6), 0 0 14px rgba(245,196,81,.3) }
@@ -43,7 +41,7 @@
 #app .hp3-ico { position: relative; z-index: 2; width: 25px; height: 25px; padding: 0; border: 0; background: none; display: block; line-height: 0; color: #fff3d0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.95)) drop-shadow(0 0 6px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent }
 #app .hp3-ico:active { transform: scale(.92) }
 #app .hp3-ico .start-icon-badge { position: absolute; top: -5px; left: -6px; right: auto; min-width: 10px; height: 10px; padding: 0 2px; border-radius: 5px; background: linear-gradient(135deg, #ff5a4d, #d02318); color: #fff; font: 900 7px/10px Cairo, sans-serif; text-align: center; border: 1px solid #06180f; box-shadow: 0 0 6px rgba(255,90,77,.55) }
-#app .hp3-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 0; margin-bottom: 0; position: relative; z-index: 2 }
+#app .hp3-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; margin-bottom: 0; position: relative; z-index: 2 }
 #app .hp3-card { position: relative; display: block; aspect-ratio: 1.45; padding: 0; border: 0; background: none; border-radius: 14px; -webkit-tap-highlight-color: transparent; transition: transform .12s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) }
 #app .hp3-card:active { transform: scale(.97) }
 #app .hp3-card img { display: block; width: 100%; height: 100%; object-fit: fill; border-radius: 14px }
