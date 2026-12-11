@@ -21,7 +21,7 @@
 #app .hp3 { --hp-ol: 48px; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --gold-d: #8a5a09; --cream: #fff4d6 }
 #app .hp3-hero { position: relative; flex: 0 0 auto; min-height: 0; height: calc(var(--sat, 0px) + 39.20vw + 21.27px); margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); background: transparent }
 #app .hp3-hero::before { content: ""; position: absolute; top: auto; bottom: -20px; left: -6.5%; right: -6.5%; height: calc(39.20vw + 41.27px); background: url(assets/home/hero.webp) 50% 100% / 100% auto no-repeat; pointer-events: none }
-#app .hp3-hero::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 148px; background: radial-gradient(46% 96% at 9% 46%, rgba(2,9,6,.88) 0%, rgba(2,9,6,.66) 42%, rgba(2,9,6,.28) 68%, rgba(2,9,6,0) 86%); pointer-events: none; z-index: 2 }
+#app .hp3-hero::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 148px; background: radial-gradient(46% 96% at 9% 46%, rgba(2,9,6,.28) 0%, rgba(2,9,6,.16) 42%, rgba(2,9,6,.06) 68%, rgba(2,9,6,0) 86%); pointer-events: none; z-index: 2 }
 #app .hp3-top { position: absolute; left: 0; right: 0; top: calc(var(--sat, 0px) + 6px); z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }
 #app .hp3-user { display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: none; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent }
 #app .hp3-user:active { transform: scale(.985) }
