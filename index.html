@@ -88,14 +88,61 @@
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !window.cordova) {
     window.addEventListener("load", function () {
       var hadController = !!navigator.serviceWorker.controller;
+      /* حماية من لوب التحديث: بنسجّل وقت الدوسة وحالة الـreload الهادي في sessionStorage */
+      var UPDATE_PRESSED_KEY = "gg_update_pressed_at";
+      var UPDATE_QUIET_KEY = "gg_update_quiet";
+      var UPDATE_SKIP_KEY = "gg_update_skip";
+      var UPDATE_LOOP_MS = 30000;
+
       navigator.serviceWorker.register("./sw.js").then(function (reg) {
         document.addEventListener("visibilitychange", function () {
           if (!document.hidden) reg.update().catch(function () { });
         });
       }).catch(function (error) { console.warn("Service worker registration failed:", error); });
-      navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (!hadController) { hadController = true; return; } /* أول تثبيت: مفيش تحديث */
-        if (document.getElementById("gg-update-bar")) return;
+
+      function readUpdateState() {
+        var state = { pressedAt: 0, quiet: 0, skip: 0 };
+        try {
+          state.pressedAt = Number(sessionStorage.getItem(UPDATE_PRESSED_KEY) || 0) || 0;
+          state.quiet = Number(sessionStorage.getItem(UPDATE_QUIET_KEY) || 0) || 0;
+          state.skip = Number(sessionStorage.getItem(UPDATE_SKIP_KEY) || 0) || 0;
+        } catch (error) { }
+        return state;
+      }
+
+      function writeUpdateState(patch) {
+        try {
+          if (patch.pressedAt !== undefined) sessionStorage.setItem(UPDATE_PRESSED_KEY, String(patch.pressedAt));
+          if (patch.quiet !== undefined) sessionStorage.setItem(UPDATE_QUIET_KEY, String(patch.quiet));
+          if (patch.skip !== undefined) sessionStorage.setItem(UPDATE_SKIP_KEY, String(patch.skip));
+        } catch (error) { }
+      }
+
+      /* بنشيل الـservice worker وكاش الشل بس (gg-shell-)، وكاش الصور gg-images-v1 بيفضل زي ما هو */
+      function clearShellCachesAndWorkers() {
+        var jobs = [];
+        try {
+          if (window.caches && caches.keys) {
+            jobs.push(caches.keys().then(function (keys) {
+              return Promise.all(keys
+                .filter(function (key) { return key.indexOf("gg-shell-") === 0; })
+                .map(function (key) { return caches.delete(key); }));
+            }).catch(function () { }));
+          }
+        } catch (error) { }
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (reg) {
+                return reg.unregister().catch(function () { return false; });
+              }));
+            }).catch(function () { }));
+          }
+        } catch (error) { }
+        return Promise.all(jobs).catch(function () { });
+      }
+
+      function showUpdateBar(offerSkip) {
         var bar = document.createElement("div");
         bar.id = "gg-update-bar";
         bar.setAttribute("role", "dialog");
@@ -118,13 +165,17 @@
             "#gg-update-bar .gg-update-btn.is-busy,#gg-update-bar .gg-update-btn.is-busy:active,#gg-update-bar .gg-update-btn.is-busy:hover,#gg-update-bar .gg-update-btn[disabled],#gg-update-bar .gg-update-btn[disabled]:active,#gg-update-bar .gg-update-btn[disabled]:hover{cursor:default;transform:none;filter:none;opacity:.92;box-shadow:none;background:linear-gradient(135deg,#2bbf7d,#118f59)}",
             "#gg-update-bar .gg-update-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(4,19,11,.3);border-top-color:#04130b;animation:gg-update-spin .7s linear infinite}",
             "@keyframes gg-update-spin{to{transform:rotate(360deg)}}",
-            "@media (prefers-reduced-motion:reduce){#gg-update-bar .gg-update-spin{animation-duration:2.2s}}"
+            "@media (prefers-reduced-motion:reduce){#gg-update-bar .gg-update-spin{animation-duration:2.2s}}",
+            "#gg-update-bar .gg-update-skip{margin-top:9px;background:transparent;color:#cfe6da;border:1.5px solid rgba(255,255,255,.18);box-shadow:none;font-weight:800;font-size:13.5px;padding:11px 14px}",
+            "#gg-update-bar .gg-update-skip:hover{filter:none;background:rgba(255,255,255,.06)}",
+            "#gg-update-bar .gg-update-skip:active,#gg-update-bar .gg-update-skip.is-pressed{transform:scale(.975);filter:none;background:rgba(255,255,255,.1);box-shadow:none}"
           ].join("\n");
           document.head.appendChild(style);
         }
         var updateNoteText = "فيه نسخة جديدة من اللعبة. لازم تحدّثها قبل ما تدخل أو تكمّل اللعب.";
-        bar.innerHTML = '<div class="gg-update-card"><div class="gg-update-icon">⚽</div><b class="gg-update-title">تحديث</b><p class="gg-update-note">' + updateNoteText + '</p><button class="gg-update-btn" type="button">تحديث الآن</button></div>';
-        var updateBtn = bar.querySelector("button");
+        bar.innerHTML = '<div class="gg-update-card"><div class="gg-update-icon">⚽</div><b class="gg-update-title">تحديث</b><p class="gg-update-note">' + updateNoteText + '</p><button class="gg-update-btn gg-update-go" type="button">تحديث الآن</button>' + (offerSkip ? '<button class="gg-update-btn gg-update-skip" type="button">دخول على أي حال</button>' : '') + '</div>';
+        var updateBtn = bar.querySelector(".gg-update-go");
+        var skipBtn = bar.querySelector(".gg-update-skip");
         var updateNote = bar.querySelector(".gg-update-note");
         var updateBusy = false;
         /* دوسة الصباع: الزرار ينزل وينطفي شوية عشان اللاعب يحس إنه داس */
@@ -141,8 +192,17 @@
           updateBtn.setAttribute("aria-busy", "true");
           updateBtn.innerHTML = '<span class="gg-update-spin" aria-hidden="true"></span><span>بنحدّث…</span>';
           updateNote.textContent = "استنى لحظة، الصفحة هتفتح لوحدها على النسخة الجديدة.";
-          /* نستنى لحظة صغيرة عشان حالة «بنحدّث…» تبان قبل ما الصفحة تعيد التحميل */
-          setTimeout(function () { location.reload(); }, 550);
+          /* بنسجّل وقت الدوسة ونصفّر عدّاد الـreload الهادي، عشان نعرف نوقف اللوب لو رجع */
+          writeUpdateState({ pressedAt: Date.now(), quiet: 0, skip: 0 });
+          var startedAt = Date.now();
+          var reloaded = false;
+          var reload = function () { if (reloaded) return; reloaded = true; location.reload(); };
+          /* بنشيل الـservice worker وكاش الشل الأول، وبعدين نعمل reload */
+          clearShellCachesAndWorkers().then(function () {
+            setTimeout(reload, Math.max(0, 550 - (Date.now() - startedAt)));
+          });
+          /* سقف: لو التنظيف اتعلق لأي سبب، منستناش أكتر من 3 ثواني */
+          setTimeout(reload, 3000);
           /* لو إعادة التحميل ما اشتغلتش لأي سبب، الزرار يرجع يشتغل بدل ما يفضل مقفول */
           setTimeout(function () {
             updateBusy = false;
@@ -153,7 +213,30 @@
             updateNote.textContent = updateNoteText;
           }, 6000);
         });
+        if (skipBtn) {
+          /* دخول من غير تحديث: نقفل الشريط ونمنع ظهوره تاني في نفس الجلسة */
+          skipBtn.addEventListener("click", function () {
+            writeUpdateState({ skip: 1 });
+            bar.remove();
+          });
+        }
         document.body.appendChild(bar);
+      }
+
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController) { hadController = true; return; } /* أول تثبيت: مفيش تحديث */
+        if (document.getElementById("gg-update-bar")) return;
+        var state = readUpdateState();
+        /* اللاعب اختار «دخول على أي حال»: مانعرضش الشريط تاني في نفس الجلسة */
+        if (state.skip) return;
+        var recent = !!state.pressedAt && (Date.now() - state.pressedAt < UPDATE_LOOP_MS);
+        /* رجع تاني بعد الدوسة على طول: reload هادي مرة واحدة بدل ما نلف في لوب */
+        if (recent && !state.quiet) {
+          writeUpdateState({ quiet: 1 });
+          location.reload();
+          return;
+        }
+        showUpdateBar(recent);
       });
     });
   }
