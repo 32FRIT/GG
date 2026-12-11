@@ -2008,7 +2008,7 @@
       }).catch(() => { });
     } catch (_) { }
   }
-  function startMatch(levelId, online) {
+  function startMatch(levelId, online, oppMeta) {
     const setup = getClubMatchSetup();
     if (!setup) return;
     const preparedLineup = CG.preMatchReady ? {
@@ -2035,8 +2035,16 @@
       CG.preOpp = null;
       CG.aiLastMin = 0;
       CG.opp.aiSubAt = 0; CG.opp.aiPressAt = 0;
-      CG.oppName = "الخصم";
-      CG.oppIdentity = null;
+      /* خصم الليج بييجي من جدول الليج نفسه (اسم النادي وشعاره)، عشان الشاشة
+         والكارت اللي قبل المباراة يعرضوا نفس الفريق */
+      if (oppMeta && oppMeta.club) {
+        const metaName = normalizeTeamName(oppMeta.name || oppMeta.club) || oppMeta.club;
+        CG.opp.identity = { v: 2, name: metaName, abbr: tiClubAbbr(metaName), club: oppMeta.club };
+        CG.opp.name = metaName;
+        CG.opp.club = oppMeta.club;
+      }
+      CG.oppIdentity = CG.opp.identity || null;
+      CG.oppName = (CG.oppIdentity && CG.oppIdentity.name) || "الخصم";
       CG.compLabel = `ضد الخصم · ${level.name || ""}`;
     }
     requestMatchTicket(CG.online ? "online" : "ai");

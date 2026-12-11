@@ -169,8 +169,9 @@ const initialOf = name => (String(name || "?").trim().charAt(0) || "?");
 function matchCrestHTML(identity, name, opp) {
   const cls = "ggm-crest" + (opp ? " opp" : "");
   try {
-    if (identity && window.GGTeamIdentity && typeof window.GGTeamIdentity.crestSVG === "function") {
-      const crest = window.GGTeamIdentity.crestSVG(identity, 34);
+    if (window.GGTeamIdentity && typeof window.GGTeamIdentity.crestSVG === "function") {
+      /* الهوية لو موجودة، وإلا اسم الفريق نفسه لو هو اسم نادي معروف */
+      const crest = window.GGTeamIdentity.crestSVG(identity || { name }, 34);
       if (crest) return `<div class="${cls} ggm-crest-img">${crest}</div>`;
     }
   } catch (e) { }

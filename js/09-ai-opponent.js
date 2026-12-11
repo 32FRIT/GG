@@ -62,16 +62,36 @@
         .sort((a, b) => Math.abs(a.r - difficulty.coachTarget) - Math.abs(b.r - difficulty.coachTarget))
         .slice(0, 12);
       const coach = coachCandidates[Math.floor(Math.random() * coachCandidates.length)];
+      /* الخصم بيلبس نادي حقيقي: شعاره واسمه بيبانوا في شاشة المباراة زي فريقك بالظبط.
+         بنستبعد نادي المستخدم نفسه عشان ما يلعبش ضد نفسه. */
+      const rival = aiRivalClub();
       return {
         avg: coachAdjustedPower(baseAvg, coach),
         baseAvg,
         names,
         ids,
-        name: `الكمبيوتر · ${difficulty.name}`,
+        name: rival ? rival.name : `الكمبيوتر · ${difficulty.name}`,
+        club: rival ? rival.club : "",
+        identity: rival,
         formation: formation.id,
         slots,
         coach
       };
     }
 
+    /* نادي عشوائي للخصم من نفس قائمة الأندية اللي المستخدم بيختار منها شعاره */
+    function aiRivalClub() {
+      try {
+        if (typeof TI_CLUBS === "undefined" || !TI_CLUBS.length) return null;
+        let mine = "";
+        try {
+          const own = typeof loadTeamIdentity === "function" ? loadTeamIdentity() : null;
+          mine = (own && own.club) || (own && typeof tiClubFromName === "function" ? tiClubFromName(own.name) : "") || "";
+        } catch (e) { }
+        const pool = TI_CLUBS.filter(club => club !== mine);
+        const club = pool[Math.floor(Math.random() * pool.length)];
+        if (!club) return null;
+        return { v: 2, name: club, abbr: tiClubAbbr(club), club };
+      } catch (e) { return null; }
+    }
 

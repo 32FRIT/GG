@@ -192,7 +192,8 @@
       const name = (clean && clean.name) || fallbackName || "فريق";
       /* مفيش هوية = مفيش اختصار، بنعرض الاسم بس بدل حروف مقطوعة */
       const abbr = clean && clean.abbr ? clean.abbr : "";
-      const crest = clean && typeof crestSVG === "function" ? crestSVG(clean, 34) : "";
+      /* شعار النادي: من الهوية، أو من اسم الفريق لو هو اسم نادي معروف */
+      const crest = typeof crestSVG === "function" ? crestSVG(clean || { name }, 34) : "";
       return { name, abbr, crest };
     }
 

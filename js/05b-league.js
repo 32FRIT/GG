@@ -496,7 +496,8 @@
     LEAVING = false;
     MATCH = { mode: "off", oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? opp.club : "" };
     guardExit();
-    window.ggCoach.start(lv.id);
+    /* بنمرر نادي الخصم من جدول الليج عشان شعاره واسمه يبانوا في شاشة المباراة */
+    window.ggCoach.start(lv.id, null, opp ? { name: opp.club, club: opp.club } : null);
   }
 
   /* شاشة النتيجة بتاعت المدرب: بنلقطها ونحسب نتيجة الليج عليها */

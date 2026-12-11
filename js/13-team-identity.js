@@ -95,12 +95,20 @@ function tiInitials(name) {
   return words.slice(0, 2).map(word => word[0]).join("");
 }
 
+/* اسم النادي من الاسم المكتوب: فريق اسمه اسم نادي معروف بياخد شعاره من غير ما يختاره تاني */
+function tiClubFromName(name) {
+  const slug = tiClubSlug(name);
+  if (!slug) return "";
+  return TI_CLUBS.find(club => tiClubSlug(club) === slug) || "";
+}
+
 /* رسم الشعار: شعار النادي لو اختار، وإلا درع محايد بأول حروف الاسم */
 function tiCrestSVG(raw, size) {
   const id = { ...raw, name: normalizeTeamName(raw && raw.name) || "فريقي" };
   const px = Number.isSafeInteger(size) && size >= 16 && size <= 512 ? size : 96;
-  if (id.club && TI_CLUBS.includes(id.club)) {
-    return `<img class="gg-ti-logo${TI_DARK_CLUBS.includes(id.club) ? " gg-ti-logo-dark" : ""}" src="./assets/clubs/${tiClubSlug(id.club)}.webp" width="${px}" height="${px}" alt="شعار ${esc(id.club)}" decoding="async">`;
+  const club = id.club && TI_CLUBS.includes(id.club) ? id.club : tiClubFromName(id.name);
+  if (club) {
+    return `<img class="gg-ti-logo${TI_DARK_CLUBS.includes(club) ? " gg-ti-logo-dark" : ""}" src="./assets/clubs/${tiClubSlug(club)}.webp" width="${px}" height="${px}" alt="شعار ${esc(club)}" decoding="async">`;
   }
   const text = tiInitials(id.name);
   const textColor = tiContrastText(TI_NEUTRAL.bg);
