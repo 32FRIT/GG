@@ -45,6 +45,13 @@
   }
 
   /* ---------- الكتالوج: الأندية ولاعبيها من كتالوج اللعبة ---------- */
+  /* نفس الدوري بيتكتب بأكتر من اسم في الكتالوج (EPL / SerieA / Ligue1 / Saudi)،
+     ولو أخدنا الاسم زي ما هو الكروت دي بتقع من النادي وعدد كارته يطلع ناقص. */
+  const LEAGUE_ALIAS = { epl: "Premier League", seriea: "Serie A", ligue1: "Ligue 1", saudi: "Saudi Pro League" };
+  function normLeague(name) {
+    const key = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    return LEAGUE_ALIAS[key] || name;
+  }
   let CATALOG = null;
   function playerRoleGroup(role) {
     const r = String(role || "").toUpperCase();
@@ -59,14 +66,23 @@
     const byLeague = {};
     all.forEach(function (p) {
       if (!p || !p.club || !p.league || !Number.isFinite(Number(p.r))) return;
-      const lg = byLeague[p.league] || (byLeague[p.league] = {});
+      const league = normLeague(p.league);
+      const lg = byLeague[league] || (byLeague[league] = {});
       (lg[p.club] || (lg[p.club] = [])).push(p);
     });
     /* نفس النادي ممكن يتحفظ بأكتر من اسم (Bournemouth / AFC Bournemouth) فبنجمعهم في نادي واحد */
+    /* وبعض الأندية مكتوبة بصيغتين مختلفتين خالص (Brighton / Brighton Hove Albion، Hoffenheim / TSG Hoffenheim)،
+       فكانت بتظهر في القايمة مرتين والكروت بتتقسم بينهم وعدد كروت النادي يطلع ناقص. */
+    const CLUB_ALIAS = {
+      brightonhovealbion: "brighton", tsghoffenheim: "hoffenheim", caosasuna: "osasuna",
+      rcdespanyol: "espanyol", royalantwerp: "antwerp", rclens: "lens",
+      levanteud: "levante", intermilan: "inter"
+    };
     function clubKey(name) {
-      return String(name || "").toLowerCase()
+      const key = String(name || "").toLowerCase()
         .replace(/\b(afc|fc|cf|sc|ac|as|ss|us|cd|club|the)\b/g, " ")
         .replace(/[^a-z0-9\u0600-\u06ff]+/g, "");
+      return CLUB_ALIAS[key] || key;
     }
     CATALOG = LEAGUES.map(function (def) {
       const srcMap = byLeague[def.src] || {};
@@ -83,7 +99,7 @@
         const club = clubsMap[key].name;
         const squad = clubsMap[key].list.slice().sort(function (a, b) { return Number(b.r) - Number(a.r); });
         const top = squad.slice(0, 11);
-        return { club: club, squad: squad, avg: top.reduce(function (sum, p) { return sum + Number(p.r); }, 0) / top.length, count: top.length };
+        return { club: club, squad: squad, avg: top.reduce(function (sum, p) { return sum + Number(p.r); }, 0) / top.length, count: top.length, total: squad.length };
       });
       const sortedAvgs = raw.map(function (r) { return r.avg; }).sort(function (a, b) { return a - b; });
       const median = sortedAvgs.length ? sortedAvgs[Math.floor(sortedAvgs.length / 2)] : 75;
@@ -93,7 +109,7 @@
         const weight = Math.min(1, r.count / 6);
         const rating = Math.round(clamp(r.avg * weight + median * (1 - weight), 60, 92));
         return {
-          club: r.club, rating: rating, depth: r.count,
+          club: r.club, rating: rating, depth: r.total,
           squad: r.squad.slice(0, 18).map(function (p) {
             return { n: p.n, role: p.role || "", grp: playerRoleGroup(p.role), r: Number(p.r) || 0, price: Number(p.price) || 0, atk: (p.stats && p.stats.atk) || 0, mid: (p.stats && p.stats.mid) || 0 };
           })

@@ -17,7 +17,8 @@
       check: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11.2"/></svg>'
     };
 
-    const HP_CSS = `#app .start-screen.hp3 { display: flex; flex-direction: column; gap: 0; padding: 0 12px; margin-top: calc(-14px - var(--sat, 0px)); min-height: calc(100dvh - var(--sab, 0px) - 90px); max-height: calc(100dvh - var(--sab, 0px) - 90px); background: radial-gradient(130% 55% at 50% 0%, #0f3f28 0%, #082017 48%, #04110b 100%) }
+    const HP_CSS = `#app .start-screen.hp3 { display: flex; flex-direction: column; gap: 0; padding: 0 12px; margin-top: calc(-14px - var(--sat, 0px)); min-height: calc(100dvh - var(--sab, 0px) - 96px); max-height: calc(100dvh - var(--sab, 0px) - 96px); background: radial-gradient(130% 55% at 50% 0%, #0f3f28 0%, #082017 48%, #04110b 100%) }
+body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sab, 0px) - 12px); max-height: calc(100dvh - var(--sab, 0px) - 12px) }
 #app .hp3 { --hp-ol: 48px; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --gold-d: #8a5a09; --cream: #fff4d6 }
 #app .hp3-hero { position: relative; flex: 0 0 auto; min-height: 0; height: auto; padding-top: calc(var(--sat, 0px) + 6px); margin-right: calc(-28px - var(--sar, 0px)); margin-left: calc(-28px - var(--sal, 0px)); background: transparent }
 #app .hp3-top { position: relative; left: 0; right: 0; top: auto; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 }

@@ -5835,7 +5835,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-jarrod-bowen-1vx0h0w.webp", "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "EFL Championship"
+    "league": "Premier League"
   },
   {
     "n": "Julian Brandt",
