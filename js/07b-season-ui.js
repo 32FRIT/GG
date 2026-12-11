@@ -280,7 +280,6 @@
   /* ---------- التشكيلة ---------- */
   function screenSeasonSquad() {
     S = EN.load() || S;
-    const beginMatch = () => {
     const me = EN.myClub(S);
     const xi = EN.myXI(S);
     const pitch = pitchLines(me.formation, xi).map(row =>
@@ -554,7 +553,23 @@
     try { slots = formationSlots(opp.formation); } catch (e) { slots = null; }
     return { avg: avg, baseAvg: baseAvg, names: names, ids: names.slice(), name: opp.club, formation: opp.formation, slots: slots, coach: coach, aiBench: true };
   }
+  /* موسم GG على السيرفر: البذرة والخصم من السيرفر، والنتيجة بترجع منه.
+     لو السيرفر مش متاح: رسالة واضحة والجولة ما بتتحسبش (مفيش مكافآت محلية). */
   function playSeasonMatch() {
+    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
+      toast("بنفتح الجولة من السيرفر…");
+      window.ggSeasonServer.play().then(function (t) {
+        window.__ggSeasonSeed = (t && t.seed ? t.seed : 0) >>> 0;
+        startSeasonMatch();
+      }, function () {
+        toast("السيرفر مش متاح دلوقتي — الجولة مش هتتحسب، جرّب تاني");
+      });
+      return;
+    }
+    startSeasonMatch();
+  }
+
+  function startSeasonMatch() {
     S = EN.load() || S;
     if (!S || S.done) return screenSeasonHub();
     if (!EN.roundOpen(S)) return toast("الجولة لسه مقفولة");
@@ -593,20 +608,6 @@
     MATCH = { done: false, xi: xi.slice() };
     watchResult();
     window.ggCoach.start(level.id);
-    };
-    /* موسم GG على السيرفر: البذرة والخصم من السيرفر، والنتيجة بترجع منه.
-       لو السيرفر مش متاح: رسالة واضحة والجولة ما بتتحسبش (مفيش مكافآت محلية). */
-    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
-      toast("بنفتح الجولة من السيرفر…");
-      window.ggSeasonServer.play().then(function (t) {
-        window.__ggSeasonSeed = (t && t.seed ? t.seed : 0) >>> 0;
-        beginMatch();
-      }, function () {
-        toast("السيرفر مش متاح دلوقتي — الجولة مش هتتحسب، جرّب تاني");
-      });
-      return;
-    }
-    beginMatch();
   }
   function watchResult() {
     if (OBS) return;
