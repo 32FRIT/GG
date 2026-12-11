@@ -1,6 +1,6 @@
 /* ================= كارت المدرب: النادي + الأسلوب ================= */
 /* ملف مستقل: بيلف دالة coachCardHTML الأصلية ويضيف عليها، من غير أي تعديل في ملف تاني.
-   - النادي تحت الاسم، ولو المدرب من غير نادي بيكتب «أسطورة».
+   - النادي تحت الاسم، ولو المدرب من غير نادي بيكتب «بدون فريق».
    - الأسلوب ورقمه في بادج بارز فوق الاسم (استحواذ ٩٦).
    - السعر مش على الكارت (بيتكتب تحت الكارت زي الأصل). */
 (function () {
@@ -28,9 +28,9 @@
     return '<span class="fc-coach-style"><em>' + esc(coach.style) + '</em></span>';
   }
   function clubLine(coach) {
-    var legend = !(coach && coach.club);
-    return '<span class="fc-coach-club' + (legend ? " legend" : "") + '">' +
-      (legend ? 'أسطورة' : esc(coach.club)) + '</span>';
+    var noClub = !(coach && coach.club);
+    return '<span class="fc-coach-club' + (noClub ? " legend" : "") + '">' +
+      (noClub ? 'بدون فريق' : esc(coach.club)) + '</span>';
   }
 
   /* المدرب اللي ملوش صورة: مكانها لوجو اللعبة نفسه (assets/icon-512.png) بدل الحرف */
