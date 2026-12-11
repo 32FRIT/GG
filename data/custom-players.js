@@ -69,7 +69,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 50,
       "gk": 12
     },
-    "art": "./assets/custom-cards/custom-pel-op08z1-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-pel-op08z1.webp", "noTop": true,
     "isCustom": true
   },
   {
@@ -165,7 +165,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 55,
       "gk": 6
     },
-    "art": "./assets/custom-cards/custom-zinedine-zidane-epu84y-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-zinedine-zidane-epu84y.webp", "noTop": true,
     "isCustom": true
   },
   {
@@ -488,7 +488,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 45,
       "gk": 14
     },
-    "art": "./assets/custom-cards/custom-kylian-mbappe-n3jwym-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-kylian-mbappe-n3jwym.webp", "noTop": true,
     "isCustom": true,
     "club": "Real Madrid",
     "league": "LaLiga"
@@ -1312,7 +1312,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 56,
       "gk": 90
     },
-    "art": "./assets/custom-cards/custom-joan-garc-a-y908ou-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-joan-garc-a-y908ou.webp", "noTop": true,
     "isCustom": true,
     "club": "Barcelona",
     "league": "LaLiga"
@@ -1361,7 +1361,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 42,
       "gk": 8
     },
-    "art": "./assets/custom-cards/custom-kenny-dalglish-r3zp5a-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-kenny-dalglish-r3zp5a.webp", "noTop": true,
     "isCustom": true
   },
   {
@@ -1973,7 +1973,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 55,
       "gk": 89
     },
-    "art": "./assets/custom-cards/custom-gianluigi-donnarumma-oqnd7u-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-gianluigi-donnarumma-oqnd7u.webp", "noTop": true,
     "isCustom": true,
     "club": "Manchester City",
     "league": "Premier League"
@@ -3730,7 +3730,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 66,
       "gk": 13
     },
-    "art": "./assets/custom-cards/custom-declan-rice-16eg51b-fix.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-declan-rice-16eg51b.webp", "noTop": true,
     "isCustom": true,
     "club": "Arsenal",
     "league": "Premier League"
@@ -7862,7 +7862,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Xabi Alonso", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Spain", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-xabi-alonso-qhfr9s7.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Yaya Touré", "p": "M", "role": "CDM", "alt": ["CM", "CAM"], "nat": "Ivory Coast", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-yaya-toure-6doj23b.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Nemanja Vidić", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-nemanja-vidic-0w6cylw.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Sol Campbell", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8-fix.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Sol Campbell", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Gianluca Zambrotta", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-gianluca-zambrotta-avh6cgo.webp", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "John Barnes", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-john-barnes-a29mmwt.webp", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {"n": "Hernán Crespo", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-hernan-crespo-8jzchxt.webp", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
@@ -9632,7 +9632,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-hossam-hassan-fix.webp",
+    "art": "./assets/custom-cards/custom-hossam-hassan.webp",
     "noTop": true,
     "stats": {
       "atk": 89,
@@ -11245,7 +11245,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 44,
       "gk": 78
     },
-    "art": "./assets/custom-cards/custom-luiz-junior-vil27-fix.webp",
+    "art": "./assets/custom-cards/custom-luiz-junior-vil27.webp",
     "noTop": true,
     "isCustom": true,
     "club": "Villarreal",
@@ -11451,7 +11451,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 32,
       "gk": 1
     },
-    "art": "./assets/custom-cards/custom-martin-satriano-get27-fix.webp",
+    "art": "./assets/custom-cards/custom-martin-satriano-get27.webp",
     "noTop": true,
     "isCustom": true,
     "club": "Getafe CF",
@@ -29941,7 +29941,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 51,
       "gk": 1
     },
-    "art": "./assets/custom-cards/custom-mads-bidstrup-lyo-fix.webp",
+    "art": "./assets/custom-cards/custom-mads-bidstrup-lyo.webp",
     "noTop": true,
     "isCustom": true,
     "club": "Lyon",
@@ -35098,7 +35098,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 37,
       "gk": 71
     },
-    "art": "./assets/custom-cards/custom-maarten-paes-aja-fix.webp",
+    "art": "./assets/custom-cards/custom-maarten-paes-aja.webp",
     "noTop": true,
     "isCustom": true,
     "club": "Ajax",
@@ -40090,7 +40090,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 46,
       "gk": 1
     },
-    "art": "./assets/custom-cards/custom-jesse-derry-spo-fix.webp",
+    "art": "./assets/custom-cards/custom-jesse-derry-spo.webp",
     "noTop": true,
     "isCustom": true,
     "club": "Sporting CP",
@@ -43757,7 +43757,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 67,
       "gk": 14
     },
-    "art": "./assets/custom-cards/custom-lionel-messi-mia-fix.webp",
+    "art": "./assets/custom-cards/custom-lionel-messi-mia.webp",
     "noTop": true,
     "isCustom": true,
     "club": "Inter Miami",
