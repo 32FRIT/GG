@@ -14,7 +14,8 @@
   let tickTimer = null;
   let MATCH = null;
   let OBS = null;
-  let AI_BACK = null, SETUP_BACK = null;
+  let AI_BACK = null, SETUP_BACK = null, IDENTITY_BACK = null;
+  let SEASON_BENCH_OPEN = true;
 
   const esc2 = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const num = v => Number(v) || 0;
@@ -178,8 +179,9 @@
 
     paint('<main class="ss ss-hub">' +
       '<header class="ss-top">' +
+      '<button class="ss-back ss-back-mini" id="ssBack" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
       '<button class="ss-bell" id="ssBell" type="button">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
-      '<div class="ss-brand">' + crest(me.club, 26) + '<span><b>' + esc2(me.club) + '</b><small>الجولة ' + Math.min(EN.ROUNDS, S.round + (S.done ? 0 : 1)) + ' / ' + EN.ROUNDS + '</small></span></div>' +
+      '<div class="ss-brand">' + crest(me.club, 26) + '<span><b>' + esc2(me.club) + '</b><small>الجولة ' + Math.min(EN.roundsOf(S), S.round + (S.done ? 0 : 1)) + ' / ' + EN.roundsOf(S) + '</small></span></div>' +
       '<div class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>' +
       '</header>' + hero +
       '<section class="ss-box ss-tablebox"><div class="ss-box-head"><b>الجدول</b><button type="button" id="ssTableBtn">الكل</button></div>' +
@@ -192,6 +194,7 @@
       '<button type="button" id="ssMarket">' + icon("cart") + 'السوق</button>' +
       '</nav></main>',
       () => {
+        el("ssBack").onclick = function () { if (typeof screenModes === "function") screenModes(); };
         el("ssBell").onclick = screenSeasonNews;
         el("ssSquad").onclick = screenSeasonSquad;
         el("ssTrain").onclick = screenSeasonTraining;
@@ -274,39 +277,69 @@
       '<div class="ss-tr' + (r.isMe ? ' me' : '') + '"><span class="ss-tp">' + r.pos + '</span>' +
       '<span class="ss-tc">' + crest(r.club, 18) + '<b>' + esc2(r.club) + '</b></span>' +
       '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></div>').join("");
-    paint('<main class="ss"><header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الجدول</h1><span class="ss-top-sp"></span></header>' +
-      '<div class="ss-box ss-box-flat"><div class="ss-table ss-table-full"><div class="ss-th"><span class="ss-tp">#</span><span class="ss-tc">النادي</span><span class="ss-td">لعب</span><span class="ss-td">فارق</span><span class="ss-tn">ن</span></div>' + body + '</div></div></main>',
+    paint('<main class="ss ss-table-screen"><header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الجدول</h1><span class="ss-top-sp"></span></header>' +
+      '<div class="ss-box ss-box-flat ss-tablebox"><div class="ss-table ss-table-full"><div class="ss-th"><span class="ss-tp">#</span><span class="ss-tc">النادي</span><span class="ss-td">لعب</span><span class="ss-td">فارق</span><span class="ss-tn">ن</span></div>' + body + '</div></div></main>',
       () => { el("ssBack").onclick = screenSeasonHub; });
   }
 
   /* ---------- التشكيلة ---------- */
+  /* ---------- تشكيلة الموسم ----------
+     نسخة من شاشة «فريقي» الأصلية بالحرف (نفس الكلاسات والملعب والكروت والاحتياطي)،
+     والفرق الوحيد إن المدرب للعرض بس — مدرب النادي مش بيتغيّر من هنا. */
   function screenSeasonSquad() {
     S = EN.load() || S;
     const me = EN.myClub(S);
     const xi = EN.myXI(S);
+    const coach = realCoachFor(me.club, me.rating);
     const bench = me.squad.filter(function (p) { return xi.indexOf(p.n) < 0; }).slice(0, 12);
-    const avg = xi.length ? Math.round(xi.reduce(function (sum, n) { return sum + ratingOf(n); }, 0) / xi.length) : 0;
-    paint('<main class="ss ss-squad">' +
-      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button>' +
-      '<h1>تشكيلة ' + esc2(me.club) + '</h1><span class="ss-ovr">' + avg + '</span></header>' +
-      '<div class="ss-squad-formrow"><button type="button" class="ss-rep-form ss-rep-btn" id="ssFormation">الخطة · <bdi dir="ltr">' + esc2(me.formation) + '</bdi></button></div>' +
-      seasonPitch(xi, me.formation, ratingOf, me.club) +
-      '<div class="ss-bench"><b>الاحتياطي</b><div class="ss-bench-row">' + bench.map(function (p) { return squadCard(p.n, me, true); }).join("") + '</div></div>' +
-      '</main>',
-      function () {
-        el("ssBack").onclick = screenSeasonHub;
-        root().querySelectorAll("[data-p]").forEach(function (b) {
-          b.onclick = function () { if (!dragJustEnded()) playerSheet(b.dataset.p); };
-        });
-        const f = el("ssFormation");
-        if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
-        wireSeasonDrag();
-      });
+    const ratings = xi.map(function (n) { return ratingOf(n); });
+    const baseAvg = ratings.length ? ratings.reduce(function (a, b) { return a + b; }, 0) / ratings.length : 0;
+    let ovr = baseAvg;
+    try { if (typeof coachAdjustedPower === "function" && coach) ovr = coachAdjustedPower(baseAvg, coach); } catch (e) { }
+    const chip = '<span class="gg-ti-chip" aria-disabled="true" title="نادي الموسم">' +
+      seasonCrest(me.club, 26) + '<span class="gg-ti-chip-name">' + esc2(me.club) + '</span></span>';
+    const benchHTML = '<div class="squad-sheet"><div class="bench-grid">' + bench.map(function (p, i) {
+        const player = (typeof findPlayer === "function") ? findPlayer(p.n) : null;
+        return '<button class="bench-slot owned-slot" type="button" data-squad-slot="bench" data-index="' + i + '">' +
+          '<small>بديل</small>' + (player ? cardHTML(player, "bench-player-card") : '') + '</button>';
+      }).join("") + '</div></div>';
+    const overlay = '<div class="squad-topline">' +
+        '<button class="squad-back" id="ssBack" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
+        '<div class="squad-overall" title="تقييم التشكيلة مع مدرب النادي"><b>' + ovr.toFixed(1) + '</b><span>OVR</span></div>' +
+        chip +
+      '</div>' +
+      '<div class="squad-substrip">' +
+        '<button class="btn g sm" id="ssBestXI" type="button">أفضل تشكيلة</button>' +
+        '<button class="btn g sm" id="ssFormation" type="button">الخطة · <span dir="ltr">' + esc2(me.formation) + '</span></button>' +
+      '</div>' +
+      '<div class="squad-pitch-actions">' +
+        '<button class="btn g sm" id="ssBenchToggle" type="button" aria-expanded="' + (SEASON_BENCH_OPEN ? "true" : "false") + '"><span>' + (SEASON_BENCH_OPEN ? "إخفاء الاحتياطي" : "الاحتياطي · " + bench.length) + '</span></button>' +
+        '<span class="btn g sm ss-coach-static" aria-disabled="true" title="مدرب النادي — مش بيتغيّر">' + esc2(coach ? coach.n : "بدون مدرب") + '</span>' +
+      '</div>' +
+      (SEASON_BENCH_OPEN ? benchHTML : '');
+    const pitch = (typeof squadPitchHTML === "function")
+      ? squadPitchHTML({ formation: me.formation, starters: xi, bench: [] }, overlay)
+      : seasonPitch(xi, me.formation, ratingOf, me.club);
+    paint('<div class="squad-screen ss-squad-screen' + (SEASON_BENCH_OPEN ? " has-squad-sheet" : "") + '">' + pitch + '</div>', function () {
+      el("ssBack").onclick = screenSeasonHub;
+      const f = el("ssFormation");
+      if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
+      const bt = el("ssBenchToggle");
+      if (bt) bt.onclick = function () { SEASON_BENCH_OPEN = !SEASON_BENCH_OPEN; screenSeasonSquad(); };
+      const best = el("ssBestXI");
+      if (best) best.onclick = function () {
+        me.xi = EN.pickXI(me.squad, me.formation);
+        EN.save(S);
+        screenSeasonSquad();
+        toast("أفضل تشكيلة");
+      };
+      wireSeasonDrag();
+    });
   }
 
   /* ---------- سحب اللاعبين في الموسم ----------
-     زي «فريقي» بالظبط: تسحب كارت من الاحتياطي على خانة في الملعب، أو تبدّل اتنين على الملعب،
-     أو تسحب أساسي على كارت احتياطي. الضغط العادي من غير سحب بيفتح كارت اللاعب زي الأول. */
+     نفس سحب شاشة «فريقي»: تسحب كارت من الاحتياطي على خانة في الملعب، أو تبدّل اتنين،
+     أو تنزّل أساسي على كارت احتياطي. الضغطة العادية من غير سحب مش بتعمل حاجة هنا. */
   let DRAG_ENDED_AT = 0;
   let DRAG_LISTENERS = null;
   function dragJustEnded() { return Date.now() - DRAG_ENDED_AT < 350; }
@@ -319,25 +352,41 @@
     DRAG_LISTENERS = null;
   }
 
+  /* اسم اللاعب اللي في الخانة: أساسي (بترتيب الـxi) أو احتياطي (بترتيب الدكة) */
+  function seasonSlotName(area, index) {
+    if (area === "starter") return EN.myXI(S)[index] || "";
+    const me = EN.myClub(S);
+    const xi = EN.myXI(S);
+    const bench = me.squad.filter(function (p) { return xi.indexOf(p.n) < 0; });
+    const entry = bench[index];
+    return entry ? entry.n : "";
+  }
+
   function wireSeasonDrag() {
     detachSeasonDrag();
     const surface = root();
     if (!surface) return;
     let drag = null;
 
-    function cardAt(x, y) {
+    function slotAt(x, y) {
       const node = document.elementFromPoint(x, y);
-      return node && node.closest ? node.closest("[data-p]") : null;
+      const slot = node && node.closest ? node.closest("[data-squad-slot]") : null;
+      if (!slot) return null;
+      return { area: slot.dataset.squadSlot, index: Number(slot.dataset.index), el: slot };
     }
     function clearHints() {
       surface.querySelectorAll(".ss-drop").forEach(function (n) { n.classList.remove("ss-drop"); });
     }
 
-    surface.querySelectorAll("[data-p]").forEach(function (card) {
-      card.addEventListener("pointerdown", function (ev) {
+    surface.querySelectorAll("[data-squad-slot]").forEach(function (slot) {
+      slot.addEventListener("pointerdown", function (ev) {
         if (ev.pointerType === "mouse" && ev.button !== 0) return;
-        const rect = card.getBoundingClientRect();
-        drag = { name: card.dataset.p, card: card, x0: ev.clientX, y0: ev.clientY, rect: rect, active: false, ghost: null };
+        const area = slot.dataset.squadSlot;
+        const index = Number(slot.dataset.index);
+        const name = seasonSlotName(area, index);
+        if (!name) return;
+        const rect = slot.getBoundingClientRect();
+        drag = { name: name, area: area, index: index, card: slot, x0: ev.clientX, y0: ev.clientY, rect: rect, active: false, ghost: null };
       });
     });
 
@@ -361,8 +410,8 @@
       drag.ghost.style.left = (ev.clientX - drag.rect.width / 2) + "px";
       drag.ghost.style.top = (ev.clientY - drag.rect.height / 2) + "px";
       clearHints();
-      const over = cardAt(ev.clientX, ev.clientY);
-      if (over && over !== drag.card) over.classList.add("ss-drop");
+      const over = slotAt(ev.clientX, ev.clientY);
+      if (over && over.el !== drag.card) over.el.classList.add("ss-drop");
     }
 
     function up(ev) {
@@ -373,11 +422,11 @@
       current.card.classList.remove("ss-dragging");
       surface.classList.remove("ss-drag-on");
       clearHints();
-      if (!current.active) return;          /* ضغطة عادية: كارت اللاعب */
+      if (!current.active) return;
       DRAG_ENDED_AT = Date.now();
-      const over = cardAt(ev.clientX, ev.clientY);
-      if (!over || over === current.card) return;
-      dropSeasonPlayer(current.name, over);
+      const over = slotAt(ev.clientX, ev.clientY);
+      if (!over || over.el === current.card) return;
+      dropSeasonPlayer(current.name, over.area, over.index);
     }
 
     DRAG_LISTENERS = { move: move, up: up };
@@ -386,25 +435,23 @@
     document.addEventListener("pointercancel", up, true);
   }
 
-  /* سحب لخانة في الملعب أو لكارت احتياطي */
-  function dropSeasonPlayer(fromName, targetEl) {
+  /* تبديل/تحريك لاعب في تشكيلة الموسم */
+  function dropSeasonPlayer(fromName, toArea, toIndex) {
     const me = EN.myClub(S);
     const xi = EN.myXI(S);
-    const targetName = targetEl.dataset.p;
-    if (!targetName || targetName === fromName) return;
-    const slot = targetEl.dataset.slot !== undefined ? Number(targetEl.dataset.slot) : -1;
+    const toName = seasonSlotName(toArea, toIndex);
+    if (!toName || toName === fromName) return;
     const fromIndex = xi.indexOf(fromName);
-    if (slot >= 0 && slot < 11) {
-      /* الملعب: اللاعب اللي في الخانة ينزل مكان اللي سحبناه */
+    if (toArea === "starter") {
       if (fromIndex >= 0) {
-        xi[fromIndex] = targetName;
-        xi[slot] = fromName;
+        xi[fromIndex] = toName;
+        xi[toIndex] = fromName;
       } else {
-        xi[slot] = fromName;
+        xi[toIndex] = fromName;      /* من الاحتياطي: اللاعب اللي في الخانة بينزل احتياطي */
       }
       EN.setMyXI(S, xi);
     } else {
-      const res = EN.swapXI(S, fromName, targetName);
+      const res = EN.swapXI(S, fromName, toName);
       if (!res || !res.ok) { toast((res && res.reason) || "مش عارف أبدّل"); return; }
     }
     EN.save(S);
@@ -550,6 +597,7 @@
     const myOvr = myXi.length ? Math.round(myXi.reduce(function (sum, n) { return sum + ratingOf(n); }, 0) / myXi.length) : 0;
     paint('<main class="ss ss-report">' +
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>تقرير الخصم</h1><span class="ss-top-sp"></span></header>' +
+      '<div class="ss-scroll">' +
       '<section class="ss-rep-head">' + crest(opp.club, 52) +
       '<div><b>' + esc2(opp.club) + '</b><small>تقييم ' + opp.rating + ' · خطة ' + esc2(opp.formation) + '</small></div>' +
       '<span class="ss-style ' + style.key + '">' + style.label + '</span></section>' +
@@ -563,6 +611,7 @@
       '<button type="button" class="ss-rep-form ss-rep-btn" id="ssFormation">الخطة · <bdi dir="ltr">' + esc2(me.formation) + '</bdi></button></div>' +
       seasonPitch(myXi, me.formation, ratingOf, me.club) +
       '<div class="ss-rep-ovr">تقييم تشكيلتك ' + myOvr + '</div></section>' +
+      '</div>' +
       '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssPlay2"' + (EN.roundOpen(S) ? '' : ' disabled') + '>' +
       (EN.roundOpen(S) ? 'ابدأ الماتش' : 'الجولة لسه مقفولة') + '</button></div></main>',
       function () {
@@ -720,6 +769,26 @@
       return list.slice().sort((a, b) => Math.abs(num(a.r) - rating) - Math.abs(num(b.r) - rating))[0];
     } catch (e) { return { n: "مدرب", r: 70 }; }
   }
+  /* ---------- هوية نادي الموسم ----------
+     جوه الموسم الفريق هو نادي الموسم (أرسنال)، مش الفريق اللي اللاعب عامله برا.
+     بنبني هوية بنفس شكل هوية الفريق (اسم + اختصار + نادي) عشان شعار النادي يطلع في الماتش. */
+  function seasonIdentity(clubName) {
+    const name = String(clubName || "").trim();
+    if (!name) return null;
+    let abbr = name.slice(0, 3).toUpperCase();
+    try { if (typeof window.GGTeamIdentity === "object" && window.GGTeamIdentity && typeof window.GGTeamIdentity.abbr === "function") abbr = window.GGTeamIdentity.abbr(name); } catch (e) { }
+    const clubs = (typeof TI_CLUBS !== "undefined" && Array.isArray(TI_CLUBS)) ? TI_CLUBS : [];
+    return { v: 2, name: name, abbr: abbr, club: clubs.indexOf(name) >= 0 ? name : "" };
+  }
+  function seasonCrest(clubName, px) {
+    try {
+      if (window.GGTeamIdentity && typeof window.GGTeamIdentity.crestSVG === "function") {
+        return window.GGTeamIdentity.crestSVG(seasonIdentity(clubName), px);
+      }
+    } catch (e) { }
+    return "";
+  }
+
   /* ---------- مدرب النادي الحقيقي ----------
      كل نادي في الموسم بياخد مدربه الحقيقي من كتالوج المدربين بدل مدرب مخترع من التقييم.
      الأسماء اللي مكتوبة بشكل مختلف في الكتالوج ليها جدول بدائل (سبيرز = توتنهام…). */
@@ -794,7 +863,7 @@
     try { if (typeof coachAdjustedPower === "function") avg = coachAdjustedPower(baseAvg, coach); } catch (e) { }
     let slots = null;
     try { slots = formationSlots(opp.formation); } catch (e) { slots = null; }
-    return { avg: avg, baseAvg: baseAvg, names: names, ids: names.slice(), name: opp.club, formation: opp.formation, slots: slots, coach: coach, aiBench: true };
+    return { avg: avg, baseAvg: baseAvg, names: names, ids: names.slice(), name: opp.club, formation: opp.formation, slots: slots, coach: coach, aiBench: true, identity: seasonIdentity(opp.club) };
   }
   /* موسم GG على السيرفر: البذرة والخصم من السيرفر، والنتيجة بترجع منه.
      لو السيرفر مش متاح: رسالة واضحة والجولة ما بتتحسبش (مفيش مكافآت محلية). */
@@ -848,8 +917,18 @@
       };
     }
     MATCH = { done: false, xi: xi.slice() };
+    /* جوه الموسم الفريق هو نادي الموسم: بنبدّل هوية الفريق مؤقتًا عشان الاسم والشعار
+       في شاشة الماتش يبقوا بتوع النادي (أرسنال) مش فريق اللاعب اللي برا الموسم. */
+    if (!IDENTITY_BACK && typeof window.loadTeamIdentity === "function") {
+      IDENTITY_BACK = window.loadTeamIdentity;
+      window.loadTeamIdentity = function () {
+        return seasonIdentity(me.club) || (typeof IDENTITY_BACK === "function" ? IDENTITY_BACK() : null);
+      };
+    }
     watchResult();
-    window.ggCoach.start(level.id);
+    /* بنبعت myName كمان: لو 06b بقى يحترم الاسم اللي جاي في الأوبشنز، الاسم بيطلع صح
+       من غير ما نعتمد على تبديل الدالة بس. */
+    window.ggCoach.start(level.id, null, { name: match.opp.club, club: match.opp.club, myName: me.club });
   }
   function watchResult() {
     if (OBS) return;
@@ -865,6 +944,7 @@
   }
   function detachMatch() {
     if (OBS) { OBS.disconnect(); OBS = null; }
+    if (IDENTITY_BACK) { window.loadTeamIdentity = IDENTITY_BACK; IDENTITY_BACK = null; }
     if (AI_BACK) { window.aiClubTeam = AI_BACK; AI_BACK = null; }
     if (SETUP_BACK) { window.getClubMatchSetup = SETUP_BACK; SETUP_BACK = null; }
   }

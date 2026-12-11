@@ -287,4 +287,29 @@
 .ss-drag-on .pitch-player[data-p],.ss-drag-on .ss-pc{cursor:grabbing}
 .ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}
 /* كروت التشكيلة في الموسم بتتسحب بالصباع: من غير touch-action:none المتصفح بيسحب الصفحة بدل السحب */
-.ss-squad .pitch-player[data-p],.ss-squad .ss-pc{touch-action:none;-webkit-user-select:none;user-select:none}
+.squad-screen [data-squad-slot]{touch-action:none;-webkit-user-select:none;user-select:none}
+.squad-screen [data-squad-slot].ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}
+
+/* ===== زرار الرجوع الصغير في رأس شاشة الموسم ===== */
+.ss-back-mini{min-width:36px !important;width:36px;padding:0 !important;height:36px;border-radius:12px !important;
+  font-size:18px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+
+/* ===== مدرب النادي على شاشة التشكيلة: شكله زي زرار لكن مش بيتغيّر ===== */
+.ss-coach-static{opacity:.92;pointer-events:none;cursor:default}
+
+/* ================= الشاشات كلها تقفل في ٣٩٠×٨٤٤ =================
+   مفيش سكرول في الصفحة خالص: الشاشة بارتفاع الفيو، الهيدر ثابت فوق،
+   والقوايم هي اللي بتسكرول جوه بوكسها. */
+html:has(.ss){overflow:hidden}
+#app:has(.ss){padding:0; min-height:0}
+.ss{min-height:0; height:100dvh; overflow:hidden; padding-bottom:calc(12px + var(--sab))}
+.ss > .ss-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain}
+.ss-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.ss-box{min-height:0}
+.ss-tablebox{flex:0 1 auto; display:flex; flex-direction:column}
+.ss-table{min-height:0; overflow-y:auto}
+.ss-fixbox{flex:0 1 auto; display:flex; flex-direction:column}
+.ss-fixlist{min-height:0; overflow-y:auto}
+.ss-table-full{min-height:0; overflow-y:auto}
+.ss-hub{gap:8px}
+.ss-table-screen .ss-tablebox{flex:1 1 auto; min-height:0}
