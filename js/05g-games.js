@@ -272,6 +272,11 @@
       <span class="pm-gold-art">${PM_ART.league}</span>
       <span class="pm-gold-txt"><b>الدوري الخاص بي</b><small>دوريك بـ20 نادي</small></span>
     </button>
+    <button class="pm-card pm-info-card" id="mSeason" type="button">
+      <span class="pm-tag">جديد</span>
+      <span class="pm-card-art">${window.ggSeason ? window.ggSeason.art : ""}</span>
+      <span class="pm-info-txt"><b>الموسم</b><small>دُر موسم كامل بنادي حقيقي</small></span>
+    </button>
     <div class="pm-row">
       <button class="pm-card" id="mCoach" type="button">
         <span class="pm-card-art">${PM_ART.tactics}</span>
@@ -304,6 +309,10 @@
         const ml = window.ggMyLeague;
         if (ml && typeof ml.open === "function") return ml.open();
         screenModes();
+      };
+      $("mSeason").onclick = () => {
+        if (window.ggSeason && typeof window.ggSeason.open === "function") window.ggSeason.open();
+        else toast("مود الموسم مش جاهز");
       };
       $("mDraft").onclick = screenDraftModes;
       $("mEvents").onclick = screenEvents;

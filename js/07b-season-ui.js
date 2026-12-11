@@ -1,0 +1,619 @@
+/* ================= مود الموسم · الشاشات (js/07b-season-ui.js) =================
+   شاشات الموسم: اختيار الدوري والنادي، الرئيسية (الماتش الجاي + التايمر + الجدول + نتايج الجولة)،
+   التشكيلة بالجاهزية والتقوية، تقرير الخصم، التدريب اليومي، سوق الموسم، الأخبار، ونهاية الموسم.
+   المنطق كله في 07a-season-engine.js، والماتش نفسه بيتم في وضع المدرب زي ما هو:
+   بنمرر تشكيلة النادي الحقيقية قبل الماتش وبنسحب النتيجة بعده. */
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  const EN = window.GGSeasonEngine;
+  if (!EN) return;
+
+  const root = () => document.getElementById("app");
+  let S = null;
+  let tickTimer = null;
+  let MATCH = null;
+  let OBS = null;
+  let AI_BACK = null, SETUP_BACK = null;
+
+  const esc2 = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const num = v => Number(v) || 0;
+  const el = id => document.getElementById(id);
+
+  /* ---------- أيقونات (SVG متجهة، مفيش إيموجي عشان تبان على كل الأجهزة) ---------- */
+  const P = {
+    bell: '<path d="M12 3a5 5 0 0 0-5 5v4l-1.8 3.6h13.6L17 12V8a5 5 0 0 0-5-5z"/><path d="M9.8 19a2.3 2.3 0 0 0 4.4 0"/>',
+    shirt: '<path d="M8.4 3.5 4 5.6l1.9 4 2-1v10.9h8.2V8.6l2 1 1.9-4-4.4-2.1-1.7 1.9h-3.8z"/>',
+    gym: '<path d="M4 9.5v5M7.2 7v10M16.8 7v10M20 9.5v5M7.2 12h9.6"/>',
+    cart: '<path d="M3.5 5h2.2l2 9.6h9.9l2-6.9H7"/><circle cx="9.6" cy="18.4" r="1.5"/><circle cx="16.6" cy="18.4" r="1.5"/>',
+    coin: '<circle cx="12" cy="12" r="8.2"/><path d="M12 8.2v7.6M9.6 10.2h4M9.6 13.8h4"/>',
+    ball: '<circle cx="12" cy="12" r="8.2"/><path d="M12 8.4l3.1 2.1-1.1 3.6h-4l-1.1-3.6z"/>',
+    cup: '<path d="M7.5 4h9v4.6a4.5 4.5 0 0 1-9 0z"/><path d="M16.5 5.6H20v1.8a2.9 2.9 0 0 1-2.9 2.9M7.5 5.6H4v1.8a2.9 2.9 0 0 0 2.9 2.9"/><path d="M12 13.4v4.2M8.6 20h6.8"/>',
+    news: '<rect x="4" y="5" width="16" height="14" rx="2.2"/><path d="M7.4 9.2h9.2M7.4 12.6h5.6"/>',
+    clock: '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.8v4.4l3 1.8"/>',
+    pen: '<path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8z"/>',
+    cash: '<rect x="3.2" y="6.2" width="17.6" height="11.6" rx="2.2"/><circle cx="12" cy="12" r="2.8"/>',
+    card: '<rect x="8" y="4" width="8" height="12" rx="1.6"/>',
+    check: '<path d="M4.5 12.5l5 5 10-11"/>',
+    play: '<path d="M8 5.2v13.6L19 12z"/>'
+  };
+  const icon = (name, cls) => '<svg class="ss-i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || P.news) + '</svg>';
+  const NEWS_ICON = { start: "ball", round: "news", next: "clock", cup: "cup", train: "gym", buy: "pen", sell: "cash", red: "card", late: "clock", news: "news" };
+
+  function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+  function paint(html, after) {
+    stopTick();
+    root().innerHTML = html;
+    if (typeof after === "function") after();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- شعارات ---------- */
+  function clubSlug(name) {
+    return String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function initials(name) {
+    const w = String(name || "").split(/\s+/).filter(Boolean);
+    return ((w[0] || " ")[0] || "") + ((w[1] || " ")[0] || "");
+  }
+  function crest(club, px) {
+    const size = px || 34;
+    return '<span class="ss-crest" style="width:' + size + 'px;height:' + size + 'px">' +
+      '<b>' + esc2(initials(club)) + '</b>' +
+      '<img src="./assets/clubs/' + clubSlug(club) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
+      '</span>';
+  }
+
+  /* ---------- كروت ---------- */
+  function cardFor(name, clubName, rating, cls, attr) {
+    const base = (typeof findPlayer === "function") ? findPlayer(name) : null;
+    const p = base ? Object.assign({}, base)
+      : { n: name, r: 72, role: "", p: "M", nat: "", club: clubName || "", era: "C", art: null };
+    if (Number.isFinite(rating)) p.r = rating;
+    return cardHTML(p, "ss-card " + (cls || ""), attr || "", "");
+  }
+  function ratingOf(name) {
+    const p = EN.playerOf(S, "me", name);
+    return p ? EN.effectiveRating(S, p) : 72;
+  }
+  /* ترتيب الملعب: الخانات جاية من formationSlots (حارس → دفاع → وسط → هجوم)،
+     والعرض من الهجوم للدفاع زي باقي شاشات اللعبة. */
+  function pitchLines(formation, xi) {
+    let slots = [];
+    try { slots = formationSlots(formation) || []; } catch (e) { slots = []; }
+    if (!slots.length) slots = ["G", "D", "D", "D", "D", "M", "M", "M", "F", "F", "F"];
+    const rows = { G: [], D: [], M: [], F: [] };
+    slots.forEach((g, i) => { if (xi[i]) (rows[g] || (rows[g] = [])).push(xi[i]); });
+    return ["F", "M", "D", "G"].filter(g => rows[g].length).map(g => ({ g: g, names: rows[g] }));
+  }
+
+  /* ---------- الدخول ---------- */
+  function open() {
+    S = EN.load();
+    if (!S) return screenSeasonPick();
+    if (EN.catchUp(S, Date.now())) EN.save(S);
+    return screenSeasonHub();
+  }
+
+  /* ---------- اختيار الدوري ---------- */
+  function screenSeasonPick() {
+    const list = EN.leagues();
+    const items = list.map(l =>
+      '<button class="ss-pick" type="button" data-lg="' + esc2(l.id) + '">' +
+      '<img class="ss-pick-logo" src="./assets/leagues/' + esc2(l.logo) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
+      '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b><small>' + l.clubs.length + ' نادي</small></span>' +
+      '<span class="ss-pick-go">›</span></button>').join("");
+    paint('<main class="ss">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الموسم</h1><span class="ss-top-sp"></span></header>' +
+      '<p class="ss-lead">اختار دوري، وخد نادي، والعبه موسم كامل.</p>' +
+      '<div class="ss-list">' + (items || '<p class="ss-empty">مفيش دوري جاهز</p>') + '</div></main>',
+      () => {
+        el("ssBack").onclick = () => { if (typeof screenModes === "function") screenModes(); };
+        root().querySelectorAll("[data-lg]").forEach(b => { b.onclick = () => screenSeasonClubs(b.dataset.lg); });
+      });
+  }
+
+  function screenSeasonClubs(leagueId) {
+    const league = EN.leagueById(leagueId);
+    if (!league) return screenSeasonPick();
+    const items = league.clubs.slice().sort((a, b) => b.rating - a.rating).map(c =>
+      '<button class="ss-club" type="button" data-club="' + esc2(c.club) + '">' + crest(c.club, 38) +
+      '<span class="ss-club-txt"><b>' + esc2(c.club) + '</b><small>' + c.depth + ' كارت</small></span>' +
+      '<span class="ss-club-ovr">' + c.rating + '</span></button>').join("");
+    paint('<main class="ss">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>' + esc2(league.ar || league.name) + '</h1><span class="ss-top-sp"></span></header>' +
+      '<p class="ss-lead">اختار النادي اللي هتدربه. تشكيلته هي تشكيلة النادي الحقيقية من الكروت.</p>' +
+      '<div class="ss-list">' + items + '</div></main>',
+      () => {
+        el("ssBack").onclick = screenSeasonPick;
+        root().querySelectorAll("[data-club]").forEach(b => { b.onclick = () => startSeason(leagueId, b.dataset.club); });
+      });
+  }
+
+  function startSeason(leagueId, club) {
+    const season = EN.newSeason(leagueId, club);
+    if (!season) return toast("مش قادر أبدأ الموسم");
+    S = season; EN.save(S);
+    toast("يلا بينا مع " + club);
+    return screenSeasonHub();
+  }
+
+  /* ---------- الرئيسية ---------- */
+  function screenSeasonHub() {
+    S = EN.load() || S;
+    if (!S) return screenSeasonPick();
+    const me = EN.myClub(S);
+    const row = EN.myRow(S);
+    const match = EN.myMatch(S);
+    const openNow = !S.done && EN.roundOpen(S);
+    const unread = num(S.unread);
+    const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow) : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>');
+
+    paint('<main class="ss ss-hub">' +
+      '<header class="ss-top">' +
+      '<button class="ss-bell" id="ssBell" type="button">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
+      '<div class="ss-brand">' + crest(me.club, 26) + '<span><b>' + esc2(me.club) + '</b><small>الجولة ' + Math.min(EN.ROUNDS, S.round + (S.done ? 0 : 1)) + ' / ' + EN.ROUNDS + '</small></span></div>' +
+      '<div class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>' +
+      '</header>' + hero +
+      '<section class="ss-box ss-tablebox"><div class="ss-box-head"><b>الجدول</b><button type="button" id="ssTableBtn">الكل</button></div>' +
+      '<div class="ss-table">' + tableRows(5) + '</div></section>' +
+      '<section class="ss-box ss-fixbox"><div class="ss-box-head"><b>' + roundTitle() + '</b></div>' +
+      '<div class="ss-fixlist">' + fixturesHTML() + '</div></section>' +
+      '<nav class="ss-acts">' +
+      '<button type="button" id="ssSquad">' + icon("shirt") + 'تشكيلتي</button>' +
+      '<button type="button" id="ssTrain">' + icon("gym") + 'التدريب</button>' +
+      '<button type="button" id="ssMarket">' + icon("cart") + 'السوق</button>' +
+      '</nav></main>',
+      () => {
+        el("ssBell").onclick = screenSeasonNews;
+        el("ssSquad").onclick = screenSeasonSquad;
+        el("ssTrain").onclick = screenSeasonTraining;
+        el("ssMarket").onclick = screenSeasonMarket;
+        el("ssTableBtn").onclick = screenSeasonTable;
+        const play = el("ssPlay");
+        if (play) play.onclick = playSeasonMatch;
+        const rep = el("ssReport");
+        if (rep) rep.onclick = screenSeasonReport;
+        const end = el("ssEnd");
+        if (end) end.onclick = screenSeasonEnd;
+        const timer = el("ssTimer");
+        if (timer && !openNow && !S.done) {
+          tickTimer = setInterval(() => {
+            const left = num(S.openAt) - Date.now();
+            if (left <= 0) { stopTick(); return screenSeasonHub(); }
+            timer.textContent = EN.countdown(left);
+          }, 1000);
+        }
+      });
+  }
+  function tableRows(limit) {
+    const rows = EN.table(S);
+    const pick = rows.slice(0, limit).concat(rows.filter(r => r.isMe && r.pos > limit));
+    return pick.map(r =>
+      '<div class="ss-tr' + (r.isMe ? ' me' : '') + '"><span class="ss-tp">' + r.pos + '</span>' +
+      '<span class="ss-tc">' + crest(r.club, 18) + '<b>' + esc2(r.club) + '</b></span>' +
+      '<span class="ss-tn">' + r.pts + '</span></div>').join("");
+  }
+  function roundTitle() {
+    const results = S.results || [];
+    if (results.length) return 'نتايج الجولة ' + results[results.length - 1].round;
+    return 'الجولة ١';
+  }
+  function fixturesHTML() {
+    const results = S.results || [];
+    const clubName = id => (S.clubs.find(c => c.id === id) || {}).club || id;
+    if (results.length) {
+      const last = results[results.length - 1];
+      return last.scores.map(m =>
+        '<div class="ss-fix' + ((m.home === "me" || m.away === "me") ? ' me' : '') + '">' +
+        '<span class="ss-fh">' + esc2(clubName(m.home)) + '</span>' +
+        '<b>' + m.gh + ' - ' + m.ga + '</b>' +
+        '<span class="ss-fa">' + esc2(clubName(m.away)) + '</span></div>').join("");
+    }
+    const pairs = EN.roundFixtures(S, S.round);
+    return pairs.map(p =>
+      '<div class="ss-fix' + ((p[0] === "me" || p[1] === "me") ? ' me' : '') + '">' +
+      '<span class="ss-fh">' + esc2(clubName(p[0])) + '</span><b class="vs">ضد</b>' +
+      '<span class="ss-fa">' + esc2(clubName(p[1])) + '</span></div>').join("");
+  }
+  function matchHero(match, openNow) {
+    const opp = match.opp;
+    return '<section class="ss-hero">' +
+      '<span class="ss-venue">' + (match.mineHome ? 'على أرضك' : 'برّه') + '</span>' +
+      '<div class="ss-vs">' + crest(opp.club, 58) +
+      '<div class="ss-vs-txt"><b>' + esc2(opp.club) + '</b><small>تقييم ' + opp.rating + '</small>' +
+      (openNow ? '<em class="ss-open">' + icon("play") + 'الجولة مفتوحة</em>'
+        : '<em class="ss-clock" id="ssTimer">' + EN.countdown(num(S.openAt) - Date.now()) + '</em>') +
+      '</div></div>' +
+      '<div class="ss-hero-btns">' +
+      '<button type="button" class="ss-btn ghost" id="ssReport">تقرير الخصم</button>' +
+      (openNow ? '<button type="button" class="ss-btn" id="ssPlay">العب</button>'
+        : '<button type="button" class="ss-btn off" disabled>استنى الجولة</button>') +
+      '</div></section>';
+  }
+  function doneHero(row) {
+    return '<section class="ss-hero ss-hero-done"><span class="ss-venue">خلص الموسم</span>' +
+      '<div class="ss-vs"><span class="ss-medal">' + icon("cup") + '</span>' +
+      '<div class="ss-vs-txt"><b>المركز ' + (row ? row.pos : "-") + '</b><small>' + (row ? row.pts : 0) + ' نقطة</small>' +
+      '<em class="ss-open">مكافآتك مستنية</em></div></div>' +
+      '<div class="ss-hero-btns"><button type="button" class="ss-btn" id="ssEnd">شوف المكافأة</button></div></section>';
+  }
+
+  /* ---------- الجدول الكامل ---------- */
+  function screenSeasonTable() {
+    S = EN.load() || S;
+    const rows = EN.table(S);
+    const body = rows.map(r =>
+      '<div class="ss-tr' + (r.isMe ? ' me' : '') + '"><span class="ss-tp">' + r.pos + '</span>' +
+      '<span class="ss-tc">' + crest(r.club, 18) + '<b>' + esc2(r.club) + '</b></span>' +
+      '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></div>').join("");
+    paint('<main class="ss"><header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الجدول</h1><span class="ss-top-sp"></span></header>' +
+      '<div class="ss-box ss-box-flat"><div class="ss-table ss-table-full"><div class="ss-th"><span class="ss-tp">#</span><span class="ss-tc">النادي</span><span class="ss-td">لعب</span><span class="ss-td">فارق</span><span class="ss-tn">ن</span></div>' + body + '</div></div></main>',
+      () => { el("ssBack").onclick = screenSeasonHub; });
+  }
+
+  /* ---------- التشكيلة ---------- */
+  function screenSeasonSquad() {
+    S = EN.load() || S;
+    const me = EN.myClub(S);
+    const xi = EN.myXI(S);
+    const pitch = pitchLines(me.formation, xi).map(row =>
+      '<div class="ss-line">' + row.names.map(n => squadCard(n, me)).join("") + '</div>').join("");
+    const bench = me.squad.filter(p => xi.indexOf(p.n) < 0).slice(0, 12);
+    const avg = xi.length ? Math.round(xi.reduce((sum, n) => sum + ratingOf(n), 0) / xi.length) : 0;
+    paint('<main class="ss ss-squad">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button>' +
+      '<h1>تشكيلة ' + esc2(me.club) + '</h1><span class="ss-ovr">' + avg + '</span></header>' +
+      '<div class="ss-pitch">' + pitch + '</div>' +
+      '<div class="ss-bench"><b>الاحتياطي</b><div class="ss-bench-row">' + bench.map(p => squadCard(p.n, me, true)).join("") + '</div></div>' +
+      '</main>',
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        root().querySelectorAll("[data-p]").forEach(b => { b.onclick = () => playerSheet(b.dataset.p); });
+      });
+  }
+  function squadCard(name, club, small) {
+    const cond = EN.condOf(S, name);
+    const boost = EN.boostOf(S, name);
+    const ban = EN.banOf(S, name);
+    const tone = cond < 35 ? "bad" : cond < 55 ? "low" : cond < 75 ? "mid" : "ok";
+    return '<button type="button" class="ss-pc' + (small ? ' sm' : '') + '" data-p="' + esc2(name) + '">' +
+      cardFor(name, club.club, ratingOf(name)) +
+      (boost ? '<span class="ss-boost">+' + boost + '</span>' : '') +
+      (ban ? '<span class="ss-ban">إيقاف</span>' : '') +
+      '<span class="ss-cond ' + tone + '"><i style="width:' + cond + '%"></i></span></button>';
+  }
+
+  function playerSheet(name) {
+    const me = EN.myClub(S);
+    const isStarter = EN.myXI(S).indexOf(name) >= 0;
+    const player = EN.playerOf(S, "me", name) || { r: 72, role: "" };
+    const group = EN.groupOf(player.role);
+    const swaps = me.squad.filter(p => p.n !== name && EN.myXI(S).indexOf(p.n) < 0 && EN.groupOf(p.role) === group);
+    const ban = EN.banOf(S, name);
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in">' +
+      '<div class="ss-sheet-head"><div class="ss-sheet-card">' + cardFor(name, me.club, ratingOf(name)) + '</div>' +
+      '<b>' + esc2(name) + '</b><button type="button" data-x="1">✕</button></div>' +
+      '<div class="ss-sheet-stats"><span>تقييم <b>' + ratingOf(name) + '</b></span>' +
+      '<span>جاهزية <b>' + EN.condOf(S, name) + '%</b></span>' +
+      '<span>تقوية <b>+' + EN.boostOf(S, name) + '</b></span>' +
+      (ban ? '<span class="bad">إيقاف ' + ban + '</span>' : '') + '</div>' +
+      (isStarter && swaps.length
+        ? '<div class="ss-sheet-list"><small>بدّله مع</small>' + swaps.map(p =>
+          '<button type="button" data-swap="' + esc2(p.n) + '"><b>' + esc2(p.n) + '</b><em>' + EN.effectiveRating(S, p) + '</em></button>').join("") + '</div>'
+        : (isStarter ? '<p class="ss-note">مفيش بديل في نفس المركز</p>'
+          : '<button type="button" class="ss-btn" data-in="1">ادخله الأساسي</button>')) +
+      (isStarter ? '' : '<button type="button" class="ss-btn ghost" data-sell="1">بيع بـ' + EN.sellValue(player.r) + '</button>') +
+      '</div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = ev => { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-x]").onclick = () => sheet.remove();
+    sheet.querySelectorAll("[data-swap]").forEach(b => {
+      b.onclick = () => {
+        const res = EN.swapXI(S, name, b.dataset.swap);
+        if (!res.ok) return toast(res.reason);
+        EN.save(S); sheet.remove(); screenSeasonSquad();
+      };
+    });
+    const inBtn = sheet.querySelector("[data-in]");
+    if (inBtn) inBtn.onclick = () => {
+      const xi = EN.myXI(S);
+      let worst = -1, worstRating = 1e9;
+      xi.forEach((n, i) => {
+        const p = EN.playerOf(S, "me", n);
+        if (!p || EN.groupOf(p.role) !== group) return;
+        const r = EN.effectiveRating(S, p);
+        if (r < worstRating) { worstRating = r; worst = i; }
+      });
+      if (worst < 0) return toast("مفيش خانة في نفس المركز");
+      EN.swapXI(S, xi[worst], name);
+      EN.save(S); sheet.remove(); screenSeasonSquad();
+    };
+    const sellBtn = sheet.querySelector("[data-sell]");
+    if (sellBtn) sellBtn.onclick = () => {
+      const res = EN.sell(S, name);
+      if (!res.ok) return toast(res.reason);
+      EN.save(S); sheet.remove(); toast("+" + res.value + " للميزانية"); screenSeasonSquad();
+    };
+  }
+
+  /* ---------- تقرير الخصم ---------- */
+  function screenSeasonReport() {
+    S = EN.load() || S;
+    const match = EN.myMatch(S);
+    if (!match) return screenSeasonHub();
+    const opp = match.opp;
+    const style = EN.styleOf(opp);
+    const keys = EN.keyPlayers(S, opp);
+    const xi = opp.xi || [];
+    paint('<main class="ss ss-report">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>تقرير الخصم</h1><span class="ss-top-sp"></span></header>' +
+      '<section class="ss-rep-head">' + crest(opp.club, 52) +
+      '<div><b>' + esc2(opp.club) + '</b><small>تقييم ' + opp.rating + ' · خطة ' + esc2(opp.formation) + '</small></div>' +
+      '<span class="ss-style ' + style.key + '">' + style.label + '</span></section>' +
+      '<p class="ss-hint">' + esc2(style.hint) + '</p>' +
+      '<div class="ss-keys"><b>أخطر ٣ لاعبين</b><div class="ss-keys-row">' +
+      keys.map(p => '<span class="ss-key">' + cardFor(p.n, opp.club, p.r) + '<em>' + p.r + '</em></span>').join("") + '</div></div>' +
+      '<div class="ss-rep-xi"><b>تشكيلتهم</b><div class="ss-rep-grid">' +
+      xi.map(n => { const p = (opp.squad || []).find(x => x.n === n) || { n: n, r: opp.rating }; return cardFor(p.n, opp.club, p.r); }).join("") +
+      '</div></div>' +
+      '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssPlay2"' + (EN.roundOpen(S) ? '' : ' disabled') + '>' +
+      (EN.roundOpen(S) ? 'ابدأ الماتش' : 'الجولة لسه مقفولة') + '</button></div></main>',
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        const b = el("ssPlay2"); if (b && !b.disabled) b.onclick = playSeasonMatch;
+      });
+  }
+
+  /* ---------- التدريب ---------- */
+  function screenSeasonTraining() {
+    S = EN.load() || S;
+    const me = EN.myClub(S);
+    const can = EN.canTrain(S);
+    const list = me.squad.slice().sort((a, b) => b.r - a.r);
+    paint('<main class="ss ss-train">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>التدريب</h1><span class="ss-top-sp"></span></header>' +
+      '<p class="ss-lead">' + (can ? 'اختار لاعب واحد ياخد +1 النهاردة. التقوية بتظهر على الكارت.' : 'تدريب النهاردة خلص — استنى بكرة.') + '</p>' +
+      '<div class="ss-list">' + list.map(p => {
+        const boost = EN.boostOf(S, p.n);
+        const maxed = boost >= EN.TRAIN_MAX;
+        const on = can && !maxed;
+        return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, me.club, EN.effectiveRating(S, p)) + '</span>' +
+          '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2(p.role || "") + ' · ' + EN.effectiveRating(S, p) + '</small>' +
+          '<em>تقوية +' + boost + ' / ' + EN.TRAIN_MAX + '</em></span>' +
+          '<button type="button" class="ss-mini' + (on ? '' : ' off') + '" data-t="' + esc2(p.n) + '"' + (on ? '' : ' disabled') + '>+1</button></div>';
+      }).join("") + '</div></main>',
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        root().querySelectorAll("[data-t]").forEach(b => {
+          b.onclick = () => {
+            const res = EN.train(S, b.dataset.t);
+            if (!res.ok) return toast(res.reason);
+            EN.save(S); toast("تمام، +1 لـ" + b.dataset.t); screenSeasonTraining();
+          };
+        });
+      });
+  }
+
+  /* ---------- السوق ---------- */
+  let marketTab = "buy";
+  function screenSeasonMarket() {
+    S = EN.load() || S;
+    const me = EN.myClub(S);
+    const list = marketTab === "buy" ? EN.marketList(S).slice(0, 40) : me.squad.filter(p => EN.myXI(S).indexOf(p.n) < 0);
+    paint('<main class="ss ss-market">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>سوق الموسم</h1>' +
+      '<span class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></span></header>' +
+      '<div class="ss-tabs"><button type="button" class="' + (marketTab === "buy" ? 'on' : '') + '" data-tab="buy">ضم لاعب</button>' +
+      '<button type="button" class="' + (marketTab === "sell" ? 'on' : '') + '" data-tab="sell">بيع</button></div>' +
+      '<div class="ss-list">' + (list.length ? list.map(p => {
+        const price = marketTab === "buy" ? p.price : EN.sellValue(p.r);
+        const sub = marketTab === "buy" ? (p.club + ' · ' + p.role) : (p.role || "");
+        return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, p.club || me.club, p.r) + '</span>' +
+          '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2(sub) + '</small><em>' + p.r + '</em></span>' +
+          '<button type="button" class="ss-mini" data-b="' + esc2(p.n) + '" data-m="' + marketTab + '">' + (marketTab === "buy" ? price : '+' + price) + '</button></div>';
+      }).join("") : '<p class="ss-empty">مفيش لاعبين متاحين</p>') + '</div></main>',
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        root().querySelectorAll("[data-tab]").forEach(b => { b.onclick = () => { marketTab = b.dataset.tab; screenSeasonMarket(); }; });
+        root().querySelectorAll("[data-b]").forEach(b => {
+          b.onclick = () => {
+            const res = b.dataset.m === "buy" ? EN.buy(S, b.dataset.b) : EN.sell(S, b.dataset.b);
+            if (!res.ok) return toast(res.reason);
+            EN.save(S);
+            toast(b.dataset.m === "buy" ? "ضميت " + b.dataset.b : "بعته بـ" + res.value);
+            screenSeasonMarket();
+          };
+        });
+      });
+  }
+
+  /* ---------- الأخبار ---------- */
+  function screenSeasonNews() {
+    S = EN.load() || S;
+    const items = (S.news || []).slice().reverse();
+    EN.markNewsRead(S); EN.save(S);
+    paint('<main class="ss ss-news-page">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الأخبار</h1><span class="ss-top-sp"></span></header>' +
+      '<div class="ss-list">' + (items.length ? items.map(n =>
+        '<div class="ss-nitem"><span class="ss-nicon">' + icon(NEWS_ICON[n.icon] || "news") + '</span><div><p>' + esc2(n.text) + '</p>' +
+        '<small>' + new Date(num(n.t)).toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + '</small></div></div>'
+      ).join("") : '<p class="ss-empty">مفيش أخبار لسه</p>') + '</div></main>',
+      () => { el("ssBack").onclick = screenSeasonHub; });
+  }
+
+  /* ---------- نهاية الموسم ---------- */
+  function screenSeasonEnd() {
+    S = EN.load() || S;
+    if (!S || !S.done) return screenSeasonHub();
+    const rw = S.rewards || EN.rewardsFor(S);
+    const rows = EN.table(S);
+    const claim = () => {
+      if (S.rewards && S.rewards.claimed) return;
+      try {
+        guestProgress.coins = Math.min(Number.MAX_SAFE_INTEGER, num(guestProgress.coins) + rw.coins);
+        if (typeof saveGuestProgress === "function") saveGuestProgress();
+      } catch (e) { }
+      S.rewards = Object.assign({}, rw, { claimed: true });
+      EN.save(S);
+      toast("+" + rw.coins + " كوينز");
+    };
+    paint('<main class="ss ss-end">' +
+      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>نهاية الموسم</h1><span class="ss-top-sp"></span></header>' +
+      '<section class="ss-hero ss-hero-done"><span class="ss-medal">' + icon("cup") + '</span>' +
+      '<b class="ss-end-pos">المركز ' + rw.pos + '</b><small>' + rw.pts + ' نقطة</small>' +
+      '<div class="ss-rewards"><span>' + icon("coin") + '+' + rw.coins + ' كوينز</span><span>' + icon("cash") + '+' + rw.budget + ' ميزانية</span></div></section>' +
+      '<div class="ss-box"><div class="ss-table ss-table-full">' + rows.map(r =>
+        '<div class="ss-tr' + (r.isMe ? ' me' : '') + '"><span class="ss-tp">' + r.pos + '</span>' +
+        '<span class="ss-tc">' + crest(r.club, 18) + '<b>' + esc2(r.club) + '</b></span>' +
+        '<span class="ss-tn">' + r.pts + '</span></div>').join("") + '</div></div>' +
+      '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssNew">موسم جديد</button></div></main>',
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        claim();
+        el("ssNew").onclick = () => { EN.clear(); S = null; screenSeasonPick(); };
+      });
+  }
+
+  /* ================= الماتش ================= */
+  function matchCard(name, club) {
+    const p = EN.playerOf(S, club.id, name) || { n: name, r: club.rating, role: "" };
+    const base = (typeof findPlayer === "function") ? findPlayer(name) : null;
+    const card = base ? Object.assign({}, base)
+      : { n: p.n, r: p.r, role: p.role, p: "M", nat: "", club: club.club, era: "C", art: null };
+    card.r = EN.effectiveRating(S, p);
+    return card;
+  }
+  function pushLevel(level) {
+    try {
+      if (typeof COMPUTER_DIFFICULTIES !== "undefined" && Array.isArray(COMPUTER_DIFFICULTIES)) {
+        const i = COMPUTER_DIFFICULTIES.findIndex(x => x.id === level.id);
+        if (i >= 0) COMPUTER_DIFFICULTIES[i] = level; else COMPUTER_DIFFICULTIES.push(level);
+      }
+    } catch (e) { }
+    return level;
+  }
+  function coachFor(rating) {
+    try {
+      const list = (typeof COACHES !== "undefined" && Array.isArray(COACHES)) ? COACHES : [];
+      if (!list.length) return { n: "مدرب", r: 70 };
+      return list.slice().sort((a, b) => Math.abs(num(a.r) - rating) - Math.abs(num(b.r) - rating))[0];
+    } catch (e) { return { n: "مدرب", r: 70 }; }
+  }
+  function oppTeamFor(opp) {
+    const names = (opp.xi || []).slice();
+    const ratings = names.map(n => {
+      const p = (opp.squad || []).find(x => x.n === n);
+      return p ? EN.effectiveRating(S, p) : opp.rating;
+    });
+    const baseAvg = ratings.length ? Math.round(ratings.reduce((a, b) => a + b, 0) / ratings.length) : opp.rating;
+    const coach = coachFor(Math.max(60, opp.rating - 8));
+    let avg = baseAvg;
+    try { if (typeof coachAdjustedPower === "function") avg = coachAdjustedPower(baseAvg, coach); } catch (e) { }
+    let slots = null;
+    try { slots = formationSlots(opp.formation); } catch (e) { slots = null; }
+    return { avg: avg, baseAvg: baseAvg, names: names, ids: names.slice(), name: opp.club, formation: opp.formation, slots: slots, coach: coach, aiBench: true };
+  }
+  function playSeasonMatch() {
+    S = EN.load() || S;
+    if (!S || S.done) return screenSeasonHub();
+    if (!EN.roundOpen(S)) return toast("الجولة لسه مقفولة");
+    if (!window.ggCoach || typeof window.ggCoach.start !== "function") return toast("وضع المدرب مش جاهز");
+    const match = EN.myMatch(S);
+    if (!match) return toast("مفيش ماتش في الجولة دي");
+    const me = EN.myClub(S);
+    const xi = EN.myXI(S);
+    if (xi.length !== 11 || xi.some(n => !EN.playerOf(S, "me", n))) return toast("التشكيلة ناقصة");
+    const team = xi.map(n => matchCard(n, me));
+    const benchNames = me.squad.map(p => p.n).filter(n => xi.indexOf(n) < 0).slice(0, 9);
+    const bench = benchNames.map(n => matchCard(n, me));
+    const coach = coachFor(me.rating);
+    const level = pushLevel({
+      id: "ss-" + S.seed + "-" + S.round,
+      name: match.opp.club,
+      min: Math.max(55, match.opp.rating - 3),
+      max: Math.min(97, match.opp.rating + 3),
+      target: Math.min(95, match.opp.rating),
+      coachTarget: Math.max(55, match.opp.rating - 8)
+    });
+    const oppTeam = oppTeamFor(match.opp);
+    if (typeof window.aiClubTeam === "function" && !AI_BACK) {
+      AI_BACK = window.aiClubTeam;
+      window.aiClubTeam = function () { return oppTeam; };
+    }
+    if (typeof window.getClubMatchSetup === "function" && !SETUP_BACK) {
+      SETUP_BACK = window.getClubMatchSetup;
+      window.getClubMatchSetup = function () {
+        return {
+          club: { starters: xi.slice(), bench: benchNames.slice(), formation: me.formation, confirmed: true, ownedFormations: [me.formation] },
+          team: team.slice(), bench: bench.slice(), coach: coach
+        };
+      };
+    }
+    MATCH = { done: false, xi: xi.slice() };
+    watchResult();
+    window.ggCoach.start(level.id);
+  }
+  function watchResult() {
+    if (OBS) return;
+    const app = root();
+    if (!app || typeof MutationObserver !== "function") return;
+    OBS = new MutationObserver(() => {
+      if (!MATCH || MATCH.done) return;
+      const box = document.querySelector(".ggm-result");
+      if (!box) return;
+      finishMatch(box);
+    });
+    OBS.observe(app, { childList: true, subtree: true });
+  }
+  function detachMatch() {
+    if (OBS) { OBS.disconnect(); OBS = null; }
+    if (AI_BACK) { window.aiClubTeam = AI_BACK; AI_BACK = null; }
+    if (SETUP_BACK) { window.getClubMatchSetup = SETUP_BACK; SETUP_BACK = null; }
+  }
+  function finishMatch(box) {
+    const cg = window.ggCoach && window.ggCoach.state;
+    if (!cg || cg.live) return;
+    MATCH.done = true;
+    detachMatch();
+    const gf = Math.max(0, num(cg.scoreMe)), ga = Math.max(0, num(cg.scoreOpp));
+    const feed = Array.isArray(cg.feed) ? cg.feed : [];
+    const reds = feed.filter(e => e.type === "red" && e.mine).map(e => e.who).filter(Boolean);
+    EN.applyPostMatch(S, { starters: MATCH.xi, reds: reds });
+    EN.resolveRound(S, { gf: gf, ga: ga });
+    EN.save(S);
+    const row = EN.myRow(S);
+    const res = gf > ga ? "فوز" : gf === ga ? "تعادل" : "خسارة";
+    if (box && box.parentNode) {
+      const strip = document.createElement("div");
+      strip.className = "ss-rescard";
+      strip.innerHTML = '<b>' + res + ' ' + gf + '–' + ga + '</b>' +
+        '<span>المركز ' + (row ? row.pos : "-") + ' · ' + (row ? row.pts : 0) + ' نقطة</span>' +
+        (S.done ? '<em>خلص الموسم — مكافأتك مستنية</em>' : '<em>الجولة الجاية بتفتح ' + EN.timeLabel(S.openAt) + '</em>');
+      box.parentNode.insertBefore(strip, box);
+    }
+    const again = document.getElementById("ggm-again");
+    if (again) {
+      again.textContent = S.done ? "شوف المكافأة" : "رجوع للموسم";
+      again.onclick = () => { MATCH = null; S.done ? screenSeasonEnd() : screenSeasonHub(); };
+    }
+  }
+
+  window.ggSeason = {
+    open: open, hub: screenSeasonHub, pick: screenSeasonPick, squad: screenSeasonSquad,
+    report: screenSeasonReport, market: screenSeasonMarket, training: screenSeasonTraining,
+    news: screenSeasonNews, end: screenSeasonEnd, play: playSeasonMatch,
+    art: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>' +
+      '<linearGradient id="ssGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6d8"/><stop offset="45%" stop-color="#ffd873"/><stop offset="100%" stop-color="#a9741a"/></linearGradient>' +
+      '<linearGradient id="ssDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#123d2a"/><stop offset="100%" stop-color="#04170f"/></linearGradient></defs>' +
+      '<rect x="18" y="14" width="84" height="92" rx="18" fill="url(#ssGold)"/>' +
+      '<rect x="24" y="20" width="72" height="80" rx="14" fill="url(#ssDeep)"/>' +
+      '<g stroke="#ffd873" stroke-width="4" stroke-linecap="round" opacity=".9">' +
+      '<path d="M34 40h52"/><path d="M34 58h52"/><path d="M34 76h30"/></g>' +
+      '<circle cx="84" cy="76" r="11" fill="url(#ssGold)"/><path d="M84 70l3.6 2.4-1.4 4.2h-4.4L80.4 72.4z" fill="#04170f"/>' +
+      '</svg>'
+  };
+})();
