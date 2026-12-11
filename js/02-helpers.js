@@ -154,31 +154,17 @@
       const candidate = {
         ...lastTeam,
         cardIds: refs.map(ref => cardIdOfRef(coherenceName(ref))),
+        formation: safeFormationId(lastTeam.formation),
         coach: coherenceName(lastTeam.coach)
       };
       delete candidate.names;
       return validLastTeam(candidate) ? candidate : null;
     }
 
-    /* 3-5-2 بقت 3-1-4-2: التشكيلة المحفوظة القديمة بتتحول بدل ما اللاعب يخسر فريقه */
-    const LEGACY_FORMATION_IDS = { "3-5-2": "3-1-4-2" };
-    function migrateClubFormations(club) {
-      const legacy = id => LEGACY_FORMATION_IDS[id] || id;
-      if (!club || typeof club !== "object") return club;
-      const savedFormations = club.assetCosts && club.assetCosts.formations;
-      return {
-        ...club,
-        formation: legacy(club.formation),
-        ownedFormations: Array.isArray(club.ownedFormations)
-          ? [...new Set(club.ownedFormations.map(legacy))]
-          : club.ownedFormations,
-        assetCosts: club.assetCosts ? {
-          ...club.assetCosts,
-          formations: savedFormations && typeof savedFormations === "object"
-            ? Object.fromEntries(Object.entries(savedFormations).map(([id, cost]) => [legacy(id), cost]))
-            : savedFormations
-        } : club.assetCosts
-      };
+    /* خطة محفوظة مش موجودة في اللعبة (زي 3-5-2 اللي اتشالت): بنحافظ على اللاعبين
+       ونستخدم الخطة الافتراضية، بدل ما الحفظ كله يترمي. مفيش تحويل لخطة تانية. */
+    function safeFormationId(id) {
+      return FORMATIONS.some(formation => formation.id === id) ? id : DEFAULT_FORMATION;
     }
 
     /* كروت زيادة لنفس اللاعب: بتتشال للأضافي بدل ما تضيع.
@@ -229,9 +215,10 @@
 
     function sanitizeSavedClub(club) {
       if (club === null) return null;
-      club = migrateClubFormations(club);
-      if (!club || !FORMATIONS.some(formation => formation.id === club.formation) ||
-        !Array.isArray(club.starters) || club.starters.length !== 11 ||
+      if (!club || typeof club !== "object") return null;
+      /* خطة الحفظ لو مش موجودة في اللعبة بترجع للخطة الافتراضية واللاعبين بيفضلوا */
+      club = { ...club, formation: safeFormationId(club.formation) };
+      if (!Array.isArray(club.starters) || club.starters.length !== 11 ||
         !Array.isArray(club.bench) || club.bench.length !== BENCH_SLOT_POSITIONS.length) return null;
 
       club = {
