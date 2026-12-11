@@ -327,7 +327,10 @@
           ? items
           : items.filter(item => {
               const ar = window.GGSearch ? window.GGSearch.ar(item.n) : "";
-              return norm(marketSearchText(item) + " " + ar).includes(q);
+              /* المدربين ملهمش خريطة في GG_PLAYER_AR: أسماؤهم العربية في data/coaches-ar.js،
+                 وبنستخدم نفس التطبيع اللي بيستخدمه بحث اللاعبين. */
+              const coachAr = (window.GG_COACH_AR || {})[item.n] || "";
+              return norm(marketSearchText(item) + " " + ar + " " + coachAr).includes(q);
             });
         marketVirtual.setItems(matches);
         const emptySearch = $("market-search-empty");
