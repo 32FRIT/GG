@@ -484,4 +484,15 @@ html:has(.ss){overflow:hidden}
 
 /* لوحة الاحتياطي قاعدة فوق آخر الملعب: بنسيب مساحة تحتها في الفريم
    عشان الحارس وصف الدفاع مايتغطوش بالبانل (الملعب كامل باين). */
-.squad-screen.ss-squad-screen.has-squad-sheet .squad-pitch.fut-pitch{padding-bottom:186px !important}
+.squad-screen.ss-squad-screen.has-squad-sheet .squad-pitch.fut-pitch{padding-bottom:206px !important}
+
+/* صف الاحتياطي: صف أفقي واحد جوه البانل. الكروت بتتقسم على العرض (٧ كروت تبان كلها
+   من غير سكرول)، ولو الاحتياطي أكتر من كده الصف بيتسحب باللمس بدل ما يطلع بره الشاشة. */
+.squad-screen.ss-squad-screen .squad-sheet{display:flex; flex-direction:column; gap:6px; overflow:hidden}
+.squad-screen.ss-squad-screen .squad-sheet .bench-grid{
+  display:flex; gap:6px; width:100%; min-width:0; padding:2px 1px 4px;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.squad-screen.ss-squad-screen .squad-sheet .bench-grid::-webkit-scrollbar{display:none}
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot{flex:1 1 44px; min-width:44px; max-width:58px}
