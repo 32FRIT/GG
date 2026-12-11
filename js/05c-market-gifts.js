@@ -25,11 +25,11 @@
     const SP_GROUP_ORDER = ["G", "D", "M", "F"];
     /* حزم التقييم: كارت مقلوب عليه التقييم، بتطلع لاعب عشوائي (أي مركز) في المدى ده. عدّل الأسعار والمدى من هنا */
     const RATING_PACKS = [
-      { id: "r80", label: "80+", min: 80, max: 82, price: 1900000 },
-      { id: "r82", label: "82+", min: 82, max: 85, price: 2300000 },
-      { id: "r85", label: "85+", min: 85, max: 88, price: 2600000 },
-      { id: "r90", label: "90+", min: 90, max: 91, price: 3600000 },
-      { id: "r92", label: "92+", min: 92, max: 93, price: 5200000 }
+      { id: "r80", label: "80+", min: 80, max: 82, price: 50000 },
+      { id: "r82", label: "82+", min: 82, max: 85, price: 150000 },
+      { id: "r85", label: "85+", min: 85, max: 88, price: 500000 },
+      { id: "r90", label: "90+", min: 90, max: 91, price: 3000000 },
+      { id: "r92", label: "92+", min: 92, max: 93, price: 5000000 }
     ];
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* ----------------------------------------- */
