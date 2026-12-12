@@ -937,9 +937,30 @@
   function openAccount() {
     try { if (typeof _origPush === "function") _origPush(ggAccountScreen); } catch (e) { }
     ggAccountScreen();
+    var before = accountKey();
     loadAccount().then(function () {
-      if (document.getElementById("ggc-back")) ggAccountScreen();
+      if (!document.getElementById("ggc-back")) return;
+      /* منعيدش رسم الشاشة غير لو الحساب اتغير فعلًا: إعادة الرسم بعد loadAccount
+         كانت بتشيل اللي اللاعب كتبه وبتخلي زرار «تسجيل الدخول» يبان كأنه ميت
+         (الضغطة بتروح على عقدة قديمة والقيم بتضيع). */
+      if (accountKey() === before) return;
+      var typed = {
+        email: (document.getElementById("ggc-email") || {}).value || "",
+        pass: (document.getElementById("ggc-pass") || {}).value || "",
+        user: (document.getElementById("ggc-user") || {}).value || ""
+      };
+      ggAccountScreen();
+      Object.keys(typed).forEach(function (k) {
+        var el = document.getElementById("ggc-" + k);
+        if (el && typed[k]) el.value = typed[k];
+      });
     });
+  }
+
+  /* بصمة حالة الحساب: بتتغير بس لما يبقى فيه حساب/اسم مختلف */
+  function accountKey() {
+    var s = state.session || readSession();
+    return (s && s.user_id ? s.user_id : "") + "|" + ((s && s.username) || "");
   }
 
   function esc(s) {
