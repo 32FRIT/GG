@@ -132,6 +132,10 @@
     /* بيتنادى بعد كل حفظ: بنحوّل فرق الرصيد لطلب واحد للسيرفر */
     function ggWalletAfterSave() {
       if (ggWalletAdopt) return;                     /* الرقم ده جاي من السيرفر نفسه */
+      /* بادج الرصيد (الرئيسية/السوق) لازم يتابع أي تغيير في الكوينز في نفس اللحظة.
+         قبل كده كان بيفضل على الرقم القديم بعد استلام هدية أو شراء لحد ما تروح
+         شاشة تانية أو تعمل refresh، فالإشعار كان بيبان قبل ما الرصيد ينقص. */
+      try { ggRefreshCoinsUI(); } catch (_) { /* العرض مش بيوقف الحفظ أبدًا */ }
       if (!ggWalletSignedIn()) return;               /* ضيف: الرصيد محلي زي الأول */
       const coins = Number(guestProgress.coins);
       if (!Number.isSafeInteger(coins)) return;

@@ -164,7 +164,10 @@
     /* خطة محفوظة مش موجودة في اللعبة (زي 3-5-2 اللي اتشالت): بنحافظ على اللاعبين
        ونستخدم الخطة الافتراضية، بدل ما الحفظ كله يترمي. مفيش تحويل لخطة تانية. */
     function safeFormationId(id) {
-      return FORMATIONS.some(formation => formation.id === id) ? id : DEFAULT_FORMATION;
+      /* formationById بتحوّل الأسماء القديمة (زي 4-3-3 (2) ← 4-1-2-3) وبترجع
+         الخطة الافتراضية لو الخطة مش موجودة خالص. */
+      const found = formationById(id);
+      return found ? found.id : DEFAULT_FORMATION;
     }
 
     /* كروت زيادة لنفس اللاعب: بتتشال للأضافي بدل ما تضيع.

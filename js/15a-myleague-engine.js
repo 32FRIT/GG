@@ -48,6 +48,11 @@
   /* نفس الدوري بيتكتب بأكتر من اسم في الكتالوج (EPL / SerieA / Ligue1 / Saudi)،
      ولو أخدنا الاسم زي ما هو الكروت دي بتقع من النادي وعدد كارته يطلع ناقص. */
   const LEAGUE_ALIAS = { epl: "Premier League", seriea: "Serie A", ligue1: "Ligue 1", saudi: "Saudi Pro League" };
+  /* أندية موجودة في كتالوج اللاعبين بس مش في الدوري الحالي — بتتشال من الموسم واللوبي
+     (الكروت بتاعة لاعيبتها بتفضل في السوق عادي). المفاتيح زي ما clubKey بيطلعها. */
+  const LEAGUE_NOT_IN = {
+    "premier-league": ["ipswichtown", "coventrycity", "hullcity"]
+  };
   function normLeague(name) {
     const key = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
     return LEAGUE_ALIAS[key] || name;
@@ -116,6 +121,23 @@
         };
       });
       clubs.sort(function (a, b) { return b.rating - a.rating || a.club.localeCompare(b.club); });
+      /* الدوري بيتعرض بعدد أنديته الحقيقي (def.size) مش بعدد الأندية اللي في كتالوج اللاعبين:
+         الكتالوج فيه أندية مش في الدوري الحالي (وهي اللي كانت بتخلي البريميرليج ٢١ نادي)،
+         فبنشيلها الأول وبعد كده بنسيب أقوى عدد الأندية المطلوب. */
+      /* أندية مش في الدوري الحالي بتتأخر لآخر الترتيب بدل ما تتشال خالص: لو الدوري
+         ناقص أندية حقيقية (مالهاش كروت في الكتالوج) بيكمل العدد منها بدل ما يبقى أقل. */
+      const notInLeague = LEAGUE_NOT_IN[def.id] || [];
+      const kept = notInLeague.length
+        ? clubs.slice().sort(function (a, b) {
+          const ea = notInLeague.indexOf(clubKey(a.club)) === -1 ? 0 : 1;
+          const eb = notInLeague.indexOf(clubKey(b.club)) === -1 ? 0 : 1;
+          return ea - eb || b.rating - a.rating || a.club.localeCompare(b.club);
+        })
+        : clubs;
+      /* slice() مهم: من غير كده kept بتبقى نفس مصفوفة clubs وبنفضّيها بنفسنا */
+      const finalClubs = def.size && kept.length > def.size ? kept.slice(0, def.size) : kept.slice();
+      clubs.length = 0;
+      finalClubs.forEach(function (c) { clubs.push(c); });
       /* مجموعة الدوري: كل لاعيبة الدوري ده بس، هي اللي بيتشترى منها لفريقك.
          دوري مالوش لاعيبة كفاية (11 + 4) بيتقفل ويظهر «قريبًا». */
       const seen = {}, pool = [];

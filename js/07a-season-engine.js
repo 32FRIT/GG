@@ -13,7 +13,7 @@
   const ROUNDS = 9;               /* احتياطي: عدد الجولات = عدد أندية الدوري - ١ */
   const START_BUDGET = 6000;
   const TRAIN_MAX = 3;            /* أقصى تقوية للاعب الواحد في الموسم */
-  const FORMATION_POOL = ["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "4-3-3 (2)"];
+  const FORMATION_POOL = ["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "4-1-2-3"];
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const now = () => Date.now();

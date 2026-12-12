@@ -341,6 +341,8 @@
 .trade-count{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:rgba(4,21,13,.22);font-size:11px;font-weight:900;line-height:16px;text-align:center}
 .trade-timer{font-size:10px;font-weight:800;opacity:.78;white-space:nowrap}
 .trade-status{font-size:10px;font-weight:800;text-align:center;color:var(--mu);margin-top:-4px}
+.trade-market-price{display:block;font-size:9.5px;font-weight:800;text-align:center;color:var(--mu);margin-top:-2px}
+.trade-stale{display:block;font-size:9.5px;font-weight:900;text-align:center;color:#e05252;margin-top:-2px}
 .trade-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px}
 .trade-row .trade-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .trade-row .trade-main b{font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -411,14 +413,28 @@
         ? row.status === "sold" ? "اتباع" : "اتلغى"
         : "";
       const timer = tradeTimerHTML(row);
+      /* سعر الكارت دلوقتي من نفس معادلة js/01-data.js. سعر العرض بيتكتب من البائع وقت
+         العرض وبيتحفظ على السيرفر، فممكن يبقى مختلف عن سعر السوق (البائع بيقدر يزوّد
+         لحد +50%). لو العرض بقى برّه المدى المسموح (عرض قديم اتعمل قبل تحديث الأسعار)
+         بنعلّمه «سعر قديم» ومابنبيعش بيه. */
+      const marketPrice = Number(player.price) || 0;
+      const stale = !tradePriceAllowed(player, price);
+      const priceNote = stale
+        ? `<small class="trade-stale">سعر قديم · سعر السوق ${formatCoins(marketPrice)} 🪙</small>`
+        : marketPrice && marketPrice !== price
+          ? `<small class="trade-market-price">سعر السوق ${formatCoins(marketPrice)} 🪙</small>`
+          : "";
       const action = mine
         ? row.status === "open"
           ? `<button class="btn g sm market-price" type="button" data-trade-cancel="${id}">إلغاء</button>`
           : ""
-        : `<button class="btn g sm market-price" type="button" data-trade-buy="${id}">اشتري</button>`;
+        : stale
+          ? `<button class="btn g sm market-price" type="button" disabled>سعر قديم</button>`
+          : `<button class="btn g sm market-price" type="button" data-trade-buy="${id}">اشتري</button>`;
       return `<div class="market-item player-market-card" data-market-search-item>
         ${cardHTML(player, "market-player-card")}
         <small class="market-item-price">${formatCoins(price)} 🪙${timer ? ` ${timer}` : ""}</small>
+        ${priceNote}
         ${status ? `<small class="trade-status">${status}</small>` : ""}
         ${action}
       </div>`;
@@ -546,6 +562,10 @@
       if (!player) return toast("الكارت ده مش موجود في اللعبة");
       const price = Math.floor(Number(listing.price));
       if (!(price > 0)) return toast("سعر العرض غير صالح");
+      /* عرض قديم بسعر برّه مدى سعر الكارت الحالي: بنرفض بدل ما نخصم رقم مش من المعادلة */
+      if (!tradePriceAllowed(player, price)) {
+        return toast(`العرض ده بسعر قديم · سعر السوق ${formatCoins(Number(player.price) || 0)} 🪙`);
+      }
       if (guestProgress.coins < price) return toast("رصيد الكوينز غير كافٍ");
       openCenteredCardDialog({
         title: `شراء ${esc(player.n)} من تريد`,

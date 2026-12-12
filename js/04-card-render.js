@@ -672,6 +672,25 @@
       });
       return `<span class="fc-stats" aria-hidden="true"><svg viewBox="0 0 600 732" preserveAspectRatio="none" style="--si:${ink}">${g}</svg></span>`;
     }
+    /* الكارت كان بيبان مربع أسود فاضي لحد ما صورة اللاعب تحمّل. بدل السواد بنحط
+       خلفية متدرجة بلمعة خفيفة، وبتقف أول ما الصورة ترسم (is-loaded). */
+    (function injectCardSkeletonCss() {
+      if (typeof document === "undefined" || document.getElementById("gg-card-skeleton-style")) return;
+      const st = document.createElement("style");
+      st.id = "gg-card-skeleton-style";
+      st.textContent = `
+.fc-card-art{background:linear-gradient(100deg,#0f2419 0%,#1c3d2c 38%,#27543c 50%,#1c3d2c 62%,#0f2419 100%);background-size:240% 100%;animation:gg-card-skel 1.5s ease-in-out infinite}
+.fc-card-art.is-loaded{animation:none;background:none}
+@keyframes gg-card-skel{0%{background-position:130% 0}100%{background-position:-30% 0}}
+@media (prefers-reduced-motion: reduce){.fc-card-art{animation:none}}`;
+      document.head.appendChild(st);
+    })();
+    /* load مابيفقّش للفوق، فبنسمعه في مرحلة الالتقاط عشان نوقف اللمعة أول ما الصورة توصل */
+    document.addEventListener("load", event => {
+      const img = event.target;
+      if (img && img.classList && img.classList.contains("fc-card-art")) img.classList.add("is-loaded");
+    }, true);
+
     (function injectStatsCss() {
       if (typeof document === "undefined" || document.getElementById("gg-card-stats-style")) return;
       const st = document.createElement("style");
