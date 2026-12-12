@@ -629,15 +629,17 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   }
   function asHumanOpponent(opp, myRating) {
     if (!opp || opp.name) return opp;
+    /* المطابقة بالريتينج: الخصم جوه نفس بوابة اللاعبين الحقيقيين (±150) */
     const base = Number(myRating) || 1000;
     let rating = Number(opp.rating) || base;
-    /* البوابة: الخصم قريب من ريتينجك (±150) */
     if (Math.abs(rating - base) > 150) {
       const step = 40 + Math.floor(Math.random() * 105);
       rating = base + (rating > base ? step : -step);
     }
     const out = Object.assign({}, opp, { rating: rating, name: humanName(), human: true });
-    if (opp.strength !== undefined && EN && typeof EN.teamTarget === "function") out.strength = EN.teamTarget(rating);
+    /* فرقة الخصم بتتبني من الريتينج نفسه (opponentLevel → teamTarget) زي أي ماتش
+       لييج، فبنشيل أي قوة فريق جاهزة جاية مع الخصم عشان ما تتحسبش مكانه */
+    delete out.strength;
     return out;
   }
 
