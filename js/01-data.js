@@ -66,6 +66,7 @@
         suggestedPrice: player.suggestedPrice,
         rarity: player.rarity,
         isIcon: player.isIcon,
+        pop: Number.isFinite(player.pop) ? player.pop : undefined,
         art: player.art,
         stats: player.stats && typeof player.stats === "object" ? player.stats : null,
         statColor: typeof player.statColor === "string" ? player.statColor : "",
@@ -228,6 +229,107 @@
       (!Number.isSafeInteger(coach.suggestedPrice) || coach.suggestedPrice <= 0))) {
       fatalStartup("كل مدرب من غير سعر سوق لازم يكون له سعر مقترح.");
     }
+
+    /* ================= أسعار الكروت: المصدر الوحيد =================
+       سعر أي كارت بيتحسب من تقييمه ومركزه وندره وشعبيته، مش رقم مكتوب بالإيد في الداتا.
+       أي كارت جديد يدخل data/custom-players.js بياخد سعره لوحده من غير ما حد يلمسه.
+       سعر اللاعب = أساس(التقييم) × الشعبية × المركز × مضاعف الأيقونة × السبشيال
+       وسعر المدرب = أساس المدرب(التقييم) × معامل الأسطورة.
+       كل الأرقام اللي تحت هي اللي اتفقنا عليها، وبتتظبط من هنا بس. */
+    const PRICE_ANCHORS = {
+      88: 290000, 89: 780000, 90: 1050000, 91: 1350000, 92: 1650000,
+      93: 1950000, 94: 2050000, 95: 2150000, 96: 2200000, 97: 2250000, 98: 2300000
+    };
+    const PRICE_LOW_STEP = 1.13;      /* تحت 88: +13% لكل نقطة */
+    const PRICE_TOP_STEP = 1.02;      /* فوق 98 */
+    const PRICE_POSITION = { GK: 0.92, CB: 0.96, LB: 0.96, RB: 0.96, CDM: 1, CM: 1, LM: 1, RM: 1, CAM: 1.08, LW: 1.08, RW: 1.08, ST: 1.08 };
+    const PRICE_POPULARITY_DEFAULT = 50;   /* الشعبية 0–100؛ لحد ما حقل الشعبية يدخل الداتا كله 50 */
+    /* الشعبية 50 = محايد (×1.00)، 100 = ×1.25، 0 = ×0.75. الأساس مرفوع بـ1.10
+       عشان الكارت اللي شغال بالافتراضي 50 يفضل بنفس السعر اللي اتفقنا عليه بالظبط. */
+    const PRICE_POPULARITY_NEUTRAL = 1.10;
+    const popularityFactor = pop => 1 + (pop - 50) / 100 * 0.5;
+    const PRICE_SPECIAL_MULT = 1.10;
+    const PRICE_ICON_BASE = 1.40;     /* مضاعف الأيقونة فوق 87 */
+    const PRICE_ICON_STEP = 0.025;    /* +2.5% لكل نقطة فوق 87 */
+    const PRICE_BIG_CLUBS = new Set([
+      "Real Madrid", "Barcelona", "Manchester City", "Liverpool", "Bayern Munich",
+      "Paris Saint-Germain", "Manchester United", "Arsenal", "Chelsea",
+      "Juventus", "AC Milan", "Inter Milan"
+    ]);
+    /* المدرب: 80 ألف × 1.22^(التقييم−80) لحد 87، وبعدها نقاط مثبتة (سقف المدرب الكبير)،
+       ومعامل الأسطورة 2.5 للستة الكبار. المدرب 90 = لاعب 90 بالظبط. */
+    const COACH_PRICE_BASE = 80000, COACH_PRICE_STEP = 1.22, COACH_LEGEND_MULT = 2.5;
+    const COACH_PRICE_ANCHORS = { 88: 550000, 89: 800000, 90: 1200000, 91: 1420000, 92: 1690000, 93: 2000000 };
+    /* الستة الكبار بالاسم الكامل بالظبط (مش بحث بالجزء، عشان "Davide Ancelotti" ميبقاش أسطورة). */
+    const COACH_LEGEND_NAMES = new Set([
+      "pep guardiola", "zinedine zidane", "johan cruyff", "carlo ancelotti",
+      "arsene wenger", "alex ferguson", "jurgen klopp"
+    ]);
+    const normalizeName = text => String(text || "").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+    const isLegendCard = card => !!card &&
+      (card.isIcon === true || card.era === "L" || card.rarity === "legendary");
+    const roundCardPrice = value => {
+      if (!Number.isFinite(value) || value <= 0) return 0;
+      if (value >= 1000000) return Math.round(value / 50000) * 50000;
+      if (value >= 100000) return Math.round(value / 5000) * 5000;
+      if (value >= 10000) return Math.round(value / 1000) * 1000;
+      return Math.max(500, Math.round(value / 500) * 500);
+    };
+    const basePlayerPrice = rating => {
+      const r = Math.max(1, Math.min(120, Math.round(Number(rating) || 0)));
+      if (PRICE_ANCHORS[r]) return PRICE_ANCHORS[r];
+      if (r < 88) return PRICE_ANCHORS[88] * Math.pow(PRICE_LOW_STEP, r - 88);
+      return PRICE_ANCHORS[98] * Math.pow(PRICE_TOP_STEP, r - 98);
+    };
+    const cardPopularity = card => {
+      let pop = card && Number.isFinite(card.pop) ? card.pop : PRICE_POPULARITY_DEFAULT;
+      if (card && card.rarity === "legendary") pop += 35;
+      if (card && card.rarity === "special") pop += 20;
+      if (card && PRICE_BIG_CLUBS.has(String(card.club || ""))) pop += 8;
+      return Math.max(0, Math.min(100, pop));
+    };
+    const cardPriceFor = card => {
+      if (!card) return 0;
+      const rating = Math.round(Number(card.r) || 0);
+      const role = String(card.role || card.p || "").toUpperCase();
+      const legend = isLegendCard(card);
+      let value = basePlayerPrice(rating) * PRICE_POPULARITY_NEUTRAL * popularityFactor(cardPopularity(card));
+      value *= PRICE_POSITION[role] || 1;
+      if (legend && rating > 87) value *= PRICE_ICON_BASE + PRICE_ICON_STEP * (rating - 87);
+      else if (card.rarity === "special") value *= PRICE_SPECIAL_MULT;
+      return roundCardPrice(value);
+    };
+    const coachBasePrice = rating => {
+      if (COACH_PRICE_ANCHORS[rating]) return COACH_PRICE_ANCHORS[rating];
+      if (rating < 88) return COACH_PRICE_BASE * Math.pow(COACH_PRICE_STEP, rating - 80);
+      return COACH_PRICE_ANCHORS[93] * Math.pow(1.05, rating - 93);
+    };
+    const coachPriceFor = coach => {
+      if (!coach) return 0;
+      const rating = Math.max(60, Math.min(99, Math.round(Number(coach.r) || 0)));
+      let value = coachBasePrice(rating);
+      if (COACH_LEGEND_NAMES.has(normalizeName(coach.n))) value *= COACH_LEGEND_MULT;
+      return roundCardPrice(value);
+    };
+    /* السعر بيتكتب على الكروت والمدربين مرة واحدة وقت التحميل، فكل الشاشات
+       (السوق، تريد، التخلي 30%، الباكات، المدربين) بتقرا نفس الرقم من غير تعديل فيها. */
+    P.forEach(player => { player.price = cardPriceFor(player); });
+    COACHES.forEach(coach => { coach.price = coachPriceFor(coach); });
+    /* كروت باكات الهدايا (packs/gg-packs.js) بتتحمّل قبل الملف ده، فبتتسعّر هنا
+       بنفس المعادلة — مفيش كارت في اللعبة بسعر من بره المعادلة. */
+    if (window.GG_PACKS) {
+      Object.keys(window.GG_PACKS).forEach(id => {
+        const pack = window.GG_PACKS[id];
+        (pack && Array.isArray(pack.players) ? pack.players : []).forEach(player => {
+          const price = cardPriceFor(player);
+          if (Number.isSafeInteger(price) && price > 0) player.price = price;
+        });
+      });
+    }
+    window.ggCardPriceFor = cardPriceFor;
+    window.ggCoachPriceFor = coachPriceFor;
     const COACH_TIER = {
       legendary: { name: "أسطوري", color: "var(--gold)" },
       regular: { name: "عادي", color: "var(--ac)" },
@@ -512,5 +614,3 @@
     };
     const coachPrice = coach => coach.price;
     const BENCH_SLOT_POSITIONS = ["G", "D", "M", "F", ...Array(8).fill(null)];
-
-

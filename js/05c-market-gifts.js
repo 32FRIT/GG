@@ -23,13 +23,17 @@
       F: { name: "الهجوم", icon: "⚽" }
     };
     const SP_GROUP_ORDER = ["G", "D", "M", "F"];
-    /* حزم التقييم: كارت مقلوب عليه التقييم، بتطلع لاعب عشوائي (أي مركز) في المدى ده. عدّل الأسعار والمدى من هنا */
+    /* حزم التقييم: قاعدة واحدة بس 70/30 — 70% من الشريحة اللي على اسم الباك،
+       و30% من باقي الكروت (كل الأنواع، من غير أيقونات فوق 87). مفيش أي نسب تانية. */
+    const PACK_ICON_MAX = 87;      /* أيقونة فوق 87 ممنوعة من الباكات */
+    const PACK_RATING_CAP = 94;    /* أي كارت 94 أو أعلى ممنوع، حتى لو مش أيقونة (للمستقبل) */
+    const PACK_MAIN_SHARE = 0.70;
     const RATING_PACKS = [
-      { id: "r80", label: "80+", min: 80, max: 82, price: 50000 },
-      { id: "r82", label: "82+", min: 82, max: 85, price: 150000 },
-      { id: "r85", label: "85+", min: 85, max: 88, price: 500000 },
-      { id: "r90", label: "90+", min: 90, max: 91, price: 3000000 },
-      { id: "r92", label: "92+", min: 92, max: 93, price: 5000000 }
+      { id: "r80", label: "80+", min: 80, max: 84, price: 125000 },
+      { id: "r82", label: "82+", min: 82, max: 84, price: 140000 },
+      { id: "r85", label: "85+", min: 85, max: 89, price: 285000 },
+      { id: "r90", label: "90+", min: 90, max: 92, price: 1150000 },
+      { id: "r92", label: "92+", min: 92, max: 93, price: 1550000 }
     ];
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* باكة الأسبوع المميزة: مجانية، بتتفتح لما اللاعب يخلص 7 أيام دخول ورا بعض.
@@ -371,8 +375,47 @@
     }
 
     /* --- حزم التقييم --- */
+    /* الممنوع من الباكات: أي أيقونة/أسطورة فوق 87 (طريقها السوق)، وأي كارت 94 أو أعلى. */
+    const isPackExcluded = card => !!card && (
+      card.r >= PACK_RATING_CAP ||
+      (card.r > PACK_ICON_MAX && (card.isIcon === true || card.era === "L" || card.rarity === "legendary")));
+    /* النسخ المكررة مسموحة، فالحوض مش بيقفل ومفيش فلتر "الكارت مش مملوك". */
+    const packBandPool = band => P.filter(p => p.r >= band.min && p.r <= band.max && !isPackExcluded(p));
+    /* 70/30 بس: الشريحة اللي على اسم الباك + باقي الكروت. لو حوض شريحة فضيت، نسبتها تروح للتانية. */
+    function ratingPackBands(pack) {
+      const mainPool = packBandPool({ min: pack.min, max: pack.max });
+      const restPool = packBandPool({ min: 1, max: 99 })
+        .filter(p => p.r < pack.min || p.r > pack.max);
+      const bands = [
+        { label: pack.min + "–" + pack.max, share: PACK_MAIN_SHARE, pool: mainPool },
+        { label: "أي كارت تاني", share: 1 - PACK_MAIN_SHARE, pool: restPool }
+      ];
+      bands.forEach((band, index) => {
+        if (band.pool.length) return;
+        const other = bands[1 - index];
+        if (other && other.pool.length) { other.share += band.share; band.share = 0; }
+      });
+      return bands.filter(band => band.share > 0 && band.pool.length);
+    }
     function ratingPackPool(pack) {
-      return P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p));
+      return ratingPackBands(pack).reduce((all, band) => all.concat(band.pool), []);
+    }
+    function ratingPackOddsText(pack) {
+      return ratingPackBands(pack)
+        .map(band => Math.round(band.share * 1000) / 10 + "% " + band.label)
+        .join(" · ");
+    }
+    function drawRatingPackPlayer(pack) {
+      const bands = ratingPackBands(pack);
+      if (!bands.length) return null;
+      const total = bands.reduce((sum, band) => sum + band.share, 0);
+      let roll = Math.random() * total;
+      for (const band of bands) {
+        if (roll < band.share) return band.pool[Math.floor(Math.random() * band.pool.length)];
+        roll -= band.share;
+      }
+      const last = bands[bands.length - 1];
+      return last.pool[Math.floor(Math.random() * last.pool.length)];
     }
     function buyRatingPack(id) {
       const pack = RATING_PACKS.find(x => x.id === id);
@@ -380,9 +423,8 @@
       if (!pack) return;
       if (!club) return toast("اختار تشكيلتك الأول");
       if (guestProgress.coins < pack.price) return toast("رصيد الكوينز غير كافٍ");
-      const pool = ratingPackPool(pack);
-      if (!pool.length) return toast("خلاص جمعت كل لاعبين الحزمة دي");
-      const player = pool[Math.floor(Math.random() * pool.length)];
+      const player = drawRatingPackPlayer(pack);
+      if (!player) return toast("مفيش كروت متاحة في الحزمة دي");
       const previous = snapshotClubProgress();
       const previousStore = loadClubStore();
       ggCoinTag("spend", "pack_rating");
@@ -408,9 +450,11 @@
 
     /* --- باكة الأسبوع المميزة --- */
     function premiumPackPool() {
-      const pool = P.filter(p => p.r >= PREMIUM_PACK.min && p.r <= PREMIUM_PACK.max && !spOwned(p));
-      /* لو معاه كل اللي في المدى: بنوسّع لفوق بدل ما الباكت تبقى فاضية */
-      return pool.length ? pool : P.filter(p => p.r >= PREMIUM_PACK.min && !spOwned(p));
+      /* كل مسار بياخد كارت للباك بيعدي على isPackExcluded — من غير استثناء. */
+      const allowed = p => !spOwned(p) && !isPackExcluded(p);
+      const pool = P.filter(p => p.r >= PREMIUM_PACK.min && p.r <= PREMIUM_PACK.max && allowed(p));
+      /* لو معاه كل اللي في المدى: بنوسّع لفوق بدل ما الباكت تبقى فاضية (بنفس الاستبعاد) */
+      return pool.length ? pool : P.filter(p => p.r >= PREMIUM_PACK.min && allowed(p));
     }
     function openPremiumPack(done) {
       const club = guestProgress.club;
@@ -461,8 +505,8 @@
         <div class="bag-list">${RATING_PACKS.map(pk => {
           const n = ratingPackPool(pk).length;
           const off = !club || guestProgress.coins < pk.price || !n;
-          const note = !club ? "اختار تشكيلتك الأول" : !n ? "جمعت الكل" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
-          return `<div class="bag-card bag-${pk.id}"><div class="bag-text"><b class="bag-title">باك <span style="display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate">${pk.min === pk.max ? "" : ""}${pk.label.replace("+","")}<span>+</span></span></b><p class="bag-desc">لاعب واحد تقييمه من ${pk.min} لـ ${pk.max}، من أي مركز.</p>${note ? `<small class="bag-note">${note}</small>` : ""}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${pk.label}</span></div><button type="button" class="bag-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}>🪙 ${formatCoins(pk.price)}</button></div>`;
+          const note = !club ? "اختار تشكيلتك الأول" : !n ? "مفيش كروت متاحة" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
+          return `<div class="bag-card bag-${pk.id}"><div class="bag-text"><b class="bag-title">باك <span style="display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate">${pk.min === pk.max ? "" : ""}${pk.label.replace("+","")}<span>+</span></span></b><p class="bag-desc">كارت واحد من أي مركز · ${ratingPackOddsText(pk)}</p>${note ? `<small class="bag-note">${note}</small>` : ""}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${pk.label}</span></div><button type="button" class="bag-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}>🪙 ${formatCoins(pk.price)}</button></div>`;
         }).join("")}</div></div>`;
     }
 
