@@ -822,9 +822,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (typeof coach.onNetClosed === "function") {
       const origClosed = coach.onNetClosed;
       coach.onNetClosed = function () {
-        /* لازم تكون ماتش اتقفل فعلًا (matchId) وشاشة النتيجة هي اللي على الشاشة،
-           وإلا يبقى ده بحث قديم/اتصال اتقفل واللاعب واقف في مكان تاني خالص. */
-        if (!LEAVING && MATCH && MATCH.mode === "on" && !MATCH.done && MATCH.matchId && document.querySelector(".ggm-result")) {
+        /* لازم تكون ماتش اتقفل فعلًا (matchId) عشان مايتحسبش فوز انسحاب لبحة بحث
+           ما بقتش ماتش. الانسحاب في نص الماتش لسه بيتحسب فوز. */
+        if (!LEAVING && MATCH && MATCH.mode === "on" && !MATCH.done && MATCH.matchId) {
           const cg = CGS() || {};
           const snap = { matchId: MATCH.matchId, my: Number(cg.scoreMe || 0), opp: Number(cg.scoreOpp || 0), seed: cg.seed };
           MATCH.done = true;
