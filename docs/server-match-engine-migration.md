@@ -67,3 +67,16 @@ The adapter is responsible for preserving the engine's existing formulas and eve
 - Do not run schema imports or broad table replacements. Inspect RLS, constraints, and existing tickets before any additive migration.
 - Do not change `main`, GitHub Pages production, coins, inventory, ownership, guest progress, or reward RPCs as part of the match-engine rollout.
 - A branch build is not a valid test build until the server endpoint it calls is deployed to an isolated environment and the full integration suite passes.
+
+
+## Transport foundation added
+
+The isolated branch now contains `js/16-server-match.js`, loaded after the existing mode-specific server adapters. It exposes `window.GGMatchServer` with the transport-only operations:
+
+- `create(setup)`
+- `advance(targetMinute)`
+- `command(command)`
+- `snapshot()`
+- `finish()` and `abandon()`
+
+The module deliberately contains no match calculations and does not replace any local engine by itself. It is inert until a mode calls it. The expected server contract uses a server-owned session ID and sequence number; commands carry an idempotency ID and are checked against the expected sequence. The `gg-match` Edge Function and its persistent session storage are not implemented or deployed yet, so this adapter is not active in gameplay.
