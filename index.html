@@ -93,6 +93,26 @@
       var UPDATE_QUIET_KEY = "gg_update_quiet";
       var UPDATE_SKIP_KEY = "gg_update_skip";
       var UPDATE_LOOP_MS = 30000;
+      var UPDATE_QUIET_COUNT_KEY = "gg_update_quiet_count";
+
+      /* نسخة الشل اللي الصفحة فتحت بيها. بنقارنها وقت أي controllerchange عشان
+         مانعملش reload إلا لو فيه نسخة جديدة فعلًا — الـworker ممكن يتعاد تركيبه
+         على نفس النسخة، وساعتها أي reload هو لوب مالوش آخر. */
+      var SHELL_AT_BOOT = "";
+      function shellCachesSig() {
+        try {
+          return caches.keys().then(function (keys) {
+            return keys.filter(function (key) { return key.indexOf("gg-shell-") === 0; }).sort().join(",");
+          }, function () { return ""; });
+        } catch (error) { return Promise.resolve(""); }
+      }
+      shellCachesSig().then(function (sig) { SHELL_AT_BOOT = sig; });
+      function quietReloadCount() {
+        try { return Number(sessionStorage.getItem(UPDATE_QUIET_COUNT_KEY) || 0) || 0; } catch (error) { return 0; }
+      }
+      function bumpQuietReload() {
+        try { sessionStorage.setItem(UPDATE_QUIET_COUNT_KEY, String(quietReloadCount() + 1)); } catch (error) { }
+      }
 
       navigator.serviceWorker.register("./sw.js").then(function (reg) {
         document.addEventListener("visibilitychange", function () {
@@ -230,13 +250,21 @@
         /* اللاعب اختار «دخول على أي حال»: مانعرضش الشريط تاني في نفس الجلسة */
         if (state.skip) return;
         var recent = !!state.pressedAt && (Date.now() - state.pressedAt < UPDATE_LOOP_MS);
-        /* رجع تاني بعد الدوسة على طول: reload هادي مرة واحدة بدل ما نلف في لوب */
-        if (recent && !state.quiet) {
-          writeUpdateState({ quiet: 1 });
-          location.reload();
-          return;
-        }
-        showUpdateBar(recent);
+        shellCachesSig().then(function (sig) {
+          /* نفس نسخة الشل: الـcontrollerchange ده مش تحديث حقيقي (الـworker اتعاد تركيبه)،
+             وأي reload هنا بيلف على نفسه للأبد. */
+          if (sig && sig === SHELL_AT_BOOT) return;
+          /* مش قادرين نتأكد من النسخة: نعرض البوابة بس، من غير أي reload تلقائي */
+          if (!sig) { showUpdateBar(recent); return; }
+          /* تحديث حقيقي: reload هادي واحد في الجلسة (وبنفس تنظيف زرار «تحديث الآن»)، وبعدها البوابة */
+          if (recent && !state.quiet && quietReloadCount() < 1) {
+            bumpQuietReload();
+            writeUpdateState({ quiet: 1 });
+            clearShellCachesAndWorkers().then(function () { location.reload(); }, function () { location.reload(); });
+            return;
+          }
+          showUpdateBar(recent);
+        });
       });
     });
   }

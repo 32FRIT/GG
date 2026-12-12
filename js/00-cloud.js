@@ -451,6 +451,15 @@
     } finally { state.paused = false; }
   }
 
+  /* سحبنا نفس نسخة السحابة قبل شوية في نفس الجلسة؟ */
+  var ADOPT_ONCE_KEY = "gg_cloud_adopt_once";
+  function adoptedRecently() {
+    try { return Date.now() - (Number(sessionStorage.getItem(ADOPT_ONCE_KEY)) || 0) < 60000; } catch (e) { return false; }
+  }
+  function markAdopted() {
+    try { sessionStorage.setItem(ADOPT_ONCE_KEY, String(Date.now())); } catch (e) { }
+  }
+
   function adoptCloud(row, data) {
     applyData(data);
     var meta = getMeta();
@@ -464,6 +473,11 @@
     state.lastSyncAt = Date.now();
     state.ready = true;
     paintBadge("ok");
+    /* لو التقدم المحلي لسه «فاضي» بعد السحب (زي حساب من غير gg_guest_progress_v1)،
+       أي reload هنا بيرجّع نفس الحالة ويلف على نفسه للأبد. بنسحب مرة واحدة في الجلسة
+       والبيانات بتتطبق فوق خلاص — من غير reload تاني. */
+    if (adoptedRecently()) return;
+    markAdopted();
     safeToast("تم تنزيل تقدم الحساب");
     setTimeout(function () { location.reload(); }, 400);
   }
@@ -649,7 +663,9 @@
         state.pushedSig = localSig;
         return;
       }
-      if (progressEmpty(localData)) { adoptCloud(row, cloudData); return; }
+      /* نفس نسخة السحابة اتسحبت قبل شوية والجهاز لسه فاضي: مفيش داعي نسحب تاني
+         (ده اللي كان بيعمل reload لا نهائي على جهاز جديد). */
+      if (progressEmpty(localData) && !adoptedRecently()) { adoptCloud(row, cloudData); return; }
       if (progressEmpty(cloudData)) { return pushNow({ force: true }); }
       /* المالك شحن كوينز من لوحة التحكم: ندمج الشحن بدل ما نسأل اللاعب */
       if (cloudChanged && applyOwnerGrant(cloudData, localData)) { return; }
