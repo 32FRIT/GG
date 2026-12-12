@@ -139,20 +139,42 @@
       });
   }
 
-  function startSeason(leagueId, club, lobbyId, retried) {
+  /* موسم شغال بالفعل: بنسأل اللاعب قبل ما نأرشف موسمه ونبدأ غيره. */
+  function confirmNewSeason(info, onYes) {
+    const r = Number(info && info.round) || 0;
+    const club = (info && info.club) ? String(info.club) : "";
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>عندك موسم شغال</b>' +
+      '<p>' + (club ? ('مع ' + esc2(club) + ' ') : '') + 'في الجولة ' + (r + 1) +
+      '. لو بدأت موسم جديد، الموسم ده هيتأرشف وتلعب من الأول.</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn danger" data-yes="1">ابدأ موسم جديد</button>' +
+      '<button type="button" class="ss-btn ghost" data-no="1">رجوع للموسم الحالي</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); screenSeasonHub(); };
+    sheet.querySelector("[data-yes]").onclick = function () { sheet.remove(); onYes(); };
+  }
+
+  function startSeason(leagueId, club, lobbyId, confirmed) {
     /* الموسم بيبدأ على السيرفر لو اللاعب مسجل دخول */
     if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
       toast("بنبدأ الموسم على السيرفر…");
-      window.ggSeasonServer.start(leagueId, club, lobbyId).then(function (res) {
+      window.ggSeasonServer.start(leagueId, club, lobbyId, confirmed === true).then(function (res) {
         S = res.state; EN.save(S);
         toast("يلا بينا مع " + club);
         return screenSeasonHub();
       }, function (err) {
-        /* في موسم شغال بالفعل: بنأرشفه ونبدأ من جديد بدل ما نقف */
+        /* موسم شغال بالفعل: بنسأل اللاعب الأول — مفيش أرشفة بالسكوت. */
         const code = String((err && (err.code || err.message)) || "");
-        if (!retried && code.indexOf("season_exists") >= 0) {
-          return window.ggSeasonServer.abandon().then(function () {
-            return startSeason(leagueId, club, lobbyId, true);
+        if (confirmed !== true && code.indexOf("season_exists") >= 0) {
+          return confirmNewSeason((err && err.payload) || {}, function () {
+            return window.ggSeasonServer.abandon().then(function () {
+              return startSeason(leagueId, club, lobbyId, true);
+            });
           });
         }
         toast("السيرفر مش متاح — الموسم مش هيبدأ دلوقتي");
@@ -1960,7 +1982,10 @@
       /* موسم قديم (أي دوري/نادي/لوبي) بيتأرشف، والموسم الجديد بيبدأ من الصفر:
          تشكيلة النادي الأصلية، جولة ١، جدول صفر. */
       return startSeason(LOBBY_LEAGUE, club, lobbyId);
-    }, function () { return startSeason(LOBBY_LEAGUE, club, lobbyId); });
+    }, function () {
+      /* مش عارفين موسمه الحالي (الشبكة قطعت): مبنبدأش موسم جديد بالسكوت عشان ما نضيعش موسمه. */
+      toast("السيرفر مش متاح — جرب تاني بعد شوية");
+    });
   }
 
   window.ggSeason = {

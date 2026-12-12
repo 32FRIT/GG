@@ -104,8 +104,8 @@
     });
   }
 
-  function start(league, club, lobby) {
-    return call("start", { league: league, club: club, lobby: lobby || "" }).then(function (res) {
+  function start(league, club, lobby, confirm) {
+    return call("start", { league: league, club: club, lobby: lobby || "", confirm: confirm === true }).then(function (res) {
       ticket = null;
       return res;
     });
