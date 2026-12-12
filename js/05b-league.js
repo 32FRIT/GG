@@ -1204,6 +1204,12 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       } else if (r.status === "mismatch") {
         paintReport(`<i class="lg-chip n">—</i>`);
         toast("النتيجة اتلغت: الجهازين مختلفين");
+      } else if (r.status === "report_locked") {
+        paintReport(`<i class="lg-chip n">—</i>`);
+        toast("تم تثبيت تقريرك الأول، ومش مسموح تغييره");
+      } else if (r.status === "void") {
+        paintReport(`<i class="lg-chip n">—</i>`);
+        toast("المباراة اتلغت لعدم اكتمال تأكيد النتيجة");
       } else {
         paintReport(`<i class="lg-chip n">—</i>`);
         toast("المباراة مش مسجلة");
