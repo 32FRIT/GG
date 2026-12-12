@@ -1221,7 +1221,7 @@
       '<div class="ss-seats">' + takenHTML + '</div></section>' +
       (!mine && free.length ? '<section class="ss-box"><div class="ss-box-head"><b>' +
           (waiting ? 'فرق فاضية' : 'فرق فاضية — تقدر تدخل بيها') + '</b><span>' + free.length + '</span></div>' +
-        (waiting ? '' : '<p class="ss-empty">الليج بدأ، بس الأماكن اللي محدش خدها لسه مفتوحة. هتبدأ موسمك من الجولة ١.</p>') +
+        (waiting ? '' : '<p class="ss-empty">الليج بدأ، بس الأماكن اللي محدش خدها لسه مفتوحة. هتبدأ من جولة الليج الحالية.</p>') +
         '<div class="ss-free-list">' + freeHTML + '</div></section>' : '') +
       acts + '</main>',
       function () {
@@ -1254,7 +1254,8 @@
       LOBBY = st;
       const late = window.__lastJoin && window.__lastJoin.late;
       const round = Number((window.__lastJoin && window.__lastJoin.round) || st.round || 0);
-      toast(late ? ("دخلت الليج — بتبدأ من الجولة ١" + (round > 0 ? " والليج في الجولة " + round : "")) : ("خدت " + club));
+      /* الدخول المتأخر: بيكمّل من جولة الليج الحالية (الجولات اللي فاتت اتحسبت CPU على السيرفر) */
+      toast(late ? ("دخلت الليج — بتبدأ من الجولة " + (round + 1)) : ("خدت " + club));
       screenSeasonLobby(LOBBY_LEAGUE);
     }, function (err) {
       const code = String((err && (err.code || err.message)) || "");
