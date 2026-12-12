@@ -1639,7 +1639,7 @@
     paint('<main class="ss ss-leagues">' +
       pageHeader("الليجات") +
       '<p class="ss-lead">اختار دوري، خد فريق</p>' +
-      '<div id="ssLeaguesBody"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
+      '<div class="ss-lg-wrap" id="ssLeaguesBody"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
       () => { el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); }; });
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
@@ -1661,34 +1661,6 @@
   function leagueLabel(id) {
     const l = EN.leagueById(id);
     return l ? (l.ar || l.name) : id;
-  }
-  function myLobbyBanner() {
-    const row = myLobbyRow();
-    if (!row) return "";
-    const mine = (row.table || []).find(s => s.me);
-    const club = mine ? mine.club : "";
-    const counts = EN.lobbyCounts(row);
-    const st = EN.lobbyStatus(row, mySeasonDone());
-    return '<section class="ss-mybox" id="ssMyBox" role="button" tabindex="0">' +
-      '<div class="ss-mybox-txt"><small>انت في لوبي</small>' +
-      '<b>' + esc2(leagueLabel(row.league)) + '</b>' +
-      '<span>' + esc2(club || "من غير فريق") + ' · ' + counts.humans + ' لاعب · ' + esc2(st.label) + '</span></div>' +
-      '<button type="button" class="ss-btn ghost ss-danger ss-mybox-leave" id="ssMyLeave">انسحاب</button>' +
-      '</section>';
-  }
-  /* انسحاب فوري من أي لوبي اللاعب فيه */
-  function leaveMyLobby(then) {
-    const row = myLobbyRow();
-    if (!row) return then ? then() : null;
-    window.ggSeasonServer.leaveLobby(row.id).then(function () {
-      LOBBY = null;
-      toast("انسحبت من لوبي " + leagueLabel(row.league));
-      return window.ggSeasonServer.lobbies().then(function (res) {
-        LEAGUE_ROWS = (res && res.lobbies) || [];
-        if (then) return then();
-        return screenSeasonLeagues();
-      }, function () { return screenSeasonLeagues(); });
-    }, function (err) { toast(lobbyErr(err)); });
   }
   /* كل دوري بيظهر في بوكس واحد بس: انتظار ← بتلعب ← لسه ما بدأش */
   function leagueGroups() {
@@ -1748,8 +1720,7 @@
       return '<span class="ss-lg-chip live" title="عدّى ' + played + ' جولة من ' + total + '">' + played + '/' + total + '</span>';
     };
     const openBadge = function () { return '<span class="ss-lg-chip open">ابدأ</span>'; };
-    box.innerHTML = myLobbyBanner() +
-      leagueBox("في حالة انتظار", g.wait, waitBadge) +
+    box.innerHTML = leagueBox("في حالة انتظار", g.wait, waitBadge) +
       leagueBox("الدوريات اللي بتلعب حالياً", g.live, liveBadge) +
       leagueBox("اللي لسه ما بدأش", g.open, openBadge);
     wireLeagues();
@@ -1772,10 +1743,6 @@
     root().querySelectorAll("[data-lg]").forEach(function (b) {
       b.onclick = function () { openLeagueLobby(b.dataset.lg); };
     });
-    const wrap = el("ssMyBox");
-    const leave = el("ssMyLeave");
-    if (leave) leave.onclick = function (ev) { ev.stopPropagation(); leaveMyLobby(); };
-    if (wrap) wrap.onclick = function () { const row = myLobbyRow(); if (row) openLeagueLobby(row.league); };
   }
 
   /* ---------- فتح لوبي الدوري ---------- */

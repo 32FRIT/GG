@@ -301,14 +301,14 @@
    مفيش سكرول في الصفحة خالص: الشاشة بارتفاع الفيو، الهيدر ثابت فوق،
    والقوايم هي اللي بتسكرول جوه بوكسها. */
 html:has(.ss){overflow:hidden}
-/* شاشتين الموسم اللي بقوا صفحات عادية: الصفحة هي اللي بتسكرول، مش شاشة مقفولة بسكرول جواها */
-html:has(.ss-leagues), html:has(.ss-lobby){overflow:auto}
+/* شاشة اللوبي بقت صفحة عادية: الصفحة هي اللي بتسكرول، مش شاشة مقفولة بسكرول جواها.
+   شاشة الليجات مش هنا: هي ٣ بوكسات بالظبط، كل واحد بسكرول جواه. */
+html:has(.ss-lobby){overflow:auto}
 #app:has(.ss){padding:0; min-height:0}
 .ss{min-height:0; height:100dvh; overflow:hidden; padding-bottom:calc(12px + var(--sab))}
-/* استثناء الليجات واللوبي: ارتفاع طبيعي، مفيش سكرول داخلي، والكروت بتكمل مع الصفحة */
-.ss.ss-leagues, .ss.ss-lobby{height:auto; max-height:none; min-height:100dvh; overflow:visible;
+/* استثناء اللوبي: ارتفاع طبيعي، مفيش سكرول داخلي، والكروت بتكمل مع الصفحة */
+.ss.ss-lobby{height:auto; max-height:none; min-height:100dvh; overflow:visible;
   padding-bottom:calc(18px + var(--sab))}
-.ss.ss-leagues > .ss-list{overflow:visible}
 /* كل شاشات الموسم: مساحة شريط الحالة + هيدر ثابت فوق */
 .ss{padding-top:calc(10px + var(--sat, 0px))}
 .ss > .ss-top{position:sticky; top:0; z-index:6}
@@ -513,14 +513,19 @@ html:has(.ss-leagues), html:has(.ss-lobby){overflow:auto}
 .ss-leagues .ss-list{display:flex; flex-direction:column; gap:8px}
 /* البوكسات التلاتة (في حالة انتظار / بتلعب حالياً / لسه ما بدأش) */
 .ss-leagues > .hdr{margin:0 2px}
+.ss-leagues > .hdr, .ss-leagues > .ss-lead{flex:0 0 auto}
+/* التلات بوكسات بيتقاسموا طول الشاشة بالتساوي، وكل واحد بيسكرول جواه لو الدوريات كتير */
+.ss-lg-wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:10px}
+.ss-lg-box{flex:1 1 0; min-height:0; display:flex; flex-direction:column; padding-bottom:2px}
+.ss-lg-box .ss-box-head{flex:0 0 auto}
+.ss-lg-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch; padding:2px 8px 8px}
 /* هيدر صفحة بعنوان في النص: عمودين متساويين حوالين العنوان، وزرار الرجوع في الطرف */
 .ss-hdr-center{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
 .ss-hdr-center .l{grid-column:2; min-width:0; text-align:center}
 .ss-hdr-center .pos{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ss-hdr-center #bk{grid-column:3; justify-self:end}
 .ss-hdr-sp{grid-column:1}
-.ss-lg-box{padding-bottom:2px}
-.ss-lg-list{padding:2px 8px 8px}
 /* عدّاد أول جولة: أرقام ثابتة العرض عشان النص ما يتحركش كل ثانية */
 .ss-lg-clock{font-variant-numeric:tabular-nums; direction:ltr; min-width:66px; text-align:center; letter-spacing:.5px}
 .ss-lg{position:relative; align-items:center}
