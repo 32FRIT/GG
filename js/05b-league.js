@@ -574,12 +574,15 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     let opp = EN && st.table ? EN.opponentOf(st.table) : null;
     const t0 = Date.now();
     let cancelled = false, ticket = null;
-    divisionSearchScreen(function () { cancelled = true; screenLeague(); });
+    /* جاي من البحث الأونلاين: مفيش شاشة بحث تانية، والخصم يظهر كلاعب */
+    const human = OPP_AS_PLAYER; OPP_AS_PLAYER = false;
+    if (!human) divisionSearchScreen(function () { cancelled = true; screenLeague(); });
     const showVersus = function () {
       if (cancelled) return;
-      const left = Math.max(0, DIV_SEARCH_MS - (Date.now() - t0));
+      const left = human ? 0 : Math.max(0, DIV_SEARCH_MS - (Date.now() - t0));
       setTimeout(function () {
         if (cancelled) return;
+        if (human) opp = asHumanOpponent(opp, st.off.rating);
         divisionVersusScreen(opp, function () {
           if (cancelled) return;
           if (ticket && ticket.seed) { window.__ggSeasonSeed = (ticket.seed >>> 0); window.__ggDivisionMatch = true; }
@@ -615,6 +618,29 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     return { id: null, name: null, club: (near && near.club) || null, rating: rating, real: false };
   }
 
+  /* الخصم البديل بيظهر كلاعب حقيقي: اسم لاعب عادي + نادي حقيقي + ريتينجه.
+     الاسم بيتولّد مرة واحدة للماتش ويمشي معاه في شاشة «ضد» والنتيجة. */
+  const HUMAN_FIRST = ["كريم", "أحمد", "محمود", "يوسف", "عمر", "زياد", "مصطفى", "مروان", "سيف", "حاتم", "شريف", "إسلام", "أدهم", "عمرو", "حسام", "نادر", "بلال", "خالد", "رامي", "وليد"];
+  const HUMAN_LAST = ["مصطفى", "سامي", "عادل", "حسن", "فتحي", "شعبان", "الليثي", "منصور", "سليم", "الشريف", "نبيل", "عبدالله", "رمضان", "جابر", "زكي", "طلعت", "فؤاد", "سعيد"];
+  function humanName() {
+    const a = HUMAN_FIRST[Math.floor(Math.random() * HUMAN_FIRST.length)];
+    const rest = HUMAN_LAST.filter(n => n !== a);
+    return a + " " + rest[Math.floor(Math.random() * rest.length)];
+  }
+  function asHumanOpponent(opp, myRating) {
+    if (!opp || opp.name) return opp;
+    const base = Number(myRating) || 1000;
+    let rating = Number(opp.rating) || base;
+    /* البوابة: الخصم قريب من ريتينجك (±150) */
+    if (Math.abs(rating - base) > 150) {
+      const step = 40 + Math.floor(Math.random() * 105);
+      rating = base + (rating > base ? step : -step);
+    }
+    const out = Object.assign({}, opp, { rating: rating, name: humanName(), human: true });
+    if (opp.strength !== undefined && EN && typeof EN.teamTarget === "function") out.strength = EN.teamTarget(rating);
+    return out;
+  }
+
   /* اسم الخصم: اسم اللاعب من حسابه لو موجود، وإلا fallback واضح — من غير أي اسم مولّد */
   function opponentLabel(opp) {
     if (!opp) return "الخصم";
@@ -625,6 +651,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   /* السطر الصغير تحت الاسم: نادي اللاعب، أو إنه كمبيوتر */
   function opponentSub(opp) {
     if (!opp) return "";
+    if (opp.human) return opp.club || "";
     if (!opp.real) return "خصم كمبيوتر";
     return opp.club || "";
   }
@@ -888,7 +915,12 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   const myUsername = () => { try { const s = window.ggCloud.session(); return String((s && (s.username || (s.user && s.user.username))) || "").toLowerCase(); } catch (e) { return ""; } };
   const CGS = () => window.ggCoach && window.ggCoach.state;
   const SEARCH_MAX_MS = 60000, TICK_MS = 4000, CONNECT_MS = 25000;
+  /* مفيش لاعب تاني متاح: بنستنى ده وبعدها بندخل ماتش عادي ضد خصم قريب من ريتينجك
+     من غير ما اللاعب يعرف إن الخصم مش بشر */
+  const SEARCH_FALLBACK_MS = 8000;
   let SEARCH = null;
+  /* الماتش الجاي بيتلعب كأن الخصم لاعب حقيقي (بيتحدد من البحث الأونلاين) */
+  let OPP_AS_PLAYER = false;
 
   function sideFromServer(r) {
     return { division: r.division, rating: r.my_rating !== undefined ? r.my_rating : r.rating, round_matches: r.round_matches, round_points: r.round_points };
@@ -977,21 +1009,15 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 
   function stopSearch() {
     if (!SEARCH) return;
-    clearInterval(SEARCH.iv); clearInterval(SEARCH.ui); clearTimeout(SEARCH.connT);
+    clearInterval(SEARCH.iv); clearInterval(SEARCH.ui); clearTimeout(SEARCH.connT); clearTimeout(SEARCH.fb);
     SEARCH.dead = true;
     SEARCH = null;
   }
 
-  function searchUI(title, sub, opts) {
-    const ai = opts && opts.ai;
-    app.innerHTML = `<div class="center" style="padding-top:40px"><div class="spin"></div>
+  function searchUI(title, sub) {
+    app.innerHTML = `<div class="center" id="lg-s-screen" style="padding-top:40px"><div class="spin"></div>
       <h2 style="font-size:20px;font-weight:900">${esc2(title)}</h2>
-      <p class="mu" style="font-size:13.5px;margin-top:8px" id="lg-s-sub">${esc2(sub || "")}</p>
-      ${ai ? `<button class="btn w" id="lg-s-ai" type="button" style="margin-top:22px">جرّب AI</button>` : ""}
-      <button class="btn g w" id="lg-s-x" type="button" style="margin-top:${ai ? "10px" : "24px"}">إلغاء</button></div>`;
-    document.getElementById("lg-s-x").onclick = () => cancelSearch();
-    const b = document.getElementById("lg-s-ai");
-    if (b) b.onclick = () => { cancelSearch(); tab = "off"; playOffline(); };
+      ${sub ? `<p class="mu" style="font-size:13.5px;margin-top:8px" id="lg-s-sub">${esc2(sub)}</p>` : ""}</div>`;
   }
 
   /* البوابة بتتوسّع وهو مستني: 150، وكل 10 ثواني +50 لحد 500 */
@@ -999,11 +1025,6 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   function onlineWindow(me) {
     const waited = Math.max(0, Date.now() - me.t0);
     return Math.min(ONLINE_WINDOW_MAX, ONLINE_WINDOW_START + Math.floor(waited / ONLINE_WINDOW_EVERY) * ONLINE_WINDOW_STEP);
-  }
-  function onlineSearchSub(me) {
-    const win = onlineWindow(me);
-    const gap = me.nearestGap;
-    return `البوابة ±${win} ريتينج` + (gap ? ` · أقرب واحد فرقه ${gap}` : "");
   }
 
   function cancelSearch(msg) {
@@ -1022,7 +1043,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 
   /* الشاشة الحالية هي شاشة البحث؟ */
   function searchOnScreen() {
-    return !!(document.getElementById("lg-s-sub") || document.getElementById("lg-s-x"));
+    return !!(document.getElementById("lg-s-screen") || document.getElementById("lg-s-sub") || document.getElementById("lg-s-x"));
   }
 
   /* فيه ماتش شغال دلوقتي في أي مود؟ (البحث الأونلاين نفسه مش ماتش) */
@@ -1043,6 +1064,16 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     return had;
   }
 
+  /* مفيش لاعب تاني متاح: بنسيب الطابور بهدوء وندخل ماتش عادي ضد خصم
+     قريب من ريتينجك. الخصم بيظهر كلاعب حقيقي، ومفيش أي كلام إنه كمبيوتر. */
+  function silentMatch(me) {
+    if (!me || SEARCH !== me || me.dead || me.matched) return;
+    me.dead = true;
+    abortSearch();
+    OPP_AS_PLAYER = true;
+    playOffline();
+  }
+
   function searchOnline() {
     if (!loggedIn()) return toast("سجّل دخول من حسابي الأول");
     if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
@@ -1055,9 +1086,11 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     LEAVING = false;
     MATCH = { mode: "on", matchId: null, done: false, at: Date.now() };
     cg.online = false; cg.guest = false;
-    SEARCH = { code, peerId, t0: Date.now(), busy: false, matched: false, onl };
+    SEARCH = { code, peerId, t0: Date.now(), busy: false, matched: false, onl, fb: 0 };
     const me = SEARCH;
-    searchUI("بندور على لاعب قريب من ريتينجك", onlineSearchSub(me), { ai: true });
+    searchUI("بندور على لاعب");
+    /* انتظار قصير: لو مفيش لاعب تاني، بنكمّل ماتش عادي ضد خصم شبه ريتينجك */
+    me.fb = setTimeout(() => silentMatch(me), SEARCH_FALLBACK_MS);
     resetOpponent(); killNet();
     activeRoomType = "coach";
     /* نفس إعدادات الاتصال بتاعة باقي المودات (STUN + TURN). قبل كده المضيف
@@ -1083,10 +1116,6 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       if (me.dead) return;
       tick(me);
       me.iv = setInterval(() => tick(me), TICK_MS);
-      me.ui = setInterval(() => {
-        const sub = document.getElementById("lg-s-sub");
-        if (sub && !me.matched) sub.textContent = onlineSearchSub(me);
-      }, 1000);
     });
   }
 
@@ -1106,17 +1135,12 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (cg && cg.online) { clearInterval(me.iv); return; }
     /* اللاعب دخل ماتش تاني (ديفيجن/موسم/كأس): البحث القديم يتقفل فورًا */
     if (matchRunning()) { abortSearch(); return; }
-    if (!me.matched && Date.now() - me.t0 > SEARCH_MAX_MS) return cancelSearch("مفيش لاعب متاح دلوقتي");
+    if (!me.matched && Date.now() - me.t0 > SEARCH_MAX_MS) return silentMatch(me);
     me.busy = true;
     RPC("league_join_queue", { p_peer_id: me.peerId, p_room_code: me.code, p_window: onlineWindow(me) }).then(r => {
       me.busy = false;
       if (me.dead || !r) return;
-      if (r.status === "no_opponent") {
-        me.nearestGap = Number(r.nearest_gap) || null;
-        const sub = document.getElementById("lg-s-sub");
-        if (sub) sub.textContent = onlineSearchSub(me);
-        return;
-      }
+      if (r.status === "no_opponent") return;
       if (r.status !== "matched") return;
       adopt(me, r);
       if (me.matched) return;
