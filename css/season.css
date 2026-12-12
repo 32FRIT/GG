@@ -545,6 +545,9 @@ html:has(.ss-lobby){overflow:auto}
 .ss-lobby-badge.live{color:#04130b; border-color:transparent; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
 .ss-lobby-badge.done{color:#cfe6da; border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08)}
 .ss-lobby-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+/* خانتين بس (عدد اللاعبين / أماكن متاحة) بعرض البوكس كله */
+.ss-lobby-stats-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss-lobby-stats-2 span{padding:9px 6px; font-size:11px}
 .ss-lobby-stats span{display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px;
   border-radius:12px; font-size:10px; font-weight:700; color:var(--soft);
   background:rgba(4,26,18,.55); border:1px solid var(--line)}
@@ -570,6 +573,8 @@ html:has(.ss-lobby){overflow:auto}
   padding:10px 0 calc(10px + var(--sab, 0px));
   background:linear-gradient(180deg,rgba(9,58,39,0) 0%,rgba(9,58,39,.94) 24%,#0a3a29 100%)}
 .ss-lobby-acts .ss-btn{width:100%}
+/* جوه بوكس العدّاد: زرارين عاديين من غير لزوق ولا خلفية */
+.ss-lobby-acts-in{position:static; padding:0; background:none; box-shadow:none; z-index:auto}
 /* الليستة بتملأ لحد الزرارين، فمش محتاجين padding زيادة تحت اللوبي */
 .ss-lobby:has(.ss-lobby-acts){padding-bottom:0}
 .ss-btn.danger{background:linear-gradient(180deg,#ff9d9d,#e5484d 60%,#a32226); color:#2a0506;
@@ -594,6 +599,24 @@ html:has(.ss-lobby){overflow:auto}
 .ss-mybox-txt span{display:block; font-size:11px; font-weight:700; color:var(--soft);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ss-mybox-leave{flex:0 0 auto; width:auto; min-width:96px; padding:10px 12px; font-size:13px}
+
+/* ---------- معاينة فريق قبل العقد ---------- */
+/* نفس شاشة التشكيلة، بس للقراءة: هيدر اللعبة بعنوان في النص، الملعب، الاحتياطي، وزرار العقد تحتهم */
+.squad-screen.ss-pv-screen{gap:8px}
+.squad-screen.ss-pv-screen .hdr{margin:0 2px; flex:0 0 auto}
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding:4px 2px !important}
+.ss-pv-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px;
+  font-size:11px; font-weight:800; color:#9ec9d6}
+.ss-pv-meta b{color:#eafff5}
+.ss-pv-meta i{font-style:normal}
+.squad-screen.ss-pv-screen .ss-pv-bench{flex:0 0 auto}
+.ss-pv-bench{display:flex; flex-direction:column; gap:3px; padding:5px 8px; border-radius:14px;
+  background:rgba(7,19,13,.92); border:1px solid var(--line)}
+.ss-pv-bench .bench-grid{display:flex; gap:6px; margin:0; padding-bottom:2px; overflow-x:auto;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.ss-pv-bench .bench-grid::-webkit-scrollbar{display:none}
+.ss-pv-bench .bench-slot{flex:0 0 52px; min-height:0}
+.ss-pv-sign{flex:0 0 auto; width:100%}
 
 /* ================= وضع المشاهدة =================
    شاشة الماتش نفسها هي شاشة اللعب العادية (07-game-end.js) — مش تصميم جديد.

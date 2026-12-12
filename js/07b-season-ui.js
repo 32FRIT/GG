@@ -1785,18 +1785,19 @@
           ? '<em class="ss-open">' + (liveRound > 0 ? 'الليج في الجولة ' + liveRound + ' — تقدر تدخل' : 'الليج بدأ — تقدر تدخل') + '</em>'
           : '<em class="ss-open">' + esc2(st.label) + '</em>')) +
       '</div><span class="ss-lobby-badge ' + st.key + '">' + esc2(st.label) + '</span></div>' +
-      '<div class="ss-lobby-stats">' +
-      '<span><b>' + counts.humans + '</b>لاعبين</span>' +
-      '<span><b>' + counts.free + '</b>أماكن فاضية</span>' +
-      '<span><b>' + counts.cpu + '</b>CPU</span>' +
-      '</div></section>';
+      '<div class="ss-lobby-stats ss-lobby-stats-2">' +
+      '<span><b>' + counts.humans + '</b>عدد اللاعبين</span>' +
+      '<span><b>' + counts.free + '</b>أماكن متاحة</span>' +
+      '</div>' +
+      (mine ? actsHTML(mine) : '') +
+      '</section>';
 
     const takenHTML = taken.length
       ? taken.map(function (s) {
         return '<div class="ss-seat' + (s.me ? ' me' : '') + '">' + crest(s.club, 28) +
           '<span class="ss-seat-txt"><b>' + esc2(s.club) + '</b>' +
-          '<small>' + (s.cpu ? 'CPU' : esc2(s.name || 'لاعب')) + '</small></span>' +
-          (s.me ? '<span class="ss-seat-tag you">أنت</span>' : (s.cpu ? '<span class="ss-seat-tag cpu">CPU</span>' : '')) +
+          (s.cpu ? '' : '<small>' + esc2(s.name || 'لاعب') + '</small>') + '</span>' +
+          (s.me ? '<span class="ss-seat-tag you">أنت</span>' : '') +
           '</div>';
       }).join("")
       : '<p class="ss-empty">محدش خد فريق لسه</p>';
@@ -1811,21 +1812,19 @@
       : '<p class="ss-empty">مفيش فريق فاضي</p>';
 
     const acts = mine
-      ? '<nav class="ss-acts ss-lobby-acts">' +
-        '<button type="button" class="ss-btn" id="ssLobbyPrep">جهّز فريقك</button>' +
-        '<button type="button" class="ss-btn ghost ss-danger" id="ssLobbyLeave">انسحاب</button></nav>'
-      : '<p class="ss-lobby-hint">اختار فريق من الليستة اللي تحت عشان تاخد مكانك</p>';
+      ? actsHTML(mine)
+      : '<p class="ss-lobby-hint">دوس على أي فريق تشوف تشكيلته، ولمّا يعجبك امضي العقد.</p>';
 
     paint('<main class="ss ss-lobby">' +
       pageHeader(league.ar || league.name) +
       hero +
-      '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتاخدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
+      '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتأكدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
       '<div class="ss-seats">' + takenHTML + '</div></section>' +
       (!mine && free.length ? '<section class="ss-box"><div class="ss-box-head"><b>' +
-          (waiting ? 'فرق فاضية' : 'فرق فاضية — تقدر تدخل بيها') + '</b><span>' + free.length + '</span></div>' +
+          (waiting ? 'فرق متاحة' : 'فرق متاحة — تقدر تدخل بيها') + '</b><span>' + free.length + '</span></div>' +
         (waiting ? '' : '<p class="ss-empty">الليج بدأ، بس الأماكن اللي محدش خدها لسه مفتوحة. هتبدأ من جولة الليج الحالية.</p>') +
         '<div class="ss-free-list">' + freeHTML + '</div></section>' : '') +
-      acts + '</main>',
+      (!mine ? acts : '') + '</main>',
       function () {
         el("bk").onclick = screenSeasonLeagues;
         const clock = el("ssLobbyClock");
@@ -1841,10 +1840,87 @@
         const leave = el("ssLobbyLeave");
         if (leave) leave.onclick = function () { confirmWithdraw(); };
         root().querySelectorAll("[data-take]").forEach(function (b) {
-          b.onclick = function () { joinSeat(b.dataset.take); };
+          /* الضغطة بتفتح معاينة الفريق بس — العقد هو اللي بيحجز المكان */
+          b.onclick = function () { screenSeasonClubPreview(leagueId, b.dataset.take); };
         });
       });
   }
+
+  /* أزرار «جهّز فريقك / انسحاب» جوه بوكس العدّاد، فوق الفرق اللي اتأكدت */
+  function actsHTML() {
+    return '<nav class="ss-acts ss-lobby-acts ss-lobby-acts-in">' +
+      '<button type="button" class="ss-btn" id="ssLobbyPrep">جهّز فريقك</button>' +
+      '<button type="button" class="ss-btn ghost ss-danger" id="ssLobbyLeave">انسحاب</button></nav>';
+  }
+
+  /* ---------- معاينة فريق قبل العقد ----------
+     الضغط على فريق مش معناه إن الموسم بدأ: بنعرض تشكيلته بس (زي شاشة التشكيلة
+     الأساسية بالاحتياطي)، والعقد بيتّمضي بالزرار اللي تحت. */
+  function screenSeasonClubPreview(leagueId, clubName) {
+    if (typeof _origPush === "function") _origPush(screenSeasonClubPreview);
+    const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
+    /* موسم وهمي مش بيتحفظ: بيجيب تشكيلة النادي الحقيقية وخطته من الكتالوج */
+    const tmp = EN.newSeason(leagueId, clubName);
+    const club = tmp ? tmp.clubs.find(function (c) { return c.id === "me"; }) : null;
+    if (!club) { toast("مش قادر أجيب تشكيلة الفريق"); return screenSeasonLobby(leagueId); }
+    const xi = club.xi.slice();
+    const bench = club.squad.filter(function (p) { return xi.indexOf(p.n) < 0; }).slice(0, 12);
+    const benchHTML = '<div class="ss-pv-bench">' +
+      '<div class="ss-sq-bench-head"><b>الاحتياطي</b><span>' + bench.length + ' لاعب</span></div>' +
+      '<div class="bench-grid">' + bench.map(function (p) {
+        const player = (typeof findPlayer === "function") ? findPlayer(p.n) : null;
+        return '<div class="bench-slot owned-slot">' + (player ? cardHTML(player, "bench-player-card") : '') + '</div>';
+      }).join("") + '</div></div>';
+    const overlay = '';
+    const pitch = (typeof squadPitchHTML === "function")
+      ? squadPitchHTML({ formation: club.formation, starters: xi, bench: [] }, overlay)
+      : seasonPitch(xi, club.formation, ratingOf, clubName);
+    paint('<div class="squad-screen ss-squad-screen ss-pv-screen">' +
+      pageHeader(clubName) +
+      '<div class="ss-pv-meta"><span>' + esc2(league.ar || league.name) + '</span>' +
+      '<span>الخطة <i dir="ltr">' + esc2(club.formation) + '</i></span>' +
+      '<span>OVR <b>' + num(club.rating) + '</b></span></div>' +
+      pitch + benchHTML +
+      '<button type="button" class="ss-btn ss-pv-sign" id="ssPvSign">امضي العقد</button>' +
+      '</div>', function () {
+      /* الرجوع بيرجّعه لشاشة الدوري اللي كان فيها، مش للرئيسية */
+      el("bk").onclick = function () { screenSeasonLobby(leagueId); };
+      el("ssPvSign").onclick = function () { joinSeat(clubName); };
+      try {
+        if (typeof window.ggFitCoordCards === "function") {
+          const fit = function () { try { window.ggFitCoordCards(root()); } catch (e) { } fitPreviewCards(); };
+          fit();
+          requestAnimationFrame(fit);
+          setTimeout(fit, 300);
+        }
+      } catch (e) { }
+    });
+  }
+
+  /* الملعب هنا أقصر من شاشة التشكيلة (في احتياطي وزرار تحته)، فلو الكارت لسه
+     لامس اللي تحته بنقصّه لحد ما الصفوف تفصل. الحد الأدنى 58px. */
+  function fitPreviewCards() {
+    const pitch = root().querySelector(".squad-pitch.coord-pitch");
+    if (!pitch || pitch.clientHeight < 300) return;
+    const centers = [];
+    Array.prototype.forEach.call(pitch.querySelectorAll(".coord-slot"), function (s) {
+      const r = s.getBoundingClientRect();
+      const c = Math.round(r.top + r.height / 2);
+      if (centers.indexOf(c) < 0) centers.push(c);
+    });
+    if (centers.length < 2) return;
+    centers.sort(function (a, b) { return a - b; });
+    let gap = Infinity;
+    for (let i = 1; i < centers.length; i++) {
+      const d = centers[i] - centers[i - 1];
+      if (d > 24) gap = Math.min(gap, d);
+    }
+    const current = parseFloat(pitch.style.getPropertyValue("--card-w")) || 0;
+    if (!current || !isFinite(gap)) return;
+    const target = Math.max(46, Math.min(current, Math.floor(gap * 0.98 * 0.741)));
+    if (target < current) pitch.style.setProperty("--card-w", target + "px");
+  }
+
 
   /* ---------- الانضمام لفريق ---------- */
   function joinSeat(club, retried) {
