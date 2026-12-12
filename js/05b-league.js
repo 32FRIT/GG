@@ -341,6 +341,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 .lg-tnum{text-align:center;direction:ltr;font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6);font-variant-numeric:tabular-nums}
 .lg-tpts{text-align:center;font-weight:900;font-size:14px}
 .lg-legend{font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6);text-align:center}
+.lg-thead{display:grid;grid-template-columns:26px 1fr 46px 46px;gap:6px;align-items:center;padding:0 9px;font-size:10.5px;font-weight:900;color:var(--muted,#9fb0a6)}
+.lg-thead span:nth-child(3),.lg-thead span:nth-child(4){text-align:center}
 .lg-claim{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid rgba(245,197,66,.45);border-radius:14px;padding:10px 12px}
 .lg-claim b{display:block;font-size:13.5px;font-weight:900}
 .lg-claim small{display:block;font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6)}
@@ -523,9 +525,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     <div class="lg-season"><b>موسم ${se ? se.index : 1} · كل اللاعبين</b><span>${seasonLine}</span></div>
     ${note ? `<div class="lg-note">${esc2(note)}</div>` : ""}
     ${claimBar}
+    <div class="lg-thead"><span>#</span><span>اللاعب</span><span>الريت</span><span>الديفيجن</span></div>
     <div class="lg-board">${body}</div>
     ${pinned}
-    <div class="lg-legend">الريت · الديفيجن</div>
   </div>`;
       const back = document.getElementById("bk");
       if (back) back.onclick = () => screenLeague(null, "off");
