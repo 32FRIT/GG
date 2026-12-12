@@ -303,6 +303,12 @@
 html:has(.ss){overflow:hidden}
 #app:has(.ss){padding:0; min-height:0}
 .ss{min-height:0; height:100dvh; overflow:hidden; padding-bottom:calc(12px + var(--sab))}
+/* كل شاشات الموسم: مساحة شريط الحالة + هيدر ثابت فوق */
+.ss{padding-top:calc(10px + var(--sat, 0px))}
+.ss > .ss-top{position:sticky; top:0; z-index:6}
+/* الشاشتين اللي بيسكرولوا: خلفية للهيدر عشان الكروت تعدي تحته من غير ما تتلخبط */
+.ss-lobby > .ss-top, .ss-leagues > .ss-top{padding:2px 0 8px;
+  background:linear-gradient(180deg,rgba(20,96,64,.97) 0%,rgba(16,84,56,.92) 70%,rgba(14,74,50,0) 100%)}
 .ss > .ss-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain}
 .ss-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
 .ss-box{min-height:0}
@@ -554,7 +560,3 @@ html:has(.ss){overflow:hidden}
 .ss-lobby, .ss-leagues{height:100dvh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch}
 .ss-lobby{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
-/* زرار الرجوع: تحت شريط الحالة، وبيفضل فوق الشاشة وهو بيسكرول */
-.ss-lobby{padding-top:calc(10px + var(--sat, 0px))}
-.ss-lobby > .ss-top{position:sticky; top:0; z-index:6; padding:6px 0 8px; margin-top:-6px;
-  background:linear-gradient(180deg,#0a3524 0%,#0a3524 76%,rgba(10,53,36,0) 100%)}

@@ -137,15 +137,22 @@
       });
   }
 
-  function startSeason(leagueId, club) {
+  function startSeason(leagueId, club, lobbyId, retried) {
     /* الموسم بيبدأ على السيرفر لو اللاعب مسجل دخول */
     if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
       toast("بنبدأ الموسم على السيرفر…");
-      window.ggSeasonServer.start(leagueId, club).then(function (res) {
+      window.ggSeasonServer.start(leagueId, club, lobbyId).then(function (res) {
         S = res.state; EN.save(S);
         toast("يلا بينا مع " + club);
         return screenSeasonHub();
-      }, function () {
+      }, function (err) {
+        /* في موسم شغال بالفعل: بنأرشفه ونبدأ من جديد بدل ما نقف */
+        const code = String((err && (err.code || err.message)) || "");
+        if (!retried && code.indexOf("season_exists") >= 0) {
+          return window.ggSeasonServer.abandon().then(function () {
+            return startSeason(leagueId, club, lobbyId, true);
+          });
+        }
         toast("السيرفر مش متاح — الموسم مش هيبدأ دلوقتي");
       });
       return;
@@ -1224,17 +1231,32 @@
   }
 
   /* ---------- تجهيز الفريق (نفس شاشات الموسم) ---------- */
+  /* الموسم بتاع اللوبي ده بالظبط؟ نفس الدوري، نفس النادي، نفس اللوبي، ولسه مخلصش.
+     أي حاجة تانية (دوري تاني، نادي تاني، لوبي تاني، أو موسم خلص) = موسم جديد نضيف. */
+  function lobbySeasonMatches(st, club) {
+    if (!st || !LOBBY) return false;
+    if (st.done) return false;
+    if (st.leagueId !== LOBBY_LEAGUE) return false;
+    if (st.myClub !== club) return false;
+    if (st.lobbyId && st.lobbyId !== LOBBY.id) return false;
+    return true;
+  }
+
   function prepSeason(club) {
     if (!club) return toast("اختار فريق الأول");
     if (!serverReady()) return toast("السيرفر مش متاح");
+    const lobbyId = LOBBY && LOBBY.id;
     window.ggSeasonServer.boot().then(function (res) {
-      if (res && res.state) {
-        S = res.state; EN.save(S);
+      const st = res && res.state;
+      if (lobbySeasonMatches(st, club)) {
+        S = st; EN.save(S);
         toast("فريقك جاهز — عدّل براحتك");
         return screenSeasonHub();
       }
-      return startSeason(LOBBY_LEAGUE, club);
-    }, function () { return startSeason(LOBBY_LEAGUE, club); });
+      /* موسم قديم (أي دوري/نادي/لوبي) بيتأرشف، والموسم الجديد بيبدأ من الصفر:
+         تشكيلة النادي الأصلية، جولة ١، جدول صفر. */
+      return startSeason(LOBBY_LEAGUE, club, lobbyId);
+    }, function () { return startSeason(LOBBY_LEAGUE, club, lobbyId); });
   }
 
   window.ggSeason = {

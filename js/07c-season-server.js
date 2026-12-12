@@ -104,12 +104,14 @@
     });
   }
 
-  function start(league, club) {
-    return call("start", { league: league, club: club }).then(function (res) {
+  function start(league, club, lobby) {
+    return call("start", { league: league, club: club, lobby: lobby || "" }).then(function (res) {
       ticket = null;
       return res;
     });
   }
+  /* أرشفة الموسم الحالي (بيتنقل لجدول الأرشيف) عشان موسم جديد يبدأ نضيف */
+  function abandon() { return call("season_abandon", {}); }
 
   function saveXI(xi) { return call("xi", { xi: xi }); }
   function train(name) { return call("train", { name: name }); }
@@ -155,7 +157,7 @@
     state: function () { return { online: online, error: lastError, ticket: ticket, logLength: log.length }; },
     boot: boot, start: start,
     saveXI: saveXI, train: train, market: market, buy: buy, sell: sell, swap: swap,
-    play: play, finish: finish, claim: claim,
+    play: play, finish: finish, claim: claim, abandon: abandon,
     lobbies: lobbies, openLobby: openLobby, joinLobby: joinLobby, leaveLobby: leaveLobby,
     lobbyState: lobbyState, closeLobby: closeLobby,
     logChange: logChange, takeLog: takeLog, clearLog: clearLog
