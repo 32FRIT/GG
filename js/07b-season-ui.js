@@ -1820,9 +1820,9 @@
       hero +
       '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتأكدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
       '<div class="ss-seats">' + takenHTML + '</div></section>' +
-      (!mine && free.length ? '<section class="ss-box"><div class="ss-box-head"><b>' +
-          (waiting ? 'فرق متاحة' : 'فرق متاحة — تقدر تدخل بيها') + '</b><span>' + free.length + '</span></div>' +
-        (waiting ? '' : '<p class="ss-empty">الليج بدأ، بس الأماكن اللي محدش خدها لسه مفتوحة. هتبدأ من جولة الليج الحالية.</p>') +
+      /* بوكس الفرق المتاحة بيفضل ظاهر حتى بعد ما يمضي العقد، زي الصفحة الأولى */
+      (free.length ? '<section class="ss-box"><div class="ss-box-head"><b>فرق متاحة</b><span>' + free.length + '</span></div>' +
+        (!waiting && !mine ? '<p class="ss-empty">الليج بدأ، بس الأماكن اللي محدش خدها لسه مفتوحة. هتبدأ من جولة الليج الحالية.</p>' : '') +
         '<div class="ss-free-list">' + freeHTML + '</div></section>' : '') +
       (!mine ? acts : '') + '</main>',
       function () {
