@@ -1090,17 +1090,22 @@
 
   const WATCH_MS = 180000;          /* مدة الماتش كاملة ٣ دقايق — السيرفر يقدر يبعت duration_ms */
   const WATCH_STORE = "gg_watch_v1"; /* كاش إعادات الموسم على الجهاز (بيتمسح مع data wipe) */
-  let WATCH = null;                  /* {timer, payload, minute, shown, gf, ga} */
+  /* WATCH تحت، جوه شاشة المشاهدة */
 
   /* ---------- المباشر ضد الإعادة: القرار كله هنا وبس ----------
      الجولة بتبدأ ٩ بالليل بتوقيت القاهرة (openAt)، والماتش مدته WATCH_MS.
      بين الاتنين → مباشر ومن الدقيقة اللي هي فيها. بعد كده → إعادة من الدقيقة ٠.
      لو السيرفر بعت kickoff_at أو duration_ms بنستخدمهم بدل الحساب المحلي. */
+  /* السيرفر ممكن يبعت التوقيت بالثواني أو بالملي — بنوحّده هنا */
+  function watchMs(value) {
+    const n = Number(value) || 0;
+    return n && n < 1e12 ? n * 1000 : n;
+  }
   function watchWindow(season, payload) {
     const src = payload || season || {};
-    const kickoff = Number(src.kickoff) || Number(season && (season.kickoffAt || season.openAt)) || 0;
+    const kickoff = watchMs(src.kickoff) || watchMs(season && (season.kickoffAt || season.openAt)) || 0;
     const duration = Number(src.duration) || Number(season && season.matchDurationMs) || WATCH_MS;
-    const ended = Number(src.ended) || (kickoff ? kickoff + duration : 0);
+    const ended = watchMs(src.ended) || (kickoff ? kickoff + duration : 0);
     const stamp = Date.now();
     if (kickoff && stamp >= kickoff && stamp < ended) {
       const minute = Math.max(1, Math.min(90, Math.floor((stamp - kickoff) / duration * 90)));
@@ -1171,17 +1176,18 @@
     const coachName = coach => (coach && (coach.n || coach)) || "";
     return {
       v: 1, kind: opts.kind || "season", round: Number(opts.round) || 0,
+      seed: Number(opts.seed) || 0,
       kickoff: Number(opts.kickoff) || 0, ended: Number(opts.ended) || 0,
       duration: Number(opts.duration) || WATCH_MS,
       meHome: opts.meHome !== false,
       me: {
         club: me.club || "", score: goalsFor(true), formation: me.formation,
         lineup: (me.names || []).slice(0, 11), bench: (me.benchNames || []).slice(0, 9),
-        ratings: opts.ratings || {}, coach: coachName(me.coach)
+        ratings: opts.ratings || {}, coach: coachName(me.coach), avg: Number(me.avg) || 75
       },
       opp: {
         club: opp.club || "", score: goalsFor(false), formation: opp.formation,
-        lineup: (opp.names || []).slice(0, 11), coach: coachName(opp.coach)
+        lineup: (opp.names || []).slice(0, 11), coach: coachName(opp.coach), avg: Number(opp.avg) || 75
       },
       events: events,
       motm: out.motm ? { who: out.motm.who, reason: out.motm.reason, mine: (out.motm.s === "A") === !!out.mine } : null,
@@ -1203,7 +1209,7 @@
     xi.concat(benchNames).forEach(n => { ratings[n] = EN.effectiveRating(S, EN.playerOf(S, "me", n) || { r: 70 }); });
     const idOf = n => { const p = findPlayer(n); return (p && p.id) || n; };
     return teamsPayload({
-      kind: "season", round: Number(round) + 1,
+      kind: "season", round: Number(round) + 1, seed: seed,
       kickoff: Number(S.openAt) || 0, duration: Number(S.matchDurationMs) || WATCH_MS,
       meHome: !!match.mineHome, ratings: ratings,
       me: {
@@ -1226,183 +1232,128 @@
     });
   }
 
-  /* ---------- عرض الأحداث ---------- */
-  function watchIcon(type) {
-    if (type === "yellow" || type === "red") return "card";
-    if (type === "sub") return "shirt";
-    return "ball";
-  }
-  function watchEventText(event) {
-    if (event.type === "goal") {
-      if (event.own) return "هدف في مرماه";
-      if (event.pen) return "ركلة جزاء";
-      return "هدف";
-    }
-    if (event.type === "yellow") return "إنذار";
-    if (event.type === "red") return event.second ? "طرد بإنذارين" : "طرد";
-    if (event.type === "sub") return "بدل " + event.who;
-    return "";
-  }
-  function watchEventRow(event) {
-    const name = event.type === "sub" ? (event.for || "") : (event.who || "");
-    return '<div class="ssw-ev ' + event.type + (event.mine ? " mine" : "") + '">' +
-      '<span class="ssw-min">' + Number(event.m) + "'</span>" +
-      '<b>' + esc2(name) + '</b>' +
-      '<small>' + esc2(watchEventText(event)) + '</small>' +
-      '<i>' + icon(watchIcon(event.type)) + '</i></div>';
+  /* ================= شاشة المشاهدة =================
+     مش تصميم جديد: نفس شاشة الماتش العادية بالظبط — endGame() و runMatch()
+     في js/07-game-end.js (نفس التخطيط، السكوربورد، الملعب، الكروت، شريط الأحداث،
+     الأصوات، وبانر الـMVP). الفرق الوحيد إننا بنشيل كل التحكم من مكان واحد هنا:
+     زرار «تخطي للنتيجة» وزرارَي «إعادة المباراة / الرئيسية»، وبنحط مكانهم «رجوع».
+     مفيش أي تعديل في 07-game-end.js ولا في لوب اللعب. */
+
+  let WATCH = null;
+
+  /* قراءة/كتابة متغيرات اللعب العامة (S و OPP و gameLive) — معرّفة بـ let
+     في 03-state.js، فمش على window؛ الـeval غير المباشر بيوصلها. */
+  function ggGlobal(code) {
+    try { return window.eval(code); } catch (e) { return null; }
   }
 
-  /* ملعب المشاهدة: صفوف الخطة بكروت اللعبة نفسها، مقاس ثابت بيتظبط بالـCSS */
-  function watchPitchHTML(lineup, formation, clubName, ratings) {
-    let slots = [];
-    try { slots = formationSlots(formation) || []; } catch (e) { slots = []; }
-    if (!slots.length) slots = ["G", "D", "D", "D", "D", "M", "M", "M", "F", "F", "F"];
-    const rows = { G: [], D: [], M: [], F: [] };
-    (lineup || []).forEach((name, index) => {
-      if (!name) return;
-      const group = slots[index] || "M";
-      (rows[group] || (rows[group] = [])).push(name);
-    });
-    const body = ["F", "M", "D", "G"].filter(group => rows[group] && rows[group].length).map(group =>
-      '<div class="ssw-line" data-line="' + group + '">' + rows[group].map(name =>
-        '<div class="ssw-slot" data-p="' + esc2(name) + '">' +
-        pitchCard(name, clubName, Number.isFinite(ratings[name]) ? ratings[name] : ratingOf(name)) +
-        '</div>').join("") + '</div>').join("");
-    return '<div class="ssw-pitch-in">' + body + '</div>';
-  }
-
-  /* ---------- الشاشة ---------- */
   function screenSeasonWatch(payload, opts) {
     opts = opts || {};
-    stopTick();
+    stopWatch();
     const p = payload;
     const win = p.window || watchWindow(S, p);
     const mine = p.me, theirs = p.opp;
-    const lineup = mine.lineup || [];
-    const ratings = mine.ratings || {};
-    const live = win.mode === "live";
-    const badge = live ? "مشاهدة مباشر" : "إعادة";
-    const homeChip = p.meHome ? "على أرضك" : "برّه";
-    const pitch = watchPitchHTML(lineup, mine.formation, mine.club, ratings);
-    const benchCards = (mine.bench || []).map(n =>
-      '<span class="ssw-bcard" data-p="' + esc2(n) + '">' + pitchCard(n, mine.club, Number.isFinite(ratings[n]) ? ratings[n] : ratingOf(n)) + '</span>').join("");
-    paint('<main class="ss ss-watch">' +
-      '<header class="ssw-top">' +
-      '<button class="ss-back ss-back-mini" id="sswBack" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
-      '<div class="ssw-title"><b>الجولة ' + Number(p.round || 0) + '</b><small>' + esc2(homeChip) + '</small></div>' +
-      '<span class="ssw-badge ' + (live ? "live" : "replay") + '">' + badge + '</span>' +
-      '</header>' +
-      '<section class="ssw-score">' +
-      '<div class="ssw-team"><b>' + esc2(mine.club) + '</b><small>' + esc2(mine.formation || "") + '</small></div>' +
-      '<div class="ssw-nums"><b id="sswOpp">0</b><i>–</i><b id="sswMe">0</b></div>' +
-      '<div class="ssw-team opp"><b>' + esc2(theirs.club) + '</b><small>' + esc2(theirs.formation || "") + '</small></div>' +
-      '<div class="ssw-clockrow"><em id="sswClock">0\'</em></div>' +
-      '</section>' +
-      '<section class="ssw-pitch">' + pitch + '</section>' +
-      '<section class="ssw-bench"><b>الاحتياطي</b><div class="ssw-bench-row">' + (benchCards || '<small>مفيش احتياطي</small>') + '</div></section>' +
-      '<section class="ssw-feed"><div class="ssw-feed-head">أحداث الماتش</div><div class="ssw-feed-list" id="sswFeed"><p class="ssw-empty">مفيش أحداث لسه</p></div></section>' +
-      '<div class="ssw-banner" id="sswBanner"></div>' +
-      '<div class="ssw-end" id="sswEnd" hidden></div>' +
-      '</main>', () => {
-        el("sswBack").onclick = () => { stopWatch(); (opts.onExit || screenSeasonHub)(); };
-      });
+    const seed = (Number(p.seed) || watchSeed(Math.max(0, Number(p.round) - 1))) >>> 0;
+    const coachList = (typeof COACHES !== "undefined" && Array.isArray(COACHES)) ? COACHES : [];
+    const coach = coachList.find(c => c && c.n === mine.coach) || realCoachFor(mine.club, mine.avg || 75);
+    const oppCoach = coachList.find(c => c && c.n === theirs.coach) || realCoachFor(theirs.club, theirs.avg || 75);
+    const myPlayers = (mine.lineup || []).map(n => seasonPlayerCard(n, mine.club));
+    const myBench = (mine.bench || []).map(n => seasonPlayerCard(n, mine.club));
+    const oppPlayers = (theirs.lineup || []).map(n => seasonPlayerCard(n, theirs.club));
 
-    const clock = el("sswClock"), feed = el("sswFeed");
-    const scoreMe = el("sswMe"), scoreOpp = el("sswOpp");
-    const events = (p.events || []).slice().sort((a, b) => a.m - b.m);
-    const perMinute = win.duration / 90;
-    let minute = 0, shown = 0, gf = 0, ga = 0, ended = false;
-    let bannerTimer = null;
+    const state = {
+      i: 11, team: myPlayers, bench: myBench, used: new Set(myPlayers.map(x => x.n)),
+      pool: [], shown: new Set(), sw: 0, phase: "match", sel: null,
+      formation: mine.formation, slots: formationSlots(mine.formation), roles: formationRoleSlots(mine.formation),
+      coach: coach, coachPool: [], coachShown: new Set(), coachSwap: 0,
+      mode: "ai", entry: "club", matchSeed: seed
+    };
+    const opp = {
+      name: theirs.club, names: (theirs.lineup || []).slice(), players: oppPlayers,
+      formation: theirs.formation, slots: formationSlots(theirs.formation), coach: oppCoach,
+      avg: Number(theirs.avg) || 75, baseAvg: Number(theirs.avg) || 75,
+      seed: (seed ^ 0x9E3779B9) >>> 0, identity: seasonIdentity(theirs.club)
+    };
 
-    function flash(name) {
-      if (!name) return;
-      const nodes = document.querySelectorAll('.ss-watch .pitch-player[data-p], .ss-watch .ssw-bcard[data-p]');
-      nodes.forEach(node => {
-        if (node.getAttribute("data-p") !== name) return;
-        node.classList.add("ssw-flash");
-        setTimeout(() => node.classList.remove("ssw-flash"), 1600);
-      });
+    const back = {
+      S: ggGlobal("typeof S === 'undefined' ? null : S"),
+      OPP: ggGlobal("typeof OPP === 'undefined' ? null : OPP"),
+      identity: window.loadTeamIdentity,
+      record: window.recordGuestMatch
+    };
+    window.loadTeamIdentity = function () { return seasonIdentity(mine.club); };
+    /* سجل المباريات بتاع اللعب الحر مش بتاع الموسم */
+    window.recordGuestMatch = function () { };
+    window.__ggwS = state; window.__ggwOPP = opp;
+    ggGlobal("S = window.__ggwS; OPP = window.__ggwOPP;");
+
+    /* المباشر: بنقدّم الساعة للدقيقة الحالية قبل ما الشاشة تبدأ تعدّ */
+    const startMinute = win.mode === "live" ? Math.min(89, Math.max(0, win.minute)) : 0;
+    const realSetInterval = window.setInterval;
+    if (startMinute > 0) {
+      window.setInterval = function (fn, ms) {
+        if (ms === Math.round(30000 / 90)) {
+          window.setInterval = realSetInterval;
+          const id = realSetInterval(fn, ms);
+          for (let i = 0; i < startMinute; i++) fn();
+          return id;
+        }
+        return realSetInterval.apply(window, arguments);
+      };
     }
-    function banner(text) {
-      const box = el("sswBanner");
-      if (!box) return;
-      box.textContent = text;
-      box.classList.add("on");
-      if (bannerTimer) clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => box.classList.remove("on"), 2000);
-    }
-    function reveal(event) {
-      if (event.type === "goal") {
-        if (event.mine) gf++; else ga++;
-        scoreMe.textContent = gf;
-        scoreOpp.textContent = ga;
-        banner((event.own ? "هدف في مرماه · " : event.pen ? "ركلة جزاء · " : "هدف · ") + (event.who || "") + " · " + Number(event.m) + "'");
+    try { endGame(); } finally { window.setInterval = realSetInterval; }
+
+    const leave = () => { stopWatch(); (opts.onExit || screenSeasonHub)(); };
+    const stripControls = () => {
+      const skip = document.getElementById("skip-match");
+      if (skip) skip.remove();
+      const bar = document.getElementById("match-live");
+      if (bar) bar.remove();
+      const again = document.getElementById("again");
+      const home = document.getElementById("hm");
+      if (home) home.remove();
+      if (again) {
+        again.disabled = false;
+        again.textContent = opts.endLabel || "رجوع";
+        again.onclick = () => { if (opts.onEndButton) opts.onEndButton(); else leave(); };
       }
-      flash(event.type === "sub" ? event.for : event.who);
-      if (feed.querySelector(".ssw-empty")) feed.innerHTML = "";
-      feed.insertAdjacentHTML("afterbegin", watchEventRow(event));
-    }
-    function stop() {
-      if (WATCH && WATCH.timer) clearInterval(WATCH.timer);
-      if (WATCH) WATCH.timer = null;
-    }
-    function tick() {
-      const elapsed = Date.now() - (WATCH ? WATCH.startedAt : Date.now());
-      const next = Math.min(90, Math.floor(elapsed / perMinute));
-      if (next !== minute) {
-        minute = next;
-        clock.textContent = minute + "'";
-      }
-      while (shown < events.length && Number(events[shown].m) <= minute) reveal(events[shown++]);
-      if (minute >= 90 && !ended) { ended = true; stop(); endMatch(); }
-    }
-    function endMatch() {
-      clock.textContent = "90'";
-      while (shown < events.length) reveal(events[shown++]);
-      if (!feed.querySelector(".ssw-ev")) feed.innerHTML = '<p class="ssw-empty">مفيش أحداث في الماتش ده</p>';
-      const done = typeof opts.onEnd === "function" ? opts.onEnd(p) : Promise.resolve({ gf: gf, ga: ga });
-      Promise.resolve(done).then(out => {
-        const sme = out && Number.isFinite(out.gf) ? out.gf : gf;
-        const sop = out && Number.isFinite(out.ga) ? out.ga : ga;
-        scoreMe.textContent = sme;
-        scoreOpp.textContent = sop;
-        showWatchEnd(sme, sop, out && out.note, out && out.warn, p, opts);
-      }, () => showWatchEnd(gf, ga, null, true, p, opts));
-    }
-    WATCH = { payload: p, timer: null, startedAt: win.kickoff && live ? win.kickoff : Date.now(), minute: 0, shown: 0 };
-    /* المباشر: بنبدأ من الدقيقة اللي هي فيها — الأحداث اللي فاتت بتتكشف على طول */
-    minute = live ? Math.min(90, win.minute) : 0;
-    clock.textContent = minute + "'";
-    while (shown < events.length && Number(events[shown].m) <= minute) reveal(events[shown++]);
-    WATCH.timer = setInterval(tick, 250);
-    tick();
+    };
+    stripControls();
+    const badge = document.createElement("div");
+    badge.className = "ggw-badge " + (win.mode === "live" ? "live" : "replay");
+    badge.textContent = win.mode === "live" ? "مشاهدة مباشر" : "إعادة";
+    const host = document.getElementById("match");
+    if (host && host.parentNode) host.parentNode.insertBefore(badge, host);
+
+    WATCH = {
+      timer: setInterval(function () {
+        if (ggGlobal("gameLive") !== false) return;
+        clearInterval(WATCH.timer);
+        WATCH.timer = null;
+        const done = typeof opts.onEnd === "function" ? opts.onEnd(p) : Promise.resolve(null);
+        Promise.resolve(done).then(function (out) {
+          if (!out) return;
+          const note = document.createElement("div");
+          note.className = "ggw-note" + (out.warn ? " warn" : "");
+          note.textContent = out.note || "";
+          const again = document.getElementById("again");
+          if (again && again.parentNode) again.parentNode.insertBefore(note, again);
+        }, function () { });
+      }, 400),
+      back: back
+    };
   }
+
   function stopWatch() {
-    if (WATCH && WATCH.timer) { clearInterval(WATCH.timer); WATCH.timer = null; }
-    WATCH = null;
-  }
-
-  function showWatchEnd(sme, sop, note, warn, payload, opts) {
-    const box = el("sswEnd");
-    if (!box) return;
-    const res = sme > sop ? "فوز" : sme === sop ? "تعادل" : "خسارة";
-    const motm = payload && payload.motm && payload.motm.who
-      ? '<small class="ssw-motm">رجل الماتش · <b>' + esc2(payload.motm.who) + '</b></small>' : "";
-    box.innerHTML = '<div class="ssw-end-in">' +
-      '<span class="ssw-end-tag">انتهت المباراة</span>' +
-      '<div class="ssw-end-score"><b>' + esc2(payload.me.club) + '</b>' +
-      '<span dir="ltr">' + sop + ' – ' + sme + '</span>' +
-      '<b>' + esc2(payload.opp.club) + '</b></div>' +
-      '<b class="ssw-end-res">' + res + '</b>' +
-      motm +
-      (note ? '<small class="ssw-end-note' + (warn ? " warn" : "") + '">' + esc2(note) + '</small>' : "") +
-      '<div class="ssw-end-btns">' +
-      '<button type="button" class="ss-btn" id="sswAgain">إعادة المشاهدة</button>' +
-      '<button type="button" class="ss-btn ghost" id="sswDone">رجوع</button>' +
-      '</div></div>';
-    box.hidden = false;
-    el("sswAgain").onclick = () => screenSeasonWatch(payload, opts);
-    el("sswDone").onclick = () => { stopWatch(); (opts.onExit || screenSeasonHub)(); };
+    if (WATCH) {
+      if (WATCH.timer) clearInterval(WATCH.timer);
+      const back = WATCH.back || {};
+      if (back.identity) window.loadTeamIdentity = back.identity;
+      if (back.record) window.recordGuestMatch = back.record;
+      window.__ggwPrevS = back.S; window.__ggwPrevOPP = back.OPP;
+      ggGlobal("S = window.__ggwPrevS; OPP = window.__ggwPrevOPP;");
+      WATCH = null;
+    }
   }
 
   /* ---------- ماتش الجولة من السيرفر ----------
@@ -1430,7 +1381,15 @@
     if (!row) return null;
     info = info || {};
     const setup = row.setup || {};
-    const nameOf = ref => { const found = findPlayer(ref); return found ? found.n : String(ref || ""); };
+    /* السيرفر بيبعت ids؛ بنحوّلها لاسم من بطاقة اللاعب أو من تشكيلة الموسم */
+    const nameOf = ref => {
+      const found = findPlayer(ref);
+      if (found) return found.n;
+      const club = S ? EN.myClub(S) : null;
+      const squad = (club && club.squad) || [];
+      const hit = squad.find(p => p && (p.id === ref || p.n === ref));
+      return hit ? hit.n : String(ref || "");
+    };
     const lineup = (Array.isArray(setup.lineup) ? setup.lineup : []).map(nameOf).filter(Boolean).slice(0, 11);
     const bench = (Array.isArray(setup.bench) ? setup.bench : []).map(nameOf).filter(Boolean).slice(0, 9);
     const ratings = {};
@@ -1461,8 +1420,10 @@
       own: !!event.own, pen: !!event.pen, second: !!event.second
     })).filter(event => event.m > 0 && event.type).sort((a, b) => a.m - b.m);
     const opp = row.opp || {};
+    const myAvg = lineup.length ? Math.round(lineup.reduce((sum, n) => sum + (ratings[n] || 75), 0) / lineup.length) : 75;
     return {
       v: 1, kind: info.kind || "season", round: Number(row.round) || 0,
+      seed: Number(row.seed) || 0,
       kickoff: Number(row.kickoff_at) || 0,
       ended: Number(row.ended_at) || 0,
       duration: Number(row.duration_ms) || WATCH_MS,
@@ -1470,11 +1431,12 @@
       me: {
         club: myClub, score: Number.isFinite(row.gf) ? row.gf : events.filter(e => e.type === "goal" && e.mine).length,
         formation: setup.formation || "", lineup: lineup, bench: bench, ratings: ratings,
-        coach: setup.coach || ""
+        coach: setup.coach || "", avg: myAvg
       },
       opp: {
         club: oppClub, score: Number.isFinite(row.ga) ? row.ga : events.filter(e => e.type === "goal" && !e.mine).length,
-        formation: opp.formation || "", lineup: (opp.names || []).slice(0, 11), coach: opp.coach || ""
+        formation: opp.formation || "", lineup: (opp.names || []).slice(0, 11), coach: opp.coach || "",
+        avg: Number(opp.avg || opp.clubRating) || 75
       },
       events: events, motm: null, setup: row.setup || null
     };
