@@ -1967,12 +1967,15 @@ function aiBenchFor(o) {
     const want = { G: 1, D: 2, M: 2, F: 2 };
     const base = o.baseAvg || 72;
     const bench = [];
+    /* الدكة بتتولد من البذرة مش من Math.random: السيرفر بيعيد الماتش بنفس البذرة،
+       فلازم يطلع نفس الدكة بالظبط. نفس الترتيب ونفس المرشحين، والاختيار بس بقى محسوب. */
+    let benchRoll = 0;
     Object.keys(want).forEach(group => {
       const pool = catalog.filter(player => player && player.p === group && !taken.has(player.n) && player.r >= base - 8 && player.r <= base + 2);
       const wide = pool.length >= want[group] ? pool : catalog.filter(player => player && player.p === group && !taken.has(player.n))
         .sort((a, b) => Math.abs(a.r - base) - Math.abs(b.r - base)).slice(0, 12);
       for (let k = 0; k < want[group] && wide.length; k++) {
-        const pick = wide.splice(Math.floor(Math.random() * wide.length), 1)[0];
+        const pick = wide.splice(Math.floor(hashRoll(CG.seed || 1, benchRoll++, 0x51ED) * wide.length), 1)[0];
         taken.add(pick.n);
         bench.push(pick);
       }

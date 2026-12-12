@@ -782,18 +782,31 @@
 
   function resolvePenalty(taker, mine) {
     if (!taker) return;
+    /* الديفيجن بيتعاد على السيرفر: نسجل الدقيقة والمسدد والنتيجة والترتيب،
+       والسيرفر يتحقق منهم بنفسه من غير تغيير الشيت أو احتساب الضربة مرتين. */
+    const penLog = (outcome, keeper) => {
+      if (!(CG.divisionMatch && mine && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function")) return;
+      const minute = CG.online ? CG.penMinute : CG.minute;
+      const order = CG.feed.filter(event => event.m === minute).length;
+      const entry = { m: minute, k: "pen", who: taker.n, outcome: outcome, order: order };
+      if (keeper) entry.keeper = keeper;
+      window.ggDivisionServer.logChange(entry);
+    };
     const chance = penaltyGoalChance(taker, mine);
     const roll = hashRoll(CG.seed, CG.online ? CG.penMinute : CG.minute, "penkick" + taker.n + (cm(mine) ? "m" : "o"));
     if (roll < chance) {
+      penLog("goal");
       showEvent({ m: CG.online ? CG.penMinute : CG.minute, type: "goal", me: mine, who: taker.n, pen: true, reason: CG.penReason });
       toast(`ركلة جزاء · ${taker.n} سجّلها`);
     } else {
       /* التصدي مش إهدار: الحارس هو اللي بياخد الحدث، واحتماله متأثر بتقييمه عبر penaltyGoalChance */
       const keeper = keeperName(!mine);
       if (keeper) {
+        penLog("saved", keeper);
         showEvent({ m: CG.online ? CG.penMinute : CG.minute, type: "act", kind: "save", pen: true, me: !mine, who: keeper, by: taker.n, reason: CG.penReason });
         toast(`ركلة جزاء · ${keeper} صدّها`);
       } else {
+        penLog("missed");
         showEvent({ m: CG.online ? CG.penMinute : CG.minute, type: "penmiss", me: mine, who: taker.n, reason: CG.penReason });
         toast(`ركلة جزاء · ${taker.n} أهدرها`);
       }
@@ -1557,6 +1570,11 @@
       return;
     }
     swapOwn(outgoing.n, incoming.n);
+    /* الديفيجن: تبديل اللاعب نفسه لازم يتبعت للسيرفر عشان الإعادة تنفذه في نفس الدقيقة.
+       التبديلات اللي المحرك بيعملها (تعب) بتتسجل من applyChange، فمفيش تسجيل مزدوج. */
+    if (CG.divisionMatch && !CG.online && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
+      window.ggDivisionServer.logChange({ m: CG.minute, k: "sub", out: outgoing.n, inn: incoming.n });
+    }
     toast(`${incoming.n} دخل بدلًا من ${outgoing.n}`);
   }
 
@@ -1642,6 +1660,9 @@
     CG.names[i] = pb.n; CG.names[j] = pa.n;
     ensureTactics();
     CG.feed.push({ m: CG.minute, type: "swap", mine: true, who: pa.n, for: pb.n });
+    if (CG.divisionMatch && !CG.online && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
+      window.ggDivisionServer.logChange({ m: CG.minute, k: "swap", a: pa.n, b: pb.n });
+    }
     renderFeed();
     renderPitchList();
     buildField();
@@ -1693,7 +1714,10 @@
 
   function applyChange(change) {
     /* in a season match the server replays the game, so it needs every change and its minute */
-    if (CG.divisionMatch && change.own && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
+    /* الديفيجن (أوفلاين) بيتسجل فيه تصرفات اللاعب بس: تبديلاته وخططه والمسدد.
+       تغييرات المحرك نفسه (تبديل التعب، وتغييرات الخصم) بتتولد من نفس البذرة في الإعادة،
+       فلو اتسجلت كمان كانت هتتنفذ مرتين. */
+    if (CG.divisionMatch && CG.online && change.own && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
       if (change.k === "tac") window.ggDivisionServer.logChange({ m: CG.minute, k: "tac", g: change.g || "press", v: change.v });
       else if (change.k === "sub" && change.inn) window.ggDivisionServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
       else if (change.k === "swap" && change.a && change.b) window.ggDivisionServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
@@ -1736,6 +1760,9 @@
   
   
   function applyOwnTactic(g, value) {
+    if (CG.divisionMatch && !CG.online && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
+      window.ggDivisionServer.logChange({ m: CG.minute, k: "tac", g: g, v: value });
+    }
     CG.tactics = normalizeTactics(Object.assign({}, CG.tactics, { [g]: value }), CG.players, CG.slots);
     const pill = el("ggm-tactic-pill");
     if (pill && g === "press") pill.textContent = labelOf(PRESS_OPTIONS, value);
@@ -2139,6 +2166,8 @@
     CG.myIdentity = identity || null;
     /* الـ11 اللي بدأوا المباراة (طلب تارق): شيت نهاية المباراة بيعرضهم هم مش اللي دخلوا بدلهم */
     CG.startPlayers = CG.players.slice();
+    /* الدكة اللي بدأت الماتش — السيرفر بيبدأ منها عشان التبديلات تتنفذ في الإعادة */
+    CG.startBench = CG.benchSlots.slice();
     CG.startNames = CG.names.slice();
     CG.startOppPlayers = oppPlayers().slice();
     CG.startOppNames = ((CG.opp && CG.opp.names) || []).slice();
