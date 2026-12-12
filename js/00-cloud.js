@@ -451,13 +451,14 @@
     } finally { state.paused = false; }
   }
 
-  /* سحبنا نفس نسخة السحابة قبل شوية في نفس الجلسة؟ */
-  var ADOPT_ONCE_KEY = "gg_cloud_adopt_once";
-  function adoptedRecently() {
-    try { return Date.now() - (Number(sessionStorage.getItem(ADOPT_ONCE_KEY)) || 0) < 60000; } catch (e) { return false; }
+  /* نفس نسخة السحابة دي اتسحبت قبل كده في الجلسة دي؟ (بنقارن التوقيع، مش الوقت:
+     لو الجهاز فضل «فاضي» بعد السحب، نافذة زمنية بتخلّي الـreload يرجع كل شوية.) */
+  var ADOPT_ONCE_KEY = "gg_cloud_adopt_sig";
+  function alreadyAdopted(sig) {
+    try { return !!sig && sessionStorage.getItem(ADOPT_ONCE_KEY) === String(sig); } catch (e) { return false; }
   }
-  function markAdopted() {
-    try { sessionStorage.setItem(ADOPT_ONCE_KEY, String(Date.now())); } catch (e) { }
+  function markAdopted(sig) {
+    try { sessionStorage.setItem(ADOPT_ONCE_KEY, String(sig || "")); } catch (e) { }
   }
 
   function adoptCloud(row, data) {
@@ -476,8 +477,9 @@
     /* لو التقدم المحلي لسه «فاضي» بعد السحب (زي حساب من غير gg_guest_progress_v1)،
        أي reload هنا بيرجّع نفس الحالة ويلف على نفسه للأبد. بنسحب مرة واحدة في الجلسة
        والبيانات بتتطبق فوق خلاص — من غير reload تاني. */
-    if (adoptedRecently()) return;
-    markAdopted();
+    var adoptedSig = sigOf(data);
+    if (alreadyAdopted(adoptedSig)) return;
+    markAdopted(adoptedSig);
     safeToast("تم تنزيل تقدم الحساب");
     setTimeout(function () { location.reload(); }, 400);
   }
@@ -665,7 +667,7 @@
       }
       /* نفس نسخة السحابة اتسحبت قبل شوية والجهاز لسه فاضي: مفيش داعي نسحب تاني
          (ده اللي كان بيعمل reload لا نهائي على جهاز جديد). */
-      if (progressEmpty(localData) && !adoptedRecently()) { adoptCloud(row, cloudData); return; }
+      if (progressEmpty(localData) && !alreadyAdopted(cloudSig)) { adoptCloud(row, cloudData); return; }
       if (progressEmpty(cloudData)) { return pushNow({ force: true }); }
       /* المالك شحن كوينز من لوحة التحكم: ندمج الشحن بدل ما نسأل اللاعب */
       if (cloudChanged && applyOwnerGrant(cloudData, localData)) { return; }
