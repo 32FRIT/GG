@@ -631,6 +631,12 @@
         me.formation = b.dataset.f;
         me.xi = EN.pickXI(me.squad, me.formation);
         EN.save(S);
+        /* تغيير الخطة بيعيد اختيار التشكيلة، فلازم التثبيت على السيرفر كمان — من غير كده
+           الجولة تتحسب بتشكيلة تانية غير اللي اللاعب شايفها. */
+        const srv = window.ggSeasonServer;
+        if (srv && typeof srv.saveXI === "function" && srv.ready()) {
+          srv.saveXI(me.xi).catch(function () { toast("التشكيلة اتغيرت محليًا — التثبيت على السيرفر فشل"); });
+        }
         sheet.remove();
         if (typeof afterPick === "function") afterPick();
       };

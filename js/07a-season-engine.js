@@ -100,75 +100,87 @@
     return { n: p.n, role: role, alt: alt, r: Number(p.r) || 0 };
   }
 
-  /* جزاء الخانة: كل ما اللاعب يبعد عن مركزه الطبيعي الجزاء يكبر، فالتوزيع بيحترم المراكز
-     الأساسية والبديلة قبل ما يدوّر على أعلى تقييم. */
-  const ROLE_PENALTY = { exact: 0, alt: 3, group: 20, other: 5000 };
-  function rolePenalty(p, role) {
-    if (!p || !role) return ROLE_PENALTY.other;
-    if (p.role === role) return ROLE_PENALTY.exact;
-    if (Array.isArray(p.alt) && p.alt.indexOf(role) >= 0) return ROLE_PENALTY.alt;
-    if (groupOf(p.role) === groupOf(role)) return ROLE_PENALTY.group;
-    return ROLE_PENALTY.other;
-  }
-  /* إسناد أمثل (Hungarian) بين الخانات واللاعبين: بيكبّر مجموع (تقييم اللاعب - جزاء الخانة)
-     للـ11 كلهم مع بعض، مش أعلى تقييم لكل خانة لوحدها. */
-  function hungarian(cost, n, m) {
-    const INF = 1e9;
-    const u = new Array(n + 1).fill(0), v = new Array(m + 1).fill(0), p = new Array(m + 1).fill(0), way = new Array(m + 1).fill(0);
-    for (let i = 1; i <= n; i++) {
-      p[0] = i;
-      let j0 = 0;
-      const minv = new Array(m + 1).fill(INF), used = new Array(m + 1).fill(false);
+  /* نفس خوارزمية زرار «أفضل تشكيلة» في شاشة «تشكيلتي» (js/05b-club.js):
+     أعلى تقييم فعلي لكل خانة بـslotEffectiveRating (اللي المحاكي نفسه بيستخدمه)،
+     وإسناد واحد-لواحد أمثل (Hungarian). نفس الترتيب بالحرف على نفس الفريق. */
+  function maximumWeightAssignment(weights) {
+    const rowCount = weights.length;
+    if (!rowCount) return [];
+    const candidateCount = Math.max(...weights.map(row => row.length));
+    const columnCount = Math.max(rowCount, candidateCount);
+    const rowPotential = Array(rowCount + 1).fill(0);
+    const columnPotential = Array(columnCount + 1).fill(0);
+    const matchedRow = Array(columnCount + 1).fill(0);
+    const previousColumn = Array(columnCount + 1).fill(0);
+    for (let row = 1; row <= rowCount; row++) {
+      matchedRow[0] = row;
+      let currentColumn = 0;
+      const bestCost = Array(columnCount + 1).fill(Infinity);
+      const visited = Array(columnCount + 1).fill(false);
       do {
-        used[j0] = true;
-        const i0 = p[j0];
-        let delta = INF, j1 = 0;
-        for (let j = 1; j <= m; j++) {
-          if (used[j]) continue;
-          const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
-          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
-          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        visited[currentColumn] = true;
+        const currentRow = matchedRow[currentColumn];
+        let delta = Infinity;
+        let nextColumn = 0;
+        for (let column = 1; column <= columnCount; column++) {
+          if (visited[column]) continue;
+          const weight = column <= candidateCount ? (weights[currentRow - 1][column - 1] || 0) : 0;
+          const cost = 100 - weight - rowPotential[currentRow] - columnPotential[column];
+          if (cost < bestCost[column]) { bestCost[column] = cost; previousColumn[column] = currentColumn; }
+          if (bestCost[column] < delta) { delta = bestCost[column]; nextColumn = column; }
         }
-        for (let j = 0; j <= m; j++) {
-          if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+        for (let column = 0; column <= columnCount; column++) {
+          if (visited[column]) { rowPotential[matchedRow[column]] += delta; columnPotential[column] -= delta; }
+          else bestCost[column] -= delta;
         }
-        j0 = j1;
-      } while (p[j0] !== 0);
-      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+        currentColumn = nextColumn;
+      } while (matchedRow[currentColumn] !== 0);
+      do {
+        const nextColumn = previousColumn[currentColumn];
+        matchedRow[currentColumn] = matchedRow[nextColumn];
+        currentColumn = nextColumn;
+      } while (currentColumn !== 0);
     }
-    const out = new Array(n).fill(-1);
-    for (let j = 1; j <= m; j++) if (p[j] > 0) out[p[j] - 1] = j - 1;
-    return out;
+    const assignment = Array(rowCount).fill(-1);
+    for (let column = 1; column <= candidateCount; column++) {
+      if (matchedRow[column]) assignment[matchedRow[column] - 1] = column - 1;
+    }
+    return assignment;
   }
   function pickXI(squad, formationId) {
-    let roles = [];
-    try { roles = formationRoleSlots(formationId) || []; } catch (e) { roles = []; }
+    let roles = [], groups = [];
+    try { roles = formationRoleSlots(formationId) || []; groups = formationSlots(formationId) || []; } catch (e) { roles = []; groups = []; }
     if (!roles.length) roles = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"];
-    const players = (squad || []).filter(p => p && p.n);
-    if (players.length < roles.length) {
-      /* فريق ناقص: نفس السلوك القديم — أقوى لاعب متاح لكل خانة بالترتيب. */
-      const used = new Set(), out = [];
-      roles.forEach(role => {
-        let best = null;
-        players.forEach(p => { if (used.has(p.n)) return; if (!best || p.r > best.r) best = p; });
-        if (!best) return;
-        used.add(best.n);
-        out.push(best.n);
-      });
-      return out;
-    }
-    const cost = roles.map(role => players.map(p => -(p.r - rolePenalty(p, role))));
-    const pick = hungarian(cost, roles.length, players.length);
-    const used = new Set(), out = [];
-    for (let i = 0; i < roles.length; i++) {
-      const j = pick[i];
-      if (j < 0 || !players[j] || used.has(players[j].n)) continue;
-      used.add(players[j].n);
-      out.push(players[j].n);
-    }
+    /* اسم واحد مرة واحدة: بعض قوائم الأندية فيها نفس اللاعب مكرر بتقييمين، والتكرار بيمنع
+       ملء الخانات. بنسيب أعلى تقييم. */
+    const byName = {};
+    (squad || []).forEach(p => {
+      if (!p || !p.n) return;
+      const prev = byName[p.n];
+      if (!prev || Number(p.r) > Number(prev.r)) byName[p.n] = p;
+    });
+    const pool = Object.keys(byName).map(n => byName[n]);
+    if (!pool.length) return [];
+    const score = (player, role, group) => {
+      try {
+        if (typeof slotEffectiveRating === "function") {
+          const value = slotEffectiveRating(player, role, group);
+          if (typeof value === "number" && isFinite(value)) return value;
+        }
+      } catch (e) { }
+      if (player.role === role) return Number(player.r) || 0;
+      if (Array.isArray(player.alt) && player.alt.indexOf(role) >= 0) return (Number(player.r) || 0) - 2;
+      return (Number(player.r) || 0) - 8;
+    };
+    const weights = roles.map((role, index) => pool.map(p => score(p, role, groups[index])));
+    const assignment = maximumWeightAssignment(weights);
+    const out = [];
+    assignment.forEach(candidateIndex => {
+      if (candidateIndex < 0 || !pool[candidateIndex]) return;
+      out.push(pool[candidateIndex].n);
+    });
     return out;
   }
-
   /* ---------- الجدولات: طريقة الدايرة ---------- */
   function fixturesFor(ids) {
     const teams = ids.slice();
