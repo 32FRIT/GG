@@ -1027,7 +1027,7 @@
     /* ماتش الموسم: بنبعت سجل التغييرات، والنتيجة اللي بتتحسب هي بتاعة السيرفر */
     if (cg.seasonMatch && window.ggSeasonServer && window.ggSeasonServer.ready()) {
       toast("بنسجل النتيجة على السيرفر…");
-      window.ggSeasonServer.finish().then(function (out) {
+      window.ggSeasonServer.finish({ setup: typeof window.ggMatchSetup === "function" ? window.ggMatchSetup() : null }).then(function (out) {
         if (out && out.state) { S = out.state; EN.save(S); }
         const sme = out && Number.isFinite(out.gf) ? out.gf : gf;
         const sop = out && Number.isFinite(out.ga) ? out.ga : ga;

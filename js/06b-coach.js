@@ -780,17 +780,53 @@
     if (sheet) sheet.remove();
   }
 
+  /* ---------- الماتشات اللي السيرفر بيحسمها (ديفيجن/موسم/كؤوس) ----------
+     نفس اللوج ونفس لقطة البداية للمودات التلاتة، عشان الإعادة على السيرفر تبدأ من نفس الحالة
+     وتنفذ نفس اللي اللاعب عمله بالظبط. */
+  function serverMatchMode() {
+    if (CG.divisionMatch) return "division";
+    if (CG.seasonMatch) return "season";
+    if (CG.tournamentMatch) return "tournament";
+    return "";
+  }
+  function serverLog(entry) {
+    if (!entry || CG.online) return;
+    const mode = serverMatchMode();
+    const api = mode === "division" ? window.ggDivisionServer
+      : mode === "season" ? window.ggSeasonServer
+      : mode === "tournament" ? window.ggTournamentServer : null;
+    if (api && typeof api.logChange === "function") api.logChange(entry);
+  }
+  /* لقطة بداية الماتش: التشكيلة بالـIDs + الدكة + الخطة + المدرب + التكتيك اللي بدأ بيه.
+     لو أي جزء ناقص بترجع null، والسيرفر يفضل على الإعادة القديمة. */
+  function matchSetup() {
+    const start = CG.startPlayers;
+    if (!Array.isArray(start) || start.length !== 11) return null;
+    if (start.some(function (p) { return !p || !(p.id || p.n); })) return null;
+    if (!CG.coach || !CG.formation) return null;
+    return {
+      version: 1,
+      lineup: start.map(function (p) { return p.id || p.n; }),
+      bench: (Array.isArray(CG.startBench) ? CG.startBench : []).slice(0, 9)
+        .map(function (p) { return p ? (p.id || p.n) : null; }),
+      formation: CG.formation,
+      coach: CG.coach.n,
+      tactics: CG.startTactics || null
+    };
+  }
+  window.ggMatchSetup = matchSetup;
+
   function resolvePenalty(taker, mine) {
     if (!taker) return;
     /* الديفيجن بيتعاد على السيرفر: نسجل الدقيقة والمسدد والنتيجة والترتيب،
        والسيرفر يتحقق منهم بنفسه من غير تغيير الشيت أو احتساب الضربة مرتين. */
     const penLog = (outcome, keeper) => {
-      if (!(CG.divisionMatch && mine && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function")) return;
+      if (!mine) return;
       const minute = CG.online ? CG.penMinute : CG.minute;
       const order = CG.feed.filter(event => event.m === minute).length;
       const entry = { m: minute, k: "pen", who: taker.n, outcome: outcome, order: order };
       if (keeper) entry.keeper = keeper;
-      window.ggDivisionServer.logChange(entry);
+      serverLog(entry);
     };
     const chance = penaltyGoalChance(taker, mine);
     const roll = hashRoll(CG.seed, CG.online ? CG.penMinute : CG.minute, "penkick" + taker.n + (cm(mine) ? "m" : "o"));
@@ -1572,9 +1608,7 @@
     swapOwn(outgoing.n, incoming.n);
     /* الديفيجن: تبديل اللاعب نفسه لازم يتبعت للسيرفر عشان الإعادة تنفذه في نفس الدقيقة.
        التبديلات اللي المحرك بيعملها (تعب) بتتسجل من applyChange، فمفيش تسجيل مزدوج. */
-    if (CG.divisionMatch && !CG.online && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
-      window.ggDivisionServer.logChange({ m: CG.minute, k: "sub", out: outgoing.n, inn: incoming.n });
-    }
+    serverLog({ m: CG.minute, k: "sub", out: outgoing.n, inn: incoming.n });
     toast(`${incoming.n} دخل بدلًا من ${outgoing.n}`);
   }
 
@@ -1660,9 +1694,7 @@
     CG.names[i] = pb.n; CG.names[j] = pa.n;
     ensureTactics();
     CG.feed.push({ m: CG.minute, type: "swap", mine: true, who: pa.n, for: pb.n });
-    if (CG.divisionMatch && !CG.online && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
-      window.ggDivisionServer.logChange({ m: CG.minute, k: "swap", a: pa.n, b: pb.n });
-    }
+    serverLog({ m: CG.minute, k: "swap", a: pa.n, b: pb.n });
     renderFeed();
     renderPitchList();
     buildField();
@@ -1722,12 +1754,12 @@
       else if (change.k === "sub" && change.inn) window.ggDivisionServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
       else if (change.k === "swap" && change.a && change.b) window.ggDivisionServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
     }
-    if (CG.tournamentMatch && change.own && window.ggTournamentServer && typeof window.ggTournamentServer.logChange === "function") {
+    if (CG.tournamentMatch && CG.online && change.own && window.ggTournamentServer && typeof window.ggTournamentServer.logChange === "function") {
       if (change.k === "tac") window.ggTournamentServer.logChange({ m: CG.minute, k: "tac", g: change.g || "press", v: change.v });
       else if (change.k === "sub" && change.inn) window.ggTournamentServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
       else if (change.k === "swap" && change.a && change.b) window.ggTournamentServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
     }
-    if (CG.seasonMatch && change.own && window.ggSeasonServer && typeof window.ggSeasonServer.logChange === "function") {
+    if (CG.seasonMatch && CG.online && change.own && window.ggSeasonServer && typeof window.ggSeasonServer.logChange === "function") {
       if (change.k === "tac") window.ggSeasonServer.logChange({ m: CG.minute, k: "tac", g: change.g || "press", v: change.v });
       else if (change.k === "sub" && change.inn) window.ggSeasonServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
       else if (change.k === "swap" && change.a && change.b) window.ggSeasonServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
@@ -1760,9 +1792,7 @@
   
   
   function applyOwnTactic(g, value) {
-    if (CG.divisionMatch && !CG.online && window.ggDivisionServer && typeof window.ggDivisionServer.logChange === "function") {
-      window.ggDivisionServer.logChange({ m: CG.minute, k: "tac", g: g, v: value });
-    }
+    serverLog({ m: CG.minute, k: "tac", g: g, v: value });
     CG.tactics = normalizeTactics(Object.assign({}, CG.tactics, { [g]: value }), CG.players, CG.slots);
     const pill = el("ggm-tactic-pill");
     if (pill && g === "press") pill.textContent = labelOf(PRESS_OPTIONS, value);
@@ -2168,6 +2198,8 @@
     CG.startPlayers = CG.players.slice();
     /* الدكة اللي بدأت الماتش — السيرفر بيبدأ منها عشان التبديلات تتنفذ في الإعادة */
     CG.startBench = CG.benchSlots.slice();
+    /* التكتيك اللي الماتش بدأ بيه — السيرفر بيعيد بيه عشان النتيجة تطلع واحدة */
+    CG.startTactics = CG.tactics ? JSON.parse(JSON.stringify(CG.tactics)) : null;
     CG.startNames = CG.names.slice();
     CG.startOppPlayers = oppPlayers().slice();
     CG.startOppNames = ((CG.opp && CG.opp.names) || []).slice();

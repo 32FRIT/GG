@@ -133,7 +133,7 @@
         const xi = (S && Array.isArray(S.team) ? S.team : []).map(function (p) { return p && p.n; }).filter(Boolean).slice(0, 11);
         const roundNow = activeTournament.round;
         if (xi.length === 11) {
-          srvTour.finish(activeTournament.event, { xi: xi, formation: S.formation }).then(function (r) {
+          srvTour.finish(activeTournament.event, { xi: xi, formation: S.formation, setup: typeof window.ggMatchSetup === "function" ? window.ggMatchSetup() : null }).then(function (r) {
             if (!r) return;
             tournamentResult = { won: !!r.won, final: !!r.final };
             const e2 = tournamentRounds[roundNow] = tournamentRounds[roundNow] || {};

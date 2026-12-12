@@ -795,21 +795,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       const played = cg && Array.isArray(cg.names) ? cg.names.filter(Boolean) : [];
       const xi = played.length === 11 ? played.slice(0, 11)
         : (club && Array.isArray(club.starters) ? club.starters.slice(0, 11) : []);
-      /* تشكيلة البداية بالـIDs + الدكة + المدرب: السيرفر بيعيد الماتش من الحالة اللي بدأ بيها
-         بدل ما يبدأ من التشكيلة النهائية. لو أي جزء ناقص منبعتش setup خالص، والسيرفر يفضل
-         على الإعادة القديمة — يعني اللاعب مش بيخسر الماتش بسبب حقل ناقص. */
-      const startXi = cg && Array.isArray(cg.startPlayers) ? cg.startPlayers : null;
-      const setup = startXi && startXi.length === 11 && startXi.every(function (p) { return p && (p.id || p.n); }) && cg.coach && cg.formation
-        ? {
-            version: 1,
-            lineup: startXi.map(function (p) { return p.id || p.n; }),
-            bench: (Array.isArray(cg.startBench) ? cg.startBench : []).slice(0, 9)
-              .map(function (p) { return p ? (p.id || p.n) : null; }),
-            formation: cg.formation,
-            coach: cg.coach.n,
-            tactics: (MATCH && MATCH.tactics0) || null
-          }
-        : null;
+      /* لقطة بداية الماتش من المدرب (نفس الدالة المستخدمة في الموسم والكؤوس). لو ناقصة
+         منبعتش setup خالص، والسيرفر يفضل على الإعادة القديمة. */
+      const setup = typeof window.ggMatchSetup === "function" ? window.ggMatchSetup() : null;
       if (xi.length === 11) {
         window.ggDivisionServer.finish({ xi: xi, formation: (cg && cg.formation) || (club && club.formation) || "4-3-3", tactics: (MATCH && MATCH.tactics0) || null, setup: setup })
           .then(function (res) { if (res && res.row) reconcileDivisionRow(res.row); },
