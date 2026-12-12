@@ -308,7 +308,12 @@ html:has(.ss){overflow:hidden}
 .ss > .ss-top{position:sticky; top:0; z-index:6}
 /* الشاشتين اللي بيسكرولوا: خلفية للهيدر عشان الكروت تعدي تحته من غير ما تتلخبط */
 .ss-lobby > .ss-top, .ss-leagues > .ss-top{padding:2px 0 8px;
-  background:linear-gradient(180deg,rgba(20,96,64,.97) 0%,rgba(16,84,56,.92) 70%,rgba(14,74,50,0) 100%)}
+  background:linear-gradient(180deg,#0c4632 0%,#0a3a29 100%);
+  box-shadow:0 8px 14px rgba(4,21,14,.45)}
+/* شريط الحالة فوق: الهيدر بيثبت تحت الـsafe area، فبنغطي الشريط ده
+   عشان الكروت ما تعديش وراه وهي بتسكرول */
+.ss-lobby::before, .ss-leagues::before{content:""; position:fixed; top:0; left:0; right:0;
+  height:calc(10px + var(--sat, 0px)); background:#0c4632; z-index:7; pointer-events:none}
 .ss > .ss-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain}
 .ss-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
 .ss-box{min-height:0}
@@ -545,7 +550,13 @@ html:has(.ss){overflow:hidden}
 .ss-free{padding:7px 10px}
 .ss-free .ss-club-ovr{width:30px; height:30px; font-size:12px}
 
-.ss-lobby-acts{margin-top:auto}
+.ss-lobby-acts{margin-top:0; grid-template-columns:1fr 1fr; gap:8px;
+  position:sticky; bottom:0; z-index:5;
+  padding:10px 0 calc(10px + var(--sab, 0px));
+  background:linear-gradient(180deg,rgba(9,58,39,0) 0%,rgba(9,58,39,.94) 24%,#0a3a29 100%)}
+.ss-lobby-acts .ss-btn{width:100%}
+/* الليستة بتملأ لحد الزرارين، فمش محتاجين padding زيادة تحت اللوبي */
+.ss-lobby:has(.ss-lobby-acts){padding-bottom:0}
 .ss-btn.danger{background:linear-gradient(180deg,#ff9d9d,#e5484d 60%,#a32226); color:#2a0506;
   box-shadow:0 4px 0 #2a0506, inset 0 2px 0 rgba(255,255,255,.4)}
 .ss-confirm b{font-size:15px; font-weight:900}
@@ -560,3 +571,13 @@ html:has(.ss){overflow:hidden}
 .ss-lobby, .ss-leagues{height:100dvh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch}
 .ss-lobby{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+
+/* شريط «انت في لوبي …» + زرار انسحاب فوري */
+.ss-mybox{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px;
+  background:rgba(46,224,138,.12); border:1px solid rgba(46,224,138,.45); cursor:pointer}
+.ss-mybox-txt{flex:1; min-width:0}
+.ss-mybox-txt small{display:block; font-size:10px; font-weight:800; color:var(--soft)}
+.ss-mybox-txt b{display:block; font-size:14px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-mybox-txt span{display:block; font-size:11px; font-weight:700; color:var(--soft);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-mybox-leave{flex:0 0 auto; width:auto; min-width:96px; padding:10px 12px; font-size:13px}

@@ -488,8 +488,8 @@
     const humans = Number.isFinite(Number(lobby && lobby.humans)) ? Number(lobby.humans) : table.filter(s => !s.cpu).length;
     const cpu = Number.isFinite(Number(lobby && lobby.cpu)) ? Number(lobby.cpu) : table.filter(s => s.cpu).length;
     const taken = table.length || (humans + cpu);
-    /* بعد القفل الأماكن كلها بقت CPU، فمفيش «مكان فاضي» */
-    const free = (lobby && lobby.status === "live") ? 0 : Math.max(0, seats - taken);
+    /* الليج مش بيقفل: الأماكن اللي محدش خدها تفضل فاضية وتقدر تدخلها في أي وقت */
+    const free = Math.max(0, seats - taken);
     return { seats: seats, humans: humans, cpu: cpu, taken: Math.min(seats || taken, taken), free: free };
   }
   function lobbyMine(lobby) {
@@ -501,7 +501,9 @@
     const live = !!(lobby && lobby.status === "live");
     if (live) {
       if (mySeasonDone) return { key: "done", label: "خلص", hint: "موسمك في الليج ده خلص" };
-      return { key: "live", label: "شغال", hint: "الليج بدأ والأماكن الفاضية بقت CPU" };
+      const seated = lobbyTable(lobby).some(s => s.me);
+      return { key: "live", label: "شغال",
+        hint: seated ? "الليج بدأ والأماكن الفاضية بقت CPU" : "الليج بدأ — تقدر تدخل بأي فريق لسه فاضي" };
     }
     return { key: "wait", label: "انتظار", hint: "الكل بيجهّز فريقه" };
   }

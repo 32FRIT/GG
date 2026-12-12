@@ -1064,6 +1064,15 @@
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
       paintLeagues();
+      const box = el("ssLeagueList");
+      const banner = myLobbyBanner();
+      if (box && banner) {
+        box.insertAdjacentHTML("beforebegin", banner);
+        const wrap = el("ssMyBox");
+        const leave = el("ssMyLeave");
+        if (leave) leave.onclick = function (ev) { ev.stopPropagation(); leaveMyLobby(); };
+        if (wrap) wrap.onclick = function () { const row = myLobbyRow(); if (row) openLeagueLobby(row.league); };
+      }
     }, function (err) {
       const box = el("ssLeagueList");
       if (box) box.innerHTML = '<p class="ss-empty">' + esc2(lobbyErr(err)) + '</p>';
@@ -1073,6 +1082,42 @@
     const rows = LEAGUE_ROWS || [];
     return rows.find(l => l.league === leagueId && l.status === "wait") ||
       rows.find(l => l.league === leagueId) || null;
+  }
+  /* اللوبي اللي اللاعب قاعد فيه فعلًا (أي دوري) — عشان ما يبقاش تايه ومش عارف ينسحب */
+  function myLobbyRow() {
+    return (LEAGUE_ROWS || []).find(l => l.mine) || null;
+  }
+  function leagueLabel(id) {
+    const l = EN.leagueById(id);
+    return l ? (l.ar || l.name) : id;
+  }
+  function myLobbyBanner() {
+    const row = myLobbyRow();
+    if (!row) return "";
+    const mine = (row.table || []).find(s => s.me);
+    const club = mine ? mine.club : "";
+    const counts = EN.lobbyCounts(row);
+    const st = EN.lobbyStatus(row, mySeasonDone());
+    return '<section class="ss-mybox" id="ssMyBox" role="button" tabindex="0">' +
+      '<div class="ss-mybox-txt"><small>انت في لوبي</small>' +
+      '<b>' + esc2(leagueLabel(row.league)) + '</b>' +
+      '<span>' + esc2(club || "من غير فريق") + ' · ' + counts.humans + ' لاعب · ' + esc2(st.label) + '</span></div>' +
+      '<button type="button" class="ss-btn ghost ss-danger ss-mybox-leave" id="ssMyLeave">انسحاب</button>' +
+      '</section>';
+  }
+  /* انسحاب فوري من أي لوبي اللاعب فيه */
+  function leaveMyLobby(then) {
+    const row = myLobbyRow();
+    if (!row) return then ? then() : null;
+    window.ggSeasonServer.leaveLobby(row.id).then(function () {
+      LOBBY = null;
+      toast("انسحبت من لوبي " + leagueLabel(row.league));
+      return window.ggSeasonServer.lobbies().then(function (res) {
+        LEAGUE_ROWS = (res && res.lobbies) || [];
+        if (then) return then();
+        return screenSeasonLeagues();
+      }, function () { return screenSeasonLeagues(); });
+    }, function (err) { toast(lobbyErr(err)); });
   }
   function paintLeagues() {
     const box = el("ssLeagueList");
@@ -1122,7 +1167,9 @@
     const mine = EN.lobbyMine(LOBBY);
     const left = EN.lobbyPrepLeft(LOBBY);
     const waiting = st.key === "wait";
-    const free = waiting ? EN.lobbyFreeClubs(leagueId, LOBBY) : [];
+    /* الليج مش بيقفل: تقدر تاخد أي فريق لسه محدش خده حتى لو الليج بدأ */
+    const free = EN.lobbyFreeClubs(leagueId, LOBBY);
+    const liveRound = Number((LOBBY && LOBBY.round) || 0);
     const taken = EN.lobbyTable(LOBBY);
 
     const hero = '<section class="ss-hero ss-lobby-hero">' +
@@ -1131,7 +1178,9 @@
       '<small>' + esc2(st.hint) + '</small>' +
       (waiting && left > 0
         ? '<em class="ss-clock" id="ssLobbyClock">' + EN.countdown(left) + '</em>'
-        : '<em class="ss-open">' + esc2(st.label) + '</em>') +
+        : (st.key === "live" && !mine
+          ? '<em class="ss-open">' + (liveRound > 0 ? 'الليج في الجولة ' + liveRound + ' — تقدر تدخل' : 'الليج بدأ — تقدر تدخل') + '</em>'
+          : '<em class="ss-open">' + esc2(st.label) + '</em>')) +
       '</div><span class="ss-lobby-badge ' + st.key + '">' + esc2(st.label) + '</span></div>' +
       '<div class="ss-lobby-stats">' +
       '<span><b>' + counts.humans + '</b>لاعبين</span>' +
@@ -1170,7 +1219,9 @@
       hero +
       '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتاخدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
       '<div class="ss-seats">' + takenHTML + '</div></section>' +
-      (waiting ? '<section class="ss-box"><div class="ss-box-head"><b>فرق فاضية</b><span>' + free.length + '</span></div>' +
+      (!mine && free.length ? '<section class="ss-box"><div class="ss-box-head"><b>' +
+          (waiting ? 'فرق فاضية' : 'فرق فاضية — تقدر تدخل بيها') + '</b><span>' + free.length + '</span></div>' +
+        (waiting ? '' : '<p class="ss-empty">الليج بدأ، بس الأماكن اللي محدش خدها لسه مفتوحة. هتبدأ موسمك من الجولة ١.</p>') +
         '<div class="ss-free-list">' + freeHTML + '</div></section>' : '') +
       acts + '</main>',
       function () {
@@ -1194,15 +1245,54 @@
   }
 
   /* ---------- الانضمام لفريق ---------- */
-  function joinSeat(club) {
+  function joinSeat(club, retried) {
     if (!LOBBY || !LOBBY.id) return;
-    window.ggSeasonServer.joinLobby(LOBBY.id, club).then(function () {
+    window.ggSeasonServer.joinLobby(LOBBY.id, club).then(function (res) {
+      window.__lastJoin = res || {};
       return window.ggSeasonServer.lobbyState(LOBBY.id);
     }).then(function (st) {
       LOBBY = st;
-      toast("خدت " + club);
+      const late = window.__lastJoin && window.__lastJoin.late;
+      const round = Number((window.__lastJoin && window.__lastJoin.round) || st.round || 0);
+      toast(late ? ("دخلت الليج — بتبدأ من الجولة ١" + (round > 0 ? " والليج في الجولة " + round : "")) : ("خدت " + club));
       screenSeasonLobby(LOBBY_LEAGUE);
-    }, function (err) { toast(lobbyErr(err)); });
+    }, function (err) {
+      const code = String((err && (err.code || err.message)) || "");
+      /* قاعد في لوبي تاني: بنعرضهوله بالاسم ونسحبه منه ونكمّل، بدل ما يتقفل */
+      if (!retried && code.indexOf("already_in_lobby") >= 0) {
+        return window.ggSeasonServer.lobbies().then(function (res) {
+          LEAGUE_ROWS = (res && res.lobbies) || [];
+          const row = myLobbyRow();
+          if (!row) return joinSeat(club, true);
+          return offerLeaveOldLobby(row, function () { joinSeat(club, true); });
+        }, function () { toast(lobbyErr(err)); });
+      }
+      toast(lobbyErr(err));
+    });
+  }
+  /* شيت: انت في لوبي تاني — انسحب وكمّل */
+  function offerLeaveOldLobby(row, after) {
+    const mine = (row.table || []).find(s => s.me);
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>انت في لوبي تاني</b>' +
+      '<p>انت في لوبي ' + esc2(leagueLabel(row.league)) + (mine ? ' بفريق ' + esc2(mine.club) : '') +
+      '. تنسحب منه وتاخد فريقك هنا؟</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn danger" data-yes="1">انسحاب وكمّل</button>' +
+      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-yes]").onclick = function () {
+      sheet.remove();
+      window.ggSeasonServer.leaveLobby(row.id).then(function () {
+        toast("انسحبت من لوبي " + leagueLabel(row.league));
+        if (after) after();
+      }, function (err) { toast(lobbyErr(err)); });
+    };
   }
 
   /* ---------- الانسحاب بتأكيد ---------- */
