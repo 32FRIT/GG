@@ -1,0 +1,15 @@
+name: Server match transport tests
+on:
+  push:
+    branches: [server-match-engine-test2]
+  pull_request:
+    branches: [main]
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/server-match-transport.test.mjs
