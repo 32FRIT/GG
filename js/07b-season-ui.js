@@ -165,6 +165,23 @@
   }
 
   /* ---------- الرئيسية ---------- */
+  /* اللاعب اللي ناديه في راحة: بنسأل السيرفر يقفل الجولة (هو اللي بيحسب النتيجة) ونرندر تاني */
+  let BYE_TRIED = "";
+  function syncByeRound() {
+    if (!serverReady()) return;
+    const key = String(S.seed) + ":" + S.round;
+    if (BYE_TRIED === key) return;
+    BYE_TRIED = key;
+    window.ggSeasonServer.boot().then(function (res) {
+      const st = res && res.state;
+      if (!st) return;
+      if (st.round !== S.round || !!st.done !== !!S.done) {
+        S = st; EN.save(S);
+        if (res.byes > 0) toast(st.done ? "كان عندك راحة في الجولة الأخيرة — الموسم خلص" : "كان عندك راحة في الجولة دي — الجولة اتقدمت");
+        return screenSeasonHub();
+      }
+    }, function () { BYE_TRIED = ""; });
+  }
   function screenSeasonHub() {
     if (typeof _origPush === "function") _origPush(screenSeasonHub);
     S = EN.load() || S;
@@ -174,7 +191,11 @@
     const match = EN.myMatch(S);
     const openNow = !S.done && EN.roundOpen(S);
     const unread = num(S.unread);
-    const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow) : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>');
+    /* نادي في راحة الجولة (دوري بعدد أندية فردي): الجولة بتتقفل لوحدها على السيرفر */
+    const onBye = !S.done && !match && openNow;
+    const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow)
+      : (onBye ? '<section class="ss-hero"><b>ناديك في راحة الجولة دي</b><small>مفيش ماتش ليك في الجولة ' + (S.round + 1) + ' — الجولة بتتقفل لوحدها.</small></section>'
+        : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>'));
 
     paint('<main class="ss ss-hub">' +
       '<header class="ss-top">' +
@@ -199,6 +220,7 @@
         };
         el("ssBell").onclick = screenSeasonNews;
         el("ssSquad").onclick = screenSeasonSquad;
+        if (onBye) syncByeRound();
         el("ssTrain").onclick = screenSeasonTraining;
         el("ssMarket").onclick = screenSeasonMarket;
         el("ssTableBtn").onclick = screenSeasonTable;
@@ -893,6 +915,12 @@
   function playSeasonMatch() {
     if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
       window.ggSeasonServer.play().then(function (t) {
+        /* الجولة دي كانت راحة: السيرفر قفلها CPU وكمّل */
+        if (t && t.bye) {
+          if (t.state) { S = t.state; EN.save(S); }
+          toast((t.state && t.state.done) ? "كان عندك راحة في الجولة الأخيرة — الموسم خلص" : "كان عندك راحة في الجولة دي — الجولة اتقدمت");
+          return screenSeasonHub();
+        }
         window.__ggSeasonSeed = (t && t.seed ? t.seed : 0) >>> 0;
         startSeasonMatch();
       }, function () {
