@@ -77,7 +77,7 @@
     }
 
     /* مسار مباراة البطولة: بدء الجولة، حسم النتيجة، والانتقال للجولة اللي بعدها */
-    function startTournamentMatch() {
+    function startTournamentMatchCoach() {
       if (!activeTournament || !tournamentTeam) return screenEvents();
       const config = EVENT_TOURNAMENTS[activeTournament.event] || EVENT_TOURNAMENTS["star-keeper"];
       /* خصم الجولة والبذرة من السيرفر: لو مش محمّلين، بنجيبه الأول وبعدين نبدأ الماتش */
@@ -117,6 +117,103 @@
       saveTournamentProgress();
       endGame();
     }
+    /* ================= وضع المشاهدة في البطولة =================
+       نفس شاشة الموسم: اللاعب بيجهّز التشكيلة والاحتياطي وبس، وبعدها بيتفرج.
+       صفر تحكم جوه الماتش. الأحداث من السيرفر (match_replay) لو متاحة،
+       وإلا بنعيد نفس الجولة على الجهاز بنفس المحرك. */
+    function startTournamentMatch() {
+      if (!activeTournament || !tournamentTeam) return screenEvents();
+      const W = window.ggSeasonWatch;
+      if (!W || typeof W.open !== "function") return startTournamentMatchCoach();
+      const round = activeTournament.round;
+      const openLocal = function () {
+        const payload = tournamentWatchPayload();
+        if (!payload) return startTournamentMatchCoach();
+        W.open(payload, { onEnd: finishTournamentWatch, onExit: leaveTournamentWatch });
+      };
+      if (typeof W.fetch === "function") {
+        W.fetch("tournament", { event: activeTournament.event }).then(function (out) {
+          const row = W.pickRound ? W.pickRound(out, round) : null;
+          const payload = row ? W.fromReplay(row, { kind: "tournament", myClub: "فريقي", oppClub: (row.opp && row.opp.club) || "الكمبيوتر" }) : null;
+          if (!payload) return openLocal();
+          W.open(payload, { onEnd: finishTournamentWatch, onExit: leaveTournamentWatch });
+        }, openLocal);
+        return;
+      }
+      openLocal();
+    }
+    function leaveTournamentWatch() {
+      if (tournamentResult && activeTournament) return continueTournament();
+      return screenTournamentBracket();
+    }
+    function tournamentWatchPayload() {
+      const W = window.ggSeasonWatch;
+      if (!W || typeof W.fromTeams !== "function" || !window.ggEngine) return null;
+      const team = (tournamentTeam && tournamentTeam.team) || [];
+      if (team.length !== 11) return null;
+      const formation = tournamentTeam.formation;
+      const bench = (tournamentTeam.bench || []).filter(Boolean).slice(0, 9);
+      const coach = tournamentTeam.coach;
+      const seed = ((Number(window.ggTournamentSeed) || 0) >>> 0) || ((Math.random() * 0xFFFFFFFF) >>> 0);
+      const ovr = Number(tournamentMyOvr()) || 80;
+      const me = {
+        club: "فريقي", names: team.map(function (p) { return p.n; }), players: team.slice(),
+        slots: formationSlots(formation), formation: formation, coach: coach,
+        avg: ovr, baseAvg: ovr,
+        benchNames: bench.map(function (p) { return p.n; }), benchPlayers: bench.slice(), seed: seed
+      };
+      const opp = {
+        club: (OPP && (OPP.name || OPP.club)) || "الكمبيوتر",
+        names: (OPP && OPP.names ? OPP.names.slice() : []), players: [],
+        slots: OPP && OPP.slots, formation: OPP && OPP.formation, coach: OPP && OPP.coach,
+        avg: (OPP && OPP.avg) || 80, baseAvg: (OPP && OPP.baseAvg) || 80,
+        seed: (seed ^ 0x9E3779B9) >>> 0
+      };
+      const idOf = function (n) { const p = findPlayer(n); return (p && p.id) || n; };
+      const ratings = {};
+      team.forEach(function (p) { if (p && p.n) ratings[p.n] = p.r; });
+      return W.fromTeams({
+        kind: "tournament", round: activeTournament.round,
+        kickoff: Date.now(), duration: 180000, ratings: ratings,
+        me: me, opp: opp,
+        setup: {
+          version: 1, lineup: me.names.map(idOf), bench: me.benchNames.map(idOf),
+          formation: formation, coach: (coach && coach.n) || null, tactics: null
+        }
+      });
+    }
+    /* نهاية المشاهدة: النتيجة بتتسجل زي الأول، والسيرفر هو اللي بيعيد حسابها */
+    function finishTournamentWatch(payload) {
+      const round = activeTournament ? activeTournament.round : 0;
+      const gf = payload && payload.me ? payload.me.score : 0;
+      const ga = payload && payload.opp ? payload.opp.score : 0;
+      if (!activeTournament || tournamentResult) return Promise.resolve({ gf: gf, ga: ga });
+      tournamentResult = { won: gf > ga, final: round >= activeTournament.total };
+      const entry = tournamentRounds[round] = tournamentRounds[round] || {};
+      entry.gf = gf; entry.ga = ga;
+      saveTournamentProgress();
+      const note = function (won, final) {
+        if (!won) return "خسرت الجولة";
+        return final ? "البطولة خلصت — الجائزة مستنية" : "كسبت الجولة";
+      };
+      const srv = window.ggTournamentServer;
+      const team = (tournamentTeam && tournamentTeam.team) || [];
+      const xi = team.map(function (p) { return p && p.n; }).filter(Boolean).slice(0, 11);
+      if (srv && srv.ready() && xi.length === 11 && payload && payload.setup) {
+        return srv.finish(activeTournament.event, { xi: xi, formation: tournamentTeam.formation, setup: payload.setup }).then(function (r) {
+          if (!r) return { gf: gf, ga: ga, note: note(tournamentResult.won, tournamentResult.final) };
+          tournamentResult = { won: !!r.won, final: !!r.final };
+          const e2 = tournamentRounds[round] = tournamentRounds[round] || {};
+          e2.gf = r.gf; e2.ga = r.ga;
+          saveTournamentProgress();
+          return { gf: r.gf, ga: r.ga, note: note(!!r.won, !!r.final) };
+        }, function () {
+          return { gf: gf, ga: ga, note: "النتيجة مش اتسجلت على السيرفر — الجولة مش محسوبة", warn: true };
+        });
+      }
+      return Promise.resolve({ gf: gf, ga: ga, note: note(tournamentResult.won, tournamentResult.final) });
+    }
+
     function resolveTournamentMatch(goalsFor, goalsAgainst) {
       if (!activeTournament || tournamentResult) return;
       tournamentTeam = { team: S.team.slice(), bench: S.bench || Array(12).fill(null), formation: S.formation, coach: S.coach };
@@ -386,7 +483,7 @@
           : '<div class="ggbrk-vs"><div class="ggbrk-sc">VS</div><small>لسه</small></div>';
         const foot = played
           ? `<div class="ggbrk-foot"><span class="dot"></span>${Number.isInteger(entry.gf) ? `النتيجة اتسجلت · ${esc(label)} خلص` : `${esc(label)} خلص`}</div>`
-          : current ? '<div class="ggbrk-foot"><span class="dot"></span>جهّز التكتيك قبل الماتش · التكتيك مش بيتحفظ مع التشكيلة</div>'
+          : current ? '<div class="ggbrk-foot"><span class="dot"></span>الماتش بيتلعب لوحده — بتتفرج بس</div>'
             : `<div class="ggbrk-foot"><span class="dot" style="background:#8aa79a"></span>بيفتح بعد ما تكسب ${esc(TOURNAMENT_ROUND_LABELS[number - 2] || "")}</div>`;
         return `<div class="ggbrk-round ${state}">
       <div class="ggbrk-rtop"><span class="ggbrk-rnum">${number}</span><b>${esc(label)}</b>${badge}</div>
@@ -413,8 +510,8 @@
   ${rounds}
   <div class="ggbrk-prize"><div class="ic">${BRK_ICON.gift}</div>
     <div><b>جائزة البطولة</b><small>تكسب البطولة = فرصة فتح مجانية، بتوصل هدية في صندوق الهدايا وتتفتح من شاشة الحزم</small></div></div>
-  <button class="ggbrk-cta" id="ggbrk-play" type="button">العب ${esc(TOURNAMENT_ROUND_LABELS[round - 1])}</button>
-  <div class="ggbrk-hint">الجولة اللي بتخلص بتتحفظ · تقدر ترجع تكملها بعدين</div>
+  <button class="ggbrk-cta" id="ggbrk-play" type="button">${tournamentResult ? "إعادة" : "مشاهدة مباشر"} · ${esc(TOURNAMENT_ROUND_LABELS[round - 1])}</button>
+  <div class="ggbrk-hint">بتتفرج بس · التشكيلة والاحتياطي بيتجهزوا قبل الجولة</div>
 </div>`;
       $("ggbrk-bk").onclick = screenEvents;
       $("ggbrk-play").onclick = startTournamentMatch;
