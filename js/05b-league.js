@@ -134,7 +134,7 @@
   function load() {
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { raw = null; }
-    const st = { v: 2, phase: phaseKey(), season: null, table: null, lastTable: null, tableSeq: 0, off: newSide(), pending: null, lastPhase: null, on: null, onReport: null };
+    const st = { v: 2, phase: phaseKey(), season: null, table: null, lastTable: null, tableSeq: 0, off: newSide(), pending: null, lastPhase: null, on: null, onReport: null, ai: { played: 0, wins: 0, draws: 0, losses: 0 } };
     if (raw && typeof raw === "object") {
       if (raw.off && typeof raw.off === "object") st.off = Object.assign(newSide(), raw.off);
       if (raw.pending && typeof raw.pending === "object") st.pending = raw.pending;
@@ -146,6 +146,7 @@
       if (raw.lastPhase) st.lastPhase = raw.lastPhase;
       if (raw.on && typeof raw.on === "object") st.on = raw.on;
       if (raw.onReport && typeof raw.onReport === "object") st.onReport = raw.onReport;
+      if (raw.ai && typeof raw.ai === "object") st.ai = Object.assign({ played: 0, wins: 0, draws: 0, losses: 0 }, raw.ai);
     }
     st.off.division = clamp(Math.round(st.off.division) || 10, 1, 10);
     st.off.rating = Math.max(0, Math.round(st.off.rating) || 0);
@@ -236,6 +237,20 @@
     save(st);
     return { res, gf: info.gf, ga: info.ga, delta: r.delta, change: r.change, before: r.before, side: r.side };
   }
+
+  /* تاب «AI عادي»: بيتسجل للعرض بس. مفيش ريتينج، مفيش ديفيجن، مفيش جدول، مفيش موسم،
+     مفيش نقاط ولا w/d/l على حساب الديفيجن. الخصم البديل في البحث الأونلاين مش بيدخل هنا. */
+  function finishAi(info) {
+    const st = load();
+    const res = info.gf > info.ga ? "W" : info.gf === info.ga ? "D" : "L";
+    const ai = Object.assign({ played: 0, wins: 0, draws: 0, losses: 0 }, st.ai || {});
+    ai.played += 1;
+    if (res === "W") ai.wins += 1; else if (res === "D") ai.draws += 1; else ai.losses += 1;
+    st.ai = ai;
+    save(st);
+    return { res, gf: info.gf, ga: info.ga, delta: 0, change: null, before: null, side: st.off, aiOnly: true };
+  }
+
   function forfeit(info) {
     const st = load();
     const r = applyResult(st.off, "L", 0, 1, info && info.oppRating);
@@ -415,15 +430,16 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     const seasonLine = se ? `<div class="lg-season"><b>موسم ${se.index}</b><span>${se.over ? "خلص" : se.daysLeft === 1 ? "آخر يوم" : "باقي " + se.daysLeft + " يوم"}</span></div>` : "";
     const endCard = over ? seasonEndHTML(st, se) : "";
     const doneCard = EN && st.table && st.table.done ? `<div class="lg-note">خلصت مباريات الجدول${st.lastTable ? " · مركزك #" + st.lastTable.position + " من " + (EN.CFG.TEAMS) : ""}. الجدول الجاي بيبدأ لما تلعب.</div>` : "";
+    const ai = st.ai || { wins: 0, draws: 0, losses: 0 };
     const card = `<section class="lg-card">
     <div class="lg-div">ديفيجن ${side.division}</div>
     <div class="lg-rating"><small>ريتينج</small><b dir="ltr">${side.rating}</b></div>
     <div class="lg-bar"><i style="width:${pi.pct}%"></i></div>
     <div class="lg-line">${pi.line}</div>
     <div class="lg-stats">
-      <div><b>${side.wins}</b><small>فوز</small></div>
-      <div><b>${side.draws}</b><small>تعادل</small></div>
-      <div><b>${side.losses}</b><small>خسارة</small></div>
+      <div><b>${ai.wins}</b><small>فوز</small></div>
+      <div><b>${ai.draws}</b><small>تعادل</small></div>
+      <div><b>${ai.losses}</b><small>خسارة</small></div>
     </div>
     ${side.form.length ? `<div class="lg-form">${side.form.map(r => `<i class="${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</i>`).join("")}</div>` : ""}
   </section>`;
@@ -586,11 +602,13 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
         divisionVersusScreen(opp, function () {
           if (cancelled) return;
           if (ticket && ticket.seed) { window.__ggSeasonSeed = (ticket.seed >>> 0); window.__ggDivisionMatch = true; }
-          playOfflineLocal(opp);
+          playOfflineLocal(opp, human);
         });
       }, left);
     };
-    if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
+    /* تاب «AI عادي» ملوش دعوة بالسيرفر خالص. الخصم البديل في البحث الأونلاين (human)
+       بيتحسب زي أي ماتش أونلاين: بياخد خصم من السيرفر ونتيجته بتتسجل. */
+    if (human && window.ggDivisionServer && window.ggDivisionServer.ready()) {
       window.ggDivisionServer.play("ai").then(function (t) {
         ticket = t; DIV_OPP = (t && t.opp) || null;
         opp = divisionOpponent(t) || opp;
@@ -713,7 +731,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     setTimeout(go, DIV_VERSUS_MS);
   }
 
-  function playOfflineLocal(chosen) {
+  function playOfflineLocal(chosen, countsAsOnline) {
     /* كل ماتش ديفيجن لازم يعدي على الاختيار وشاشة «ضد»؛ مفيش دخول مباشر من غير خصم مختار */
     if (!chosen) return screenLeague();
     if (typeof getClubMatchSetup === "function" && !getClubMatchSetup()) return;
@@ -724,10 +742,11 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (EN && (!st.table || st.table.done)) { st.table = freshTable(st); save(st); }
     const opp = chosen;
     const lv = pushLevel(opp ? EN.opponentLevel(opp) : computerLevel(st.off.division));
-    st.pending = { ts: Date.now(), oppRating: st.off.rating, mode: "off" };
-    save(st);
+    /* ماتش البحث الأونلاين (حتى لو طلع بوت) بيتحسب زي أي ماتش أونلاين: pending + خسارة لو خرج.
+       تاب «AI عادي» مالوش pending ولا أي أثر. */
+    if (countsAsOnline) { st.pending = { ts: Date.now(), oppRating: st.off.rating, mode: "off" }; save(st); }
     LEAVING = false;
-    MATCH = { mode: "off", oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? (opp.name || opp.club || "") : "", tactics0: null };
+    MATCH = { mode: "off", aiOnly: !countsAsOnline, oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? (opp.name || opp.club || "") : "", tactics0: null };
     /* خصم السيرفر بالظبط: نفس اللاعيبة والخطة والمدرب اللي الإعادة هتلعب بيهم */
     const oppTeam = DIV_OPP && typeof window.ggOpponentFromPreview === "function"
       ? window.ggOpponentFromPreview(DIV_OPP, { level: lv })
@@ -766,10 +785,11 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     MATCH.done = true;
     const info = MATCH.mode === "on"
       ? finishOnline({ matchId: MATCH.matchId, my: gf, opp: ga, seed: cg.seed })
-      : finish({ gf: gf, ga: ga, oppRating: MATCH.oppRating });
+      : (MATCH.aiOnly ? finishAi({ gf: gf, ga: ga }) : finish({ gf: gf, ga: ga, oppRating: MATCH.oppRating }));
     /* الديفيجن على السيرفر: بنبعت النتيجة، والسيرفر هو اللي بيحسب الجدول والريتينج.
-       لو النداء فشل، الحساب المحلي اللي فوق بيفضل زي ما هو ومفيش شاشة بتقف. */
-    if (MATCH.mode !== "on" && window.ggDivisionServer && window.ggDivisionServer.ready()) {
+       لو النداء فشل، الحساب المحلي اللي فوق بيفضل زي ما هو ومفيش شاشة بتقف.
+       تاب «AI عادي» مستثنى: مفيش أي إرسال ومفيش أي تغيير. */
+    if (!MATCH.aiOnly && MATCH.mode !== "on" && window.ggDivisionServer && window.ggDivisionServer.ready()) {
       const club = (typeof guestProgress !== "undefined" && guestProgress && guestProgress.club) || null;
       /* التشكيلة اللي لعبت فعلاً هي الأصح (لو الماتش اتعمل بتشكيلة مؤقتة)؛ بعدها تشكيلة النادي */
       const played = cg && Array.isArray(cg.names) ? cg.names.filter(Boolean) : [];
@@ -817,7 +837,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (window.confirm && window.confirm.__lgGuard) return;
     const real = window.confirm;
     const wrapped = function (q) {
-      if (MATCH && !MATCH.done && MATCH.mode === "off" && typeof q === "string" && /ترك المباراة/.test(q)) {
+      if (MATCH && !MATCH.done && MATCH.mode === "off" && !MATCH.aiOnly && typeof q === "string" && /ترك المباراة/.test(q)) {
         const ok = real.call(window, "لو سبت المباراة هتتحسب خسارة. تكمل الانسحاب؟");
         if (ok) { MATCH.done = true; forfeit({ oppRating: MATCH.oppRating }); toast("المباراة اتحسبت خسارة"); }
         return ok;
