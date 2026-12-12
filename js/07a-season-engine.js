@@ -83,27 +83,89 @@
     return FORMATION_POOL[hashStr("form|" + club) % FORMATION_POOL.length];
   }
   function squadEntry(p) {
-    return { n: p.n, role: p.role || "", r: Number(p.r) || 0 };
+    /* alt: المراكز البديلة اللي البطاقة بتلعبها. قوائم الأندية بتخزن الاسم والمركز والتقييم بس،
+       فبنكمّل من بطاقة اللاعب نفسها عشان اختيار التشكيلة يعرف يوظّف البديل في مركزه. */
+    let role = p.role || "";
+    let alt = Array.isArray(p.alt) ? p.alt : [];
+    if (!role || !alt.length) {
+      try {
+        const card = typeof findPlayer === "function" ? findPlayer(p.n) : null;
+        if (card) {
+          if (!role && card.role) role = card.role;
+          if (!alt.length && Array.isArray(card.alt)) alt = card.alt;
+        }
+      } catch (e) { }
+    }
+    alt = alt.filter(x => typeof x === "string").slice(0, 6);
+    return { n: p.n, role: role, alt: alt, r: Number(p.r) || 0 };
   }
 
-  /* التشكيلة الأساسية: لكل خانة أقوى لاعب بيلعب فيها، وبعدين نفس المجموعة، وبعدين أي لاعب */
+  /* جزاء الخانة: كل ما اللاعب يبعد عن مركزه الطبيعي الجزاء يكبر، فالتوزيع بيحترم المراكز
+     الأساسية والبديلة قبل ما يدوّر على أعلى تقييم. */
+  const ROLE_PENALTY = { exact: 0, alt: 3, group: 20, other: 5000 };
+  function rolePenalty(p, role) {
+    if (!p || !role) return ROLE_PENALTY.other;
+    if (p.role === role) return ROLE_PENALTY.exact;
+    if (Array.isArray(p.alt) && p.alt.indexOf(role) >= 0) return ROLE_PENALTY.alt;
+    if (groupOf(p.role) === groupOf(role)) return ROLE_PENALTY.group;
+    return ROLE_PENALTY.other;
+  }
+  /* إسناد أمثل (Hungarian) بين الخانات واللاعبين: بيكبّر مجموع (تقييم اللاعب - جزاء الخانة)
+     للـ11 كلهم مع بعض، مش أعلى تقييم لكل خانة لوحدها. */
+  function hungarian(cost, n, m) {
+    const INF = 1e9;
+    const u = new Array(n + 1).fill(0), v = new Array(m + 1).fill(0), p = new Array(m + 1).fill(0), way = new Array(m + 1).fill(0);
+    for (let i = 1; i <= n; i++) {
+      p[0] = i;
+      let j0 = 0;
+      const minv = new Array(m + 1).fill(INF), used = new Array(m + 1).fill(false);
+      do {
+        used[j0] = true;
+        const i0 = p[j0];
+        let delta = INF, j1 = 0;
+        for (let j = 1; j <= m; j++) {
+          if (used[j]) continue;
+          const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        }
+        for (let j = 0; j <= m; j++) {
+          if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+        }
+        j0 = j1;
+      } while (p[j0] !== 0);
+      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+    }
+    const out = new Array(n).fill(-1);
+    for (let j = 1; j <= m; j++) if (p[j] > 0) out[p[j] - 1] = j - 1;
+    return out;
+  }
   function pickXI(squad, formationId) {
     let roles = [];
     try { roles = formationRoleSlots(formationId) || []; } catch (e) { roles = []; }
     if (!roles.length) roles = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"];
+    const players = (squad || []).filter(p => p && p.n);
+    if (players.length < roles.length) {
+      /* فريق ناقص: نفس السلوك القديم — أقوى لاعب متاح لكل خانة بالترتيب. */
+      const used = new Set(), out = [];
+      roles.forEach(role => {
+        let best = null;
+        players.forEach(p => { if (used.has(p.n)) return; if (!best || p.r > best.r) best = p; });
+        if (!best) return;
+        used.add(best.n);
+        out.push(best.n);
+      });
+      return out;
+    }
+    const cost = roles.map(role => players.map(p => -(p.r - rolePenalty(p, role))));
+    const pick = hungarian(cost, roles.length, players.length);
     const used = new Set(), out = [];
-    roles.forEach(role => {
-      let best = null;
-      squad.forEach(p => { if (used.has(p.n) || p.role !== role) return; if (!best || p.r > best.r) best = p; });
-      if (!best) {
-        const g = groupOf(role);
-        squad.forEach(p => { if (used.has(p.n) || groupOf(p.role) !== g) return; if (!best || p.r > best.r) best = p; });
-      }
-      if (!best) squad.forEach(p => { if (used.has(p.n)) return; if (!best || p.r > best.r) best = p; });
-      if (!best) return;
-      used.add(best.n);
-      out.push(best.n);
-    });
+    for (let i = 0; i < roles.length; i++) {
+      const j = pick[i];
+      if (j < 0 || !players[j] || used.has(players[j].n)) continue;
+      used.add(players[j].n);
+      out.push(players[j].n);
+    }
     return out;
   }
 
@@ -154,7 +216,8 @@
     });
     const season = {
       v: 1,
-      seed: Number.isFinite(seed) ? seed : (hashStr("season|" + clubName + "|" + now()) >>> 0),
+      /* البذرة ثابتة لكل (دوري + نادي): نفس الموسم لازم يطلع نفس النتايج على أي جهاز. */
+      seed: Number.isFinite(seed) ? seed : (hashStr("season|" + league.id + "|" + clubName) >>> 0),
       leagueId: league.id, leagueName: league.ar || league.name, leagueLogo: league.logo,
       myClub: mine.club, round: 0, done: false,
       clubs: clubs,

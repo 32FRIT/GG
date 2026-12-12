@@ -365,6 +365,15 @@
         me.xi = EN.pickXI(me.squad, me.formation);
         EN.save(S);
         screenSeasonSquad();
+        /* التثبيت على السيرفر: من غير كده اختيار الجهاز ما بيوصلش للسيرفر والجولة تتحسب
+           بتشكيلة تانية. لو السيرفر مش متاح (ضيف) الاختيار بيفضل محلي. */
+        const srv = window.ggSeasonServer;
+        if (srv && typeof srv.saveXI === "function" && srv.ready()) {
+          toast("بنثبّت التشكيلة على السيرفر…");
+          srv.saveXI(me.xi).then(function () { toast("أفضل تشكيلة — اتثبتت"); },
+            function () { toast("أفضل تشكيلة محليًا — التثبيت على السيرفر فشل، جرّب تاني"); });
+          return;
+        }
         toast("أفضل تشكيلة");
       };
       wireSeasonDrag();
