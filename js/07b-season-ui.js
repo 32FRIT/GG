@@ -1599,31 +1599,31 @@
   }
 
   /* ---------- شاشة الليجات ---------- */
+  /* هيدر صفحة بعنوان في النص وزرار «رجوع» بتاع اللعبة (نفس .btn g sm) على الشمال.
+     الـspacer بيخلي النص في نص الشاشة بالظبط مش جنب الزرار. */
+  function pageHeader(title) {
+    return '<div class="hdr ss-hdr-center"><span class="ss-hdr-sp" aria-hidden="true"></span>' +
+      '<div class="l"><span class="pos">' + esc2(title) + '</span></div>' +
+      '<button class="btn g sm" id="bk" type="button">رجوع</button></div>';
+  }
   function screenSeasonLeagues() {
     if (typeof _origPush === "function") _origPush(screenSeasonLeagues);
     if (!serverReady()) {
       toast("لوبي الموسم للسجّلة بس — سجّل دخول وجرّب تاني");
       return screenSeasonPick();
     }
+    /* صفحة عادية بتسكرول مع الصفحة: هيدر اللعبة القياسي (نفس زرار «رجوع» بتاع باقي الشاشات)،
+       وتحته سطر واحد، وتحتهم البوكسات التلاتة. مفيش سكرول جوه الشاشة. */
     paint('<main class="ss ss-leagues">' +
-      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الليجات</h1><span class="ss-top-sp"></span></header>' +
-      '<p class="ss-lead">اختار دوري، خد فريق، وجهّز قبل ما وقت الانتظار يخلص. الأماكن الفاضية بتبقى CPU.</p>' +
-      '<div class="ss-list" id="ssLeagueList"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
-      () => { el("ssBack").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); }; });
+      pageHeader("الليجات") +
+      '<p class="ss-lead">اختار دوري، خد فريق</p>' +
+      '<div id="ssLeaguesBody"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
+      () => { el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); }; });
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
       paintLeagues();
-      const box = el("ssLeagueList");
-      const banner = myLobbyBanner();
-      if (box && banner) {
-        box.insertAdjacentHTML("beforebegin", banner);
-        const wrap = el("ssMyBox");
-        const leave = el("ssMyLeave");
-        if (leave) leave.onclick = function (ev) { ev.stopPropagation(); leaveMyLobby(); };
-        if (wrap) wrap.onclick = function () { const row = myLobbyRow(); if (row) openLeagueLobby(row.league); };
-      }
     }, function (err) {
-      const box = el("ssLeagueList");
+      const box = el("ssLeaguesBody");
       if (box) box.innerHTML = '<p class="ss-empty">' + esc2(lobbyErr(err)) + '</p>';
     });
   }
@@ -1668,28 +1668,92 @@
       }, function () { return screenSeasonLeagues(); });
     }, function (err) { toast(lobbyErr(err)); });
   }
+  /* كل دوري بيظهر في بوكس واحد بس: انتظار ← بتلعب ← لسه ما بدأش */
+  function leagueGroups() {
+    const out = { wait: [], live: [], open: [] };
+    (EN.leagues() || []).forEach(function (l) {
+      const row = lobbyOfLeague(l.id);
+      if (!row) { out.open.push({ league: l, row: null, counts: null }); return; }
+      const counts = EN.lobbyCounts(row);
+      if (row.status === "live") { out.live.push({ league: l, row: row, counts: counts }); return; }
+      /* لوبي لسه محدش دخل فيه مش «في حالة انتظار» — بيتحسب في اللي لسه ما بدأش */
+      if (counts.humans > 0) { out.wait.push({ league: l, row: row, counts: counts }); return; }
+      out.open.push({ league: l, row: row, counts: counts });
+    });
+    return out;
+  }
+  /* وقت أول جولة: السيرفر هو اللي بيحدده (prepUntil). لو لسه مش بيبعته،
+     بنقع على أقرب ٩ بالليل بتوقيت القاهرة زي ما الجولات بتفتح. */
+  function prepUntilOf(row) {
+    return Number(row && (row.prepUntil || row.prep_until)) || EN.nextOpenAt(Date.now());
+  }
+  function leagueCard(l, counts, badgeHTML) {
+    const sub = counts
+      ? (counts.humans + " لاعب · " + counts.free + " مكان فاضي")
+      : "مفيش لوبي — ابدأ واحد";
+    return '<button class="ss-pick ss-lg" type="button" data-lg="' + esc2(l.id) + '">' +
+      '<img class="ss-pick-logo" src="./assets/leagues/' + esc2(l.logo) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
+      '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b>' +
+      '<small>' + l.clubs.length + ' نادي · ' + esc2(sub) + '</small></span>' +
+      badgeHTML + '</button>';
+  }
+  function leagueBox(title, items, badgeOf) {
+    if (!items.length) return "";
+    return '<section class="ss-box ss-lg-box"><div class="ss-box-head"><b>' + esc2(title) + '</b>' +
+      '<span>' + items.length + '</span></div>' +
+      '<div class="ss-list ss-lg-list">' + items.map(function (it) {
+        return leagueCard(it.league, it.counts, badgeOf(it));
+      }).join("") + '</div></section>';
+  }
   function paintLeagues() {
-    const box = el("ssLeagueList");
+    const box = el("ssLeaguesBody");
     if (!box) return;
-    const leagues = EN.leagues();
-    if (!leagues.length) { box.innerHTML = '<p class="ss-empty">مفيش دوري جاهز</p>'; return; }
-    box.innerHTML = leagues.map(function (l) {
-      const lobby = lobbyOfLeague(l.id);
-      const c = lobby ? EN.lobbyCounts(lobby) : null;
-      const st = lobby ? EN.lobbyStatus(lobby, mySeasonDone()) : null;
-      const sub = c
-        ? (c.humans + " لاعب · " + c.free + " مكان فاضي")
-        : "مفيش لوبي — ابدأ واحد";
-      return '<button class="ss-pick ss-lg" type="button" data-lg="' + esc2(l.id) + '">' +
-        '<img class="ss-pick-logo" src="./assets/leagues/' + esc2(l.logo) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
-        '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b>' +
-        '<small>' + l.clubs.length + ' نادي · ' + esc2(sub) + '</small></span>' +
-        '<span class="ss-lg-chip ' + (st ? st.key : 'open') + '">' + (st ? st.label : 'ابدأ') + '</span>' +
-        '</button>';
-    }).join("");
-    box.querySelectorAll("[data-lg]").forEach(function (b) {
+    stopTick();
+    const g = leagueGroups();
+    if (!g.wait.length && !g.live.length && !g.open.length) {
+      box.innerHTML = '<p class="ss-empty">مفيش دوري جاهز</p>';
+      return;
+    }
+    const now = Date.now();
+    const waitBadge = function (it) {
+      const until = prepUntilOf(it.row);
+      if (until <= now) return '<span class="ss-lg-chip wait ss-lg-clock">بيبدأ دلوقتي</span>';
+      return '<span class="ss-lg-chip wait ss-lg-clock" data-until="' + until + '">' + EN.countdown(until - now) + '</span>';
+    };
+    const liveBadge = function (it) {
+      const total = Math.max(0, (it.league.clubs.length || 1) - 1);
+      const played = Math.max(0, Math.min(total, Number(it.row && it.row.round) || 0));
+      return '<span class="ss-lg-chip live" title="عدّى ' + played + ' جولة من ' + total + '">' + played + '/' + total + '</span>';
+    };
+    const openBadge = function () { return '<span class="ss-lg-chip open">ابدأ</span>'; };
+    box.innerHTML = myLobbyBanner() +
+      leagueBox("في حالة انتظار", g.wait, waitBadge) +
+      leagueBox("الدوريات اللي بتلعب حالياً", g.live, liveBadge) +
+      leagueBox("اللي لسه ما بدأش", g.open, openBadge);
+    wireLeagues();
+    if (g.wait.length) tickTimer = setInterval(tickLeagueClocks, 1000);
+  }
+  /* العدّاد التنازلي بيتحدّث كل ثانية، وبيقف لوحده لما مفيش وقت باقي */
+  function tickLeagueClocks() {
+    let running = false;
+    root().querySelectorAll("[data-until]").forEach(function (n) {
+      const until = Number(n.dataset.until) || 0;
+      if (!until) return;
+      const ms = until - Date.now();
+      if (ms <= 0) { n.textContent = "بيبدأ دلوقتي"; n.dataset.until = "0"; return; }
+      running = true;
+      n.textContent = EN.countdown(ms);
+    });
+    if (!running) stopTick();
+  }
+  function wireLeagues() {
+    root().querySelectorAll("[data-lg]").forEach(function (b) {
       b.onclick = function () { openLeagueLobby(b.dataset.lg); };
     });
+    const wrap = el("ssMyBox");
+    const leave = el("ssMyLeave");
+    if (leave) leave.onclick = function (ev) { ev.stopPropagation(); leaveMyLobby(); };
+    if (wrap) wrap.onclick = function () { const row = myLobbyRow(); if (row) openLeagueLobby(row.league); };
   }
 
   /* ---------- فتح لوبي الدوري ---------- */
@@ -1764,8 +1828,7 @@
       : '<p class="ss-lobby-hint">اختار فريق من الليستة اللي تحت عشان تاخد مكانك</p>';
 
     paint('<main class="ss ss-lobby">' +
-      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button>' +
-      '<h1>' + esc2(league.ar || league.name) + '</h1><span class="ss-top-sp"></span></header>' +
+      pageHeader(league.ar || league.name) +
       hero +
       '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتاخدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
       '<div class="ss-seats">' + takenHTML + '</div></section>' +
@@ -1775,7 +1838,7 @@
         '<div class="ss-free-list">' + freeHTML + '</div></section>' : '') +
       acts + '</main>',
       function () {
-        el("ssBack").onclick = screenSeasonLeagues;
+        el("bk").onclick = screenSeasonLeagues;
         const clock = el("ssLobbyClock");
         if (clock) {
           tickTimer = setInterval(function () {

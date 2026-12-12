@@ -301,19 +301,17 @@
    مفيش سكرول في الصفحة خالص: الشاشة بارتفاع الفيو، الهيدر ثابت فوق،
    والقوايم هي اللي بتسكرول جوه بوكسها. */
 html:has(.ss){overflow:hidden}
+/* شاشتين الموسم اللي بقوا صفحات عادية: الصفحة هي اللي بتسكرول، مش شاشة مقفولة بسكرول جواها */
+html:has(.ss-leagues), html:has(.ss-lobby){overflow:auto}
 #app:has(.ss){padding:0; min-height:0}
 .ss{min-height:0; height:100dvh; overflow:hidden; padding-bottom:calc(12px + var(--sab))}
+/* استثناء الليجات واللوبي: ارتفاع طبيعي، مفيش سكرول داخلي، والكروت بتكمل مع الصفحة */
+.ss.ss-leagues, .ss.ss-lobby{height:auto; max-height:none; min-height:100dvh; overflow:visible;
+  padding-bottom:calc(18px + var(--sab))}
+.ss.ss-leagues > .ss-list{overflow:visible}
 /* كل شاشات الموسم: مساحة شريط الحالة + هيدر ثابت فوق */
 .ss{padding-top:calc(10px + var(--sat, 0px))}
 .ss > .ss-top{position:sticky; top:0; z-index:6}
-/* الشاشتين اللي بيسكرولوا: خلفية للهيدر عشان الكروت تعدي تحته من غير ما تتلخبط */
-.ss-lobby > .ss-top, .ss-leagues > .ss-top{padding:2px 0 8px;
-  background:linear-gradient(180deg,#0c4632 0%,#0a3a29 100%);
-  box-shadow:0 8px 14px rgba(4,21,14,.45)}
-/* شريط الحالة فوق: الهيدر بيثبت تحت الـsafe area، فبنغطي الشريط ده
-   عشان الكروت ما تعديش وراه وهي بتسكرول */
-.ss-lobby::before, .ss-leagues::before{content:""; position:fixed; top:0; left:0; right:0;
-  height:calc(10px + var(--sat, 0px)); background:#0c4632; z-index:7; pointer-events:none}
 .ss > .ss-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain}
 .ss-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
 .ss-box{min-height:0}
@@ -513,6 +511,18 @@ html:has(.ss){overflow:hidden}
 
 /* ---------- شاشة الليجات ---------- */
 .ss-leagues .ss-list{display:flex; flex-direction:column; gap:8px}
+/* البوكسات التلاتة (في حالة انتظار / بتلعب حالياً / لسه ما بدأش) */
+.ss-leagues > .hdr{margin:0 2px}
+/* هيدر صفحة بعنوان في النص: عمودين متساويين حوالين العنوان، وزرار الرجوع في الطرف */
+.ss-hdr-center{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
+.ss-hdr-center .l{grid-column:2; min-width:0; text-align:center}
+.ss-hdr-center .pos{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-hdr-center #bk{grid-column:3; justify-self:end}
+.ss-hdr-sp{grid-column:1}
+.ss-lg-box{padding-bottom:2px}
+.ss-lg-list{padding:2px 8px 8px}
+/* عدّاد أول جولة: أرقام ثابتة العرض عشان النص ما يتحركش كل ثانية */
+.ss-lg-clock{font-variant-numeric:tabular-nums; direction:ltr; min-width:66px; text-align:center; letter-spacing:.5px}
 .ss-lg{position:relative; align-items:center}
 .ss-lg-chip{flex:0 0 auto; font-size:10px; font-weight:900; padding:4px 9px; border-radius:999px;
   border:1px solid rgba(126,240,184,.34); color:#bdf7d8; background:rgba(4,40,26,.55); white-space:nowrap}
@@ -567,10 +577,8 @@ html:has(.ss){overflow:hidden}
 
 /* اللوبي: الصناديق تاخد طولها الطبيعي، والصفحة هي اللي بتسكرول (مش قايمة جوّه قايمة) */
 .ss-lobby .ss-box, .ss-lobby .ss-hero, .ss-lobby .ss-acts, .ss-lobby .ss-lobby-hint{flex:0 0 auto}
-/* #app مقفول على طول الشاشة، فالشاشتين دول هما اللي بيسكرولوا جواه */
-.ss-lobby, .ss-leagues{height:100dvh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch}
-.ss-lobby{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+/* #app مقفول على طول الشاشة، فالليجات واللوبي بقوا صفحات عادية بتسكرول مع الصفحة.
+   (الارتفاع والسكرول بتاعهم فوق عند قاعدة .ss.ss-leagues و .ss.ss-lobby) */
 
 /* شريط «انت في لوبي …» + زرار انسحاب فوري */
 .ss-mybox{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px;
