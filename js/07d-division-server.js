@@ -47,6 +47,8 @@
   }
 
   function boot() { return call("div_boot", {}).then(function (r) { last = r; return r; }); }
+  /* الترتيب العام للعبة كلها: كل اللاعبين مرتبين بريتينج الديفيجن */
+  function global() { return call("div_global", {}).then(function (r) { last = r; return r; }); }
   function play(mode) { return call("div_play", { mode: mode === "online" ? "online" : "ai" }).then(function (r) { last = r; return r; }); }
   /* مكافأة موسم الديفيجن: الصرف مرة واحدة من السيرفر (gg_division_claim) */
   function claim() { return call("div_claim", {}).then(function (r) { last = r; return r; }); }
@@ -64,7 +66,7 @@
   function clearLog() { log = []; }
 
   window.ggDivisionServer = {
-    ready: ready, boot: boot, play: play, finish: finish, claim: claim,
+    ready: ready, boot: boot, global: global, play: play, finish: finish, claim: claim,
     logChange: logChange, takeLog: takeLog, clearLog: clearLog,
     state: function () { return { last: last, error: lastError, logLength: log.length, online: ready() }; }
   };
