@@ -1016,13 +1016,19 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     const cg = CGS(); if (cg) { cg.online = false; cg.guest = false; }
     if (msg) toast(msg);
     /* لو اللاعب ساب شاشة البحث من زرار الرجوع، مفيش داعي نرجّعه للّيج بالعافية */
-    if (searchOnScreen()) screenLeague(null, "on");
+    if (searchOnScreen() && !matchRunning()) screenLeague(null, "on");
     return had;
   }
 
   /* الشاشة الحالية هي شاشة البحث؟ */
   function searchOnScreen() {
     return !!(document.getElementById("lg-s-sub") || document.getElementById("lg-s-x"));
+  }
+
+  /* فيه ماتش شغال دلوقتي في أي مود؟ (البحث الأونلاين نفسه مش ماتش) */
+  function matchRunning() {
+    const cg = CGS();
+    return !!(cg && cg.live);
   }
 
   /* تنظيف صامت: بنقفل البحث من غير ما نغيّر الشاشة اللي اللاعب واقف عليها */
@@ -1069,7 +1075,10 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       conn = c; link(true, "coach");
       lookupMatch(me);
     });
-    peer.on("error", () => { if (!me.dead && !me.matched) cancelSearch("مشكلة في الاتصال"); });
+    peer.on("error", () => {
+      if (me.dead || me.matched) return;
+      if (matchRunning()) abortSearch(); else cancelSearch("مشكلة في الاتصال");
+    });
     peer.on("open", () => {
       if (me.dead) return;
       tick(me);
@@ -1095,6 +1104,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (me.dead || me.busy) return;
     const cg = CGS();
     if (cg && cg.online) { clearInterval(me.iv); return; }
+    /* اللاعب دخل ماتش تاني (ديفيجن/موسم/كأس): البحث القديم يتقفل فورًا */
+    if (matchRunning()) { abortSearch(); return; }
     if (!me.matched && Date.now() - me.t0 > SEARCH_MAX_MS) return cancelSearch("مفيش لاعب متاح دلوقتي");
     me.busy = true;
     RPC("league_join_queue", { p_peer_id: me.peerId, p_room_code: me.code, p_window: onlineWindow(me) }).then(r => {
@@ -1109,6 +1120,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       if (r.status !== "matched") return;
       adopt(me, r);
       if (me.matched) return;
+      if (matchRunning()) { abortSearch(); return; }
       me.matched = true;
       clearInterval(me.iv);
       searchUI("لاقينا لاعب", r.opponent_username || "");
@@ -1116,6 +1128,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
         if (me.dead) return;
         const c = CGS();
         if (c && c.online) { stopSearch(); return; }
+        if (matchRunning()) { abortSearch(); return; }
         cancelSearch("الخصم مجاش، جرّب تاني");
       }, CONNECT_MS);
       if (r.role === "guest") joinRoom(r.room_code, "coach");
@@ -1185,6 +1198,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     startReport(Object.assign({}, info, { forfeit: true }));
   }
 
-  window.ggLeague = { open: which => screenLeague(null, which === "on" ? "on" : "off"), abort: abortSearch, finish, finishOnline, forfeitWin, forfeit, decorate, core: Core, season: EN, load, sync, play: playOffline, table: screenTable, hooks: installHooks };
+  window.ggLeague = { open: which => screenLeague(null, which === "on" ? "on" : "off"), abort: abortSearch,
+    /* بينده من startMatch في 06b-coach.js: أي ماتش جديد بيقفل أي بحث أونلاين لسه شغال */
+    abortIfSearching: () => { if (SEARCH && !SEARCH.matched) abortSearch(); }, finish, finishOnline, forfeitWin, forfeit, decorate, core: Core, season: EN, load, sync, play: playOffline, table: screenTable, hooks: installHooks };
   try { installHooks(); } catch (e) { }
 })();

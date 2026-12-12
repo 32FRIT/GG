@@ -2025,6 +2025,9 @@
     } catch (_) { }
   }
   function startMatch(levelId, online, oppMeta) {
+    /* أي بحث أونلاين لسه شغال في الخلفية يتقفل هنا قبل ما أي ماتش يبدأ —
+       ده المكان اللي كل المودات (ديفيجن/موسم/كأس/سريع/دريفت) بتعدي منه. */
+    try { if (window.ggLeague && typeof window.ggLeague.abortIfSearching === "function") window.ggLeague.abortIfSearching(); } catch (e) { }
     const setup = getClubMatchSetup();
     if (!setup) return;
     const preparedLineup = CG.preMatchReady ? {
