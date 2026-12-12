@@ -23,7 +23,7 @@
       const alt = player && Array.isArray(player.alt) ? player.alt.map(value =>
         typeof value === "string" ? value.toUpperCase() : "") : [];
       const art = player && typeof player.art === "string" ? player.art : "";
-      const valid = !!name && name.length <= 28 && !!CUSTOM_POSITION_GROUP[role] &&
+      const valid = !!name && name.length <= 32 && !!CUSTOM_POSITION_GROUP[role] &&
         Number.isInteger(player.r) && player.r >= 1 && player.r <= 99 &&
         Number.isSafeInteger(player.price) && player.price > 0 &&
         alt.every(value => !!CUSTOM_POSITION_GROUP[value] && value !== role) &&
