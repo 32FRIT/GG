@@ -20,7 +20,8 @@
   var LAST_USER_KEY = "ggcloud_last_user_v1";   /* آخر إيميل/اسم دخل، عشان شاشة الدخول تملّيه لوحدها */
   var SKIP = {
     "ggcloud_session_v1": 1, "ggcloud_meta_v1": 1, "ggcloud_device_v1": 1,
-    "gg_asset_hashes_v1": 1, "gg_assets_v1": 1   /* كاش صور على الجهاز، مش تقدم */
+    "gg_asset_hashes_v1": 1, "gg_assets_v1": 1,
+    "gg_wallet_v1": 1   /* رصيد الحساب مصدره محفظة السيرفر، مش مزامنة LocalStorage */
   };
   var LOCK_KEY = "ggcloud_refresh_lock_v1";   /* عشان تابين مايجدّدوش بنفس التوكن في نفس اللحظة */
   var POLL_MS = 4000;
@@ -67,7 +68,19 @@
     var out = {};
     allKeys().forEach(function (k) {
       if (!isGameKey(k)) return;
-      try { out[k] = localStorage.getItem(k); } catch (e) { }
+      try {
+        var raw = localStorage.getItem(k);
+        if (k === "gg_guest_progress_v1" && raw) {
+          /* نرحّل سجل اللعب والتشكيلة، لكن رصيد الضيف قابل للتعديل من الجهاز
+             فلا يتحولش لرصيد حساب موثوق. */
+          var progress = JSON.parse(raw);
+          if (progress && typeof progress === "object" && !Array.isArray(progress)) {
+            delete progress.coins;
+            raw = JSON.stringify(progress);
+          }
+        }
+        out[k] = raw;
+      } catch (e) { }
     });
     return out;
   }
@@ -419,7 +432,21 @@
         if (isGameKey(k) && !Object.prototype.hasOwnProperty.call(data, k)) localStorage.removeItem(k);
       });
       Object.keys(data).forEach(function (k) {
-        if (typeof data[k] === "string") localStorage.setItem(k, data[k]);
+        if (typeof data[k] !== "string" || k === "gg_wallet_v1") return;
+        if (k === "gg_guest_progress_v1") {
+          try {
+            var incoming = JSON.parse(data[k]);
+            var current = JSON.parse(localStorage.getItem(k) || "null");
+            if (incoming && typeof incoming === "object" && !Array.isArray(incoming)) {
+              /* رصيد الحساب لا يأتي من نسخة Cloud قديمة أو من جهاز آخر. */
+              if (current && Object.prototype.hasOwnProperty.call(current, "coins")) incoming.coins = current.coins;
+              else delete incoming.coins;
+              localStorage.setItem(k, JSON.stringify(incoming));
+              return;
+            }
+          } catch (e) { }
+        }
+        localStorage.setItem(k, data[k]);
       });
     } finally { state.paused = false; }
   }
