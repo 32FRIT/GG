@@ -335,6 +335,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 .lg-tteam img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
 .lg-tteam b{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lg-tteam .lg-tnoname{color:var(--muted,#9fb0a6);font-size:12px;font-weight:800}
+.lg-pin{position:sticky;bottom:0;z-index:3;padding-top:8px;background:linear-gradient(180deg,rgba(6,20,13,0),rgba(6,20,13,.94) 45%)}
+.lg-pin .lg-trow{border-color:rgba(46,224,138,.85);background:linear-gradient(150deg,#1d4a33,#0f2a1b);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.lg-pin .lg-tpos{color:#2ee08a}
 .lg-tnum{text-align:center;direction:ltr;font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6);font-variant-numeric:tabular-nums}
 .lg-tpts{text-align:center;font-weight:900;font-size:14px}
 .lg-legend{font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6);text-align:center}
@@ -502,6 +505,18 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       const body = loading
         ? `<div class="lg-row"><span class="nm">بيتحمّل…</span></div>`
         : (list || `<div class="lg-row"><span class="nm">لسه مفيش لاعبين في الترتيب</span></div>`);
+      /* صفّي مثبّت بره الجدول وتحت خالص: بيظهر دايمًا (حتى لو أنا في الليستة فوق)،
+         بترتيبي الحقيقي في اللعبة كلها، بنفس الأعمدة، ويفضل ظاهر وهو بيسكرول. */
+      const meRow = (res && res.me) || null;
+      const pinned = meRow ? `
+    <div class="lg-pin">
+      <div class="lg-trow me">
+        <span class="lg-tpos">${rank || "—"}</span>
+        <span class="lg-tteam">${crestHTML(mine, 22)}<b dir="auto">${meRow.name ? esc2(String(meRow.name)) : "بدون اسم"}</b></span>
+        <span class="lg-tnum">${(meRow.rating === null || meRow.rating === undefined) ? "—" : String(Number(meRow.rating))}</span>
+        <span class="lg-tnum">${(meRow.division === null || meRow.division === undefined) ? "—" : String(Number(meRow.division))}</span>
+      </div>
+    </div>` : "";
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">الترتيب العام</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
@@ -509,6 +524,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     ${note ? `<div class="lg-note">${esc2(note)}</div>` : ""}
     ${claimBar}
     <div class="lg-board">${body}</div>
+    ${pinned}
     <div class="lg-legend">الريت · الديفيجن</div>
   </div>`;
       const back = document.getElementById("bk");
