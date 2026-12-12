@@ -113,7 +113,7 @@
         const msg = String((err && (err.message || err)) || "");
         /* رفض من السيرفر: بناخده فورًا بدل ما نعيد المحاولة. كل أكواد الرفض
            لازم تكون هنا، وإلا الحركة بتتحسب مشكلة نت وتتكرر. */
-        if (/insufficient|earn_too_big|earn_daily_cap|spend_too_big|release_too_big|release_daily_cap|refund_too_big|owner_gift_too_big|owner_gift_daily_cap|market_sale_too_big|market_purchase_too_big|untagged_too_big|untagged_daily_cap|bad_delta|bad_source|source_not_allowed|source_server_only|market_source_server_only|no_session/.test(msg)) {
+        if (/insufficient|client_earn_forbidden|earn_too_big|earn_daily_cap|spend_too_big|release_too_big|release_daily_cap|refund_too_big|owner_gift_too_big|owner_gift_daily_cap|market_sale_too_big|market_purchase_too_big|untagged_too_big|untagged_daily_cap|bad_delta|bad_source|source_not_allowed|source_server_only|market_source_server_only|no_session/.test(msg)) {
           ggWalletQueue.shift();                     /* السيرفر رفض: بناخد رقمه هو */
           ggWalletServer = ggWalletConfirmed;
           if (ggWalletConfirmed !== null) ggWalletAdoptCoins(ggWalletConfirmed);
