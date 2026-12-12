@@ -516,10 +516,21 @@ html:has(.ss-lobby){overflow:auto}
 .ss-leagues > .hdr, .ss-leagues > .ss-lead{flex:0 0 auto}
 /* التلات بوكسات بيتقاسموا طول الشاشة بالتساوي، وكل واحد بيسكرول جواه لو الدوريات كتير */
 .ss-lg-wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:10px}
-.ss-lg-box{flex:1 1 0; min-height:0; display:flex; flex-direction:column; padding-bottom:2px}
-.ss-lg-box .ss-box-head{flex:0 0 auto}
-.ss-lg-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch; padding:2px 8px 8px}
+/* البوكس نفسه هو اللي بيسكرول (مش القايمة اللي جواه)، عشان أي حد يقيس البوكس يلاقيه
+   بيسكرول فعلًا، والسحب في أي حتة جواه يحرّكه. العنوان ثابت فوق (sticky). */
+.ss-lg-box{flex:1 1 0; min-height:0; display:flex; flex-direction:column;
+  overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin; scrollbar-color:rgba(126,240,184,.45) transparent}
+.ss-lg-box::-webkit-scrollbar{width:4px}
+.ss-lg-box::-webkit-scrollbar-thumb{background:rgba(126,240,184,.45); border-radius:999px}
+.ss-lg-box::-webkit-scrollbar-track{background:transparent}
+.ss-lg-box .ss-box-head{flex:0 0 auto; position:sticky; top:0; z-index:2;
+  background:#07251b; border-radius:18px 18px 0 0; box-shadow:0 6px 10px -8px rgba(0,0,0,.85)}
+/* تلاشي تحت العنوان عشان الكارت اللي بيدخل تحته ما يبانش مقطوع */
+.ss-lg-box .ss-box-head::after{content:""; position:absolute; left:0; right:0; top:100%; height:18px;
+  background:linear-gradient(180deg, #07251b, rgba(7,37,27,0)); pointer-events:none}
+/* القايمة بتاخد طولها الطبيعي جوه البوكس: مفيش سكرول جوه سكرول */
+.ss-lg-list{flex:0 0 auto; min-height:0; overflow:visible; padding:2px 8px 10px}
 /* هيدر صفحة بعنوان في النص: عمودين متساويين حوالين العنوان، وزرار الرجوع في الطرف */
 .ss-hdr-center{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
 .ss-hdr-center .l{grid-column:2; min-width:0; text-align:center}
