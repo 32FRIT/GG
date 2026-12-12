@@ -256,7 +256,11 @@
     const s = document.createElement("style");
     s.id = "lg-style";
     s.textContent = `
-.lg-wrap{display:flex;flex-direction:column;gap:10px}
+/* شاشات الليج: الصفحة نفسها ما بتطولش — الجدول بيلف جوه بوكسه وطول الصفحة يفضل مقاس الشاشة */
+body:has(.lg-wrap){height:100dvh;overflow:hidden}
+#app:has(.lg-wrap){height:100dvh;min-height:0;overflow:hidden}
+.lg-wrap{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.lg-wrap::-webkit-scrollbar{width:0;height:0}
 .lg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lg-tabs button{padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted,#9fb0a6);font:inherit;font-weight:800;cursor:pointer}
 .lg-tabs button.on{border-color:rgba(46,224,138,.5);background:linear-gradient(150deg,#123a26,#0d2418);color:#fff}
