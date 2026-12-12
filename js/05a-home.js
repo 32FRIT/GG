@@ -214,6 +214,17 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
       window.location.reload();
     }
 
+    function hpDailyMarkup(info) {
+      const claimed = !!info && !info.pending && info.canClaim === false;
+      const reward = info?.reward ?? 20000;
+      return `<span class="hp3-rw-l">${claimed ? `<i class="hp3-rw-ok">${HP_ICONS.check}</i>` : ""}<span>يوم ${info?.nextStreak || 1}</span><span class="hp3-rw-a">+${formatCoins(reward)}</span></span>
+        <span class="hp3-claim${claimed ? " is-done" : ""}">${claimed ? "تم الاستلام" : "استلم"}</span>`;
+    }
+    function hpRefreshDailyCard() {
+      const card = document.querySelector("#hp-daily .hp3-rw-col");
+      if (card) card.innerHTML = hpDailyMarkup(window.GGDaily?.info?.());
+    }
+
     function screenHome() {
       gameLive = false;
       cancelGameTimers(); killNet();
@@ -251,9 +262,6 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
       /* مكافأة الدخول اليومي: نفس نظام الهدية اليومية (GGDaily) — 7 أيام وبتتستلم مرة في اليوم */
       let hpDaily = null;
       try { hpDaily = window.GGDaily && typeof window.GGDaily.info === "function" ? window.GGDaily.info() : null; } catch (_) { hpDaily = null; }
-      const hpCanClaim = !!(hpDaily && hpDaily.canClaim);
-      const hpDay = hpDaily ? hpDaily.nextStreak : 1;
-      const hpDayReward = hpDaily ? hpDaily.reward : 0;
       app.innerHTML = `
   <main class="start-screen hp3" aria-label="شاشة بداية GG">
     <section class="hp3-hero" aria-label="ابدأ رحلتك الكروية">
@@ -301,8 +309,7 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
         <b class="hp3-rw-t">مكافأة الدخول اليومي</b>
         <span class="hp3-rw-b">
           <span class="hp3-rw-col">
-            <span class="hp3-rw-l">${hpCanClaim ? "" : `<i class="hp3-rw-ok">${HP_ICONS.check}</i>`}<span>يوم ${hpDay}</span><span class="hp3-rw-a">+${formatCoins(hpDayReward)}</span></span>
-            <span class="hp3-claim${hpCanClaim ? "" : " is-done"}">${hpCanClaim ? "استلم" : "تم الاستلام"}</span>
+            ${hpDailyMarkup(hpDaily)}
           </span>
           <img class="hp3-gift" src="assets/home/gift.webp" alt="">
         </span>
@@ -334,6 +341,7 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
       hpOn("hp-mode-daily", () => { buzz(8); if (window.GGGuess && typeof window.GGGuess.open === "function") window.GGGuess.open(); else if (typeof toast === "function") toast("التحديات اليومية جاية قريبًا"); });
       if (typeof window.renderAssetPanel === "function") window.renderAssetPanel();
       hpMountAccountActions();
+      window.GGDaily?.refresh?.(hpRefreshDailyCard);
       showWelcomeGuide();
     }
 

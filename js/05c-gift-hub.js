@@ -55,7 +55,7 @@
           }
         } catch (_) { }
         try { count += tourneyPendingCount(); } catch (_) { }
-        try { if (window.GGDaily && typeof window.GGDaily.info === "function" && window.GGDaily.info().canClaim) count += 1; } catch (_) { }
+        try { if (window.GGDaily && typeof window.GGDaily.info === "function" && window.GGDaily.info().canClaim && !window.GGDaily.info().pending) count += 1; } catch (_) { }
         try { if (window.GGDaily && typeof window.GGDaily.premium === "function") count += Math.max(0, window.GGDaily.premium() || 0); } catch (_) { }
         try { if (window.GGOwnerGifts && typeof window.GGOwnerGifts.count === "function") count += window.GGOwnerGifts.count(); } catch (_) { }
         return count;
@@ -70,6 +70,7 @@
       function refreshHeaderBadges() {
         setBadge("home-notifs", unreadCount());
         setBadge("home-gifts", giftsCount());
+        if (typeof hpRefreshDailyCard === "function") hpRefreshDailyCard();
         /* تحديث عداد فرص الحزم في زرار الرئيسية لو الشاشة الرئيسية مفتوحة */
         const packsBtn = $("home-packs");
         if (packsBtn) packsBtn.innerHTML = typeof HP_ICONS !== "undefined" ? `<span class="hp-sc-ic">${HP_ICONS.pack}</span><span>حزم</span><small>${freePackChances}</small>` : `🎁 <span>حزم· ${freePackChances}</span>`;
@@ -245,7 +246,7 @@
       function openGifts() {
         const state = typeof SlotPacks !== "undefined" && SlotPacks && typeof SlotPacks.giftState === "function" ? SlotPacks.giftState() : null;
         const daily = window.GGDaily && typeof window.GGDaily.info === "function" ? window.GGDaily.info() : null;
-        const dailyReady = !!(daily && daily.canClaim);
+        const dailyReady = !!(daily && !daily.pending && daily.canClaim);
         /* باكة الأسبوع المميزة: يوم 7 في الدخول اليومي */
         const premium = window.GGDaily && typeof window.GGDaily.premium === "function" ? Math.max(0, window.GGDaily.premium() || 0) : 0;
         const premiumLabel = typeof SlotPacks !== "undefined" && SlotPacks && SlotPacks.PREMIUM_PACK ? SlotPacks.PREMIUM_PACK.label : "87+";
