@@ -973,8 +973,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       paint(null, "سجّل دخول من حسابي");
       return;
     }
-    if (cached) paint(Object.assign({ season: st.phase }, cached));
-    else paint(null, "…");
+    /* مفيش رسم من الكاش: الكارت بيترسم من رد السيرفر بس عشان الأرقام متبقاش قديمة */
+    paint(null, "…");
     retryReport();
     RPC("league_my_status").then(r => {
       if (!r || r.status !== "ok") return paint(null, "مشكلة في تحميل الليج");
