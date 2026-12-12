@@ -609,13 +609,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (t.oppId) {
       return { id: t.oppId, name: t.oppName ? String(t.oppName) : null, club: t.oppTeam || null, rating: rating, real: true };
     }
-    /* بوت: أقرب نادي في كاست الديفيجن لريتينج اللاعب، ومش بيدخل أي جدول */
-    const st = load();
-    const cast = (st.table && Array.isArray(st.table.cast)) ? st.table.cast.slice() : [];
-    const near = cast.sort(function (a, b) {
-      return Math.abs((Number(a.rating) || 0) - (rating || 0)) - Math.abs((Number(b.rating) || 0) - (rating || 0));
-    })[0];
-    return { id: null, name: null, club: (near && near.club) || null, rating: rating, real: false };
+    /* بوت: مفيش هوية نادي حقيقي — شعار محايد باسم اللاعب، ومش بيدخل أي جدول */
+    return { id: null, name: null, club: null, rating: rating, real: false };
   }
 
   /* الخصم البديل بيظهر كلاعب حقيقي: اسم لاعب عادي + نادي حقيقي + ريتينجه.
