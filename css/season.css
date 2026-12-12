@@ -554,3 +554,7 @@ html:has(.ss){overflow:hidden}
 .ss-lobby, .ss-leagues{height:100dvh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch}
 .ss-lobby{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+/* زرار الرجوع: تحت شريط الحالة، وبيفضل فوق الشاشة وهو بيسكرول */
+.ss-lobby{padding-top:calc(10px + var(--sat, 0px))}
+.ss-lobby > .ss-top{position:sticky; top:0; z-index:6; padding:6px 0 8px; margin-top:-6px;
+  background:linear-gradient(180deg,#0a3524 0%,#0a3524 76%,rgba(10,53,36,0) 100%)}
