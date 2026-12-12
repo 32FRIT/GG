@@ -27,6 +27,9 @@
         }
         quitActiveGame();
       }
+      /* أي بحث أونلاين شغال لازم يتقفل هنا، وإلا مؤقتاته هترجّع اللاعب
+         لشاشة الليج بعد شوية وهو واقف في مكان تاني. */
+      try { if (window.ggLeague && typeof window.ggLeague.abort === "function") window.ggLeague.abort(); } catch (e) { }
       if (_navStack.length <= 1) return;
       _navStack.pop();
       _navKeys.pop();

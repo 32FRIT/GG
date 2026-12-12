@@ -822,7 +822,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (typeof coach.onNetClosed === "function") {
       const origClosed = coach.onNetClosed;
       coach.onNetClosed = function () {
-        if (!LEAVING && MATCH && MATCH.mode === "on" && !MATCH.done) {
+        /* لازم تكون ماتش اتقفل فعلًا (matchId) وشاشة النتيجة هي اللي على الشاشة،
+           وإلا يبقى ده بحث قديم/اتصال اتقفل واللاعب واقف في مكان تاني خالص. */
+        if (!LEAVING && MATCH && MATCH.mode === "on" && !MATCH.done && MATCH.matchId && document.querySelector(".ggm-result")) {
           const cg = CGS() || {};
           const snap = { matchId: MATCH.matchId, my: Number(cg.scoreMe || 0), opp: Number(cg.scoreOpp || 0), seed: cg.seed };
           MATCH.done = true;
@@ -1013,7 +1015,25 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (MATCH && !MATCH.done) MATCH = null;
     const cg = CGS(); if (cg) { cg.online = false; cg.guest = false; }
     if (msg) toast(msg);
-    screenLeague(null, "on");
+    /* لو اللاعب ساب شاشة البحث من زرار الرجوع، مفيش داعي نرجّعه للّيج بالعافية */
+    if (searchOnScreen()) screenLeague(null, "on");
+    return had;
+  }
+
+  /* الشاشة الحالية هي شاشة البحث؟ */
+  function searchOnScreen() {
+    return !!(document.getElementById("lg-s-sub") || document.getElementById("lg-s-x"));
+  }
+
+  /* تنظيف صامت: بنقفل البحث من غير ما نغيّر الشاشة اللي اللاعب واقف عليها */
+  function abortSearch() {
+    const had = !!SEARCH;
+    stopSearch();
+    try { RPC("league_leave_queue").catch(() => { }); } catch (e) { }
+    try { killNet(); resetOpponent(); } catch (e) { }
+    if (MATCH && MATCH.mode === "on" && !MATCH.done) MATCH = null;
+    const cg = CGS(); if (cg) { cg.online = false; cg.guest = false; }
+    LEAVING = false;
     return had;
   }
 
@@ -1165,6 +1185,6 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     startReport(Object.assign({}, info, { forfeit: true }));
   }
 
-  window.ggLeague = { open: which => screenLeague(null, which), finish, finishOnline, forfeitWin, forfeit, decorate, core: Core, season: EN, load, sync, play: playOffline, table: screenTable, hooks: installHooks };
+  window.ggLeague = { open: which => screenLeague(null, which === "on" ? "on" : "off"), abort: abortSearch, finish, finishOnline, forfeitWin, forfeit, decorate, core: Core, season: EN, load, sync, play: playOffline, table: screenTable, hooks: installHooks };
   try { installHooks(); } catch (e) { }
 })();

@@ -166,6 +166,7 @@
 
   /* ---------- الرئيسية ---------- */
   function screenSeasonHub() {
+    if (typeof _origPush === "function") _origPush(screenSeasonHub);
     S = EN.load() || S;
     if (!S) return screenSeasonPick();
     const me = EN.myClub(S);
@@ -272,6 +273,7 @@
 
   /* ---------- الجدول الكامل ---------- */
   function screenSeasonTable() {
+    if (typeof _origPush === "function") _origPush(screenSeasonTable);
     S = EN.load() || S;
     const rows = EN.table(S);
     const body = rows.map(r =>
@@ -290,6 +292,7 @@
      زي شاشة اختيار اللاعب في الدريفت (06a-choice-draft.js + .choice-draft-screen).
      الكروت والملعب والأزرار كلها مكوّنات اللعبة نفسها — الستايل بس في css/season.css. */
   function screenSeasonSquad() {
+    if (typeof _origPush === "function") _origPush(screenSeasonSquad);
     S = EN.load() || S;
     const me = EN.myClub(S);
     const xi = EN.myXI(S);
@@ -599,6 +602,7 @@
 
   /* ---------- تقرير الخصم ---------- */
   function screenSeasonReport() {
+    if (typeof _origPush === "function") _origPush(screenSeasonReport);
     S = EN.load() || S;
     const match = EN.myMatch(S);
     if (!match) return screenSeasonHub();
@@ -642,6 +646,7 @@
 
   /* ---------- التدريب ---------- */
   function screenSeasonTraining() {
+    if (typeof _origPush === "function") _origPush(screenSeasonTraining);
     S = EN.load() || S;
     const me = EN.myClub(S);
     const can = EN.canTrain(S);
@@ -1052,6 +1057,7 @@
 
   /* ---------- شاشة الليجات ---------- */
   function screenSeasonLeagues() {
+    if (typeof _origPush === "function") _origPush(screenSeasonLeagues);
     if (!serverReady()) {
       toast("لوبي الموسم للسجّلة بس — سجّل دخول وجرّب تاني");
       return screenSeasonPick();
@@ -1160,6 +1166,7 @@
 
   /* ---------- شاشة اللوبي ---------- */
   function screenSeasonLobby(leagueId) {
+    if (typeof _origPush === "function") _origPush(screenSeasonLobby);
     if (!LOBBY) return screenSeasonLeagues();
     const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
     const counts = EN.lobbyCounts(LOBBY);

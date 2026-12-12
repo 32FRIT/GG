@@ -326,7 +326,7 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
       hpOn("hp-friends", () => { buzz(8); if (typeof window.screenFriends === "function") window.screenFriends(); else if (typeof toast === "function") toast("شاشة الأصدقاء مش متاحة"); });
       hpOn("hp-mode-draft", () => { buzz(8); if (typeof screenDraftModes === "function") screenDraftModes(); });
       hpOn("hp-mode-online", () => { buzz(8); if (typeof screenModes === "function") screenModes(); });
-      hpOn("hp-mode-season", () => { buzz(8); if (window.ggLeague && typeof window.ggLeague.open === "function") window.ggLeague.open(); });
+      hpOn("hp-mode-season", () => { buzz(8); if (window.ggLeague && typeof window.ggLeague.open === "function") window.ggLeague.open("off"); });
       hpOn("hp-mode-events", () => { buzz(8); if (typeof screenEvents === "function") screenEvents(); });
       hpOn("hp-mode-market", () => { buzz(8); openMarket("ALL", null, "home"); });
       hpOn("hp-mode-clubs", () => { buzz(8); if (typeof screenMyTeam === "function") screenMyTeam(); });

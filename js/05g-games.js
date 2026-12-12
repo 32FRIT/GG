@@ -201,7 +201,7 @@ body:has(.play-menu.pm){background:#000}
     </button>
   </main>`;
       $("bk").onclick = screenHome;
-      $("mClub").onclick = () => { if (window.ggLeague) window.ggLeague.open(); else screenModes(); };
+      $("mClub").onclick = () => { if (window.ggLeague) window.ggLeague.open("off"); else screenModes(); };
       /* «مباراة سريعة»: ماتش واحد بتشكيلتك — الشاشة نفسها في js/05i-quick.js */
       $("mQuick").onclick = () => {
         if (window.ggQuick && typeof window.ggQuick.open === "function") window.ggQuick.open();
