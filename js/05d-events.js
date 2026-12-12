@@ -27,11 +27,39 @@
           : `${config.computerLabel} · اربح فرصة فتح مجانية`;
       return `<button class="play-club-card" data-event="${eventId}"><span class="play-mode-icon">${icon}</span><span class="play-mode-copy"><b>${title}</b><small>${note}</small></span><span class="play-mode-arrow">‹</span></button>`;
     }
+    /* الجولة والخصم من السيرفر قبل ما شاشة البراكت تتفتح: السيرفر هو اللي بيحدد الجولة،
+       ولو مش متاح بنكمل بالمحلي زي ما إحنا. */
+    function syncTournamentFromServer(eventId, done) {
+      const Srv = window.ggTournamentServer;
+      if (!Srv || !Srv.ready() || !activeTournament) return done();
+      Srv.boot(eventId).then(function (b) {
+        if (!b) return done();
+        const serverRound = Number(b.round) || 1;
+        if (Array.isArray(b.results)) {
+          b.results.forEach(function (r) {
+            const entry = tournamentRounds[r.round] = tournamentRounds[r.round] || {};
+            entry.gf = r.gf; entry.ga = r.ga;
+          });
+        }
+        if (b.done) {
+          activeTournament.round = Number(b.total) || serverRound;
+          tournamentResult = { won: !!b.won, final: true };
+          return done();
+        }
+        activeTournament.round = serverRound;
+        eventTournamentRoundLabel = TOURNAMENT_ROUND_LABELS[serverRound - 1] || TOURNAMENT_ROUND_LABELS[0];
+        return Srv.play(eventId).then(function (p) {
+          if (p && p.opp) window.ggTourServerOpp = { round: Number(p.round) || serverRound, opp: p.opp, seed: p.seed };
+          done();
+        }, done);
+      }, done);
+    }
+
     function startEventTournament(eventId) {
       if (!activateTournament(eventId)) return;
       try {
         if (tournamentResult) return continueTournament();
-        if (tournamentTeam) return screenTournamentBracket();
+        if (tournamentTeam) return syncTournamentFromServer(eventId, function () { screenTournamentBracket(); });
         if (!activeTournament) {
           const setup = getClubMatchSetup(true, true);
           if (!setup) return;
@@ -41,7 +69,7 @@
           eventTournamentRoundLabel = TOURNAMENT_ROUND_LABELS[0];
           saveTournamentProgress();
         }
-        return screenTournamentBracket();
+        return syncTournamentFromServer(eventId, function () { screenTournamentBracket(); });
       } catch (error) {
         console.error("Could not start tournament.", error);
         toast("حصل خطأ أثناء بدء البطولة · راجع التشكيلة وحاول مرة تانية");
@@ -52,17 +80,39 @@
     function startTournamentMatch() {
       if (!activeTournament || !tournamentTeam) return screenEvents();
       const config = EVENT_TOURNAMENTS[activeTournament.event] || EVENT_TOURNAMENTS["star-keeper"];
+      /* خصم الجولة والبذرة من السيرفر: لو مش محمّلين، بنجيبه الأول وبعدين نبدأ الماتش */
+      const srvTour = window.ggTournamentServer;
+      const tourRound = activeTournament.round;
+      const tourHave = window.ggTourServerOpp && Number(window.ggTourServerOpp.round) === Number(tourRound);
+      if (srvTour && srvTour.ready() && !tourHave && !window.__ggTourFetching) {
+        window.__ggTourFetching = true;
+        srvTour.play(activeTournament.event).then(function (p) {
+          window.__ggTourFetching = false;
+          if (p && p.opp) window.ggTourServerOpp = { round: Number(p.round) || tourRound, opp: p.opp, seed: p.seed };
+          startTournamentMatch();
+        }, function () { window.__ggTourFetching = false; startTournamentMatch(); });
+        return;
+      }
+      const serverOpp = tourHave ? window.ggTourServerOpp : null;
       const team = tournamentTeam.team.slice(), formation = tournamentTeam.formation;
       cancelGameTimers(); resetOpponent();
       const savedRound = tournamentRounds[activeTournament.round];
-      OPP = opponentFromPreview(savedRound && savedRound.opponent, config) || aiClubTeam(config.level);
-      OPP.avg = OPP.baseAvg = Number.isInteger(config.fixedAvg) ? config.fixedAvg : OPP.baseAvg;
+      OPP = (serverOpp && opponentFromPreview(serverOpp.opp, config)) || opponentFromPreview(savedRound && savedRound.opponent, config) || aiClubTeam(config.level);
+      if (serverOpp && serverOpp.opp) {
+        OPP.avg = serverOpp.opp.avg;
+        OPP.baseAvg = serverOpp.opp.baseAvg;
+      } else {
+        OPP.avg = OPP.baseAvg = Number.isInteger(config.fixedAvg) ? config.fixedAvg : OPP.baseAvg;
+      }
       opponentFormation = OPP.formation;
       OPP.seed = Math.floor(Math.random() * 0x100000000);
+      const matchSeed = serverOpp && serverOpp.seed ? (serverOpp.seed >>> 0) : Math.floor(Math.random() * 0x100000000);
       S = { i: 11, team, bench: tournamentTeam.bench || Array(12).fill(null), used: new Set(team.map(player => player.n)), pool: [], shown: new Set(), sw: 0,
         phase: "match", sel: null, formation, slots: formationSlots(formation), roles: formationRoleSlots(formation),
         coach: tournamentTeam.coach, coachPool: [], coachShown: new Set(), coachSwap: 0, mode: "ai", entry: "event",
-        matchSeed: Math.floor(Math.random() * 0x100000000) };
+        matchSeed };
+      /* بذرة السيرفر: نفس البذرة اللي بيعيد بيها الحساب، والتغييرات بتتبعت معاها */
+      if (serverOpp) { window.ggTournamentSeed = matchSeed; window.ggTournamentMatch = true; }
       eventTournamentRoundLabel = TOURNAMENT_ROUND_LABELS[activeTournament.round - 1];
       saveTournamentProgress();
       endGame();
@@ -77,6 +127,24 @@
       const button = $("again"); if (!button) return;
       button.disabled = false;
       button.textContent = tournamentResult.won ? tournamentResult.final ? "الجائزة والحزمة" : "الجولة التالية" : "محاولة مرة أخرى";
+      /* السيرفر بيعيد حساب نفس الماتش بنفس البذرة، ونتيجته هي اللي بتتحسب */
+      const srvTour = window.ggTournamentServer;
+      if (srvTour && srvTour.ready() && activeTournament) {
+        const xi = (S && Array.isArray(S.team) ? S.team : []).map(function (p) { return p && p.n; }).filter(Boolean).slice(0, 11);
+        const roundNow = activeTournament.round;
+        if (xi.length === 11) {
+          srvTour.finish(activeTournament.event, { xi: xi, formation: S.formation }).then(function (r) {
+            if (!r) return;
+            tournamentResult = { won: !!r.won, final: !!r.final };
+            const e2 = tournamentRounds[roundNow] = tournamentRounds[roundNow] || {};
+            e2.gf = r.gf; e2.ga = r.ga;
+            saveTournamentProgress();
+            window.ggTourServerOpp = null;
+            const b = $("again");
+            if (b) { b.disabled = false; b.textContent = r.won ? (r.final ? "الجائزة والحزمة" : "الجولة التالية") : "محاولة مرة أخرى"; }
+          }, function () { });
+        }
+      }
     }
     function continueTournament() {
       if (!tournamentResult) return toast("استنى نتيجة المباراة الأول");
@@ -98,6 +166,10 @@
         if (!flags.granted) {
           flags.granted = true;
           writeFlag(config.rewardKey);
+          /* المكافأة بتتسجل على السيرفر مرة واحدة قبل ما تتستلم من صندوق الهدايا */
+          if (window.ggTournamentServer && window.ggTournamentServer.ready()) {
+            window.ggTournamentServer.claim(eventId).then(function () { }, function () { });
+          }
           /* المكافأة بقت هدية في صندوق الهدايا: تتستلم من هناك الأول، وبعدين تتفتح يدويًا من شاشة الحزم */
           if (typeof window.ggGrantTournamentGift === "function") {
             window.ggGrantTournamentGift(eventId);
@@ -112,7 +184,8 @@
       }
       activeTournament.round++; tournamentResult = null;
       saveTournamentProgress();
-      screenTournamentBracket();
+      /* الجولة الجديدة: الخصم بيتجاب من السيرفر قبل ما البراكت يتعرض */
+      syncTournamentFromServer(activeTournament.event, function () { screenTournamentBracket(); });
       toast(`تأهلت إلى ${TOURNAMENT_ROUND_LABELS[activeTournament.round - 1]}`);
     }
 
@@ -235,10 +308,27 @@
       };
     }
 
+    /* نفس دالة بناء الخصم من معاينة السيرفر، متاحة للّيج كمان (خصم الديفيجن) */
+    window.ggOpponentFromPreview = opponentFromPreview;
+
     /* خصم الجولة: بيتقّرر أول مرة الشاشة بتفتح وبيتحفظ، عشان اللي بيتعرض هو اللي هيلعب. */
     function tournamentRoundOpponent(config, round) {
       const entry = tournamentRounds[round] = tournamentRounds[round] || {};
       if (entry.opponent) return entry.opponent;
+      /* خصم السيرفر: اللي بيتعرض في البراكت هو نفسه اللي بيلعب واللي بيتحسب */
+      const fromServer = window.ggTourServerOpp && Number(window.ggTourServerOpp.round) === Number(round) ? window.ggTourServerOpp.opp : null;
+      if (fromServer && Array.isArray(fromServer.names) && fromServer.names.length === 11) {
+        try {
+          entry.opponent = {
+            names: fromServer.names.slice(),
+            ids: Array.isArray(fromServer.ids) && fromServer.ids.length === 11 ? fromServer.ids.slice() : fromServer.names.slice(),
+            formation: fromServer.formation, coach: fromServer.coach,
+            avg: fromServer.avg, baseAvg: fromServer.baseAvg
+          };
+          saveTournamentProgress();
+          return entry.opponent;
+        } catch (error) { console.warn("Could not use the server opponent.", error); }
+      }
       try {
         const computer = aiClubTeam(config.level);
         entry.opponent = {

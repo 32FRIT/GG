@@ -125,6 +125,8 @@
      فكل الربط بيحصل من هنا: نبدأ الماتش، نلقط شاشة النتيجة، ونحسب النتيجة. */
   let MATCH = null;      /* {mode:"off"|"on", matchId, oppRating, done, at} */
   let LEAVING = false;   /* أنا اللي سايب الماتش: مينفعش أحسب لنفسي فوز انسحاب */
+  /* فريق الخصم اللي السيرفر بعته في div_play — هو نفسه اللي بيعيد بيه الماتش */
+  let DIV_OPP = null;
   /* منطق الموسم والجدول في ملف الـengine (06d-league-season.js). لو الملف مش موجود
      اللعبة بتكمل بالديفيجن والريتينج بس، من غير ما الشاشة تتكسر. */
   const EN = window.GGLeagueSeason || null;
@@ -330,6 +332,10 @@
 .lg-tnum{text-align:center;direction:ltr;font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6);font-variant-numeric:tabular-nums}
 .lg-tpts{text-align:center;font-weight:900;font-size:14px}
 .lg-legend{font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6);text-align:center}
+.lg-claim{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid rgba(245,197,66,.45);border-radius:14px;padding:10px 12px}
+.lg-claim b{display:block;font-size:13.5px;font-weight:900}
+.lg-claim small{display:block;font-size:11.5px;font-weight:800;color:var(--muted,#9fb0a6)}
+.lg-claim .btn{flex:0 0 auto;white-space:nowrap}
 `;
     document.head.appendChild(s);
   }
@@ -456,7 +462,7 @@
     const meId = (function () {
       try { var s = JSON.parse(localStorage.getItem("ggcloud_session_v1") || "null"); return s && s.user_id ? s.user_id : null; } catch (e) { return null; }
     })();
-    const paint = function (rows, note) {
+    const paint = function (rows, note, reward) {
       /* صفّي لازم يبان حتى لو السيرفر لسه ماسجلش مباريات: الجدول كان بيطلع
          من غير اسم اللاعب الجديد، فكان بيحس إنه مش في الديفيجن أصلًا. */
       const listed = (rows || []).filter(Boolean).slice();
@@ -477,20 +483,35 @@
         <span class="lg-tpts">${row.pts || 0}</span>
       </div>`;
       }).join("");
+      /* مكافأة موسم الديفيجن: بتتسجل على السيرفر، والصرف مرة واحدة بزرار */
+      const claimBar = reward && !reward.claimed && Number(reward.amount) > 0
+        ? `<div class="lg-claim"><div><b>مكافأة موسم الديفيجن</b><small>المركز ${Number(reward.rank) || "—"} · +${formatCoins(Number(reward.amount) || 0)} 🪙</small></div><button class="btn sm" id="dv-claim" type="button">استلم</button></div>`
+        : "";
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">ترتيب الديفيجن</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
     <div class="lg-season"><b>موسم ${se ? se.index : 1} · ديفيجن ${st.off.division}</b><span>${se && !se.over ? "باقي " + se.daysLeft + " يوم" : "خلص"}</span></div>
     ${note ? `<div class="lg-note">${esc2(note)}</div>` : ""}
+    ${claimBar}
     <div class="lg-board">${list || `<div class="lg-row"><span class="nm">لسه محدش تاني في ديفيجنك</span></div>`}</div>
     <div class="lg-legend">لعب · ف-ت-خ · نقاط</div>
   </div>`;
       const back = document.getElementById("bk");
       if (back) back.onclick = () => screenLeague(null, "off");
+      const claimBtn = document.getElementById("dv-claim");
+      if (claimBtn) claimBtn.onclick = function () {
+        claimBtn.disabled = true;
+        claimBtn.textContent = "بنجيب…";
+        window.ggDivisionServer.claim().then(function (res) {
+          const amount = Number(res && res.amount) || 0;
+          toast(amount > 0 ? "مكافأة الديفيجن: +" + formatCoins(amount) + " 🪙" : "مفيش مكافأة مستحقة");
+          screenTable();
+        }, function () { claimBtn.disabled = false; claimBtn.textContent = "استلم"; toast("المكافأة مش اتاستلمت — جرّب تاني"); });
+      };
     };
     if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
       paint(null, "بنجيب ترتيب ديفيجنك…");
-      window.ggDivisionServer.boot().then(function (r) { paint(r && r.table, null); }, function () { paint(null, "السيرفر مش متاح دلوقتي"); });
+      window.ggDivisionServer.boot().then(function (r) { paint(r && r.table, null, r && r.reward); }, function () { paint(null, "السيرفر مش متاح دلوقتي"); });
       return;
     }
     paint(null, "الترتيب بيظهر لما تكون داخل بحسابك");
@@ -534,7 +555,11 @@
       }, left);
     };
     if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
-      window.ggDivisionServer.play("ai").then(function (t) { ticket = t; opp = divisionOpponent(t) || opp; showVersus(); }, function () { showVersus(); });
+      window.ggDivisionServer.play("ai").then(function (t) {
+        ticket = t; DIV_OPP = (t && t.opp) || null;
+        opp = divisionOpponent(t) || opp;
+        showVersus();
+      }, function () { showVersus(); });
     } else {
       showVersus();
     }
@@ -629,7 +654,14 @@
     st.pending = { ts: Date.now(), oppRating: st.off.rating, mode: "off" };
     save(st);
     LEAVING = false;
-    MATCH = { mode: "off", oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? opp.club : "" };
+    MATCH = { mode: "off", oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? opp.club : "", tactics0: null };
+    /* خصم السيرفر بالظبط: نفس اللاعيبة والخطة والمدرب اللي الإعادة هتلعب بيهم */
+    const oppTeam = DIV_OPP && typeof window.ggOpponentFromPreview === "function"
+      ? window.ggOpponentFromPreview(DIV_OPP, { level: lv })
+      : null;
+    const coachState = window.ggCoach && window.ggCoach.state;
+    if (oppTeam && coachState) { coachState.preOpp = oppTeam; coachState.preOppLevel = lv.id; }
+    DIV_OPP = null;
     guardExit();
     /* بنمرر نادي الخصم من جدول الليج عشان شعاره واسمه يبانوا في شاشة المباراة */
     window.ggCoach.start(lv.id, null, opp ? { name: opp.club, club: opp.club } : null);
@@ -671,7 +703,7 @@
       const xi = played.length === 11 ? played.slice(0, 11)
         : (club && Array.isArray(club.starters) ? club.starters.slice(0, 11) : []);
       if (xi.length === 11) {
-        window.ggDivisionServer.finish({ xi: xi, formation: (cg && cg.formation) || (club && club.formation) || "4-3-3" })
+        window.ggDivisionServer.finish({ xi: xi, formation: (cg && cg.formation) || (club && club.formation) || "4-3-3", tactics: (MATCH && MATCH.tactics0) || null })
           .then(function (res) { if (res && res.row) reconcileDivisionRow(res.row); },
             function () { toast("النتيجة مش اتسجلت على السيرفر — الجولة محسوبة على الجهاز"); });
       }
@@ -697,8 +729,16 @@
       window.__lgClickGuard = true;
       document.addEventListener("click", function (e) {
         const t = e.target && e.target.closest ? e.target.closest("#ggm-exit, #ggm-pause-exit") : null;
-        if (!t) return;
-        if (MATCH && MATCH.mode === "on" && !MATCH.done) LEAVING = true;
+        if (t) {
+          if (MATCH && MATCH.mode === "on" && !MATCH.done) LEAVING = true;
+          return;
+        }
+        /* التكتيك اللي الماتش بيبدأ بيه: السيرفر بيعيد بيه عشان النتيجة تطلع واحدة */
+        const go = e.target && e.target.closest ? e.target.closest("#ggm-tactic-start") : null;
+        if (go && MATCH && !MATCH.done) {
+          const cg = CGS();
+          MATCH.tactics0 = (cg && cg.tactics) ? cg.tactics : null;
+        }
       }, true);
     }
     if (window.confirm && window.confirm.__lgGuard) return;

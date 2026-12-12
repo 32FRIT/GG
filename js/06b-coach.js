@@ -1698,6 +1698,11 @@
       else if (change.k === "sub" && change.inn) window.ggDivisionServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
       else if (change.k === "swap" && change.a && change.b) window.ggDivisionServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
     }
+    if (CG.tournamentMatch && change.own && window.ggTournamentServer && typeof window.ggTournamentServer.logChange === "function") {
+      if (change.k === "tac") window.ggTournamentServer.logChange({ m: CG.minute, k: "tac", g: change.g || "press", v: change.v });
+      else if (change.k === "sub" && change.inn) window.ggTournamentServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
+      else if (change.k === "swap" && change.a && change.b) window.ggTournamentServer.logChange({ m: CG.minute, k: "swap", a: change.a, b: change.b });
+    }
     if (CG.seasonMatch && change.own && window.ggSeasonServer && typeof window.ggSeasonServer.logChange === "function") {
       if (change.k === "tac") window.ggSeasonServer.logChange({ m: CG.minute, k: "tac", g: change.g || "press", v: change.v });
       else if (change.k === "sub" && change.inn) window.ggSeasonServer.logChange({ m: CG.minute, k: "sub", out: change.out, inn: change.inn.n || change.inn });
@@ -2081,9 +2086,11 @@
          the same one the server replays. Without a seed nothing changes. */
       CG.seasonMatch = !!(window.__ggSeasonSeed >>> 0);
       CG.divisionMatch = !!window.__ggDivisionMatch;
-      CG.seed = (window.__ggSeasonSeed >>> 0) || Math.floor(Math.random() * 0x100000000);
+      CG.tournamentMatch = !!window.__ggTournamentSeed;
+      CG.seed = (window.__ggSeasonSeed >>> 0) || (window.__ggTournamentSeed >>> 0) || Math.floor(Math.random() * 0x100000000);
       window.__ggSeasonSeed = 0;
       window.__ggDivisionMatch = false;
+      window.__ggTournamentSeed = 0;
       CG.oppTactics = oppTacticsFor(CG.seed);
     }
     CG.half = 1;
