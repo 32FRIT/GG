@@ -8,7 +8,25 @@
   "use strict";
 
   const KEY = "gg_season_v1";
-  const ROUND_HOUR = 21;          /* الجولة بتفتح ٩ بالليل بتوقيت الجهاز */
+  const ROUND_HOUR = 21;          /* الجولة بتفتح ٩ بالليل بتوقيت القاهرة */
+  const cairoParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  });
+  function cairoFields(timestamp) {
+    return Object.fromEntries(cairoParts.formatToParts(timestamp).filter(p => p.type !== "literal")
+      .map(p => [p.type, Number(p.value)]));
+  }
+  function fieldsAsUTC(p) {
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  }
+  function cairoAtNine(year, month, day) {
+    const target = Date.UTC(year, month - 1, day, ROUND_HOUR);
+    // The offset is taken at the date in question, including summer time.
+    // 21:00 in Cairo is outside the clock's skipped/repeated hours.
+    const adjust = stamp => stamp + target - fieldsAsUTC(cairoFields(stamp));
+    return adjust(adjust(target));
+  }
   const CLUB_COUNT = 10;          /* احتياطي لو الدوري أصغر من كده */
   const ROUNDS = 9;               /* احتياطي: عدد الجولات = عدد أندية الدوري - ١ */
   const START_BUDGET = 6000;
@@ -202,10 +220,10 @@
     return { homeId, awayId, home: clubOf(homeId), away: clubOf(awayId), opp: clubOf(homeId === "me" ? awayId : homeId), mineHome: homeId === "me" };
   }
   function nextOpenAt(from) {
-    const d = new Date(from || now());
-    const target = new Date(d.getFullYear(), d.getMonth(), d.getDate(), ROUND_HOUR, 0, 0, 0);
-    if (target.getTime() <= d.getTime()) target.setDate(target.getDate() + 1);
-    return target.getTime();
+    const stamp = Number(from) || now();
+    const d = cairoFields(stamp);
+    const target = cairoAtNine(d.year, d.month, d.day);
+    return target > stamp ? target : cairoAtNine(d.year, d.month, d.day + 1);
   }
   function roundOpen(season, at) { return (Number(season.openAt) || 0) <= (at || now()); }
 
