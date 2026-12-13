@@ -655,6 +655,8 @@
     var data = null;
     try { data = JSON.parse(m.body); } catch (e) { return; }
     if (!data || !data.code) return;
+    /* دعوة دوري: بتتعرض في الشات بكودها وزرار انضم، ومش تحدّي لعب */
+    if (data.g === "season") return;
     if (data.t === "no") {
       var p = state.pendingInvite;
       if (p && p.code === data.code) {
@@ -1428,6 +1430,15 @@
     if (m.kind === "invite") {
       var data = null;
       try { data = JSON.parse(m.body); } catch (e) { data = null; }
+      if (data && data.g === "season") {
+        /* دعوة دوري (مش تحدّي لعب): اسم الدوري + كود اللوبي + زرار «انضم» */
+        content = '<div class="ggf-invite"><b>دعوة دوري · ' + esc(data.name || "") + '</b>' +
+          '<span class="ggf-season-code" dir="ltr">' + esc(data.code || "") + '</span>' +
+          (mine
+            ? '<span class="ggf-sub">مستني صاحبك ينضم</span>'
+            : '<button class="ggf-btn sm" data-season="' + esc(data.code || "") + '">انضم</button>') +
+          '</div>';
+      } else {
       var fresh = data && data.ts && (Date.now() - Number(data.ts) < INVITE_MS);
       var label = inviteLabel(data && data.game);
       if (data && (data.t === "no" || data.t === "yes" || data.t === "busy")) {
@@ -1437,6 +1448,7 @@
         content = '<div class="ggf-invite"><b>دعوة ' + esc(label) + '</b>' +
           (fresh && !mine ? '<button class="ggf-btn sm" data-join="' + esc(m.id) + '">انضم</button>' : '<span class="ggf-sub">' + (mine ? "مستني صاحبك ينضم" : "الدعوة انتهت") + '</span>') +
           '</div>';
+      }
       }
     } else {
       content = esc(m.body);
@@ -1461,6 +1473,16 @@
         var m = null;
         for (var i = 0; i < msgs.length; i++) if (String(msgs[i].id) === String(id)) m = msgs[i];
         if (m) joinInvite(state.chat, m.body);
+      };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-season]"), function (b) {
+      b.onclick = function () {
+        var code = b.getAttribute("data-season");
+        /* بنقفل الشات الأول: كلاسات ggf-chat-open بتقفل تمرير الصفحة،
+           فلو فتحنا شاشة الدوري وراه مش هتتحرك */
+        leaveChatForMatch();
+        if (window.ggSeason && typeof window.ggSeason.joinByCode === "function") window.ggSeason.joinByCode(code);
+        else toastSafe("شاشة الدوري مش متاحة");
       };
     });
     if (keepAtBottom) box.scrollTop = box.scrollHeight;

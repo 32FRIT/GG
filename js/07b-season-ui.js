@@ -36,7 +36,9 @@
     cash: '<rect x="3.2" y="6.2" width="17.6" height="11.6" rx="2.2"/><circle cx="12" cy="12" r="2.8"/>',
     card: '<rect x="8" y="4" width="8" height="12" rx="1.6"/>',
     check: '<path d="M4.5 12.5l5 5 10-11"/>',
-    play: '<path d="M8 5.2v13.6L19 12z"/>'
+    play: '<path d="M8 5.2v13.6L19 12z"/>',
+    copy: '<rect x="9" y="9.2" width="10.4" height="10.4" rx="2.2"/><path d="M15.6 5.4H7.2A1.8 1.8 0 0 0 5.4 7.2v8.4"/>',
+    share: '<circle cx="17.6" cy="6" r="2.4"/><circle cx="6.4" cy="12" r="2.4"/><circle cx="17.6" cy="18" r="2.4"/><path d="M8.6 10.9l6.8-3.7M8.6 13.1l6.8 3.7"/>'
   };
   const icon = (name, cls) => '<svg class="ss-i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || P.news) + '</svg>';
   const NEWS_ICON = { start: "ball", round: "news", next: "clock", cup: "cup", train: "gym", buy: "pen", sell: "cash", red: "card", late: "clock", news: "news" };
@@ -1622,10 +1624,11 @@
 
   /* ---------- شاشة الليجات ---------- */
   /* هيدر صفحة بعنوان في النص وزرار «رجوع» بتاع اللعبة (نفس .btn g sm) على الشمال.
-     الـspacer بيخلي النص في نص الشاشة بالظبط مش جنب الزرار. */
-  function pageHeader(title) {
+     الـspacer بيخلي النص في نص الشاشة بالظبط مش جنب الزرار.
+     sub اختياري: سطر صغير تحت العنوان (كود الدوري في شاشة اللوبي). */
+  function pageHeader(title, sub) {
     return '<div class="hdr ss-hdr-center"><span class="ss-hdr-sp" aria-hidden="true"></span>' +
-      '<div class="l"><span class="pos">' + esc2(title) + '</span></div>' +
+      '<div class="l"><span class="pos">' + esc2(title) + '</span>' + (sub || '') + '</div>' +
       '<button class="btn g sm" id="bk" type="button">رجوع</button></div>';
   }
   function screenSeasonLeagues() {
@@ -1681,22 +1684,23 @@
   function prepUntilOf(row) {
     return Number(row && (row.prepUntil || row.prep_until)) || EN.nextOpenAt(Date.now());
   }
-  function leagueCard(l, counts, badgeHTML) {
+  function leagueCard(l, counts, badgeHTML, shareHTML) {
     const sub = counts
       ? (counts.humans + " لاعب · " + counts.free + " مكان فاضي")
       : "مفيش لوبي — ابدأ واحد";
-    return '<button class="ss-pick ss-lg" type="button" data-lg="' + esc2(l.id) + '">' +
+    /* div بدل button: جوه الكارت فيه زرار مشاركة، وزرار جوه زرار مش صح في HTML */
+    return '<div class="ss-pick ss-lg" role="button" tabindex="0" data-lg="' + esc2(l.id) + '">' +
       '<img class="ss-pick-logo" src="./assets/leagues/' + esc2(l.logo) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
       '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b>' +
       '<small>' + l.clubs.length + ' نادي · ' + esc2(sub) + '</small></span>' +
-      badgeHTML + '</button>';
+      badgeHTML + (shareHTML || '') + '</div>';
   }
-  function leagueBox(title, items, badgeOf) {
+  function leagueBox(title, items, badgeOf, shareOf) {
     if (!items.length) return "";
     return '<section class="ss-box ss-lg-box"><div class="ss-box-head"><b>' + esc2(title) + '</b>' +
       '<span>' + items.length + '</span></div>' +
       '<div class="ss-list ss-lg-list">' + items.map(function (it) {
-        return leagueCard(it.league, it.counts, badgeOf(it));
+        return leagueCard(it.league, it.counts, badgeOf(it), shareOf ? shareOf(it) : "");
       }).join("") + '</div></section>';
   }
   function paintLeagues() {
@@ -1720,7 +1724,13 @@
       return '<span class="ss-lg-chip live" title="عدّى ' + played + ' جولة من ' + total + '">' + played + '/' + total + '</span>';
     };
     const openBadge = function () { return '<span class="ss-lg-chip open">ابدأ</span>'; };
-    box.innerHTML = leagueBox("في حالة انتظار", g.wait, waitBadge) +
+    /* أيقونة المشاركة: في كارت اللوبي اللي في الانتظار بس، جنب شيب العدّاد */
+    const shareOf = function (it) {
+      if (!it.row || it.row.id == null || it.row.status !== "wait") return "";
+      return '<button type="button" class="ss-lg-share" data-share="' + esc2(it.league.id) +
+        '" aria-label="شارك الدوري" title="شارك الدوري">' + icon("share") + '</button>';
+    };
+    box.innerHTML = leagueBox("في حالة انتظار", g.wait, waitBadge, shareOf) +
       leagueBox("الدوريات اللي بتلعب حالياً", g.live, liveBadge) +
       leagueBox("اللي لسه ما بدأش", g.open, openBadge);
     wireLeagues();
@@ -1741,8 +1751,170 @@
   }
   function wireLeagues() {
     root().querySelectorAll("[data-lg]").forEach(function (b) {
-      b.onclick = function () { openLeagueLobby(b.dataset.lg); };
+      const open = function (ev) {
+        if (ev && ev.target && ev.target.closest && ev.target.closest("[data-share]")) return;
+        openLeagueLobby(b.dataset.lg);
+      };
+      b.onclick = open;
+      /* الكارت بقى div: لازم Enter/Space يفتحوا زي الزرار */
+      b.onkeydown = function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
+      };
     });
+    root().querySelectorAll("[data-share]").forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.stopPropagation();
+        openShareSheet(b.dataset.share);
+      };
+    });
+  }
+
+  /* ---------- كود مشاركة الدوري ----------
+     كود ثابت للوبي طول الموسم، مش بيتغير لحد آخر جولة: GG- + أول حرف من الدوري + ٤ حروف.
+     الكود مشتق من الـid اللي السيرفر بيديه للوبي، فهو ثابت ومش محتاج عمود جديد في الداتابيز،
+     ومش رقم متسلسل عشان محدش يخمّن لوبي حد بالغلط. لو السيرفر بعت كود مخزّن (lobby.code)
+     بنستخدمه هو زي ما هو. */
+  const CODE_LETTER = {
+    "premier-league": "E", laliga: "S", "serie-a": "I", bundesliga: "G", "ligue-1": "F",
+    eredivisie: "N", "saudi-pro-league": "S", mls: "U", "egyptian-premier-league": "E"
+  };
+  const CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function codeHash(seed) {
+    const s = String(seed);
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function codeLetter(leagueId) {
+    const id = String(leagueId || "");
+    if (CODE_LETTER[id]) return CODE_LETTER[id];
+    const m = id.match(/[a-z]/i);
+    return m ? m[0].toUpperCase() : "X";
+  }
+  function seasonCode(row) {
+    if (!row) return "";
+    if (row.code) return String(row.code).toUpperCase();
+    let n = codeHash("season|" + (row.league || "") + "|" + (row.id == null ? "" : row.id));
+    let out = "";
+    for (let i = 0; i < 4; i++) { out = CODE_AB.charAt(n % 32) + out; n = Math.floor(n / 32); }
+    return "GG-" + codeLetter(row.league) + out;
+  }
+  /* الكود الصغير اللي في الهيدر: الضغط عليه بينسخه */
+  function codeChipHTML(code) {
+    if (!code) return "";
+    return '<button type="button" class="ss-hdr-code" id="ssCode" aria-label="انسخ كود الدوري">' +
+      icon("copy") + '<span dir="ltr">' + esc2(code) + '</span></button>';
+  }
+  function fallbackCopy(v) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = v;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand && document.execCommand("copy");
+      ta.remove();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    const v = String(text || "");
+    if (!v) return;
+    const fallback = function () {
+      toast(fallbackCopy(v) ? "اتنسخ ✓" : "مش قادر أنسخ — علّم على الكود بإيدك");
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(function () { toast("اتنسخ ✓"); }, fallback);
+        return;
+      }
+    } catch (e) { }
+    fallback();
+  }
+
+  /* شيت المشاركة: الكود + انسخ + ابعت لصاحبك من قايمة أصحابك */
+  function openShareSheet(leagueId) {
+    const row = lobbyOfLeague(leagueId);
+    if (!row || row.id == null) return toast("افتح اللوبي الأول بعدين ابعت الكود");
+    const code = seasonCode(row);
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-share">' +
+      '<div class="ss-share-head"><b>شارك الدوري</b>' +
+      '<button type="button" class="ss-share-x" data-x="1" aria-label="اقفل">✕</button></div>' +
+      '<p class="ss-share-lead">ابعت الكود لصاحبك، وأول ما يدخله بيلاقي نفس اللوبي ويختار فريقه.</p>' +
+      '<div class="ss-share-code"><span dir="ltr">' + esc2(code) + '</span>' +
+      '<button type="button" class="ss-btn ghost ss-share-copy" data-copy="1">انسخ الكود</button></div>' +
+      '<div class="ss-share-title">ابعت لصاحبك</div>' +
+      '<div class="ss-share-list" id="ssShareList"><p class="ss-empty">بنجيب أصحابك…</p></div>' +
+      '</div>';
+    document.body.appendChild(sheet);
+    const close = function () { sheet.remove(); };
+    sheet.onclick = function (ev) { if (ev.target === sheet) close(); };
+    sheet.querySelector("[data-x]").onclick = close;
+    sheet.querySelector("[data-copy]").onclick = function () { copyText(code); };
+    const list = sheet.querySelector("#ssShareList");
+    if (!window.ggSeasonServer || typeof window.ggSeasonServer.friends !== "function") {
+      list.innerHTML = '<p class="ss-empty">مش قادر أجيب أصحابك دلوقتي.</p>';
+      return;
+    }
+    window.ggSeasonServer.friends().then(function (rows) {
+      const list2 = sheet.querySelector("#ssShareList");
+      if (!list2) return;
+      const friends = Array.isArray(rows) ? rows : [];
+      if (!friends.length) {
+        list2.innerHTML = '<p class="ss-empty">مفيش أصحاب لسه — ضيف أصحاب من شاشة الأصحاب، وبعدها ابعت الكود.</p>';
+        return;
+      }
+      list2.innerHTML = friends.map(function (f) {
+        return '<button type="button" class="ss-share-fr" data-inv="' + esc2(f.user_id) + '">' +
+          '<span dir="ltr">@' + esc2(f.username || "friend") + '</span><em>ابعت</em></button>';
+      }).join("");
+      list2.querySelectorAll("[data-inv]").forEach(function (b) {
+        b.onclick = function () {
+          if (b.dataset.sent === "1") return;
+          const em = b.querySelector("em");
+          b.dataset.sent = "1";
+          if (em) em.textContent = "…";
+          window.ggSeasonServer.sendInvite(b.dataset.inv, { code: code, league: leagueId, name: leagueLabel(leagueId) })
+            .then(function () {
+              if (em) em.textContent = "اتبعتت ✓";
+              toast("اتبعتت الدعوة");
+            }, function () {
+              b.dataset.sent = "";
+              if (em) em.textContent = "ابعت";
+              toast("الرسالة مبعتتش — جرّب تاني");
+            });
+        };
+      });
+    }, function () {
+      const list2 = sheet.querySelector("#ssShareList");
+      if (list2) list2.innerHTML = '<p class="ss-empty">مش قادر أجيب أصحابك — جرّب تاني.</p>';
+    });
+  }
+
+  /* الدخول بكود من رسالة صاحبك: بندوّر على اللوبي صاحب الكود ونفتحه */
+  function joinByCode(code) {
+    const want = String(code || "").trim().toUpperCase();
+    if (!want) return;
+    if (!serverReady()) return toast("لوبي الموسم للسجّلة بس — سجّل دخول وجرّب تاني");
+    window.ggSeasonServer.lobbies().then(function (res) {
+      LEAGUE_ROWS = (res && res.lobbies) || [];
+      const hits = LEAGUE_ROWS.filter(function (r) { return seasonCode(r) === want; });
+      if (!hits.length) return toast("الكود مش معروف — يمكن الليج ده اتشال");
+      const row = hits.find(function (r) { return r.status === "wait"; }) || hits[0];
+      const counts = EN.lobbyCounts(row);
+      if (row.status !== "wait") toast("الليج بدأ — تقدر تدخل بأي فريق لسه فاضي");
+      else if (counts.free <= 0) toast("الليج اتملى — الأماكن كلها اتاخدت");
+      LOBBY_LEAGUE = row.league;
+      window.ggSeasonServer.lobbyState(row.id).then(function (st) {
+        LOBBY = st;
+        screenSeasonLobby(row.league);
+      }, function (err) { toast(lobbyErr(err)); });
+    }, function (err) { toast(lobbyErr(err)); });
   }
 
   /* ---------- فتح لوبي الدوري ---------- */
@@ -1815,8 +1987,9 @@
       ? actsHTML(mine)
       : '<p class="ss-lobby-hint">دوس على أي فريق تشوف تشكيلته، ولمّا يعجبك امضي العقد.</p>';
 
+    const shareCode = seasonCode(LOBBY);
     paint('<main class="ss ss-lobby">' +
-      pageHeader(league.ar || league.name) +
+      pageHeader(league.ar || league.name, codeChipHTML(shareCode)) +
       hero +
       '<section class="ss-box"><div class="ss-box-head"><b>الفرق اللي اتأكدت</b><span>' + counts.taken + ' من ' + counts.seats + '</span></div>' +
       '<div class="ss-seats">' + takenHTML + '</div></section>' +
@@ -1827,6 +2000,8 @@
       (!mine ? acts : '') + '</main>',
       function () {
         el("bk").onclick = screenSeasonLeagues;
+        const codeBtn = el("ssCode");
+        if (codeBtn) codeBtn.onclick = function () { copyText(shareCode); };
         const clock = el("ssLobbyClock");
         if (clock) {
           tickTimer = setInterval(function () {
@@ -2033,7 +2208,7 @@
 
   window.ggSeason = {
     open: open, hub: screenSeasonHub, pick: screenSeasonPick, squad: screenSeasonSquad,
-    leagues: screenSeasonLeagues, lobby: screenSeasonLobby,
+    leagues: screenSeasonLeagues, lobby: screenSeasonLobby, joinByCode: joinByCode,
     report: screenSeasonReport, market: screenSeasonMarket, training: screenSeasonTraining,
     news: screenSeasonNews, end: screenSeasonEnd, play: playSeasonMatch,
     art: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>' +

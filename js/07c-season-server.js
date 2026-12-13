@@ -151,6 +151,81 @@
   function lobbyState(id) { return call("lobby_state", { id: id }); }
   function closeLobby(id) { return call("lobby_close", { id: id }); }
 
+  /* ---------- مشاركة الدوري: أصحابي + رسالة الدعوة ----------
+     الأصحاب من نفس دالة الأصحاب بتاعة اللعبة، والدعوة بتتحط في gg_messages بنفس شكل
+     دعوات اللعب (kind=invite) بس بعلامة g=season عشان الشات يعرضها كدعوة دوري.
+     النداءين دول على PostgREST بتوكن اللاعب، مش على دالة الموسم. */
+  var REST_URL = "https://mprpjjfqmhfxrpgrsqai.supabase.co/rest/v1";
+  /* نفس المفتاح العام اللي في 00-cloud.js (مفتاح publishable، بيتحط في المتصفح عادي) */
+  var PUB_KEY = "sb_publishable_5p3wbH0gcfU8qXVwETOlDw_AHzqhegH";
+
+  function rest(path, opts) {
+    var c = cloud();
+    var s = c && typeof c.session === "function" ? c.session() : null;
+    if (!s || !s.access_token) return Promise.reject(new Error("no_session"));
+    var o = opts || {};
+    var headers = {
+      apikey: PUB_KEY,
+      Authorization: "Bearer " + s.access_token,
+      "Content-Type": "application/json"
+    };
+    if (o.prefer) headers.Prefer = o.prefer;
+    return fetch(REST_URL + path, {
+      method: o.method || "GET",
+      headers: headers,
+      body: o.body == null ? undefined : JSON.stringify(o.body)
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          var err = new Error("http_" + res.status);
+          err.status = res.status;
+          err.detail = txt;
+          throw err;
+        });
+      }
+      if (res.status === 204) return null;
+      return res.text().then(function (txt) {
+        if (!txt) return null;
+        try { return JSON.parse(txt); } catch (e) { return null; }
+      });
+    });
+  }
+
+  function myId() {
+    var s = cloud() && typeof cloud().session === "function" ? cloud().session() : null;
+    return s ? (s.user_id || "") : "";
+  }
+
+  /* قايمة الأصحاب زي شاشة الأصحاب بالظبط: {user_id, username, seen_at, ...} */
+  function friends() {
+    var c = cloud();
+    if (!c || typeof c.rpc !== "function") return Promise.reject(new Error("no_session"));
+    return c.rpc("gg_my_friends", {}).then(function (rows) {
+      return Array.isArray(rows) ? rows : [];
+    });
+  }
+
+  /* رسالة الدعوة: الدوري + الكود، والشات بيرسم عليها زرار «انضم» */
+  function sendInvite(toId, invite) {
+    var me = myId();
+    if (!me) return Promise.reject(new Error("no_session"));
+    if (!toId || String(toId) === String(me)) return Promise.reject(new Error("bad_recipient"));
+    var body = {
+      t: "season",
+      g: "season",
+      lg: String((invite && invite.league) || ""),
+      name: String((invite && invite.name) || ""),
+      code: String((invite && invite.code) || "").toUpperCase(),
+      ts: Date.now()
+    };
+    if (!body.code) return Promise.reject(new Error("no_code"));
+    return rest("/gg_messages", {
+      method: "POST",
+      prefer: "return=minimal",
+      body: [{ from_id: me, to_id: toId, kind: "invite", body: JSON.stringify(body) }]
+    });
+  }
+
   window.ggSeasonServer = {
     ready: signedIn,
     call: call,
@@ -160,6 +235,7 @@
     play: play, finish: finish, claim: claim, abandon: abandon,
     lobbies: lobbies, openLobby: openLobby, joinLobby: joinLobby, leaveLobby: leaveLobby,
     lobbyState: lobbyState, closeLobby: closeLobby,
+    friends: friends, sendInvite: sendInvite,
     logChange: logChange, takeLog: takeLog, clearLog: clearLog
   };
 })();
