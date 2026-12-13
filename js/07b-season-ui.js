@@ -638,12 +638,25 @@
       EN.setMyXI(S, xi);
       if (stName) swapSquad(stName, bnName);
       EN.save(S);
+      pushSeasonXI();
       return true;
     }
     if (!aName || !bName) return false;
     swapSquad(aName, bName);
     EN.save(S);
+    pushSeasonXI();
     return true;
+  }
+
+  /* أي تبديل في التشكيلة لازم يوصل للسيرفر كمان، مش يفضل محلي بس.
+     من غير كده أي رد من السيرفر (جهّز فريقك / مزامنة الجولة) بيكتب
+     التشكيلة القديمة فوق الجديدة، واللاعب بيشوف تعديله رجع لوحده. */
+  function pushSeasonXI() {
+    try {
+      const srv = window.ggSeasonServer;
+      if (!srv || typeof srv.saveXI !== "function" || !srv.ready()) return;
+      srv.saveXI(EN.myXI(S)).catch(function () { });
+    } catch (e) { }
   }
 
   /* نقل لاعب من «أضافي» لأول خانة فاضية في الاحتياطي (بترتيب قايمة الفريق) */
@@ -661,6 +674,7 @@
     const item = me.squad.splice(from, 1)[0];
     me.squad.splice(from < to ? to - 1 : to, 0, item);
     EN.save(S);
+    pushSeasonXI();
     return true;
   }
 
@@ -836,6 +850,7 @@
       if (!res || !res.ok) { toast((res && res.reason) || "مش عارف أبدّل"); return; }
     }
     EN.save(S);
+    pushSeasonXI();
     screenSeasonSquad();
     toast("اتظبطت التشكيلة");
   }
