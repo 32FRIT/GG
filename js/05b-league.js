@@ -410,7 +410,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
     ${notes.length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
-    <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">AI عادي</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
+    <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">AI</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
     ${offlineBody(st, side, pi)}
   </div>`;
     document.getElementById("bk").onclick = screenHome;
@@ -431,16 +431,16 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     const seasonLine = se ? `<div class="lg-season"><b>موسم ${se.index}</b><span>${se.over ? "خلص" : se.daysLeft === 1 ? "آخر يوم" : "باقي " + se.daysLeft + " يوم"}</span></div>` : "";
     const endCard = over ? seasonEndHTML(st, se) : "";
     const doneCard = EN && st.table && st.table.done ? `<div class="lg-note">خلصت مباريات الجدول${st.lastTable ? " · مركزك #" + st.lastTable.position + " من " + (EN.CFG.TEAMS) : ""}. الجدول الجاي بيبدأ لما تلعب.</div>` : "";
-    const ai = st.ai || { wins: 0, draws: 0, losses: 0 };
+    /* مصدر واحد للتاب ده كله: st.off. حالة الأونلاين (st.on) وعدّاد st.ai مابيدخلوش هنا. */
     const card = `<section class="lg-card">
     <div class="lg-div">ديفيجن ${side.division}</div>
     <div class="lg-rating"><small>ريتينج</small><b dir="ltr">${side.rating}</b></div>
     <div class="lg-bar"><i style="width:${pi.pct}%"></i></div>
     <div class="lg-line">${pi.line}</div>
     <div class="lg-stats">
-      <div><b>${ai.wins}</b><small>فوز</small></div>
-      <div><b>${ai.draws}</b><small>تعادل</small></div>
-      <div><b>${ai.losses}</b><small>خسارة</small></div>
+      <div><b>${side.wins}</b><small>فوز</small></div>
+      <div><b>${side.draws}</b><small>تعادل</small></div>
+      <div><b>${side.losses}</b><small>خسارة</small></div>
     </div>
     ${side.form.length ? `<div class="lg-form">${side.form.map(r => `<i class="${r}">${r === "W" ? "ف" : r === "D" ? "ت" : "خ"}</i>`).join("")}</div>` : ""}
   </section>`;
@@ -1005,7 +1005,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   <div class="lg-wrap">
     ${(notes || []).length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
     ${lastMatchHTML()}
-    <div class="lg-tabs"><button type="button" data-lg-tab="off">AI عادي</button><button type="button" data-lg-tab="on" class="on">أونلاين</button></div>
+    <div class="lg-tabs"><button type="button" data-lg-tab="off">AI</button><button type="button" data-lg-tab="on" class="on">أونلاين</button></div>
     <div id="lg-online-slot"></div>
     <button class="btn w" id="lg-search" type="button">العب</button>
     <button class="btn g" id="lg-board" type="button">الترتيب</button>
