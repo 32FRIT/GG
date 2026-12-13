@@ -622,15 +622,18 @@
       const before = currentOverall === null ? "—" : currentOverall;
       const after = preview.overall === null ? "—" : preview.overall;
       const missing = missingBenchGroups(preview.bench);
+      /* خانات أساسية فاضية (—): الزرار ميقفلش على تشكيلة ناقصة */
+      const emptySlots = preview.starters.filter(ref => !ref).length;
       return `<div class="best-xi-modal" id="best-xi-modal" role="dialog" aria-modal="true">
       <div class="best-xi-pop">
         <div class="best-xi-info">
           <b>أفضل تشكيلة · <span dir="ltr">${esc(preview.formation)}</span></b>
           <span>OVR <b dir="ltr">${after}</b> بدل <span dir="ltr">${before}</span>${preview.fromStore.length ? ` · ${preview.fromStore.length} من الأضافي` : ""}</span>
           ${missing.length ? `<span class="best-xi-missing">لسه ناقص بدلاء: ${missing.join(" · ")} — هاتهم من السوق</span>` : ""}
+          ${emptySlots ? `<span class="best-xi-missing">التشكيلة ناقصة ${emptySlots} خانة — كمّل الـ11 الأول عشان تطبّق</span>` : ""}
         </div>
         <div class="best-xi-actions">
-          <button class="btn w sm" id="best-xi-apply" type="button">طبّق</button>
+          <button class="btn w sm" id="best-xi-apply" type="button"${emptySlots ? " disabled" : ""}>طبّق</button>
           <button class="btn g sm" id="best-xi-cancel" type="button">إلغاء</button>
         </div>
       </div>
@@ -654,6 +657,7 @@
 .best-xi-info .best-xi-missing{opacity:1;color:#ffc9a3;font-size:12px}
 .best-xi-actions{display:flex;gap:8px}
 .best-xi-actions .btn{flex:1}
+.best-xi-actions .btn[disabled]{opacity:.4;pointer-events:none}
 @keyframes bxiFade{from{opacity:0}to{opacity:1}}
 @keyframes bxiPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 `;
@@ -810,7 +814,12 @@
       };
       $("bench-toggle").onclick = () => { showBench = !showBench; screenMyTeam() };
       if ($("best-xi")) $("best-xi").onclick = openBestXIPreview;
-      if ($("best-xi-apply")) $("best-xi-apply").onclick = applyBestXIPreview;
+      if ($("best-xi-apply")) $("best-xi-apply").onclick = function () {
+        const preview = bestXIPreview;
+        const emptySlots = preview && Array.isArray(preview.starters) ? preview.starters.filter(ref => !ref).length : 0;
+        if (emptySlots) { toast("التشكيلة ناقصة " + emptySlots + " خانة — كمّل الـ11 الأول"); return; }
+        applyBestXIPreview();
+      };
       if ($("best-xi-cancel")) $("best-xi-cancel").onclick = closeBestXIPreview;
       if ($("best-xi-modal")) $("best-xi-modal").onclick = e => { if (e.target.id === "best-xi-modal") closeBestXIPreview(); };
       const selectedBenchSlot = app.querySelector(".squad-sheet .bench-slot.selected");
