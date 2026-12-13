@@ -361,7 +361,7 @@
         /* الجدول: أي نادي في الجدول بيتداس عليه ويفتح تشكيلته (نفس معاينة اللوبي). */
         root().querySelectorAll(".ss-tablebox [data-club]").forEach(function (b) {
           b.onclick = function () {
-            screenSeasonClubPreview(S.leagueId, b.dataset.club, { back: screenSeasonHub });
+            screenSeasonReport(b.dataset.club, { back: screenSeasonHub });
           };
         });
         const roundPick = el("ssRoundPick");
@@ -649,7 +649,7 @@
         el("ssBack").onclick = screenSeasonHub;
         /* أي فريق في الجدول بيفتح معاينة تشكيلته زي اللوبي بالظبط. */
         root().querySelectorAll("[data-club]").forEach(function (b) {
-          b.onclick = function () { screenSeasonClubPreview(S.leagueId, b.dataset.club, { back: screenSeasonTable }); };
+          b.onclick = function () { screenSeasonReport(b.dataset.club, { back: screenSeasonTable }); };
         });
       });
   }
@@ -1448,12 +1448,21 @@
   }
 
   /* ---------- تقرير الخصم ---------- */
-  function screenSeasonReport() {
+  /* تقرير الفريق: نفس البوكس اللي بيطلع من «ضد» في الهب. بيقبل أي فريق من الجدول
+     (اسم أو id) عشان الضغط على أي فريق في ترتيب الموسم يفتح نفس البوكس بالحرف. */
+  function screenSeasonReport(clubRef, opts) {
     if (typeof _origPush === "function") _origPush(screenSeasonReport);
     S = EN.load() || S;
+    const want = String(clubRef || "").toLowerCase();
+    const picked = want
+      ? (S.clubs || []).find(function (c) {
+          return String(c.id || "").toLowerCase() === want || String(c.club || "").toLowerCase() === want;
+        })
+      : null;
     const match = EN.myMatch(S);
-    if (!match) return screenSeasonHub();
-    const opp = match.opp;
+    const opp = picked || (match ? match.opp : null);
+    if (!opp) return screenSeasonHub();
+    const goBack = (opts && typeof opts.back === "function") ? opts.back : screenSeasonHub;
     const style = EN.styleOf(opp);
     const keys = EN.keyPlayers(S, opp);
     const xi = opp.xi || [];
@@ -1483,7 +1492,7 @@
       '</div>' +
       '<div class="ss-sticky">' + matchButtonHTML(watchOpen()) + '</div></main>',
       function () {
-        el("ssBack").onclick = screenSeasonHub;
+        el("ssBack").onclick = goBack;
         el("ssBench").onclick = function () { openOppBenchSheet(opp); };
         const b = el("ssPlay"); if (b && !b.disabled) b.onclick = playSeasonMatch;
         /* الجولة مقفولة: العدّاد بيتحرك على الزرار لحد ما تفتح. */
@@ -3704,15 +3713,12 @@
       ? squadPitchHTML({ formation: formation, starters: xi, bench: [] }, metaHTML)
       : seasonPitch(xi, formation, ratingOf, clubName);
     /* زرار العقد بيظهر بس لفريق فاضي وانت لسه مش مأخد فريق في الليج ده.
-       ولو الفريق اللي مفتوح هو فريقك، بيظهر مكانه «جهّز فريقك» (مكانه هنا بقى،
-       مش تحت في اللوبي). */
+       «جهّز فريقك» اتشال من هنا بقرار طارق. */
     const canSign = !seat && !EN.lobbyMine(LOBBY);
     const mineSeat = EN.lobbyMine(LOBBY);
     const isMyClub = !!(mineSeat && mineSeat.club &&
       String(mineSeat.club).toLowerCase() === String(clubName || "").toLowerCase());
-    const footHTML = isMyClub
-      ? '<button type="button" class="ss-btn ss-pv-prep" id="ssPvPrep">جهّز فريقك</button>'
-      : (canSign ? '<button type="button" class="ss-btn ss-pv-sign" id="ssPvSign">امضي العقد</button>' : '');
+    const footHTML = canSign ? '<button type="button" class="ss-btn ss-pv-sign" id="ssPvSign">امضي العقد</button>' : '';
     paint('<div class="squad-screen ss-pv-screen">' +
       pageHeader(shownClub) +
       pitch + benchHTML + footHTML +
@@ -3725,8 +3731,6 @@
       try { wirePreviewCards(root().querySelector(".ss-pv-screen"), !isMyClub, shownClub); } catch (e) { }
       const sign = el("ssPvSign");
       if (sign) sign.onclick = function () { joinSeat(clubName); };
-      const prepBtn = el("ssPvPrep");
-      if (prepBtn) prepBtn.onclick = function () { prepSeason(isMyClub ? clubName : null); };
       try {
         if (typeof window.ggFitCoordCards === "function") {
           const fit = function () { try { window.ggFitCoordCards(root()); } catch (e) { } fitPreviewLayer(); };
