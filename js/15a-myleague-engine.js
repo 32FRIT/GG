@@ -81,10 +81,24 @@
     const CLUB_ALIAS = {
       brightonhovealbion: "brighton", tsghoffenheim: "hoffenheim", caosasuna: "osasuna",
       rcdespanyol: "espanyol", royalantwerp: "antwerp", rclens: "lens",
-      levanteud: "levante", intermilan: "inter"
+      levanteud: "levante", intermilan: "inter",
+      /* نفس النادي مكتوب بصيغتين مختلفتين خالص، فكان بيتحسب ناديين ويلعب ضد نفسه */
+      deportivoalaves: "alaves", rccelta: "celtavigo", rcdeportivoacoruna: "deportivolacoruna",
+      "1koln": "koln", psv: "psveindhoven", az: "azalkmaar"
     };
+    /* الاسم اللي بيتعرض بعد الدمج: نضيف ومطابق لصورة النادي في assets/clubs */
+    const CLUB_DISPLAY = {
+      alaves: "Alavés", atleticomadrid: "Atlético Madrid", celtavigo: "Celta Vigo",
+      deportivolacoruna: "Deportivo La Coruña", koln: "FC Köln",
+      psveindhoven: "PSV Eindhoven", azalkmaar: "AZ Alkmaar", malaga: "Málaga CF"
+    };
+    /* الحروف اللي عليها علامات (é / ñ / ö) كانت بتتشال، فـ«Coruña» و«Coruna» بيطلعوا مفتاحين
+       مختلفين لنفس النادي. بنفكّ العلامة الأول وبعدين بنشيل اللي مش حرف. */
+    function foldAccents(text) {
+      return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
     function clubKey(name) {
-      const key = String(name || "").toLowerCase()
+      const key = foldAccents(name).toLowerCase()
         .replace(/\b(afc|fc|cf|sc|ac|as|ss|us|cd|club|the)\b/g, " ")
         .replace(/[^a-z0-9\u0600-\u06ff]+/g, "");
       return CLUB_ALIAS[key] || key;
@@ -101,8 +115,14 @@
       const names = Object.keys(clubsMap);
       /* متوسط تقييم كل نادي من كارته المتاحة، ومتوسط الدوري كمرجع للأندية اللي كارتها قليلة */
       const raw = names.map(function (key) {
-        const club = clubsMap[key].name;
-        const squad = clubsMap[key].list.slice().sort(function (a, b) { return Number(b.r) - Number(a.r); });
+        const club = CLUB_DISPLAY[key] || clubsMap[key].name;
+        /* نادي اتجمع من أكتر من اسم: نفس اللاعب ممكن يكون متسجل في الاتنين، فبنسيبه مرة. */
+        const seenPlayers = {};
+        const squad = clubsMap[key].list.filter(function (p) {
+          if (seenPlayers[p.n]) return false;
+          seenPlayers[p.n] = 1;
+          return true;
+        }).sort(function (a, b) { return Number(b.r) - Number(a.r); });
         const top = squad.slice(0, 11);
         return { club: club, squad: squad, avg: top.reduce(function (sum, p) { return sum + Number(p.r); }, 0) / top.length, count: top.length, total: squad.length };
       });
