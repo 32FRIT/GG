@@ -570,6 +570,24 @@ html:has(.ss-lobby){overflow:auto}
 /* زرار المشاركة في مساره جوه الكارت (مش فوق النص) */
 .ss-lg-grid .ss-lg-share{position:static; align-self:flex-start; margin-top:2px}
 .ss-lg-out{width:100%; padding:8px 6px; font-size:12px}
+/* ---------- الهب قبل اختيار الفريق ---------- */
+.ss-hero-pick{align-items:center; text-align:center; gap:8px}
+.ss-hero-pick small{color:var(--soft); font-size:11.5px; font-weight:700}
+.ss-pickclub{width:100%; padding:16px 12px; border-radius:16px; border:2px solid #04281a; font:inherit;
+  font-size:16px; font-weight:900; color:#04130b; cursor:pointer;
+  background:linear-gradient(180deg,#a9ffd4,#2ee08a 55%,#0f9c63); box-shadow:0 4px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.5)}
+/* جريد أندية الدوري في شيت اختيار الفريق */
+.ss-cg-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
+  position:sticky; top:0; z-index:2; background:#07251b; padding:2px 0 6px}
+.ss-cg-x{border:1.5px solid var(--line); background:rgba(4,26,18,.62); color:var(--soft); font:inherit;
+  font-size:11.5px; font-weight:900; padding:6px 12px; border-radius:999px; cursor:pointer}
+.ss-club-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 2px}
+.ss-cg{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 6px; border-radius:14px;
+  border:1.5px solid var(--line); background:linear-gradient(160deg,#12543a,#072c1d); color:#eafff5;
+  font:inherit; text-align:center; cursor:pointer; min-width:0}
+.ss-cg b{font-size:12px; font-weight:900; line-height:1.2}
+.ss-cg small{font-size:10px; color:var(--soft); line-height:1.2}
+.ss-cg.off{filter:grayscale(1); opacity:.45; cursor:default}
 /* التلات بوكسات بيتقاسموا طول الشاشة بالتساوي، وكل واحد بيسكرول جواه لو الدوريات كتير */
 .ss-lg-wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:10px}
 /* البوكس نفسه هو اللي بيسكرول (مش القايمة اللي جواه)، عشان أي حد يقيس البوكس يلاقيه

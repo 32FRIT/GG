@@ -307,6 +307,9 @@
   /* أول دخول على الهب: بنستنى رد السيرفر بدل ما نرندر نسخة قديمة من الجهاز
      (ومضة حالة قديمة). لو السيرفر مش متاح بنكمّل بالمحلي عادي. */
   let HUB_READY_KEY = "";
+  /* دخل الليج ولسه مختارش فريق: الهب بيبقى شاشة اختيار الفريق (من غير فلوس ولا
+     شريط سفلي، والبوكس بيبقى زرار «اختار فريق»). القيمة = id الدوري. */
+  let HUB_NO_CLUB = null;
   function paintHubLoading() {
     paint('<main class="ss ss-hub"><div class="ss-hub-loading" role="status" aria-live="polite">' +
       '<span class="ss-spin"></span></div></main>', function () { });
@@ -338,19 +341,25 @@
     const me = EN.myClub(S);
     const row = EN.myRow(S);
     const match = EN.myMatch(S);
+    const picking = !!HUB_NO_CLUB;
     const openNow = watchOpen();
     const unread = num(S.unread) + num(S.offersPending) + num(S.offersNews);
     /* نادي في راحة الجولة (دوري بعدد أندية فردي): الجولة بتتقفل لوحدها على السيرفر */
     const onBye = !S.done && !match && openNow;
-    const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow)
+    const pickHero = '<section class="ss-hero ss-hero-vs ss-hero-pick">' +
+      '<button type="button" class="ss-pickclub" id="ssPickClub">اختار فريق</button>' +
+      '<small>لسه مختارتش فريق في الدوري ده</small></section>';
+    const hero = picking ? pickHero : (S.done ? doneHero(row) : (match ? matchHero(match, openNow)
       : (onBye ? '<section class="ss-hero"><b>ناديك في راحة الجولة دي</b><small>مفيش ماتش ليك في الجولة ' + (S.round + 1) + ' — الجولة بتتقفل لوحدها.</small></section>'
-        : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>'));
+        : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>')));
 
     paint('<main class="ss ss-hub">' +
       /* الشريط العلوي: الإشعارات يمين، الكوينز في النص، والانسحاب والرجوع على الشمال. */
       '<header class="ss-top ss-top-hub">' +
       '<button class="ss-bell" id="ssBell" type="button" aria-label="الإشعارات" title="الإشعارات">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
-      '<div class="ss-coins">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>' +
+      /* وضع اختيار الفريق: مفيش فلوس خالص، بس بنسيب خانة فاضية عشان «رجوع» يفضل شمال. */
+      (picking ? '<span class="ss-coins-sp" aria-hidden="true"></span>'
+        : '<div class="ss-coins">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>') +
       '<button class="btn g sm" id="ssBack" type="button">رجوع</button>' +
       '</header>' + hero +
       '<section class="ss-box ss-tablebox"><div class="ss-box-head"><b>الجدول</b><button type="button" id="ssTableBtn">الكل</button></div>' +
@@ -361,19 +370,24 @@
       '</div><div class="ss-fixlist">' + fixturesHTML(shownRound()) + '</div></section>' +
       /* الشريط السفلي: السوق يمين والانسحاب شمال، بوكسين متساويين.
          «تشكيلتي» بقت من بوكس «ضد»، و«تدريب» جوه شاشة التشكيلة. */
-      '<nav class="ss-acts ss-acts-2">' +
-      '<button type="button" id="ssMarket">' + icon("cart") + 'السوق</button>' +
-      '<button type="button" class="ss-act-danger" id="ssWithdrawBottom">انسحاب</button>' +
-      '</nav></main>',
+      /* لسه مختارش فريق: مفيش سوق ولا انسحاب لحد ما يمضي العقد. */
+      (picking ? '' : '<nav class="ss-acts ss-acts-2">' +
+        '<button type="button" id="ssMarket">' + icon("cart") + 'السوق</button>' +
+        '<button type="button" class="ss-act-danger" id="ssWithdrawBottom">انسحاب</button>' +
+        '</nav>') + '</main>',
       () => {
         el("ssBack").onclick = function () {
           if (LOBBY && LOBBY.id) return screenSeasonLobby(LOBBY_LEAGUE);
           if (typeof screenModes === "function") screenModes();
         };
         el("ssBell").onclick = screenSeasonNews;
-        el("ssWithdrawBottom").onclick = confirmWithdrawSeason;
+        const pickBtn = el("ssPickClub");
+        if (pickBtn) pickBtn.onclick = openPickClubSheet;
+        const withdrawBtn = el("ssWithdrawBottom");
+        if (withdrawBtn) withdrawBtn.onclick = confirmWithdrawSeason;
         if (onBye) syncByeRound(); else syncSeasonFromServer();
-        el("ssMarket").onclick = screenSeasonMarket;
+        const marketBtn = el("ssMarket");
+        if (marketBtn) marketBtn.onclick = screenSeasonMarket;
         el("ssTableBtn").onclick = screenSeasonTable;
         /* الجدول: أي فريق بيتداس عليه — فريقي على «تشكيلتي»، وغيره على تشكيلته للعرض. */
         root().querySelectorAll(".ss-tablebox [data-club]").forEach(function (b) {
@@ -3314,6 +3328,41 @@
     });
     if (!running) stopTick();
   }
+  /* اختيار الفريق من الهب (قبل ما يمضي العقد): جريد كل أندية الدوري.
+     المتاح بيتداس عليه، والمتاخد مقفول وجراي وتحته اسم اللي واخده. */
+  function openPickClubSheet() {
+    const leagueId = HUB_NO_CLUB;
+    if (!leagueId) return;
+    const seats = EN.lobbyTable(LOBBY);
+    const byClub = {};
+    seats.forEach(function (s) { byClub[String(s.club || "").toLowerCase()] = s; });
+    const clubs = EN.leagueClubs(leagueId);
+    const cell = function (c) {
+      const seat = byClub[String(c.club).toLowerCase()];
+      const locked = !!seat;
+      const owner = locked ? (seat.cpu ? "فريق متاخد" : (String(seat.name || "").trim() || "لاعب")) : "";
+      return '<button type="button" class="ss-cg' + (locked ? ' off' : '') + '"' +
+        (locked ? ' disabled' : ' data-take="' + esc2(c.club) + '"') + '>' +
+        crest(c.club, 30) + '<b>' + esc2(c.club) + '</b>' +
+        '<small>' + (locked ? esc2(owner) : 'متاح · تقييم ' + c.rating) + '</small></button>';
+    };
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-box">' +
+      '<div class="ss-cg-head"><b>اختار فريقك</b>' +
+      '<button type="button" class="ss-cg-x" id="ssClubClose">إلغاء</button></div>' +
+      '<div class="ss-club-grid">' + clubs.map(cell).join("") + '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("#ssClubClose").onclick = function () { sheet.remove(); };
+    sheet.querySelectorAll("[data-take]").forEach(function (b) {
+      b.onclick = function () {
+        const club = b.dataset.take;
+        sheet.remove();
+        screenSeasonClubPreview(leagueId, club, { back: screenSeasonHub });
+      };
+    });
+  }
   /* الانسحاب من الدوري من شاشة الليجات: بناخد id الليج من الصف نفسه، مش من LOBBY. */
   function withdrawLeague(id) {
     if (!id) return;
@@ -3524,7 +3573,15 @@
     } catch (e) { }
     const known = lobbyOfLeague(leagueId);
     const load = id => window.ggSeasonServer.lobbyState(id).then(function (st) {
-      LOBBY = st; return screenSeasonLobby(leagueId);
+      LOBBY = st;
+      /* لسه مختارش فريق: بنروح الهب في وضع اختيار الفريق (من غير فلوس ولا شريط سفلي). */
+      const local = (function () { try { return EN.load(); } catch (e) { return null; } })();
+      if (!EN.lobbyMine(st) && local) {
+        S = local;
+        HUB_NO_CLUB = leagueId;
+        return screenSeasonHub();
+      }
+      return screenSeasonLobby(leagueId);
     }, function (err) { toast(lobbyErr(err)); });
     if (known && known.id) return load(known.id);
     window.ggSeasonServer.openLobby(leagueId).then(function (res) {
@@ -3961,6 +4018,8 @@
       const round = Number((window.__lastJoin && window.__lastJoin.round) || st.round || 0);
       /* الدخول المتأخر: بيكمّل من جولة الليج الحالية (الجولات اللي فاتت اتحسبت CPU على السيرفر) */
       toast(late ? ("دخلت الليج — بتبدأ من الجولة " + (round + 1)) : ("خدت " + club));
+      /* كان في وضع «اختار فريق»: بنكمّل على الموسم على طول. */
+      if (HUB_NO_CLUB) { HUB_NO_CLUB = null; return prepSeason(club); }
       screenSeasonLobby(LOBBY_LEAGUE);
     }, function (err) {
       const code = String((err && (err.code || err.message)) || "");
