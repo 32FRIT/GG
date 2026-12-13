@@ -2102,6 +2102,8 @@
     teardown();
     CG.online = !!online;
     CG.home = atHome;
+    /* الخصم بياخد +١ لما إحنا برّه: المحرك بيقرا الاتنين مع بعض، فلازم يبقوا متعاكسين. */
+    CG.oppHome = !CG.home;
     CG.guest = !!(online && online.guest);
     if (online) {
       CG.level = "online";

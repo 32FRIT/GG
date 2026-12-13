@@ -1133,6 +1133,12 @@ function withCoachStyle(split, coach, oppCoach) {
   return split;
 }
 
+function homeBonus(mine) {
+    /* +١ قوة لصاحب الأرض (اتفاق اللعبة). العميل والسيرفر بيقروا نفس العلم (CG.home / CG.oppHome)
+       من نفس المحرك المشترك، فأي فرق في مين صاحب الأرض بيبان كفرق سكور. */
+    return (mine ? CG.home : CG.oppHome) ? 1 : 0;
+  }
+
 function splitOf(players, slots, formation, coach, tactics, fx, mine) {
     const roles = formationRoleSlots(formation);
     const lines = lineAverages(players, slots, roles);
@@ -1151,12 +1157,12 @@ function splitOf(players, slots, formation, coach, tactics, fx, mine) {
     const midBase = sideProfile(players, slots, roles).mid;
     const midDelta = tacticMid(tactics);
     return {
-      att: lines.att + coachBonus + parts.att + advance + fx.att,
-      def: lines.def + coachBonus + parts.def - advance + fx.def,
+      att: lines.att + coachBonus + parts.att + advance + fx.att + homeBonus(mine),
+      def: lines.def + coachBonus + parts.def - advance + fx.def + homeBonus(mine),
       fade: playerFade(fx.fade, players, formation, mine),
-      mid: midBase + coachBonus + midDelta, midDelta: midDelta, fxAtt: fx.att, fxDef: fx.def,
+      mid: midBase + coachBonus + midDelta + homeBonus(mine), midDelta: midDelta, fxAtt: fx.att, fxDef: fx.def,
       advance: advance,
-      lineAtt: lines.att, lineDef: lines.def, coachBonus: coachBonus,
+      lineAtt: lines.att, lineDef: lines.def, coachBonus: coachBonus, homeBonus: homeBonus(mine),
       parts: parts, breakdown: breakdown
     };
   }
@@ -1311,7 +1317,7 @@ function myPayload() {
     CG.tacticsBreakdown = CG.tactics
       ? tacticsBreakdown(CG.players, CG.slots, CG.tactics)
       : { build: 0, press: 0, line: 0, players: 0, total: 0 };
-    const power = Math.min(99, Math.max(1, Math.round(coachPower + CG.tacticsBreakdown.total)));
+    const power = Math.min(99, Math.max(1, Math.round(coachPower + CG.tacticsBreakdown.total + homeBonus(true))));
     return {
       avg: power,
       baseAvg: base,
@@ -1956,7 +1962,7 @@ function oppRecalc() {
     const base0 = lineupBaseRating(list, o.formation);
     const base = base0 === null ? Math.round(list.reduce((sum, player) => sum + player.r, 0) / 11) : base0;
     o.baseAvg = base;
-    o.avg = Math.min(99, Math.max(1, Math.round(coachAdjustedPower(base, o.coach) + tacticsBreakdown(list, o.slots || formationSlots(o.formation), CG.oppTactics).total)));
+    o.avg = Math.min(99, Math.max(1, Math.round(coachAdjustedPower(base, o.coach) + tacticsBreakdown(list, o.slots || formationSlots(o.formation), CG.oppTactics).total + homeBonus(false))));
   }
 
 function aiBenchFor(o) {
