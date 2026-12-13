@@ -108,6 +108,60 @@
     return { n: p.n, role: role, alt: alt, r: Number(p.r) || 0 };
   }
 
+  /* بعض أندية الكتالوج عندها أقل من ١١ كارت، والمحرك بيربط التشكيلة بمعرّفات الكروت، فمحتاج ١١
+     لاعب حقيقي مش أسماء مخترعة. بنكمّل من لاعيبة الدوري نفسه اللي مش في الموسم، ولو مش كفاية
+     من أي دوري تاني، بترتيب التقييم (والاسم للفصل عند التساوي) عشان التكميل يطلع نفسه كل مرة. */
+  const FILL_SHAPE = { G: 1, D: 4, M: 4, F: 2 };
+  function fillThinSquads(season) {
+    if (!season || !Array.isArray(season.clubs)) return 0;
+    const league = leagueById(season.leagueId);
+    const inSeason = {};
+    season.clubs.forEach(c => (c.squad || []).forEach(p => { if (p && p.n) inSeason[p.n] = 1; }));
+    const pool = [];
+    const add = (entry, same) => {
+      if (!entry || !entry.n || inSeason[entry.n]) return;
+      inSeason[entry.n] = 1;
+      entry.same = !!same;
+      pool.push(entry);
+    };
+    ((league && league.clubs) || []).forEach(c => (c.squad || []).forEach(p => add(squadEntry(p), true)));
+    try {
+      ((typeof window !== "undefined" && window.P) || []).forEach(p => add(squadEntry(p), false));
+    } catch (e) { }
+    let filled = 0;
+    season.clubs.forEach(c => {
+      if (!c || !Array.isArray(c.squad)) return;
+      if (!Array.isArray(c.xi)) c.xi = [];
+      const count = { G: 0, D: 0, M: 0, F: 0 };
+      c.squad.forEach(p => {
+        const g = (typeof POSITION_GROUP !== "undefined" && POSITION_GROUP[(p && p.role) || ""]) || "M";
+        count[g] = (count[g] || 0) + 1;
+      });
+      const groupOf = p => (typeof POSITION_GROUP !== "undefined" && POSITION_GROUP[(p && p.role) || ""]) || "M";
+      const target = (Number(c.rating) || 70) - 2;
+      let guard = 0;
+      while (c.squad.length < 11 && pool.length && guard++ < 40) {
+        let cands = pool.filter(p => (count[groupOf(p)] || 0) < FILL_SHAPE[groupOf(p)]);
+        if (!cands.length) cands = pool.slice();
+        /* الأقرب لتقييم النادي، وبعدين من نفس الدوري، وبعدين الاسم: عشان التكميل ما يقوّيش
+           النادي ولا يضعّفه، ويطلع نفسه على أي جهاز. */
+        cands.sort((a, b) => Math.abs((Number(a.r) || 0) - target) - Math.abs((Number(b.r) || 0) - target)
+          || (b.same ? 1 : 0) - (a.same ? 1 : 0) || String(a.n).localeCompare(String(b.n)));
+        const pick = cands[0];
+        pool.splice(pool.indexOf(pick), 1);
+        count[groupOf(pick)] = (count[groupOf(pick)] || 0) + 1;
+        c.squad.push(pick);
+        if (season.cond && typeof season.cond === "object" && !(pick.n in season.cond)) season.cond[pick.n] = 100;
+        filled++;
+      }
+      if (c.xi.length < 11) {
+        const extra = c.squad.map(p => (p && p.n) || "").filter(n => n && c.xi.indexOf(n) < 0);
+        c.xi = c.xi.concat(extra).slice(0, 11);
+      }
+    });
+    return filled;
+  }
+
   /* نفس خوارزمية زرار «أفضل تشكيلة» في شاشة «تشكيلتي» (js/05b-club.js):
      أعلى تقييم فعلي لكل خانة بـslotEffectiveRating (اللي المحاكي نفسه بيستخدمه)،
      وإسناد واحد-لواحد أمثل (Hungarian). نفس الترتيب بالحرف على نفس الفريق. */
@@ -260,8 +314,10 @@
     };
     clubs.forEach(c => { season.rows[c.id] = blankRow(); });
     clubs.forEach(c => c.squad.forEach(p => { season.cond[p.n] = 100; }));
+    /* أندية الكتالوج الناقصة بتتكمّل من لاعيبة حقيقية عشان المحرك يقبل تشكيلتها */
+    try { fillThinSquads(season); } catch (e) { }
     newsPush(season, "start", "بدأ الموسم مع " + mine.club + " في " + (league.ar || league.name));
-    newsPush(season, "round", "الجولة ١ مفتوحة دلوقتي. جهّز تشكيلتك والخطة قبل الماتش.");
+    newsPush(season, "round", "الجولة ١ بتتلعب ٩ بالليل. جهّز تشكيلتك والخطة قبلها.");
     return season;
   }
 
@@ -271,7 +327,10 @@
       const raw = localStorage.getItem(KEY);
       if (!raw) return null;
       const data = JSON.parse(raw);
-      return data && data.v === 1 ? data : null;
+      if (!data || data.v !== 1) return null;
+      /* مواسم اتبنت قبل التكميل: بنكمّل أي نادي تشكيلته أقل من ١١ من لاعيبة حقيقية. */
+      try { fillThinSquads(data); } catch (e) { }
+      return data;
     } catch (e) { return null; }
   }
   function save(season) {
@@ -421,7 +480,7 @@
       newsPush(season, "cup", "خلص الموسم. مركزك " + myRow(season).pos + " — مكافآتك جاهزة.");
     } else {
       season.openAt = nextOpenAt(now());
-      newsPush(season, "next", "الجولة " + (season.round + 1) + " بتفتح " + timeLabel(season.openAt) + ".");
+      newsPush(season, "next", "الجولة " + (season.round + 1) + " بتتلعب " + timeLabel(season.openAt) + ".");
     }
     return season;
   }
