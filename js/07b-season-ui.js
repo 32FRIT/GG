@@ -292,8 +292,10 @@
       '</header>' + hero +
       '<section class="ss-box ss-tablebox"><div class="ss-box-head"><b>الجدول</b><button type="button" id="ssTableBtn">الكل</button></div>' +
       '<div class="ss-table">' + tableRows(5) + '</div></section>' +
-      '<section class="ss-box ss-fixbox"><div class="ss-box-head"><b>' + roundTitle() + '</b></div>' +
-      '<div class="ss-fixlist">' + fixturesHTML() + '</div></section>' +
+      '<section class="ss-box ss-fixbox"><div class="ss-box-head ss-round-head">' +
+      '<span class="ss-round-count" dir="ltr">' + roundsTotal() + '/' + shownRound() + '</span>' +
+      '<button type="button" class="ss-round-pick" id="ssRoundPick" aria-haspopup="listbox">الجولة ' + shownRound() + ' <i>▾</i></button>' +
+      '</div><div class="ss-fixlist">' + fixturesHTML(shownRound()) + '</div></section>' +
       /* الشريط السفلي: السوق يمين والانسحاب شمال، بوكسين متساويين.
          «تشكيلتي» بقت من بوكس «ضد»، و«تدريب» جوه شاشة التشكيلة. */
       '<nav class="ss-acts ss-acts-2">' +
@@ -318,6 +320,8 @@
             screenSeasonClubPreview(S.leagueId, b.dataset.club, { back: screenSeasonHub });
           };
         });
+        const roundPick = el("ssRoundPick");
+        if (roundPick) roundPick.onclick = openRoundPicker;
         document.querySelectorAll("[data-replay]").forEach(row => {
           row.onclick = () => openSeasonReplay(Number(row.dataset.replay));
         });
@@ -375,30 +379,63 @@
     return hist.filter(h => h && Array.isArray(h.scores) && h.scores.length)
       .map(h => ({ round: Number(h.round) || 0, scores: h.scores }));
   }
-  function roundTitle() {
-    const results = roundResults();
-    if (results.length) return 'نتايج الجولة ' + results[results.length - 1].round;
-    return 'الجولة ١';
+  /* الجولة اللي معروضة في بوكس الجولة. الافتراضي آخر جولة اتلعبت (أو الجولة الجاية
+     لو لسه مفيش نتايج)، واللاعب يقدر يغيّرها من القايمة المنسدلة. */
+  let HUB_ROUND = 0;
+  function roundsTotal() {
+    try { return Math.max(1, EN.roundsOf(S) || 1); } catch (e) { return 1; }
   }
-  function fixturesHTML() {
+  function shownRound() {
+    const total = roundsTotal();
+    const pick = Number(HUB_ROUND) || 0;
+    if (pick >= 1 && pick <= total) return pick;
+    const results = roundResults();
+    if (results.length) return Math.min(total, Number(results[results.length - 1].round) || 1);
+    return Math.min(total, Number(S.round || 0) + (S.done ? 0 : 1)) || 1;
+  }
+  function fixturesHTML(round) {
+    const wanted = Number(round) || shownRound();
     const results = roundResults();
     const clubName = id => (S.clubs.find(c => c.id === id) || {}).club || id;
-    if (results.length) {
-      const last = results[results.length - 1];
-      return last.scores.map(m => {
+    const played = results.find(r => Number(r.round) === wanted);
+    if (played && Array.isArray(played.scores) && played.scores.length) {
+      return played.scores.map(m => {
         const mine = m.home === "me" || m.away === "me";
         return '<div class="ss-fix' + (mine ? ' me' : '') + '"' +
-          (mine ? ' data-replay="' + last.round + '" role="button" tabindex="0"' : '') + '>' +
+          (mine ? ' data-replay="' + played.round + '" role="button" tabindex="0"' : '') + '>' +
           '<span class="ss-fh">' + crest(clubName(m.home), 18) + esc2(clubName(m.home)) + '</span>' +
           '<b>' + m.gh + ' - ' + m.ga + '</b>' +
           '<span class="ss-fa">' + esc2(clubName(m.away)) + crest(clubName(m.away), 18) + '</span></div>';
       }).join("");
     }
-    const pairs = EN.roundFixtures(S, S.round);
+    const pairs = EN.roundFixtures(S, wanted - 1) || [];
     return pairs.map(p =>
       '<div class="ss-fix' + ((p[0] === "me" || p[1] === "me") ? ' me' : '') + '">' +
       '<span class="ss-fh">' + crest(clubName(p[0]), 18) + esc2(clubName(p[0])) + '</span><b class="vs">ضد</b>' +
       '<span class="ss-fa">' + esc2(clubName(p[1])) + crest(clubName(p[1]), 18) + '</span></div>').join("");
+  }
+  /* قايمة الجولات: بتبدّل الجولة اللي البوكس بيعرضها من غير ما تخرج من الهب. */
+  function openRoundPicker() {
+    const total = roundsTotal();
+    const current = shownRound();
+    const playedRounds = new Set(roundResults().map(r => Number(r.round)));
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-box"><b>اختار الجولة</b>' +
+      '<div class="ss-round-list">' + Array.from({ length: total }, (_, i) => i + 1).map(n =>
+        '<button type="button" class="ss-round-item' + (n === current ? " on" : "") + (playedRounds.has(n) ? " done" : "") +
+        '" data-round="' + n + '">الجولة ' + n + '</button>').join("") +
+      '</div><button type="button" class="ss-btn" id="ssRoundClose">تم</button></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("#ssRoundClose").onclick = function () { sheet.remove(); };
+    sheet.querySelectorAll("[data-round]").forEach(function (b) {
+      b.onclick = function () {
+        HUB_ROUND = Number(b.dataset.round) || 1;
+        sheet.remove();
+        screenSeasonHub();
+      };
+    });
   }
   /* اسم زرار الماتش بيفرّق بين الحالتين: «مشاهدة مباشر» بس لو الجولة شغالة دلوقتي
      فعلًا (نفس نافذة watchWindow اللي شاشة المشاهدة بتستخدمها). بعد ما النافذة تخلص

@@ -958,3 +958,19 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 .ss-vsshare{width:30px; height:30px; border-radius:10px; border:1px solid rgba(126,240,184,.28);
   background:rgba(6,40,26,.65); color:#8df9bf; display:grid; place-items:center; padding:0}
 .ss-vsshare .ss-i{width:15px; height:15px; color:#8df9bf}
+
+/* ---------- بوكس الجولة: قايمة منسدلة لاختيار الجولة (على الشمال) ---------- */
+.ss-round-head{justify-content:space-between}
+/* عدد الجولات / الجولة المعروضة (زي 19/2) على يمين البوكس */
+.ss-round-count{font-size:12px; font-weight:900; color:var(--soft); letter-spacing:.5px}
+.ss-round-pick{display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px;
+  border:1.5px solid rgba(126,240,184,.35); background:rgba(6,40,26,.75); color:#dff9ec;
+  font-size:12px; font-weight:900}
+.ss-round-pick i{font-style:normal; font-size:10px; color:#8df9bf}
+.ss-round-list{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:46vh; overflow:auto; padding:2px}
+.ss-round-item{padding:10px 6px; border-radius:12px; border:1.5px solid rgba(126,240,184,.2);
+  background:rgba(6,40,26,.6); color:#dff9ec; font-size:12.5px; font-weight:900}
+.ss-round-item.done{color:#8df9bf}
+.ss-round-item.on{border-color:#2ee08a; background:rgba(46,224,138,.18); color:#04130b; background-image:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+
+#ssRoundClose{width:100%; margin-top:10px}
