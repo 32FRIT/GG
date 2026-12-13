@@ -373,12 +373,22 @@
     const benchHTML = '<div class="bench-grid">' + slots.map(function (pos, i) {
       const entry = shown[i];
       const player = entry ? ((typeof findPlayer === "function") ? findPlayer(entry.n) : null) : null;
-      const label = pos ? ("بديل " + (typeof POS_SHORT !== "undefined" && POS_SHORT[pos] ? POS_SHORT[pos] : posName(pos))) : "مرن";
+      const label = player
+        ? ("بديل " + (typeof POS_SHORT !== "undefined" && POS_SHORT[player.p] ? POS_SHORT[player.p] : posName(player.p)))
+        : (pos ? ("بديل " + (typeof POS_SHORT !== "undefined" && POS_SHORT[pos] ? POS_SHORT[pos] : posName(pos))) : "مرن");
+      /* نفس خانة الاحتياطي في «فريقي» بالظبط: نفس الكارت ونفس الخانة الفاضية */
+      const empty = (function () {
+        try {
+          if (pos && typeof emptySlotCardHTML === "function") return emptySlotCardHTML(pos);
+          if (!pos && typeof flexibleBenchSlotHTML === "function") return flexibleBenchSlotHTML();
+          if (typeof emptySlotCardHTML === "function") return emptySlotCardHTML(pos);
+        } catch (e) { }
+        return '<span class="ss-bench-empty"><b>' + esc2(pos ? posName(pos) : "مرن") + '</b><small>فاضي</small></span>';
+      })();
       return '<button class="bench-slot' + (player ? " owned-slot" : "") + '" type="button"' +
-        ' data-squad-slot="bench" data-index="' + i + '" data-position="' + (pos || "ANY") + '">' +
-        (player
-          ? '<small>' + esc2(label) + '</small>' + cardHTML(player, "bench-player-card")
-          : '<span class="ss-bench-empty"><b>' + esc2(pos ? posName(pos) : "مرن") + '</b><small>فاضي</small></span>') +
+        ' data-squad-slot="bench" data-index="' + i + '" data-position="' + (pos || "ANY") + '" aria-pressed="false">' +
+        '<small>' + esc2(label) + '</small>' +
+        (player ? cardHTML(player, "bench-player-card") : empty) +
         '</button>';
     }).join("") +
       '<button class="bench-slot bench-store-card" type="button" id="ssExtra" aria-label="أضافي اللاعبين">' +
@@ -524,12 +534,29 @@
       img.addEventListener("load", queue, { once: true });
       img.addEventListener("error", queue, { once: true });
     });
+    resetBenchScroll();
     if (!SQUAD_FIT_WIN) {
       SQUAD_FIT_WIN = true;
       window.addEventListener("resize", function () {
         if (root().querySelector(".squad-screen.ss-season-squad")) fitSeasonSquad();
       }, { passive: true });
     }
+  }
+
+  /* أول كارت في شريط الاحتياطي لازم يبان من أول الشريط: بعض المتصفحات بتبدأ
+     السكرول الأفقي في مكان غلط مع الاتجاه العربي، فبنظبطه على أول خانة. */
+  function resetBenchScroll() {
+    const scr = root().querySelector(".squad-screen.ss-season-squad");
+    if (!scr) return;
+    const sheet = scr.querySelector(".squad-sheet");
+    const grid = sheet && sheet.querySelector(".bench-grid");
+    const first = grid && grid.querySelector(".bench-slot");
+    if (!grid || !first || !first.isConnected) return;
+    if (sheet && getComputedStyle(sheet).visibility === "hidden") return;
+    const gr = grid.getBoundingClientRect(), fr = first.getBoundingClientRect();
+    if (!gr.width || !fr.width) return;
+    if (fr.left >= gr.left - 1 && fr.right <= gr.right + 1) return;
+    try { first.scrollIntoView({ block: "nearest", inline: "start" }); } catch (e) { try { first.scrollIntoView(); } catch (e2) { } }
   }
 
   /* اللاعبين اللي بره الاحتياطي الظاهر (أضافي): سطر لكل واحد، والضغط بيحطه في أول خانة فاضية */
@@ -651,6 +678,45 @@
     detachSeasonDrag();
     const surface = root();
     if (!surface) return;
+    /* نفس محرك السحب بتاع «فريقي»: ضغط مع الاستمرار ٣٠٠ms بعدين تسحب.
+       ده الفرق الحقيقي: المحرك بيمنع سكرول الصفحة وقت السحب (touchmove
+       preventDefault)، فالسحب بيكمّل على الموبايل. السحب القديم هنا كان
+       بيبدأ بعد ٨px حركة، والمتصفح كان بيبدأ سكرول ويلغي السحب قبل ما يبدأ. */
+    if (window.ggDragSwap && typeof window.ggDragSwap.attach === "function") {
+      const scr = surface.querySelector(".squad-screen");
+      if (scr) {
+        window.ggDragSwap.attach({
+          root: scr,
+          slotSelector: ".squad-screen [data-squad-slot]",
+          isSource: function (el) {
+            return !!seasonSlotName(el.dataset.squadSlot, Number(el.dataset.index));
+          },
+          parse: function (el) {
+            return { area: el.dataset.squadSlot, index: Number(el.dataset.index) };
+          },
+          canDrop: function (src, dst) {
+            return !(src.area === dst.area && src.index === dst.index);
+          },
+          /* الموسم مفيش فيه عقوبة مركز: كل الخانات بتقبل أي لاعب */
+          highlight: function () { return true; },
+          ghostFor: function (src) {
+            const name = seasonSlotName(src.area, src.index);
+            const player = name && (typeof findPlayer === "function") ? findPlayer(name) : null;
+            return player ? cardHTML(player, "squad-player-card") : null;
+          },
+          /* زي «فريقي»: أول ما تمسك لاعب والاحتياطي مقفول، الاحتياطي بيفتح
+             عشان تقدر تنزّل عليه */
+          onActivate: function () {
+            if (!SEASON_BENCH_OPEN) { SEASON_BENCH_OPEN = true; screenSeasonSquad(); }
+          },
+          onDrop: function (src, dst) {
+            const name = seasonSlotName(src.area, src.index);
+            if (name) dropSeasonPlayer(name, dst.area, dst.index);
+          }
+        });
+      }
+      return;
+    }
     let drag = null;
 
     function slotAt(x, y) {

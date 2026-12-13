@@ -502,12 +502,16 @@ html:has(.ss-lobby){overflow:auto}
    من غير سكرول)، ولو الاحتياطي أكتر من كده الصف بيتسحب باللمس بدل ما يطلع بره الشاشة. */
 .squad-screen.ss-squad-screen .squad-sheet{display:flex; flex-direction:column; gap:6px; overflow:hidden}
 .squad-screen.ss-squad-screen .squad-sheet .bench-grid{
-  display:flex; gap:6px; width:100%; min-width:0; padding:2px 1px 4px;
+  display:flex; direction:rtl; gap:6px; width:100%; min-width:0; padding:2px 1px 4px;
   overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
   scrollbar-width:none; -webkit-overflow-scrolling:touch;
 }
 .squad-screen.ss-squad-screen .squad-sheet .bench-grid::-webkit-scrollbar{display:none}
-.squad-screen.ss-squad-screen .squad-sheet .bench-slot{flex:1 1 44px; min-width:44px; max-width:58px}
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot{flex:0 0 58px}
+/* خانة الاحتياطي بنفس شكل «فريقي» بالظبط: الكارت واخد عرض الخانة، والخانة الفاضية
+   بتيجي من emptySlotCardHTML/flexibleBenchSlotHTML مش مربع بكلمة */
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot .empty-slot-card{width:100%;max-width:none}
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot > small{font-size:9.5px;font-weight:900;color:rgba(214,240,226,.82);white-space:nowrap}
 
 /* ================= لوبي الموسم الأونلاين · ستايل (css/season.css) ================= */
 /* نفس لغة .ss: أخضر غامق، حواف مستديرة، وحدود ناعمة. مفيش أي كلاس قديم اتغير. */
