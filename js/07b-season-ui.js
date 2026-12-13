@@ -312,13 +312,23 @@
       '<span class="ss-tc">' + crest(r.club, 22) + '<b>' + esc2(r.club) + '</b></span>' +
       '<span class="ss-tn">' + r.pts + '</span></button>').join("");
   }
+  /* نتايج الجولات: السيرفر بيبعت `state.results` بشكل [{round, scores:[{home,away,gh,ga}]}]
+     (من v55)، والمحرك المحلي بيكتب نفس الشكل. لو الحالة وصلت من نسخة قديمة من غير
+     `results`، بنقرا أي عنصر في `history` معاه `scores` بدل ما الصفوف تفضل «ضد». */
+  function roundResults() {
+    const local = Array.isArray(S.results) ? S.results : [];
+    if (local.length) return local;
+    const hist = Array.isArray(S.history) ? S.history : [];
+    return hist.filter(h => h && Array.isArray(h.scores) && h.scores.length)
+      .map(h => ({ round: Number(h.round) || 0, scores: h.scores }));
+  }
   function roundTitle() {
-    const results = S.results || [];
+    const results = roundResults();
     if (results.length) return 'نتايج الجولة ' + results[results.length - 1].round;
     return 'الجولة ١';
   }
   function fixturesHTML() {
-    const results = S.results || [];
+    const results = roundResults();
     const clubName = id => (S.clubs.find(c => c.id === id) || {}).club || id;
     if (results.length) {
       const last = results[results.length - 1];

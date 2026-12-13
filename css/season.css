@@ -115,7 +115,7 @@ button.ss-tr:active{background:rgba(126,240,184,.08)}
 .ss-fixbox{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 .ss-fixlist{overflow:auto; padding:0 10px 8px; display:flex; flex-direction:column; gap:5px}
 .ss-fix{display:grid; grid-template-columns:1fr 40px 1fr; align-items:center; gap:4px; font-size:11.5px;
-  padding:4px 2px; border-top:1px solid rgba(126,240,184,.08)}
+  padding:6px 2px; min-height:32px; border-top:1px solid rgba(126,240,184,.08)}
 .ss-fix:first-child{border-top:0}
 .ss-fix b{text-align:center; font-size:12px; font-weight:900; color:#eafff5; direction:rtl; unicode-bidi:isolate}
 .ss-fix b.vs{color:var(--soft); font-size:10px; font-weight:800}
@@ -124,7 +124,11 @@ button.ss-tr:active{background:rgba(126,240,184,.08)}
 .ss-fh{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#dff9ec}
 .ss-fa{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#bcd8c9; text-align:left}
 /* شعار النادي جنب اسمه في صف الجولة (الأرض والضيف) */
-.ss-fix .ss-fh, .ss-fix .ss-fa{display:inline-flex; align-items:center; gap:6px; min-width:0}
+/* الصف كله على خط وسط واحد: الاسم + الشعار + خانة النتيجة، في النتايج وفي الماتشات الجاية */
+.ss-fix .ss-fh, .ss-fix .ss-fa{display:flex; align-items:center; gap:6px; min-width:0; line-height:1.15}
+.ss-fix .ss-fh{justify-content:flex-start}
+.ss-fix .ss-fa{justify-content:flex-end}
+.ss-fix b{align-self:center; line-height:1.15}
 
 /* ---------- الأخبار ---------- */
 .ss-news{display:flex; flex-direction:column; gap:4px; padding:0 2px}
