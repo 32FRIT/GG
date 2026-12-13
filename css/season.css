@@ -765,3 +765,126 @@ body.gg-bar-on .squad-screen.ss-season-squad,
 body.gg-bar-on .squad-screen.ss-pv-screen{
   height:max(calc(100dvh - 18px - var(--gg-bar-h,68px) - var(--gg-bar-gap,12px) - var(--sat,0px) - var(--sab,0px)), 0px) !important;
 }
+
+/* ---------- سوق الموسم: ٤ تبويبات + كشافه + عروض اللاعيبة ---------- */
+.ss-tabs.ss-tabs-4{grid-template-columns:repeat(4,1fr); gap:6px}
+.ss-tabs.ss-tabs-4 button{padding:8px 4px; font-size:11.5px}
+.ss-skel{opacity:.55}
+.ss-skel .ss-tcard{height:60px; border-radius:8px; background:rgba(255,255,255,.08)}
+.ss-skel .ss-ttxt i{display:block; height:9px; border-radius:5px; background:rgba(255,255,255,.10); margin:6px 0}
+.ss-skel .ss-ttxt i:last-child{width:60%}
+
+/* الكشافه */
+.ss-scout{display:flex; flex-direction:column; gap:10px; padding-bottom:6px}
+.ss-scout-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ss-scout-head b{font-size:14px; font-weight:900; color:#eafff5}
+.ss-scout-head span{font-size:11px; color:var(--soft); font-weight:800}
+.ss-scout-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.ss-scout-slot{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:14px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line); min-height:150px; justify-content:center; text-align:center}
+.ss-scout-slot.on{border-color:#2ee08a; box-shadow:0 0 0 1px rgba(46,224,138,.25) inset}
+.ss-scout-slot.signed{opacity:.62; border-color:#0b2b1e}
+.ss-scout-back{display:flex; align-items:center; justify-content:center; width:64px; height:82px; border-radius:10px;
+  background:linear-gradient(160deg,#123d2a,#04170f); border:1.5px solid #0b2b1e; color:#2ee08a}
+.ss-scout-back .ss-i{width:26px; height:26px}
+.ss-scout-card{width:64px; display:block}
+.ss-scout-card .fc{width:100%}
+.ss-scout-slot b{font-size:11px; font-weight:900; color:#eafff5; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ss-scout-slot small{font-size:9.5px; color:var(--soft)}
+.ss-scout-slot em{font-style:normal; font-size:11.5px; font-weight:900; color:var(--gold)}
+.ss-scout-slot .ss-mini{min-width:0; width:100%; padding:6px 4px; font-size:11px}
+.ss-scout-done{font-size:10px; font-weight:900; color:#2ee08a}
+.ss-scout-done.muted{color:var(--soft)}
+
+/* ورقة اللاعب */
+.ss-sheet-in.ss-pcard{max-height:88dvh; overflow:auto; position:relative}
+.ss-pcard-x{position:absolute; top:8px; left:8px; border:0; background:transparent; color:var(--soft); font-size:16px; z-index:2}
+.ss-pcard-hero{display:flex; align-items:center; gap:12px; padding-left:18px}
+.ss-pcard-img{flex:0 0 auto; width:84px}
+.ss-pcard-img .fc{width:100%}
+.ss-pcard-id{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+.ss-pcard-id b{font-size:15px; font-weight:900; color:#eafff5}
+.ss-pcard-id small{font-size:11px; color:var(--soft)}
+.ss-pcard-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+.ss-pcard-chips span{font-size:10.5px; font-weight:800; color:#bcd8c9; padding:3px 7px; border-radius:999px;
+  background:rgba(4,26,18,.7); border:1px solid var(--line)}
+.ss-pcard-chips span b{color:#eafff5}
+.ss-pcard-chips .gold{color:var(--gold); border-color:rgba(255,216,115,.4)}
+.ss-pcard-chips .bad{color:#ff8b8b; border-color:rgba(255,91,91,.4)}
+.ss-cond-row{display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--soft); font-weight:800}
+.ss-cond-row b{color:#eafff5}
+.ss-pcard .ss-cond{position:relative; left:auto; right:auto; bottom:auto; height:6px; border-radius:4px; display:block}
+.ss-price-row{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line); font-size:11.5px; color:var(--soft); font-weight:800}
+.ss-price-row b{margin-left:auto; color:var(--gold); font-size:13px}
+.ss-price-row small{font-size:10px; color:var(--soft); font-weight:700}
+
+/* خانة سعر العرض */
+.ss-price-input{width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); color:var(--tx); font:inherit; font-size:16px; font-weight:800; text-align:center; margin:6px 0}
+.ss-price-input.is-bad{border-color:#e05252; color:#e05252; box-shadow:0 0 0 2px rgba(224,82,82,.16)}
+.ss-price-input::-webkit-outer-spin-button,.ss-price-input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.ss-price-input{-moz-appearance:textfield; appearance:textfield}
+.ss-band{text-align:center; padding:0 0 6px}
+
+/* بوب التفاصيل */
+.ss-sheet.ss-details-wrap{align-items:center; justify-content:center; padding:16px}
+.ss-details{position:relative; width:min(100%,360px); border-radius:22px; padding:16px 14px 14px;
+  background:linear-gradient(170deg,#0d3a27,#04170f); border:1.5px solid var(--line); display:flex; flex-direction:column; gap:12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.ss-details-top{display:flex; align-items:center; gap:12px; padding-left:14px}
+.ss-details-img{flex:0 0 auto; width:72px}
+.ss-details-img .fc{width:100%}
+.ss-details-id{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.ss-details-id b{font-size:15px; font-weight:900; color:#eafff5}
+.ss-details-id small{font-size:11px; color:var(--soft)}
+.ss-details-id em{font-style:normal; font-size:20px; font-weight:900; color:var(--gold)}
+.ss-details-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ss-stat{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 6px; border-radius:14px;
+  background:rgba(4,26,18,.75); border:1px solid var(--line)}
+.ss-stat small{font-size:10.5px; color:var(--soft); font-weight:800}
+.ss-stat b{font-size:19px; font-weight:900; color:#eafff5}
+.ss-stat.gold{border-color:rgba(255,216,115,.35)}
+.ss-stat.gold b{color:var(--gold)}
+.ss-details-note{margin:0; text-align:center; font-size:10.5px; color:var(--soft)}
+
+/* ---------- عروضي: المعاملات والتفاوض ---------- */
+.ss-offers-wrap{display:flex; flex-direction:column; gap:12px; padding-bottom:8px}
+.ss-offers-box{display:flex; flex-direction:column; gap:8px}
+.ss-offer{display:flex; align-items:flex-start; gap:10px; padding:10px; border-radius:16px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line)}
+.ss-offer.done{opacity:.72}
+.ss-offer-card{flex:0 0 auto; width:46px}
+.ss-offer-card .fc{width:100%}
+.ss-offer-main{flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.ss-offer-main b{width:100%; font-size:12.5px; font-weight:900; color:#eafff5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-offer-main small{width:100%; font-size:10.5px; color:var(--soft)}
+.ss-offer-price{font-size:13px; font-weight:900; color:var(--gold)}
+.ss-offer-chip{font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px;
+  background:rgba(46,224,138,.14); color:#8dffc4; border:1px solid rgba(46,224,138,.35)}
+.ss-offer-chip.accepted{background:rgba(46,224,138,.22); color:#eafff5}
+.ss-offer-chip.rejected{background:rgba(255,91,91,.16); color:#ffb3b3; border-color:rgba(255,91,91,.4)}
+.ss-offer-chip.ended{background:rgba(255,255,255,.08); color:var(--soft); border-color:var(--line)}
+.ss-offer-turn{font-size:10px; font-weight:800; color:#bcd8c9}
+.ss-offer-acts{flex:0 0 auto; display:flex; flex-direction:column; gap:6px}
+.ss-offer-acts .ss-mini{min-width:64px; font-size:11px; padding:7px 8px}
+.ss-mini.ghost{background:rgba(4,26,18,.8); color:#d9ffe9; border-color:#2ee08a; box-shadow:none}
+.ss-offer-notice{display:flex; align-items:center; gap:10px; width:100%; box-sizing:border-box; margin:0 0 8px;
+  padding:11px 12px; border-radius:14px; text-align:right; border:1.5px solid rgba(255,216,115,.45);
+  background:linear-gradient(180deg,rgba(255,216,115,.16),rgba(4,26,18,.75)); color:#fff6d8}
+.ss-offer-notice .ss-i{width:20px; height:20px; flex:0 0 auto; color:#ffd873}
+.ss-offer-notice span{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.ss-offer-notice b{font-size:12.5px; font-weight:900}
+.ss-offer-notice small{font-size:10.5px; color:#d9ffe9; font-weight:700}
+.ss-offer-notice em{font-style:normal; font-size:16px; color:#ffd873}
+.ss-tabs.ss-tabs-3{grid-template-columns:repeat(3,1fr); gap:6px}
+.ss-tabs.ss-tabs-3 button{padding:8px 4px; font-size:11.5px}
+.ss-tabs.ss-tabs-3 button b{font-weight:900; color:#04130b}
+/* تبويبة فيها جديد: إطار ذهبي ورقم صغير */
+.ss-tabs button.has-new{border-color:rgba(255,216,115,.75); color:#ffe9b0; box-shadow:0 0 0 1px rgba(255,216,115,.25) inset}
+.ss-tabs button.has-new.on{border-color:#04281a}
+.ss-tabs button i{display:inline-flex; align-items:center; justify-content:center; min-width:15px; height:15px;
+  margin-inline-start:4px; padding:0 3px; border-radius:999px; background:#ffd873; color:#3a2405;
+  font-style:normal; font-size:9.5px; font-weight:900; vertical-align:middle}
+.ss-tabs button.on i{background:#04281a; color:#a9ffd4}
+.ss-tabs button b{font-weight:900; color:#8dffc4; font-size:10px}

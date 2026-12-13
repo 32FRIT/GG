@@ -31,6 +31,14 @@
   const ROUNDS = 9;               /* احتياطي: عدد الجولات = عدد أندية الدوري - ١ */
   const START_BUDGET = 6000;
   const TRAIN_MAX = 3;            /* أقصى تقوية للاعب الواحد في الموسم */
+  /* الكشافه والترانزيفر: الأرقام دي مشتركة بين اللعبة وبين دالة السيرفر `gg-season`
+     (الملف ده بيتحمّل هناك زي ما بيتحمّل هنا)، فالحساب واحد بالحرف على الجهتين. */
+  const SCOUT_FEE = 300;          /* رسوم الكشف الواحد، بتتخصم من ميزانية الموسم */
+  const SCOUT_ROLLS = 3;          /* عدد الكشوفات في الجولة */
+  const SCOUT_CARDS = 3;          /* كروت في الكشف الواحد */
+  const SCOUT_MULT = [0.8, 1, 1.25];   /* مضاعف السعر: أحيانًا صفقة وأحيانًا غالية */
+  const LIST_BAND_MIN = 50, LIST_BAND_MAX = 150;   /* سعر العرض من ٥٠٪ لـ١٥٠٪ من السعر العادل */
+  const SQUAD_MAX = 20;
   const FORMATION_POOL = ["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "4-1-2-3"];
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -497,6 +505,175 @@
     newsPush(season, "sell", "بعت " + name + " بـ" + value + ".");
     return { ok: true, value: value };
   }
+  /* ---------- الكشافه ----------
+     البول = كتالوج اللاعيبة الكامل (نفس مصدر اللعبة)، وأي اسم في فريقك بيتشال قبل السحب.
+     التقييم عشوائي ومستقل تمامًا عن تقييم اللاعب الحقيقي، والسعر من التقييم اللي ظهر.
+     البذرة ثابتة لكل (موسم + جولة + رقم كشف)، ورقم الكشف نفسه بيتزود على السيرفر بس،
+     فإعادة تحميل الصفحة مش بتعيد الكشف ومش بتجيب كشف جديد. */
+  function scoutRollsLeft(season) {
+    const sc = season && season.scout;
+    if (!sc || Number(sc.round) !== Number(season.round)) return SCOUT_ROLLS;
+    return Math.max(0, SCOUT_ROLLS - (Number(sc.used) || 0));
+  }
+  function scoutRollOf(season) {
+    const sc = season && season.scout;
+    if (!sc || Number(sc.round) !== Number(season.round)) return null;
+    return sc.roll || null;
+  }
+  function scoutPool(season) {
+    const me = season && season.clubs ? season.clubs.find(c => c.id === "me") : null;
+    const have = new Set(((me && me.squad) || []).map(p => p.n));
+    const raw = Array.isArray(window.GG_CUSTOM_PLAYERS) ? window.GG_CUSTOM_PLAYERS : [];
+    const seen = Object.create(null);
+    const out = [];
+    raw.forEach(p => {
+      const name = p && typeof p.n === "string" ? p.n : "";
+      if (!name || have.has(name) || seen[name]) return;
+      seen[name] = 1;
+      out.push({ n: name, role: p.role || "" });
+    });
+    /* احتياطي: لو الكتالوج مش محمّل (نداء مبكر) بنسحب من أندية الدوري */
+    if (!out.length && season && Array.isArray(season.clubs)) {
+      season.clubs.forEach(c => (c.squad || []).forEach(p => {
+        if (!p || !p.n || have.has(p.n) || seen[p.n]) return;
+        seen[p.n] = 1; out.push({ n: p.n, role: p.role || "" });
+      }));
+    }
+    return out;
+  }
+  function scoutRating(rand) {
+    const roll = rand();
+    if (roll < 0.20) return 75 + Math.floor(rand() * 5);      /* ٧٥–٧٩ */
+    if (roll < 0.60) return 80 + Math.floor(rand() * 5);      /* ٨٠–٨٤ */
+    if (roll < 0.90) return 85 + Math.floor(rand() * 3);      /* ٨٥–٨٧ */
+    return 88 + Math.floor(rand() * 6);                        /* ٨٨–٩٣ */
+  }
+  function scoutPrice(rating, rand) {
+    const mult = SCOUT_MULT[Math.floor(rand() * SCOUT_MULT.length)] || 1;
+    return Math.max(50, Math.round(priceOf(rating) * mult / 50) * 50);
+  }
+  function scoutRoll(season) {
+    if (!season || season.done) return { ok: false, reason: "الموسم خلص" };
+    const left = scoutRollsLeft(season);
+    if (left <= 0) return { ok: false, reason: "الكشافه بترجع مع الجولة الجاية" };
+    if ((Number(season.budget) || 0) < SCOUT_FEE) return { ok: false, reason: "ميزانية الموسم مش كفاية للكشف" };
+    const used = (season.scout && Number(season.scout.round) === Number(season.round)) ? (Number(season.scout.used) || 0) : 0;
+    const pool = scoutPool(season);
+    if (!pool.length) return { ok: false, reason: "مفيش لاعيبة متاحة للكشف" };
+    const rand = rng(hashStr("scout|" + season.seed + "|" + season.round + "|" + used));
+    const seen = Object.create(null);
+    const candidates = [];
+    for (let i = 0; i < SCOUT_CARDS; i++) {
+      let idx = Math.floor(rand() * pool.length);
+      let guard = 0;
+      while (seen[pool[idx].n] && guard++ < 60) idx = Math.floor(rand() * pool.length);
+      const base = pool[idx];
+      if (!base || seen[base.n]) continue;
+      seen[base.n] = 1;
+      const r = scoutRating(rand);
+      candidates.push({ n: base.n, role: base.role, r: r, price: scoutPrice(r, rand) });
+    }
+    if (!candidates.length) return { ok: false, reason: "مفيش لاعيبة متاحة للكشف" };
+    season.budget = Number(season.budget) - SCOUT_FEE;
+    season.scout = { round: season.round, used: used + 1, roll: { i: used + 1, at: now(), candidates: candidates, signed: null } };
+    newsPush(season, "scout", "كشفت " + candidates.length + " لاعيبة بـ" + SCOUT_FEE + " من الميزانية.");
+    return { ok: true, candidates: candidates, rollsLeft: scoutRollsLeft(season), fee: SCOUT_FEE };
+  }
+  function scoutSign(season, name) {
+    const roll = scoutRollOf(season);
+    if (!roll || roll.signed) return { ok: false, reason: "مفيش كشف مفتوح" };
+    const item = (roll.candidates || []).find(p => p.n === name);
+    if (!item) return { ok: false, reason: "اللاعب مش في الكشف ده" };
+    const res = addPlayer(season, { n: item.n, role: item.role, r: item.r }, item.price);
+    if (!res.ok) return res;
+    roll.signed = item.n;
+    newsPush(season, "scout", "ضميت " + item.n + " من الكشافه بتقييم " + item.r + " بـ" + item.price + ".");
+    return { ok: true, item: item };
+  }
+
+  /* ---------- الترانزيفر: ملكية اللاعب وخروجه من الفريق ---------- */
+  function listBand(rating) {
+    const fair = priceOf(rating);
+    return {
+      fair: fair,
+      min: Math.max(50, Math.round(fair * LIST_BAND_MIN / 100 / 50) * 50),
+      max: Math.max(100, Math.round(fair * LIST_BAND_MAX / 100 / 50) * 50)
+    };
+  }
+  function listPriceAllowed(rating, price) {
+    const band = listBand(rating);
+    return Number.isFinite(Number(price)) && Number(price) >= band.min && Number(price) <= band.max;
+  }
+  /* اللاعب الجديد بينزل الدكة دائمًا، والتكرار ممنوع لأن الجاهزية والتقوية متخزنين بالاسم */
+  function addPlayer(season, player, cost) {
+    const me = myClub(season);
+    if (!me) return { ok: false, reason: "مفيش موسم" };
+    if (!player || !player.n) return { ok: false, reason: "لاعب غير صالح" };
+    if ((me.squad || []).length >= SQUAD_MAX) return { ok: false, reason: "الفريق كامل (٢٠ لاعب)" };
+    if ((me.squad || []).some(p => p.n === player.n)) return { ok: false, reason: "اللاعب عندك بالفعل" };
+    const price = Math.max(0, Math.round(Number(cost) || 0));
+    if ((Number(season.budget) || 0) < price) return { ok: false, reason: "ميزانية الموسم مش كفاية" };
+    season.budget = Number(season.budget) - price;
+    me.squad.push({ n: player.n, role: player.role || "", r: Number(player.r) || 70 });
+    season.cond[player.n] = 100;
+    return { ok: true, player: player, price: price };
+  }
+  /* الأساسي اللي بيخرج من التشكيلة بيتغطى بأحسن بديل من نفس المركز، ولو مفيش فأحسن متاح */
+  function fillXISlot(season, outName) {
+    const me = myClub(season);
+    if (!me) return;
+    const xi = (me.xi || []).slice();
+    const at = xi.indexOf(outName);
+    if (at < 0) return;
+    const gone = (me.squad || []).find(p => p.n === outName);
+    const group = gone ? groupOf(gone.role) : "";
+    const bench = (me.squad || []).filter(p => p.n !== outName && xi.indexOf(p.n) < 0);
+    const best = list => list.slice().sort((a, b) => effectiveRating(season, b) - effectiveRating(season, a))[0];
+    const pick = best(bench.filter(p => groupOf(p.role) === group)) || best(bench);
+    if (pick) xi[at] = pick.n; else xi.splice(at, 1);
+    setMyXI(season, xi);
+  }
+  function takeFromSquad(season, name) {
+    const me = myClub(season);
+    if (!me) return null;
+    const i = (me.squad || []).findIndex(p => p.n === name);
+    if (i < 0) return null;
+    const player = me.squad[i];
+    me.squad.splice(i, 1);
+    fillXISlot(season, name);
+    return player;
+  }
+  /* عرض اللاعب: بيخرج من الفريق على طول (قرار طارق)، والسيرفر هو اللي بيسجّل العرض */
+  function listPlayer(season, name, price) {
+    const me = myClub(season);
+    if (!me) return { ok: false, reason: "مفيش موسم" };
+    const player = (me.squad || []).find(p => p.n === name);
+    if (!player) return { ok: false, reason: "اللاعب مش في فريقك" };
+    const value = Math.round(Number(price) || 0);
+    if (!listPriceAllowed(player.r, value)) return { ok: false, reason: "السعر بعيد عن قيمة اللاعب" };
+    const out = takeFromSquad(season, name);
+    if (!out) return { ok: false, reason: "اللاعب مش في فريقك" };
+    newsPush(season, "list", "عرضت " + out.n + " في السوق بـ" + value + ".");
+    return { ok: true, player: { n: out.n, role: out.role || "", r: out.r }, price: value };
+  }
+  /* إلغاء العرض: اللاعب بيرجع للدكة (مش للأساسي) */
+  function cancelListing(season, listing) {
+    if (!listing || !listing.n) return { ok: false, reason: "عرض غير صالح" };
+    const res = addPlayer(season, { n: listing.n, role: listing.role || "", r: Number(listing.r) || 70 }, 0);
+    if (!res.ok) return res;
+    newsPush(season, "list", "رجعت " + listing.n + " من السوق.");
+    return { ok: true };
+  }
+  /* شراء لاعب من عرض لاعب تاني: الميزانية بتتحول من المشتري للبائع (من غير عمولة) */
+  function buyListing(season, listing) {
+    if (!listing || !listing.n) return { ok: false, reason: "عرض غير صالح" };
+    const price = Math.max(0, Math.round(Number(listing.price) || 0));
+    const res = addPlayer(season, { n: listing.n, role: listing.role || "", r: Number(listing.r) || 70 }, price);
+    if (!res.ok) return res;
+    newsPush(season, "sold", "ضميت " + listing.n + " من السوق بـ" + price + ".");
+    return { ok: true, price: price };
+  }
+
   function swapXI(season, outName, inName) {
     const xi = myXI(season);
     const i = xi.indexOf(outName);
@@ -629,6 +806,9 @@
     table, myRow, myMatch, roundFixtures, roundOpen, nextOpenAt, catchUp, resolveRound,
     condOf, condPenalty, boostOf, banOf, effectiveRating, myXI, setMyXI, squadOf, playerOf,
     train, canTrain, marketList, buy, sell, swapXI, priceOf, sellValue,
+    SCOUT_FEE, SCOUT_ROLLS, SCOUT_CARDS, SQUAD_MAX, LIST_BAND_MIN, LIST_BAND_MAX,
+    scoutRollsLeft, scoutRollOf, scoutPool, scoutRoll, scoutSign,
+    listBand, listPriceAllowed, addPlayer, takeFromSquad, listPlayer, cancelListing, buyListing,
     rewardsFor, newsPush, markNewsRead, timeLabel, countdown, styleOf, keyPlayers, myClub, applyPostMatch,
     groupOf, GROUP_AR, pickXI, attackOf,
     leagueSeats, leagueClubs, lobbyTable, lobbyCounts, lobbyMine, lobbyStatus, lobbyPrepLeft, lobbyFreeClubs

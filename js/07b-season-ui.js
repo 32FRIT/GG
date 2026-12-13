@@ -39,10 +39,12 @@
     check: '<path d="M4.5 12.5l5 5 10-11"/>',
     play: '<path d="M8 5.2v13.6L19 12z"/>',
     copy: '<rect x="9" y="9.2" width="10.4" height="10.4" rx="2.2"/><path d="M15.6 5.4H7.2A1.8 1.8 0 0 0 5.4 7.2v8.4"/>',
-    share: '<circle cx="17.6" cy="6" r="2.4"/><circle cx="6.4" cy="12" r="2.4"/><circle cx="17.6" cy="18" r="2.4"/><path d="M8.6 10.9l6.8-3.7M8.6 13.1l6.8 3.7"/>'
+    share: '<circle cx="17.6" cy="6" r="2.4"/><circle cx="6.4" cy="12" r="2.4"/><circle cx="17.6" cy="18" r="2.4"/><path d="M8.6 10.9l6.8-3.7M8.6 13.1l6.8 3.7"/>',
+    scout: '<circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6 20.4 20.4"/>',
+    tag: '<path d="M11.4 4.4H19a1.6 1.6 0 0 1 1.6 1.6v7.6L12 22.2 4.8 15z"/><circle cx="16.4" cy="8.6" r="1.4"/>'
   };
   const icon = (name, cls) => '<svg class="ss-i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || P.news) + '</svg>';
-  const NEWS_ICON = { start: "ball", round: "news", next: "clock", cup: "cup", train: "gym", buy: "pen", sell: "cash", red: "card", late: "clock", news: "news" };
+  const NEWS_ICON = { start: "ball", round: "news", next: "clock", cup: "cup", train: "gym", buy: "pen", sell: "cash", red: "card", late: "clock", news: "news", scout: "scout", list: "tag", sold: "cash" };
 
   function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
   function paint(html, after) {
@@ -218,7 +220,7 @@
     const row = EN.myRow(S);
     const match = EN.myMatch(S);
     const openNow = !S.done && EN.roundOpen(S);
-    const unread = num(S.unread);
+    const unread = num(S.unread) + num(S.offersPending) + num(S.offersNews);
     /* نادي في راحة الجولة (دوري بعدد أندية فردي): الجولة بتتقفل لوحدها على السيرفر */
     const onBye = !S.done && !match && openNow;
     const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow)
@@ -463,6 +465,11 @@
         node.onclick = function () {
           if (dragJustEnded()) return;
           const slot = { area: node.dataset.squadSlot, index: Number(node.dataset.index) };
+          /* الضغط على كارت لاعب بيفتح ورقته (جاهزية/سعر/عرض للبيع/تفاصيل)، زي شاشة «فريقي». */
+          const cardName = slot.area === "starter"
+            ? (EN.myXI(S)[slot.index] || "")
+            : (((shown[slot.index] || {}).n) || "");
+          if (cardName) return playerSheet(cardName);
           if (!SQ_PICK) { SQ_PICK = slot; return screenSeasonSquad(); }
           if (SQ_PICK.area === slot.area && SQ_PICK.index === slot.index) { SQ_PICK = null; return screenSeasonSquad(); }
           const done = seasonSlotSwap(SQ_PICK, slot);
@@ -868,32 +875,53 @@
       '<span class="ss-cond ' + tone + '"><i style="width:' + cond + '%"></i></span></button>';
   }
 
+  /* ---------- ورقة اللاعب ----------
+     الضغط على أي كارت في تشكيلة الموسم بيفتحها (زي شاشة «فريقي» بالظبط): الجاهزية،
+     التقييم، سعره في السوق، «اعرض لاعبك للبيع»، و«التفاصيل». */
   function playerSheet(name) {
+    S = EN.load() || S;
     const me = EN.myClub(S);
+    if (!me) return;
+    const player = EN.playerOf(S, "me", name);
+    if (!player) return;
     const isStarter = EN.myXI(S).indexOf(name) >= 0;
-    const player = EN.playerOf(S, "me", name) || { r: 72, role: "" };
     const group = EN.groupOf(player.role);
     const swaps = me.squad.filter(p => p.n !== name && EN.myXI(S).indexOf(p.n) < 0 && EN.groupOf(p.role) === group);
     const ban = EN.banOf(S, name);
+    const cond = EN.condOf(S, name);
+    const tone = cond < 35 ? "bad" : cond < 55 ? "low" : cond < 75 ? "mid" : "ok";
+    const eff = EN.effectiveRating(S, player);
+    const band = EN.listBand(player.r);
+    const boost = EN.boostOf(S, name);
     const sheet = document.createElement("div");
     sheet.className = "ss-sheet";
-    sheet.innerHTML = '<div class="ss-sheet-in">' +
-      '<div class="ss-sheet-head"><div class="ss-sheet-card">' + cardFor(name, me.club, ratingOf(name)) + '</div>' +
-      '<b>' + esc2(name) + '</b><button type="button" data-x="1">✕</button></div>' +
-      '<div class="ss-sheet-stats"><span>تقييم <b>' + ratingOf(name) + '</b></span>' +
-      '<span>جاهزية <b>' + EN.condOf(S, name) + '%</b></span>' +
-      '<span>تقوية <b>+' + EN.boostOf(S, name) + '</b></span>' +
-      (ban ? '<span class="bad">إيقاف ' + ban + '</span>' : '') + '</div>' +
+    sheet.innerHTML = '<div class="ss-sheet-in ss-pcard">' +
+      '<button type="button" class="ss-pcard-x" data-x="1" aria-label="قفل">✕</button>' +
+      '<div class="ss-pcard-hero">' +
+      '<span class="ss-pcard-img">' + cardFor(name, me.club, eff) + '</span>' +
+      '<div class="ss-pcard-id"><b>' + esc2(name) + '</b>' +
+      '<small>' + esc2(me.club) + (player.role ? ' · ' + esc2(player.role) : '') + '</small>' +
+      '<div class="ss-pcard-chips"><span>تقييم <b>' + eff + '</b></span>' +
+      (boost ? '<span class="gold">+' + boost + '</span>' : '') +
+      (ban ? '<span class="bad">إيقاف ' + ban + '</span>' : '') +
+      '<span>' + (isStarter ? 'أساسي' : 'دكة') + '</span>' +
+      '</div></div></div>' +
+      '<div class="ss-cond-row"><span>الجاهزية</span><b>' + cond + '%</b></div>' +
+      '<span class="ss-cond ' + tone + '"><i style="width:' + cond + '%"></i></span>' +
+      '<div class="ss-price-row"><span>سعره في السوق</span><b>' + band.fair + '</b><small>' + band.min + ' – ' + band.max + '</small></div>' +
+      '<button type="button" class="ss-btn" data-list="1">اعرض لاعبك للبيع</button>' +
+      '<button type="button" class="ss-btn ghost" data-details="1">التفاصيل</button>' +
       (isStarter && swaps.length
         ? '<div class="ss-sheet-list"><small>بدّله مع</small>' + swaps.map(p =>
           '<button type="button" data-swap="' + esc2(p.n) + '"><b>' + esc2(p.n) + '</b><em>' + EN.effectiveRating(S, p) + '</em></button>').join("") + '</div>'
         : (isStarter ? '<p class="ss-note">مفيش بديل في نفس المركز</p>'
-          : '<button type="button" class="ss-btn" data-in="1">ادخله الأساسي</button>')) +
-      (isStarter ? '' : '<button type="button" class="ss-btn ghost" data-sell="1">بيع بـ' + EN.sellValue(player.r) + '</button>') +
+          : '<button type="button" class="ss-btn ghost" data-in="1">ادخله الأساسي</button>')) +
       '</div>';
     document.body.appendChild(sheet);
     sheet.onclick = ev => { if (ev.target === sheet) sheet.remove(); };
     sheet.querySelector("[data-x]").onclick = () => sheet.remove();
+    sheet.querySelector("[data-list]").onclick = () => { sheet.remove(); openListDialog(name); };
+    sheet.querySelector("[data-details]").onclick = () => openSeasonDetails(name);
     sheet.querySelectorAll("[data-swap]").forEach(b => {
       b.onclick = () => {
         const res = EN.swapXI(S, name, b.dataset.swap);
@@ -915,12 +943,111 @@
       EN.swapXI(S, xi[worst], name);
       EN.save(S); sheet.remove(); screenSeasonSquad();
     };
-    const sellBtn = sheet.querySelector("[data-sell]");
-    if (sellBtn) sellBtn.onclick = () => {
-      const res = EN.sell(S, name);
-      if (!res.ok) return toast(res.reason);
-      EN.save(S); sheet.remove(); toast("+" + res.value + " للميزانية"); screenSeasonSquad();
+  }
+
+  /* ---------- عرض اللاعب في السوق ---------- */
+  function openListDialog(name) {
+    S = EN.load() || S;
+    const me = EN.myClub(S);
+    const player = EN.playerOf(S, "me", name);
+    if (!me || !player) return;
+    if (!serverReady()) return toast("سجّل دخول عشان تعرض لاعب في السوق");
+    const band = EN.listBand(player.r);
+    const overlay = document.createElement("div");
+    overlay.className = "ss-sheet";
+    overlay.innerHTML = '<div class="ss-sheet-box">' +
+      '<b>اعرض ' + esc2(name) + ' للبيع</b>' +
+      '<p class="ss-note">اللاعب بيخرج من فريقك أول ما تعرضه، والتشكيلة بتتكمل بأحسن بديل. مش بيرجع إلا لو لغيت العرض.</p>' +
+      '<input class="ss-price-input" id="ssListPrice" type="number" inputmode="numeric" min="' + band.min + '" step="50" dir="ltr" placeholder="السعر" aria-label="سعر العرض">' +
+      '<p class="ss-note ss-band">من ' + band.min + ' لـ' + band.max + '</p>' +
+      '<button type="button" class="ss-btn" id="ssListOk" disabled>اعرض</button>' +
+      '<button type="button" class="ss-btn ghost" id="ssListCancel">إلغاء</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    const input = overlay.querySelector("#ssListPrice");
+    const ok = overlay.querySelector("#ssListOk");
+    const sync = function () {
+      const raw = input.value.trim();
+      const value = Math.floor(Number(raw));
+      const valid = raw !== "" && Number.isFinite(value) && EN.listPriceAllowed(player.r, value);
+      input.classList.toggle("is-bad", raw !== "" && !valid);
+      ok.disabled = !valid;
     };
+    input.oninput = sync;
+    sync();
+    input.focus();
+    const close = () => overlay.remove();
+    overlay.onclick = ev => { if (ev.target === overlay) close(); };
+    overlay.querySelector("#ssListCancel").onclick = close;
+    ok.onclick = function () {
+      const value = Math.floor(Number(input.value.trim()));
+      if (!Number.isFinite(value) || !EN.listPriceAllowed(player.r, value)) return;
+      ok.disabled = true;
+      ok.textContent = "بنعرض...";
+      window.ggSeasonServer.listPlayer(name, value).then(function (out) {
+        close();
+        if (out && out.state) { S = out.state; EN.save(S); }
+        refreshMarket();
+        toast("عرضت " + name + " بـ" + value);
+        screenSeasonSquad();
+      }, function (err) {
+        ok.disabled = false;
+        ok.textContent = "اعرض";
+        toast(serverErrorText(err, "مش قدرنا نسجّل العرض"));
+      });
+    };
+  }
+
+  /* ---------- بوب التفاصيل ---------- */
+  const STATS = { key: "", at: 0, by: null };
+  function statTilesHTML(st) {
+    const v = st || { m: 0, g: 0, a: 0, mvp: 0 };
+    return '<div class="ss-stat"><small>ماتشات</small><b>' + num(v.m) + '</b></div>' +
+      '<div class="ss-stat"><small>أهداف</small><b>' + num(v.g) + '</b></div>' +
+      '<div class="ss-stat"><small>صناعة</small><b>' + num(v.a) + '</b></div>' +
+      '<div class="ss-stat gold"><small>MVP</small><b>' + num(v.mvp) + '</b></div>';
+  }
+  function loadPlayerStats() {
+    const key = String((S && S.seed) || "") + ":" + num(S && S.round);
+    if (STATS.by && STATS.key === key && Date.now() - STATS.at < 60000) return Promise.resolve(STATS.by);
+    if (!serverReady()) return Promise.resolve(false);
+    const srv = window.ggSeasonServer;
+    if (!srv || typeof srv.stats !== "function") return Promise.resolve(false);
+    return srv.stats().then(function (out) {
+      const by = (out && out.players) || {};
+      STATS.key = key;
+      STATS.at = Date.now();
+      STATS.by = by;
+      return by;
+    }, function () { return false; });
+  }
+  function openSeasonDetails(name) {
+    S = EN.load() || S;
+    const me = EN.myClub(S);
+    const player = EN.playerOf(S, "me", name);
+    if (!me || !player) return;
+    const eff = EN.effectiveRating(S, player);
+    const overlay = document.createElement("div");
+    overlay.className = "ss-sheet ss-details-wrap";
+    overlay.innerHTML = '<div class="ss-details" role="dialog" aria-modal="true" aria-label="تفاصيل اللاعب">' +
+      '<button type="button" class="ss-pcard-x" data-x="1" aria-label="قفل">✕</button>' +
+      '<div class="ss-details-top"><span class="ss-details-img">' + cardFor(name, me.club, eff) + '</span>' +
+      '<div class="ss-details-id"><b>' + esc2(name) + '</b>' +
+      '<small>' + esc2(me.club) + (player.role ? ' · ' + esc2(player.role) : '') + '</small>' +
+      '<em>' + eff + '</em></div></div>' +
+      '<div class="ss-details-grid" id="ssDetailsGrid">' + statTilesHTML(null) + '</div>' +
+      '<p class="ss-details-note" id="ssDetailsNote">الإحصائيات من جولات الموسم ده.</p>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    const close = () => overlay.remove();
+    overlay.onclick = ev => { if (ev.target === overlay) close(); };
+    overlay.querySelector("[data-x]").onclick = close;
+    loadPlayerStats().then(function (by) {
+      const grid = overlay.querySelector("#ssDetailsGrid");
+      if (grid) grid.innerHTML = statTilesHTML(by && by[name] ? by[name] : null);
+      const note = overlay.querySelector("#ssDetailsNote");
+      if (note && by === false) note.textContent = "الإحصائيات بتتسجل على الحساب.";
+    });
   }
 
   /* ---------- ملعب حقيقي ----------
@@ -1052,53 +1179,575 @@
       });
   }
 
-  /* ---------- السوق ---------- */
-  let marketTab = "buy";
+  /* ---------- السوق ----------
+     أربع تبويبات: ضم لاعب (أندية الدوري)، كشافه، ترانزيفر (لاعيبة معروضة + تفاوض)، عروضي (المعاملات).
+     «بيع» اتشال، والبيع بقى «اعرض لاعبك للبيع» من ورقة اللاعب. الشراء المباشر اتشال: كله تفاوض. */
+  const MARKET_TABS = [
+    { id: "club", label: "ضم لاعب" },
+    { id: "scout", label: "كشافه" },
+    { id: "transfer", label: "ترانزيفر" },
+    { id: "mine", label: "عروضي" }
+  ];
+  const OFFER_STATUS = {
+    open: "عرض جديد", countered: "رد بسعر", accepted: "تم التعاقد", rejected: "مرفوض", ended: "منتهي"
+  };
+  let marketTab = "club";
+  let mineTab = "live";   /* عروضي: جارية / اترفضت / اتقبلت */
+  /* null = لسه مجابتش، [] = فاضي، مصفوفة = بيانات */
+  const MARKET = { transfer: null, mine: null, offers: null, busy: "", error: "" };
+
+  function sinceText(ms) {
+    const diff = Math.max(0, Date.now() - Number(ms || 0));
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return "الآن";
+    if (mins < 60) return "منذ " + mins + " د";
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return "منذ " + hrs + " س";
+    return "منذ " + Math.floor(hrs / 24) + " يوم";
+  }
+  /* صف السيرفر → شكل واحد للشاشة */
+  function listingOf(row) {
+    if (!row || typeof row !== "object") return null;
+    const name = String(row.n || row.player_name || "");
+    if (!name) return null;
+    return {
+      id: String(row.id || ""),
+      n: name,
+      role: String(row.role || row.player_role || ""),
+      r: num(row.r || row.player_rating),
+      price: num(row.price),
+      at: Number(row.at || Date.parse(row.created_at) || 0)
+    };
+  }
+  function offerOf(row) {
+    if (!row || typeof row !== "object") return null;
+    const name = String(row.n || row.player_name || "");
+    if (!name) return null;
+    const status = String(row.status || "open");
+    const side = String(row.side || "buyer");
+    const live = status === "open" || status === "countered";
+    return {
+      id: String(row.id || ""),
+      n: name,
+      role: String(row.role || row.player_role || ""),
+      r: num(row.r || row.player_rating),
+      price: num(row.price),
+      club: String(row.club || ""),
+      status: status,
+      side: side,
+      lastBy: String(row.lastBy || row.last_by || "buyer"),
+      myTurn: live && String(row.lastBy || row.last_by || "buyer") !== side,
+      live: live,
+      at: Number(row.at || Date.parse(row.created_at) || 0),
+      updatedAt: Number(row.updatedAt || Date.parse(row.updated_at) || 0)
+    };
+  }
+  /* ---------- عدّاد غير المقروء لعروضي ----------
+     محلي على الجهاز (زي تريد): آخر نسخة شافها اللاعب لكل عرض. العرض بيتحسب جديد لو
+     اتغير بعد كده وآخر حركة مش منه هو. */
+  const OFFERS_SEEN_KEY = "ggseas_offers_seen";
+  function offersSeenMap() {
+    try { return JSON.parse(localStorage.getItem(OFFERS_SEEN_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function markOffersSeen(list) {
+    if (!list || !list.length) return;
+    const map = offersSeenMap();
+    list.forEach(o => { map[o.id] = o.updatedAt || Date.now(); });
+    try { localStorage.setItem(OFFERS_SEEN_KEY, JSON.stringify(map)); } catch (e) { }
+  }
+  function offerIsNew(o) {
+    if (!o) return false;
+    if (o.lastBy === o.side) return false;
+    return (o.updatedAt || o.at || 0) > (Number(offersSeenMap()[o.id]) || 0);
+  }
+  function offersBuckets() {
+    const all = (MARKET.offers || []).map(offerOf).filter(Boolean);
+    return {
+      live: all.filter(o => o.live),
+      rejected: all.filter(o => o.status === "rejected" || o.status === "ended"),
+      accepted: all.filter(o => o.status === "accepted"),
+      all: all
+    };
+  }
+  function newCount(list) { return list.filter(offerIsNew).length; }
+  function serverErrorText(err, fallback) {
+    const code = String((err && (err.code || err.message || err.error)) || "");
+    if (/listing_gone|offer_closed|offer_gone/.test(code)) return "العرض أو التفاوض ده اتقفل";
+    if (/own_listing/.test(code)) return "العرض ده بتاعك";
+    if (/offer_exists/.test(code)) return "عندك عرض مفتوح على اللاعب ده بالفعل";
+    if (/not_your_turn/.test(code)) return "الدور على الطرف التاني";
+    if (/budget|money|insufficient/.test(code)) return "ميزانية الموسم مش كافية";
+    if (/squad_full/.test(code)) return "الفريق كامل (٢٠ لاعب)";
+    if (/has_player|dup|in_squad/.test(code)) return "اللاعب عندك بالفعل";
+    if (/bad_price/.test(code)) return "السعر بعيد عن قيمة اللاعب";
+    if (/no_season/.test(code)) return "مفيش موسم شغال";
+    if (/scout/.test(code)) return "الكشافه مش متاحة دلوقتي";
+    if (/not_signed|session|jwt|401/.test(code)) return "الحساب مش متصل";
+    return fallback || "حصلت مشكلة، جرّب تاني";
+  }
+  function refreshMarket() { MARKET.transfer = null; MARKET.mine = null; MARKET.offers = null; }
+
   function screenSeasonMarket() {
+    if (typeof _origPush === "function") _origPush(screenSeasonMarket);
     S = EN.load() || S;
     const me = EN.myClub(S);
-    const list = marketTab === "buy" ? EN.marketList(S).slice(0, 40) : me.squad.filter(p => EN.myXI(S).indexOf(p.n) < 0);
+    if (!me) return screenSeasonHub();
+    /* التبويبة المفتوحة عدّادها بيتقفل، والباقي بيفضل ظاهر */
+    if (marketTab === "mine" && MARKET.offers) markOffersSeen(offersBuckets()[mineTab] || []);
+    const bucketsAll = offersBuckets();
+    const offersNew = bucketsAll.all.filter(o => !(marketTab === "mine" && bucketsAll[mineTab].indexOf(o) >= 0)).filter(offerIsNew).length;
+    const tabs = '<div class="ss-tabs ss-tabs-4">' + MARKET_TABS.map(t =>
+      '<button type="button" class="' + (marketTab === t.id ? "on" : "") + (t.id === "mine" && offersNew ? " has-new" : "") +
+      '" data-tab="' + t.id + '">' + t.label + (t.id === "mine" && offersNew ? '<i>' + offersNew + '</i>' : '') + '</button>').join("") + '</div>';
+    let body = "";
+    if (marketTab === "club") body = marketClubHTML(me);
+    else if (marketTab === "scout") body = marketScoutHTML(me);
+    else if (marketTab === "transfer") body = marketListingsHTML("transfer");
+    else body = marketMineHTML();
     paint('<main class="ss ss-market">' +
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>سوق الموسم</h1>' +
       '<span class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></span></header>' +
-      '<div class="ss-tabs"><button type="button" class="' + (marketTab === "buy" ? 'on' : '') + '" data-tab="buy">ضم لاعب</button>' +
-      '<button type="button" class="' + (marketTab === "sell" ? 'on' : '') + '" data-tab="sell">بيع</button></div>' +
-      '<div class="ss-list">' + (list.length ? list.map(p => {
-        const price = marketTab === "buy" ? p.price : EN.sellValue(p.r);
-        const sub = marketTab === "buy" ? (p.club + ' · ' + p.role) : (p.role || "");
-        /* في البيع بنعرض تقييم الموسم بعد التقوية زي باقي كروت الموسم؛ السعر لسه على الأساسي. */
-        const shownR = marketTab === "buy" ? p.r : EN.effectiveRating(S, p);
-        return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, p.club || me.club, shownR) + '</span>' +
-          '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2(sub) + '</small><em>' + shownR + '</em></span>' +
-          '<button type="button" class="ss-mini" data-b="' + esc2(p.n) + '" data-m="' + marketTab + '">' + (marketTab === "buy" ? price : '+' + price) + '</button></div>';
-      }).join("") : '<p class="ss-empty">مفيش لاعبين متاحين</p>') + '</div></main>',
-      () => {
+      tabs + body + '</main>',
+      function () {
         el("ssBack").onclick = screenSeasonHub;
-        root().querySelectorAll("[data-tab]").forEach(b => { b.onclick = () => { marketTab = b.dataset.tab; screenSeasonMarket(); }; });
-        root().querySelectorAll("[data-b]").forEach(b => {
-          b.onclick = () => {
-            const res = b.dataset.m === "buy" ? EN.buy(S, b.dataset.b) : EN.sell(S, b.dataset.b);
-            if (!res.ok) return toast(res.reason);
-            EN.save(S);
-            toast(b.dataset.m === "buy" ? "ضميت " + b.dataset.b : "بعته بـ" + res.value);
+        root().querySelectorAll("[data-tab]").forEach(b => {
+          b.onclick = function () { marketTab = b.dataset.tab; screenSeasonMarket(); };
+        });
+        root().querySelectorAll("[data-mine]").forEach(b => {
+          b.onclick = function () {
+            mineTab = b.dataset.mine;
+            const bucketsNow = offersBuckets();
+            markOffersSeen(bucketsNow[mineTab] || []);
             screenSeasonMarket();
           };
         });
+        root().querySelectorAll("[data-b]").forEach(b => {
+          b.onclick = function () {
+            const res = EN.buy(S, b.dataset.b);
+            if (!res.ok) return toast(res.reason);
+            EN.save(S);
+            toast("ضميت " + b.dataset.b);
+            screenSeasonMarket();
+          };
+        });
+        const rollBtn = el("ssScoutRoll");
+        if (rollBtn) rollBtn.onclick = doScoutRoll;
+        root().querySelectorAll("[data-sign]").forEach(b => {
+          b.onclick = function () { doScoutSign(b.dataset.sign); };
+        });
+        const retry = el("ssRetry");
+        if (retry) retry.onclick = function () { refreshMarket(); screenSeasonMarket(); };
+        const goSquad = el("ssGoSquad");
+        if (goSquad) goSquad.onclick = screenSeasonSquad;
+        root().querySelectorAll("[data-listing]").forEach(b => {
+          b.onclick = function () { openNegotiateDialog(b.dataset.listing); };
+        });
+        root().querySelectorAll("[data-cancel]").forEach(b => {
+          b.onclick = function () { doCancelListing(b.dataset.cancel); };
+        });
+        root().querySelectorAll("[data-accept]").forEach(b => {
+          b.onclick = function () { openAcceptDialog(b.dataset.accept); };
+        });
+        root().querySelectorAll("[data-counter]").forEach(b => {
+          b.onclick = function () { openNegotiateDialog("", b.dataset.counter); };
+        });
+        root().querySelectorAll("[data-end]").forEach(b => {
+          b.onclick = function () { doOfferClose(b.dataset.end, "end"); };
+        });
+        /* أول فتحة على طابور من السيرفر */
+        if (marketTab === "transfer" && MARKET.transfer === null && MARKET.busy !== "transfer") fetchMarket("transfer");
+        if (marketTab === "mine" && (MARKET.offers === null || MARKET.mine === null) && MARKET.busy !== "mine") fetchMarket("mine");
+        /* عشان عدّاد «عروضي» يبان من غير ما يفتحها */
+        if (marketTab !== "mine" && MARKET.offers === null && serverReady() && MARKET.busy !== "mine") fetchMarket("mine");
+
       });
+  }
+
+  /* ---------- تبويب ضم لاعب (أندية الدوري) ---------- */
+  function marketClubHTML(me) {
+    const list = EN.marketList(S).slice(0, 40);
+    if (!list.length) return '<p class="ss-empty">مفيش لاعبين متاحين</p>';
+    return '<div class="ss-list">' + list.map(p =>
+      '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, p.club || me.club, p.r) + '</span>' +
+      '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2((p.club || "") + ' · ' + (p.role || "")) + '</small><em>' + p.r + '</em></span>' +
+      '<button type="button" class="ss-mini" data-b="' + esc2(p.n) + '">' + p.price + '</button></div>').join("") + '</div>';
+  }
+
+  /* ---------- تبويب الكشافه ---------- */
+  function marketScoutHTML() {
+    const left = EN.scoutRollsLeft(S);
+    const roll = EN.scoutRollOf(S);
+    const busy = MARKET.busy === "scout";
+    const slots = [];
+    for (let i = 0; i < EN.SCOUT_CARDS; i++) {
+      const c = roll && Array.isArray(roll.candidates) ? roll.candidates[i] : null;
+      if (!c) {
+        slots.push('<div class="ss-scout-slot"><span class="ss-scout-back">' + icon("scout") + '</span><b>؟</b><small>لسه مغطي</small></div>');
+        continue;
+      }
+      const signed = roll.signed === c.n;
+      slots.push('<div class="ss-scout-slot on' + (signed ? " signed" : "") + '">' +
+        '<span class="ss-scout-card">' + cardFor(c.n, "", c.r) + '</span>' +
+        '<b>' + esc2(c.n) + '</b><small>' + esc2(c.role || "") + ' · تقييم ' + c.r + '</small>' +
+        '<em>' + num(c.price) + '</em>' +
+        (signed ? '<span class="ss-scout-done">ضمته</span>'
+          : (roll.signed ? '<span class="ss-scout-done muted">فات</span>'
+            : '<button type="button" class="ss-mini" data-sign="' + esc2(c.n) + '">ضم</button>')) +
+        '</div>');
+    }
+    return '<section class="ss-scout">' +
+      '<div class="ss-scout-head"><b>الكشافه</b><span>متبقي ' + left + ' من ' + EN.SCOUT_ROLLS + ' في الجولة</span></div>' +
+      '<p class="ss-lead">لاعيبة من السوق كله، بس بتقييم عشوائي مش بتقييمهم الحقيقي، والسعر على التقييم اللي ظهر. الكشف بـ' + EN.SCOUT_FEE + ' من الميزانية.</p>' +
+      '<div class="ss-scout-grid">' + slots.join("") + '</div>' +
+      '<button type="button" class="ss-btn' + (left > 0 && !busy ? "" : " off") + '" id="ssScoutRoll"' + (left > 0 && !busy ? "" : " disabled") + '>' +
+      (busy ? "بيكشف..." : (left > 0 ? "اكشف" : "الكشافه بترجع مع الجولة الجاية")) + '</button>' +
+      '</section>';
+  }
+
+  function doScoutRoll() {
+    if (MARKET.busy) return;
+    MARKET.busy = "scout";
+    screenSeasonMarket();
+    if (!serverReady()) {
+      const res = EN.scoutRoll(S);
+      MARKET.busy = "";
+      if (!res.ok) { toast(res.reason); return screenSeasonMarket(); }
+      EN.save(S);
+      return screenSeasonMarket();
+    }
+    window.ggSeasonServer.scoutRoll().then(function (out) {
+      MARKET.busy = "";
+      if (out && out.state) { S = out.state; EN.save(S); }
+      screenSeasonMarket();
+    }, function (err) {
+      MARKET.busy = "";
+      toast(serverErrorText(err, "الكشافه مش متاحة دلوقتي، جرّب تاني"));
+      screenSeasonMarket();
+    });
+  }
+
+  function doScoutSign(name) {
+    if (MARKET.busy) return;
+    const roll = EN.scoutRollOf(S);
+    const cand = roll && Array.isArray(roll.candidates) ? roll.candidates.find(c => c.n === name) : null;
+    if (!cand) return toast("اللاعب مش في الكشف ده");
+    MARKET.busy = "scout";
+    screenSeasonMarket();
+    if (!serverReady()) {
+      const res = EN.scoutSign(S, name);
+      MARKET.busy = "";
+      if (!res.ok) { toast(res.reason); return screenSeasonMarket(); }
+      EN.save(S);
+      toast("ضميت " + name + " بـ" + num(cand.price));
+      return screenSeasonMarket();
+    }
+    window.ggSeasonServer.scoutSign(name).then(function (out) {
+      MARKET.busy = "";
+      if (out && out.state) { S = out.state; EN.save(S); }
+      toast("ضميت " + name + " بـ" + num(cand.price));
+      screenSeasonMarket();
+    }, function (err) {
+      MARKET.busy = "";
+      toast(serverErrorText(err, "مش قدرنا نضم اللاعب"));
+      screenSeasonMarket();
+    });
+  }
+
+  /* ---------- تبويب الترانزيفر ---------- */
+  function marketListingsHTML(which) {
+    if (!serverReady()) {
+      return '<p class="ss-empty">سوق اللاعيبة بيشتغل على الحساب.<br>سجّل دخول عشان تستخدمه.</p>';
+    }
+    if (MARKET.busy === which) {
+      return '<div class="ss-list">' + [0, 1, 2, 3].map(() =>
+        '<div class="ss-trow ss-skel"><span class="ss-tcard"></span><span class="ss-ttxt"><i></i><i></i></span></div>').join("") + '</div>';
+    }
+    if (MARKET.error === which) {
+      return '<p class="ss-empty">مش قدرنا نجيب السوق دلوقتي.<br>' +
+        '<button type="button" class="ss-btn ghost" id="ssRetry">جرّب تاني</button></p>';
+    }
+    const rows = MARKET.transfer;
+    if (rows === null) return '<p class="ss-empty">بنجيب السوق...</p>';
+    if (!rows.length) {
+      return '<p class="ss-empty">مفيش لاعيبة معروضة دلوقتي.<br>' +
+        '<button type="button" class="ss-btn ghost" id="ssGoSquad">اعرض لاعب من تشكيلتك</button></p>';
+    }
+    return '<div class="ss-list">' + rows.map(row => {
+      const l = listingOf(row);
+      if (!l) return "";
+      return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(l.n, "", l.r) + '</span>' +
+        '<span class="ss-ttxt"><b>' + esc2(l.n) + '</b><small>' + esc2(l.role || "") + ' · تقييم ' + l.r +
+        (l.at ? " · " + sinceText(l.at) : "") + '</small><em>' + l.price + '</em></span>' +
+        '<button type="button" class="ss-mini" data-listing="' + esc2(l.id) + '">تفاوض</button></div>';
+    }).join("") + '</div>';
+  }
+
+  /* ---------- تبويب عروضي: عروض جارية / اترفضت / اتقبلت ---------- */
+  const MINE_TABS = [
+    { id: "live", label: "جارية" },
+    { id: "rejected", label: "اترفضت" },
+    { id: "accepted", label: "اتقبلت" }
+  ];
+  function offerRowHTML(o) {
+    const acts = [];
+    if (o.live) {
+      if (o.myTurn && o.side === "seller") acts.push('<button type="button" class="ss-mini" data-accept="' + esc2(o.id) + '">موافقة</button>');
+      if (o.myTurn) acts.push('<button type="button" class="ss-mini ghost" data-counter="' + esc2(o.id) + '">تفاوض</button>');
+      acts.push('<button type="button" class="ss-mini off" data-end="' + esc2(o.id) + '">إنهاء</button>');
+    }
+    return '<div class="ss-offer' + (o.live ? "" : " done") + '">' +
+      '<span class="ss-offer-card">' + cardFor(o.n, "", o.r) + '</span>' +
+      '<div class="ss-offer-main"><b>' + esc2(o.n) + '</b>' +
+      '<small>' + (o.club ? "نادي " + esc2(o.club) + " · " : "") + (o.side === "seller" ? "عرض جالك" : "عرضك") +
+      ' · تقييم ' + o.r + (o.at ? " · " + sinceText(o.at) : "") + '</small>' +
+      '<span class="ss-offer-price">' + o.price + '</span>' +
+      '<span class="ss-offer-chip ' + o.status + '">' + (OFFER_STATUS[o.status] || o.status) + '</span>' +
+      (o.live ? '<span class="ss-offer-turn">' + (o.myTurn ? "الدور عليك" : "مستني رد الطرف التاني") + '</span>' : '') +
+      '</div>' +
+      (acts.length ? '<div class="ss-offer-acts">' + acts.join("") + '</div>' : '') +
+      '</div>';
+  }
+  function marketMineHTML() {
+    if (!serverReady()) {
+      return '<p class="ss-empty">عروضك ومعاملاتك بتظهر هنا.<br>سجّل دخول عشان تستخدمها.</p>';
+    }
+    if (MARKET.busy === "mine") {
+      return '<div class="ss-list">' + [0, 1, 2].map(() =>
+        '<div class="ss-trow ss-skel"><span class="ss-tcard"></span><span class="ss-ttxt"><i></i><i></i></span></div>').join("") + '</div>';
+    }
+    if (MARKET.error === "mine") {
+      return '<p class="ss-empty">مش قدرنا نجيب معاملاتك دلوقتي.<br>' +
+        '<button type="button" class="ss-btn ghost" id="ssRetry">جرّب تاني</button></p>';
+    }
+    const buckets = offersBuckets();
+    const live = buckets.live, rejected = buckets.rejected, accepted = buckets.accepted;
+    const counts = { live: live.length, rejected: rejected.length, accepted: accepted.length };
+    const fresh = { live: newCount(live), rejected: newCount(rejected), accepted: newCount(accepted) };
+    const sub = '<div class="ss-tabs ss-tabs-3">' + MINE_TABS.map(t =>
+      '<button type="button" class="' + (mineTab === t.id ? "on" : "") + (fresh[t.id] ? " has-new" : "") + '" data-mine="' + t.id + '">' +
+      t.label + (counts[t.id] ? ' <b>' + counts[t.id] + '</b>' : '') +
+      (fresh[t.id] ? '<i>' + fresh[t.id] + '</i>' : '') + '</button>').join("") + '</div>';
+    let body = "";
+    if (mineTab === "live") {
+      const incoming = live.filter(o => o.side === "seller");
+      const outgoing = live.filter(o => o.side === "buyer");
+      const mine = (MARKET.mine || []).map(listingOf).filter(Boolean);
+      body = '<section class="ss-offers-box"><div class="ss-scout-head"><b>وارد · عروض على لاعيبتك</b><span>' + incoming.length + '</span></div>' +
+        (incoming.length ? incoming.map(offerRowHTML).join("") : '<p class="ss-empty">مفيش عروض جاية عليك دلوقتي.</p>') + '</section>' +
+        '<section class="ss-offers-box"><div class="ss-scout-head"><b>صادر · عروضك</b><span>' + outgoing.length + '</span></div>' +
+        (outgoing.length ? outgoing.map(offerRowHTML).join("") : '<p class="ss-empty">مفيش عروض بعتها.</p>') + '</section>' +
+        '<section class="ss-offers-box"><div class="ss-scout-head"><b>لاعيبي المعروضين</b><span>' + mine.length + '</span></div>' +
+        (mine.length ? mine.map(l =>
+          '<div class="ss-trow"><span class="ss-tcard">' + cardFor(l.n, "", l.r) + '</span>' +
+          '<span class="ss-ttxt"><b>' + esc2(l.n) + '</b><small>' + esc2(l.role || "") + ' · تقييم ' + l.r +
+          (l.at ? " · " + sinceText(l.at) : "") + '</small><em>' + l.price + '</em></span>' +
+          '<button type="button" class="ss-mini off" data-cancel="' + esc2(l.id) + '">إلغاء</button></div>').join("")
+          : '<p class="ss-empty">مفيش لاعيبة معروضة منك.<br>' +
+          '<button type="button" class="ss-btn ghost" id="ssGoSquad">اعرض لاعب من تشكيلتك</button></p>') + '</section>';
+    } else {
+      const rows = mineTab === "accepted" ? accepted : rejected;
+      body = '<section class="ss-offers-box">' +
+        (rows.length ? rows.map(offerRowHTML).join("")
+          : '<p class="ss-empty">' + (mineTab === "accepted" ? "مفيش عروض اتقبلت لسه." : "مفيش عروض اترفضت أو اتقفلت.") + '</p>') +
+        '</section>';
+    }
+    return '<div class="ss-offers-wrap">' + sub + body + '</div>';
+  }
+
+  function fetchMarket(which) {
+    const key = which === "mine" ? "mine" : "transfer";
+    if (!serverReady()) { MARKET[key] = []; if (key === "mine") MARKET.offers = []; return; }
+    if (MARKET.busy === key) return;
+    const srv = window.ggSeasonServer;
+    if (!srv) { MARKET[key] = []; return; }
+    MARKET.busy = key;
+    MARKET.error = "";
+    if (key === "mine") { MARKET.mine = null; MARKET.offers = null; } else MARKET[key] = null;
+    if (marketTab === key) screenSeasonMarket();
+    const jobs = key === "mine"
+      ? [srv.myListings(), srv.offersList()]
+      : [srv.listings()];
+    Promise.all(jobs).then(function (out) {
+      MARKET.busy = "";
+      if (key === "mine") {
+        MARKET.mine = Array.isArray(out[0] && out[0].listings) ? out[0].listings : [];
+        MARKET.offers = Array.isArray(out[1] && out[1].offers) ? out[1].offers : [];
+      } else {
+        MARKET.transfer = Array.isArray(out[0] && out[0].listings) ? out[0].listings : [];
+      }
+      if (marketTab === key) screenSeasonMarket();
+    }, function () {
+      MARKET.busy = "";
+      MARKET.error = key;
+      if (key === "mine") { MARKET.mine = []; MARKET.offers = []; } else MARKET.transfer = [];
+      if (marketTab === key) screenSeasonMarket();
+    });
+  }
+
+  function doCancelListing(id) {
+    if (MARKET.busy) return;
+    const srv = window.ggSeasonServer;
+    if (!srv) return;
+    MARKET.busy = "mine";
+    screenSeasonMarket();
+    srv.cancelListing(id).then(function (out) {
+      MARKET.busy = "";
+      if (out && out.state) { S = out.state; EN.save(S); }
+      refreshMarket();
+      toast("العرض اتلغى واللاعب رجع للدكة");
+      screenSeasonMarket();
+    }, function (err) {
+      MARKET.busy = "";
+      toast(serverErrorText(err, "مش قدرنا نلغي العرض"));
+      screenSeasonMarket();
+    });
+  }
+
+  /* ---------- التفاوض: قدم سعر / اكتب سعرك ---------- */
+  function findListingRow(id) {
+    const rows = MARKET.transfer || [];
+    return rows.find(r => String(r && r.id) === String(id)) || null;
+  }
+  function findOffer(id) {
+    const rows = MARKET.offers || [];
+    return rows.map(offerOf).filter(Boolean).find(o => o.id === String(id)) || null;
+  }
+  function openNegotiateDialog(listingId, offerId) {
+    if (!serverReady()) return toast("سجّل دخول عشان تفاوض على لاعب");
+    let player = null, title = "";
+    if (offerId) {
+      const o = findOffer(offerId);
+      if (!o) return toast("المعاملة دي مش موجودة");
+      if (!o.live) return toast("المعاملة دي اتقفلت");
+      player = { n: o.n, role: o.role, r: o.r, price: o.price };
+      title = "اكتب سعرك";
+    } else {
+      const l = listingOf(findListingRow(listingId));
+      if (!l) return toast("العرض ده اتقفل");
+      player = { n: l.n, role: l.role, r: l.r, price: l.price };
+      title = "قدم سعر";
+    }
+    const band = EN.listBand(player.r);
+    const overlay = document.createElement("div");
+    overlay.className = "ss-sheet";
+    overlay.innerHTML = '<div class="ss-sheet-box">' +
+      '<b>' + esc2(title) + ' · ' + esc2(player.n) + '</b>' +
+      '<p class="ss-note">سعره المعروض ' + player.price + '، وتقييمه ' + player.r + '. السعر من ' + band.min + ' لـ' + band.max + '.</p>' +
+      '<input class="ss-price-input" id="ssOfferPrice" type="number" inputmode="numeric" min="' + band.min + '" step="50" dir="ltr" placeholder="السعر" aria-label="السعر">' +
+      '<button type="button" class="ss-btn" id="ssOfferOk" disabled>' + (offerId ? "ابعت سعرك" : "قدّم العرض") + '</button>' +
+      '<button type="button" class="ss-btn ghost" id="ssOfferCancel">إلغاء</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    const input = overlay.querySelector("#ssOfferPrice");
+    const ok = overlay.querySelector("#ssOfferOk");
+    const sync = function () {
+      const raw = input.value.trim();
+      const value = Math.floor(Number(raw));
+      const valid = raw !== "" && Number.isFinite(value) && EN.listPriceAllowed(player.r, value);
+      input.classList.toggle("is-bad", raw !== "" && !valid);
+      ok.disabled = !valid;
+    };
+    input.oninput = sync;
+    input.value = String(player.price);
+    sync();
+    input.focus();
+    const close = () => overlay.remove();
+    overlay.onclick = ev => { if (ev.target === overlay) close(); };
+    overlay.querySelector("#ssOfferCancel").onclick = close;
+    ok.onclick = function () {
+      const value = Math.floor(Number(input.value.trim()));
+      if (!Number.isFinite(value) || !EN.listPriceAllowed(player.r, value)) return;
+      ok.disabled = true;
+      ok.textContent = "بنبعت...";
+      const srv = window.ggSeasonServer;
+      const job = offerId ? srv.offerCounter(offerId, value) : srv.offerCreate(listingId, value);
+      job.then(function (out) {
+        close();
+        if (out && out.state) { S = out.state; EN.save(S); }
+        refreshMarket();
+        toast(offerId ? "بعتنا سعرك" : "العرض اتبعت — المبلغ محجوز من ميزانيتك");
+        screenSeasonMarket();
+      }, function (err) {
+        ok.disabled = false;
+        ok.textContent = offerId ? "ابعت سعرك" : "قدّم العرض";
+        toast(serverErrorText(err, "مش قدرنا نبعت العرض"));
+      });
+    };
+  }
+
+  /* ---------- موافقة صاحب اللاعب ---------- */
+  function openAcceptDialog(id) {
+    const o = findOffer(id);
+    if (!o) return toast("المعاملة دي مش موجودة");
+    if (!o.live) return toast("المعاملة دي اتقفلت");
+    const overlay = document.createElement("div");
+    overlay.className = "ss-sheet";
+    overlay.innerHTML = '<div class="ss-sheet-box">' +
+      '<b>موافقة على بيع ' + esc2(o.n) + '</b>' +
+      '<p class="ss-note">هتوافق على ' + o.price + ' من ميزانية الموسم. الفلوس هتدخل ميزانيتك أول ما تفتح اللعبة، واللاعب هيروح لفريق المشتري. باقي العروض على اللاعب هتقفل.</p>' +
+      '<button type="button" class="ss-btn" id="ssAcceptOk">موافقة</button>' +
+      '<button type="button" class="ss-btn ghost" id="ssAcceptCancel">إلغاء</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    const close = () => overlay.remove();
+    overlay.onclick = ev => { if (ev.target === overlay) close(); };
+    overlay.querySelector("#ssAcceptCancel").onclick = close;
+    const ok = overlay.querySelector("#ssAcceptOk");
+    ok.onclick = function () {
+      ok.disabled = true;
+      ok.textContent = "بنوافق...";
+      window.ggSeasonServer.offerAccept(id).then(function (out) {
+        close();
+        if (out && out.state) { S = out.state; EN.save(S); }
+        refreshMarket();
+        toast("تم البيع — الفلوس هتدخل ميزانيتك");
+        screenSeasonMarket();
+      }, function (err) {
+        ok.disabled = false;
+        ok.textContent = "موافقة";
+        toast(serverErrorText(err, "مش قدرنا نوافق على العرض"));
+      });
+    };
+  }
+
+  function doOfferClose(id, reason) {
+    if (MARKET.busy) return;
+    const srv = window.ggSeasonServer;
+    if (!srv) return;
+    MARKET.busy = "mine";
+    screenSeasonMarket();
+    srv.offerClose(id, reason).then(function (out) {
+      MARKET.busy = "";
+      if (out && out.state) { S = out.state; EN.save(S); }
+      refreshMarket();
+      toast(reason === "reject" ? "العرض اترفض" : "التفاوض اتقفل");
+      screenSeasonMarket();
+    }, function (err) {
+      MARKET.busy = "";
+      toast(serverErrorText(err, "مش قدرنا نقفل المعاملة"));
+      screenSeasonMarket();
+    });
   }
 
   /* ---------- الأخبار ---------- */
   function screenSeasonNews() {
     S = EN.load() || S;
     const items = (S.news || []).slice().reverse();
+    const offersIn = num(S.offersPending), offersOut = num(S.offersNews);
     EN.markNewsRead(S); EN.save(S);
     paint('<main class="ss ss-news-page">' +
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الأخبار</h1><span class="ss-top-sp"></span></header>' +
+      ((offersIn || offersOut) ? '<button type="button" class="ss-offer-notice" id="ssOffersNotice">' + icon("tag") +
+        '<span><b>عروض على لاعيبتك: ' + offersIn + '</b><small>تحديثات على عروضك: ' + offersOut + '</small></span><em>›</em></button>' : '') +
       '<div class="ss-list">' + (items.length ? items.map(n =>
         '<div class="ss-nitem"><span class="ss-nicon">' + icon(NEWS_ICON[n.icon] || "news") + '</span><div><p>' + esc2(n.text) + '</p>' +
         '<small>' + new Date(num(n.t)).toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + '</small></div></div>'
       ).join("") : '<p class="ss-empty">مفيش أخبار لسه</p>') + '</div></main>',
-      () => { el("ssBack").onclick = screenSeasonHub; });
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        const notice = el("ssOffersNotice");
+        if (notice) notice.onclick = () => { marketTab = "mine"; screenSeasonMarket(); };
+      });
   }
 
   /* ---------- نهاية الموسم ---------- */
@@ -2670,6 +3319,7 @@
     open: open, hub: screenSeasonHub, pick: screenSeasonPick, squad: screenSeasonSquad,
     leagues: screenSeasonLeagues, lobby: screenSeasonLobby, joinByCode: joinByCode,
     report: screenSeasonReport, market: screenSeasonMarket, training: screenSeasonTraining,
+    scout: screenSeasonMarket, transfer: screenSeasonMarket, listings: screenSeasonMarket,
     news: screenSeasonNews, end: screenSeasonEnd, play: playSeasonMatch,
     art: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>' +
       '<linearGradient id="ssGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff6d8"/><stop offset="45%" stop-color="#ffd873"/><stop offset="100%" stop-color="#a9741a"/></linearGradient>' +

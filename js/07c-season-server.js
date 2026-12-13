@@ -141,6 +141,24 @@
 
   function claim() { return call("claim", {}); }
 
+  /* ---------- سوق الموسم: كشافه + عروض اللاعيبة + إحصائيات اللاعب ----------
+     كلها سيرفر الأول (مفيش تطبيق محلي مبدئي زي التدريب والشراء القديم): العشوائية
+     والأسعار والملكية بتتحسب على السيرفر، والكلاينت بياخد حالة الموسم من الرد. */
+  function scoutRoll() { return call("scout_roll", {}); }
+  function scoutSign(name) { return call("scout_sign", { name: name }); }
+  function listPlayer(name, price) { return call("list_player", { name: name, price: price }); }
+  function cancelListing(id) { return call("cancel_listing", { id: id }); }
+  function listings() { return call("listings", {}); }
+  function myListings() { return call("my_listings", {}); }
+  /* دورة العرض: عرض ← رد بسعر ← موافقة/رفض/إنهاء. الشراء المباشر اتشال. */
+  function offerCreate(listingId, price) { return call("offer_create", { listingId: listingId, price: price }); }
+  function offerCounter(id, price) { return call("offer_counter", { id: id, price: price }); }
+  function offerAccept(id) { return call("offer_accept", { id: id }); }
+  function offerClose(id, reason) { return call("offer_close", { id: id, reason: reason }); }
+  function offerSeen(id) { return call("offer_seen", { id: id }); }
+  function offersList() { return call("offers_list", {}); }
+  function stats() { return call("stats", {}); }
+
 
   /* ---------- لوبي الموسم الأونلاين ---------- */
   /* كل النداءات دي بترجع رد السيرفر زي ما هو؛ الشكل والقواعد في 07a. */
@@ -233,6 +251,10 @@
     boot: boot, start: start,
     saveXI: saveXI, train: train, market: market, buy: buy, sell: sell, swap: swap,
     play: play, finish: finish, claim: claim, abandon: abandon,
+    scoutRoll: scoutRoll, scoutSign: scoutSign, listPlayer: listPlayer, cancelListing: cancelListing,
+    listings: listings, myListings: myListings, stats: stats,
+    offerCreate: offerCreate, offerCounter: offerCounter, offerAccept: offerAccept,
+    offerClose: offerClose, offerSeen: offerSeen, offersList: offersList,
     lobbies: lobbies, openLobby: openLobby, joinLobby: joinLobby, leaveLobby: leaveLobby,
     lobbyState: lobbyState, closeLobby: closeLobby,
     friends: friends, sendInvite: sendInvite,
@@ -502,7 +524,9 @@
   function decorateServer() {
     var s = srv();
     if (!s || s.__ggSeasonSync) return;
-    ["boot", "start", "xi", "train", "buy", "sell", "swap", "play", "finish", "claim"].forEach(function (name) {
+    ["boot", "start", "xi", "train", "buy", "sell", "swap", "play", "finish", "claim",
+      "scoutRoll", "scoutSign", "listPlayer", "cancelListing", "stats",
+      "offerCreate", "offerCounter", "offerAccept", "offerClose"].forEach(function (name) {
       var orig = s[name];
       if (typeof orig !== "function") return;
       s[name] = function () {
