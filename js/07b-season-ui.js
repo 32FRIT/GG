@@ -351,6 +351,26 @@
      نفس شكل وقدرات شاشة «فريقي» الأساسية (نفس القشرة والمكوّنات: topline / substrip /
      pitch-actions / squad-sheet / bench-grid)، والبيانات بتيجي من موسم اللوبي مش من نادي
      اللاعب الأساسي. عشان كده الشاشة بتستخدم كلاسات اللعبة نفسها من غير أي سكين خاص. */
+  /* كروت الموسم لازم تعرض تقييم اللاعب بعد التقوية، مش الرقم الأصلي اللي جاي من
+     قاعدة اللاعبين أو المحروق في الصورة. بنلفّ findPlayer وقت بناء الشاشة بس،
+     فكل كارت (ملعب/احتياطي/أضافي) بياخد تقييمه الموسمي، والرقم الأصلي بيفضل
+     معروف للكارت (baseRating) عشان يعرف يعيد رسم الرقم على الصورة. */
+  function withSeasonRatings(build) {
+    const original = window.findPlayer;
+    if (typeof original !== "function") return build();
+    window.findPlayer = function (ref) {
+      const player = original.apply(this, arguments);
+      if (!player) return player;
+      /* بنحسب التقييم من المحرك مباشرة: ratingOf بينده findPlayer تاني، فالنداء
+         من هنا بيعمل لفة لا نهائية. */
+      let rated = 0;
+      try { rated = S ? EN.effectiveRating(S, player) : 0; } catch (e) { rated = 0; }
+      if (!rated || rated === player.r) return player;
+      return Object.assign({}, player, { r: rated, baseRating: player.r });
+    };
+    try { return build(); } finally { window.findPlayer = original; }
+  }
+
   function screenSeasonSquad() {
     if (typeof _origPush === "function") _origPush(screenSeasonSquad);
     S = EN.load() || S;
@@ -370,7 +390,7 @@
     const posName = function (p) {
       try { return (typeof POS_NAME !== "undefined" && POS_NAME[p]) ? POS_NAME[p] : ""; } catch (e) { return ""; }
     };
-    const benchHTML = '<div class="bench-grid">' + slots.map(function (pos, i) {
+    const benchHTML = withSeasonRatings(function () { return '<div class="bench-grid">' + slots.map(function (pos, i) {
       const entry = shown[i];
       const player = entry ? ((typeof findPlayer === "function") ? findPlayer(entry.n) : null) : null;
       const label = player
@@ -394,7 +414,7 @@
       '<button class="bench-slot bench-store-card" type="button" id="ssExtra" aria-label="أضافي اللاعبين">' +
       '<small>أضافي</small><span class="bench-store-ico" aria-hidden="true">👥</span>' +
       '<span class="bench-store-count" dir="ltr">+' + extra.length + '</span></button>' +
-      '</div>';
+      '</div>'; });
     const overlay = '<div class="squad-topline">' +
         '<button class="btn g sm ss-sq-back" id="ssBack" type="button">رجوع</button>' +
         '<div class="squad-overall" title="تقييم التشكيلة مع مدرب النادي"><b>' + ovr.toFixed(1) + '</b><span>OVR</span></div>' +
@@ -413,9 +433,11 @@
           esc2(coach ? coach.n : "بدون مدرب") + '</button>' +
       '</div>' +
       (benchAll.length ? '<div class="squad-sheet">' + benchHTML + '</div>' : '');
-    const pitch = (typeof squadPitchHTML === "function")
-      ? squadPitchHTML({ formation: me.formation, starters: xi, bench: [] }, overlay)
-      : seasonPitch(xi, me.formation, ratingOf, me.club);
+    const pitch = withSeasonRatings(function () {
+      return (typeof squadPitchHTML === "function")
+        ? squadPitchHTML({ formation: me.formation, starters: xi, bench: [] }, overlay)
+        : seasonPitch(xi, me.formation, ratingOf, me.club);
+    });
     paint('<div class="squad-screen ss-season-squad' + (open ? ' has-squad-sheet' : ' ss-bench-off') + '">' + pitch + '</div>', function () {
       el("ssBack").onclick = screenSeasonHub;
       const f = el("ssFormation");
@@ -574,13 +596,13 @@
     sheet.innerHTML = '<div class="ss-sheet-in ss-extra">' +
       '<div class="ss-share-head"><b>أضافي · ' + list.length + '</b>' +
       '<button type="button" class="ss-share-x" data-x="1" aria-label="اقفل">✕</button></div>' +
-      '<div class="ss-extra-list">' + list.map(function (p, i) {
+      '<div class="ss-extra-list">' + withSeasonRatings(function () { return list.map(function (p, i) {
         const player = (typeof findPlayer === "function") ? findPlayer(p.n) : null;
         return '<button type="button" class="ss-extra-row" data-extra="' + i + '">' +
           '<span class="ss-extra-card">' + (player ? cardHTML(player, "bench-player-card") : '') + '</span>' +
           '<span class="ss-extra-name">' + esc2(p.n) + '</span>' +
           '<em>حطّه في الاحتياطي</em></button>';
-      }).join("") + '</div></div>';
+      }).join(""); }) + '</div></div>';
     document.body.appendChild(sheet);
     const close = function () { sheet.remove(); };
     sheet.onclick = function (ev) { if (ev.target === sheet) close(); };
@@ -707,9 +729,11 @@
           /* الموسم مفيش فيه عقوبة مركز: كل الخانات بتقبل أي لاعب */
           highlight: function () { return true; },
           ghostFor: function (src) {
-            const name = seasonSlotName(src.area, src.index);
-            const player = name && (typeof findPlayer === "function") ? findPlayer(name) : null;
-            return player ? cardHTML(player, "squad-player-card") : null;
+            return withSeasonRatings(function () {
+              const name = seasonSlotName(src.area, src.index);
+              const player = name && (typeof findPlayer === "function") ? findPlayer(name) : null;
+              return player ? cardHTML(player, "squad-player-card") : null;
+            });
           },
           /* زي «فريقي»: أول ما تمسك لاعب والاحتياطي مقفول، الاحتياطي بيفتح
              عشان تقدر تنزّل عليه */
@@ -1042,8 +1066,10 @@
       '<div class="ss-list">' + (list.length ? list.map(p => {
         const price = marketTab === "buy" ? p.price : EN.sellValue(p.r);
         const sub = marketTab === "buy" ? (p.club + ' · ' + p.role) : (p.role || "");
-        return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, p.club || me.club, p.r) + '</span>' +
-          '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2(sub) + '</small><em>' + p.r + '</em></span>' +
+        /* في البيع بنعرض تقييم الموسم بعد التقوية زي باقي كروت الموسم؛ السعر لسه على الأساسي. */
+        const shownR = marketTab === "buy" ? p.r : EN.effectiveRating(S, p);
+        return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, p.club || me.club, shownR) + '</span>' +
+          '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2(sub) + '</small><em>' + shownR + '</em></span>' +
           '<button type="button" class="ss-mini" data-b="' + esc2(p.n) + '" data-m="' + marketTab + '">' + (marketTab === "buy" ? price : '+' + price) + '</button></div>';
       }).join("") : '<p class="ss-empty">مفيش لاعبين متاحين</p>') + '</div></main>',
       () => {

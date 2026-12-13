@@ -164,9 +164,13 @@
        بنلاقي مكان الرقم الكبير على صورة الكارت، نمسحه وندي اللون اللي وراه، وبعدين نكتب
        الرقم الجديد بنفس الحجم واللون - زي ما الكارت نفسه متعمول، من غير أي شارة زيادة. */
     function slotCardRating(x, role) {
-      if (!x || !role || typeof slotEffectiveRating !== "function") return null;
+      if (!x) return null;
+      /* baseRating: الرقم اللي محروق في صورة الكارت. الموسم بيعدي اللاعب بتقييمه
+         بعد التقوية (r) ومعاه الرقم الأصلي (baseRating)، فالكارت بيتعاد رسمه بالجديد. */
+      const base = typeof x.baseRating === "number" ? x.baseRating : x.r;
+      if (!role || typeof slotEffectiveRating !== "function") return x.r !== base ? x.r : null;
       const eff = slotEffectiveRating(x, role);
-      return eff !== null && eff !== x.r ? eff : null;
+      return eff !== null && eff !== base ? eff : null;
     }
     function slotCardKey(x, role, rating) {
       return (x.art || "") + "|" + (role || "") + "|" + (rating === null || rating === undefined ? "" : rating);
