@@ -147,7 +147,7 @@
     }
     return assignment;
   }
-  function pickXI(squad, formationId) {
+  function pickXI(squad, formationId, season) {
     let roles = [], groups = [];
     try { roles = formationRoleSlots(formationId) || []; groups = formationSlots(formationId) || []; } catch (e) { roles = []; groups = []; }
     if (!roles.length) roles = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"];
@@ -161,6 +161,16 @@
     });
     const pool = Object.keys(byName).map(n => byName[n]);
     if (!pool.length) return [];
+    /* الاختيار بالتقييم الفعلي (تقوية التدريب + جزاء الجاهزية) زي ما المحاكي بيلعب
+       بيه، مش بالرقم الأصلي: بنمرّر نسخة من اللاعب بتقييمها الفعلي وملاءمة المركز
+       بتتحسب زي ما هي. من غير تقوية ولا جزاء النسخة بتفضل هي نفس اللاعب. */
+    let seasonNow = season || null;
+    if (!seasonNow) { try { seasonNow = load(); } catch (e) { seasonNow = null; } }
+    const ratedPool = pool.map(p => {
+      let eff = Number(p.r) || 0;
+      if (seasonNow) { try { eff = effectiveRating(seasonNow, p); } catch (e) { eff = Number(p.r) || 0; } }
+      return (isFinite(eff) && eff !== Number(p.r)) ? Object.assign({}, p, { r: eff }) : p;
+    });
     const score = (player, role, group) => {
       try {
         if (typeof slotEffectiveRating === "function") {
@@ -172,12 +182,12 @@
       if (Array.isArray(player.alt) && player.alt.indexOf(role) >= 0) return (Number(player.r) || 0) - 2;
       return (Number(player.r) || 0) - 8;
     };
-    const weights = roles.map((role, index) => pool.map(p => score(p, role, groups[index])));
+    const weights = roles.map((role, index) => ratedPool.map(p => score(p, role, groups[index])));
     const assignment = maximumWeightAssignment(weights);
     const out = [];
     assignment.forEach(candidateIndex => {
-      if (candidateIndex < 0 || !pool[candidateIndex]) return;
-      out.push(pool[candidateIndex].n);
+      if (candidateIndex < 0 || !ratedPool[candidateIndex]) return;
+      out.push(ratedPool[candidateIndex].n);
     });
     return out;
   }
@@ -224,7 +234,9 @@
       const squad = (squadByName[c.club] || []).map(squadEntry);
       c.formation = clubFormation(c.club);
       c.squad = squad;
-      c.xi = pickXI(squad, c.formation);
+      /* موسم جديد: مفيش تقوية ولا جزاء لسه، فالتقييم الفعلي = الأصلي. بنمرّر موسم
+         فاضي بدل ما pickXI يقرا الموسم القديم المحفوظ. */
+      c.xi = pickXI(squad, c.formation, { boosts: {}, cond: {} });
     });
     const season = {
       v: 1,
@@ -337,7 +349,7 @@
 
   /* ---------- محاكاة ماتش الكمبيوتر ---------- */
   function attackOf(season, club) {
-    const xi = club.xi && club.xi.length ? club.xi : pickXI(club.squad, club.formation);
+    const xi = club.xi && club.xi.length ? club.xi : pickXI(club.squad, club.formation, season);
     const ratings = xi.map(n => {
       const p = club.squad.find(x => x.n === n);
       return p ? effectiveRating(season, p) : club.rating;

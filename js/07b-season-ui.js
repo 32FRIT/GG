@@ -448,7 +448,7 @@
       if (extraBtn) extraBtn.onclick = function () { openSeasonExtraSheet(extra); };
       const best = el("ssBestXI");
       if (best) best.onclick = function () {
-        me.xi = EN.pickXI(me.squad, me.formation);
+        me.xi = EN.pickXI(me.squad, me.formation, S);
         EN.save(S);
         screenSeasonSquad();
         /* الرفع للسيرفر بيمشي من مسار واحد بس: wrapper الحفظ في js/07c-season-server.js */
@@ -966,7 +966,7 @@
     sheet.querySelectorAll("[data-f]").forEach(function (b) {
       b.onclick = function () {
         me.formation = b.dataset.f;
-        me.xi = EN.pickXI(me.squad, me.formation);
+        me.xi = EN.pickXI(me.squad, me.formation, S);
         EN.save(S);
         /* الرفع للسيرفر بيمشي من مسار واحد بس: wrapper الحفظ في js/07c-season-server.js */
         sheet.remove();
@@ -1328,12 +1328,15 @@
       AI_BACK = window.aiClubTeam;
       window.aiClubTeam = function () { return oppTeam; };
     }
+    /* الأرض من جدول الموسم نفسه: أول فريق في زوج الجولة هو صاحب الأرض (نفس
+       اللي EN.myMatch بيحسبه في mineHome). بنمرّر العلم بس، من غير أي حساب هنا. */
+    const atHome = !!(match && match.mineHome);
     if (typeof window.getClubMatchSetup === "function" && !SETUP_BACK) {
       SETUP_BACK = window.getClubMatchSetup;
       window.getClubMatchSetup = function () {
         return {
           club: { starters: xi.slice(), bench: benchNames.slice(), formation: me.formation, confirmed: true, ownedFormations: [me.formation] },
-          team: team.slice(), bench: bench.slice(), coach: coach
+          team: team.slice(), bench: bench.slice(), coach: coach, home: atHome
         };
       };
     }
@@ -1349,7 +1352,7 @@
     watchResult();
     /* بنبعت myName كمان: لو 06b بقى يحترم الاسم اللي جاي في الأوبشنز، الاسم بيطلع صح
        من غير ما نعتمد على تبديل الدالة بس. */
-    window.ggCoach.start(level.id, null, { name: match.opp.club, club: match.opp.club, myName: me.club });
+    window.ggCoach.start(level.id, null, { name: match.opp.club, club: match.opp.club, myName: me.club, home: atHome });
   }
   function watchResult() {
     if (OBS) return;

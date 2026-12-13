@@ -2087,6 +2087,9 @@
     try { if (window.ggLeague && typeof window.ggLeague.abortIfSearching === "function") window.ggLeague.abortIfSearching(); } catch (e) { }
     const setup = getClubMatchSetup();
     if (!setup) return;
+    /* الأرض (أرضي/برّه) بتيجي من الموسم عن طريق setup.home أو oppMeta.home،
+       وبتتنقل للمحرك زي ما هي — الحساب نفسه مش هنا. */
+    const atHome = !!(setup && setup.home) || !!(oppMeta && oppMeta.home);
     const preparedLineup = CG.preMatchReady ? {
       players: CG.players.slice(),
       bench: CG.benchSlots.slice(),
@@ -2098,6 +2101,7 @@
     const level = COMPUTER_DIFFICULTIES.find(item => item.id === levelId) || COMPUTER_DIFFICULTIES[1];
     teardown();
     CG.online = !!online;
+    CG.home = atHome;
     CG.guest = !!(online && online.guest);
     if (online) {
       CG.level = "online";

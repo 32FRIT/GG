@@ -407,7 +407,7 @@
     /* لاعب اتباع وهو في التشكيلة: بنكمّل بخيار تلقائي بدل تشكيلة ناقصة */
     if (!validXI(st, me.xi)) {
       try {
-        var fixed = engine().pickXI(me.squad, me.formation);
+        var fixed = engine().pickXI(me.squad, me.formation, st);
         if (fixed && fixed.length === 11) me.xi = fixed;
       } catch (e) { }
     }
