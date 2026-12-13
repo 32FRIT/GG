@@ -2363,14 +2363,28 @@
       : (Array.isArray(seat.starters) ? seat.starters.filter(Boolean) : null);
     return xi && xi.length ? xi : null;
   }
+  /* خطة الكرسي بتيجي من السيرفر بأكتر من شكل حسب نسخة الدالة؛ ولو الحقل مش
+     موجود خالص بنقول إنها «خطة النادي» بدل ما نعرض خطة اللاعب غلط. */
+  function seatFormationOf(seat) {
+    if (!seat) return "";
+    const raw = seat.formation || seat.xiFormation || seat.xi_formation ||
+      (seat.xiData && seat.xiData.formation) || (seat.data && seat.data.formation) || "";
+    return String(raw || "").trim();
+  }
+  function sameClub(a, b) {
+    return String(a || "").toLowerCase() === String(b || "").toLowerCase();
+  }
   function screenSeasonClubPreview(leagueId, clubName) {
     if (typeof _origPush === "function") _origPush(screenSeasonClubPreview);
     const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
     const seat = seatOf(clubName);
     const liveXI = seatXI(seat);
     let formation = "", xi = [], squadNames = [];
+    /* source: server = الخطة اللي صاحب الفريق باعتها، local = موسمي أنا على
+       الجهاز، club = خطة النادي الأصلية من الكتالوج. */
+    let formationSource = "server";
     if (liveXI) {
-      formation = seat.formation || "";
+      formation = seatFormationOf(seat);
       xi = liveXI.slice();
       squadNames = Array.isArray(seat.squad) ? seat.squad.slice() : xi.slice();
     } else {
@@ -2379,12 +2393,24 @@
       const club = tmp ? tmp.clubs.find(function (c) { return c.id === "me"; }) : null;
       if (!club) { toast("مش قادر أجيب تشكيلة الفريق"); return screenSeasonLobby(leagueId); }
       formation = club.formation;
+      formationSource = "club";
       xi = club.xi.slice();
       squadNames = club.squad.map(function (p) { return p.n; });
     }
     if (!formation) {
+      /* السيرفر مبعتش خطة الكرسي: لفريقي أنا باخد خطتي من موسمي المحلي (هي
+         اللي اخترتها فعلاً)، ولأي فريق تاني بنعرض خطة النادي. */
+      const local = EN.load();
+      const mineSeat = EN.lobbyMine(LOBBY);
+      const isMine = (mineSeat && sameClub(mineSeat.club, clubName)) ||
+        (local && sameClub(local.myClub, clubName) && (!LOBBY || !local.lobbyId || local.lobbyId === LOBBY.id));
+      const lm = (isMine && local) ? EN.myClub(local) : null;
+      if (lm && lm.formation) { formation = lm.formation; formationSource = "local"; }
+    }
+    if (!formation) {
       try { formation = (typeof clubFormation === "function") ? clubFormation(clubName) : "4-4-2"; }
       catch (e) { formation = "4-4-2"; }
+      formationSource = "club";
     }
     const bench = squadNames.filter(function (n) { return xi.indexOf(n) < 0; }).slice(0, 12);
     const ratings = xi.map(function (n) { return ratingOf(n); }).filter(function (r) { return r > 0; });
@@ -2405,7 +2431,7 @@
       '</div>' +
       '<div class="squad-substrip ss-pv-strip">' +
         '<span class="ss-pv-chip">' + esc2(league.ar || league.name) + '</span>' +
-        '<span class="ss-pv-chip">الخطة · <i dir="ltr">' + esc2(formation) + '</i></span>' +
+        '<span class="ss-pv-chip">' + (formationSource === "club" ? 'خطة النادي' : 'الخطة') + ' · <i dir="ltr">' + esc2(formation) + '</i></span>' +
       '</div>';
     const pitch = (typeof squadPitchHTML === "function")
       ? squadPitchHTML({ formation: formation, starters: xi, bench: [] }, metaHTML)
@@ -2445,16 +2471,20 @@
         return String(s.club || "").toLowerCase() === String(clubName || "").toLowerCase();
       });
       const x = seatXI(s2);
-      return x ? (x.join(",") + "|" + (s2.formation || "")) : "";
+      return x ? (x.join(",") + "|" + seatFormationOf(s2)) : "";
     };
     const startKey = keyOf(LOBBY);
-    PV_TIMER = setInterval(function () {
+    const tick = function () {
       if (document.hidden) return;
       window.ggSeasonServer.lobbyState(LOBBY.id).then(function (st) {
         LOBBY = st;
         if (keyOf(st) !== startKey) screenSeasonClubPreview(leagueId, clubName);
       }, function () { });
-    }, PREVIEW_POLL_MS);
+    };
+    /* أول تحديث على طول وقت الدخول (بعد الرجوع من «جهّز فريقك») بدل ما نستنى
+       الپولينج ١٥ ثانية، وبعدها نفس الپولينج زي الأول. */
+    setTimeout(tick, 0);
+    PV_TIMER = setInterval(tick, PREVIEW_POLL_MS);
   }
 
   /* طبقة الكروت ممدودة على الملعب كله (inset:0)، فالصف الأول كان بيطلع فوق سطر
