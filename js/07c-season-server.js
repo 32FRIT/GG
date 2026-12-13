@@ -307,7 +307,16 @@
     var xi = xiPending;
     xiPending = null;
     xiBusy = true;
-    srv().call("xi", { xi: xi }).then(function () {
+    /* الخطة بتتبعت مع التشكيلة (السيرفر بقى بيخزنها من v47)، ومنقراها وقت الرفع
+       عشان تكون آخر حاجة اللاعب اختارها. */
+    var formation = "";
+    try {
+      var lm = myClubOf(loadLocal());
+      if (lm && lm.formation) formation = String(lm.formation);
+    } catch (e) { }
+    var body = { xi: xi };
+    if (formation) body.formation = formation;
+    srv().call("xi", body).then(function () {
       xiBusy = false;
       var meta = readSync();
       var localNow = loadLocal();
@@ -337,7 +346,7 @@
     if (!me) return "";
     var xi = (me.xi || []).join("|");
     var squad = (me.squad || []).map(function (p) { return (p && p.n) || ""; }).join("|");
-    return xi + "#" + squad;
+    return String(me.formation || "") + "|" + xi + "#" + squad;
   }
 
   /* ---------- حماية التعديل المحلي من نسخة السيرفر ---------- */
