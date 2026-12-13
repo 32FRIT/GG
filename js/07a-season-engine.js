@@ -386,18 +386,19 @@
     const v = season.cond && season.cond[name];
     return Number.isFinite(v) ? v : 100;
   }
-  /* جزاء الجاهزية: نسبة من تقييم اللاعب نفسه. جاهزية ١٠٠ = مفيش جزاء، ٧٥ = ٥٪،
-     ٥٠ = ١٠٪، ٢٥ = ١٥٪. الرقم بيتحسب على التقييم عشان اللاعب الكبير يحس بالفرق بنفس النسبة. */
-  function condPenalty(value, rating) {
-    const r = Number(rating) || 70;
-    const c = clamp(Number(value) || 0, 0, 100);
-    return Math.round(r - r * (0.80 + 0.20 * c / 100));
+  /* جزاء الجاهزية بنفس صيغة السيرفر بالحرف: التقييم كله (الأساسي + التقوية) بيتضرب في
+     (0.80 + 0.20 × الجاهزية/100) — جاهزية ١٠٠ = مفيش خصم، ٥٠ = ١٠٪، ٢٥ = ١٥٪.
+     condPenalty بترجّع نسبة الخصم (٠ لـ٠.٢) عشان الصيغة تفضل في مكان واحد. */
+  function condPenalty(value) {
+    const cond = clamp(Number.isFinite(Number(value)) ? Number(value) : 100, 0, 100);
+    return 0.20 * (100 - cond) / 100;
   }
   function boostOf(season, name) { return Number((season.boosts || {})[name]) || 0; }
   function banOf(season, name) { return Number((season.bans || {})[name]) || 0; }
-  /* التقييم اللي بيلعب بيه اللاعب فعلًا: تقوية التدريب ناقص جزاء الجاهزية */
+  /* التقييم اللي بيلعب بيه اللاعب فعلًا: (الأساسي + التقوية) × معامل الجاهزية */
   function effectiveRating(season, player) {
-    return clamp(Math.round(player.r + boostOf(season, player.n) - condPenalty(condOf(season, player.n), player.r)), 30, 99);
+    const raw = (Number(player.r) || 0) + boostOf(season, player.n);
+    return clamp(Math.round(raw * (1 - condPenalty(condOf(season, player.n)))), 30, 99);
   }
   function squadOf(season, clubId) {
     const c = season.clubs.find(x => x.id === clubId);

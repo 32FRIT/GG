@@ -238,6 +238,23 @@
       screenSeasonHub();
     }, function () { HUB_SYNC = ""; });
   }
+  /* نفس الحاجة بس على الطول من غير شرط HUB_SYNC: بنستخدمها لما اللاعب يفتح الماتش
+     ويلاقي السيرفر لسه ما سجّلش الجولة. */
+  function pullSeasonState() {
+    if (!serverReady() || !S) return;
+    window.ggSeasonServer.boot().then(function (res) {
+      const st = res && res.state;
+      if (!st) return;
+      const count = value => (Array.isArray(value) ? value.length : 0);
+      const changed = Number(st.round) !== Number(S.round) || !!st.done !== !!S.done ||
+        Number(st.openAt) !== Number(S.openAt) || count(st.results) !== count(S.results);
+      SERVER_STATE = st;
+      S = st;
+      EN.save(S);
+      HUB_SYNC = [S.seed, S.lobbyId || "", S.round].join(":");
+      if (changed) screenSeasonHub();
+    }, function () { });
+  }
   /* الانسحاب من الموسم: تأكيد الأول، وبعدين السيرفر بيأرشف الموسم (abandon)
      والمحلي بيتمسح — مفيش انسحاب بالسكوت. */
   function confirmWithdrawSeason() {
@@ -283,6 +300,8 @@
     if (typeof _origPush === "function") _origPush(screenSeasonHub);
     S = EN.load() || S;
     if (!S) return screenSeasonPick();
+    /* السيرفر بيبعت phase='done' لما الموسم يخلص — بنعامله زي done المحلي. */
+    if (!S.done && String(S.phase || "") === "done") S.done = true;
     const readyKey = String(S.lobbyId || S.seed || "");
     if (serverReady() && HUB_READY_KEY !== readyKey) {
       HUB_READY_KEY = readyKey;
@@ -300,7 +319,7 @@
     const me = EN.myClub(S);
     const row = EN.myRow(S);
     const match = EN.myMatch(S);
-    const openNow = !S.done && EN.roundOpen(S);
+    const openNow = watchOpen();
     const unread = num(S.unread) + num(S.offersPending) + num(S.offersNews);
     /* نادي في راحة الجولة (دوري بعدد أندية فردي): الجولة بتتقفل لوحدها على السيرفر */
     const onBye = !S.done && !match && openNow;
@@ -373,12 +392,25 @@
         };
         const end = el("ssEnd");
         if (end) end.onclick = screenSeasonEnd;
+        /* الجولة مقفولة: العدّاد بيتحرك على الزرار لحد ٩ بالليل، وعند ٩ بنسأل السيرفر
+           (كل ١٥ ثانية لو لسه ما فتحش). مفيش أي حاجة بتتحسب من الشاشة. */
         const timer = el("ssTimer");
         if (timer && !openNow && !S.done) {
-          tickTimer = setInterval(() => {
-            const left = num(S.openAt) - Date.now();
-            if (left <= 0) { stopTick(); return screenSeasonHub(); }
-            timer.textContent = EN.countdown(left);
+          let ticks = 0;
+          tickTimer = setInterval(function () {
+            const left = countdownTo() - Date.now();
+            timer.textContent = EN.countdown(left > 0 ? left : 0);
+            if (left <= 0 && ticks % 15 === 0) pullSeasonState();
+            ticks++;
+          }, 1000);
+        }
+        /* الجولة شغالة: الزرار «مشاهدة مباشر» لحد ما الماتش يخلص، وبعدها «مشاهدة» —
+           بنقلبها لوحدها من غير ما اللاعب يعمل حاجة. */
+        if (play && openNow && liveNow()) {
+          tickTimer = setInterval(function () {
+            if (liveNow()) return;
+            stopTick();
+            screenSeasonHub();
           }, 1000);
         }
       });
@@ -407,18 +439,82 @@
     return hist.filter(h => h && Array.isArray(h.scores) && h.scores.length)
       .map(h => ({ round: Number(h.round) || 0, scores: h.scores }));
   }
-  /* الجولة اللي معروضة في بوكس الجولة. الافتراضي آخر جولة اتلعبت (أو الجولة الجاية
-     لو لسه مفيش نتايج)، واللاعب يقدر يغيّرها من القايمة المنسدلة. */
+  /* الجولة اللي معروضة في بوكس الجولة. الافتراضي: نتايج آخر جولة لحد ١٢ بالليل،
+     وبعد ١٢ البوكس بيقلب لجدول الجولة اللي بعدها (مين هيلاعب مين). واللاعب يقدر
+     يغيّر الجولة من القايمة المنسدلة. */
   let HUB_ROUND = 0;
   function roundsTotal() {
     try { return Math.max(1, EN.roundsOf(S) || 1); } catch (e) { return 1; }
+  }
+  const cairoFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  });
+  function cairoFieldsOf(stamp) {
+    return Object.fromEntries(cairoFmt.formatToParts(stamp).filter(p => p.type !== "literal")
+      .map(p => [p.type, Number(p.value)]));
+  }
+  /* ١٢ بالليل بتوقيت القاهرة لليوم اللي فيه اللحظة دي */
+  function cairoMidnight(stamp) {
+    const f = cairoFieldsOf(Number(stamp) || Date.now());
+    const target = Date.UTC(f.year, f.month - 1, f.day);
+    const shift = function (s) {
+      const g = cairoFieldsOf(s);
+      return s + target - Date.UTC(g.year, g.month - 1, g.day, g.hour, g.minute, g.second);
+    };
+    return shift(shift(target));
+  }
+  /* ---------- حالة الجولة: السيرفر هو اللي بيحسم ----------
+     السيرفر بيبعت phase (upcoming/live) و settledAt (وقت الحسم) و closeAt (آخر لحظة
+     بتتعرض فيها النتايج). الحسم تلقائي ٩ بالليل — مفيش أي ضغطة من اللاعب في حساب
+     الجولة. لو الحالة محلية (مفيش phase) بنحسبها من openAt زي الأول. */
+  function phaseOf() {
+    const p = String((S && S.phase) || "");
+    if (p === "live" || p === "upcoming" || p === "done") return p;
+    if (!S || S.done) return "upcoming";
+    return EN.roundOpen(S) ? "live" : "upcoming";
+  }
+  /* الجولة شغالة دلوقتي (٩ لـ١٢)؟ ده اللي بيسمح بالمشاهدة. */
+  function watchOpen() { return !!(S && !S.done && phaseOf() === "live"); }
+  function stampOf(value) {
+    const n = num(value);
+    return n && n < 1e12 ? n * 1000 : n;
+  }
+  /* وقت حسم الجولة: من السيرفر، وإلا ٩ بالليل. */
+  function settledAt() {
+    return stampOf(S && (S.settledAt || S.settled_at)) || num(S && S.openAt) || 0;
+  }
+  /* آخر لحظة بتتعرض فيها نتايج الجولة: closeAt من السيرفر، وإلا نص الليل اللي بعد الفتح. */
+  function closeAt() {
+    const fromServer = stampOf(S && (S.closeAt || S.close_at));
+    if (fromServer) return fromServer;
+    const openAt = num(S && S.openAt);
+    return openAt ? cairoMidnight(openAt) : 0;
+  }
+  /* الماتش نفسه لسه شغال؟ (مدة الماتش من السيرفر، وإلا ٣ دقايق زي شاشة المشاهدة) */
+  function matchEndAt() {
+    const start = settledAt();
+    return start ? start + (Number(S && S.matchDurationMs) || 180000) : 0;
+  }
+  function liveNow() { const end = matchEndAt(); return !!end && Date.now() < end; }
+  /* ٩ بالليل الجاي: اللي الزرار بيعّد له وقت الجولة المقفولة. */
+  function countdownTo() {
+    const openAt = num(S && S.openAt);
+    if (openAt > Date.now()) return openAt;
+    try { return EN.nextOpenAt(Date.now()) || openAt || 0; } catch (e) { return openAt || 0; }
   }
   function shownRound() {
     const total = roundsTotal();
     const pick = Number(HUB_ROUND) || 0;
     if (pick >= 1 && pick <= total) return pick;
     const results = roundResults();
-    if (results.length) return Math.min(total, Number(results[results.length - 1].round) || 1);
+    if (results.length) {
+      const last = Math.min(total, Number(results[results.length - 1].round) || 1);
+      if (S.done) return last;
+      /* النتايج لحد ١٢ بالليل، وبعدها البوكس يقلب على الجولة اللي بعدها. */
+      const until = closeAt();
+      return (until && Date.now() < until) ? last : Math.min(total, last + 1);
+    }
     return Math.min(total, Number(S.round || 0) + (S.done ? 0 : 1)) || 1;
   }
   function fixturesHTML(round) {
@@ -465,16 +561,17 @@
       };
     });
   }
-  /* اسم زرار الماتش بيفرّق بين الحالتين: «مشاهدة مباشر» بس لو الجولة شغالة دلوقتي
-     فعلًا (نفس نافذة watchWindow اللي شاشة المشاهدة بتستخدمها). بعد ما النافذة تخلص
-     الماتش بقى صف متخزّن على السيرفر، فالزرار بيبقى «إعادة المباراة». الجولة اللي
-     لسه مفتحتش بيبقى زرارها مقفول ومكتوب عليه «مشاهدة» من غير كلمة «مباشر». */
-  function matchButtonLabel(openNow) {
-    if (!openNow) return "مشاهدة";
-    try {
-      if (S && watchWindow(S, null).mode === "live") return "مشاهدة مباشر";
-    } catch (e) { }
-    return "إعادة المباراة";
+  /* اسم زرار الماتش: «مشاهدة مباشر» من ٩ بالليل لحد ما الماتش يخلص فعليًا، وبعد كده
+     «مشاهدة». الجولة المقفولة مالهاش أي كلمة على الزرار — العدّاد بس. */
+  function matchButtonLabel() {
+    return liveNow() ? "مشاهدة مباشر" : "مشاهدة";
+  }
+  function matchButtonHTML(watching) {
+    if (!watching) {
+      return '<button type="button" class="ss-btn off ss-btn-wait" id="ssPlay" disabled>' +
+        '<em class="ss-clock" id="ssTimer">' + EN.countdown(countdownTo() - Date.now()) + '</em></button>';
+    }
+    return '<button type="button" class="ss-btn" id="ssPlay">' + matchButtonLabel() + '</button>';
   }
   /* بوكس الخصم: فريقي ضد الخصم. الجنب بيتحدد حسب صاحب الأرض — على أرضي فريقي
      على الشمال، وبرّه فريقي على اليمين. الجنبين قابلين للضغط: فريقي بيفتح
@@ -491,17 +588,14 @@
     const oppSide = side(opp.club, opp.rating, "ssVsOpp", " ss-vsside-opp");
     const mid = '<div class="ss-vsmid">' +
       '<button type="button" class="ss-vsshare" id="ssVsShare" aria-label="شارك الدوري" title="شارك الدوري">' + icon("share") + '</button>' +
-      '<span class="ss-vsscore"><b>ضد</b>' + (openNow
-        ? '<em class="ss-open">' + icon("play") + 'الجولة مفتوحة</em>'
-        : '<em class="ss-clock" id="ssTimer">' + EN.countdown(num(S.openAt) - Date.now()) + '</em>') + '</span></div>';
+      '<span class="ss-vsscore"><b>ضد</b></span></div>';
     /* في RTL أول عنصر بيظهر على اليمين، فترتيب العنصرين هو اللي بيحدد الجنب. */
     const row = match.mineHome ? (oppSide + mid + mineSide) : (mineSide + mid + oppSide);
     return '<section class="ss-hero ss-hero-vs">' +
       '<div class="ss-vsrow">' + row + '</div>' +
       '<div class="ss-hero-btns">' +
       '<button type="button" class="ss-btn ghost" id="ssNews">أخبار</button>' +
-      (openNow ? '<button type="button" class="ss-btn" id="ssPlay">' + matchButtonLabel(true) + '</button>'
-        : '<button type="button" class="ss-btn off" id="ssPlay" disabled>' + matchButtonLabel(false) + '</button>') +
+      matchButtonHTML(openNow) +
       '</div></section>';
   }
   function doneHero(row) {
@@ -659,6 +753,8 @@
         : seasonPitch(xi, me.formation, ratingOf, me.club);
     });
     paint('<div class="squad-screen ss-season-squad' + (open ? ' has-squad-sheet' : ' ss-bench-off') + '">' + pitch + '</div>', function () {
+      /* الجاهزية تحت كل لاعب — بتتحقن بعد الرسم لأن الكروت جاية من مكوّن اللعبة نفسه. */
+      paintCondBars(shown);
       el("ssBack").onclick = screenSeasonHub;
       const f = el("ssFormation");
       if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
@@ -1094,6 +1190,33 @@
       (ban ? '<span class="ss-ban">إيقاف</span>' : '') +
       '<span class="ss-cond ' + tone + '"><i style="width:' + cond + '%"></i></span></button>';
   }
+  /* شريط الجاهزية تحت كارت كل لاعب في «تشكيلتي» بتاعة الموسم (الأساسي والاحتياطي).
+     القيمة من نفس مصدرها في الموسم: EN.condOf(S, name) = state.cond، ونفس سلم ألوان
+     الجاهزية القديم (bad/low/mid/ok) اللي في css/season.css. */
+  function paintCondBars(benchShown) {
+    const scr = root().querySelector(".ss-season-squad");
+    if (!scr) return;
+    const xi = EN.myXI(S);
+    const add = function (slot, name) {
+      const card = slot.querySelector(".fc");
+      if (!card || !name || card.querySelector(".ss-cond")) return;
+      const cond = EN.condOf(S, name);
+      const tone = cond < 35 ? "bad" : cond < 55 ? "low" : cond < 75 ? "mid" : "ok";
+      const bar = document.createElement("span");
+      bar.className = "ss-cond " + tone;
+      bar.setAttribute("aria-label", "الجاهزية " + cond + "%");
+      bar.innerHTML = '<i style="height:' + cond + '%"></i>';
+      /* جوّه الكارت، شريط طولي على حدّه اليمين: الشكل ده مش بيغيّر مقاس الخانات. */
+      card.appendChild(bar);
+    };
+    scr.querySelectorAll('[data-squad-slot="starter"]').forEach(function (slot) {
+      add(slot, xi[Number(slot.dataset.index)] || "");
+    });
+    scr.querySelectorAll('[data-squad-slot="bench"]').forEach(function (slot) {
+      const p = (benchShown || [])[Number(slot.dataset.index)] || null;
+      add(slot, p ? p.n : "");
+    });
+  }
 
   /* ---------- ورقة اللاعب ----------
      الضغط على أي كارت في تشكيلة الموسم بيفتحها (زي شاشة «فريقي» بالظبط): الجاهزية،
@@ -1358,12 +1481,19 @@
       '<span class="ss-rep-form" dir="ltr">' + esc2(opp.formation) + '</span></div>' +
       seasonPitch(xi, opp.formation, oppRating, opp.club) + '</section>' +
       '</div>' +
-      '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssPlay2"' + (EN.roundOpen(S) ? '' : ' disabled') + '>' +
-      (EN.roundOpen(S) ? 'ابدأ الماتش' : 'الجولة لسه مقفولة') + '</button></div></main>',
+      '<div class="ss-sticky">' + matchButtonHTML(watchOpen()) + '</div></main>',
       function () {
         el("ssBack").onclick = screenSeasonHub;
         el("ssBench").onclick = function () { openOppBenchSheet(opp); };
-        const b = el("ssPlay2"); if (b && !b.disabled) b.onclick = playSeasonMatch;
+        const b = el("ssPlay"); if (b && !b.disabled) b.onclick = playSeasonMatch;
+        /* الجولة مقفولة: العدّاد بيتحرك على الزرار لحد ما تفتح. */
+        const timer = el("ssTimer");
+        if (timer && !watchOpen() && !S.done) {
+          tickTimer = setInterval(function () {
+            const left = countdownTo() - Date.now();
+            timer.textContent = EN.countdown(left > 0 ? left : 0);
+          }, 1000);
+        }
       });
   }
   /* احتياطي الخصم: اللي في القايمة وبره التشكيلة الأساسية. */
@@ -2201,18 +2331,29 @@
   }
   /* موسم GG على السيرفر: البذرة والخصم من السيرفر، والنتيجة بترجع منه.
      لو السيرفر مش متاح: رسالة واضحة والجولة ما بتتحسبش (مفيش مكافآت محلية). */
-  /* زرار «مشاهدة مباشر»: بنجيب ماتش الجولة من السيرفر الأول (هو اللي بيحسبه في ميعادها).
-     لو السيرفر لسه مبيخزنش الجولة دي، بنفتحها بالطريقة القديمة (تذكرة + إعادة محلية). */
+  /* زرار الماتش = مشاهدة بس. المستخدم مش بيلعب الجولة: السيرفر بيحسمها في ميعادها
+     (٩ بالليل)، فإحنا بنفتح الماتش اللي السيرفر سجّله ومش بنبدأ أي ماتش ولا بنحسب
+     أي نتيجة من الشاشة. لو السيرفر لسه ما سجّلش الجولة، بنقول للاعب يستنى وبنحدّث الحالة. */
   function playSeasonMatch() {
-    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
-      fetchReplay("season", { round: S.round + 1 }).then(function (out) {
-        const payload = replayPayload(pickRound(out, S.round + 1));
-        if (payload) return watchServerMatch(payload);
-        openSeasonTicket();
-      }, function () { openSeasonTicket(); });
-      return;
+    const round = Number(S.round || 0) + 1;
+    if (!window.ggSeasonServer || !window.ggSeasonServer.ready()) {
+      const cached = watchCacheGet(watchKey(round));
+      if (cached) return watchServerMatch(cached);
+      return toast("الماتش محتاج نت");
     }
-    startLocalSeasonWatch();
+    fetchReplay("season", { round: round }).then(function (out) {
+      const payload = replayPayload(pickRound(out, round));
+      if (payload) return watchServerMatch(payload);
+      const cached = watchCacheGet(watchKey(round));
+      if (cached) return watchServerMatch(cached);
+      /* لسه مفيش ماتش مسجّل للجولة دي: مفيش أي ماتش بيتولّد هنا. */
+      toast(liveNow() ? "الماتش شغال دلوقتي — استنى لحظة وجرّب تاني" : "النتيجة لسه ما وصلتش — بنحدّث الحالة");
+      pullSeasonState();
+    }, function () {
+      const cached = watchCacheGet(watchKey(round));
+      if (cached) return watchServerMatch(cached);
+      toast("الماتش محتاج نت");
+    });
   }
   /* المسار القديم: السيرفر بيدي بذرة الجولة، والنتيجة بترجع منه بعد الماتش */
   function openSeasonTicket() {
