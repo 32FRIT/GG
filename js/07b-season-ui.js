@@ -1803,7 +1803,7 @@
     if (/bad_price/.test(code)) return "السعر بعيد عن قيمة اللاعب";
     if (/no_season/.test(code)) return "مفيش موسم شغال";
     if (/scout/.test(code)) return "الكشافه مش متاحة دلوقتي";
-    if (/not_signed|session|jwt|401/.test(code)) return "الحساب مش متصل";
+    if (/not_signed|session|jwt|401/.test(code)) return "الجلسة انتهت — سجّل دخولك تاني";
     return fallback || "حصلت مشكلة، جرّب تاني";
   }
   function refreshMarket() { MARKET.transfer = null; MARKET.mine = null; MARKET.offers = null; }
@@ -3223,8 +3223,42 @@
   function lobbyErr(err) {
     const code = err && (err.code || err.message) ? String(err.code || err.message) : "";
     const key = code.split(":")[0].replace(/^join_|^leave_|^close_|^lobby_/, "");
+    /* 401 أو جلسة مرفوضة: «سجّل دخولك تاني»، مش «جرّب تاني». */
+    if (/not_signed_in|needs_relogin|token_rejected|invalid_jwt|jwt_expired|PGRST301|401/i.test(code)) {
+      return "الجلسة انتهت — سجّل دخولك تاني";
+    }
     return LOBBY_ERR[code] || LOBBY_ERR[key] || "حصلت مشكلة — جرّب تاني";
   }
+  /* الجلسة انتهت والسيرفر رافض التوكن: بوكس واحد واضح بدل «جرّب تاني» اللي مش هينفع.
+     «تسجيل الدخول» بيفتح دخول تاني بتاع اللعبة (إيميل + باسورد) والتقدم على الجهاز زي ما هو. */
+  let AUTH_LOST_AT = 0;
+  function showSessionLost() {
+    if (document.querySelector("[data-ss-authlost]")) return;
+    if (Date.now() - AUTH_LOST_AT < 8000) return;
+    AUTH_LOST_AT = Date.now();
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.setAttribute("data-ss-authlost", "");
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>الجلسة انتهت</b>' +
+      '<p>محتاج تسجّل دخولك تاني عشان تكمّل. تقدمك على الجهاز زي ما هو.</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn" data-login="1">تسجيل الدخول</button>' +
+      '<button type="button" class="ss-btn ghost" data-close="1">بعدين</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-close]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-login]").onclick = function () {
+      sheet.remove();
+      try {
+        if (window.ggCloud && typeof window.ggCloud.relogin === "function") return window.ggCloud.relogin();
+        if (window.ggCloud && typeof window.ggCloud.open === "function") return window.ggCloud.open();
+      } catch (e) { }
+    };
+  }
+  /* 07c بينادي الدالة دي أول ما أي نداء سيرفر يرجّع 401. */
+  window.__ggSeasonAuthLost = showSessionLost;
   function serverReady() {
     return !!(window.ggSeasonServer && typeof window.ggSeasonServer.ready === "function" && window.ggSeasonServer.ready());
   }
@@ -3438,24 +3472,48 @@
     const byClub = {};
     seats.forEach(function (s) { byClub[String(s.club || "").toLowerCase()] = s; });
     const clubs = EN.leagueClubs(leagueId);
+    /* الاسم العربي من قاموس اللعبة (data/gg-ar-names.js) — Everton و«إيفرتون» يوصلوا لنفس النادي. */
+    const arOf = function (name) {
+      try { return (typeof window.GGArName === "function") ? window.GGArName("club", name) : name; }
+      catch (e) { return name; }
+    };
     const cell = function (c) {
       const seat = byClub[String(c.club).toLowerCase()];
       const locked = !!seat;
       const owner = locked ? (seat.cpu ? "فريق متاخد" : (String(seat.name || "").trim() || "لاعب")) : "";
+      const hay = normSearch(c.club) + "|" + normSearch(arOf(c.club));
       return '<button type="button" class="ss-cg' + (locked ? ' off' : '') + '"' +
-        (locked ? ' disabled' : ' data-take="' + esc2(c.club) + '"') + '>' +
+        (locked ? ' disabled' : ' data-take="' + esc2(c.club) + '"') +
+        ' data-s="' + esc2(hay) + '">' +
         crest(c.club, 30) + '<b>' + esc2(c.club) + '</b>' +
         '<small>' + (locked ? esc2(owner) : 'متاح · تقييم ' + c.rating) + '</small></button>';
     };
     const sheet = document.createElement("div");
     sheet.className = "ss-sheet";
     sheet.innerHTML = '<div class="ss-sheet-box">' +
-      '<div class="ss-cg-head"><b>اختار فريقك</b>' +
+      '<div class="ss-cg-head">' +
+      '<input type="search" class="ss-cg-search" id="ssClubSearch" autocomplete="off" ' +
+        'placeholder="دوّر على فريق — Everton أو إيفرتون" aria-label="بحث عن فريق">' +
       '<button type="button" class="ss-cg-x" id="ssClubClose">إلغاء</button></div>' +
-      '<div class="ss-club-grid">' + clubs.map(cell).join("") + '</div></div>';
+      '<div class="ss-club-grid" id="ssClubGrid">' + clubs.map(cell).join("") + '</div>' +
+      '<p class="ss-empty" id="ssClubNone" hidden>مفيش فريق بالاسم ده</p></div>';
     document.body.appendChild(sheet);
     sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
     sheet.querySelector("#ssClubClose").onclick = function () { sheet.remove(); };
+    /* البحث بيفلتر الجريد وهو بيكتب (عربي أو إنجليزي)، والمقفولين بيفضلوا ظاهرين زي ما هما. */
+    const search = sheet.querySelector("#ssClubSearch");
+    const none = sheet.querySelector("#ssClubNone");
+    const filter = function () {
+      const q = normSearch(search.value);
+      let shown = 0;
+      sheet.querySelectorAll(".ss-cg").forEach(function (b) {
+        const hit = !q || String(b.dataset.s || "").indexOf(q) >= 0;
+        b.hidden = !hit;
+        if (hit) shown++;
+      });
+      none.hidden = shown > 0;
+    };
+    search.oninput = filter;
     sheet.querySelectorAll("[data-take]").forEach(function (b) {
       b.onclick = function () {
         const club = b.dataset.take;
@@ -3463,6 +3521,16 @@
         screenSeasonClubPreview(leagueId, club, { back: screenSeasonHub });
       };
     });
+  }
+  /* توحيد النص للبحث: حروف صغيرة، من غير تشكيل، وأ/إ/آ = ا، ى = ي، ة = ه. */
+  function normSearch(value) {
+    return String(value || "").toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/\s+/g, " ")
+      .trim();
   }
   /* الانسحاب من الدوري من شاشة الليجات: بناخد id الليج من الصف نفسه، مش من LOBBY. */
   function withdrawLeague(id) {

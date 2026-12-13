@@ -56,6 +56,9 @@
             if (!res.ok) {
               var err = new Error((out && (out.error || out.message)) || ("HTTP " + res.status));
               err.payload = out;
+              /* الحالة والكود: عليهم بنعرف إن الجلسة انتهت (401) ونعرض «سجّل دخولك تاني». */
+              err.status = res.status;
+              err.code = (out && (out.error_code || out.error || out.code)) || "";
               throw err;
             }
             return out;
@@ -69,14 +72,31 @@
       if (res && res.ok === false) {
         var err = new Error(res.error || "server_error");
         err.payload = res;
+        err.code = String(res.error || res.error_code || "");
         throw err;
       }
       return res || {};
     }, function (err) {
       online = false;
       lastError = (err && err.message) || "network";
+      if (authLost(err)) notifyAuthLost(err);
       throw err;
     });
+  }
+
+  /* 401 أو جلسة مرفوضة: دي مش «جرّب تاني»، دي جلسة انتهت — الشاشة بتعرض دخول تاني. */
+  function authLost(err) {
+    var status = Number(err && err.status) || 0;
+    var payload = (err && err.payload) || {};
+    var all = String((err && (err.code || err.message)) || "") + " " +
+      String(payload.error || "") + " " + String(payload.error_code || "") + " " + String(payload.detail || "");
+    if (status === 401) return true;
+    return /not_signed_in|needs_relogin|token_rejected|invalid_jwt|jwt_expired|PGRST301/i.test(all);
+  }
+  function notifyAuthLost(err) {
+    try {
+      if (typeof window.__ggSeasonAuthLost === "function") window.__ggSeasonAuthLost(err);
+    } catch (e) { }
   }
 
   /* ---------- السجل: كل تغيير في الماتش بيتسجل عشان السيرفر يعيد نفس الماتش ---------- */

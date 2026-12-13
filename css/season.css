@@ -580,7 +580,12 @@ html:has(.ss-lobby){overflow:auto}
 .ss-cg-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
   position:sticky; top:0; z-index:2; background:#07251b; padding:2px 0 6px}
 .ss-cg-x{border:1.5px solid var(--line); background:rgba(4,26,18,.62); color:var(--soft); font:inherit;
-  font-size:11.5px; font-weight:900; padding:6px 12px; border-radius:999px; cursor:pointer}
+  font-size:11.5px; font-weight:900; padding:6px 12px; border-radius:999px; cursor:pointer; flex:0 0 auto}
+/* بار البحث في شيت اختيار الفريق: عربي وإنجليزي، ويفلتر الجريد وهو بيكتب */
+.ss-cg-search{flex:1 1 auto; min-width:0; padding:8px 12px; border-radius:999px; border:1.5px solid var(--line);
+  background:rgba(4,26,18,.62); color:#eafff5; font:inherit; font-size:12.5px; font-weight:800}
+.ss-cg-search::placeholder{color:#7fa894; font-weight:700}
+.ss-cg-search:focus{outline:none; border-color:rgba(126,240,184,.55)}
 .ss-club-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 2px}
 .ss-cg{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 6px; border-radius:14px;
   border:1.5px solid var(--line); background:linear-gradient(160deg,#12543a,#072c1d); color:#eafff5;
@@ -588,6 +593,8 @@ html:has(.ss-lobby){overflow:auto}
 .ss-cg b{font-size:12px; font-weight:900; line-height:1.2}
 .ss-cg small{font-size:10px; color:var(--soft); line-height:1.2}
 .ss-cg.off{filter:grayscale(1); opacity:.45; cursor:default}
+/* [hidden] لازم يتغلّب على display:flex بتاع الكارت عشان الفلترة تشتغل */
+.ss-cg[hidden]{display:none !important}
 /* التلات بوكسات بيتقاسموا طول الشاشة بالتساوي، وكل واحد بيسكرول جواه لو الدوريات كتير */
 .ss-lg-wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:10px}
 /* البوكس نفسه هو اللي بيسكرول (مش القايمة اللي جواه)، عشان أي حد يقيس البوكس يلاقيه

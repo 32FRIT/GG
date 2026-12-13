@@ -1910,6 +1910,8 @@
     syncReplies: function () { return syncSupportReplies(); },
     sync: function () { return syncFromCloud("manual"); },
     signOut: function () { clearSession(); paintBadge("guest"); },
+    /* «دخول تاني»: الباسورد بس، من غير ما نمسح أي تقدم على الجهاز. */
+    relogin: reloginDialog,
     session: function () { return state.session; },
     /* نداء دالة على السيرفر بتوكن اللاعب (للمكافآت والباس). بيرفض لو مفيش تسجيل دخول. */
     rpc: function (name, body) {
