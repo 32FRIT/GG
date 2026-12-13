@@ -103,10 +103,7 @@
 .ss-th{color:var(--soft); font-size:10px; font-weight:800; border-bottom:1px solid var(--line)}
 .ss-tr+.ss-tr{border-top:1px solid rgba(126,240,184,.09)}
 .ss-tr.me{background:rgba(46,224,138,.12); border-radius:10px}
-/* صف الجدول بقى زرار بيفتح معاينة الفريق: بنشيل شكل الزرار الافتراضي وبنسيبه نفس الصف */
-button.ss-tr{width:100%; font:inherit; color:inherit; background:none; border:0; text-align:start; cursor:pointer;
-  -webkit-tap-highlight-color:transparent}
-button.ss-tr:active{background:rgba(126,240,184,.08)}
+/* صفوف الجدول عرض بس: مش أزرار ومش بتفتح أي حاجة. */
 .ss-tc-txt{display:flex; flex-direction:column; min-width:0; line-height:1.15}
 /* كروت المعاينة في فرق غير فريقي بتفتح بوكس «قدم سعر» */
 .ss-pv-card-tap{cursor:pointer}
