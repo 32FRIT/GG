@@ -3138,18 +3138,44 @@
        وتحته سطر واحد، وتحتهم البوكسات التلاتة. مفيش سكرول جوه الشاشة. */
     paint('<main class="ss ss-leagues">' +
       pageHeader("الليجات") +
-      '<p class="ss-lead">اختار دوري، خد فريق</p>' +
+      '<div class="ss-tabs" id="ssTabs">' + LEAGUE_TABS.map(function (t) {
+        return '<button type="button" data-lgtab="' + t.key + '"' +
+          (LEAGUES_TAB === t.key ? ' class="on"' : '') + '>' + t.label + '</button>';
+      }).join("") + '</div>' +
       '<div class="ss-lg-wrap" id="ssLeaguesBody"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
-      () => { el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); }; });
+      () => {
+        el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); };
+        root().querySelectorAll("#ssTabs [data-lgtab]").forEach(function (b) {
+          b.onclick = function () {
+            if (LEAGUES_TAB === b.dataset.lgtab) return;
+            LEAGUES_TAB = b.dataset.lgtab;
+            paintTabs();
+            paintLeagues();
+          };
+        });
+      });
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
-      /* الموسم بدأ خلاص: شاشة اللوبي بتتلغي، والدخول على مود الموسم بيروح على
-         فريقي في الموسم على طول — نفس اللي بيحصل بعد «جهّز فريقك». */
-      if (goToMyLiveSeason()) return;
+      /* شاشة الليجات بقت هي مدخل الموسم: مفيش قفز تلقائي للهب، دوريي في تبويب
+         «دورياتي» والدخول عليه من كارت الدوري نفسه. */
       paintLeagues();
     }, function (err) {
       const box = el("ssLeaguesBody");
       if (box) box.innerHTML = '<p class="ss-empty">' + esc2(lobbyErr(err)) + '</p>';
+    });
+  }
+  /* تبويبات شاشة الليجات: دورياتي / في حالة انتظار / بتلعب حاليا / انشاء دوري. */
+  const LEAGUE_TABS = [
+    { key: "mine", label: "دورياتي" },
+    { key: "wait", label: "في حالة انتظار" },
+    { key: "live", label: "بتلعب حاليا" },
+    { key: "open", label: "انشاء دوري" }
+  ];
+  let LEAGUES_TAB = "mine";
+  function paintTabs() {
+    root().querySelectorAll("#ssTabs [data-lgtab]").forEach(function (b) {
+      if (b.dataset.lgtab === LEAGUES_TAB) b.classList.add("on");
+      else b.classList.remove("on");
     });
   }
   /* موسمي أنا بدأ فعلًا (اللوبي status = live)؟ بنروح على شاشة فريقي في الموسم
@@ -3215,15 +3241,16 @@
         return leagueCard(it.league, it.counts, badgeOf(it), shareOf ? shareOf(it) : "");
       }).join("") + '</div></section>';
   }
+  /* كارت الدوري في الجريد: البادچ فوق يمين، وزرار المشاركة لو اللوبي في الانتظار. */
+  function leagueCell(it, badgeHTML, shareHTML, extra) {
+    return '<div class="ss-lg-cell">' + leagueCard(it.league, it.counts, badgeHTML, shareHTML || '') +
+      (extra || '') + '</div>';
+  }
   function paintLeagues() {
     const box = el("ssLeaguesBody");
     if (!box) return;
     stopTick();
     const g = leagueGroups();
-    if (!g.wait.length && !g.live.length && !g.open.length) {
-      box.innerHTML = '<p class="ss-empty">مفيش دوري جاهز</p>';
-      return;
-    }
     const now = Date.now();
     const waitBadge = function (it) {
       const until = prepUntilOf(it.row);
@@ -3237,17 +3264,42 @@
       return '<span class="ss-lg-chip live" title="عدّى ' + played + ' جولة من ' + total + '">' + played + '/' + total + '</span>';
     };
     const openBadge = function () { return '<span class="ss-lg-chip open">ابدأ</span>'; };
-    /* أيقونة المشاركة: في كارت اللوبي اللي في الانتظار بس، جنب شيب العدّاد */
+    /* أيقونة المشاركة على كل كارت دوري في كل التبويبات (كود الليج ثابت طول الموسم) */
     const shareOf = function (it) {
-      if (!it.row || it.row.id == null || it.row.status !== "wait") return "";
+      if (!it.row || it.row.id == null) return "";
       return '<button type="button" class="ss-lg-share" data-share="' + esc2(it.league.id) +
         '" aria-label="شارك الدوري" title="شارك الدوري">' + icon("share") + '</button>';
     };
-    box.innerHTML = leagueBox("في حالة انتظار", g.wait, waitBadge, shareOf) +
-      leagueBox("الدوريات اللي بتلعب حالياً", g.live, liveBadge) +
-      leagueBox("اللي لسه ما بدأش", g.open, openBadge);
+    /* تبويب «دورياتي»: الدوري اللي أنا فيه في بوكس لوحده، ومعه «انسحاب». */
+    if (LEAGUES_TAB === "mine") {
+      const row = myLobbyRow();
+      if (!row) {
+        box.innerHTML = '<p class="ss-empty">انت مش في دوري لسه — من تبويب «انشاء دوري» تختار دوري وتاخد فريق.</p>';
+        return;
+      }
+      const league = EN.leagueById(row.league) || { id: row.league, ar: row.league, name: row.league, clubs: [], logo: "" };
+      const it = { league: league, row: row, counts: EN.lobbyCounts(row) };
+      const badge = row.status === "live" ? liveBadge(it) : waitBadge(it);
+      const out = '<button type="button" class="ss-btn danger ss-lg-out" data-out="' + esc2(row.id) + '">انسحاب</button>';
+      box.innerHTML = '<div class="ss-lg-grid ss-lg-grid-1">' +
+        leagueCell(it, badge, shareOf(it), out) + '</div>';
+      wireLeagues();
+      if (row.status !== "live") tickTimer = setInterval(tickLeagueClocks, 1000);
+      return;
+    }
+    const items = LEAGUES_TAB === "wait" ? g.wait : (LEAGUES_TAB === "live" ? g.live : g.open);
+    if (!items.length) {
+      box.innerHTML = '<p class="ss-empty">' + (LEAGUES_TAB === "wait" ? "مفيش دوري مستني لاعبين دلوقتي"
+        : LEAGUES_TAB === "live" ? "مفيش دوري بيلعب دلوقتي"
+        : "كل الدوريات فيها لوبيهات — بص على «في حالة انتظار»") + '</p>';
+      return;
+    }
+    const badgeOf = LEAGUES_TAB === "wait" ? waitBadge : (LEAGUES_TAB === "live" ? liveBadge : openBadge);
+    box.innerHTML = '<div class="ss-lg-grid">' + items.map(function (it) {
+      return leagueCell(it, badgeOf(it), shareOf(it));
+    }).join("") + '</div>';
     wireLeagues();
-    if (g.wait.length) tickTimer = setInterval(tickLeagueClocks, 1000);
+    if (LEAGUES_TAB === "wait") tickTimer = setInterval(tickLeagueClocks, 1000);
   }
   /* العدّاد التنازلي بيتحدّث كل ثانية، وبيقف لوحده لما مفيش وقت باقي */
   function tickLeagueClocks() {
@@ -3262,7 +3314,37 @@
     });
     if (!running) stopTick();
   }
+  /* الانسحاب من الدوري من شاشة الليجات: بناخد id الليج من الصف نفسه، مش من LOBBY. */
+  function withdrawLeague(id) {
+    if (!id) return;
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>تنسحب من الدوري؟</b>' +
+      '<p>فريقك ومكانك هيتسيبوا فاضيين، ولو رجعت ممكن تلاقي الفريق ده اتاخد.</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn danger" data-yes="1">انسحاب</button>' +
+      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-yes]").onclick = function () {
+      sheet.remove();
+      window.ggSeasonServer.leaveLobby(id).then(function () {
+        LOBBY = null;
+        toast("انسحبت من الليج");
+        return window.ggSeasonServer.lobbies().then(function (res) {
+          LEAGUE_ROWS = (res && res.lobbies) || [];
+          paintLeagues();
+        }, function () { paintLeagues(); });
+      }, function (err) { toast(lobbyErr(err)); });
+    };
+  }
   function wireLeagues() {
+    root().querySelectorAll("[data-out]").forEach(function (b) {
+      b.onclick = function (ev) { ev.stopPropagation(); withdrawLeague(b.dataset.out); };
+    });
     root().querySelectorAll("[data-lg]").forEach(function (b) {
       const open = function (ev) {
         if (ev && ev.target && ev.target.closest && ev.target.closest("[data-share]")) return;

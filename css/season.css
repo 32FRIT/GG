@@ -551,6 +551,25 @@ html:has(.ss-lobby){overflow:auto}
 /* البوكسات التلاتة (في حالة انتظار / بتلعب حالياً / لسه ما بدأش) */
 .ss-leagues > .hdr{margin:0 2px}
 .ss-leagues > .hdr, .ss-leagues > .ss-lead{flex:0 0 auto}
+/* ---------- تبويبات شاشة الليجات: دورياتي / في حالة انتظار / بتلعب حاليا / انشاء دوري ---------- */
+.ss-tabs{display:flex; gap:6px; flex:0 0 auto; padding:0 2px 8px}
+.ss-tabs button{flex:1 1 0; min-width:0; min-height:40px; padding:6px 3px; border-radius:12px; border:1.5px solid var(--line);
+  background:rgba(4,26,18,.62); color:var(--soft); font:inherit; font-size:10.5px; font-weight:900; line-height:1.2;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  white-space:normal; overflow:hidden; cursor:pointer}
+.ss-tabs button.on{background:linear-gradient(180deg,#a9ffd4,#2ee08a 55%,#0f9c63); color:#04130b; border-color:#04281a}
+/* جوه كل تبويب: جريد (٢ في الصف) مش صفوف طويلة تحت بعض */
+.ss-lg-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 2px 10px}
+.ss-lg-grid-1{grid-template-columns:1fr}
+.ss-lg-cell{display:flex; flex-direction:column; gap:6px; min-width:0}
+.ss-lg-grid .ss-pick{position:relative; flex-direction:column; align-items:flex-start; gap:6px; padding:10px; border-radius:14px}
+.ss-lg-grid .ss-pick-logo{width:32px; height:32px}
+.ss-lg-grid .ss-pick-txt b{font-size:12.5px; line-height:1.25}
+.ss-lg-grid .ss-pick-txt small{display:block; font-size:10px; margin-top:2px}
+.ss-lg-grid .ss-lg-chip{position:absolute; top:8px; left:8px}
+/* زرار المشاركة في مساره جوه الكارت (مش فوق النص) */
+.ss-lg-grid .ss-lg-share{position:static; align-self:flex-start; margin-top:2px}
+.ss-lg-out{width:100%; padding:8px 6px; font-size:12px}
 /* التلات بوكسات بيتقاسموا طول الشاشة بالتساوي، وكل واحد بيسكرول جواه لو الدوريات كتير */
 .ss-lg-wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:10px}
 /* البوكس نفسه هو اللي بيسكرول (مش القايمة اللي جواه)، عشان أي حد يقيس البوكس يلاقيه
