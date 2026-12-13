@@ -152,6 +152,9 @@
   function offerCreate(listingId, price) { return call("offer_create", { listingId: listingId, price: price }); }
   function offerCounter(id, price) { return call("offer_counter", { id: id, price: price }); }
   function offerAccept(id) { return call("offer_accept", { id: id }); }
+  function offerBuyNow(listingId) { return call("offer_buy_now", { listingId: listingId }); }
+  function playerQuote(name, club) { return call("player_quote", { name: name, club: club || "" }); }
+  function offerByPlayer(name, club, price) { return call("offer_by_player", { name: name, club: club || "", price: price }); }
   function offerClose(id, reason) { return call("offer_close", { id: id, reason: reason }); }
   function offerSeen(id) { return call("offer_seen", { id: id }); }
   function offersList() { return call("offers_list", {}); }
@@ -251,7 +254,7 @@
     play: play, finish: finish, claim: claim, abandon: abandon,
     scoutRoll: scoutRoll, scoutSign: scoutSign, listPlayer: listPlayer, cancelListing: cancelListing,
     listings: listings, myListings: myListings, stats: stats,
-    offerCreate: offerCreate, offerCounter: offerCounter, offerAccept: offerAccept,
+    offerCreate: offerCreate, offerCounter: offerCounter, offerAccept: offerAccept, offerBuyNow: offerBuyNow, playerQuote: playerQuote, offerByPlayer: offerByPlayer,
     offerClose: offerClose, offerSeen: offerSeen, offersList: offersList,
     lobbies: lobbies, openLobby: openLobby, joinLobby: joinLobby, leaveLobby: leaveLobby,
     lobbyState: lobbyState, closeLobby: closeLobby,
@@ -524,7 +527,7 @@
     if (!s || s.__ggSeasonSync) return;
     ["boot", "start", "xi", "train", "swap", "play", "finish", "claim",
       "scoutRoll", "scoutSign", "listPlayer", "cancelListing", "stats",
-      "offerCreate", "offerCounter", "offerAccept", "offerClose"].forEach(function (name) {
+      "offerCreate", "offerCounter", "offerAccept", "offerBuyNow", "playerQuote", "offerByPlayer", "offerClose"].forEach(function (name) {
       var orig = s[name];
       if (typeof orig !== "function") return;
       s[name] = function () {

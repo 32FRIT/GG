@@ -1045,7 +1045,7 @@
     const sync = function () {
       const raw = input.value.trim();
       const value = Math.floor(Number(raw));
-      const valid = raw !== "" && Number.isFinite(value) && EN.listPriceAllowed(player.r, value);
+      const valid = raw !== "" && Number.isFinite(value) && inBand(value);
       input.classList.toggle("is-bad", raw !== "" && !valid);
       ok.disabled = !valid;
     };
@@ -1057,7 +1057,7 @@
     overlay.querySelector("#ssListCancel").onclick = close;
     ok.onclick = function () {
       const value = Math.floor(Number(input.value.trim()));
-      if (!Number.isFinite(value) || !EN.listPriceAllowed(player.r, value)) return;
+      if (!inBand(value)) return;
       ok.disabled = true;
       ok.textContent = "بنعرض...";
       window.ggSeasonServer.listPlayer(name, value).then(function (out) {
@@ -1410,6 +1410,9 @@
         root().querySelectorAll("[data-listing]").forEach(b => {
           b.onclick = function () { openNegotiateDialog(b.dataset.listing); };
         });
+        root().querySelectorAll("[data-buy-now]").forEach(b => {
+          b.onclick = function () { openBuyNowDialog(b.dataset.buyNow); };
+        });
         root().querySelectorAll("[data-cancel]").forEach(b => {
           b.onclick = function () { doCancelListing(b.dataset.cancel); };
         });
@@ -1536,7 +1539,10 @@
       return '<div class="ss-trow"><span class="ss-tcard">' + cardFor(l.n, "", l.r) + '</span>' +
         '<span class="ss-ttxt"><b>' + esc2(l.n) + '</b><small>' + esc2(l.role || "") + ' · تقييم ' + l.r +
         (l.at ? " · " + sinceText(l.at) : "") + '</small><em>' + l.price + '</em></span>' +
-        '<button type="button" class="ss-mini" data-listing="' + esc2(l.id) + '">تفاوض</button></div>';
+        '<span class="ss-row-acts">' +
+        '<button type="button" class="ss-mini" data-buy-now="' + esc2(l.id) + '">شراء</button>' +
+        '<button type="button" class="ss-mini ghost" data-listing="' + esc2(l.id) + '">تفاوض</button>' +
+        '</span></div>';
     }).join("") + '</div>';
   }
 
@@ -1661,6 +1667,47 @@
     });
   }
 
+  /* ---------- الشراء الفوري للمعروض ---------- */
+  function openBuyNowDialog(listingId) {
+    if (!serverReady()) return toast("سجّل دخول عشان تشتري");
+    const l = listingOf(findListingRow(listingId));
+    if (!l) return toast("العرض ده اتقفل");
+    const after = num(S.budget) - l.price;
+    const overlay = document.createElement("div");
+    overlay.className = "ss-sheet ss-sheet-center";
+    overlay.innerHTML = '<div class="ss-sheet-box">' +
+      '<div class="ss-sheet-head"><div class="ss-sheet-card">' + cardFor(l.n, "", l.r) + '</div>' +
+      '<b>' + esc2(l.n) + '</b><button type="button" data-x="1">✕</button></div>' +
+      '<div class="ss-sheet-stats"><span>التقييم <b>' + l.r + '</b></span>' +
+      '<span>السعر <b>' + l.price + '</b></span>' +
+      '<span class="' + (after < 0 ? "bad" : "") + '">بعد الشراء <b>' + after + '</b></span></div>' +
+      (after < 0 ? '<p class="ss-note">ميزانية الموسم مش كافيه.</p>'
+        : '<p class="ss-note">الشراء بسعر العرض على طول من غير تفاوض. اللاعب بيوصل فريقك فورًا.</p>') +
+      '<button type="button" class="ss-btn' + (after < 0 ? " off" : "") + '" data-ok="1"' + (after < 0 ? " disabled" : "") + '>شراء بـ' + l.price + '</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.onclick = ev => { if (ev.target === overlay) overlay.remove(); };
+    overlay.querySelector("[data-x]").onclick = () => overlay.remove();
+    const ok = overlay.querySelector("[data-ok]");
+    if (!ok) return;
+    ok.onclick = function () {
+      if (ok.disabled) return;
+      ok.disabled = true;
+      ok.textContent = "بنشتري...";
+      window.ggSeasonServer.offerBuyNow(l.id).then(function (out) {
+        overlay.remove();
+        if (out && out.state) { S = out.state; EN.save(S); }
+        refreshMarket();
+        toast(out && out.delivered === false ? "تم الشراء — اللاعب هيوصل أول ما تفتح اللعبة" : "ضميت " + l.n);
+        screenSeasonMarket();
+      }, function (err) {
+        ok.disabled = false;
+        ok.textContent = "شراء بـ" + l.price;
+        toast(serverErrorText(err, "مش قدرنا نكمل الشراء"));
+      });
+    };
+  }
+
   /* ---------- التفاوض: قدم سعر / اكتب سعرك ---------- */
   function findListingRow(id) {
     const rows = MARKET.transfer || [];
@@ -1670,7 +1717,7 @@
     const rows = MARKET.offers || [];
     return rows.map(offerOf).filter(Boolean).find(o => o.id === String(id)) || null;
   }
-  function openNegotiateDialog(listingId, offerId, prefill) {
+  function openNegotiateDialog(listingId, offerId, prefill, unlisted) {
     if (!serverReady()) return toast("سجّل دخول عشان تفاوض على لاعب");
     let player = null, title = "";
     if (offerId) {
@@ -1679,19 +1726,25 @@
       if (!o.live) return toast("المعاملة دي اتقفلت");
       player = { n: o.n, role: o.role, r: o.r, price: o.price };
       title = "اكتب سعرك";
+    } else if (unlisted) {
+      /* لاعب مش معروض: السعر والتقييم جايين من كوتيشن السيرفر لصاحب اللاعب */
+      player = { n: unlisted.n, role: "", r: Number(unlisted.r) || 0, price: Number(unlisted.price) || 0 };
+      title = "قدم سعر";
     } else {
       const l = listingOf(findListingRow(listingId));
       if (!l) return toast("العرض ده اتقفل");
       player = { n: l.n, role: l.role, r: l.r, price: l.price };
       title = "قدم سعر";
     }
-    const band = EN.listBand(player.r);
+    const band = (unlisted && unlisted.min > 0)
+      ? { min: Number(unlisted.min) || 0, max: Number(unlisted.max) || 0 }
+      : EN.listBand(player.r);
     const overlay = document.createElement("div");
     /* بوكس «قدم سعر» في نص الشاشة، مش ملزوق تحت */
     overlay.className = "ss-sheet ss-sheet-center";
     overlay.innerHTML = '<div class="ss-sheet-box">' +
       '<b>' + esc2(title) + ' · ' + esc2(player.n) + '</b>' +
-      '<p class="ss-note">سعره المعروض ' + player.price + '، وتقييمه ' + player.r + '. السعر من ' + band.min + ' لـ' + band.max + '.</p>' +
+      '<p class="ss-note">' + (unlisted ? "سعره" : "سعره المعروض") + ' ' + player.price + '، وتقييمه ' + player.r + '. السعر من ' + band.min + ' لـ' + band.max + '.</p>' +
       '<input class="ss-price-input" id="ssOfferPrice" type="number" inputmode="numeric" min="' + band.min + '" step="50" dir="ltr" placeholder="السعر" aria-label="السعر">' +
       '<div class="ss-offer-btns">' +
       '<button type="button" class="ss-btn" id="ssOfferOk" disabled>' + (offerId ? "ابعت سعرك" : "قدّم العرض") + '</button>' +
@@ -1709,6 +1762,11 @@
       ok.disabled = !valid;
     };
     input.oninput = sync;
+    const inBand = function (v) {
+      if (!Number.isFinite(v) || v <= 0) return false;
+      if (unlisted) return v >= band.min && v <= band.max;
+      return EN.listPriceAllowed(player.r, v);
+    };
     const startPrice = Number.isFinite(Number(prefill)) && Number(prefill) > 0 ? Math.round(Number(prefill)) : player.price;
     input.value = String(startPrice);
     sync();
@@ -1722,13 +1780,16 @@
       ok.disabled = true;
       ok.textContent = "بنبعت...";
       const srv = window.ggSeasonServer;
-      const job = offerId ? srv.offerCounter(offerId, value) : srv.offerCreate(listingId, value);
+      const job = unlisted
+        ? srv.offerByPlayer(unlisted.n, unlisted.club, value)
+        : (offerId ? srv.offerCounter(offerId, value) : srv.offerCreate(listingId, value));
       job.then(function (out) {
         close();
         if (out && out.state) { S = out.state; EN.save(S); }
         refreshMarket();
         toast(offerId ? "بعتنا سعرك" : "العرض اتبعت — المبلغ محجوز من ميزانيتك");
-        screenSeasonMarket();
+        /* العرض على لاعب مش معروض بيتبعت من شاشة النادي: مانقفزش للسوق */
+        if (!unlisted) screenSeasonMarket();
       }, function (err) {
         ok.disabled = false;
         ok.textContent = offerId ? "ابعت سعرك" : "قدّم العرض";
@@ -3213,24 +3274,53 @@
   }
   /* الضغط على لاعب في معاينة فريق تاني بيفتح بوكس «قدم سعر» بتاع سوق الموسم
      (نفس التفاوض). بنجيب معرّف العرض من عروض السوق اللي على السيرفر. */
-  function openOfferForPlayer(name) {
+  /* كليك على أي لاعب في أي نادي: بوكس بسعره، وتحته «تفاوض» (و«شراء» لو اللاعب معروض). */
+  function openOfferForPlayer(name, club) {
     if (!name) return;
     if (!serverReady()) return toast("سجّل دخول عشان تفاوض على لاعب");
     const srv = window.ggSeasonServer;
-    const use = function (rows) {
-      const hit = (rows || []).map(listingOf).filter(Boolean).find(function (l) { return l.n === name; });
-      if (!hit || !hit.id) return toast("اللاعب مش معروض في السوق");
-      openNegotiateDialog(hit.id);
-    };
-    if (Array.isArray(MARKET.transfer) && MARKET.transfer.length) return use(MARKET.transfer);
-    toast("بنجيب عروض السوق…");
-    srv.listings().then(function (out) {
-      const rows = Array.isArray(out && out.listings) ? out.listings : [];
-      MARKET.transfer = rows;
-      use(rows);
-    }, function () { toast("السوق مش متاح دلوقتي"); });
+    const none = function () { return null; };
+    const jobs = [
+      (typeof srv.listings === "function") ? srv.listings(name).then(function (o) { return o; }, none) : Promise.resolve(null),
+      (typeof srv.playerQuote === "function") ? srv.playerQuote(name, club).then(function (o) { return o; }, none) : Promise.resolve(null)
+    ];
+    toast("بنجيب سعر " + name + "…");
+    Promise.all(jobs).then(function (res) {
+      const rows = (res[0] && Array.isArray(res[0].listings)) ? res[0].listings : [];
+      if (rows.length) MARKET.transfer = rows;
+      const hit = rows.map(listingOf).filter(Boolean).find(function (l) { return l.n === name; }) || null;
+      const quote = (res[1] && res[1].quote) || null;
+      if (!hit && !quote) return toast("مش عارفين سعر " + name + " دلوقتي");
+      const rating = hit ? hit.r : (Number(quote.r) || 0);
+      const price = hit ? hit.price : (Number(quote.fair) || 0);
+      const overlay = document.createElement("div");
+      overlay.className = "ss-sheet ss-sheet-center";
+      overlay.innerHTML = '<div class="ss-sheet-box">' +
+        '<div class="ss-sheet-head"><div class="ss-sheet-card">' + cardFor(name, club || "", rating) + '</div>' +
+        '<b>' + esc2(name) + '</b><button type="button" data-x="1">✕</button></div>' +
+        '<div class="ss-sheet-stats"><span>التقييم <b>' + rating + '</b></span>' +
+        '<span>السعر <b>' + price + '</b></span>' +
+        (hit ? '' : '<span>مداك <b>' + quote.min + '–' + quote.max + '</b></span>') + '</div>' +
+        '<div class="ss-offer-btns">' +
+        (hit ? '<button type="button" class="ss-btn" data-buy="1">شراء</button>' : '') +
+        '<button type="button" class="ss-btn' + (hit ? ' ghost' : '') + '" data-neg="1">تفاوض</button>' +
+        '</div></div>';
+      document.body.appendChild(overlay);
+      const close = function () { overlay.remove(); };
+      overlay.onclick = function (ev) { if (ev.target === overlay) close(); };
+      overlay.querySelector("[data-x]").onclick = close;
+      const neg = overlay.querySelector("[data-neg]");
+      if (neg) neg.onclick = function () {
+        close();
+        if (hit) return openNegotiateDialog(hit.id);
+        openNegotiateDialog("", "", 0, { n: name, club: club || "", r: rating, price: price,
+          min: quote.min, max: quote.max });
+      };
+      const buy = overlay.querySelector("[data-buy]");
+      if (buy) buy.onclick = function () { close(); openBuyNowDialog(hit.id); };
+    });
   }
-  function wirePreviewCards(container, allowOffer) {
+  function wirePreviewCards(container, allowOffer, club) {
     if (!container || !allowOffer) return;
     container.querySelectorAll(".fc").forEach(function (card) {
       const sr = card.querySelector(".sr");
@@ -3240,7 +3330,7 @@
       card.addEventListener("click", function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        openOfferForPlayer(name);
+        openOfferForPlayer(name, club);
       });
     });
   }
@@ -3331,7 +3421,7 @@
         screenSeasonLobby(leagueId);
       };
       /* كروت اللاعبين قابلة للضغط في فرق غير فريقي: بوكس «قدم سعر». */
-      try { wirePreviewCards(root().querySelector(".ss-pv-screen"), !isMyClub); } catch (e) { }
+      try { wirePreviewCards(root().querySelector(".ss-pv-screen"), !isMyClub, shownClub); } catch (e) { }
       const sign = el("ssPvSign");
       if (sign) sign.onclick = function () { joinSeat(clubName); };
       const prepBtn = el("ssPvPrep");
@@ -3586,17 +3676,10 @@
     const name = String(playerName || "");
     if (!name) return Promise.resolve(false);
     if (!serverReady()) { toast("سجّل دخول عشان تفاوض على لاعب"); return Promise.resolve(false); }
-    const srv = window.ggSeasonServer;
-    if (!srv || typeof srv.listings !== "function") return Promise.resolve(false);
-    return srv.listings(name).then(function (out) {
-      const rows = (out && Array.isArray(out.listings)) ? out.listings : [];
-      const same = rows.filter(r => String(r.n || r.player_name) === name);
-      const match = same.filter(r => !clubName || !String(r.club || "") || String(r.club) === String(clubName))[0] || same[0] || null;
-      if (!match) { toast(name + " مش معروض للبيع دلوقتي"); return false; }
-      MARKET.transfer = rows;
-      openNegotiateDialog(match.id, "", price);
-      return true;
-    }, function () { toast("مش قدرنا نجيب عرض اللاعب دلوقتي"); return false; });
+    if (!window.ggSeasonServer) return Promise.resolve(false);
+    /* معروض أو لأ: نفس البوكس — سعره وتحته «تفاوض» (و«شراء» لو معروض) */
+    openOfferForPlayer(name, String(clubName || ""));
+    return Promise.resolve(true);
   }
   window.GGSeasonMarket = { offerBox: offerBox };
 
