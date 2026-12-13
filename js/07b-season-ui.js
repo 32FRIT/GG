@@ -2259,7 +2259,6 @@
       '<span><b>' + counts.humans + '</b>عدد اللاعبين</span>' +
       '<span><b>' + counts.free + '</b>أماكن متاحة</span>' +
       '</div>' +
-      (mine && st.key !== "done" ? actsHTML(mine) : '') +
       '</section>';
 
     const takenHTML = taken.length
@@ -2267,7 +2266,7 @@
         return '<button type="button" class="ss-seat' + (s.me ? ' me' : '') + '" data-seat="' + esc2(s.club) + '">' + crest(s.club, 28) +
           '<span class="ss-seat-txt"><b>' + esc2(s.club) + '</b>' +
           (s.cpu ? '' : '<small>' + esc2(s.name || 'لاعب') + '</small>') + '</span>' +
-          (s.me ? '<span class="ss-seat-tag you">أنت</span>' : '') +
+          (s.me ? '<span class="ss-seat-leave" role="button" tabindex="0" data-leave="1">انسحاب</span>' : '') +
           '</button>';
       }).join("")
       : '<p class="ss-empty">محدش خد فريق لسه</p>';
@@ -2281,7 +2280,7 @@
       }).join("")
       : '<p class="ss-empty">مفيش فريق فاضي</p>';
 
-    const acts = (mine && st.key !== "done") ? actsHTML(mine) : '';
+    const acts = '';
 
     const shareCode = seasonCode(LOBBY);
     paint('<main class="ss ss-lobby">' +
@@ -2306,10 +2305,8 @@
             clock.textContent = EN.countdown(ms);
           }, 1000);
         }
-        const prep = el("ssLobbyPrep");
-        if (prep) prep.onclick = function () { prepSeason(mine ? mine.club : null); };
-        const leave = el("ssLobbyLeave");
-        if (leave) leave.onclick = function () { confirmWithdraw(); };
+        const prep = null;
+        const leave = null;
         /* أي فريق في اللوبي — متاح أو متأكد — بيفتح معاينته لما تدوس عليه.
            مستمع واحد على الشاشة نفسها بدل ربط كل زرار لوحده، عشان الضغطة ما
            تضيعش لو القايمة اتعاد رسمها. العقد هو اللي بيحجز، مش الدوسة. */
@@ -2317,6 +2314,8 @@
         if (lobbyRoot && !lobbyRoot.dataset.seatTap) {
           lobbyRoot.dataset.seatTap = "1";
           lobbyRoot.addEventListener("click", function (ev) {
+            const leaveNode = ev.target && ev.target.closest ? ev.target.closest("[data-leave]") : null;
+            if (leaveNode) { confirmWithdraw(); return; }
             const node = ev.target && ev.target.closest ? ev.target.closest("[data-seat],[data-take]") : null;
             if (!node) return;
             const club = node.dataset.seat || node.dataset.take;
@@ -2326,12 +2325,9 @@
       });
   }
 
-  /* أزرار «جهّز فريقك / انسحاب» جوه بوكس العدّاد، فوق الفرق اللي اتأكدت */
-  function actsHTML() {
-    return '<nav class="ss-acts ss-lobby-acts ss-lobby-acts-in">' +
-      '<button type="button" class="ss-btn" id="ssLobbyPrep">جهّز فريقك</button>' +
-      '<button type="button" class="ss-btn ghost ss-danger" id="ssLobbyLeave">انسحاب</button></nav>';
-  }
+  /* أزرار «جهّز فريقك / انسحاب» كانوا هنا جوه بوكس العدّاد. طارق طلب:
+     الانسحاب بقى زرار صغير أحمر في صف فريقه في جدول الليج، و«جهّز فريقك»
+     بقى جوه شاشة تشكيلة فريقه (شوف screenSeasonClubPreview). */
 
   /* ---------- معاينة فريق ----------
      تشكيلة الفريق اللي اتضغط عليه على الملعب. لو السيرفر باعت تشكيلة صاحبها
@@ -2401,9 +2397,16 @@
     const pitch = (typeof squadPitchHTML === "function")
       ? squadPitchHTML({ formation: formation, starters: xi, bench: [] }, metaHTML)
       : seasonPitch(xi, formation, ratingOf, clubName);
-    /* زرار العقد بيظهر بس لفريق فاضي وانت لسه مش مأخد فريق في الليج ده */
+    /* زرار العقد بيظهر بس لفريق فاضي وانت لسه مش مأخد فريق في الليج ده.
+       ولو الفريق اللي مفتوح هو فريقك، بيظهر مكانه «جهّز فريقك» (مكانه هنا بقى،
+       مش تحت في اللوبي). */
     const canSign = !seat && !EN.lobbyMine(LOBBY);
-    const footHTML = canSign ? '<button type="button" class="ss-btn ss-pv-sign" id="ssPvSign">امضي العقد</button>' : '';
+    const mineSeat = EN.lobbyMine(LOBBY);
+    const isMyClub = !!(mineSeat && mineSeat.club &&
+      String(mineSeat.club).toLowerCase() === String(clubName || "").toLowerCase());
+    const footHTML = isMyClub
+      ? '<button type="button" class="ss-btn ss-pv-prep" id="ssPvPrep">جهّز فريقك</button>'
+      : (canSign ? '<button type="button" class="ss-btn ss-pv-sign" id="ssPvSign">امضي العقد</button>' : '');
     paint('<div class="squad-screen ss-pv-screen">' +
       pageHeader(clubName) +
       pitch + benchHTML + footHTML +
@@ -2411,6 +2414,8 @@
       el("bk").onclick = function () { screenSeasonLobby(leagueId); };
       const sign = el("ssPvSign");
       if (sign) sign.onclick = function () { joinSeat(clubName); };
+      const prepBtn = el("ssPvPrep");
+      if (prepBtn) prepBtn.onclick = function () { prepSeason(isMyClub ? clubName : null); };
       try {
         if (typeof window.ggFitCoordCards === "function") {
           const fit = function () { try { window.ggFitCoordCards(root()); } catch (e) { } fitPreviewLayer(); };
@@ -2443,6 +2448,37 @@
      المعلومات. بنزحزح الطبقة جوه المساحة اللي تحت السطر وبس، ونصغّرها لو لازم
      عشان آخر صف ما يتقطعش. */
   function fitPreviewLayer() {
+    /* مساحة الملعب في المعاينة: الصف الأول ما يدخلش في سطر الدوري/الخطة،
+       وآخر صف ما يدخلش في بوكس الاحتياطي. بنقيسهم من الشاشة نفسها. */
+    const scr = root().querySelector(".ss-pv-screen");
+    const anyPitch = scr && scr.querySelector(".squad-pitch");
+    if (anyPitch) {
+      const pr0 = anyPitch.getBoundingClientRect();
+      const strip0 = scr.querySelector(".squad-substrip");
+      const bench0 = scr.querySelector(".ss-pv-bench");
+      if (strip0) {
+        const stripBottom = strip0.getBoundingClientRect().bottom;
+        let top = Math.round(stripBottom - pr0.top + 8);
+        if (top > 0) {
+          anyPitch.style.setProperty("--ss-pv-top", top + "px");
+          /* الصف الأول ممكن يطلع فوق صفه (الكارت أطول من الصف): بنقيس التداخل
+             الحقيقي ونزوّد الحشو بمقداره */
+          for (let pass = 0; pass < 3; pass++) {
+            const firsts = Array.prototype.map.call(anyPitch.querySelectorAll(".pitch-row:first-of-type .squad-slot, .coord-slot"),
+              function (s) { return s.getBoundingClientRect().top; });
+            if (!firsts.length) break;
+            const over = Math.ceil(stripBottom + 6 - Math.min.apply(null, firsts));
+            if (over <= 0) break;
+            top += over;
+            anyPitch.style.setProperty("--ss-pv-top", top + "px");
+          }
+        }
+      }
+      if (bench0) {
+        const bottom = Math.round(pr0.bottom - bench0.getBoundingClientRect().top + 10);
+        if (bottom > 0 && Math.abs((parseFloat(anyPitch.style.getPropertyValue("--ss-pv-bottom")) || 0) - bottom) > 1) anyPitch.style.setProperty("--ss-pv-bottom", bottom + "px");
+      }
+    }
     const pitch = root().querySelector(".squad-pitch.coord-pitch");
     if (!pitch) return;
     const layer = pitch.querySelector(".coord-layer");

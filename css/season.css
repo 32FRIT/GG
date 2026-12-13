@@ -584,6 +584,12 @@ button.ss-seat:active{transform:translateY(1px)}
 .ss-seat-txt small{display:block; font-size:10.5px; color:var(--soft); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ss-seat-tag{flex:0 0 auto; font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px}
 .ss-seat-tag.you{color:#04130b; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+/* زرار الانسحاب الصغير الأحمر مكان شيب «أنت» في صف فريقي */
+.ss-seat-leave{flex:0 0 auto; font-size:10px; font-weight:900; padding:3px 9px; border-radius:999px;
+  color:#fff3f3; background:linear-gradient(180deg,#ff6b6b,#c81f1f 70%,#8f1414);
+  border:1px solid rgba(255,150,150,.55); box-shadow:0 2px 8px -3px rgba(200,31,31,.9);
+  -webkit-tap-highlight-color:transparent; cursor:pointer}
+.ss-seat-leave:active{transform:translateY(1px)}
 .ss-seat-tag.cpu{color:#cfe6da; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16)}
 
 .ss-free-list{display:flex; flex-direction:column; gap:6px}
@@ -638,7 +644,7 @@ button.ss-seat:active{transform:translateY(1px)}
   scrollbar-width:none; -webkit-overflow-scrolling:touch}
 .ss-pv-bench .bench-grid::-webkit-scrollbar{display:none}
 .ss-pv-bench .bench-slot{flex:0 0 52px; min-height:0}
-.ss-pv-sign{flex:0 0 auto; width:100%}
+.ss-pv-sign,.ss-pv-prep{flex:0 0 auto; width:100%}
 
 /* ================= وضع المشاهدة =================
    شاشة الماتش نفسها هي شاشة اللعب العادية (07-game-end.js) — مش تصميم جديد.
@@ -736,7 +742,10 @@ button.ss-seat:active{transform:translateY(1px)}
    وبيحسبوا منطقة الأمان بتاعة الموبايل (شريط الهوم على الآيفون) */
 .squad-screen.ss-season-squad .squad-pitch-actions{bottom:calc(24px + var(--sab,0px))}
 .squad-screen.ss-season-squad .squad-sheet{bottom:calc(66px + var(--sab,0px))}
-.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding-bottom:calc(52px + var(--sab,0px)) !important}
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{
+  padding-top:var(--ss-pv-top,96px) !important;
+  padding-bottom:var(--ss-pv-bottom,calc(52px + var(--sab,0px))) !important;
+}
 /* الاحتياطي مقفول (زي شاشة «فريقي»): الشريط موجود في الشاشة بس مخفي، وبيظهر
    وقت ما اللاعب يسحب لاعب من الملعب عشان يبدّل، أو لما يدوس زرار الاحتياطي */
 .squad-screen.ss-season-squad.ss-bench-off .squad-sheet{visibility:hidden; pointer-events:none}
