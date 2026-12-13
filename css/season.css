@@ -974,3 +974,9 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 .ss-round-item.on{border-color:#2ee08a; background:rgba(46,224,138,.18); color:#04130b; background-image:linear-gradient(180deg,#a9ffd4,#2ee08a)}
 
 #ssRoundClose{width:100%; margin-top:10px}
+
+/* حالة تحميل الهب قبل ما رد السيرفر يوصل */
+.ss-hub-loading{flex:1 1 auto; display:grid; place-items:center; min-height:60dvh}
+.ss-spin{width:34px; height:34px; border-radius:50%; border:3px solid rgba(46,224,138,.22);
+  border-top-color:#2ee08a; animation:ssspin .8s linear infinite}
+@keyframes ssspin{to{transform:rotate(360deg)}}

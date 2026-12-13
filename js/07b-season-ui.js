@@ -217,15 +217,19 @@
      اختلفت عن المحلي (جولة جديدة، موسم خلص، أو نتايج جديدة). */
   let HUB_SYNC = "";
   function syncSeasonFromServer() {
-    if (!serverReady() || !S || S.done) return;
+    if (!serverReady() || !S) return;
     const key = [S.seed, S.lobbyId || "", S.round].join(":");
     if (HUB_SYNC === key) return;
     HUB_SYNC = key;
     window.ggSeasonServer.boot().then(function (res) {
       const st = res && res.state;
       if (!st) return;
+      SERVER_STATE = st;
       const count = value => (Array.isArray(value) ? value.length : 0);
+      /* openAt بيدخل في المقارنة: الجولة لما تفتح بيتغيّر موعدها، من غيره الزرار
+         والعدّاد بيفضلوا على الحالة القديمة. */
       const changed = Number(st.round) !== Number(S.round) || !!st.done !== !!S.done ||
+        Number(st.openAt) !== Number(S.openAt) ||
         count(st.results) !== count(S.results) || count(st.history) !== count(S.history);
       if (!changed) return;
       S = st;
@@ -268,10 +272,31 @@
       done();
     };
   }
+  /* أول دخول على الهب: بنستنى رد السيرفر بدل ما نرندر نسخة قديمة من الجهاز
+     (ومضة حالة قديمة). لو السيرفر مش متاح بنكمّل بالمحلي عادي. */
+  let HUB_READY_KEY = "";
+  function paintHubLoading() {
+    paint('<main class="ss ss-hub"><div class="ss-hub-loading" role="status" aria-live="polite">' +
+      '<span class="ss-spin"></span></div></main>', function () { });
+  }
   function screenSeasonHub() {
     if (typeof _origPush === "function") _origPush(screenSeasonHub);
     S = EN.load() || S;
     if (!S) return screenSeasonPick();
+    const readyKey = String(S.lobbyId || S.seed || "");
+    if (serverReady() && HUB_READY_KEY !== readyKey) {
+      HUB_READY_KEY = readyKey;
+      paintHubLoading();
+      window.ggSeasonServer.boot().then(function (res) {
+        const st = res && res.state;
+        if (st) { S = st; EN.save(S); SERVER_STATE = st; }
+        HUB_SYNC = [S.seed, S.lobbyId || "", S.round].join(":");
+        screenSeasonHub();
+      }, function () {
+        screenSeasonHub();
+      });
+      return;
+    }
     const me = EN.myClub(S);
     const row = EN.myRow(S);
     const match = EN.myMatch(S);
@@ -369,10 +394,13 @@
       '<span class="ss-tc">' + crest(r.club, 22) + '<b>' + esc2(r.club) + '</b></span>' +
       '<span class="ss-tn">' + r.pts + '</span></button>').join("");
   }
-  /* نتايج الجولات: المحرك بيكتبها في `results`، لكن حالة السيرفر (`boot().state`)
-     مبتبعتش `results` خالص — بتبعت `history`. بنقرا الاتنين: أي عنصر في `history`
-     معاه `scores` بنستخدمه، ولو مفيش بنرجع للنتايج المحلية. */
+  /* نتايج الجولات: السيرفر (v55) بيبعت `state.results` بشكل [{round, scores:[{home,away,gh,ga}]}]
+     لكل جولة اتلعبت، فبنفضّله على أي نسخة محلية. لو الحالة لسه ما وصلتش، بنرجع
+     للمحلي، وبعدين لأي `history[]` فيه `scores`. */
+  let SERVER_STATE = null;
   function roundResults() {
+    const server = (SERVER_STATE && Array.isArray(SERVER_STATE.results)) ? SERVER_STATE.results : [];
+    if (server.length) return server;
     const local = Array.isArray(S.results) ? S.results : [];
     if (local.length) return local;
     const hist = Array.isArray(S.history) ? S.history : [];
