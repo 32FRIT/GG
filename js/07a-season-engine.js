@@ -327,17 +327,18 @@
     const v = season.cond && season.cond[name];
     return Number.isFinite(v) ? v : 100;
   }
-  function condPenalty(value) {
-    if (value < 35) return 7;
-    if (value < 55) return 4;
-    if (value < 75) return 2;
-    return 0;
+  /* جزاء الجاهزية: نسبة من تقييم اللاعب نفسه. جاهزية ١٠٠ = مفيش جزاء، ٧٥ = ٥٪،
+     ٥٠ = ١٠٪، ٢٥ = ١٥٪. الرقم بيتحسب على التقييم عشان اللاعب الكبير يحس بالفرق بنفس النسبة. */
+  function condPenalty(value, rating) {
+    const r = Number(rating) || 70;
+    const c = clamp(Number(value) || 0, 0, 100);
+    return Math.round(r - r * (0.80 + 0.20 * c / 100));
   }
   function boostOf(season, name) { return Number((season.boosts || {})[name]) || 0; }
   function banOf(season, name) { return Number((season.bans || {})[name]) || 0; }
   /* التقييم اللي بيلعب بيه اللاعب فعلًا: تقوية التدريب ناقص جزاء الجاهزية */
   function effectiveRating(season, player) {
-    return clamp(Math.round(player.r + boostOf(season, player.n) - condPenalty(condOf(season, player.n))), 30, 99);
+    return clamp(Math.round(player.r + boostOf(season, player.n) - condPenalty(condOf(season, player.n), player.r)), 30, 99);
   }
   function squadOf(season, clubId) {
     const c = season.clubs.find(x => x.id === clubId);
@@ -652,10 +653,11 @@
     });
     /* إجهاد: الأساسيين بينزلوا، والباقي بيرتاحوا */
     const club = myClub(season);
+    /* الجاهزية: الماتش بياخد ربع جاهزية اللي بيلعب، واللي ما لعبش يرجع ١٠٠٪ (نفس قاعدة السيرفر) */
     (club.squad || []).forEach(p => {
       const isStarter = starters.indexOf(p.n) >= 0;
       const before = condOf(season, p.n);
-      const after = clamp(before + (isStarter ? -18 : 12), 5, 100);
+      const after = isStarter ? Math.max(25, Math.round(before * 0.75)) : 100;
       season.cond[p.n] = after;
     });
     reds.forEach(name => { if (name) season.bans[name] = 1; });
