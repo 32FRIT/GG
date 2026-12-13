@@ -293,19 +293,28 @@
   }
 
   /* ---------- رفع التشكيلة ---------- */
-  /* السيرفر بيفهم xi بس (action formation مش موجود عنده)، فالخطة بتتحفظ على الجهاز
-     وبتتبعت مع setup الماتش في finish. التشكيلة لازم توصل عشان الجولة تتحسب بيها. */
+  /* السيرفر بياخد التشكيلة والخطة مع بعض في action `xi` (من v47). التشكيلة لازم
+     توصل عشان الجولة تتحسب بيها، والخطة عشان تتخزن على السيرفر مش على الجهاز بس. */
   function pushXI(xi) {
     if (!online()) return;
-    xiPending = xi.slice();
+    var local = loadLocal();
+    /* بنربط الرفع بموسمه: نداء `xi` مالوش معرّف موسم، فلو الموسم اتغير (موسم جديد
+       أو حساب تاني) والرفع لسه في الطابور، لازم يتلغي بدل ما يتطبق على الموسم الجديد. */
+    xiPending = { xi: xi.slice(), seed: String((local || {}).seed || "") };
     xiRetry = 0;
     if (xiTimer) clearTimeout(xiTimer);
     xiTimer = setTimeout(function () { xiTimer = null; flushXI(); }, XI_DELAY);
   }
   function flushXI() {
-    if (xiBusy || !xiPending || !online()) return;
-    var xi = xiPending;
+    if (xiBusy || !xiPending) return;
+    /* الجلسة راحت (logout أو الشبكة): منسيبش حاجة في الطابور تطلع على حساب تاني */
+    if (!online()) { xiPending = null; return; }
+    var pending = xiPending;
     xiPending = null;
+    var localNow2 = loadLocal();
+    var seedNow = String((localNow2 || {}).seed || "");
+    if (pending.seed && seedNow && pending.seed !== seedNow) return;
+    var xi = pending.xi;
     xiBusy = true;
     /* الخطة بتتبعت مع التشكيلة (السيرفر بقى بيخزنها من v47)، ومنقراها وقت الرفع
        عشان تكون آخر حاجة اللاعب اختارها. */
@@ -333,7 +342,7 @@
       failed.failedAt = Date.now();
       writeSync(failed);
       if (xiRetry++ < 2) {
-        xiPending = xiPending || xi;
+        xiPending = xiPending || pending;
         setTimeout(flushXI, RETRY_DELAY);
         return;
       }
