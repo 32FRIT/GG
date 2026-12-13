@@ -308,7 +308,16 @@
       const r = (window.ggEngine && typeof window.ggEngine.playMatch === "function")
         ? window.ggEngine.playMatch(mt, OPP)
         : simulate(mt, OPP);
-      const evs = r.ev.map(e => ({ ...e, me: (e.s === "A") === r.mine }));
+      /* وضع المشاهدة: الأحداث اللي اتسجلت وقت الجولة على السيرفر هي اللي بتتعرض،
+         عشان النتيجة على الشاشة تبقى هي نفس النتيجة المسجّلة في صف الجولة. */
+      const recorded = Array.isArray(matchState.watchEvents) && matchState.watchEvents.length
+        ? matchState.watchEvents.map(e => ({
+            m: Number(e.m) || 0, type: String(e.type || ""), who: e.who || "",
+            assist: e.assist || null, for: e.for || null, secondYellow: !!e.second,
+            me: !!e.mine
+          })).filter(e => e.m > 0 && e.type).sort((x, y) => x.m - y.m)
+        : null;
+      const evs = recorded || r.ev.map(e => ({ ...e, me: (e.s === "A") === r.mine }));
       const motm = { ...r.motm, me: (r.motm.s === "A") === r.mine };
       box.innerHTML = `
     <div class="sec-title">المباراة</div>

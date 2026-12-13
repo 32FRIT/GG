@@ -2302,7 +2302,10 @@
       pool: [], shown: new Set(), sw: 0, phase: "match", sel: null,
       formation: mine.formation, slots: formationSlots(mine.formation), roles: formationRoleSlots(mine.formation),
       coach: coach, coachPool: [], coachShown: new Set(), coachSwap: 0,
-      mode: "ai", entry: "club", matchSeed: seed
+      mode: "ai", entry: "club", matchSeed: seed,
+      /* الأحداث والنتيجة المسجّلة على السيرفر هي اللي بتتعرض، مش إعادة محاكاة محلية. */
+      watchEvents: Array.isArray(p.events) ? p.events : null,
+      watchMotm: p.motm || null
     };
     const opp = {
       name: theirs.club, names: (theirs.lineup || []).slice(), players: oppPlayers,
@@ -2441,8 +2444,8 @@
       const hit = squad.find(p => p && (p.id === ref || p.n === ref));
       return hit ? hit.n : String(ref || "");
     };
-    const lineup = (Array.isArray(setup.lineup) ? setup.lineup : []).map(nameOf).filter(Boolean).slice(0, 11);
-    const bench = (Array.isArray(setup.bench) ? setup.bench : []).map(nameOf).filter(Boolean).slice(0, 9);
+    let lineup = (Array.isArray(setup.lineup) ? setup.lineup : []).map(nameOf).filter(Boolean).slice(0, 11);
+    let bench = (Array.isArray(setup.bench) ? setup.bench : []).map(nameOf).filter(Boolean).slice(0, 9);
     const ratings = {};
     lineup.concat(bench).forEach(name => {
       const season = S ? EN.playerOf(S, "me", name) : null;
@@ -2461,6 +2464,27 @@
         if (other) oppClub = other.club;
       }
     }
+    /* صفوف قديمة (قبل المحرك الجديد) بتيجي بـsetup = null، فالتشكيلة بتفضل فاضية
+       والشاشة كانت بتقع على فريق من غير لاعبين. بنكمّل من موسم اللاعب المحلي. */
+    let formation = setup.formation || "", coachName = setup.coach || "";
+    if (!lineup.length && S) {
+      const me = EN.myClub(S);
+      if (me) {
+        lineup = EN.myXI(S).slice(0, 11);
+        bench = me.squad.map(p => p.n).filter(n => lineup.indexOf(n) < 0).slice(0, 9);
+        formation = formation || me.formation || "";
+        const mineCoach = realCoachFor(me.club, me.rating);
+        coachName = coachName || (mineCoach && mineCoach.n) || "";
+      }
+    }
+    lineup.concat(bench).forEach(name => {
+      if (ratings[name]) return;
+      const season = S ? EN.playerOf(S, "me", name) : null;
+      ratings[name] = season ? EN.effectiveRating(S, season) : ((findPlayer(name) || {}).r || 70);
+    });
+    /* الأحداث: بس اللي الشاشة بتعرضهم (هدف/إنذار/طرد/تبديل). الأنواع التانية
+       زي act/pen مكانت بتتعرض كأنها تبديل، فبنستبعدها. */
+    const SHOWN_EVENT = { goal: 1, yellow: 1, red: 1, sub: 1 };
     const events = (Array.isArray(row.events) ? row.events : []).map(event => ({
       m: Number(event.m !== undefined ? event.m : event.minute) || 0,
       type: String(event.type || event.kind || ""),
@@ -2469,27 +2493,61 @@
       for: event.for || event.in || null,
       assist: event.assist || null,
       own: !!event.own, pen: !!event.pen, second: !!event.second
-    })).filter(event => event.m > 0 && event.type).sort((a, b) => a.m - b.m);
+    })).filter(event => event.m > 0 && SHOWN_EVENT[event.type]).sort((a, b) => a.m - b.m);
     const opp = row.opp || {};
+    /* نفس الحكاية للخصم: صف قديم = opp فاضي، بنجيب تشكيلة الخصم من الموسم. */
+    let oppNames = (Array.isArray(opp.names) ? opp.names : []).slice(0, 11);
+    let oppFormation = opp.formation || "", oppCoachName = opp.coach || "";
+    let oppAvg = Number(opp.avg || opp.clubRating) || 0;
+    if (!oppNames.length && S) {
+      const club = (S.clubs || []).find(c => c.club === oppClub);
+      if (club) {
+        oppNames = (club.xi || []).slice(0, 11);
+        oppFormation = oppFormation || club.formation || "";
+        const oppCoach = realCoachFor(club.club, Math.max(60, (club.rating || 70) - 8));
+        oppCoachName = oppCoachName || (oppCoach && oppCoach.n) || "";
+        if (!oppAvg) {
+          const rs = oppNames.map(n => {
+            const p = (club.squad || []).find(x => x.n === n);
+            return p ? EN.effectiveRating(S, p) : (club.rating || 75);
+          });
+          oppAvg = rs.length ? Math.round(rs.reduce((a, b) => a + b, 0) / rs.length) : (club.rating || 75);
+        }
+      }
+    }
+    /* kickoff_at ممكن ييجي ISO string (الصفوف الجديدة) أو رقم بالملي/بالثواني. */
+    const msOf = value => {
+      const asNumber = Number(value);
+      if (Number.isFinite(asNumber) && asNumber > 0) return asNumber < 1e12 ? asNumber * 1000 : asNumber;
+      const parsed = Date.parse(String(value || ""));
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    /* مدة العرض: لو السيرفر باعت رقم صغير جدًا (زي 2696ms) الماتش بيعدّي في لمح
+       البصر، فبنحطه في حدود معقولة للمشاهدة. */
+    const kickoffMs = msOf(row.kickoff_at);
+    const shownDuration = Math.min(180000, Math.max(30000, Number(row.duration_ms) || WATCH_MS));
     const myAvg = lineup.length ? Math.round(lineup.reduce((sum, n) => sum + (ratings[n] || 75), 0) / lineup.length) : 75;
     return {
       v: 1, kind: info.kind || "season", round: Number(row.round) || 0,
       seed: Number(row.seed) || 0,
-      kickoff: Number(row.kickoff_at) || 0,
-      ended: Number(row.ended_at) || 0,
-      duration: Number(row.duration_ms) || WATCH_MS,
+      kickoff: kickoffMs,
+      ended: msOf(row.ended_at),
+      duration: shownDuration,
+      /* صف من غير توقيت (الصفوف القديمة) = ماتش خلص خلاص: بنعرضه إعادة من الدقيقة ٠
+         بدل ما نستخدم موعد الجولة الحالية ونقول «مشاهدة مباشر». */
+      window: kickoffMs ? null : { mode: "replay", kickoff: 0, duration: shownDuration, minute: 0 },
       meHome: mineHome,
       me: {
         club: myClub, score: Number.isFinite(row.gf) ? row.gf : events.filter(e => e.type === "goal" && e.mine).length,
-        formation: setup.formation || "", lineup: lineup, bench: bench, ratings: ratings,
-        coach: setup.coach || "", avg: myAvg
+        formation: formation, lineup: lineup, bench: bench, ratings: ratings,
+        coach: coachName, avg: myAvg
       },
       opp: {
         club: oppClub, score: Number.isFinite(row.ga) ? row.ga : events.filter(e => e.type === "goal" && !e.mine).length,
-        formation: opp.formation || "", lineup: (opp.names || []).slice(0, 11), coach: opp.coach || "",
-        avg: Number(opp.avg || opp.clubRating) || 75
+        formation: oppFormation, lineup: oppNames, coach: oppCoachName,
+        avg: oppAvg || 75
       },
-      events: events, motm: null, setup: row.setup || null
+      events: events, motm: row.motm || null, setup: row.setup || null
     };
   }
   function watchServerMatch(payload, opts) {

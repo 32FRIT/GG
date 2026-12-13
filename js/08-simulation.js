@@ -309,6 +309,12 @@
         ratingOf(y.who) - ratingOf(x.who)
       );
       const best = candidates[0];
+      /* فريق من غير لاعبين معروفين (صف قديم من غير تشكيلة) = مفيش مرشحين للـMVP.
+         قبل كده كان بيرمي TypeError على best.assists ويفصل الشاشة. */
+      if (!best) {
+        ev.sort((x, y) => x.m - y.m);
+        return { mine: mineFirst, ev, ratings, motm: { s: "A", who: "", reason: "MATCH RATING 6.0" } };
+      }
       const reasonParts = [];
       if (best.assists) reasonParts.push(`${best.assists} ${best.assists === 1 ? "ASSIST" : "ASSISTS"}`);
       if (best.goals) reasonParts.push(`${best.goals} ${best.goals === 1 ? "GOAL" : "GOALS"}`);
