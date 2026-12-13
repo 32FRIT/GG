@@ -70,6 +70,36 @@
     script.async = false; // يحفظ ترتيب التنفيذ زي document.write بالظبط
     document.body.appendChild(script);
   });
+  /* لو سكريبت الموسم ما اتحمّلش (فشل تحميل أو كاش قديم) زرار «الموسم» بيفضل ميت
+     من غير أي رسالة. بنجرّب تحميله تاني مرة واحدة بعد ما الصفحة تخلص، وبنقول
+     للاعب إيه اللي حصل بدل ما يدوس ومايحصلش حاجة. */
+  function ggSeasonRetry() {
+    if (window.ggSeason) return;
+    var files = ["js/07a-season-engine.js", "js/07b-season-ui.js"];
+    var i = 0;
+    var next = function () {
+      if (i >= files.length) {
+        if (window.ggSeason) {
+          if (typeof window.toast === "function") window.toast("مود الموسم اتحمّل — دوس عليه تاني");
+        } else if (typeof window.toast === "function") {
+          window.toast("مود الموسم مش متحمّل — اعمل تحديث للصفحة وجرّب تاني");
+        }
+        return;
+      }
+      var file = files[i++];
+      if (file.indexOf("07a-") > 0 && window.GGSeasonEngine) return next();
+      if (file.indexOf("07b-") > 0 && window.ggSeason) return next();
+      var script = document.createElement("script");
+      script.src = "./" + file + "?v=" + V + "-retry";
+      script.async = false;
+      script.onload = next;
+      script.onerror = next;
+      document.body.appendChild(script);
+    };
+    next();
+  }
+  if (document.readyState === "complete") setTimeout(ggSeasonRetry, 500);
+  else window.addEventListener("load", function () { setTimeout(ggSeasonRetry, 500); });
 </script>
 <script>
   /* منع الزووم: سفاري على iOS بيتجاهل user-scalable=no من iOS 10، فبنمنع حركات الـ gesture بنفسنا.
