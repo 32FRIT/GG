@@ -506,9 +506,24 @@
     const sheetEl = scr.querySelector(".squad-sheet");
     if (pitchEl && sheetEl) {
       const open = getComputedStyle(sheetEl).visibility !== "hidden";
-      const reserve = open ? Math.round(pitchEl.getBoundingClientRect().bottom - sheetEl.getBoundingClientRect().top + 12) : 0;
+      const base = open ? Math.round(pitchEl.getBoundingClientRect().bottom - sheetEl.getBoundingClientRect().top + 12) : 0;
       const cur = parseFloat(pitchEl.style.getPropertyValue("--ss-sheet-reserve")) || 0;
-      if (reserve > 0 && Math.abs(cur - reserve) > 1) pitchEl.style.setProperty("--ss-sheet-reserve", reserve + "px");
+      if (base > 0 && Math.abs(cur - base) > 1) pitchEl.style.setProperty("--ss-sheet-reserve", base + "px");
+      /* التشكيلات اللي بتترسم صفوف: الكارت ممكن يطلع أطول من صفه، فآخر صف بيدخل
+         تحت الشريط شوية. بنقيس الفرق الحقيقي ونزوّد الحجز بمقداره (لحد 4 مرات). */
+      if (base > 0) {
+        let reserve = base;
+        for (let pass = 0; pass < 4; pass++) {
+          const top = sheetEl.getBoundingClientRect().top - 8;
+          const bottoms = Array.prototype.map.call(scr.querySelectorAll(".squad-pitch .squad-slot, .squad-pitch .coord-slot"),
+            function (s) { return s.getBoundingClientRect().bottom; });
+          if (!bottoms.length) break;
+          const over = Math.ceil(Math.max.apply(null, bottoms) - top);
+          if (over <= 0) break;
+          reserve += over;
+          pitchEl.style.setProperty("--ss-sheet-reserve", reserve + "px");
+        }
+      }
     }
     try { if (typeof window.ggFitCoordCards === "function") window.ggFitCoordCards(root()); } catch (e) { }
     fitSeasonSquadLayer();
