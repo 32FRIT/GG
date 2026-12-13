@@ -795,7 +795,8 @@
   }
   /* الفرق اللي لسه فاضية: أندية الدوري ناقص اللي اتاخدوا */
   function lobbyFreeClubs(leagueId, lobby) {
-    const taken = new Set(lobbyTable(lobby).map(s => String(s.club || "").toLowerCase()));
+    /* كراسي الـCPU بتشيل أسماء أندية حقيقية للعرض بس؛ النادي يبقى «متاخد» لو حد بشري واخده */
+    const taken = new Set(lobbyTable(lobby).filter(s => !s.cpu).map(s => String(s.club || "").toLowerCase()));
     return leagueClubs(leagueId).filter(c => !taken.has(String(c.club).toLowerCase()));
   }
 

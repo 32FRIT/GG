@@ -330,17 +330,51 @@
   }
 
   /* ---------- الجدول الكامل ---------- */
+  /* كراسي اللوبي (اسم اللاعب اللي ماسك كل فريق) بتيجي من نفس مكان شاشة اللوبي،
+     بس من غير ما نفتح اللوبي: بنسأل السيرفر مرة عن حالة اللوبي ونحتفظ بيها. */
+  let TABLE_SEATS_ASKED = "";
+  function seatsForMyLobby() {
+    if (!LOBBY || !S || String(LOBBY.id) !== String(S.lobbyId)) return [];
+    return EN.lobbyTable(LOBBY) || [];
+  }
   function screenSeasonTable() {
     if (typeof _origPush === "function") _origPush(screenSeasonTable);
     S = EN.load() || S;
+    /* لسه معندناش كراسي اللوبي؟ بنجيبها مرة واحدة وبعدين نرندر تاني بالأسماء. */
+    if (serverReady() && S && S.lobbyId && !seatsForMyLobby().length && TABLE_SEATS_ASKED !== String(S.lobbyId)) {
+      TABLE_SEATS_ASKED = String(S.lobbyId);
+      window.ggSeasonServer.lobbyState(S.lobbyId).then(function (st) {
+        if (st) LOBBY = st;
+        screenSeasonTable();
+      }, function () { });
+    }
+    const seats = seatsForMyLobby();
+    const seatByClub = {};
+    seats.forEach(function (s) { seatByClub[String(s.club || "").toLowerCase()] = s; });
+    /* اسم اللاعب اللي ماسك الفريق زي اللوبي بالظبط؛ كرسي الـCPU من غير اسم. */
+    const managerOf = function (club) {
+      const seat = seatByClub[String(club || "").toLowerCase()];
+      if (!seat || seat.cpu) return "";
+      return String(seat.name || "").trim();
+    };
     const rows = EN.table(S);
-    const body = rows.map(r =>
-      '<div class="ss-tr' + (r.isMe ? ' me' : '') + '"><span class="ss-tp">' + r.pos + '</span>' +
-      '<span class="ss-tc">' + crest(r.club, 18) + '<b>' + esc2(r.club) + '</b></span>' +
-      '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></div>').join("");
+    const body = rows.map(r => {
+      const mgr = managerOf(r.club);
+      return '<button type="button" class="ss-tr' + (r.isMe ? ' me' : '') + '" data-club="' + esc2(r.club) + '">' +
+        '<span class="ss-tp">' + r.pos + '</span>' +
+        '<span class="ss-tc">' + crest(r.club, 18) + '<span class="ss-tc-txt"><b>' + esc2(r.club) + '</b>' +
+        (mgr ? '<small>' + esc2(mgr) + '</small>' : '') + '</span></span>' +
+        '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></button>';
+    }).join("");
     paint('<main class="ss ss-table-screen"><header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الجدول</h1><span class="ss-top-sp"></span></header>' +
       '<div class="ss-box ss-box-flat ss-tablebox"><div class="ss-table ss-table-full"><div class="ss-th"><span class="ss-tp">#</span><span class="ss-tc">النادي</span><span class="ss-td">لعب</span><span class="ss-td">فارق</span><span class="ss-tn">ن</span></div>' + body + '</div></div></main>',
-      () => { el("ssBack").onclick = screenSeasonHub; });
+      () => {
+        el("ssBack").onclick = screenSeasonHub;
+        /* أي فريق في الجدول بيفتح معاينة تشكيلته زي اللوبي بالظبط. */
+        root().querySelectorAll("[data-club]").forEach(function (b) {
+          b.onclick = function () { screenSeasonClubPreview(S.leagueId, b.dataset.club, { back: screenSeasonTable }); };
+        });
+      });
   }
 
   /* ---------- التشكيلة ---------- */
@@ -1216,6 +1250,7 @@
       role: String(row.role || row.player_role || ""),
       r: num(row.r || row.player_rating),
       price: num(row.price),
+      club: String(row.club || ""),
       at: Number(row.at || Date.parse(row.created_at) || 0)
     };
   }
@@ -1612,7 +1647,7 @@
     const rows = MARKET.offers || [];
     return rows.map(offerOf).filter(Boolean).find(o => o.id === String(id)) || null;
   }
-  function openNegotiateDialog(listingId, offerId) {
+  function openNegotiateDialog(listingId, offerId, prefill) {
     if (!serverReady()) return toast("سجّل دخول عشان تفاوض على لاعب");
     let player = null, title = "";
     if (offerId) {
@@ -1648,7 +1683,8 @@
       ok.disabled = !valid;
     };
     input.oninput = sync;
-    input.value = String(player.price);
+    const startPrice = Number.isFinite(Number(prefill)) && Number(prefill) > 0 ? Math.round(Number(prefill)) : player.price;
+    input.value = String(startPrice);
     sync();
     input.focus();
     const close = () => overlay.remove();
@@ -3076,7 +3112,41 @@
   function sameClub(a, b) {
     return String(a || "").toLowerCase() === String(b || "").toLowerCase();
   }
-  function screenSeasonClubPreview(leagueId, clubName) {
+  /* الضغط على لاعب في معاينة فريق تاني بيفتح بوكس «قدم سعر» بتاع سوق الموسم
+     (نفس التفاوض). بنجيب معرّف العرض من عروض السوق اللي على السيرفر. */
+  function openOfferForPlayer(name) {
+    if (!name) return;
+    if (!serverReady()) return toast("سجّل دخول عشان تفاوض على لاعب");
+    const srv = window.ggSeasonServer;
+    const use = function (rows) {
+      const hit = (rows || []).map(listingOf).filter(Boolean).find(function (l) { return l.n === name; });
+      if (!hit || !hit.id) return toast("اللاعب مش معروض في السوق");
+      openNegotiateDialog(hit.id);
+    };
+    if (Array.isArray(MARKET.transfer) && MARKET.transfer.length) return use(MARKET.transfer);
+    toast("بنجيب عروض السوق…");
+    srv.listings().then(function (out) {
+      const rows = Array.isArray(out && out.listings) ? out.listings : [];
+      MARKET.transfer = rows;
+      use(rows);
+    }, function () { toast("السوق مش متاح دلوقتي"); });
+  }
+  function wirePreviewCards(container, allowOffer) {
+    if (!container || !allowOffer) return;
+    container.querySelectorAll(".fc").forEach(function (card) {
+      const sr = card.querySelector(".sr");
+      const name = sr ? String(sr.textContent || "").trim() : "";
+      if (!name) return;
+      card.classList.add("ss-pv-card-tap");
+      card.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openOfferForPlayer(name);
+      });
+    });
+  }
+
+  function screenSeasonClubPreview(leagueId, clubName, opts) {
     if (typeof _origPush === "function") _origPush(screenSeasonClubPreview);
     const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
     const seat = seatOf(clubName);
@@ -3097,8 +3167,10 @@
       const tmp = EN.newSeason(leagueId, shownClub);
       const club = tmp ? tmp.clubs.find(function (c) { return c.id === "me"; }) : null;
       if (!club) { toast("مش قادر أجيب تشكيلة الفريق"); return screenSeasonLobby(leagueId); }
-      formation = club.formation;
-      formationSource = "club";
+      /* كرسي معاه خطة من السيرفر بس لسه من غير xi: بنعرض خطته هو، مش خطة النادي. */
+      const seatFormation = seatFormationOf(seat);
+      formation = seatFormation || club.formation;
+      formationSource = seatFormation ? "server" : "club";
       xi = club.xi.slice();
       squadNames = club.squad.map(function (p) { return p.n; });
     }
@@ -3155,7 +3227,12 @@
       pageHeader(shownClub) +
       pitch + benchHTML + footHTML +
       '</div>', function () {
-      el("bk").onclick = function () { screenSeasonLobby(leagueId); };
+      el("bk").onclick = function () {
+        if (opts && typeof opts.back === "function") return opts.back();
+        screenSeasonLobby(leagueId);
+      };
+      /* كروت اللاعبين قابلة للضغط في فرق غير فريقي: بوكس «قدم سعر». */
+      try { wirePreviewCards(root().querySelector(".ss-pv-screen"), !isMyClub); } catch (e) { }
       const sign = el("ssPvSign");
       if (sign) sign.onclick = function () { joinSeat(clubName); };
       const prepBtn = el("ssPvPrep");
@@ -3183,7 +3260,7 @@
       if (document.hidden) return;
       window.ggSeasonServer.lobbyState(LOBBY.id).then(function (st) {
         LOBBY = st;
-        if (keyOf(st) !== startKey) screenSeasonClubPreview(leagueId, clubName);
+        if (keyOf(st) !== startKey) screenSeasonClubPreview(leagueId, clubName, opts);
       }, function () { });
     };
     /* أول تحديث على طول وقت الدخول (بعد الرجوع من «جهّز فريقك») بدل ما نستنى
@@ -3367,6 +3444,28 @@
       toast("السيرفر مش متاح — جرب تاني بعد شوية");
     });
   }
+
+  /* ---------- واجهة للشاشات التانية ----------
+     أي شاشة (زي معاينة فريق في جدول الترتيب) تقدر تفتح بوكس «قدم سعر» للاعب معروض:
+     GGSeasonMarket.offerBox(playerName, clubName, price) → Promise<boolean>
+     بترجع true لو البوكس فتح، وfalse لو اللاعب مش معروض أو الحساب مش متصل. */
+  function offerBox(playerName, clubName, price) {
+    const name = String(playerName || "");
+    if (!name) return Promise.resolve(false);
+    if (!serverReady()) { toast("سجّل دخول عشان تفاوض على لاعب"); return Promise.resolve(false); }
+    const srv = window.ggSeasonServer;
+    if (!srv || typeof srv.listings !== "function") return Promise.resolve(false);
+    return srv.listings(name).then(function (out) {
+      const rows = (out && Array.isArray(out.listings)) ? out.listings : [];
+      const same = rows.filter(r => String(r.n || r.player_name) === name);
+      const match = same.filter(r => !clubName || !String(r.club || "") || String(r.club) === String(clubName))[0] || same[0] || null;
+      if (!match) { toast(name + " مش معروض للبيع دلوقتي"); return false; }
+      MARKET.transfer = rows;
+      openNegotiateDialog(match.id, "", price);
+      return true;
+    }, function () { toast("مش قدرنا نجيب عرض اللاعب دلوقتي"); return false; });
+  }
+  window.GGSeasonMarket = { offerBox: offerBox };
 
   window.ggSeason = {
     open: open, hub: screenSeasonHub, pick: screenSeasonPick, squad: screenSeasonSquad,

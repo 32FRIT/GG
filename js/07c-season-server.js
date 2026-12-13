@@ -148,7 +148,8 @@
   function scoutSign(name) { return call("scout_sign", { name: name }); }
   function listPlayer(name, price) { return call("list_player", { name: name, price: price }); }
   function cancelListing(id) { return call("cancel_listing", { id: id }); }
-  function listings() { return call("listings", {}); }
+  /* name اختياري: عرض لاعب واحد بس (لمعاينة فريق من برّه) */
+  function listings(name) { return call("listings", name ? { name: name } : {}); }
   function myListings() { return call("my_listings", {}); }
   /* دورة العرض: عرض ← رد بسعر ← موافقة/رفض/إنهاء. الشراء المباشر اتشال. */
   function offerCreate(listingId, price) { return call("offer_create", { listingId: listingId, price: price }); }
