@@ -149,12 +149,19 @@
   function confirmNewSeason(info, onYes) {
     const r = Number(info && info.round) || 0;
     const club = (info && info.club) ? String(info.club) : "";
+    /* اسم الدوري اللي هيتأرشف من موسم اللاعب نفسه (لو موجود) — عشان النص يوضّح إيه اللي هيحصل. */
+    let leagueName = "";
+    try {
+      const local = EN.load();
+      if (local) leagueName = local.leagueName || (local.leagueId ? leagueLabel(local.leagueId) : "");
+    } catch (e) { }
     const sheet = document.createElement("div");
     sheet.className = "ss-sheet";
     sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
       '<b>عندك موسم شغال</b>' +
       '<p>' + (club ? ('مع ' + esc2(club) + ' ') : '') + 'في الجولة ' + (r + 1) +
-      '. لو بدأت موسم جديد، الموسم ده هيتأرشف وتلعب من الأول.</p>' +
+      (leagueName ? (' من ' + esc2(leagueName)) : '') +
+      '. لو بدأت موسم جديد، الموسم ده هيتأرشف وتلعب من الأول — مش هترجع له تاني.</p>' +
       '<div class="ss-confirm-btns">' +
       '<button type="button" class="ss-btn danger" data-yes="1">ابدأ موسم جديد</button>' +
       '<button type="button" class="ss-btn ghost" data-no="1">رجوع للموسم الحالي</button>' +
@@ -3991,7 +3998,7 @@
        والخطة بتتجاب لنفس النادي. */
     const shownClub = seat ? seatShownClub(leagueId, seat) : clubName;
     const liveXI = seatXI(seat);
-    let formation = "", xi = [], squadNames = [];
+    let formation = "", xi = [], squadNames = [], clubSquad = null;
     /* source: server = الخطة اللي صاحب الفريق باعتها، local = موسمي أنا على
        الجهاز، club = خطة النادي الأصلية من الكتالوج. */
     let formationSource = "server";
@@ -4010,14 +4017,28 @@
       formationSource = seatFormation ? "server" : "club";
       xi = club.xi.slice();
       squadNames = club.squad.map(function (p) { return p.n; });
+      clubSquad = club.squad;
     }
+    /* تقييمات المعاينة من كتالوج النادي اللي بيتعاين، مش من موسم اللاعب:
+       لو اللاعب عنده نفس اللاعب في موسمه (تدريب/جاهزية/بيع وشراء)، رقمه الموسمي مش
+       بتاع النادي ده. الأرقام دي بتتستخدم في OVR وفي كروت الملعب. */
+    const ratingOfShown = function (name) {
+      if (clubSquad) {
+        const p = clubSquad.find(function (x) { return x.n === name; });
+        if (p && Number(p.r)) return Number(p.r);
+      }
+      const card = (typeof findPlayer === "function") ? findPlayer(name) : null;
+      if (card && Number(card.r)) return Number(card.r);
+      return ratingOf(name);
+    };
     if (!formation) {
       /* السيرفر مبعتش خطة الكرسي: لفريقي أنا باخد خطتي من موسمي المحلي (هي
          اللي اخترتها فعلاً)، ولأي فريق تاني بنعرض خطة النادي. */
       const local = EN.load();
       const mineSeat = EN.lobbyMine(LOBBY);
       const isMine = (mineSeat && sameClub(mineSeat.club, clubName)) ||
-        (local && sameClub(local.myClub, clubName) && (!LOBBY || !local.lobbyId || local.lobbyId === LOBBY.id));
+        (local && sameClub(local.myClub, clubName) && String(local.leagueId || "") === String(leagueId) &&
+          (!LOBBY || !local.lobbyId || local.lobbyId === LOBBY.id));
       const lm = (isMine && local) ? EN.myClub(local) : null;
       if (lm && lm.formation) { formation = lm.formation; formationSource = "local"; }
     }
@@ -4027,7 +4048,7 @@
       formationSource = "club";
     }
     const bench = squadNames.filter(function (n) { return xi.indexOf(n) < 0; }).slice(0, 12);
-    const ratings = xi.map(function (n) { return ratingOf(n); }).filter(function (r) { return r > 0; });
+    const ratings = xi.map(function (n) { return ratingOfShown(n); }).filter(function (r) { return r > 0; });
     const ovr = ratings.length ? ratings.reduce(function (a, b) { return a + b; }, 0) / ratings.length : 0;
     const benchHTML = !bench.length ? '' : '<div class="ss-pv-bench">' +
       '<div class="ss-sq-bench-head"><b>الاحتياطي</b><span>' + bench.length + ' لاعب</span></div>' +
@@ -4049,7 +4070,7 @@
       '</div>';
     const pitch = (typeof squadPitchHTML === "function")
       ? squadPitchHTML({ formation: formation, starters: xi, bench: [] }, metaHTML)
-      : seasonPitch(xi, formation, ratingOf, clubName);
+      : seasonPitch(xi, formation, ratingOfShown, clubName);
     /* زرار العقد بيظهر بس لفريق فاضي وانت لسه مش مأخد فريق في الليج ده.
        «جهّز فريقك» اتشال من هنا بقرار طارق. */
     const canSign = !seat && !EN.lobbyMine(LOBBY);
