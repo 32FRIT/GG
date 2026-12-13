@@ -306,6 +306,17 @@
       '<span class="ss-fh">' + esc2(clubName(p[0])) + '</span><b class="vs">ضد</b>' +
       '<span class="ss-fa">' + esc2(clubName(p[1])) + '</span></div>').join("");
   }
+  /* اسم زرار الماتش بيفرّق بين الحالتين: «مشاهدة مباشر» بس لو الجولة شغالة دلوقتي
+     فعلًا (نفس نافذة watchWindow اللي شاشة المشاهدة بتستخدمها). بعد ما النافذة تخلص
+     الماتش بقى صف متخزّن على السيرفر، فالزرار بيبقى «إعادة المباراة». الجولة اللي
+     لسه مفتحتش بيبقى زرارها مقفول ومكتوب عليه «مشاهدة» من غير كلمة «مباشر». */
+  function matchButtonLabel(openNow) {
+    if (!openNow) return "مشاهدة";
+    try {
+      if (S && watchWindow(S, null).mode === "live") return "مشاهدة مباشر";
+    } catch (e) { }
+    return "إعادة المباراة";
+  }
   function matchHero(match, openNow) {
     const opp = match.opp;
     return '<section class="ss-hero">' +
@@ -317,8 +328,8 @@
       '</div></div>' +
       '<div class="ss-hero-btns">' +
       '<button type="button" class="ss-btn ghost" id="ssReport">تقرير الخصم</button>' +
-      (openNow ? '<button type="button" class="ss-btn" id="ssPlay">مشاهدة مباشر</button>'
-        : '<button type="button" class="ss-btn off" id="ssPlay" disabled>مشاهدة مباشر</button>') +
+      (openNow ? '<button type="button" class="ss-btn" id="ssPlay">' + matchButtonLabel(true) + '</button>'
+        : '<button type="button" class="ss-btn off" id="ssPlay" disabled>' + matchButtonLabel(false) + '</button>') +
       '</div></section>';
   }
   function doneHero(row) {
@@ -2326,7 +2337,22 @@
         return realSetInterval.apply(window, arguments);
       };
     }
-    try { endGame(); } finally { window.setInterval = realSetInterval; }
+    /* بناء الماتش من صف السيرفر ممكن يقع (بيانات ناقصة أو غير متوقعة). قبل كده كان
+       الاستثناء بيطلع للهارب العام فيسيب المستخدم واقف على شاشة «ما قبل الماتش»
+       بزرار «إعادة المباراة» وتوست عام. دلوقتي بنرجّعه للشاشة اللي جا منها ونسجل
+       الاستثناء الحقيقي (بالستاك) في الكونسول عشان يتشخص. */
+    try {
+      endGame();
+    } catch (e) {
+      window.setInterval = realSetInterval;
+      console.error("GG season watch failed:", e);
+      stopWatch();
+      toast("مشهد الماتش مش اتفتح — جرّب تاني");
+      (opts.onExit || screenSeasonHub)();
+      return;
+    } finally {
+      window.setInterval = realSetInterval;
+    }
 
     const leave = () => { stopWatch(); (opts.onExit || screenSeasonHub)(); };
     const stripControls = () => {
@@ -3343,6 +3369,14 @@
       return screenSeasonLobby(LOBBY_LEAGUE);
     }
     window.ggSeasonServer.joinLobby(LOBBY.id, club).then(function (res) {
+      /* الدالة بترجّع {ok:false, error:"..."} في حالات كتير بدل ما ترمي — من غير
+         الفحص ده الرسالة كانت بتتبلع والشاشة تعيد رسم نفسها كأن مفيش حاجة حصلت. */
+      if (res && res.ok === false) {
+        const err = new Error(res.error || "join_failed");
+        err.code = res.error || "";
+        err.payload = res;
+        throw err;
+      }
       window.__lastJoin = res || {};
       return window.ggSeasonServer.lobbyState(LOBBY.id);
     }).then(function (st) {
@@ -3361,10 +3395,36 @@
           const row = myLobbyRow();
           if (!row) return joinSeat(club, true);
           return offerLeaveOldLobby(row, function () { joinSeat(club, true); });
-        }, function () { toast(lobbyErr(err)); });
+        }, function () { showJoinError(err, club); });
       }
-      toast(lobbyErr(err));
+      showJoinError(err, club);
     });
+  }
+  /* رسالة واضحة لكل خطأ انضمام + «جرّب تاني»، بدل توست بيختفي وخلاص. */
+  function joinErrTitle(err) {
+    const code = String((err && (err.code || err.message)) || "").toLowerCase();
+    if (code.indexOf("already_in_lobby") >= 0) return "انت في لوبي تاني";
+    if (code.indexOf("club_taken") >= 0) return "الفريق ده اتاخد";
+    if (code.indexOf("lobby_full") >= 0) return "الليج اتملى";
+    return "مش قادر تاخد الفريق";
+  }
+  function showJoinError(err, club) {
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>' + esc2(joinErrTitle(err)) + '</b>' +
+      '<p>' + esc2(lobbyErr(err)) + '</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn" data-retry="1">جرّب تاني</button>' +
+      '<button type="button" class="ss-btn ghost" data-close="1">إلغاء</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-close]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-retry]").onclick = function () {
+      sheet.remove();
+      joinSeat(club, true);
+    };
   }
   /* شيت: انت في لوبي تاني — انسحب وكمّل */
   function offerLeaveOldLobby(row, after) {
