@@ -1664,13 +1664,16 @@
     }
     const band = EN.listBand(player.r);
     const overlay = document.createElement("div");
-    overlay.className = "ss-sheet";
+    /* بوكس «قدم سعر» في نص الشاشة، مش ملزوق تحت */
+    overlay.className = "ss-sheet ss-sheet-center";
     overlay.innerHTML = '<div class="ss-sheet-box">' +
       '<b>' + esc2(title) + ' · ' + esc2(player.n) + '</b>' +
       '<p class="ss-note">سعره المعروض ' + player.price + '، وتقييمه ' + player.r + '. السعر من ' + band.min + ' لـ' + band.max + '.</p>' +
       '<input class="ss-price-input" id="ssOfferPrice" type="number" inputmode="numeric" min="' + band.min + '" step="50" dir="ltr" placeholder="السعر" aria-label="السعر">' +
+      '<div class="ss-offer-btns">' +
       '<button type="button" class="ss-btn" id="ssOfferOk" disabled>' + (offerId ? "ابعت سعرك" : "قدّم العرض") + '</button>' +
       '<button type="button" class="ss-btn ghost" id="ssOfferCancel">إلغاء</button>' +
+      '</div>' +
       '</div>';
     document.body.appendChild(overlay);
     const input = overlay.querySelector("#ssOfferPrice");

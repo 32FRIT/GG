@@ -897,3 +897,10 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
   font-style:normal; font-size:9.5px; font-weight:900; vertical-align:middle}
 .ss-tabs button.on i{background:#04281a; color:#a9ffd4}
 .ss-tabs button b{font-weight:900; color:#8dffc4; font-size:10px}
+
+/* زراير بوكس «قدم سعر» جنب بعض في نص الخانة (RTL: الأول يمين والتاني شماله) */
+.ss-offer-btns{display:flex; gap:10px; justify-content:center; align-items:center; margin-top:10px}
+.ss-offer-btns .ss-btn{width:auto; flex:0 1 auto; min-width:112px; margin:0}
+/* بوكس «قدم سعر» في وسط الشاشة (رأسي وأفقي) بنفس الخلفية والظل */
+.ss-sheet.ss-sheet-center{align-items:center}
+.ss-sheet.ss-sheet-center .ss-sheet-box{margin:auto; max-height:min(80dvh,540px); box-shadow:0 16px 44px rgba(0,0,0,.62)}
