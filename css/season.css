@@ -286,8 +286,11 @@
 .ss-dragging{opacity:.3}
 .ss-drag-on .pitch-player[data-p],.ss-drag-on .ss-pc{cursor:grabbing}
 .ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}
-/* كروت التشكيلة في الموسم بتتسحب بالصباع: من غير touch-action:none المتصفح بيسحب الصفحة بدل السحب */
-.squad-screen [data-squad-slot]{touch-action:none;-webkit-user-select:none;user-select:none}
+/* كروت التشكيلة في الموسم بتتسحب بالصباع: من غير touch-action:none المتصفح بيسحب الصفحة بدل السحب.
+   كروت الاحتياطي مستثناة: السحب الأفقي عليها بيمرّر شريط الاحتياطي زي شاشة «فريقي». */
+.squad-screen [data-squad-slot]:not([data-squad-slot="bench"]){touch-action:none;-webkit-user-select:none;user-select:none}
+.squad-screen [data-squad-slot]{-webkit-user-select:none;user-select:none}
+.squad-screen.ss-season-squad .squad-sheet .bench-grid{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .squad-screen [data-squad-slot].ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}
 
 /* ===== زرار الرجوع الصغير في رأس شاشة الموسم ===== */
@@ -568,6 +571,10 @@ html:has(.ss-lobby){overflow:auto}
 .ss-seat{display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:12px;
   background:rgba(4,26,18,.55); border:1px solid var(--line)}
 .ss-seat.me{border-color:rgba(46,224,138,.6); background:rgba(46,224,138,.12)}
+/* الكرسي بقى زرار حقيقي: نفس شكل الديف بالظبط، بس الدوسة عليه مضمونة على الموبايل */
+button.ss-seat{width:100%; font:inherit; color:inherit; text-align:start; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+button.ss-seat:active{transform:translateY(1px)}
 .ss-seat-txt{flex:1; min-width:0}
 .ss-seat-txt b{display:block; font-size:12.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ss-seat-txt small{display:block; font-size:10.5px; color:var(--soft); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -726,6 +733,17 @@ html:has(.ss-lobby){overflow:auto}
 .squad-screen.ss-season-squad .squad-pitch-actions{bottom:calc(24px + var(--sab,0px))}
 .squad-screen.ss-season-squad .squad-sheet{bottom:calc(66px + var(--sab,0px))}
 .squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding-bottom:calc(52px + var(--sab,0px)) !important}
+/* الاحتياطي مقفول (زي شاشة «فريقي»): الشريط موجود في الشاشة بس مخفي، وبيظهر
+   وقت ما اللاعب يسحب لاعب من الملعب عشان يبدّل، أو لما يدوس زرار الاحتياطي */
+.squad-screen.ss-season-squad.ss-bench-off .squad-sheet{visibility:hidden; pointer-events:none}
+.ss-drag-on .squad-screen.ss-season-squad.ss-bench-off .squad-sheet{visibility:visible; pointer-events:auto}
+/* الاحتياطي مفتوح: الملعب بيحجز مساحة الشريط (بتتحسب في JS) عشان آخر صف —
+   حارس المرمى — يبان كامل فوقه، والكروت بتتقاس على ارتفاع الصف الحقيقي */
+.squad-screen.ss-season-squad.has-squad-sheet .squad-pitch.fut-pitch{
+  padding-bottom:var(--ss-sheet-reserve,180px) !important;
+  --row-h:calc((100cqh - 130px - var(--ss-sheet-reserve,180px)) / var(--rows)) !important;
+}
+
 
 /* شاشة التشكيلة الموسمية والمعاينة: بتحسب شريط التبويبات السفلي، فشريط الأدوات
    ما بيغطيهوش الشريط على الشاشات القصيرة (٣٦٠×٦٤٠). */

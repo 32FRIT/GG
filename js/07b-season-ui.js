@@ -15,7 +15,7 @@
   let MATCH = null;
   let OBS = null;
   let AI_BACK = null, SETUP_BACK = null, IDENTITY_BACK = null;
-  let SEASON_BENCH_OPEN = true;
+  let SEASON_BENCH_OPEN = false;   /* زي شاشة «فريقي»: الاحتياطي مقفول لحد ما اللاعب يفتحه */
   let SQ_PICK = null;          /* الخانة المختارة في شاشة التشكيلة (أساسي/احتياطي) */
 
   const esc2 = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -402,11 +402,11 @@
         '<button class="btn g sm" id="ssCoach" type="button" aria-disabled="true" title="مدرب النادي">' +
           esc2(coach ? coach.n : "بدون مدرب") + '</button>' +
       '</div>' +
-      (open ? '<div class="squad-sheet">' + benchHTML + '</div>' : '');
+      (benchAll.length ? '<div class="squad-sheet">' + benchHTML + '</div>' : '');
     const pitch = (typeof squadPitchHTML === "function")
       ? squadPitchHTML({ formation: me.formation, starters: xi, bench: [] }, overlay)
       : seasonPitch(xi, me.formation, ratingOf, me.club);
-    paint('<div class="squad-screen ss-season-squad' + (open ? ' has-squad-sheet' : '') + '">' + pitch + '</div>', function () {
+    paint('<div class="squad-screen ss-season-squad' + (open ? ' has-squad-sheet' : ' ss-bench-off') + '">' + pitch + '</div>', function () {
       el("ssBack").onclick = screenSeasonHub;
       const f = el("ssFormation");
       if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
@@ -447,14 +447,89 @@
         };
       });
       wireSeasonDrag();
-      try {
-        if (typeof window.ggFitCoordCards === "function") {
-          const fit = function () { try { window.ggFitCoordCards(root()); } catch (e) { } };
-          fit();
-          requestAnimationFrame(fit);
-        }
-      } catch (e) { }
+      /* الاحتياطي مفتوح: بنحجز مساحته من الملعب، عشان آخر صف (حارس المرمى)
+         ما يستخبىش تحت شريط الاحتياطي في التشكيلات اللي بتترسم صفوف */
+      wireSeasonSquadFit();
     });
+  }
+
+  /* طبقة الكروت ممدودة على الملعب كله (inset:0)، فالصف الأول ممكن يطلع فوق سطر
+     الأدوات، وآخر صف يستخبى تحت الاحتياطي. بنحصر الطبقة في المساحة بينهم:
+     من تحت السطر لحد بداية الاحتياطي (أو آخر الملعب لو الاحتياطي مقفول). */
+  function fitSeasonSquadLayer() {
+    const pitch = root().querySelector(".squad-pitch.coord-pitch");
+    if (!pitch) return;
+    const layer = pitch.querySelector(".coord-layer");
+    const strip = root().querySelector(".squad-substrip");
+    if (!layer || !strip) return;
+    layer.style.transform = "";
+    const slots = Array.prototype.slice.call(pitch.querySelectorAll(".coord-slot"));
+    if (slots.length < 2) return;
+    const pitchBox = pitch.getBoundingClientRect();
+    const padB = parseFloat(getComputedStyle(pitch).paddingBottom) || 0;
+    const sheet = root().querySelector(".squad-sheet");
+    const sheetOpen = !!sheet && getComputedStyle(sheet).visibility !== "hidden";
+    const bandTop = strip.getBoundingClientRect().bottom + 4;
+    const bandBottom = sheetOpen ? (sheet.getBoundingClientRect().top - 12) : (pitchBox.bottom - padB - 4);
+    if (bandBottom - bandTop < 60) return;
+    const rects = slots.map(function (sl) { return sl.getBoundingClientRect(); });
+    const contentTop = Math.min.apply(null, rects.map(function (r) { return r.top; }));
+    const contentBottom = Math.max.apply(null, rects.map(function (r) { return r.bottom; }));
+    if (contentBottom - contentTop < 10) return;
+    const scale = Math.min(1, (bandBottom - bandTop) / (contentBottom - contentTop));
+    const pitchCenter = pitchBox.top + pitchBox.height / 2;
+    const contentCenter = (contentTop + contentBottom) / 2;
+    const bandCenter = (bandTop + bandBottom) / 2;
+    const shift = (bandCenter - pitchCenter - scale * (contentCenter - pitchCenter)) / scale;
+    layer.style.transformOrigin = "center center";
+    layer.style.transform = "scale(" + scale.toFixed(3) + ") translateY(" + shift.toFixed(1) + "px)";
+  }
+
+  /* الملعب بيتظبط على شريط الاحتياطي. صور الاحتياطي بتوصل بعد الرسم وبتغيّر
+     ارتفاع الشريط، ولو اتظبط مرة واحدة بس الحارس بيدخل تحته. فبنعيد الحساب كل
+     ما الشريط أو الملعب يغيّروا مقاسهم، وكل ما صورة تخلص تحميل. */
+  let SQUAD_FIT_RO = null, SQUAD_FIT_RAF = 0, SQUAD_FIT_WIN = false;
+  function fitSeasonSquad() {
+    const scr = root().querySelector(".squad-screen.ss-season-squad");
+    if (!scr) return;
+    const pitchEl = scr.querySelector(".squad-pitch");
+    const sheetEl = scr.querySelector(".squad-sheet");
+    if (pitchEl && sheetEl) {
+      const open = getComputedStyle(sheetEl).visibility !== "hidden";
+      const reserve = open ? Math.round(pitchEl.getBoundingClientRect().bottom - sheetEl.getBoundingClientRect().top + 12) : 0;
+      const cur = parseFloat(pitchEl.style.getPropertyValue("--ss-sheet-reserve")) || 0;
+      if (reserve > 0 && Math.abs(cur - reserve) > 1) pitchEl.style.setProperty("--ss-sheet-reserve", reserve + "px");
+    }
+    try { if (typeof window.ggFitCoordCards === "function") window.ggFitCoordCards(root()); } catch (e) { }
+    fitSeasonSquadLayer();
+  }
+  function wireSeasonSquadFit() {
+    const scr = root().querySelector(".squad-screen.ss-season-squad");
+    if (!scr) return;
+    const queue = function () {
+      if (!SQUAD_FIT_RAF) SQUAD_FIT_RAF = requestAnimationFrame(function () { SQUAD_FIT_RAF = 0; fitSeasonSquad(); });
+    };
+    fitSeasonSquad();
+    queue();
+    try {
+      if (typeof ResizeObserver === "function") {
+        if (SQUAD_FIT_RO) SQUAD_FIT_RO.disconnect();
+        SQUAD_FIT_RO = new ResizeObserver(queue);
+        [scr.querySelector(".squad-pitch"), scr.querySelector(".squad-sheet"), scr.querySelector(".squad-sheet .bench-grid")]
+          .forEach(function (n) { if (n) SQUAD_FIT_RO.observe(n); });
+      }
+    } catch (e) { }
+    scr.querySelectorAll(".squad-sheet img, .squad-pitch img").forEach(function (img) {
+      if (img.complete) return;
+      img.addEventListener("load", queue, { once: true });
+      img.addEventListener("error", queue, { once: true });
+    });
+    if (!SQUAD_FIT_WIN) {
+      SQUAD_FIT_WIN = true;
+      window.addEventListener("resize", function () {
+        if (root().querySelector(".squad-screen.ss-season-squad")) fitSeasonSquad();
+      }, { passive: true });
+    }
   }
 
   /* اللاعبين اللي بره الاحتياطي الظاهر (أضافي): سطر لكل واحد، والضغط بيحطه في أول خانة فاضية */
@@ -558,7 +633,7 @@
     if (!DRAG_LISTENERS) return;
     document.removeEventListener("pointermove", DRAG_LISTENERS.move, true);
     document.removeEventListener("pointerup", DRAG_LISTENERS.up, true);
-    document.removeEventListener("pointercancel", DRAG_LISTENERS.up, true);
+    document.removeEventListener("pointercancel", DRAG_LISTENERS.cancel, true);
     DRAG_LISTENERS = null;
   }
 
@@ -596,7 +671,8 @@
         const name = seasonSlotName(area, index);
         if (!name) return;
         const rect = slot.getBoundingClientRect();
-        drag = { name: name, area: area, index: index, card: slot, x0: ev.clientX, y0: ev.clientY, rect: rect, active: false, ghost: null };
+        drag = { name: name, area: area, index: index, card: slot, x0: ev.clientX, y0: ev.clientY, rect: rect, active: false, ghost: null,
+          bench: !!slot.closest(".bench-grid") };
       });
     });
 
@@ -605,6 +681,8 @@
       const dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
       if (!drag.active) {
         if (Math.sqrt(dx * dx + dy * dy) < 8) return;
+        /* سحب أفقي على كارت احتياطي = تمرير شريط الاحتياطي مش سحب لاعب */
+        if (drag.bench && Math.abs(dx) > Math.abs(dy)) { cancelDrag(); return; }
         drag.active = true;
         const ghost = drag.card.cloneNode(true);
         ghost.className = ghost.className + " ss-drag-ghost";
@@ -624,6 +702,17 @@
       if (over && over.el !== drag.card) over.el.classList.add("ss-drop");
     }
 
+    function cancelDrag() {
+      if (!drag) return;
+      const current = drag;
+      drag = null;
+      if (current.ghost) current.ghost.remove();
+      current.card.classList.remove("ss-dragging");
+      surface.classList.remove("ss-drag-on");
+      clearHints();
+      if (current.active) DRAG_ENDED_AT = Date.now();
+    }
+
     function up(ev) {
       if (!drag) return;
       const current = drag;
@@ -639,10 +728,11 @@
       dropSeasonPlayer(current.name, over.area, over.index);
     }
 
-    DRAG_LISTENERS = { move: move, up: up };
+    DRAG_LISTENERS = { move: move, up: up, cancel: cancelDrag };
     document.addEventListener("pointermove", move, true);
     document.addEventListener("pointerup", up, true);
-    document.addEventListener("pointercancel", up, true);
+    /* إلغاء المؤشر (المتصفح بدأ يعمل سكرول) = نلغي السحب من غير ما ننزّل لاعب */
+    document.addEventListener("pointercancel", cancelDrag, true);
   }
 
   /* تبديل/تحريك لاعب في تشكيلة الموسم */
@@ -2093,11 +2183,11 @@
 
     const takenHTML = taken.length
       ? taken.map(function (s) {
-        return '<div class="ss-seat' + (s.me ? ' me' : '') + '" role="button" tabindex="0" data-seat="' + esc2(s.club) + '">' + crest(s.club, 28) +
+        return '<button type="button" class="ss-seat' + (s.me ? ' me' : '') + '" data-seat="' + esc2(s.club) + '">' + crest(s.club, 28) +
           '<span class="ss-seat-txt"><b>' + esc2(s.club) + '</b>' +
           (s.cpu ? '' : '<small>' + esc2(s.name || 'لاعب') + '</small>') + '</span>' +
           (s.me ? '<span class="ss-seat-tag you">أنت</span>' : '') +
-          '</div>';
+          '</button>';
       }).join("")
       : '<p class="ss-empty">محدش خد فريق لسه</p>';
 
@@ -2139,16 +2229,19 @@
         if (prep) prep.onclick = function () { prepSeason(mine ? mine.club : null); };
         const leave = el("ssLobbyLeave");
         if (leave) leave.onclick = function () { confirmWithdraw(); };
-        root().querySelectorAll("[data-take]").forEach(function (b) {
-          /* الضغطة بتفتح معاينة الفريق بس — العقد هو اللي بيحجز المكان */
-          b.onclick = function () { screenSeasonClubPreview(leagueId, b.dataset.take); };
-        });
-        /* كل فريق في «الفرق اللي اتأكدت» بيتفتح تشكيلته كمان */
-        root().querySelectorAll("[data-seat]").forEach(function (b) {
-          const open = function () { screenSeasonClubPreview(leagueId, b.dataset.seat); };
-          b.onclick = open;
-          b.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } };
-        });
+        /* أي فريق في اللوبي — متاح أو متأكد — بيفتح معاينته لما تدوس عليه.
+           مستمع واحد على الشاشة نفسها بدل ربط كل زرار لوحده، عشان الضغطة ما
+           تضيعش لو القايمة اتعاد رسمها. العقد هو اللي بيحجز، مش الدوسة. */
+        const lobbyRoot = root();
+        if (lobbyRoot && !lobbyRoot.dataset.seatTap) {
+          lobbyRoot.dataset.seatTap = "1";
+          lobbyRoot.addEventListener("click", function (ev) {
+            const node = ev.target && ev.target.closest ? ev.target.closest("[data-seat],[data-take]") : null;
+            if (!node) return;
+            const club = node.dataset.seat || node.dataset.take;
+            if (club) screenSeasonClubPreview(leagueId, club);
+          });
+        }
       });
   }
 
