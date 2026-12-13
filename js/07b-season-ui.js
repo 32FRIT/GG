@@ -195,6 +195,21 @@
   }
 
   /* ---------- الرئيسية ---------- */
+  /* السيرفر رد بـ state: null = مفيش موسم عنده. الموسم اللي على الجهاز بقى شبح،
+     فبنمسحه وبنروح لشاشة البداية (الليجات) بدل ما نفضل عارضين نسخة قديمة من
+     localStorage كأنها موسم شغال. */
+  function clearGhostSeason() {
+    try { EN.clear(); } catch (e) { }
+    S = null;
+    SERVER_STATE = null;
+    LOBBY = null;
+    HUB_SYNC = "";
+    HUB_READY_KEY = "";
+    BYE_TRIED = "";
+    TABLE_SEATS_ASKED = "";
+    if (serverReady()) return screenSeasonLeagues();
+    return screenSeasonPick();
+  }
   /* اللاعب اللي ناديه في راحة: بنسأل السيرفر يقفل الجولة (هو اللي بيحسب النتيجة) ونرندر تاني */
   let BYE_TRIED = "";
   function syncByeRound() {
@@ -204,7 +219,7 @@
     BYE_TRIED = key;
     window.ggSeasonServer.boot().then(function (res) {
       const st = res && res.state;
-      if (!st) return;
+      if (!st) return clearGhostSeason();
       if (st.round !== S.round || !!st.done !== !!S.done) {
         S = st; EN.save(S);
         if (res.byes > 0) toast(st.done ? "كان عندك راحة في الجولة الأخيرة — الموسم خلص" : "كان عندك راحة في الجولة دي — الجولة اتقدمت");
@@ -223,7 +238,7 @@
     HUB_SYNC = key;
     window.ggSeasonServer.boot().then(function (res) {
       const st = res && res.state;
-      if (!st) return;
+      if (!st) return clearGhostSeason();
       SERVER_STATE = st;
       const count = value => (Array.isArray(value) ? value.length : 0);
       /* openAt بيدخل في المقارنة: الجولة لما تفتح بيتغيّر موعدها، من غيره الزرار
@@ -244,7 +259,7 @@
     if (!serverReady() || !S) return;
     window.ggSeasonServer.boot().then(function (res) {
       const st = res && res.state;
-      if (!st) return;
+      if (!st) return clearGhostSeason();
       const count = value => (Array.isArray(value) ? value.length : 0);
       const changed = Number(st.round) !== Number(S.round) || !!st.done !== !!S.done ||
         Number(st.openAt) !== Number(S.openAt) || count(st.results) !== count(S.results);
@@ -308,7 +323,11 @@
       paintHubLoading();
       window.ggSeasonServer.boot().then(function (res) {
         const st = res && res.state;
-        if (st) { S = st; EN.save(S); SERVER_STATE = st; }
+        /* مفيش موسم على السيرفر: مفيش موسم على الجهاز كمان. */
+        if (!st) return clearGhostSeason();
+        S = st;
+        EN.save(S);
+        SERVER_STATE = st;
         HUB_SYNC = [S.seed, S.lobbyId || "", S.round].join(":");
         screenSeasonHub();
       }, function () {
