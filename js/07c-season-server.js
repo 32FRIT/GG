@@ -115,9 +115,6 @@
 
   function saveXI(xi) { return call("xi", { xi: xi }); }
   function train(name) { return call("train", { name: name }); }
-  function market() { return call("market", {}); }
-  function buy(name) { return call("buy", { name: name }); }
-  function sell(name) { return call("sell", { name: name }); }
   function swap(out, inn) { return call("swap", { out: out, inn: inn }); }
 
   /* فتح الجولة: السيرفر بيرجع البذرة والخصم. من غيرهم الماتش ما يبدأش. */
@@ -250,7 +247,7 @@
     call: call,
     state: function () { return { online: online, error: lastError, ticket: ticket, logLength: log.length }; },
     boot: boot, start: start,
-    saveXI: saveXI, train: train, market: market, buy: buy, sell: sell, swap: swap,
+    saveXI: saveXI, train: train, swap: swap,
     play: play, finish: finish, claim: claim, abandon: abandon,
     scoutRoll: scoutRoll, scoutSign: scoutSign, listPlayer: listPlayer, cancelListing: cancelListing,
     listings: listings, myListings: myListings, stats: stats,
@@ -525,7 +522,7 @@
   function decorateServer() {
     var s = srv();
     if (!s || s.__ggSeasonSync) return;
-    ["boot", "start", "xi", "train", "buy", "sell", "swap", "play", "finish", "claim",
+    ["boot", "start", "xi", "train", "swap", "play", "finish", "claim",
       "scoutRoll", "scoutSign", "listPlayer", "cancelListing", "stats",
       "offerCreate", "offerCounter", "offerAccept", "offerClose"].forEach(function (name) {
       var orig = s[name];
@@ -544,7 +541,5 @@
 
   wrapSave();
   mirrorAction("train", "train", ["boosts", "trainedOn", "trainedAt", "news"]);
-  mirrorAction("buy", "buy", ["budget", "squad", "news"]);
-  mirrorAction("sell", "sell", ["budget", "squad", "xi", "news"]);
   decorateServer();
 })();

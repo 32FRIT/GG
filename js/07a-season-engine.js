@@ -463,53 +463,9 @@
     if (r >= 80) return 600;
     return 250;
   }
-  function sellValue(rating) { return Math.max(5, Math.round(priceOf(rating) * 0.6 / 5) * 5); }
-  function marketList(season) {
-    const mine = season.clubs.find(c => c.id === "me");
-    const have = new Set((mine.squad || []).map(p => p.n));
-    const out = [];
-    season.clubs.forEach(c => {
-      if (c.id === "me") return;
-      (c.squad || []).forEach(p => {
-        if (have.has(p.n)) return;
-        out.push({ n: p.n, role: p.role, r: p.r, club: c.club, price: priceOf(p.r) });
-      });
-    });
-    out.sort((a, b) => b.r - a.r || a.price - b.price);
-    return out;
-  }
-  function buy(season, name) {
-    const mine = season.clubs.find(c => c.id === "me");
-    if (!mine) return { ok: false, reason: "مفيش موسم" };
-    if ((mine.squad || []).length >= 20) return { ok: false, reason: "الفريق كامل (٢٠ لاعب)" };
-    const item = marketList(season).find(p => p.n === name);
-    if (!item) return { ok: false, reason: "اللاعب مش متاح" };
-    if ((Number(season.budget) || 0) < item.price) return { ok: false, reason: "ميزانية الموسم مش كفاية" };
-    season.budget = Number(season.budget) - item.price;
-    mine.squad.push({ n: item.n, role: item.role, r: item.r });
-    season.cond[item.n] = 100;
-    /* اللاعب الجديد بيقعد على الدكة: التشكيلة زي ما هي */
-    newsPush(season, "buy", "ضميت " + item.n + " من " + item.club + " بـ" + item.price + ".");
-    return { ok: true, item: item };
-  }
-  function sell(season, name) {
-    const mine = season.clubs.find(c => c.id === "me");
-    const i = (mine.squad || []).findIndex(p => p.n === name);
-    if (i < 0) return { ok: false, reason: "اللاعب مش في فريقك" };
-    if ((mine.xi || []).indexOf(name) >= 0) return { ok: false, reason: "اللاعب أساسي — بدّله الأول" };
-    const player = mine.squad[i];
-    const value = sellValue(player.r);
-    mine.squad.splice(i, 1);
-    season.budget = (Number(season.budget) || 0) + value;
-    delete season.boosts[name];
-    newsPush(season, "sell", "بعت " + name + " بـ" + value + ".");
-    return { ok: true, value: value };
-  }
-  /* ---------- الكشافه ----------
-     البول = كتالوج اللاعيبة الكامل (نفس مصدر اللعبة)، وأي اسم في فريقك بيتشال قبل السحب.
-     التقييم عشوائي ومستقل تمامًا عن تقييم اللاعب الحقيقي، والسعر من التقييم اللي ظهر.
-     البذرة ثابتة لكل (موسم + جولة + رقم كشف)، ورقم الكشف نفسه بيتزود على السيرفر بس،
-     فإعادة تحميل الصفحة مش بتعيد الكشف ومش بتجيب كشف جديد. */
+  /* سوق أندية الدوري (ضم لاعب بسعر ثابت) والبيع السريع (٦٠٪) اتشالوا بقرار طارق:
+     اللاعيبة بتيجي من الكشافه أو من التفاوض على لاعبين حقيقيين، والبيع بقى عرض في السوق.
+     priceOf لسه مستخدم في الكشافه ومدى أسعار العروض. */
   function scoutRollsLeft(season) {
     const sc = season && season.scout;
     if (!sc || Number(sc.round) !== Number(season.round)) return SCOUT_ROLLS;
@@ -806,7 +762,7 @@
     leagues, leagueById, newSeason, load, save, clear,
     table, myRow, myMatch, roundFixtures, roundOpen, nextOpenAt, catchUp, resolveRound,
     condOf, condPenalty, boostOf, banOf, effectiveRating, myXI, setMyXI, squadOf, playerOf,
-    train, canTrain, marketList, buy, sell, swapXI, priceOf, sellValue,
+    train, canTrain, swapXI, priceOf,
     SCOUT_FEE, SCOUT_ROLLS, SCOUT_CARDS, SQUAD_MAX, LIST_BAND_MIN, LIST_BAND_MAX,
     scoutRollsLeft, scoutRollOf, scoutPool, scoutRoll, scoutSign,
     listBand, listPriceAllowed, addPlayer, takeFromSquad, listPlayer, cancelListing, buyListing,

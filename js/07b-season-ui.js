@@ -44,7 +44,7 @@
     tag: '<path d="M11.4 4.4H19a1.6 1.6 0 0 1 1.6 1.6v7.6L12 22.2 4.8 15z"/><circle cx="16.4" cy="8.6" r="1.4"/>'
   };
   const icon = (name, cls) => '<svg class="ss-i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || P.news) + '</svg>';
-  const NEWS_ICON = { start: "ball", round: "news", next: "clock", cup: "cup", train: "gym", buy: "pen", sell: "cash", red: "card", late: "clock", news: "news", scout: "scout", list: "tag", sold: "cash" };
+  const NEWS_ICON = { start: "ball", round: "news", next: "clock", cup: "cup", train: "gym", red: "card", late: "clock", news: "news", scout: "scout", list: "tag", sold: "cash" };
 
   function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
   function paint(html, after) {
@@ -1227,8 +1227,9 @@
   /* ---------- السوق ----------
      أربع تبويبات: ضم لاعب (أندية الدوري)، كشافه، ترانزيفر (لاعيبة معروضة + تفاوض)، عروضي (المعاملات).
      «بيع» اتشال، والبيع بقى «اعرض لاعبك للبيع» من ورقة اللاعب. الشراء المباشر اتشال: كله تفاوض. */
+  /* ٣ تبويبات: كشافه | ترانزيفر | عروضي. «ضم لاعب» (شراء مباشر من أندية الدوري) اتشال
+     بقرار طارق: اللاعيبة بتيجي من الكشافه أو من التفاوض مع لاعبين حقيقيين. */
   const MARKET_TABS = [
-    { id: "club", label: "ضم لاعب" },
     { id: "scout", label: "كشافه" },
     { id: "transfer", label: "ترانزيفر" },
     { id: "mine", label: "عروضي" }
@@ -1236,7 +1237,7 @@
   const OFFER_STATUS = {
     open: "عرض جديد", countered: "رد بسعر", accepted: "تم التعاقد", rejected: "مرفوض", ended: "منتهي"
   };
-  let marketTab = "club";
+  let marketTab = "scout";
   let mineTab = "live";   /* عروضي: جارية / اترفضت / اتقبلت */
   /* null = لسه مجابتش، [] = فاضي، مصفوفة = بيانات */
   const MARKET = { transfer: null, mine: null, offers: null, busy: "", error: "" };
@@ -1342,12 +1343,11 @@
     if (marketTab === "mine" && MARKET.offers) markOffersSeen(offersBuckets()[mineTab] || []);
     const bucketsAll = offersBuckets();
     const offersNew = bucketsAll.all.filter(o => !(marketTab === "mine" && bucketsAll[mineTab].indexOf(o) >= 0)).filter(offerIsNew).length;
-    const tabs = '<div class="ss-tabs ss-tabs-4">' + MARKET_TABS.map(t =>
+    const tabs = '<div class="ss-tabs ss-tabs-3">' + MARKET_TABS.map(t =>
       '<button type="button" class="' + (marketTab === t.id ? "on" : "") + (t.id === "mine" && offersNew ? " has-new" : "") +
       '" data-tab="' + t.id + '">' + t.label + (t.id === "mine" && offersNew ? '<i>' + offersNew + '</i>' : '') + '</button>').join("") + '</div>';
     let body = "";
-    if (marketTab === "club") body = marketClubHTML(me);
-    else if (marketTab === "scout") body = marketScoutHTML(me);
+    if (marketTab === "scout") body = marketScoutHTML(me);
     else if (marketTab === "transfer") body = marketListingsHTML("transfer");
     else body = marketMineHTML();
     paint('<main class="ss ss-market">' +
@@ -1364,15 +1364,6 @@
             mineTab = b.dataset.mine;
             const bucketsNow = offersBuckets();
             markOffersSeen(bucketsNow[mineTab] || []);
-            screenSeasonMarket();
-          };
-        });
-        root().querySelectorAll("[data-b]").forEach(b => {
-          b.onclick = function () {
-            const res = EN.buy(S, b.dataset.b);
-            if (!res.ok) return toast(res.reason);
-            EN.save(S);
-            toast("ضميت " + b.dataset.b);
             screenSeasonMarket();
           };
         });
@@ -1407,16 +1398,6 @@
         if (marketTab !== "mine" && MARKET.offers === null && serverReady() && MARKET.busy !== "mine") fetchMarket("mine");
 
       });
-  }
-
-  /* ---------- تبويب ضم لاعب (أندية الدوري) ---------- */
-  function marketClubHTML(me) {
-    const list = EN.marketList(S).slice(0, 40);
-    if (!list.length) return '<p class="ss-empty">مفيش لاعبين متاحين</p>';
-    return '<div class="ss-list">' + list.map(p =>
-      '<div class="ss-trow"><span class="ss-tcard">' + cardFor(p.n, p.club || me.club, p.r) + '</span>' +
-      '<span class="ss-ttxt"><b>' + esc2(p.n) + '</b><small>' + esc2((p.club || "") + ' · ' + (p.role || "")) + '</small><em>' + p.r + '</em></span>' +
-      '<button type="button" class="ss-mini" data-b="' + esc2(p.n) + '">' + p.price + '</button></div>').join("") + '</div>';
   }
 
   /* ---------- تبويب الكشافه ---------- */
