@@ -123,6 +123,8 @@ button.ss-tr:active{background:rgba(126,240,184,.08)}
 .ss-fix.me b{color:var(--g)}
 .ss-fh{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#dff9ec}
 .ss-fa{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#bcd8c9; text-align:left}
+/* شعار النادي جنب اسمه في صف الجولة (الأرض والضيف) */
+.ss-fix .ss-fh, .ss-fix .ss-fa{display:inline-flex; align-items:center; gap:6px; min-width:0}
 
 /* ---------- الأخبار ---------- */
 .ss-news{display:flex; flex-direction:column; gap:4px; padding:0 2px}

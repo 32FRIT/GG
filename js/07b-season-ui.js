@@ -212,6 +212,28 @@
       }
     }, function () { BYE_TRIED = ""; });
   }
+  /* الهب كان بيقرا نسخة الجهاز بس، فالجولات اللي خلصت على السيرفر مكانت بتظهر:
+     الجدول كله أصفار ونتايج الجولة مفيش. بنسأل boot مرة كل جولة ونعتمد حالته لو
+     اختلفت عن المحلي (جولة جديدة، موسم خلص، أو نتايج جديدة). */
+  let HUB_SYNC = "";
+  function syncSeasonFromServer() {
+    if (!serverReady() || !S || S.done) return;
+    const key = [S.seed, S.lobbyId || "", S.round].join(":");
+    if (HUB_SYNC === key) return;
+    HUB_SYNC = key;
+    window.ggSeasonServer.boot().then(function (res) {
+      const st = res && res.state;
+      if (!st) return;
+      const count = value => (Array.isArray(value) ? value.length : 0);
+      const changed = Number(st.round) !== Number(S.round) || !!st.done !== !!S.done ||
+        count(st.results) !== count(S.results) || count(st.history) !== count(S.history);
+      if (!changed) return;
+      S = st;
+      EN.save(S);
+      HUB_SYNC = [S.seed, S.lobbyId || "", S.round].join(":");
+      screenSeasonHub();
+    }, function () { HUB_SYNC = ""; });
+  }
   function screenSeasonHub() {
     if (typeof _origPush === "function") _origPush(screenSeasonHub);
     S = EN.load() || S;
@@ -250,12 +272,18 @@
         };
         el("ssBell").onclick = screenSeasonNews;
         el("ssSquad").onclick = screenSeasonSquad;
-        if (onBye) syncByeRound();
+        if (onBye) syncByeRound(); else syncSeasonFromServer();
         el("ssTrain").onclick = screenSeasonTraining;
         el("ssMarket").onclick = screenSeasonMarket;
         el("ssTableBtn").onclick = screenSeasonTable;
         const play = el("ssPlay");
         if (play) play.onclick = playSeasonMatch;
+        /* الجدول: أي نادي في الجدول بيتداس عليه ويفتح تشكيلته (نفس معاينة اللوبي). */
+        root().querySelectorAll(".ss-tablebox [data-club]").forEach(function (b) {
+          b.onclick = function () {
+            screenSeasonClubPreview(S.leagueId, b.dataset.club, { back: screenSeasonHub });
+          };
+        });
         document.querySelectorAll("[data-replay]").forEach(row => {
           row.onclick = () => openSeasonReplay(Number(row.dataset.replay));
         });
@@ -276,10 +304,13 @@
   function tableRows(limit) {
     const rows = EN.table(S);
     const pick = rows.slice(0, limit).concat(rows.filter(r => r.isMe && r.pos > limit));
+    /* صفوف الجدول بقت أزرار: أي نادي بيتداس عليه يفتح تشكيلته على طول،
+       من غير ما تحتاج تدخل تاب «الكل» الأول. */
     return pick.map(r =>
-      '<div class="ss-tr' + (r.isMe ? ' me' : '') + '"><span class="ss-tp">' + r.pos + '</span>' +
-      '<span class="ss-tc">' + crest(r.club, 18) + '<b>' + esc2(r.club) + '</b></span>' +
-      '<span class="ss-tn">' + r.pts + '</span></div>').join("");
+      '<button type="button" class="ss-tr' + (r.isMe ? ' me' : '') + '" data-club="' + esc2(r.club) + '">' +
+      '<span class="ss-tp">' + r.pos + '</span>' +
+      '<span class="ss-tc">' + crest(r.club, 22) + '<b>' + esc2(r.club) + '</b></span>' +
+      '<span class="ss-tn">' + r.pts + '</span></button>').join("");
   }
   function roundTitle() {
     const results = S.results || [];
@@ -295,16 +326,16 @@
         const mine = m.home === "me" || m.away === "me";
         return '<div class="ss-fix' + (mine ? ' me' : '') + '"' +
           (mine ? ' data-replay="' + last.round + '" role="button" tabindex="0"' : '') + '>' +
-          '<span class="ss-fh">' + esc2(clubName(m.home)) + '</span>' +
+          '<span class="ss-fh">' + crest(clubName(m.home), 18) + esc2(clubName(m.home)) + '</span>' +
           '<b>' + m.gh + ' - ' + m.ga + '</b>' +
-          '<span class="ss-fa">' + esc2(clubName(m.away)) + '</span></div>';
+          '<span class="ss-fa">' + esc2(clubName(m.away)) + crest(clubName(m.away), 18) + '</span></div>';
       }).join("");
     }
     const pairs = EN.roundFixtures(S, S.round);
     return pairs.map(p =>
       '<div class="ss-fix' + ((p[0] === "me" || p[1] === "me") ? ' me' : '') + '">' +
-      '<span class="ss-fh">' + esc2(clubName(p[0])) + '</span><b class="vs">ضد</b>' +
-      '<span class="ss-fa">' + esc2(clubName(p[1])) + '</span></div>').join("");
+      '<span class="ss-fh">' + crest(clubName(p[0]), 18) + esc2(clubName(p[0])) + '</span><b class="vs">ضد</b>' +
+      '<span class="ss-fa">' + esc2(clubName(p[1])) + crest(clubName(p[1]), 18) + '</span></div>').join("");
   }
   /* اسم زرار الماتش بيفرّق بين الحالتين: «مشاهدة مباشر» بس لو الجولة شغالة دلوقتي
      فعلًا (نفس نافذة watchWindow اللي شاشة المشاهدة بتستخدمها). بعد ما النافذة تخلص
@@ -373,7 +404,7 @@
       const mgr = managerOf(r.club);
       return '<button type="button" class="ss-tr' + (r.isMe ? ' me' : '') + '" data-club="' + esc2(r.club) + '">' +
         '<span class="ss-tp">' + r.pos + '</span>' +
-        '<span class="ss-tc">' + crest(r.club, 18) + '<span class="ss-tc-txt"><b>' + esc2(r.club) + '</b>' +
+        '<span class="ss-tc">' + crest(r.club, 22) + '<span class="ss-tc-txt"><b>' + esc2(r.club) + '</b>' +
         (mgr ? '<small>' + esc2(mgr) + '</small>' : '') + '</span></span>' +
         '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></button>';
     }).join("");
