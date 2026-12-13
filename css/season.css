@@ -912,3 +912,49 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 .ss-sheet.ss-sheet-center .ss-sheet-box{margin:auto; max-height:min(80dvh,540px); box-shadow:0 16px 44px rgba(0,0,0,.62)}
 .ss-row-acts{flex:0 0 auto; display:flex; flex-direction:row; gap:6px; align-items:center}
 .ss-row-acts .ss-mini{min-width:52px; font-size:11px; padding:7px 6px}
+
+/* ---------- هيدر الهب: الإشعارات يمين، الكوينز في النص، الانسحاب والرجوع شمال ---------- */
+/* تلات خانات متساوية: الإشعارات ملزوقة على اليمين، الكوينز في نص الشاشة بالظبط،
+   والرجوع ملزوق على الشمال. (في RTL بداية الخانة = يمينها) */
+.ss-top-hub{display:grid; grid-template-columns:1fr auto 1fr; gap:8px}
+.ss-top-hub .ss-bell{justify-self:start}
+.ss-top-hub .btn.sm{justify-self:end}
+.ss-coins{display:flex; align-items:center; justify-self:center; gap:5px; padding:6px 12px; border-radius:999px;
+  font-size:13px; font-weight:900; color:var(--gold); background:rgba(255,216,115,.12); border:1px solid rgba(255,216,115,.4)}
+.ss-coins .ss-i{width:16px; height:16px; fill:var(--gold); stroke:var(--gold)}
+
+/* ---------- بوكس الخصم: فريقي ضد الخصم ---------- */
+.ss-hero-vs{padding:14px 12px}
+.ss-vsrow{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
+.ss-vsside{display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 6px; border-radius:16px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(126,240,184,.16); color:inherit; font:inherit; cursor:pointer}
+.ss-vsside:active{transform:scale(.98)}
+.ss-vsside-txt b{display:block; font-size:12.5px; font-weight:900; text-align:center; line-height:1.2}
+.ss-vsside-txt small{display:block; font-size:10.5px; color:var(--soft); font-weight:700; text-align:center; margin-top:2px}
+.ss-vsmid{display:flex; flex-direction:column; align-items:center; gap:14px; min-width:66px; padding:2px 0}
+.ss-vsscore{display:flex; flex-direction:column; align-items:center; gap:6px}
+.ss-vsmid b{font-size:12px; font-weight:900; color:var(--soft)}
+.ss-hero-vs .ss-clock{font-size:14px; margin-top:0}
+.ss-hero-vs .ss-open{margin-top:0; font-size:10px}
+
+/* ---------- تقرير الخصم: شاشة واحدة من غير سكرول ---------- */
+.ss-report{display:flex; flex-direction:column; gap:8px; overflow:hidden}
+.ss-report .ss-scroll{display:flex; flex-direction:column; gap:8px; min-height:0; overflow:hidden}
+.ss-report .ss-hint{margin:0; font-size:11px}
+.ss-report .ss-keys{padding:8px 10px}
+.ss-report .ss-rep-block{display:flex; flex-direction:column; min-height:0}
+.ss-report .ss-rep-block .match-pitch.single.fut-pitch{
+  --pitch-h:clamp(220px, calc(100dvh - var(--sat) - var(--sab) - 430px), 430px)}
+
+/* ---------- الشريط السفلي في الهب: السوق + انسحاب (بوكسين متساويين) ---------- */
+.ss-acts-2{grid-template-columns:1fr 1fr}
+.ss-acts .ss-act-danger{border-color:#3b0d0d; background:linear-gradient(180deg,#ff9a9a,#e5484d 60%,#b02a2f); color:#2a0507;
+  font-size:15px; font-weight:900; justify-content:center; padding:12px 8px; letter-spacing:.2px}
+/* «تدريب» جنب «أفضل تشكيلة» و«الخطة» في شاشة التشكيلة */
+.ss-squad-substrip-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.ss-squad-substrip-3 .btn{font-size:11.5px; padding:9px 4px}
+
+/* زرار الشير فوق «ضد» في بوكس الخصم */
+.ss-vsshare{width:30px; height:30px; border-radius:10px; border:1px solid rgba(126,240,184,.28);
+  background:rgba(6,40,26,.65); color:#8df9bf; display:grid; place-items:center; padding:0}
+.ss-vsshare .ss-i{width:15px; height:15px; color:#8df9bf}

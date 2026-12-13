@@ -234,6 +234,40 @@
       screenSeasonHub();
     }, function () { HUB_SYNC = ""; });
   }
+  /* الانسحاب من الموسم: تأكيد الأول، وبعدين السيرفر بيأرشف الموسم (abandon)
+     والمحلي بيتمسح — مفيش انسحاب بالسكوت. */
+  function confirmWithdrawSeason() {
+    if (!S) return;
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>تنسحب من الموسم؟</b>' +
+      '<p>موسمك مع ' + esc2(S.myClub || "فريقك") + ' هيتأرشف، وتبدأ واحد جديد من الأول.</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn danger" data-yes="1">انسحاب</button>' +
+      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-yes]").onclick = function () {
+      sheet.remove();
+      const done = function () {
+        EN.clear();
+        S = null;
+        HUB_SYNC = "";
+        toast("انسحبت من الموسم");
+        screenSeasonPick();
+      };
+      if (window.ggSeasonServer && window.ggSeasonServer.ready() && typeof window.ggSeasonServer.abandon === "function") {
+        window.ggSeasonServer.abandon().then(done, function () {
+          toast("السيرفر مش متاح دلوقتي — جرّب تاني");
+        });
+        return;
+      }
+      done();
+    };
+  }
   function screenSeasonHub() {
     if (typeof _origPush === "function") _origPush(screenSeasonHub);
     S = EN.load() || S;
@@ -250,20 +284,21 @@
         : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>'));
 
     paint('<main class="ss ss-hub">' +
-      '<header class="ss-top">' +
-      '<button class="ss-back ss-back-mini" id="ssBack" type="button" aria-label="رجوع" title="رجوع">‹</button>' +
-      '<button class="ss-bell" id="ssBell" type="button">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
-      '<div class="ss-brand">' + crest(me.club, 26) + '<span><b>' + esc2(me.club) + '</b><small>الجولة ' + Math.min(EN.roundsOf(S), S.round + (S.done ? 0 : 1)) + ' / ' + EN.roundsOf(S) + '</small></span></div>' +
-      '<div class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>' +
+      /* الشريط العلوي: الإشعارات يمين، الكوينز في النص، والانسحاب والرجوع على الشمال. */
+      '<header class="ss-top ss-top-hub">' +
+      '<button class="ss-bell" id="ssBell" type="button" aria-label="الإشعارات" title="الإشعارات">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
+      '<div class="ss-coins">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>' +
+      '<button class="btn g sm" id="ssBack" type="button">رجوع</button>' +
       '</header>' + hero +
       '<section class="ss-box ss-tablebox"><div class="ss-box-head"><b>الجدول</b><button type="button" id="ssTableBtn">الكل</button></div>' +
       '<div class="ss-table">' + tableRows(5) + '</div></section>' +
       '<section class="ss-box ss-fixbox"><div class="ss-box-head"><b>' + roundTitle() + '</b></div>' +
       '<div class="ss-fixlist">' + fixturesHTML() + '</div></section>' +
-      '<nav class="ss-acts">' +
-      '<button type="button" id="ssSquad">' + icon("shirt") + 'تشكيلتي</button>' +
-      '<button type="button" id="ssTrain">' + icon("gym") + 'التدريب</button>' +
+      /* الشريط السفلي: السوق يمين والانسحاب شمال، بوكسين متساويين.
+         «تشكيلتي» بقت من بوكس «ضد»، و«تدريب» جوه شاشة التشكيلة. */
+      '<nav class="ss-acts ss-acts-2">' +
       '<button type="button" id="ssMarket">' + icon("cart") + 'السوق</button>' +
+      '<button type="button" class="ss-act-danger" id="ssWithdrawBottom">انسحاب</button>' +
       '</nav></main>',
       () => {
         el("ssBack").onclick = function () {
@@ -271,9 +306,8 @@
           if (typeof screenModes === "function") screenModes();
         };
         el("ssBell").onclick = screenSeasonNews;
-        el("ssSquad").onclick = screenSeasonSquad;
+        el("ssWithdrawBottom").onclick = confirmWithdrawSeason;
         if (onBye) syncByeRound(); else syncSeasonFromServer();
-        el("ssTrain").onclick = screenSeasonTraining;
         el("ssMarket").onclick = screenSeasonMarket;
         el("ssTableBtn").onclick = screenSeasonTable;
         const play = el("ssPlay");
@@ -287,8 +321,27 @@
         document.querySelectorAll("[data-replay]").forEach(row => {
           row.onclick = () => openSeasonReplay(Number(row.dataset.replay));
         });
-        const rep = el("ssReport");
-        if (rep) rep.onclick = screenSeasonReport;
+        const news = el("ssNews");
+        if (news) news.onclick = screenSeasonNews;
+        /* جنب فريقي = «تشكيلتي»، وجنب الخصم = تقرير الخصم. */
+        const vsMine = el("ssVsMine");
+        if (vsMine) vsMine.onclick = screenSeasonSquad;
+        const vsOpp = el("ssVsOpp");
+        if (vsOpp) vsOpp.onclick = screenSeasonReport;
+        /* زرار الشير: نفس شيت مشاركة الدوري اللي كان في اللوبي. */
+        const vsShare = el("ssVsShare");
+        if (vsShare) vsShare.onclick = function (ev) {
+          ev.stopPropagation();
+          /* لو اللوبيهات لسه مجابتش (دخلت الهب على طول)، بنجيبها الأول عشان الشيت يلاقي الكود. */
+          if (!(LEAGUE_ROWS && LEAGUE_ROWS.length) && serverReady()) {
+            window.ggSeasonServer.lobbies().then(function (res) {
+              LEAGUE_ROWS = (res && res.lobbies) || [];
+              openShareSheet(S.leagueId);
+            }, function () { openShareSheet(S.leagueId); });
+            return;
+          }
+          openShareSheet(S.leagueId);
+        };
         const end = el("ssEnd");
         if (end) end.onclick = screenSeasonEnd;
         const timer = el("ssTimer");
@@ -312,9 +365,9 @@
       '<span class="ss-tc">' + crest(r.club, 22) + '<b>' + esc2(r.club) + '</b></span>' +
       '<span class="ss-tn">' + r.pts + '</span></button>').join("");
   }
-  /* نتايج الجولات: السيرفر بيبعت `state.results` بشكل [{round, scores:[{home,away,gh,ga}]}]
-     (من v55)، والمحرك المحلي بيكتب نفس الشكل. لو الحالة وصلت من نسخة قديمة من غير
-     `results`، بنقرا أي عنصر في `history` معاه `scores` بدل ما الصفوف تفضل «ضد». */
+  /* نتايج الجولات: المحرك بيكتبها في `results`، لكن حالة السيرفر (`boot().state`)
+     مبتبعتش `results` خالص — بتبعت `history`. بنقرا الاتنين: أي عنصر في `history`
+     معاه `scores` بنستخدمه، ولو مفيش بنرجع للنتايج المحلية. */
   function roundResults() {
     const local = Array.isArray(S.results) ? S.results : [];
     if (local.length) return local;
@@ -358,17 +411,30 @@
     } catch (e) { }
     return "إعادة المباراة";
   }
+  /* بوكس الخصم: فريقي ضد الخصم. الجنب بيتحدد حسب صاحب الأرض — على أرضي فريقي
+     على الشمال، وبرّه فريقي على اليمين. الجنبين قابلين للضغط: فريقي بيفتح
+     «تشكيلتي»، والخصم بيفتح تقريره. */
   function matchHero(match, openNow) {
     const opp = match.opp;
-    return '<section class="ss-hero">' +
-      '<span class="ss-venue">' + (match.mineHome ? 'على أرضك' : 'برّه') + '</span>' +
-      '<div class="ss-vs">' + crest(opp.club, 58) +
-      '<div class="ss-vs-txt"><b>' + esc2(opp.club) + '</b><small>تقييم ' + opp.rating + '</small>' +
-      (openNow ? '<em class="ss-open">' + icon("play") + 'الجولة مفتوحة</em>'
-        : '<em class="ss-clock" id="ssTimer">' + EN.countdown(num(S.openAt) - Date.now()) + '</em>') +
-      '</div></div>' +
+    const me = EN.myClub(S) || {};
+    const side = function (club, rating, id, extra) {
+      return '<button type="button" class="ss-vsside' + (extra || '') + '" id="' + id + '">' +
+        crest(club, 46) +
+        '<span class="ss-vsside-txt"><b>' + esc2(club) + '</b><small>تقييم ' + rating + '</small></span></button>';
+    };
+    const mineSide = side(me.club || "فريقي", me.rating || 0, "ssVsMine");
+    const oppSide = side(opp.club, opp.rating, "ssVsOpp", " ss-vsside-opp");
+    const mid = '<div class="ss-vsmid">' +
+      '<button type="button" class="ss-vsshare" id="ssVsShare" aria-label="شارك الدوري" title="شارك الدوري">' + icon("share") + '</button>' +
+      '<span class="ss-vsscore"><b>ضد</b>' + (openNow
+        ? '<em class="ss-open">' + icon("play") + 'الجولة مفتوحة</em>'
+        : '<em class="ss-clock" id="ssTimer">' + EN.countdown(num(S.openAt) - Date.now()) + '</em>') + '</span></div>';
+    /* في RTL أول عنصر بيظهر على اليمين، فترتيب العنصرين هو اللي بيحدد الجنب. */
+    const row = match.mineHome ? (oppSide + mid + mineSide) : (mineSide + mid + oppSide);
+    return '<section class="ss-hero ss-hero-vs">' +
+      '<div class="ss-vsrow">' + row + '</div>' +
       '<div class="ss-hero-btns">' +
-      '<button type="button" class="ss-btn ghost" id="ssReport">تقرير الخصم</button>' +
+      '<button type="button" class="ss-btn ghost" id="ssNews">أخبار</button>' +
       (openNow ? '<button type="button" class="ss-btn" id="ssPlay">' + matchButtonLabel(true) + '</button>'
         : '<button type="button" class="ss-btn off" id="ssPlay" disabled>' + matchButtonLabel(false) + '</button>') +
       '</div></section>';
@@ -510,8 +576,9 @@
           seasonCrest(me.club, 22) + '<span class="gg-ti-chip-name"><i class="ss-mode-tag">الموسم</i>' +
           esc2(me.club) + '</span></span>' +
       '</div>' +
-      '<div class="squad-substrip">' +
+      '<div class="squad-substrip ss-squad-substrip-3">' +
         '<button class="btn g sm" id="ssBestXI" type="button">أفضل تشكيلة</button>' +
+        '<button class="btn g sm" id="ssTrain2" type="button">تدريب</button>' +
         '<button class="btn g sm" id="ssFormation" type="button">الخطة · <span dir="ltr">' + esc2(me.formation) + '</span></button>' +
       '</div>' +
       '<div class="squad-pitch-actions">' +
@@ -530,6 +597,8 @@
       el("ssBack").onclick = screenSeasonHub;
       const f = el("ssFormation");
       if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
+      const trainBtn = el("ssTrain2");
+      if (trainBtn) trainBtn.onclick = screenSeasonTraining;
       const bt = el("ssBenchToggle");
       if (bt) bt.onclick = function () { SEASON_BENCH_OPEN = !SEASON_BENCH_OPEN; screenSeasonSquad(); };
       const extraBtn = el("ssExtra");
@@ -1208,7 +1277,11 @@
     };
     const myOvr = myXi.length ? Math.round(myXi.reduce(function (sum, n) { return sum + ratingOf(n); }, 0) / myXi.length) : 0;
     paint('<main class="ss ss-report">' +
-      '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>تقرير الخصم</h1><span class="ss-top-sp"></span></header>' +
+      /* زرار الرجوع زي باقي اللعبة وعلى الشمال، وجنبه على اليمين «الاحتياطي». */
+      '<header class="ss-top">' +
+      '<button class="btn g sm" id="ssBench" type="button">الاحتياطي</button>' +
+      '<h1>تقرير الخصم</h1>' +
+      '<button class="btn g sm" id="ssBack" type="button">رجوع</button></header>' +
       '<div class="ss-scroll">' +
       '<section class="ss-rep-head">' + crest(opp.club, 52) +
       '<div><b>' + esc2(opp.club) + '</b><small>تقييم ' + opp.rating + ' · خطة ' + esc2(opp.formation) + '</small></div>' +
@@ -1219,19 +1292,31 @@
       '<section class="ss-rep-block"><div class="ss-rep-bar"><b>تشكيلة ' + esc2(opp.club) + '</b>' +
       '<span class="ss-rep-form" dir="ltr">' + esc2(opp.formation) + '</span></div>' +
       seasonPitch(xi, opp.formation, oppRating, opp.club) + '</section>' +
-      '<section class="ss-rep-block"><div class="ss-rep-bar"><b>تشكيلتك</b>' +
-      '<button type="button" class="ss-rep-form ss-rep-btn" id="ssFormation">الخطة · <bdi dir="ltr">' + esc2(me.formation) + '</bdi></button></div>' +
-      seasonPitch(myXi, me.formation, ratingOf, me.club) +
-      '<div class="ss-rep-ovr">تقييم تشكيلتك ' + myOvr + '</div></section>' +
       '</div>' +
       '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssPlay2"' + (EN.roundOpen(S) ? '' : ' disabled') + '>' +
       (EN.roundOpen(S) ? 'ابدأ الماتش' : 'الجولة لسه مقفولة') + '</button></div></main>',
       function () {
         el("ssBack").onclick = screenSeasonHub;
+        el("ssBench").onclick = function () { openOppBenchSheet(opp); };
         const b = el("ssPlay2"); if (b && !b.disabled) b.onclick = playSeasonMatch;
-        const f = el("ssFormation");
-        if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonReport); };
       });
+  }
+  /* احتياطي الخصم: اللي في القايمة وبره التشكيلة الأساسية. */
+  function openOppBenchSheet(opp) {
+    const xi = (opp && Array.isArray(opp.xi)) ? opp.xi.slice() : [];
+    const bench = ((opp && opp.squad) || []).filter(function (p) { return p && p.n && xi.indexOf(p.n) < 0; });
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-box"><b>احتياطي ' + esc2((opp && opp.club) || "") + '</b>' +
+      (bench.length
+        ? '<div class="bench-grid">' + bench.map(function (p) {
+            return '<div class="bench-slot owned-slot">' + cardFor(p.n, opp.club, p.r) + '</div>';
+          }).join("") + '</div>'
+        : '<p class="ss-empty">مفيش احتياطي</p>') +
+      '<button type="button" class="ss-btn" id="ssBenchClose">تم</button></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("#ssBenchClose").onclick = function () { sheet.remove(); };
   }
 
   /* ---------- التدريب ---------- */
