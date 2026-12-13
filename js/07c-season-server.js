@@ -239,3 +239,269 @@
     logChange: logChange, takeLog: takeLog, clearLog: clearLog
   };
 })();
+
+/* ================= مزامنة تعديلات الموسم مع السيرفر · js/07c-season-server.js =================
+   الموسم مصدره السيرفر: شاشات 07b بتاخد حالته من boot وتحطها فوق المحلي (S = res.state).
+   شاشة التشكيلة والسوق والتدريب كانوا بيكتبوا في localStorage بس، فأول boot بيرجّع نسخة
+   السيرفر القديمة فوق التعديل فيضيع (تشكيلة، خطة، تدريب، شراء لاعب).
+   الطبقة دي بتخلي كل تعديل يوصل للسيرفر، وبتحمي الخطة والتشكيلة من نسخة السيرفر القديمة. */
+(function () {
+  "use strict";
+
+  var SYNC_KEY = "ggseasonsync_v1";   /* مش gg_ : ده حال الجهاز (آخر حاجة اتزامنت) مش تقدم اللاعب */
+  var XI_DELAY = 700;                 /* تجميع تعديلات السحب المتتالية في نداء واحد */
+  var RETRY_DELAY = 4000;
+
+  var xiTimer = null;
+  var xiBusy = false;
+  var xiPending = null;
+  var xiRetry = 0;
+
+  function srv() { return window.ggSeasonServer; }
+  function engine() { return window.GGSeasonEngine; }
+  function online() { var s = srv(); return !!(s && typeof s.ready === "function" && s.ready()); }
+  function note(msg) { try { if (typeof toast === "function") toast(msg); } catch (e) { } }
+  function readSync() { try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "null") || {}; } catch (e) { return {}; } }
+  function writeSync(meta) { try { localStorage.setItem(SYNC_KEY, JSON.stringify(meta)); } catch (e) { } }
+  function loadLocal() { var e = engine(); try { return e ? e.load() : null; } catch (x) { return null; } }
+  function myClubOf(st) {
+    if (!st || !Array.isArray(st.clubs)) return null;
+    for (var i = 0; i < st.clubs.length; i++) if (st.clubs[i] && st.clubs[i].mine) return st.clubs[i];
+    return null;
+  }
+  function seasonKeyOf(st) {
+    return st ? [st.seed, st.leagueId, st.myClub, st.lobbyId || ""].join("|") : "";
+  }
+  function xiShape(xi) {
+    if (!Array.isArray(xi) || xi.length !== 11) return false;
+    var seen = Object.create(null);
+    for (var i = 0; i < xi.length; i++) {
+      var name = xi[i];
+      if (typeof name !== "string" || !name || seen[name]) return false;
+      seen[name] = 1;
+    }
+    return true;
+  }
+  function validXI(st, xi) {
+    if (!xiShape(xi)) return false;
+    var me = myClubOf(st);
+    if (!me) return false;
+    var squad = Object.create(null);
+    (me.squad || []).forEach(function (p) { if (p && p.n) squad[p.n] = 1; });
+    for (var i = 0; i < xi.length; i++) if (!squad[xi[i]]) return false;
+    return true;
+  }
+
+  /* ---------- رفع التشكيلة ---------- */
+  /* السيرفر بيفهم xi بس (action formation مش موجود عنده)، فالخطة بتتحفظ على الجهاز
+     وبتتبعت مع setup الماتش في finish. التشكيلة لازم توصل عشان الجولة تتحسب بيها. */
+  function pushXI(xi) {
+    if (!online()) return;
+    xiPending = xi.slice();
+    xiRetry = 0;
+    if (xiTimer) clearTimeout(xiTimer);
+    xiTimer = setTimeout(function () { xiTimer = null; flushXI(); }, XI_DELAY);
+  }
+  function flushXI() {
+    if (xiBusy || !xiPending || !online()) return;
+    var xi = xiPending;
+    xiPending = null;
+    xiBusy = true;
+    srv().call("xi", { xi: xi }).then(function () {
+      xiBusy = false;
+      var meta = readSync();
+      var localNow = loadLocal();
+      var meNow = myClubOf(localNow);
+      meta.seed = String((localNow || {}).seed || "");
+      meta.sigKey = meNow ? sigOfClub(meNow) : xi.join("|");
+      meta.xiKey = xi.join("|");
+      meta.at = Date.now();
+      writeSync(meta);
+      if (xiPending) flushXI();
+    }, function () {
+      xiBusy = false;
+      var failed = readSync();
+      failed.failedAt = Date.now();
+      writeSync(failed);
+      if (xiRetry++ < 2) {
+        xiPending = xiPending || xi;
+        setTimeout(flushXI, RETRY_DELAY);
+        return;
+      }
+      xiPending = null;
+      note("التشكيلة اتعدلت على الجهاز — التثبيت على السيرفر فشل، جرّب تاني");
+    });
+  }
+
+  function sigOfClub(me) {
+    if (!me) return "";
+    var xi = (me.xi || []).join("|");
+    var squad = (me.squad || []).map(function (p) { return (p && p.n) || ""; }).join("|");
+    return xi + "#" + squad;
+  }
+
+  /* ---------- حماية التعديل المحلي من نسخة السيرفر ---------- */
+  function keepLocalSquad(state) {
+    if (!state || !Array.isArray(state.clubs)) return state;
+    var local = loadLocal();
+    if (!local || seasonKeyOf(local) !== seasonKeyOf(state)) return state;
+    var lm = myClubOf(local);
+    var sm = myClubOf(state);
+    if (!lm || !sm) return state;
+    if (lm.formation && lm.formation !== sm.formation) sm.formation = lm.formation;
+    if (validXI(state, lm.xi) && lm.xi.join("|") !== (sm.xi || []).join("|")) {
+      sm.xi = lm.xi.slice();
+      pushXI(lm.xi);
+    }
+    /* ترتيب القايمة (اللي منه الاحتياطي) بيتحفظ محلي: بنحافظ على ترتيب الجهاز
+       وبنحط وراه أي لاعب السيرفر ضافه، وبنشيل اللي مش موجود عنده. */
+    if (Array.isArray(lm.squad) && Array.isArray(sm.squad) && lm.squad.length) {
+      var onServer = Object.create(null);
+      sm.squad.forEach(function (p) { if (p && p.n) onServer[p.n] = p; });
+      var ordered = [];
+      lm.squad.forEach(function (p) {
+        if (p && p.n && onServer[p.n]) { ordered.push(onServer[p.n]); delete onServer[p.n]; }
+      });
+      Object.keys(onServer).forEach(function (n) { ordered.push(onServer[n]); });
+      if (ordered.length === sm.squad.length) sm.squad = ordered;
+    }
+    return state;
+  }
+
+  /* ---------- دمج رد السيرفر بعد تدريب/شراء/بيع ---------- */
+  function adoptServerSquad(st, serverState) {
+    if (!st || !serverState) return;
+    var me = myClubOf(st);
+    var sm = myClubOf(serverState);
+    if (!me || !sm) return;
+    if (Number.isFinite(serverState.budget)) st.budget = serverState.budget;
+    var mine = Object.create(null);
+    (me.squad || []).forEach(function (p) { if (p && p.n) mine[p.n] = p; });
+    me.squad = (sm.squad || []).map(function (p) {
+      var have = mine[p.n];
+      if (have) return have;
+      return { n: p.n, r: p.r, role: p.role, alt: Array.isArray(p.alt) ? p.alt : [] };
+    });
+    if (serverState.boosts && typeof serverState.boosts === "object") st.boosts = serverState.boosts;
+    st.trainedOn = serverState.trainedOn || null;
+    st.trainedAt = serverState.trainedAt || null;
+    if (Array.isArray(sm.xi) && validXI(st, sm.xi)) me.xi = sm.xi.slice();
+    /* لاعب اتباع وهو في التشكيلة: بنكمّل بخيار تلقائي بدل تشكيلة ناقصة */
+    if (!validXI(st, me.xi)) {
+      try {
+        var fixed = engine().pickXI(me.squad, me.formation);
+        if (fixed && fixed.length === 11) me.xi = fixed;
+      } catch (e) { }
+    }
+  }
+
+  /* بناخد صورة للحقول اللي العملية دي بتلمسها بس، عشان رجوع عملية ما يلغيش عملية تانية */
+  function clubSnapshot(st, fields) {
+    var me = myClubOf(st);
+    if (!me) return null;
+    var snap = { fields: fields };
+    fields.forEach(function (f) {
+      if (f === "squad") snap.squad = (me.squad || []).map(function (p) { return p && p.n; }).filter(Boolean);
+      else if (f === "xi") snap.xi = (me.xi || []).slice();
+      else if (f === "boosts") snap.boosts = JSON.parse(JSON.stringify(st.boosts || {}));
+      else if (f === "news") snap.news = Array.isArray(st.news) ? st.news.length : 0;
+      else snap[f] = st[f];
+    });
+    return snap;
+  }
+  function clubRestore(st, snap) {
+    if (!st || !snap) return;
+    var me = myClubOf(st);
+    snap.fields.forEach(function (f) {
+      if (f === "squad") {
+        if (!me) return;
+        var byName = Object.create(null);
+        (me.squad || []).forEach(function (p) { if (p && p.n) byName[p.n] = p; });
+        me.squad = snap.squad.map(function (n) { return byName[n]; }).filter(Boolean);
+      } else if (f === "xi") {
+        if (me) me.xi = snap.xi.slice();
+      } else if (f === "news") {
+        if (Array.isArray(st.news) && st.news.length > snap.news) st.news = st.news.slice(0, snap.news);
+      } else {
+        st[f] = snap[f];
+      }
+    });
+  }
+  function failureText(err, action) {
+    var code = String((err && (err.code || err.message)) || "");
+    if (action === "train" && /train|already|day/i.test(code)) return "التدريب النهاردة اتسجل قبل كده — مش هيتحسب تاني";
+    if (/budget|money|insufficient|price/i.test(code)) return "الميزانية مش كافية على السيرفر";
+    if (/not_signed|session|jwt|401/i.test(code)) return "الحساب مش متصل — التعديل ماوصلش للسيرفر";
+    return "السيرفر مش راضي يسجّل التعديل — رجعناه، جرّب تاني";
+  }
+
+  /* ---------- تدريب / شراء / بيع: محلي فورًا، والسيرفر هو اللي بيثبّت ---------- */
+  function mirrorAction(name, action, fields) {
+    var e = engine();
+    if (!e || typeof e[name] !== "function" || e["__ggMirror_" + name]) return;
+    var orig = e[name];
+    e[name] = function (st, arg) {
+      var snap = clubSnapshot(st, fields);
+      var res = orig.apply(e, arguments);
+      if (!res || !res.ok || !online()) return res;
+      srv().call(action, { name: arg }).then(function (out) {
+        if (out && out.state) {
+          adoptServerSquad(st, out.state);
+          e.save(st);
+        }
+      }, function (err) {
+        clubRestore(st, snap);
+        e.save(st);
+        note(failureText(err, action));
+      });
+      return res;
+    };
+    e["__ggMirror_" + name] = true;
+  }
+
+  /* ---------- حفظ الموسم: أي تغيير في التشكيلة يروح للسيرفر ---------- */
+  function wrapSave() {
+    var e = engine();
+    if (!e || typeof e.save !== "function" || e.__ggSaveWrapped) return;
+    var orig = e.save;
+    e.save = function (st) {
+      var out = orig.apply(e, arguments);
+      try {
+        var me = myClubOf(st);
+        if (me && xiShape(me.xi) && online()) {
+          var meta = readSync();
+          var key = sigOfClub(me);
+          var justFailed = meta.failedAt && (Date.now() - meta.failedAt) < 15000;
+          if (!justFailed && (meta.seed !== String(st.seed) || meta.sigKey !== key)) pushXI(me.xi);
+        }
+      } catch (x) { }
+      return out;
+    };
+    e.__ggSaveWrapped = true;
+  }
+
+  /* ---------- ردود السيرفر: نمرّرها بحماية التعديل المحلي ---------- */
+  function decorateServer() {
+    var s = srv();
+    if (!s || s.__ggSeasonSync) return;
+    ["boot", "start", "xi", "train", "buy", "sell", "swap", "play", "finish", "claim"].forEach(function (name) {
+      var orig = s[name];
+      if (typeof orig !== "function") return;
+      s[name] = function () {
+        var p = orig.apply(s, arguments);
+        if (!p || typeof p.then !== "function") return p;
+        return p.then(function (res) {
+          if (res && res.state) keepLocalSquad(res.state);
+          return res;
+        });
+      };
+    });
+    s.__ggSeasonSync = true;
+  }
+
+  wrapSave();
+  mirrorAction("train", "train", ["boosts", "trainedOn", "trainedAt", "news"]);
+  mirrorAction("buy", "buy", ["budget", "squad", "news"]);
+  mirrorAction("sell", "sell", ["budget", "squad", "xi", "news"]);
+  decorateServer();
+})();

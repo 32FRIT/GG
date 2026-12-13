@@ -429,15 +429,7 @@
         me.xi = EN.pickXI(me.squad, me.formation);
         EN.save(S);
         screenSeasonSquad();
-        /* التثبيت على السيرفر: من غير كده اختيار الجهاز ما بيوصلش للسيرفر والجولة تتحسب
-           بتشكيلة تانية. لو السيرفر مش متاح (ضيف) الاختيار بيفضل محلي. */
-        const srv = window.ggSeasonServer;
-        if (srv && typeof srv.saveXI === "function" && srv.ready()) {
-          toast("بنثبّت التشكيلة على السيرفر…");
-          srv.saveXI(me.xi).then(function () { toast("أفضل تشكيلة — اتثبتت"); },
-            function () { toast("أفضل تشكيلة محليًا — التثبيت على السيرفر فشل، جرّب تاني"); });
-          return;
-        }
+        /* الرفع للسيرفر بيمشي من مسار واحد بس: wrapper الحفظ في js/07c-season-server.js */
         toast("أفضل تشكيلة");
       };
       /* ضغطة على خانة = اختيار، وضغطة على خانة تانية = تبديل (نفس فكرة الشاشة الأساسية) */
@@ -638,25 +630,12 @@
       EN.setMyXI(S, xi);
       if (stName) swapSquad(stName, bnName);
       EN.save(S);
-      pushSeasonXI();
       return true;
     }
     if (!aName || !bName) return false;
     swapSquad(aName, bName);
     EN.save(S);
-    pushSeasonXI();
     return true;
-  }
-
-  /* أي تبديل في التشكيلة لازم يوصل للسيرفر كمان، مش يفضل محلي بس.
-     من غير كده أي رد من السيرفر (جهّز فريقك / مزامنة الجولة) بيكتب
-     التشكيلة القديمة فوق الجديدة، واللاعب بيشوف تعديله رجع لوحده. */
-  function pushSeasonXI() {
-    try {
-      const srv = window.ggSeasonServer;
-      if (!srv || typeof srv.saveXI !== "function" || !srv.ready()) return;
-      srv.saveXI(EN.myXI(S)).catch(function () { });
-    } catch (e) { }
   }
 
   /* نقل لاعب من «أضافي» لأول خانة فاضية في الاحتياطي (بترتيب قايمة الفريق) */
@@ -674,7 +653,6 @@
     const item = me.squad.splice(from, 1)[0];
     me.squad.splice(from < to ? to - 1 : to, 0, item);
     EN.save(S);
-    pushSeasonXI();
     return true;
   }
 
@@ -850,7 +828,6 @@
       if (!res || !res.ok) { toast((res && res.reason) || "مش عارف أبدّل"); return; }
     }
     EN.save(S);
-    pushSeasonXI();
     screenSeasonSquad();
     toast("اتظبطت التشكيلة");
   }
@@ -967,12 +944,7 @@
         me.formation = b.dataset.f;
         me.xi = EN.pickXI(me.squad, me.formation);
         EN.save(S);
-        /* تغيير الخطة بيعيد اختيار التشكيلة، فلازم التثبيت على السيرفر كمان — من غير كده
-           الجولة تتحسب بتشكيلة تانية غير اللي اللاعب شايفها. */
-        const srv = window.ggSeasonServer;
-        if (srv && typeof srv.saveXI === "function" && srv.ready()) {
-          srv.saveXI(me.xi).catch(function () { toast("التشكيلة اتغيرت محليًا — التثبيت على السيرفر فشل"); });
-        }
+        /* الرفع للسيرفر بيمشي من مسار واحد بس: wrapper الحفظ في js/07c-season-server.js */
         sheet.remove();
         if (typeof afterPick === "function") afterPick();
       };
