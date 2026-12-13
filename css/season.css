@@ -684,3 +684,52 @@ html:has(.ss-lobby){overflow:auto}
   .ss-lg-chip{font-size:9.5px; padding:3px 7px}
   .ss-lg-clock{min-width:56px; letter-spacing:0}
 }
+
+/* ===== شاشة التشكيلة الموسمية بالقشرة الأساسية ===== */
+.ss-bench-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  width:100%; height:100%; min-height:64px; border-radius:9px; border:1px dashed rgba(46,224,138,.35);
+  background:rgba(255,255,255,.03); color:var(--soft)}
+.ss-bench-empty b{font-size:10px; font-weight:900; color:#cfeee0}
+.ss-bench-empty small{font-size:9px; color:var(--soft)}
+.ss-pitch-coach{display:flex; flex-direction:column; gap:1px; padding:6px 10px; border-radius:11px; min-width:0;
+  border:1px solid rgba(126,240,184,.25); background:rgba(4,26,18,.55)}
+.ss-pitch-coach small{font-size:8.5px; font-weight:900; letter-spacing:.08em; color:rgba(255,224,150,.75)}
+.ss-pitch-coach b{font-size:11.5px; font-weight:900; color:#eafff5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-extra-list{display:flex; flex-direction:column; gap:6px; max-height:52dvh; overflow:auto; -webkit-overflow-scrolling:touch}
+.ss-extra-row{display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:12px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:#eafff5; text-align:right}
+.ss-extra-card{flex:0 0 auto; width:38px}
+.ss-extra-card .fc{width:100%}
+.ss-extra-name{flex:1; min-width:0; font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-extra-row em{font-style:normal; font-size:10.5px; font-weight:900; color:var(--gold)}
+/* معاينة فريق: نفس ترتيب شاشة التشكيلة — الملعب بيملا الشاشة، سطر المعلومات جواه
+   فوق، ومساحة تحت عشان شيب المركز بتاع الحارس ما يتقطعش */
+/* نفس padding ملعب شاشة التشكيلة، وسطر المعلومات في نفس مكان شريط الأدوات */
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding:96px 0 40px !important}
+.squad-screen.ss-pv-screen .ss-pv-topline{top:4px}
+.ss-pv-strip{position:absolute; top:88px; left:10px; right:10px; z-index:4;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.ss-pv-chip{display:flex; align-items:center; justify-content:center; gap:4px; min-width:0;
+  padding:8px 6px; border-radius:12px; font-size:10.5px; font-weight:900; color:#d8f7e7;
+  background:rgba(4,26,18,.62); border:1px solid rgba(126,240,184,.26);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-pv-chip b{color:#eafff5}
+.ss-pv-chip i{font-style:normal}
+/* علامة صغيرة جوه شريحة النادي بتقول إن دي تشكيلة الموسم (مش شاشة فريقي) */
+/* العلامة فوق اسم النادي جوه الشريحة: عرض الشريحة بيبقى عرض الاسم مش الاسم + العلامة */
+.squad-screen.ss-season-squad .gg-ti-chip-name{display:flex; flex-direction:column; gap:1px; min-width:0; line-height:1.05}
+.ss-mode-tag{font-style:normal; font-weight:800; font-size:9px; opacity:.7; margin:0}
+/* زرار الرجوع في تشكيلة الموسم بنفس شكل «رجوع» بتاع باقي الشاشات، مكانه فوق شمال */
+.squad-screen.ss-season-squad .squad-topline .ss-sq-back{justify-self:start; align-self:center; min-width:0}
+/* مساحة سفلية كفاية لزرار «إخفاء الاحتياطي» والمدرب: مش لازقين في حد الشاشة،
+   وبيحسبوا منطقة الأمان بتاعة الموبايل (شريط الهوم على الآيفون) */
+.squad-screen.ss-season-squad .squad-pitch-actions{bottom:calc(24px + var(--sab,0px))}
+.squad-screen.ss-season-squad .squad-sheet{bottom:calc(66px + var(--sab,0px))}
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding-bottom:calc(52px + var(--sab,0px)) !important}
+
+/* شاشة التشكيلة الموسمية والمعاينة: بتحسب شريط التبويبات السفلي، فشريط الأدوات
+   ما بيغطيهوش الشريط على الشاشات القصيرة (٣٦٠×٦٤٠). */
+body.gg-bar-on .squad-screen.ss-season-squad,
+body.gg-bar-on .squad-screen.ss-pv-screen{
+  height:max(calc(100dvh - 18px - var(--gg-bar-h,68px) - var(--gg-bar-gap,12px) - var(--sat,0px) - var(--sab,0px)), 0px) !important;
+}

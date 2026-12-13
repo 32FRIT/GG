@@ -90,9 +90,10 @@
     var app = document.getElementById("app");
     if (!app) return null;
     if (app.querySelector("#match, .choice-draft-screen, [id^=\"ggm-\"]")) return null;
-    /* شاشات الموسم كلها (.ss) + تشكيلة الموسم (.ss-squad-screen) من غير تاب بار:
-       الشريط كان بيغطي زراير الشاشة، ومساحة الـpadding السفلية بتتشال معاه */
-    if (app.querySelector(".ss, .ss-squad-screen")) return null;
+    /* شاشات الموسم كلها (.ss) + تشكيلة الموسم (.ss-season-squad) + معاينة فريق
+       في اللوبي (.ss-pv-screen) من غير تاب بار: الشريط مش بتاع المود ده، وكان
+       بيغطي زراير الشاشة، ومساحة الـpadding السفلية بتتشال معاه */
+    if (app.querySelector(".ss, .ss-squad-screen, .ss-season-squad, .ss-pv-screen")) return null;
     if (app.querySelector(".start-screen")) return { tab: "home", root: true };
     if (app.querySelector(".squad-screen")) return { tab: "team", root: true };
     if (app.querySelector(".play-menu") && topName() === "screenModes") return { tab: "play", root: true };
