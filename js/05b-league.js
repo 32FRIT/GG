@@ -147,6 +147,7 @@
       if (raw.on && typeof raw.on === "object") st.on = raw.on;
       if (raw.onReport && typeof raw.onReport === "object") st.onReport = raw.onReport;
       if (raw.ai && typeof raw.ai === "object") st.ai = Object.assign({ played: 0, wins: 0, draws: 0, losses: 0 }, raw.ai);
+      if (raw.onLast && typeof raw.onLast === "object") st.onLast = raw.onLast;
     }
     st.off.division = clamp(Math.round(st.off.division) || 10, 1, 10);
     st.off.rating = Math.max(0, Math.round(st.off.rating) || 0);
@@ -746,7 +747,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
        تاب «AI عادي» مالوش pending ولا أي أثر. */
     if (countsAsOnline) { st.pending = { ts: Date.now(), oppRating: st.off.rating, mode: "off" }; save(st); }
     LEAVING = false;
-    MATCH = { mode: "off", aiOnly: !countsAsOnline, oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? (opp.name || opp.club || "") : "", tactics0: null };
+    MATCH = { mode: "off", aiOnly: !countsAsOnline, asOnline: !!countsAsOnline, oppRating: st.off.rating, done: false, at: Date.now(), opp: opp ? (opp.name || opp.club || "") : "", tactics0: null };
     /* خصم السيرفر بالظبط: نفس اللاعيبة والخطة والمدرب اللي الإعادة هتلعب بيهم */
     const oppTeam = DIV_OPP && typeof window.ggOpponentFromPreview === "function"
       ? window.ggOpponentFromPreview(DIV_OPP, { level: lv })
@@ -786,6 +787,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     const info = MATCH.mode === "on"
       ? finishOnline({ matchId: MATCH.matchId, my: gf, opp: ga, seed: cg.seed })
       : (MATCH.aiOnly ? finishAi({ gf: gf, ga: ga }) : finish({ gf: gf, ga: ga, oppRating: MATCH.oppRating }));
+    /* ماتش البحث الأونلاين (حتى لو الخصم طلع بوت): بنسجل آخر نتيجة عشان تبان في تاب الأونلاين
+       ومتضيعش على اللاعب في تاب تاني */
+    if (!MATCH.aiOnly && MATCH.mode !== "on") rememberLastMatch({ res: info.res, gf: gf, ga: ga, delta: info.delta, change: info.change });
     /* الديفيجن على السيرفر: بنبعت النتيجة، والسيرفر هو اللي بيحسب الجدول والريتينج.
        لو النداء فشل، الحساب المحلي اللي فوق بيفضل زي ما هو ومفيش شاشة بتقف.
        تاب «AI عادي» مستثنى: مفيش أي إرسال ومفيش أي تغيير. */
@@ -808,12 +812,13 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     const again = document.getElementById("ggm-again");
     if (again) {
       const mode = MATCH.mode;
+      const backOnline = !!(MATCH && (MATCH.mode === "on" || MATCH.asOnline));
       again.textContent = "رجوع للّيج";
       again.onclick = () => {
         MATCH = null; LEAVING = true;
         const home = document.getElementById("ggm-home");
         if (home) home.click(); else if (window.screenHome) window.screenHome();
-        setTimeout(() => { LEAVING = false; screenLeague(null, mode === "on" ? "on" : undefined); }, 30);
+        setTimeout(() => { LEAVING = false; screenLeague(null, backOnline ? "on" : undefined); }, 30);
       };
     }
     return true;
@@ -950,6 +955,22 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     st.on = { rating: r.my_rating !== undefined ? r.my_rating : r.rating, division: r.division, round_matches: r.round_matches, round_points: r.round_points, best_division: r.best_division, rank: r.rank, at: Date.now() };
     save(st);
   }
+  /* آخر نتيجة ماتش أونلاين (أو بديله) عشان تتعرض في تاب الأونلاين */
+  function rememberLastMatch(r) {
+    if (!r) return;
+    const st = load();
+    st.onLast = { res: r.res, gf: r.gf, ga: r.ga, delta: Number(r.delta) || 0, change: r.change || null, at: Date.now() };
+    save(st);
+  }
+  function lastMatchHTML() {
+    const st = load();
+    const m = st.onLast;
+    if (!m) return "";
+    const word = m.res === "W" ? "فوز" : m.res === "D" ? "تعادل" : "خسارة";
+    const d = m.delta > 0 ? "+" + m.delta : String(m.delta);
+    return `<div class="lg-note">آخر ماتش: ${word} <b dir="ltr">${m.gf}-${m.ga}</b> · ريتينج <b dir="ltr">${d}</b></div>`;
+  }
+
   function errText(err) {
     const m = String((err && err.message) || err || "");
     if (m === "no_cloud" || m === "needs_relogin" || /no_auth|JWT|401/.test(m)) return "سجّل دخول تاني من حسابي الأول";
@@ -983,6 +1004,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   <div class="hdr"><div class="l"><span class="pos">الليج</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
     ${(notes || []).length ? `<div class="lg-note">${notes.map(esc2).join("<br>")}</div>` : ""}
+    ${lastMatchHTML()}
     <div class="lg-tabs"><button type="button" data-lg-tab="off">AI عادي</button><button type="button" data-lg-tab="on" class="on">أونلاين</button></div>
     <div id="lg-online-slot"></div>
     <button class="btn w" id="lg-search" type="button">العب</button>
