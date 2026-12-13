@@ -67,12 +67,13 @@
 /* زرار الماتش وقت الجولة المقفولة: العدّاد لوحده من غير أي كلمة. */
 .ss-btn.off.ss-btn-wait{padding:12px 10px; font-variant-numeric:tabular-nums}
 .ss-btn.off .ss-clock{margin-top:0; font-size:16px; color:#6f9b86}
-/* الجاهزية تحت كل لاعب في «تشكيلتي» بتاعة الموسم: شريط رفيع على أرضية الكارت،
-   نفس ألوان الجاهزية القديمة (ok/mid/low/bad) ونفس قيمة state.cond. */
+/* الجاهزية في «تشكيلتي» بتاعة الموسم: شريط طولي بطول الكارت كله على حرفه اليمين
+   (بيتقص على دوران الكارت)، بيمتلي من تحت لفوق بنسبة الجاهزية. نفس ألوان الجاهزية
+   القديمة (ok/mid/low/bad) ونفس قيمة state.cond. */
 .ss-season-squad .squad-slot > .fc > .ss-cond,
 .ss-season-squad .bench-slot > .fc > .ss-cond{
-  position:absolute; top:7%; bottom:7%; right:0; left:auto; width:4px; height:auto;
-  display:block; background:rgba(0,0,0,.55); overflow:hidden; z-index:3; border-radius:3px 0 0 3px
+  position:absolute; top:0; bottom:0; right:0; left:auto; width:4px; height:auto;
+  display:block; background:rgba(0,0,0,.45); overflow:hidden; z-index:3
 }
 .ss-season-squad .squad-slot > .fc > .ss-cond i,
 .ss-season-squad .bench-slot > .fc > .ss-cond i{
