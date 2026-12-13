@@ -168,6 +168,9 @@
   function joinLobby(id, club) { return call("lobby_join", { id: id, club: club }); }
   function leaveLobby(id) { return call("lobby_leave", { id: id }); }
   function lobbyState(id) { return call("lobby_state", { id: id }); }
+  /* ترتيب وجولات دوري بعينه قبل ما اللاعب يدخل فيه (شاشة اختيار الفريق).
+     بيرجّع league, name, clubs[{id,club,rating}], fixtures[][], rows{}, results[], round. */
+  function leagueView(league) { return call("league_view", { league: league }); }
   function closeLobby(id) { return call("lobby_close", { id: id }); }
 
   /* ---------- مشاركة الدوري: أصحابي + رسالة الدعوة ----------
@@ -257,7 +260,7 @@
     offerCreate: offerCreate, offerCounter: offerCounter, offerAccept: offerAccept, offerBuyNow: offerBuyNow, playerQuote: playerQuote, offerByPlayer: offerByPlayer,
     offerClose: offerClose, offerSeen: offerSeen, offersList: offersList,
     lobbies: lobbies, openLobby: openLobby, joinLobby: joinLobby, leaveLobby: leaveLobby,
-    lobbyState: lobbyState, closeLobby: closeLobby,
+    lobbyState: lobbyState, leagueView: leagueView, closeLobby: closeLobby,
     friends: friends, sendInvite: sendInvite,
     logChange: logChange, takeLog: takeLog, clearLog: clearLog
   };

@@ -310,6 +310,72 @@
   /* دخل الليج ولسه مختارش فريق: الهب بيبقى شاشة اختيار الفريق (من غير فلوس ولا
      شريط سفلي، والبوكس بيبقى زرار «اختار فريق»). القيمة = id الدوري. */
   let HUB_NO_CLUB = null;
+  /* الدوري المفتوح قبل ما اللاعب يختار فريق: الجدول والجولات بتوع الدوري ده نفسه،
+     مش الموسم التاني اللي على الجهاز. السيرفر بيبعت (clubs/rows/fixtures/round)
+     في رد lobby_state؛ لو لسه مابعتهمش بنرسم أندية الدوري من القايمة المحلية
+     كلهم بصفر، وبنبدّلها أول ما الحقول توصل. */
+  let PICK_VIEW = null;
+  /* رد league_view للدوري اللي اللاعب فاتحه، لو السيرفر رجّعه. */
+  let LEAGUE_VIEW = null;
+  function pickView(leagueId) {
+    const same = function (obj) { return !!(obj && (!obj.league || String(obj.league) === String(leagueId))); };
+    const st = (same(LEAGUE_VIEW) && Array.isArray(LEAGUE_VIEW.clubs) && LEAGUE_VIEW.clubs.length) ? LEAGUE_VIEW
+      : (same(LOBBY) ? LOBBY : null);
+    const srvClubs = (st && Array.isArray(st.clubs)) ? st.clubs : null;
+    if (srvClubs && srvClubs.length) {
+      const clubs = srvClubs.map(function (c, i) {
+        return { id: String(c.id || ("p" + (i + 1))), club: c.club || c.name || String(c.id || ""), rating: Number(c.rating) || 0 };
+      });
+      const srvRows = (st.rows && typeof st.rows === "object") ? st.rows : {};
+      const rows = {};
+      const posMap = {};
+      clubs.forEach(function (c) {
+        const r = srvRows[c.id] || {};
+        rows[c.id] = { p: num(r.p), w: num(r.w), d: num(r.d), l: num(r.l), gf: num(r.gf), ga: num(r.ga), pts: num(r.pts) };
+        /* السيرفر بيبعت المركز، فمفيش ترتيبين مختلفين للجدول. */
+        if (Number(r.pos)) posMap[c.id] = Number(r.pos);
+      });
+      PICK_VIEW = {
+        leagueId: leagueId, src: "server", clubs: clubs, rows: rows, posMap: posMap,
+        fixtures: Array.isArray(st.fixtures) ? st.fixtures : [],
+        round: Number(st.round) || 0,
+        results: Array.isArray(st.results) ? st.results : []
+      };
+      return PICK_VIEW;
+    }
+    /* السيرفر لسه مابعتش ترتيب/جولات الدوري: بنرسم أندية الدوري نفسه (كلهم صفر)
+       وجولاته من قايمة الأندية المحلية، لحد ما الحقول توصل. */
+    const list = (typeof EN.leagueClubs === "function" ? EN.leagueClubs(leagueId) : []).slice()
+      .sort(function (a, b) { return (Number(b.rating) || 0) - (Number(a.rating) || 0); });
+    const clubs = list.map(function (c, i) { return { id: "p" + (i + 1), club: c.club, rating: c.rating }; });
+    const rows = {};
+    clubs.forEach(function (c) { rows[c.id] = { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }; });
+    PICK_VIEW = {
+      leagueId: leagueId, src: "local", clubs: clubs, rows: rows,
+      fixtures: (typeof EN.fixturesFor === "function") ? EN.fixturesFor(clubs.map(c => c.id)) : [],
+      round: 0, results: []
+    };
+    return PICK_VIEW;
+  }
+  /* جدول الدوري المفتوح: نفس دوال المحرك، ومركز السيرفر لو موجود. */
+  function pickTable(leagueId) {
+    const view = pickView(leagueId);
+    const rows = EN.table({ clubs: view.clubs, rows: view.rows });
+    if (view.posMap) {
+      rows.forEach(function (r) { if (view.posMap[r.id]) r.pos = view.posMap[r.id]; });
+      rows.sort(function (a, b) { return a.pos - b.pos; });
+    }
+    return rows;
+  }
+  /* ترتيب وجولات الدوري المعروض من السيرفر (league_view) — مرة عند فتح الدوري. */
+  function loadLeagueView(leagueId) {
+    if (!window.ggSeasonServer || typeof window.ggSeasonServer.leagueView !== "function") return;
+    window.ggSeasonServer.leagueView(leagueId).then(function (res) {
+      if (!res || !Array.isArray(res.clubs) || !res.clubs.length) return;
+      LEAGUE_VIEW = res;
+      if (HUB_NO_CLUB && String(HUB_NO_CLUB) === String(leagueId)) screenSeasonHub();
+    }, function () { /* السيرفر مش متاح: بنكمل بالقايمة المحلية */ });
+  }
   function paintHubLoading() {
     paint('<main class="ss ss-hub"><div class="ss-hub-loading" role="status" aria-live="polite">' +
       '<span class="ss-spin"></span></div></main>', function () { });
@@ -362,6 +428,8 @@
         : '<div class="ss-coins">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>') +
       '<button class="btn g sm" id="ssBack" type="button">رجوع</button>' +
       '</header>' + hero +
+      /* الجدول والجولات: في وضع اختيار الفريق بيتقروا من الدوري المفتوح نفسه
+         (pickView)، وفي الموسم العادي من الموسم بتاع اللاعب. */
       '<section class="ss-box ss-tablebox"><div class="ss-box-head"><b>الجدول</b><button type="button" id="ssTableBtn">الكل</button></div>' +
       '<div class="ss-table">' + tableRows(5) + '</div></section>' +
       '<section class="ss-box ss-fixbox"><div class="ss-box-head ss-round-head">' +
@@ -377,6 +445,8 @@
         '</nav>') + '</main>',
       () => {
         el("ssBack").onclick = function () {
+          /* وضع اختيار الفريق: الرجوع لشاشة الليجات (مفيش موسم لسه). */
+          if (HUB_NO_CLUB) { HUB_NO_CLUB = null; return screenSeasonLeagues(); }
           if (LOBBY && LOBBY.id) return screenSeasonLobby(LOBBY_LEAGUE);
           if (typeof screenModes === "function") screenModes();
         };
@@ -388,7 +458,8 @@
         if (onBye) syncByeRound(); else syncSeasonFromServer();
         const marketBtn = el("ssMarket");
         if (marketBtn) marketBtn.onclick = screenSeasonMarket;
-        el("ssTableBtn").onclick = screenSeasonTable;
+        const tableBtn = el("ssTableBtn");
+        if (tableBtn) tableBtn.onclick = screenSeasonTable;
         /* الجدول: أي فريق بيتداس عليه — فريقي على «تشكيلتي»، وغيره على تشكيلته للعرض. */
         root().querySelectorAll(".ss-tablebox [data-club]").forEach(function (b) {
           b.onclick = function () { openTableClub(b.dataset.club, screenSeasonHub); };
@@ -447,6 +518,15 @@
       });
   }
   function tableRows(limit) {
+    /* وضع اختيار الفريق: الجدول بجدول الدوري المفتوح. الصفوف مش أزرار لأن مفيش
+       نادي ليه تشكيلة في الموسم ده لسه. */
+    if (HUB_NO_CLUB) {
+      return pickTable(HUB_NO_CLUB).slice(0, limit).map(r =>
+        '<div class="ss-tr">' +
+        '<span class="ss-tp">' + r.pos + '</span>' +
+        '<span class="ss-tc">' + crest(r.club, 22) + '<b>' + esc2(r.club) + '</b></span>' +
+        '<span class="ss-tn">' + r.pts + '</span></div>').join("");
+    }
     const rows = EN.table(S);
     const pick = rows.slice(0, limit).concat(rows.filter(r => r.isMe && r.pos > limit));
     /* صفوف الجدول بقت أزرار: أي نادي بيتداس عليه يفتح تشكيلته على طول،
@@ -464,6 +544,7 @@
      للمحلي، وبعدين لأي `history[]` فيه `scores`. */
   let SERVER_STATE = null;
   function roundResults() {
+    if (HUB_NO_CLUB) return pickView(HUB_NO_CLUB).results;
     const server = (SERVER_STATE && Array.isArray(SERVER_STATE.results)) ? SERVER_STATE.results : [];
     if (server.length) return server;
     const local = Array.isArray(S.results) ? S.results : [];
@@ -477,6 +558,9 @@
      يغيّر الجولة من القايمة المنسدلة. */
   let HUB_ROUND = 0;
   function roundsTotal() {
+    if (HUB_NO_CLUB) {
+      try { return Math.max(1, pickView(HUB_NO_CLUB).fixtures.length || 1); } catch (e) { return 1; }
+    }
     try { return Math.max(1, EN.roundsOf(S) || 1); } catch (e) { return 1; }
   }
   const cairoFmt = new Intl.DateTimeFormat("en-GB", {
@@ -540,6 +624,8 @@
     const total = roundsTotal();
     const pick = Number(HUB_ROUND) || 0;
     if (pick >= 1 && pick <= total) return pick;
+    /* وضع اختيار الفريق: الجولة الجاية في الليج ده (مفيش نتايج لسه). */
+    if (HUB_NO_CLUB) return Math.min(total, (Number(pickView(HUB_NO_CLUB).round) || 0) + 1) || 1;
     const results = roundResults();
     if (results.length) {
       const last = Math.min(total, Number(results[results.length - 1].round) || 1);
@@ -553,7 +639,8 @@
   function fixturesHTML(round) {
     const wanted = Number(round) || shownRound();
     const results = roundResults();
-    const clubName = id => (S.clubs.find(c => c.id === id) || {}).club || id;
+    const view = HUB_NO_CLUB ? pickView(HUB_NO_CLUB) : null;
+    const clubName = id => (((view ? view.clubs : S.clubs).find(c => c.id === id)) || {}).club || id;
     const played = results.find(r => Number(r.round) === wanted);
     if (played && Array.isArray(played.scores) && played.scores.length) {
       return played.scores.map(m => {
@@ -565,7 +652,7 @@
           '<span class="ss-fa">' + esc2(clubName(m.away)) + crest(clubName(m.away), 18) + '</span></div>';
       }).join("");
     }
-    const pairs = EN.roundFixtures(S, wanted - 1) || [];
+    const pairs = (view ? (view.fixtures[wanted - 1] || []) : EN.roundFixtures(S, wanted - 1)) || [];
     return pairs.map(p =>
       '<div class="ss-fix' + ((p[0] === "me" || p[1] === "me") ? ' me' : '') + '">' +
       '<span class="ss-fh">' + crest(clubName(p[0]), 18) + esc2(clubName(p[0])) + '</span><b class="vs">ضد</b>' +
@@ -649,6 +736,20 @@
   }
   function screenSeasonTable() {
     if (typeof _origPush === "function") _origPush(screenSeasonTable);
+    /* وضع اختيار الفريق: جدول الدوري المفتوح كامل (كل الأندية)، ومفيش تدويس على
+       صف لأن مفيش موسم لسه. */
+    if (HUB_NO_CLUB) {
+      const viewRows = pickTable(HUB_NO_CLUB);
+      paint('<main class="ss ss-table-screen"><header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الجدول</h1><span class="ss-top-sp"></span></header>' +
+        '<div class="ss-box ss-box-flat ss-tablebox"><div class="ss-table ss-table-full"><div class="ss-th"><span class="ss-tp">#</span><span class="ss-tc">النادي</span><span class="ss-td">لعب</span><span class="ss-td">فارق</span><span class="ss-tn">ن</span></div>' +
+        viewRows.map(r =>
+          '<div class="ss-tr"><span class="ss-tp">' + r.pos + '</span>' +
+          '<span class="ss-tc">' + crest(r.club, 22) + '<span class="ss-tc-txt"><b>' + esc2(r.club) + '</b></span></span>' +
+          '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></div>').join("") +
+        '</div></div></main>',
+        () => { el("ssBack").onclick = screenSeasonHub; });
+      return;
+    }
     S = EN.load() || S;
     /* لسه معندناش كراسي اللوبي؟ بنجيبها مرة واحدة وبعدين نرندر تاني بالأسماء. */
     if (serverReady() && S && S.lobbyId && !seatsForMyLobby().length && TABLE_SEATS_ASKED !== String(S.lobbyId)) {
@@ -3579,6 +3680,7 @@
       if (!EN.lobbyMine(st) && local) {
         S = local;
         HUB_NO_CLUB = leagueId;
+        loadLeagueView(leagueId);
         return screenSeasonHub();
       }
       return screenSeasonLobby(leagueId);

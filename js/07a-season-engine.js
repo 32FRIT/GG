@@ -822,7 +822,7 @@
     KEY: KEY, ROUND_HOUR: ROUND_HOUR, ROUNDS: ROUNDS, CLUB_COUNT: CLUB_COUNT, TRAIN_MAX: TRAIN_MAX,
     roundsOf: roundsOf,
     leagues, leagueById, newSeason, load, save, clear,
-    table, myRow, myMatch, roundFixtures, roundOpen, nextOpenAt, catchUp, resolveRound,
+    table, myRow, myMatch, roundFixtures, fixturesFor, roundOpen, nextOpenAt, catchUp, resolveRound,
     condOf, condPenalty, boostOf, banOf, effectiveRating, myXI, setMyXI, squadOf, playerOf,
     train, canTrain, swapXI, priceOf,
     SCOUT_FEE, SCOUT_ROLLS, SCOUT_CARDS, SQUAD_MAX, LIST_BAND_MIN, LIST_BAND_MAX,
