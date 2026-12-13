@@ -2608,11 +2608,26 @@
       () => { el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); }; });
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
+      /* الموسم بدأ خلاص: شاشة اللوبي بتتلغي، والدخول على مود الموسم بيروح على
+         فريقي في الموسم على طول — نفس اللي بيحصل بعد «جهّز فريقك». */
+      if (goToMyLiveSeason()) return;
       paintLeagues();
     }, function (err) {
       const box = el("ssLeaguesBody");
       if (box) box.innerHTML = '<p class="ss-empty">' + esc2(lobbyErr(err)) + '</p>';
     });
+  }
+  /* موسمي أنا بدأ فعلًا (اللوبي status = live)؟ بنروح على شاشة فريقي في الموسم
+     على طول بدل لوبي فيه أماكن وانتظار. */
+  function goToMyLiveSeason() {
+    let local = null;
+    try { local = EN.load(); } catch (e) { local = null; }
+    if (!local || !local.lobbyId) return false;
+    const row = (LEAGUE_ROWS || []).find(function (r) { return String(r.id) === String(local.lobbyId); });
+    if (!row || row.status !== "live") return false;
+    S = local;
+    screenSeasonHub();
+    return true;
   }
   function lobbyOfLeague(leagueId) {
     const rows = LEAGUE_ROWS || [];
@@ -2884,6 +2899,12 @@
   function openLeagueLobby(leagueId) {
     if (!serverReady()) return toast("لوبي الموسم للسجّلة بس");
     LOBBY_LEAGUE = leagueId;
+    /* نفس القاعدة لو دخل من كارت الدوري: موسمي بدأ → فريقي على طول. */
+    try {
+      const local = EN.load();
+      const liveRow = (LEAGUE_ROWS || []).find(function (r) { return r.league === leagueId && r.status === "live"; });
+      if (liveRow && local && String(local.lobbyId) === String(liveRow.id)) { S = local; return screenSeasonHub(); }
+    } catch (e) { }
     const known = lobbyOfLeague(leagueId);
     const load = id => window.ggSeasonServer.lobbyState(id).then(function (st) {
       LOBBY = st; return screenSeasonLobby(leagueId);
@@ -2896,6 +2917,32 @@
   }
 
   /* ---------- شاشة اللوبي ---------- */
+  /* أسماء كراسي الـCPU للعرض: الكرسي بياخد نادي حقيقي من أندية الليج اللي لسه محدش
+     خدها، وكل نادي مرة واحدة، عشان يبان زي أي فريق تاني بدل «CPU 4» ولوحة رمادية. */
+  function cpuSeatNames(leagueId, seats) {
+    const map = {};
+    const used = {};
+    (seats || []).forEach(function (s) { if (!s.cpu) used[String(s.club || "").toLowerCase()] = 1; });
+    const spare = (typeof EN.leagueClubs === "function" ? EN.leagueClubs(leagueId) : [])
+      .filter(function (c) { return !used[String(c.club).toLowerCase()]; });
+    let i = 0;
+    (seats || []).forEach(function (s) {
+      if (!s.cpu) return;
+      while (i < spare.length && used[String(spare[i].club).toLowerCase()]) i++;
+      if (i >= spare.length) return;
+      map[String(s.club)] = spare[i].club;
+      used[String(spare[i].club).toLowerCase()] = 1;
+      i++;
+    });
+    return map;
+  }
+  function seatShownClub(leagueId, seat) {
+    if (!seat) return "";
+    if (!seat.cpu) return seat.club;
+    const map = cpuSeatNames(leagueId, EN.lobbyTable(LOBBY));
+    return map[String(seat.club)] || seat.club;
+  }
+
   function screenSeasonLobby(leagueId) {
     if (typeof _origPush === "function") _origPush(screenSeasonLobby);
     if (!LOBBY) return screenSeasonLeagues();
@@ -2926,10 +2973,13 @@
       '</div>' +
       '</section>';
 
+    const cpuNames = cpuSeatNames(leagueId, taken);
     const takenHTML = taken.length
       ? taken.map(function (s) {
-        return '<button type="button" class="ss-seat' + (s.me ? ' me' : '') + '" data-seat="' + esc2(s.club) + '">' + crest(s.club, 28) +
-          '<span class="ss-seat-txt"><b>' + esc2(s.club) + '</b>' +
+        /* كرسي الـCPU بيظهر باسم نادي حقيقي ولوجو النادي، مش «CPU N». */
+        const shown = (s.cpu && cpuNames[String(s.club)]) ? cpuNames[String(s.club)] : s.club;
+        return '<button type="button" class="ss-seat' + (s.me ? ' me' : '') + '" data-seat="' + esc2(s.club) + '">' + crest(shown, 28) +
+          '<span class="ss-seat-txt"><b>' + esc2(shown) + '</b>' +
           (s.cpu ? '' : '<small>' + esc2(s.name || 'لاعب') + '</small>') + '</span>' +
           (s.me ? '<span class="ss-seat-leave" role="button" tabindex="0" data-leave="1">انسحاب</span>' : '') +
           '</button>';
@@ -3030,6 +3080,9 @@
     if (typeof _origPush === "function") _origPush(screenSeasonClubPreview);
     const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
     const seat = seatOf(clubName);
+    /* كرسي الـCPU بيتعرض باسم نادي حقيقي (نفس اللي في صف اللوبي)، والتشكيلة
+       والخطة بتتجاب لنفس النادي. */
+    const shownClub = seat ? seatShownClub(leagueId, seat) : clubName;
     const liveXI = seatXI(seat);
     let formation = "", xi = [], squadNames = [];
     /* source: server = الخطة اللي صاحب الفريق باعتها، local = موسمي أنا على
@@ -3041,7 +3094,7 @@
       squadNames = Array.isArray(seat.squad) ? seat.squad.slice() : xi.slice();
     } else {
       /* مفيش تشكيلة من السيرفر: تشكيلة النادي الأصلية من الكتالوج */
-      const tmp = EN.newSeason(leagueId, clubName);
+      const tmp = EN.newSeason(leagueId, shownClub);
       const club = tmp ? tmp.clubs.find(function (c) { return c.id === "me"; }) : null;
       if (!club) { toast("مش قادر أجيب تشكيلة الفريق"); return screenSeasonLobby(leagueId); }
       formation = club.formation;
@@ -3078,8 +3131,8 @@
     const metaHTML = '<div class="squad-topline ss-pv-topline">' +
         '<span aria-hidden="true"></span>' +
         '<div class="squad-overall" title="تقييم التشكيلة"><b>' + (ovr ? ovr.toFixed(1) : "—") + '</b><span>OVR</span></div>' +
-        '<span class="gg-ti-chip" aria-disabled="true">' + seasonCrest(clubName, 22) +
-          '<span class="gg-ti-chip-name">' + esc2(clubName) + '</span></span>' +
+        '<span class="gg-ti-chip" aria-disabled="true">' + seasonCrest(shownClub, 22) +
+          '<span class="gg-ti-chip-name">' + esc2(shownClub) + '</span></span>' +
       '</div>' +
       '<div class="squad-substrip ss-pv-strip">' +
         '<span class="ss-pv-chip">' + esc2(league.ar || league.name) + '</span>' +
@@ -3099,7 +3152,7 @@
       ? '<button type="button" class="ss-btn ss-pv-prep" id="ssPvPrep">جهّز فريقك</button>'
       : (canSign ? '<button type="button" class="ss-btn ss-pv-sign" id="ssPvSign">امضي العقد</button>' : '');
     paint('<div class="squad-screen ss-pv-screen">' +
-      pageHeader(clubName) +
+      pageHeader(shownClub) +
       pitch + benchHTML + footHTML +
       '</div>', function () {
       el("bk").onclick = function () { screenSeasonLobby(leagueId); };
