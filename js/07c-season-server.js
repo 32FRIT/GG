@@ -385,7 +385,7 @@
     if (serverState.boosts && typeof serverState.boosts === "object") st.boosts = serverState.boosts;
     st.trainedOn = serverState.trainedOn || null;
     st.trainedAt = serverState.trainedAt || null;
-    if (Array.isArray(sm.xi) && validXI(st, sm.xi)) me.xi = sm.xi.slice();
+    if (!validXI(st, me.xi) && Array.isArray(sm.xi) && validXI(st, sm.xi)) me.xi = sm.xi.slice();
     /* لاعب اتباع وهو في التشكيلة: بنكمّل بخيار تلقائي بدل تشكيلة ناقصة */
     if (!validXI(st, me.xi)) {
       try {
