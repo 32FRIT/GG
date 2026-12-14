@@ -638,7 +638,13 @@
       "Alessandro Nesta": "assets/custom-cards/photo/alessandro-nesta.webp",
       "Franz Beckenbauer": "assets/custom-cards/photo/franz-beckenbauer.webp",
       "Bukayo Saka": "assets/custom-cards/photo/bukayo-saka.webp",
-      "Bruno Fernandes": "assets/custom-cards/photo/bruno-fernandes.webp"
+      "Bruno Fernandes": "assets/custom-cards/photo/bruno-fernandes.webp",
+      "custom-iniesta-jqrefwa": "assets/custom-cards/photo/iniesta.webp",
+      "custom-iniesta-jqrefwa-pack": "assets/custom-cards/photo/iniesta-pack.webp",
+      "custom-sergio-busquets-1b6owk6": "assets/custom-cards/photo/sergio-busquets.webp",
+      "custom-sergio-busquets-1b6owk6-pack": "assets/custom-cards/photo/sergio-busquets-pack.webp",
+      "custom-xavi-hernandez-8dwr8wa": "assets/custom-cards/photo/xavi-hernandez.webp",
+      "custom-xavi-hernandez-8dwr8wa-pack": "assets/custom-cards/photo/xavi-hernandez-pack.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
@@ -656,8 +662,15 @@
     const SHIELD_PHOTO_OK = {};
     let shieldPhotoManifestLoaded = false;
     let shieldPhotoManifestProbe = null;
-    function shieldPhotoAvailable(name) {
-      if (!SHIELD_PHOTO[name]) return false;
+    /* الصورة بتتحدد بالـid الأول (عشان اللاعب الواحد ممكن يكون له أكتر من كارت،
+       زي كارت السوق وكارت الباك)، وبعدين بالاسم كاحتياطي. */
+    function shieldPhotoOf(x) {
+      if (!x) return "";
+      return SHIELD_PHOTO[x.id] || SHIELD_PHOTO[x.n] || "";
+    }
+    function shieldPhotoAvailable(x) {
+      const photo = shieldPhotoOf(x);
+      if (!photo) return false;
       if (!shieldPhotoManifestLoaded) {
         if (!shieldPhotoManifestProbe && typeof fetch === "function") {
           shieldPhotoManifestProbe = fetch(SHIELD_PHOTO_MANIFEST, { cache: "no-cache" })
@@ -671,7 +684,7 @@
         }
         return false;
       }
-      return SHIELD_PHOTO_OK[SHIELD_PHOTO[name].split("/").pop()] === true;
+      return SHIELD_PHOTO_OK[photo.split("/").pop()] === true;
     }
     window.addEventListener("gg-shield-photos-ready", () => {
       try {
@@ -796,7 +809,7 @@
     }
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
-      const photo = SHIELD_PHOTO[x.n];
+      const photo = shieldPhotoOf(x);
       const fit = SHIELD_PHOTO_FIT[x.n];
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       const bw = x.rarity === "icon" || x.era === "L" || x.isIcon;
@@ -837,7 +850,8 @@
       /* كروت السوق بتاخد المصغرة؛ التشكيلة وفتح الكارت بيفضلوا على الصورة الأصلية. */
       const marketThumb = !!(cls && /market-player-card/.test(cls));
       /* كروت السوق اللي ليها صورة لاعب شفافة بترندر بكارت الدرع (إطار/اسم/تقييم/لوجوهات من الداتا). */
-      if (marketThumb && shieldPhotoAvailable(x.n)) return shieldCardHTML(x, cls, extra);
+      const shieldFace = !!(cls && /market-player-card|pack-player-card/.test(cls));
+      if (shieldFace && shieldPhotoAvailable(x)) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);
