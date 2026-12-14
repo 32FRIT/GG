@@ -11,11 +11,13 @@
       check: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11.2"/></svg>'
     };
 
-    const HP_CSS = `#app .start-screen.hp4 { position: relative; display: flex; flex-direction: column; gap: 10px; margin-top: calc(-14px - var(--sat, 0px)); padding: 0 12px; height: calc(100dvh - var(--sab, 0px) - 74px); margin-bottom: 12px; min-height: 0; flex: 0 0 auto; overflow: hidden; background: radial-gradient(120% 42% at 50% 0%, #0d3a26 0%, #071c14 44%, #04100b 100%); --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --cream: #fff4d6 }
+    const HP_CSS = `#app .start-screen.hp4 { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; margin-top: calc(-14px - var(--sat, 0px)); padding: 0 12px; height: calc(100dvh - var(--sab, 0px) - 74px); margin-bottom: 12px; min-height: 0; flex: 0 0 auto; overflow: hidden; background: none; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --cream: #fff4d6 }
 body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0px) - 18px) }
 /* ===== الهيرو: صورة اللاعب زي التصميم — قسم لوحده، مش مفرودة ورا التايلز ===== */
-#app .hp4-hero { position: relative; flex: 0 0 auto; height: clamp(190px, 30.6dvh, 290px); margin: 0 -12px; overflow: hidden }
-#app .hp4-hero > img { position: relative; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0,0,0,.55) 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0,0,0,.55) 78%, transparent 100%) }
+#app .hp4-hero { position: relative; flex: 0 0 auto; height: clamp(190px, 30.6dvh, 290px); margin: 0 -12px; overflow: visible }
+#app .hp4-hero > img { position: fixed; top: 0; left: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; pointer-events: none }
+/* خلفية غامقة ناعمة ورا سطر الهيدر بس — الصورة نفسها واضحة */
+#app .hp4-hero::after { content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 1; height: var(--hp4-band, calc(var(--sat, 0px) + 8px + var(--hp4-ic, 48px))); pointer-events: none; background: linear-gradient(180deg, rgba(4,14,10,.84) 0%, rgba(4,14,10,.7) calc(100% - 7px), rgba(4,14,10,0) 100%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px) }
 /* سطر واحد كامل بدون خلفية: لوجو + اسم + كوينز + GG points + هدية + جرس */
 #app .hp4-top { position: absolute; inset: 0 0 auto 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: calc(var(--sat, 0px) + 8px) 12px 0; direction: ltr; background: none; --hp4-ic: 48px }
 #app .hp4-user { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: none; color: inherit; text-align: left; direction: ltr; -webkit-tap-highlight-color: transparent }
@@ -335,6 +337,9 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
           hpNameEl.style.fontSize = hpFs + "px";
         }
       }
+      hp4FitBand();
+      requestAnimationFrame(() => requestAnimationFrame(hp4FitBand));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(hp4FitBand).catch(() => {});
       const hpOn = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
       hpOn("home-account", () => { if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open(); });
       hpOn("home-topup", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
@@ -362,6 +367,31 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       showWelcomeGuide();
     }
 
+
+    /* شريط الهيدر الغامق: ارتفاعه = آخر سطر الهيدر بالظبط (قياس حقيقي من المتصفح، مش رقم تخمين) */
+    function hp4FitBand() {
+      const scr = document.querySelector("#app .start-screen.hp4");
+      if (!scr) return;
+      const top = scr.querySelector(".hp4-top");
+      if (!top) return;
+      const h = Math.round(top.getBoundingClientRect().bottom);
+      if (h > 0) scr.style.setProperty("--hp4-band", h + "px");
+      /* أي تغيير في مقاس سطر الهيدر (خط، آيفون بلس، دوران) يعيد القياس */
+      if (window.ResizeObserver && window.__hp4ROEl !== top) {
+        if (window.__hp4RO) window.__hp4RO.disconnect();
+        window.__hp4ROEl = top;
+        window.__hp4RO = new ResizeObserver(() => {
+          const b = Math.round(top.getBoundingClientRect().bottom);
+          if (b > 0) scr.style.setProperty("--hp4-band", b + "px");
+        });
+        window.__hp4RO.observe(top, { box: "border-box" });
+      }
+    }
+    if (!window.__hp4BandOn) {
+      window.__hp4BandOn = true;
+      addEventListener("resize", () => requestAnimationFrame(hp4FitBand), { passive: true });
+      addEventListener("orientationchange", () => setTimeout(hp4FitBand, 150), { passive: true });
+    }
 
     /* ===== إعدادات اللعبة جوّه شاشة الحساب (أيقونة الشخص) ===== */
     function hpMountAccountActions() {
