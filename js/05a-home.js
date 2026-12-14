@@ -268,7 +268,6 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
     <section class="hp3-hero" aria-label="ابدأ رحلتك الكروية">
       <header class="hp3-top">
         <div class="hp3-actions">
-          <button type="button" class="hp3-ico" id="home-news" aria-label="الأخبار">${HP_ICONS.news}</button>
           <button type="button" class="hp3-ico" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button>
           <button type="button" class="hp3-ico" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button>
         </div>
@@ -326,7 +325,7 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
       const hpOn = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
       hpOn("home-account", () => { if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open(); });
       hpOn("home-topup", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
-      hpOn("home-news", () => { buzz(8); if (typeof window.screenNews === "function") window.screenNews(); else if (typeof toast === "function") toast("شاشة الأخبار مش متاحة"); });
+      /* زرار «الجريدة» اتشال من الرئيسية: الأخبار مكانها مود الموسم بس (زرار «أخبار» جوه شاشة الموسم). */
       hpOn("home-notifs", () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); });
       hpOn("home-gifts", () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); });
       hpOn("hp-daily", () => {
