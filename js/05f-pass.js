@@ -27,43 +27,53 @@
       ];
       const PRO_PACK = { id: "season_pro", name: "⁦GG plus+⁩", price: SEASON_PRO_PRICE };
       /* المسار الذهبي (GG Pass Plus) بيتفتح بعملة النقاط، ومش بيتباع بفلوس.
-         البلص 30 جولة، وكل 5 جولات (5·10·15·20·25·30) بيرجّع 200 نقطة:
-         6 محطات × 200 = 1,200 نقطة = تمن البلص بالظبط، يعني بيمول نفسه من غير ربح زيادة. */
+         نقاط البلص بتتستلم جوه كارت المستوى نفسه مع الكوينز وفرص الفتح (مفيش شريط محطات منفصل):
+         كل 5 مستويات (5·10·15·20·25·30) بيرجّع 200 نقطة → 6 × 200 = 1,200 = تمن البلص
+         بالظبط، يعني البلص بلص بيمول نفسه (قرار طارق، 14 ديسمبر 2026). */
       const PASS_PLUS_COST = 1200;
       const SEASON_ROUNDS = 30;        /* الموسم 30 جولة = شهر */
-      const STATION_EVERY = 5;         /* محطة كل 5 جولات */
-      const STATION_POINTS = 200;      /* اللي البلص بياخده في كل محطة */
-      const PASS_PLUS_REFUND_STEP = STATION_POINTS;
+      const PASS_POINTS_EVERY = 5;     /* نقاط البلص كل 5 مستويات */
+      const PASS_POINTS_STEP = 200;    /* اللي البلص بياخده في كل مرة */
       /* اسم العملة من مكان واحد بس (js/05k-points.js → window.GG_CURRENCY). */
       const curU = () => (window.GG_CURRENCY || {}).unit || "GG Points";
       const curP = () => (window.GG_CURRENCY || {}).plural || "GG Points";
       /* ================================================================== */
 
-      /* GG: 20 مستوى، كل مستوى 8 نقط (فوز 3 · تعادل 1 · خسارة 0)، والموسم 30 يوم وبيتجدد لوحده.
+      /* GG: 30 مستوى (قرار طارق)، كل مستوى 8 نقط (فوز 3 · تعادل 1 · خسارة 0)، والموسم 30 يوم وبيتجدد لوحده.
          free = جايزة المسار المجاني، pro = جايزة المسار الذهبي. packs = فرص فتح حزم مجانية. */
       const SEASON_DAYS = 30;
       const SEASON_EPOCH = new Date(2026, 11, 1).getTime(); /* أول موسم يبدأ 1 ديسمبر 2026 */
       const SEASON_TIERS = [
-        { pts: 8,   free: { coins: 25000 },            pro: { coins: 75000 } },
-        { pts: 16,  free: { coins: 30000 },            pro: { coins: 90000 } },
-        { pts: 24,  free: { coins: 35000 },            pro: { coins: 105000 } },
-        { pts: 32,  free: { coins: 40000 },            pro: { coins: 120000 } },
-        { pts: 40,  free: { coins: 50000, packs: 1 },  pro: { coins: 150000, packs: 1 } },
-        { pts: 48,  free: { coins: 60000 },            pro: { coins: 180000 } },
-        { pts: 56,  free: { coins: 70000 },            pro: { coins: 210000 } },
-        { pts: 64,  free: { coins: 80000 },            pro: { coins: 240000 } },
-        { pts: 72,  free: { coins: 90000 },            pro: { coins: 270000 } },
-        { pts: 80,  free: { coins: 100000, packs: 1 }, pro: { coins: 300000, packs: 2 } },
-        { pts: 88,  free: { coins: 110000 },           pro: { coins: 330000 } },
-        { pts: 96,  free: { coins: 120000 },           pro: { coins: 360000 } },
-        { pts: 104, free: { coins: 130000 },           pro: { coins: 390000 } },
-        { pts: 112, free: { coins: 140000 },           pro: { coins: 420000 } },
-        { pts: 120, free: { coins: 150000, packs: 1 }, pro: { coins: 450000, packs: 2 } },
-        { pts: 128, free: { coins: 175000 },           pro: { coins: 525000 } },
-        { pts: 136, free: { coins: 200000 },           pro: { coins: 600000 } },
-        { pts: 144, free: { coins: 250000 },           pro: { coins: 750000 } },
-        { pts: 152, free: { coins: 300000 },           pro: { coins: 900000 } },
-        { pts: 160, free: { coins: 500000, packs: 2 }, pro: { coins: 1500000, packs: 3 } }
+        { pts: 8,   free: { coins: 25000 },                            pro: { coins: 75000 } },
+        { pts: 16,  free: { coins: 30000 },                            pro: { coins: 90000 } },
+        { pts: 24,  free: { coins: 35000 },                            pro: { coins: 105000 } },
+        { pts: 32,  free: { coins: 40000 },                            pro: { coins: 120000 } },
+        { pts: 40,  free: { coins: 50000, packs: 1 },                  pro: { coins: 150000, packs: 1, points: PASS_POINTS_STEP } },
+        { pts: 48,  free: { coins: 60000 },                            pro: { coins: 180000 } },
+        { pts: 56,  free: { coins: 70000 },                            pro: { coins: 210000 } },
+        { pts: 64,  free: { coins: 80000 },                            pro: { coins: 240000 } },
+        { pts: 72,  free: { coins: 90000 },                            pro: { coins: 270000 } },
+        { pts: 80,  free: { coins: 100000, packs: 1 },                 pro: { coins: 300000, packs: 2, points: PASS_POINTS_STEP } },
+        { pts: 88,  free: { coins: 110000 },                           pro: { coins: 330000 } },
+        { pts: 96,  free: { coins: 120000 },                           pro: { coins: 360000 } },
+        { pts: 104, free: { coins: 130000 },                           pro: { coins: 390000 } },
+        { pts: 112, free: { coins: 140000 },                           pro: { coins: 420000 } },
+        { pts: 120, free: { coins: 150000, packs: 1 },                 pro: { coins: 450000, packs: 2, points: PASS_POINTS_STEP } },
+        { pts: 128, free: { coins: 175000 },                           pro: { coins: 525000 } },
+        { pts: 136, free: { coins: 200000 },                           pro: { coins: 600000 } },
+        { pts: 144, free: { coins: 250000 },                           pro: { coins: 750000 } },
+        { pts: 152, free: { coins: 300000 },                           pro: { coins: 900000 } },
+        { pts: 160, free: { coins: 500000, packs: 2 },                 pro: { coins: 1500000, packs: 3, points: PASS_POINTS_STEP } },
+        { pts: 168, free: { coins: 550000 },                           pro: { coins: 1650000 } },
+        { pts: 176, free: { coins: 600000 },                           pro: { coins: 1800000 } },
+        { pts: 184, free: { coins: 650000 },                           pro: { coins: 1950000 } },
+        { pts: 192, free: { coins: 700000 },                           pro: { coins: 2100000 } },
+        { pts: 200, free: { coins: 750000, packs: 1 },                 pro: { coins: 2250000, packs: 2, points: PASS_POINTS_STEP } },
+        { pts: 208, free: { coins: 800000 },                           pro: { coins: 2400000 } },
+        { pts: 216, free: { coins: 850000 },                           pro: { coins: 2550000 } },
+        { pts: 224, free: { coins: 900000 },                           pro: { coins: 2700000 } },
+        { pts: 232, free: { coins: 950000 },                           pro: { coins: 2850000 } },
+        { pts: 240, free: { coins: 1000000, packs: 2 },                pro: { coins: 3000000, packs: 3, points: PASS_POINTS_STEP } }
       ];
 
       const pad = n => String(n).padStart(2, "0");
@@ -319,6 +329,11 @@
         r.coins ? `${formatCoins(r.coins)} 🪙` : "",
         r.packs ? (r.packs === 1 ? "فرصة فتح 🎁" : r.packs === 2 ? "فرصتين فتح 🎁" : `${r.packs} فرص فتح 🎁`) : ""
       ].filter(Boolean).join(" + ");
+      /* نفس الجايزة بس مقطّعة أجزاء ما تتكسرش في نص السطر جوه كارت المستوى */
+      const rewardHTML = r => [
+        r.coins ? `<span class="gg-rw">${formatCoins(r.coins)} 🪙</span>` : "",
+        r.packs ? `<span class="gg-rw">${r.packs === 1 ? "فرصة فتح" : r.packs === 2 ? "فرصتين فتح" : `${r.packs} فرص فتح`} 🎁</span>` : ""
+      ].filter(Boolean).join('<i class="gg-rw-plus">+</i>');
       /* نقاط المسار الذهبي بتتعرض في شريحة لوحدها جوه الخانة، عشان الأرقام العربية
          والإنجليزية ما يتلخبطوش مع بعض في نفس السطر. */
       /* نقاط البلص بقت بتتدفع على محطات الجولات (كل 5 جولات 200 نقطة)، مش على المستويات،
@@ -361,7 +376,7 @@
           const reward = track === "pro" ? SEASON_TIERS[index].pro : SEASON_TIERS[index].free;
           /* كوينز الجايزة بقت من السيرفر (r.balance)، والموبايل بياخد الباكات بس */
           if (Number.isFinite(Number(r.balance)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.balance));
-          if (!grantReward({ coins: 0, packs: r.packs || 0 })) return;
+          if (!grantReward({ coins: 0, packs: r.packs || 0, points: reward.points || 0 })) return;
           toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}${tierPoints(reward) ? " + " + tierPoints(reward) : ""}`);
           ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}${tierPoints(reward) ? " + " + tierPoints(reward) : ""}`);
           screenSeason(true);
@@ -480,7 +495,7 @@
     <i class="gp-plus-scrim" aria-hidden="true"></i>
     <div class="gp-plus-txt">
       <b>${s.pro ? "GG Pass Plus · مفعّل" : "GG Pass Plus"}</b>
-      <p>المسار الذهبي ${s.pro ? "مفتوح" : "كامل"} · كل 5 جولات ترجّع <bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi></p>
+      <p>المسار الذهبي ${s.pro ? "مفتوح" : "كامل"} · نقاطه جوه كروت المستويات</p>
     </div>
     <div class="gp-plus-art" aria-hidden="true">
       <img src="assets/pack-art/pack-spark.webp" alt="">
@@ -489,21 +504,11 @@
       ? `<span class="gp-plus-price owned">✓ مفتوح</span>`
       : `<button class="gp-plus-price" id="season-pro-buy"><bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi></button>`}
   </div>
-  <div class="gp-plus-note">كل 5 جولات ترجّع <bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi> · ${SEASON_ROUNDS / STATION_EVERY} محطات = <bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi>، يعني البلص بلص بيمول نفسه</div>
+  <div class="gp-plus-note">كل ${PASS_POINTS_EVERY} مستويات ترجّع <bdi dir="ltr">${formatCoins(PASS_POINTS_STEP)} ${curU()}</bdi> جوه كارت المستوى، مع الكوينز وفرص الفتح</div>
   ${s.pro ? "" : `<div class="gp-plus-note">${(window.GGPoints ? window.GGPoints.balance() : 0) >= PASS_PLUS_COST
     ? "رصيدك كافي · اضغط الزرار وتفتح المسار الذهبي"
     : `محتاج <bdi dir="ltr">${formatCoins(PASS_PLUS_COST - (window.GGPoints ? window.GGPoints.balance() : 0))} ${curU()}</bdi> كمان · اشحن من الشريط اللي فوق`}</div>`}
-  <div class="gp-stations-head"><b>محطات النقاط</b><small>${SEASON_ROUNDS / STATION_EVERY} محطات × <bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi></small></div>
-  <div class="gp-stations">${Array.from({ length: SEASON_ROUNDS / STATION_EVERY }, (_, k) => {
-          const round = (k + 1) * STATION_EVERY;
-          const got = s.pro && s.points >= round;
-          return `<div class="gp-station ${k >= 3 ? "gold" : ""} ${got ? "got" : ""}">
-      <i class="gp-station-shot" aria-hidden="true"></i>
-      <b>محطة ${k + 1}</b>
-      <small>جولة <bdi dir="ltr">${round}</bdi></small>
-      <span class="gp-station-pts">+<bdi dir="ltr">${formatCoins(STATION_POINTS)}</bdi></span>
-    </div>`;
-        }).join("")}</div>
+  <div class="gg-pass-track-head"><b>مستويات الموسم</b><small><bdi dir="ltr">${SEASON_TIERS.length}</bdi> مستوى</small></div>
   <div class="gg-pass-track">${SEASON_TIERS.map((t, i) => {
           const reached = s.points >= t.pts;
           const freeDone = s.claimedFree.includes(i);
@@ -522,9 +527,10 @@
     <div class="gg-pass-body">
       <div class="gg-pass-tier-head"><b>المستوى ${i + 1}</b><span><bdi dir="ltr">${t.pts} ${curU()}</bdi></span></div>
       <div class="gg-pass-cells">
-        <div class="gg-pass-cell"><small>مجاني</small><span class="gg-pass-reward">${rewardText(t.free)}</span>
+        <div class="gg-pass-cell"><small>مجاني</small><span class="gg-pass-reward">${rewardHTML(t.free)}</span>
         <button type="button" class="btn ${freeReady ? "gg-claim" : "g"} sm" data-season-claim="free:${i}" ${freeReady ? "" : "disabled"}>${freeDone ? "اتستلمت" : freeReady ? "استلم" : "مقفول"}</button></div>
-        <div class="gg-pass-cell pro"><small>👑 ذهبي</small><span class="gg-pass-reward">${rewardText(t.pro)}</span>
+        <div class="gg-pass-cell pro"><small>👑 ذهبي</small><span class="gg-pass-reward">${rewardHTML(t.pro)}</span>
+        ${t.pro.points ? `<span class="gg-pass-pts"><bdi dir="ltr">+${formatCoins(t.pro.points)} ${curU()}</bdi></span>` : ""}
         <button type="button" class="btn ${proReady ? "gg-claim gold" : "g"} sm" data-season-claim="pro:${i}" ${proReady ? "" : "disabled"}>${proDone ? "اتستلمت" : s.pro ? (proReady ? "استلم" : "مقفول") : "🔒 ذهبي"}</button></div>
       </div>
     </div>
@@ -534,7 +540,7 @@
   <div class="gg-season-prizes">
     <div class="gg-sp-head"><b>جوايز الموسم · ${SEASON_ROUNDS} جولة</b></div>
     <div class="gg-sp-row"><span>كل جولة</span><div><i>الأساسي · يورو + <bdi dir="ltr">10 ${curP()}</bdi></i></div></div>
-    <div class="gg-sp-row"><span>كل 5 جولات<small>5 · 10 · 15 · 20 · 25 · 30</small></span><div><i class="gold">البلص · +<bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi></i><i>${SEASON_ROUNDS / STATION_EVERY} محطات = <bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi> = تمن البلص</i></div></div>
+    <div class="gg-sp-row"><span>مستويات <bdi dir="ltr">5 · 10 · 15 · 20 · 25 · 30</bdi></span><div><i class="gold">البلص · <bdi dir="ltr">+${formatCoins(PASS_POINTS_STEP)} ${curU()}</bdi></i><i>جوه كارت المستوى مع الكوينز وفرص الفتح</i></div></div>
     <div class="gg-sp-row"><span>جولة 25</span><div><i class="gold">البلص · باك <bdi dir="ltr">90</bdi></i><i>الأساسي · باك <bdi dir="ltr">85</bdi></i></div></div>
     <div class="gg-sp-row"><span>جولة 30</span><div><i class="gold">البلص · باك <bdi dir="ltr">93+</bdi></i><i>الأساسي · باك <bdi dir="ltr">90</bdi></i></div></div>
     <p class="gg-sp-foot">الموسم = شهر · ${SEASON_ROUNDS} جولة</p>
@@ -713,7 +719,9 @@
 .gg-pass-cell>small{font-size:10px;color:var(--mu);font-weight:800}
 .gg-pass-cell.pro{background:linear-gradient(180deg,rgba(245,197,66,.14),rgba(245,197,66,.05));border-color:rgba(245,197,66,.45)}
 .gg-pass-cell.pro>small{color:#f0d48a}
-.gg-pass-reward{font-size:11.5px;font-weight:800;line-height:1.5;min-height:17px}
+.gg-pass-reward{font-size:11.5px;font-weight:800;line-height:1.5;min-height:17px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+.gg-rw{white-space:nowrap}
+.gg-rw-plus{font-style:normal;opacity:.75}
 .gg-claim{animation:gg-claim-pulse 1.8s ease-in-out infinite}
 .gg-claim.gold{background:linear-gradient(135deg,#f0c544,#d89b00);color:#3a2a00;border-color:transparent}
 @keyframes gg-claim-pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,224,138,.35)}50%{box-shadow:0 0 0 5px rgba(46,224,138,0)}}
@@ -784,20 +792,12 @@
 .gp-plus-price.owned{cursor:default;border-color:rgba(46,224,138,.85);background:linear-gradient(180deg,rgba(12,58,36,.95),rgba(6,26,16,.96));color:#9df0c4}
 .gp-plus-note{margin:0 2px 10px;font-size:10.5px;line-height:1.7;color:var(--mu);text-align:center}
 
-.gp-stations-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 7px}
-.gp-stations-head b{font-size:13.5px;font-weight:900;color:#ffe9a8}
-.gp-stations-head small{font-size:10px;color:var(--mu);font-weight:700}
-.gp-stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:2px 0 6px}
-.gp-station{position:relative;min-width:0;min-height:84px;border-radius:12px;overflow:hidden;isolation:isolate;padding:7px 6px;
-  border:1.5px solid #2ee08a;box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 14px rgba(46,224,138,.22);display:flex;flex-direction:column;gap:2px;text-align:right}
-.gp-station.gold{border-color:#ffd479;box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 14px rgba(255,212,121,.28)}
-.gp-station.got{opacity:.62}
-.gp-station-shot{position:absolute;inset:0;z-index:-1;background:url(assets/pack-stadium/stadium-plain.webp) center/cover no-repeat;filter:brightness(.5) saturate(.9)}
-.gp-station b{font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);white-space:nowrap}
-.gp-station small{font-size:9px;color:rgba(255,255,255,.72);text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap}
-.gp-station-pts{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;padding:1px 4px;border-radius:8px;
-  background:linear-gradient(180deg,rgba(3,7,12,.9),rgba(3,7,12,.6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#eafff4;font-size:10px;font-weight:900;white-space:nowrap}
-.gp-station.gold .gp-station-pts{box-shadow:inset 0 0 0 1px rgba(255,224,150,.9);color:#fff0c6}
+.gg-pass-track-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 7px}
+.gg-pass-track-head b{font-size:13.5px;font-weight:900;color:#ffe9a8}
+.gg-pass-track-head small{font-size:10px;color:var(--mu);font-weight:700}
+.gg-pass-pts{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:1px;padding:2px 7px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(58,44,10,.95),rgba(20,15,4,.95));box-shadow:inset 0 0 0 1px rgba(255,224,150,.85);
+  color:#ffe9a8;font-size:10.5px;font-weight:900;white-space:nowrap}
 `;
         document.head.appendChild(st);
       }
