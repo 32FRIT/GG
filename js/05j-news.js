@@ -198,6 +198,7 @@
     /* الأنواع اللي بتتولّد من أحداث اللعبة نفسها (sql/gg-news-events.sql) */
     pack: { label: "كارت", green: true, gold: false },
     match: { label: "ماتش", green: true, gold: false },
+    derby: { label: "ديربي", green: true, gold: true },
     cup: { label: "بطولة", green: false, gold: true }
   };
 
@@ -215,6 +216,11 @@
     }
     if (p.kind === "cup") {
       return '<div class="ggn-tile one"><span class="ggn-cup">🏆</span></div>';
+    }
+    /* ديربي: لوجوهات الناديين حوالين النتيجة (الأندية بتيجي من تريجر الموسم) */
+    if (p.kind === "derby") {
+      var dsc = (p.home_score == null ? "-" : p.home_score) + " - " + (p.away_score == null ? "-" : p.away_score);
+      return '<div class="ggn-tile score">' + logoOrGG(p.home_club) + "<b dir=\"ltr\">" + esc(dsc) + "</b>" + logoOrGG(p.away_club) + "</div>";
     }
     if (p.kind === "fixture") {
       return '<div class="ggn-tile">' + logoOrGG(p.home_club) + "<b dir=\"ltr\">VS</b>" + logoOrGG(p.away_club) + "</div>";
