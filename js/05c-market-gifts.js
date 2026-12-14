@@ -555,37 +555,49 @@
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
     }
 
-    /* شراء باكة بالنقاط (GG Points): نفس مسار الكسب والتخلي، بس الخصم من رصيد النقاط
-       بدل اليورو. باكات أقل من 90 بتفضل باليورو في السوق. */
-    function buyPointsPack(pack) {
+    /* مسار واحد لفتح باكة بالنقاط: بيتنادى بالشراء (خصم) أو كجايزة جاهزة من الباس (من غير خصم).
+       باكات أقل من 90 بتفضل باليورو في السوق. */
+    function deliverPointsPack(pack, opts) {
+      const free = !!(opts && opts.free);
+      const done = opts && opts.done;
+      const after = () => (typeof done === "function" ? done() : screenMarket());
       const club = guestProgress.club;
-      if (!club) return toast("اختار تشكيلتك الأول");
-      if (!window.GGPoints) return toast("الرصيد مش متاح");
-      if (window.GGPoints.balance() < pack.cost) return toast("الرصيد مش كافي");
+      if (!club) { toast("اختار تشكيلتك الأول"); return false; }
       const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !isPackExcluded(p));
-      if (!pool.length) return toast("مفيش كروت متاحة في الباكة دي");
+      if (!pool.length) { toast("مفيش كروت متاحة في الباكة دي"); return false; }
       const player = pool[Math.floor(Math.random() * pool.length)];
-      if (!window.GGPoints.spend(pack.cost, "pack_" + pack.id)) return toast("الرصيد مش كافي");
+      if (!free) {
+        if (!window.GGPoints) { toast("الرصيد مش متاح"); return false; }
+        if (window.GGPoints.balance() < pack.cost) { toast("الرصيد مش كافي"); return false; }
+        if (!window.GGPoints.spend(pack.cost, "pack_" + pack.id)) { toast("الرصيد مش كافي"); return false; }
+      }
       const previous = snapshotClubProgress();
       const previousStore = loadClubStore();
       const status = addPlayersToClub([player], player.p)[0];
       if (!commitClubProgress(previous)) {
         saveClubStore(previousStore);
-        window.GGPoints.add(pack.cost, "refund_" + pack.id);
-        return;
+        if (!free) window.GGPoints.add(pack.cost, "refund_" + pack.id);
+        return false;
       }
       ggBell(`باكة ${pack.label} · كسبت ${player.n} · تقييم ${player.r}`);
       const releasePrice = cardSalePrice(player);
       const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
         (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
-      showPlayersReveal(`🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Points"}`, tierOf(player.r), [player],
+      const title = free
+        ? `🎁 باكة <bdi dir="ltr">${pack.label}</bdi> · جايزة`
+        : `🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Points"}`;
+      showPlayersReveal(title, tierOf(player.r), [player],
         status === "added" ? addedNote
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
               : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
-        () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: () => screenMarket() })
-          : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
+        () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: after })
+          : status === "storage" ? screenClubStore() : after(), pack.label);
+      return true;
     }
+    function buyPointsPack(pack) { return deliverPointsPack(pack, {}); }
+    /* جايزة باكة مجانية (الباس): نفس المسار بالظبط، من غير أي خصم. */
+    function grantPack(pack, done) { return deliverPointsPack(pack, { free: true, done }); }
 
     /* التشكيلة ممتلئة وأضافي مليان كمان: نفس مسار "كسبت لاعب" الوحيد في js/05d-packs.js
        (استبدال بـ 30٪ أو تخلي عن اللاعب الفائز) عشان مفيش نسخة تالتة تختلف في السعر. */
@@ -839,6 +851,6 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, renderBags, bind, buyPointsPack, offerPlayerCards, offerPackOpenings, PACK_DESC, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
+    return { render, renderBags, bind, buyPointsPack, grantPack, RATING_PACKS, offerPlayerCards, offerPackOpenings, PACK_DESC, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
     })();
     window.SlotPacks = SlotPacks;
