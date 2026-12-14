@@ -645,6 +645,16 @@
       "custom-sergio-busquets-1b6owk6-pack": "assets/custom-cards/photo/sergio-busquets-pack.webp",
       "custom-xavi-hernandez-8dwr8wa": "assets/custom-cards/photo/xavi-hernandez.webp",
       "custom-xavi-hernandez-8dwr8wa-pack": "assets/custom-cards/photo/xavi-hernandez-pack.webp",
+      "Ashley Cole": "assets/custom-cards/photo/ashley-cole.webp",
+      "Bobby Charlton": "assets/custom-cards/photo/bobby-charlton.webp",
+      "Gerd Müller": "assets/custom-cards/photo/gerd-muller.webp",
+      "Cafu": "assets/custom-cards/photo/cafu.webp",
+      "Carlos Alberto": "assets/custom-cards/photo/carlos-alberto.webp",
+      "Franco Baresi": "assets/custom-cards/photo/franco-baresi.webp",
+      "Marco van Basten": "assets/custom-cards/photo/marco-van-basten.webp",
+      "Oliver Kahn": "assets/custom-cards/photo/oliver-kahn.webp",
+      "Sergio Ramos": "assets/custom-cards/photo/sergio-ramos.webp",
+      "Roberto Baggio": "assets/custom-cards/photo/roberto-baggio.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
