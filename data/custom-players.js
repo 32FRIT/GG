@@ -463,6 +463,29 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
+    "n": "Iniesta", "ar": "إنييستا",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM", "CDM", "LM", "LW"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 95,
+    "price": 4000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "stats": {
+      "atk": 74,
+      "mid": 97,
+      "def": 62,
+      "gk": 8
+    },
+    "id":"custom-iniesta-jqrefwa-pack", "noTop": false, "baked": true,
+    "isCustom": true, "packOnly": true
+  },
+  {
     "n": "Cafu", "ar": "كافو",
     "p": "D",
     "role": "RB",
@@ -902,6 +925,30 @@ window.GG_CUSTOM_PLAYERS = [
     "history": [{"c": "Barcelona", "from": 2008, "to": 2023}, {"c": "Inter Miami", "from": 2023, "to": 2025}]
   },
   {
+    "n": "Sergio Busquets", "ar": "سيرجيو بوسكيتس",
+    "p": "M",
+    "role": "CDM",
+    "alt": [
+      "CM"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 95,
+    "price": 4000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "stats": {
+      "atk": 45,
+      "mid": 86,
+      "def": 94,
+      "gk": 8
+    },
+    "id":"custom-sergio-busquets-1b6owk6-pack", "noTop": false, "baked": true,
+    "isCustom": true, "packOnly": true,
+    "history": [{"c": "Barcelona", "from": 2008, "to": 2023}, {"c": "Inter Miami", "from": 2023, "to": 2025}]
+  },
+  {
     "n": "Sergio Ramos", "ar": "سيرجيو راموس",
     "p": "D",
     "role": "CB",
@@ -1142,6 +1189,30 @@ window.GG_CUSTOM_PLAYERS = [
     },
     "id":"custom-xavi-hernandez-8dwr8wa", "noTop": false, "baked": true,
     "isCustom": true,
+    "history": [{"c": "Barcelona", "from": 1998, "to": 2015}, {"c": "Al Sadd", "from": 2015, "to": 2019}]
+  },
+  {
+    "n": "Xavi Hernández", "ar": "تشافي هيرنانديز",
+    "p": "M",
+    "role": "CM",
+    "alt": [
+      "CAM", "CDM"
+    ],
+    "nat": "Spain",
+    "era": "L",
+    "r": 95,
+    "price": 4000000,
+    "suggestedPrice": null,
+    "rarity": "icon",
+    "isIcon": true,
+    "stats": {
+      "atk": 66,
+      "mid": 97,
+      "def": 68,
+      "gk": 10
+    },
+    "id":"custom-xavi-hernandez-8dwr8wa-pack", "noTop": false, "baked": true,
+    "isCustom": true, "packOnly": true,
     "history": [{"c": "Barcelona", "from": 1998, "to": 2015}, {"c": "Al Sadd", "from": 2015, "to": 2019}]
   },
   {
