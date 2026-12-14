@@ -229,7 +229,7 @@
 /* التقييم: نفس بادج كارت اللاعب بالظبط — رقم كبير بلون الفئة، أعلى شمال، بدون أي بليتة.
    9.7% من الشمال، 10% من فوق، 14% من عرض الكارت، وزن 900، letter-spacing عادي. */
 .pkc-label{position:absolute;top:9%;left:9.7%;z-index:3;margin:0;padding:0;border:0;background:none;
-  color:var(--ink,#f7d97a);font:900 14cqw/1 "system-ui","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:normal;
+  color:var(--ink,#f7d97a);font:900 12.5cqw/1 "system-ui","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:normal;
   text-align:left;direction:ltr;unicode-bidi:isolate;text-shadow:none;box-shadow:none}
 .pk{position:relative;flex:0 0 124px;width:124px;height:178px;isolation:isolate;cursor:default;margin:4px 2px 8px}
 .pk.r-silver{--c1:#ffffff;--c2:#e2ebf5;--c2b:#c2d2e2;--c3:#8ea2b8;--c4:#5b6d82;--gl:rgba(186,214,246,.55);--ptx:#f2f8ff;--line:rgba(255,255,255,.92);--line2:rgba(60,80,105,.45)}
@@ -776,12 +776,24 @@
     const PACK_ART_ASSET = { r80:"assets/pack-art/pack-shield-bronze.webp", r82:"assets/pack-art/pack-shield-silver.webp",
       r85:"assets/pack-art/pack-shield-gold.webp", r90:"assets/pack-art/pack-shield-special.webp", r92:"assets/pack-art/pack-shield-legendary.webp",
       g90:"assets/pack-art/pack-shield-special.webp", g91:"assets/pack-art/pack-shield-legendary.webp", g93:"assets/pack-art/pack-shield-icon.webp" };
+    /* مكان الرقم محسوب على سيلويت الدرع نفسه (حدود الـalpha في كل صورة pack-shield-*.webp)،
+       مش على صندوق الصورة: 9.7% من شمال السيلويت و10% من فوقه — نفس المكان النسبي في كارت اللاعب. */
+    const PACK_LABEL_POS = {
+      bronze: { l: 15.5, t: 15.5 },
+      silver: { l: 15.0, t: 15.5 },
+      gold: { l: 17.5, t: 15.5 },
+      special: { l: 15.0, t: 18.0 },
+      legendary: { l: 18.5, t: 16.0 },
+      icon: { l: 21.0, t: 21.0 }
+    };
     function packCard(p) {
       const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-shield-bronze.webp";
       const label = PACK_ART_LABEL[p.id] || p.label;
+      const tier = (PACK_STADIUM_TIER[p.id] || "pkb-tier-bronze").replace("pkb-tier-", "");
+      const pos = PACK_LABEL_POS[tier] || PACK_LABEL_POS.bronze;
       return `<div class="pkc" aria-hidden="true">
           <img class="pkc-img" src="${src}" alt="">
-          <b class="pkc-label">${label}</b>
+          <b class="pkc-label" style="left:${pos.l}%;top:${pos.t}%">${label}</b>
         </div>`;
     }
 
