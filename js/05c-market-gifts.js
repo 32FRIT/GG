@@ -779,12 +779,12 @@
     /* مكان الرقم محسوب على سيلويت الدرع نفسه (حدود الـalpha في كل صورة pack-shield-*.webp)،
        مش على صندوق الصورة: 9.7% من شمال السيلويت و10% من فوقه — نفس المكان النسبي في كارت اللاعب. */
     const PACK_LABEL_POS = {
-      bronze: { l: 15.5, t: 15.5 },
-      silver: { l: 15.0, t: 15.5 },
-      gold: { l: 17.5, t: 15.5 },
-      special: { l: 15.0, t: 18.0 },
-      legendary: { l: 18.5, t: 16.0 },
-      icon: { l: 21.0, t: 21.0 }
+      bronze: { l: 15.0, t: 27.0 },
+      silver: { l: 14.5, t: 27.0 },
+      gold: { l: 17.0, t: 27.0 },
+      special: { l: 14.5, t: 30.0 },
+      legendary: { l: 18.0, t: 28.0 },
+      icon: { l: 20.0, t: 32.0 }
     };
     function packCard(p) {
       const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-shield-bronze.webp";
