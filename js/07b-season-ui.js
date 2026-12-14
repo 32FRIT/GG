@@ -3538,14 +3538,33 @@
       .map(function (x) { return x.r; });
   }
   function myLobbyRow() { return myLobbyRows()[0] || null; }
+  /* instance الموسم اللي اللوبي ده بيتلعب فيه: السيرفر مابيربطش اللوبي بموسمه في
+     lobby_list، فبناخده من الموسم المحفوظ على الجهاز (اللي فيه نفس lobbyId).
+     مفيش حفظ محلي (لعب من جهاز تاني) → فاضي، ونسيب السيرفر يرجّع الافتراضي. */
+  function localInstanceForLobby(lobbyId) {
+    const want = String(lobbyId || "");
+    if (!want) return "";
+    const prefix = (EN.KEY || "gg_season_v1") + ":";
+    try {
+      const keys = Object.keys(localStorage).filter(function (k) { return k.indexOf(prefix) === 0; });
+      for (let i = 0; i < keys.length; i++) {
+        try {
+          const st = JSON.parse(localStorage.getItem(keys[i]) || "null");
+          if (st && String(st.lobbyId || "") === want) {
+            return String(st.instanceId || st.instance || keys[i].slice(prefix.length));
+          }
+        } catch (e) { }
+      }
+    } catch (e) { }
+    return "";
+  }
   /* الموسم الافتراضي لما اللاعب يفتح: موسم اللوبي اللي بيلعب فيه دلوقتي، وبعده اللي
      مستني — مش «أحدث موسم» اللي السيرفر بيرجّعه لما مفيش instance. */
   function preferredInstance() {
     const rows = myLobbyRows();
     const live = rows.find(function (r) { return r.status === "live"; });
-    if (live) return String(live.id);
-    const wait = rows.find(function (r) { return r.status === "wait"; });
-    return wait ? String(wait.id) : "";
+    const pick = live || rows.find(function (r) { return r.status === "wait"; });
+    return pick ? localInstanceForLobby(pick.id) : "";
   }
   /* boot دايمًا بـinstance الموسم المعروض: من غيره السيرفر بيرجّع «أحدث موسم»،
      فالنداء ممكن يبدّل الموسم اللي اللاعب شايفه في نص الشاشة. */
