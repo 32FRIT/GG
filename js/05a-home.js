@@ -353,7 +353,8 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       });
       hpOn("hp-friends", () => { buzz(8); if (typeof window.screenFriends === "function") window.screenFriends(); else if (typeof toast === "function") toast("شاشة الأصدقاء مش متاحة"); });
       /* المباريات أونلاين = ديفيجن: مود اللعب أونلاين بالترتيب العالمي */
-      hpOn("hp-mode-online", () => { buzz(8); if (window.ggLeague && typeof window.ggLeague.open === "function") window.ggLeague.open("off"); else if (typeof screenModes === "function") screenModes(); });
+      /* «المباريات أونلاين» = الدوري الأونلاين نفسه (تاب أونلاين: بحث عن خصم حقيقي + الترتيب)، مش تاب الـAI */
+      hpOn("hp-mode-online", () => { buzz(8); if (window.ggLeague && typeof window.ggLeague.open === "function") window.ggLeague.open("on"); else if (typeof screenModes === "function") screenModes(); });
       hpOn("hp-mode-draft", () => { buzz(8); if (typeof screenDraftModes === "function") screenDraftModes(); });
       hpOn("hp-mode-events", () => { buzz(8); if (typeof screenEvents === "function") screenEvents(); });
       /* الموسم = مود الموسم (دُر موسم كامل بنادي حقيقي) */
