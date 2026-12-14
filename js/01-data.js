@@ -72,6 +72,10 @@
         statColor: typeof player.statColor === "string" ? player.statColor : "",
         isCustom: player.isCustom === true,
         noTop: player.noTop === true,
+        /* الكروت الجديدة (إنييستا/تشافي/بوسكيتس) النص العلوي محروق في الصورة نفسها،
+           ومالهاش وجود غير إنها محتوى الباك — مش بتتباع في السوق. */
+        baked: player.baked === true,
+        packOnly: player.packOnly === true,
         ar: typeof player.ar === "string" ? player.ar : "",
         person: typeof player.person === "string" ? player.person.trim().toLowerCase() : ""
       };

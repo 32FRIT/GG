@@ -35,6 +35,9 @@
       { id: "r90", label: "90+", min: 90, max: 92, price: 1150000 },
       { id: "r92", label: "92+", min: 92, max: 93, price: 1550000 }
     ];
+    /* وصف واحد مشترك تحت كل باك (قرار طارق، 14 ديسمبر 2026): من غير تفاصيل تقنية
+       ومن غير نسب. بيتغيّر من هنا بس، وبيسري على باكات اليورو وباكات العملة مع بعض. */
+    const PACK_DESC = "كارت واحد من أي مركز… جرب حظك";
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* باكة الأسبوع المميزة: مجانية، بتتفتح لما اللاعب يخلص 7 أيام دخول ورا بعض.
        بتطلع لاعب واحد (أي مركز) من المدى ده. عدّل المدى من هنا بس. */
@@ -180,6 +183,113 @@
 .bag-price{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);min-width:130px;padding:9px 18px;border-radius:999px;border:2px solid #2ee08a;background:linear-gradient(180deg,#14304a,#08121f);color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
 .bag-price:active{transform:translateX(-50%) scale(.97)}
 .bag-price:disabled{opacity:.45;cursor:default}
+.bag-price-points{border-color:#f5c451;background:linear-gradient(180deg,#3a2c0a,#1a1405);color:#ffe9a8;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.bag-price-points img{width:16px;height:16px;flex:none;border-radius:50%}
+.bag-points-note{margin:10px 2px 0;font-size:11px;line-height:1.7;color:var(--mu);text-align:center}
+
+/* ===== كارت الباك بالعرض (خلفية ستاد من موكاب طارق، 14 ديسمبر 2026) ===== */
+.pkb-wrap{display:block}
+.pkb{position:relative;width:100%;aspect-ratio:2.32/1;border-radius:16px;overflow:hidden;isolation:isolate;
+  border:1.5px solid var(--pkbc,#5ea8ff);
+  box-shadow:0 0 0 1px var(--pkbglow,rgba(60,140,255,.3)),0 10px 22px rgba(0,0,0,.55),0 0 22px var(--pkbglow,rgba(60,140,255,.3))}
+.pkb-tier-green{--pkbc:#2ee08a;--pkbglow:rgba(46,224,138,.42);--ltx:#e0fff2;--lbc:rgba(46,224,138,.85)}
+.pkb-tier-gold{--pkbc:#f5c451;--pkbglow:rgba(245,196,81,.45);--ltx:#ffeeb8;--lbc:rgba(245,196,81,.85)}
+.pkb-tier-spark{--pkbc:#ffd479;--pkbglow:rgba(255,212,121,.55);--ltx:#fff0c6;--lbc:rgba(255,224,150,.95)}
+.pkb-tier-blue{--pkbc:#63e3ff;--pkbglow:rgba(99,227,255,.45);--ltx:#dcf7ff;--lbc:rgba(150,235,255,.9)}
+.pkb-tier-purple{--pkbc:#c07bff;--pkbglow:rgba(176,110,255,.45);--ltx:#f0e2ff;--lbc:rgba(200,150,255,.9)}
+.pkb-shot{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;filter:brightness(.8) saturate(.92) contrast(1.06)}
+.pkb-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,14,.72) 0%,rgba(4,8,14,.42) 38%,rgba(4,8,14,.5) 62%,rgba(4,8,14,.88) 100%)}
+.pkb-art{position:absolute;right:14px;top:50%;width:88px;height:124px;z-index:2;transform:translateY(-50%)}
+.pkb-art .pk{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(.72)}
+.pkb-txt{position:absolute;top:11px;right:112px;left:14px;z-index:3;text-align:right}
+.pkb-title{display:block;font-size:18px;font-weight:900;color:#fff;line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.pkb-desc{margin:3px 0 0;font-size:11px;line-height:1.5;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.pkb-price{position:absolute;left:47%;bottom:12px;transform:translateX(-50%);z-index:3;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:46%;
+  padding:8px 16px;border-radius:999px;border:1.5px solid rgba(226,238,255,.8);
+  background:linear-gradient(180deg,rgba(22,32,52,.94),rgba(6,10,20,.96));color:#fff;font:inherit;
+  font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap;
+  box-shadow:0 5px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.pkb-price:active{transform:translateX(-50%) scale(.97)}
+.pkb-price:disabled{opacity:.5;cursor:default}
+.pkb-price img{width:17px;height:17px;flex:none;border-radius:50%}
+.pkb-price .pkb-coin{font-size:15px}
+.pkb-points .pkb-price{border-color:rgba(245,196,81,.85);background:linear-gradient(180deg,rgba(58,44,10,.95),rgba(20,15,4,.96));color:#ffe9a8}
+.pkb-note{display:block;margin-top:6px;font-size:10.5px;color:#f5c542;text-align:center}
+.bag-tail{height:64px}
+
+/* ===== شكل الباك: أصول حقيقية من صور طارق (شرائح شفافة) ===== */
+.pkc{position:relative;width:100%;height:100%;display:block}
+.pkc-img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.pkc-label{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);min-width:60%;padding:2px 8px 3px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(3,7,12,.9),rgba(3,7,12,.58));box-shadow:inset 0 0 0 1px var(--lbc,rgba(255,255,255,.7)),0 2px 8px rgba(0,0,0,.6);
+  color:var(--ltx,#fff);font-size:15px;font-weight:900;line-height:1.3;text-align:center;direction:ltr;unicode-bidi:isolate;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.pk{position:relative;flex:0 0 124px;width:124px;height:178px;isolation:isolate;cursor:default;margin:4px 2px 8px}
+.pk.r-silver{--c1:#ffffff;--c2:#e2ebf5;--c2b:#c2d2e2;--c3:#8ea2b8;--c4:#5b6d82;--gl:rgba(186,214,246,.55);--ptx:#f2f8ff;--line:rgba(255,255,255,.92);--line2:rgba(60,80,105,.45)}
+.pk.r-gold{--c1:#fffdf3;--c2:#ffe9a6;--c2b:#f6c851;--c3:#d59a1f;--c4:#8a5a0b;--gl:rgba(247,207,99,.62);--ptx:#fff3cf;--line:rgba(255,247,214,.95);--line2:rgba(120,78,6,.45)}
+.pk.r-black{--c1:#6e6e78;--c2:#3a3a42;--c2b:#242429;--c3:#111114;--c4:#040406;--gl:rgba(245,196,81,.45);--ptx:#ffd479;--line:rgba(245,196,81,.85);--line2:rgba(245,196,81,.4)}
+.pk.r-green{--c1:#f2fff9;--c2:#a9f5d5;--c2b:#5fe0ab;--c3:#1f9c6b;--c4:#0a5238;--gl:rgba(46,224,138,.6);--ptx:#eafff6;--line:rgba(255,255,255,.92);--line2:rgba(10,90,60,.45)}
+.pk-glow{position:absolute;inset:-18px;border-radius:30px;z-index:0;filter:blur(15px);opacity:.9;background:radial-gradient(ellipse at 50% 54%,var(--gl) 0%,transparent 68%)}
+.pk-floor{position:absolute;left:4px;right:4px;bottom:-9px;height:13px;border-radius:50%;z-index:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.7),transparent 72%);filter:blur(3px)}
+.pk-body{position:absolute;inset:0;z-index:1}
+.pk-crest{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:38px;height:38px;border-radius:11px;z-index:4;box-shadow:0 3px 9px rgba(0,0,0,.55),0 0 12px rgba(255,255,255,.22)}
+.pk-plate{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;min-width:66px;padding:2px 11px 3px;border-radius:10px;background:linear-gradient(180deg,rgba(4,8,12,.78),rgba(4,8,12,.55));box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.25),0 3px 9px rgba(0,0,0,.5);color:var(--ptx);font-size:24px;font-weight:900;letter-spacing:.5px;text-align:center;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.pk-tag{position:absolute;left:0;right:0;top:11px;z-index:4;text-align:center;font-size:6.5px;font-weight:900;letter-spacing:2.8px;color:var(--ptx);opacity:.72;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pk-mono{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-size:54px;font-weight:900;letter-spacing:1px;color:rgba(255,255,255,.15);text-shadow:0 1px 0 rgba(255,255,255,.32),0 -1px 0 rgba(0,0,0,.2);z-index:2;pointer-events:none}
+.pk-crimp,.pk-clasp,.pk-window,.pk-shine,.pk-facet,.pk-peek{display:none}
+
+/* --- a: فويل مقفول من فوق وتحت --- */
+.pk-a .pk-body{border-radius:16px 16px 12px 12px;background:
+  linear-gradient(103deg,transparent 28%,rgba(255,255,255,.9) 43%,rgba(255,255,255,.2) 49%,transparent 61%),
+  linear-gradient(88deg,rgba(0,0,0,.34) 0 5%,rgba(255,255,255,.2) 11%,rgba(255,255,255,0) 27% 73%,rgba(0,0,0,.3) 96%),
+  linear-gradient(170deg,var(--c1) 0%,var(--c2) 30%,var(--c2b) 50%,var(--c3) 78%,var(--c4) 100%);
+  box-shadow:inset 0 0 0 1.5px var(--line),inset 0 0 26px rgba(255,255,255,.2),inset 0 -44px 48px rgba(0,0,0,.38),0 14px 26px rgba(0,0,0,.6)}
+.pk-a .pk-body::before{content:"";position:absolute;inset:9px;border-radius:10px;border:1px solid var(--line2);z-index:2;pointer-events:none}
+.pk-a .pk-crimp{display:block;position:absolute;left:0;right:0;height:12px;z-index:5;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 1.5px,rgba(0,0,0,.28) 1.5px 3.5px)}
+.pk-a .pk-crimp.top{top:0;border-radius:16px 16px 0 0;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.45)}
+.pk-a .pk-crimp.bot{bottom:0;border-radius:0 0 12px 12px;box-shadow:inset 0 1.5px 0 rgba(0,0,0,.45)}
+.pk-a .pk-shine{display:block;position:absolute;inset:12px 0 12px;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 26%)}
+.pk-a .pk-crest{top:24px}
+.pk-a .pk-tag{top:66px;opacity:.5;letter-spacing:3px}
+.pk-a .pk-plate{bottom:26px}
+.pk-a .pk-mono{top:50%;font-size:58px}
+
+/* --- b: بليستر بعلاقة وبويندو فيه كروت --- */
+.pk-b .pk-body{border-radius:16px;background:linear-gradient(158deg,#fdfeff 0%,#d5e1ec 24%,#a7b8c9 52%,#7b8ea4 78%,#54677c 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),inset 0 -22px 28px rgba(0,0,0,.28),0 14px 26px rgba(0,0,0,.6)}
+.pk-b .pk-body::before{content:"";position:absolute;inset:8px;border-radius:11px;border:1px solid rgba(255,255,255,.75);z-index:1;pointer-events:none}
+.pk-b .pk-body::after{content:"";position:absolute;z-index:1;inset:14px 13px 58px;border-radius:10px;background:radial-gradient(ellipse at 50% 22%,rgba(46,224,138,.24),rgba(3,12,8,.97) 68%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 14px 24px rgba(0,0,0,.75)}
+.pk-b .pk-crimp{display:block;position:absolute;z-index:6;left:50%;top:6px;transform:translateX(-50%);width:24px;height:8px;border-radius:999px;background:#08111a;box-shadow:inset 0 1px 3px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.6)}
+.pk-b .pk-window{display:flex;position:absolute;z-index:3;left:0;right:0;top:44px;height:76px;justify-content:center;align-items:flex-start}
+.pk-b .pk-window s{display:block;text-decoration:none;width:36px;height:52px;border-radius:5px;background:linear-gradient(158deg,#1f5537 0%,#0b2114 55%,#050f09 100%);border:1px solid rgba(245,196,81,.85);box-shadow:0 5px 12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
+.pk-b .pk-window s::before{content:"";position:absolute;inset:4px;border-radius:3px;border:1px solid rgba(46,224,138,.35);background:radial-gradient(circle at 50% 30%,rgba(46,224,138,.35),transparent 62%)}
+.pk-b .pk-window s::after{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-12deg)}
+.pk-b .pk-window s:nth-child(1){transform:rotate(-15deg) translateX(10px) translateY(6px)}
+.pk-b .pk-window s:nth-child(2){transform:translateY(0);z-index:2}
+.pk-b .pk-window s:nth-child(3){transform:rotate(15deg) translateX(-10px) translateY(6px)}
+.pk-b .pk-shine{display:block;position:absolute;z-index:4;inset:14px 13px 58px;border-radius:10px;background:linear-gradient(118deg,rgba(255,255,255,.4) 0 16%,rgba(255,255,255,.06) 16.5% 30%,transparent 30.5%),linear-gradient(0deg,rgba(255,255,255,.12),transparent 40%);pointer-events:none}
+.pk-b .pk-crest{top:20px;width:32px;height:32px;z-index:5}
+.pk-b .pk-plate{z-index:6;bottom:20px}
+.pk-b .pk-tag{top:auto;bottom:8px;z-index:6;color:#eafff3;opacity:.75}
+.pk-b .pk-mono{display:none}
+
+/* --- c: كريستال بقطع مائل وقفل دهب --- */
+.pk-c .pk-body{clip-path:polygon(50% 0,95% 12%,95% 88%,50% 100%,5% 88%,5% 12%);background:linear-gradient(163deg,var(--c1) 0%,var(--c2) 30%,var(--c2b) 52%,var(--c3) 78%,var(--c4) 100%);box-shadow:0 14px 26px rgba(0,0,0,.6)}
+.pk-c .pk-body::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(203deg,rgba(255,255,255,.7) 0 19%,rgba(255,255,255,0) 19.5%),
+  linear-gradient(343deg,rgba(0,0,0,.42) 0 15%,rgba(0,0,0,0) 15.5%),
+  linear-gradient(90deg,rgba(0,0,0,.24) 0 6%,rgba(0,0,0,0) 6.5% 93.5%,rgba(0,0,0,.24) 94%),
+  linear-gradient(20deg,rgba(255,255,255,.2) 0 11%,rgba(255,255,255,0) 11.5%),
+  linear-gradient(-20deg,rgba(255,255,255,.14) 0 9%,rgba(255,255,255,0) 9.5%)}
+.pk-c .pk-body::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,255,255,.55),rgba(255,255,255,0) 56%)}
+.pk-c .pk-facet{display:block;position:absolute;inset:0;z-index:2;clip-path:polygon(50% 0,95% 12%,95% 88%,50% 100%,5% 88%,5% 12%);box-shadow:inset 0 0 0 2px var(--line)}
+.pk-c .pk-facet::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.45),transparent)}
+.pk-c .pk-facet::after{content:"";position:absolute;inset:0;background:linear-gradient(28deg,transparent 48.6%,rgba(255,255,255,.32) 49.4% 50%,transparent 50.8%),linear-gradient(-28deg,transparent 48.6%,rgba(255,255,255,.32) 49.4% 50%,transparent 50.8%)}
+.pk-c .pk-clasp{display:block;position:absolute;z-index:5;left:50%;top:-1px;transform:translateX(-50%);width:40px;height:18px;border-radius:7px;background:linear-gradient(180deg,#fffdf3,#f7cf63 46%,#8a5a0b);box-shadow:0 3px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.9)}
+.pk-c .pk-crest{top:28px;width:36px;height:36px}
+.pk-c .pk-plate{bottom:32px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.32));box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
+.pk-c .pk-tag{top:auto;bottom:18px}
+.pk-c .pk-mono{top:52%;font-size:46px;color:rgba(255,255,255,.2)}
+
 .rp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .rp-tile{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;text-align:center;aspect-ratio:.72;padding:8px 4px;border-radius:12px;border:2px solid #f5c542;background:linear-gradient(160deg,#2a3a54,#0d1522);color:inherit;font:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .rp-tile:disabled{opacity:.45;cursor:default}
@@ -445,6 +555,38 @@
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
     }
 
+    /* شراء باكة بالنقاط (GG Points): نفس مسار الكسب والتخلي، بس الخصم من رصيد النقاط
+       بدل اليورو. باكات أقل من 90 بتفضل باليورو في السوق. */
+    function buyPointsPack(pack) {
+      const club = guestProgress.club;
+      if (!club) return toast("اختار تشكيلتك الأول");
+      if (!window.GGPoints) return toast("الرصيد مش متاح");
+      if (window.GGPoints.balance() < pack.cost) return toast("الرصيد مش كافي");
+      const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !isPackExcluded(p));
+      if (!pool.length) return toast("مفيش كروت متاحة في الباكة دي");
+      const player = pool[Math.floor(Math.random() * pool.length)];
+      if (!window.GGPoints.spend(pack.cost, "pack_" + pack.id)) return toast("الرصيد مش كافي");
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const status = addPlayersToClub([player], player.p)[0];
+      if (!commitClubProgress(previous)) {
+        saveClubStore(previousStore);
+        window.GGPoints.add(pack.cost, "refund_" + pack.id);
+        return;
+      }
+      ggBell(`باكة ${pack.label} · كسبت ${player.n} · تقييم ${player.r}`);
+      const releasePrice = cardSalePrice(player);
+      const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
+        (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
+      showPlayersReveal(`🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Points"}`, tierOf(player.r), [player],
+        status === "added" ? addedNote
+          : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
+            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
+              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
+        () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: () => screenMarket() })
+          : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
+    }
+
     /* التشكيلة ممتلئة وأضافي مليان كمان: نفس مسار "كسبت لاعب" الوحيد في js/05d-packs.js
        (استبدال بـ 30٪ أو تخلي عن اللاعب الفائز) عشان مفيش نسخة تالتة تختلف في السعر. */
 
@@ -506,7 +648,141 @@
           const n = ratingPackPool(pk).length;
           const off = !club || guestProgress.coins < pk.price || !n;
           const note = !club ? "اختار تشكيلتك الأول" : !n ? "مفيش كروت متاحة" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
-          return `<div class="bag-card bag-${pk.id}"><div class="bag-text"><b class="bag-title">باك <span style="display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate">${pk.min === pk.max ? "" : ""}${pk.label.replace("+","")}<span>+</span></span></b><p class="bag-desc">كارت واحد من أي مركز · ${ratingPackOddsText(pk)}</p>${note ? `<small class="bag-note">${note}</small>` : ""}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${pk.label}</span></div><button type="button" class="bag-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}>🪙 ${formatCoins(pk.price)}</button></div>`;
+          return `<div class="pkb-wrap">
+            <div class="pkb ${PACK_STADIUM_TIER[pk.id] || "pkb-tier-green"}">
+              <i class="pkb-shot" style="background-image:url(${PACK_STADIUM_ART[pk.id] || PACK_STADIUM_ART.r80})"></i>
+              <i class="pkb-scrim"></i>
+              <div class="pkb-txt"><b class="pkb-title">باك <span dir="ltr">${pk.label}</span></b><p class="pkb-desc">${PACK_DESC}</p></div>
+              <div class="pkb-art">${packCard(pk)}</div>
+              <button type="button" class="pkb-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}><span class="pkb-coin" aria-hidden="true">🪙</span>${formatCoins(pk.price)}</button>
+            </div>
+            ${note ? `<small class="pkb-note">${note}</small>` : ""}
+          </div>`;
+        }).join("")}</div></div>` + pointsPacksSection() + `<div class="bag-tail"></div>`;
+    }
+
+    /* ===== عروض العملة: كارت لاعب بعينه، أو فتحات على باك معيّن =====
+       الخصم من الرصيد بيحصل في js/05k-points.js (صاحب العملة)، وهنا بننفّذ الجايزة بس.
+       لو التنفيذ فشل، الشاشة بترجّع النقاط. */
+    /* باك عروض فيه كروت لاعبين بعينهم (أسماء من بيانات اللعبة). */
+    function offerPlayerCards(names) {
+      const wanted = Array.isArray(names) ? names : [names];
+      const list = wanted.map(name => P.find(p => p.n === name)).filter(Boolean);
+      if (!list.length) return { ok: false, why: "الكروت مش موجودة" };
+      if (!guestProgress.club) return { ok: false, why: "اختار تشكيلتك الأول" };
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const added = [];
+      for (const player of list) {
+        const status = addPlayersToClub([player], player.p)[0];
+        if (status === "already-owned") continue;
+        added.push(player);
+      }
+      if (!added.length) { saveClubStore(previousStore); return { ok: false, why: "الكروت دي معاك بالفعل" }; }
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return { ok: false, why: "مش قادر أحفظ التغيير" }; }
+      showPlayersReveal("⭐ باك العروض", tierOf(added[0].r), added,
+        "الكروت بقت في تشكيلتك أو في أضافي اللاعبين.", () => screenMarket(), "عرض");
+      return { ok: true, count: added.length };
+    }
+
+    /* العروض على باكات الجواهر، فبنتسلم المدى والاسم من شاشة العملة بدل ما نربطها بباكات اليورو. */
+    function offerPackOpenings(range, count) {
+      const pack = range && Number.isFinite(range.min) && Number.isFinite(range.max) ? range : null;
+      if (!pack) return { ok: false, why: "الباك مش موجود" };
+      if (!guestProgress.club) return { ok: false, why: "اختار تشكيلتك الأول" };
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const drawn = [];
+      for (let i = 0; i < count; i += 1) {
+        const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !isPackExcluded(p) && drawn.indexOf(p) === -1);
+        if (!pool.length) break;
+        const player = pool[Math.floor(Math.random() * pool.length)];
+        drawn.push(player);
+        addPlayersToClub([player], player.p);
+      }
+      if (!drawn.length) return { ok: false, why: "مفيش كروت متاحة" };
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return { ok: false, why: "مش قادر أحفظ التغيير" }; }
+      showPlayersReveal(`🎁 عرض · باك <bdi dir="ltr">${pack.label}</bdi>`, tierOf(drawn[0].r), drawn,
+        `الكروت بقت في تشكيلتك أو في أضافي اللاعبين · ${drawn.length} من ${count}`, () => screenMarket(), pack.label);
+      return { ok: true, count: drawn.length };
+    }
+
+    /* باكات العملة: مكانها هنا في تاب الباكات تحت باكات اليورو.
+       القايمة نفسها جاية من js/05k-points.js (window.GGPointsPacks) عشان الأرقام في مكان واحد. */
+
+    /* أشكال الباك: الشكل بيتحدد من localStorage وقت التجربة، وبعد اختيار طارق
+       بيتثبّت على winner في PACK_ART_FINAL. */
+    const PACK_ART_FINAL = null;                       /* a | b | c — بعد ما طارق يختار */
+    const PACK_ART_LABEL = { g90: "90", g91: "91+", g93: "93+" };
+    const PACK_ART_RARITY = { g90: "silver", g91: "gold", g93: "black" };
+    /* خلفيات بانرات الباكات: صور الستاد مقصوصة من موكاب طارق (assets/pack-stadium) */
+    const PACK_STADIUM_ART = { r80:"assets/pack-stadium/stadium-plain.webp", r82:"assets/pack-stadium/stadium-plain.webp", r85:"assets/pack-stadium/stadium-plain.webp",
+      r90:"assets/pack-stadium/stadium-neon.webp", r92:"assets/pack-stadium/stadium-neon.webp",
+      g90:"assets/pack-stadium/stadium-plain.webp", g91:"assets/pack-stadium/stadium-plain.webp", g93:"assets/pack-stadium/stadium-neon.webp" };
+    const PACK_STADIUM_TIER = { r80:"pkb-tier-green", r82:"pkb-tier-green", r85:"pkb-tier-gold",
+      r90:"pkb-tier-spark", r92:"pkb-tier-blue",
+      g90:"pkb-tier-green", g91:"pkb-tier-gold", g93:"pkb-tier-purple" };
+    function packArtVariant() {
+      if (PACK_ART_FINAL) return PACK_ART_FINAL;
+      try { const v = localStorage.getItem("gg_pack_variant"); if (v === "a" || v === "b" || v === "c") return v; } catch (_) {}
+      return "a";
+    }
+    function packArt(p) {
+      const v = packArtVariant();
+      const rar = PACK_ART_RARITY[p.id] || (String(p.id).charAt(0) === "r" ? "green" : "silver");
+      const label = PACK_ART_LABEL[p.id] || p.label;
+      return `<div class="pk pk-${v} r-${rar}" aria-hidden="true">
+          <i class="pk-glow"></i>
+          <i class="pk-floor"></i>
+          <div class="pk-body">
+            <i class="pk-shine"></i>
+            <i class="pk-facet"></i>
+            <i class="pk-crimp top"></i>
+            <i class="pk-crimp"></i>
+            <i class="pk-window"><s></s><s></s><s></s></i>
+            <i class="pk-mono">GG</i>
+            <img class="pk-crest" src="assets/icon-512.png" alt="">
+            <i class="pk-clasp"></i>
+            <b class="pk-plate">${label}</b>
+            <i class="pk-tag">GG PACK</i>
+            <i class="pk-crimp bot"></i>
+          </div>
+        </div>`;
+    }
+
+    /* كارت الباك: صورة الأصل الحقيقي من طارق (شفافة) + الرقم مطبوع عليها */
+    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-green.webp", r82:"assets/pack-art/pack-green.webp",
+      r85:"assets/pack-art/pack-gold.webp", r90:"assets/pack-art/pack-spark.webp", r92:"assets/pack-art/pack-blue.webp",
+      g90:"assets/pack-art/pack-green.webp", g91:"assets/pack-art/pack-gold.webp", g93:"assets/pack-art/pack-purple.webp" };
+    function packCard(p) {
+      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-green.webp";
+      const label = PACK_ART_LABEL[p.id] || p.label;
+      return `<div class="pkc" aria-hidden="true">
+          <img class="pkc-img" src="${src}" alt="">
+          <b class="pkc-label">${label}</b>
+        </div>`;
+    }
+
+    function pointsPacksSection() {
+      const src = window.GGPointsPacks;
+      if (!src || !Array.isArray(src.list) || !src.list.length) return "";
+      const money = window.GG_CURRENCY || {};
+      const unit = money.unit || "GG Points";
+      const curName = money.name || "GG Points";
+      const bal = window.GGPoints ? window.GGPoints.balance() : 0;
+      return `<div class="sp-sec"><div class="sec-title">💎 باكات ${curName}</div>
+        <div class="bag-list">${src.list.map(p => {
+          const can = bal >= p.cost;
+          return `<div class="pkb-wrap">
+            <div class="pkb pkb-points ${PACK_STADIUM_TIER[p.id] || "pkb-tier-gold"}">
+              <i class="pkb-shot" style="background-image:url(${PACK_STADIUM_ART[p.id] || PACK_STADIUM_ART.g93})"></i>
+              <i class="pkb-scrim"></i>
+              <div class="pkb-txt"><b class="pkb-title">باك <span dir="ltr">${p.label}</span></b><p class="pkb-desc">${PACK_DESC}</p></div>
+              <div class="pkb-art">${packCard(p)}</div>
+              <button type="button" class="pkb-price" data-pp-buy="${p.id}" ${can ? "" : "disabled"}><img src="assets/home/gg-coin-96.png" alt="" aria-hidden="true">${formatCoins(p.cost)}</button>
+            </div>
+            ${can ? "" : `<small class="pkb-note">الرصيد مش كافي · <bdi dir="ltr">${bal} ${unit}</bdi></small>`}
+          </div>`;
         }).join("")}</div></div>`;
     }
 
@@ -517,6 +793,13 @@
       });
       app.querySelectorAll("[data-sp-open]").forEach(b => b.onclick = () => openGift(b.dataset.spOpen));
       app.querySelectorAll("[data-rp-buy]").forEach(b => b.onclick = () => buyRatingPack(b.dataset.rpBuy));
+      app.querySelectorAll("[data-pp-buy]").forEach(b => b.onclick = () => {
+        const src = window.GGPointsPacks;
+        const pack = src && Array.isArray(src.list) ? src.list.find(x => x.id === b.dataset.ppBuy) : null;
+        if (!pack) return toast("الباكة مش متاحة دلوقتي");
+        if (window.GGPoints && window.GGPoints.balance() < pack.cost) return toast("الرصيد مش كافي");
+        buyPointsPack(pack);
+      });
     }
     /* --- هدايا البداية على الشاشة الرئيسية ---
        الاستلام والكشف بقوا من علامة الهدية في الهيدر (وحدة الجرز والهدايا في آخر الملف).
@@ -556,5 +839,6 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
+    return { render, renderBags, bind, buyPointsPack, offerPlayerCards, offerPackOpenings, PACK_DESC, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
     })();
+    window.SlotPacks = SlotPacks;

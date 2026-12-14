@@ -623,7 +623,10 @@
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);
-      if (cardArt && !topFromData && (swappedPositions(x, role) || slotRating !== null)) {
+      /* كارت نصه العلوي محروق في الصورة (baked): مفيش نص بيترسم فوقه، ومفيش إعادة رسم
+         في كانفس — الكارت بيتعرض زي ما هو. */
+      const bakedTop = !!(cardArt && x.isCustom && x.baked);
+      if (cardArt && !topFromData && !bakedTop && (swappedPositions(x, role) || slotRating !== null)) {
         const key = slotCardKey(x, role, slotRating);
         if (swappedCardCache.has(key)) cardArt = swappedCardCache.get(key);
         else { swapAttr = ` data-swap-key="${escAttr(key)}"`; requestSwappedCard(x, role) }

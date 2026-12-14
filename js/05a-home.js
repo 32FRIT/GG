@@ -401,7 +401,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       hpOn("home-account", () => { if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open(); });
       hpOn("home-topup", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
       /* جواهر GG: لسه مفيش متجر جواهر — الشريحة نفسها بتفتح شحن الرصيد لحد ما يبقى ليها متجر */
-      hpOn("home-gems", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
+      hpOn("home-gems", (e) => { e.stopPropagation(); if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); else if (typeof window.screenTopup === "function") window.screenTopup(); });
       hpOn("home-notifs", () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); });
       hpOn("home-gifts", () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); });
       hpOn("hp-daily", () => {
