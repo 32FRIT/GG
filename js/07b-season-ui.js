@@ -562,11 +562,15 @@
         });
         const news = el("ssNews");
         if (news) news.onclick = screenSeasonNews;
-        /* جنب فريقي = «تشكيلتي»، وجنب الخصم = تقرير الخصم. */
+        /* جنب فريقي = «تشكيلتي»، وجنب الخصم = تقرير الخصم.
+           بنبعت اسم نادي الخصم صريح، وكمان من غير ما الـevent يتسرب كأول باراميتر. */
         const vsMine = el("ssVsMine");
-        if (vsMine) vsMine.onclick = screenSeasonSquad;
+        if (vsMine) vsMine.onclick = function (ev) { if (ev) ev.preventDefault(); screenSeasonSquad(); };
         const vsOpp = el("ssVsOpp");
-        if (vsOpp) vsOpp.onclick = screenSeasonReport;
+        if (vsOpp) vsOpp.onclick = function (ev) {
+          if (ev) ev.preventDefault();
+          screenSeasonReport((match && match.opp && match.opp.club) || "", { back: screenSeasonHub });
+        };
         /* زرار الشير: نفس شيت مشاركة الدوري اللي كان في اللوبي. */
         const vsShare = el("ssVsShare");
         if (vsShare) vsShare.onclick = function (ev) {
@@ -881,6 +885,7 @@
      - فريقي أنا → «تشكيلتي» (الشاشة اللي بعدّل فيها: السوق والمدرب والتدريب).
      - أي فريق تاني → تشكيلته الحالية للعرض بس، نفس بوكس تقرير الفريق من غير تعديل. */
   function openTableClub(club, back) {
+    S = EN.load(ACTIVE_INSTANCE) || S;
     const me = EN.myClub(S);
     if (me && String(me.club || "").toLowerCase() === String(club || "").toLowerCase()) {
       return screenSeasonSquad();
@@ -1419,17 +1424,6 @@
     toast("اتظبطت التشكيلة");
   }
 
-  function squadCard(name, club, small) {
-    const cond = EN.condOf(S, name);
-    const boost = EN.boostOf(S, name);
-    const ban = EN.banOf(S, name);
-    const tone = cond < 35 ? "bad" : cond < 55 ? "low" : cond < 75 ? "mid" : "ok";
-    return '<button type="button" class="ss-pc' + (small ? ' sm' : '') + '" data-p="' + esc2(name) + '">' +
-      cardFor(name, club.club, ratingOf(name)) +
-      (boost ? '<span class="ss-boost">+' + boost + '</span>' : '') +
-      (ban ? '<span class="ss-ban">إيقاف</span>' : '') +
-      '<span class="ss-cond ' + tone + '"><i style="width:' + cond + '%"></i></span></button>';
-  }
   /* شريط الجاهزية تحت كارت كل لاعب في «تشكيلتي» بتاعة الموسم (الأساسي والاحتياطي).
      القيمة من نفس مصدرها في الموسم: EN.condOf(S, name) = state.cond، ونفس سلم ألوان
      الجاهزية القديم (bad/low/mid/ok) اللي في css/season.css. */
@@ -1692,8 +1686,11 @@
      (اسم أو id)، ولو مفيش فريق بيبقى خصم الجولة. */
   function screenSeasonReport(clubRef, opts) {
     if (typeof _origPush === "function") _origPush(screenSeasonReport);
-    S = EN.load() || S;
-    const want = String(clubRef || "").toLowerCase();
+    /* نفس الموسم المعروض في الهب. EN.load() من غير instance بيرجّع آخر موسم اتفتح
+       على الجهاز، فكان ممكن يعرض تشكيلة فريق من موسم تاني بدل الخصم المكتوب. */
+    S = EN.load(ACTIVE_INSTANCE) || S;
+    /* clubRef ممكن يوصل event لو حد ربط الدالة على الزرار مباشرة — بناخد النص بس. */
+    const want = (typeof clubRef === "string") ? clubRef.trim().toLowerCase() : "";
     const picked = want
       ? (S.clubs || []).find(function (c) {
           return String(c.id || "").toLowerCase() === want || String(c.club || "").toLowerCase() === want;
@@ -2652,25 +2649,6 @@
       toast("الماتش محتاج نت");
     });
   }
-  /* المسار القديم: السيرفر بيدي بذرة الجولة، والنتيجة بترجع منه بعد الماتش */
-  function openSeasonTicket() {
-    if (!window.ggSeasonServer || !window.ggSeasonServer.ready()) return startLocalSeasonWatch();
-    window.ggSeasonServer.play().then(function (t) {
-      /* الجولة دي كانت راحة: السيرفر قفلها CPU وكمّل */
-      if (t && t.bye) {
-        if (t.state) { S = t.state; EN.save(S); }
-        toast((t.state && t.state.done) ? "كان عندك راحة في الجولة الأخيرة — الموسم خلص" : "كان عندك راحة في الجولة دي — الجولة اتقدمت");
-        return screenSeasonHub();
-      }
-      window.__ggSeasonSeed = (t && t.seed ? t.seed : 0) >>> 0;
-      if (t && Number(t.kickoff || t.kickoff_at)) S.kickoffAt = Number(t.kickoff || t.kickoff_at);
-      if (t && Number(t.duration || t.duration_ms)) S.matchDurationMs = Number(t.duration || t.duration_ms);
-      startLocalSeasonWatch();
-    }, function () {
-      toast("السيرفر مش متاح دلوقتي — الجولة مش هتتحسب، جرّب تاني");
-    });
-  }
-
   function startSeasonMatch() {
     S = EN.load() || S;
     if (!S || S.done) return screenSeasonHub();
@@ -3245,13 +3223,6 @@
       (S && S.done ? " · الموسم خلص" : " · الجولة الجاية بتفتح " + EN.timeLabel(S ? S.openAt : 0));
   }
 
-  /* ---------- دخول الموسم على الشاشة ---------- */
-  function startLocalSeasonWatch() {
-    const payload = localSeasonPayload(S.round);
-    if (!payload) return startSeasonMatch();       /* احتياطي: وضع المدرب زي الأول */
-    watchCachePut(watchKey(payload.round), payload);
-    screenSeasonWatch(payload, { onEnd: finishSeasonWatch, onExit: screenSeasonHub });
-  }
   function finishSeasonWatch(payload) {
     if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
       return window.ggSeasonServer.finish({ setup: payload.setup }).then(function (out) {
@@ -3481,18 +3452,6 @@
       else b.classList.remove("on");
     });
   }
-  /* موسمي أنا بدأ فعلًا (اللوبي status = live)؟ بنروح على شاشة فريقي في الموسم
-     على طول بدل لوبي فيه أماكن وانتظار. */
-  function goToMyLiveSeason() {
-    let local = null;
-    try { local = EN.load(); } catch (e) { local = null; }
-    if (!local || !local.lobbyId) return false;
-    const row = (LEAGUE_ROWS || []).find(function (r) { return String(r.id) === String(local.lobbyId); });
-    if (!row || row.status !== "live") return false;
-    S = local;
-    screenSeasonHub();
-    return true;
-  }
   function lobbyOfLeague(leagueId) {
     const rows = LEAGUE_ROWS || [];
     return rows.find(l => l.league === leagueId && l.status === "wait") ||
@@ -3604,14 +3563,6 @@
       '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b>' +
       '<small>' + esc2(sub) + '</small></span>' +
       badgeHTML + (shareHTML || '') + '</div>';
-  }
-  function leagueBox(title, items, badgeOf, shareOf) {
-    if (!items.length) return "";
-    return '<section class="ss-box ss-lg-box"><div class="ss-box-head"><b>' + esc2(title) + '</b>' +
-      '<span>' + items.length + '</span></div>' +
-      '<div class="ss-list ss-lg-list">' + items.map(function (it) {
-        return leagueCard(it.league, it.counts, badgeOf(it), shareOf ? shareOf(it) : "");
-      }).join("") + '</div></section>';
   }
   /* كارت الدوري في الجريد: البادچ فوق يمين، وزرار المشاركة لو اللوبي في الانتظار. */
   function leagueCell(it, badgeHTML, shareHTML, extra) {
@@ -3749,37 +3700,10 @@
   }
 
   /* ---------- كود مشاركة الدوري ----------
-     كود ثابت للوبي طول الموسم، مش بيتغير لحد آخر جولة: GG- + أول حرف من الدوري + ٤ حروف.
-     الكود مشتق من الـid اللي السيرفر بيديه للوبي، فهو ثابت ومش محتاج عمود جديد في الداتابيز،
-     ومش رقم متسلسل عشان محدش يخمّن لوبي حد بالغلط. لو السيرفر بعت كود مخزّن (lobby.code)
-     بنستخدمه هو زي ما هو. */
-  const CODE_LETTER = {
-    "premier-league": "E", laliga: "S", "serie-a": "I", bundesliga: "G", "ligue-1": "F",
-    eredivisie: "N", "saudi-pro-league": "S", mls: "U", "egyptian-premier-league": "E"
-  };
-  const CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  function codeHash(seed) {
-    const s = String(seed);
-    let h = 2166136261;
-    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-  function codeLetter(leagueId) {
-    const id = String(leagueId || "");
-    if (CODE_LETTER[id]) return CODE_LETTER[id];
-    const m = id.match(/[a-z]/i);
-    return m ? m[0].toUpperCase() : "X";
-  }
-  /* الكود بقى عمود lobby.code الفريد من السيرفر — مفيش توليد محلي خالص.
+     الكود عمود lobby.code الفريد من السيرفر — مفيش توليد محلي خالص.
      لو اللوبي لسه من غير كود، بنعرض «لسه» بدل كود مخترع. */
   function seasonCode(row) {
     return (row && row.code) ? String(row.code).toUpperCase() : "";
-  }
-  /* الكود الصغير اللي في الهيدر: الضغط عليه بينسخه */
-  function codeChipHTML(code) {
-    if (!code) return "";
-    return '<button type="button" class="ss-hdr-code" id="ssCode" aria-label="انسخ كود الدوري">' +
-      icon("copy") + '<span dir="ltr">' + esc2(code) + '</span></button>';
   }
   function fallbackCopy(v) {
     try {
@@ -3895,7 +3819,9 @@
     });
   }
 
-  /* «عندك كود؟»: خانة كتابة الكود في شاشة الليجات، وبعدها joinByCode. */
+  /* «عندك كود؟»: خانة كتابة الكود في شاشة الليجات، وبعدها joinByCode.
+     الشيت بيفضل مفتوح لحد ما الدخول ينجح: أي رفض بيظهر سطر أحمر جوّه الشيت،
+     والزرار بياخد حالة error — مفيش قفل بالسكوت ومفيش رسالة بتطير في ٢ ثانية. */
   function openJoinByCodeSheet() {
     const sheet = document.createElement("div");
     sheet.className = "ss-sheet";
@@ -3904,53 +3830,82 @@
       '<p>اكتب الكود اللي وصلك من صاحبك، وهتدخل نفس اللوبي وتختار فريقك.</p>' +
       '<input class="ss-cg-search ss-code-in" id="ssCodeIn" type="text" dir="ltr" autocomplete="off" ' +
       'spellcheck="false" placeholder="GG-E1234" aria-label="كود الدوري">' +
+      '<p class="ss-code-err" id="ssCodeErr" role="alert" hidden></p>' +
       '<div class="ss-confirm-btns">' +
-      '<button type="button" class="ss-btn" data-go="1">انضم</button>' +
+      '<button type="button" class="ss-btn" id="ssCodeGo">انضم</button>' +
       '<button type="button" class="ss-btn ghost" data-x="1">إلغاء</button>' +
       '</div></div>';
     document.body.appendChild(sheet);
     const input = sheet.querySelector("#ssCodeIn");
+    const errBox = sheet.querySelector("#ssCodeErr");
+    const goBtn = sheet.querySelector("#ssCodeGo");
     const close = function () { sheet.remove(); };
-    sheet.onclick = function (ev) { if (ev.target === sheet) close(); };
-    sheet.querySelector("[data-x]").onclick = close;
+    const clearErr = function () {
+      if (errBox) { errBox.hidden = true; errBox.textContent = ""; }
+      if (goBtn) { delete goBtn.dataset.state; goBtn.textContent = "انضم"; }
+      if (input) delete input.dataset.error;
+    };
+    const fail = function (msg) {
+      if (goBtn) { goBtn.dataset.state = "error"; goBtn.textContent = "جرّب تاني"; goBtn.disabled = false; }
+      if (input) input.dataset.error = "1";
+      if (errBox) { errBox.textContent = String(msg || "حصلت مشكلة — جرّب تاني"); errBox.hidden = false; }
+      try { buzz(40); } catch (e) { }
+    };
     const go = function () {
       const v = String((input && input.value) || "").trim();
-      if (!v) { if (input) input.focus(); return; }
-      close();
-      joinByCode(v);
+      if (!v) { if (input) input.focus(); return fail("اكتب كود الدوري الأول"); }
+      clearErr();
+      if (goBtn) { goBtn.dataset.state = "busy"; goBtn.textContent = "بيدوّر…"; goBtn.disabled = true; }
+      joinByCode(v, { onError: fail, onDone: close });
     };
-    sheet.querySelector("[data-go]").onclick = go;
+    sheet.onclick = function (ev) { if (ev.target === sheet) close(); };
+    sheet.querySelector("[data-x]").onclick = close;
+    goBtn.onclick = go;
     if (input) {
+      input.oninput = clearErr;
       input.onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(); } };
       setTimeout(function () { try { input.focus(); } catch (e) { } }, 80);
     }
   }
-  /* الدخول بكود من رسالة صاحبك: بندوّر على اللوبي صاحب الكود ونفتحه */
-  function joinByCode(code) {
-    /* الكود ممكن يتكتب من غير GG- أو بحروف صغيرة: بنظبطه قبل البحث. */
+  /* الدخول بكود من رسالة صاحبك: بندوّر على اللوبي صاحب الكود ونفتحه.
+     القرار كله من رد السيرفر: قايمة اللوبيهات (lobby_list) وحالة اللوبي (lobby_state).
+     مفيش لوبي بالكود في رد السيرفر = الكود غلط، مش تخمين من الشاشة.
+     opts: { onError(msg), onDone() } — الشيت بيستقبل الخطأ جوّه بدل ما يقفل بالسكوت. */
+  function joinByCode(code, opts) {
+    const fail = function (msg) {
+      if (opts && typeof opts.onError === "function") return opts.onError(msg);
+      toast(msg);
+    };
+    const done = function () { if (opts && typeof opts.onDone === "function") opts.onDone(); };
     let want = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
     if (want && want.indexOf("GG-") !== 0 && /^[A-Z]{1,2}[0-9A-Z]{4}$/.test(want)) want = "GG-" + want;
-    if (!want) return;
-    /* كود دعوة دوري: نفس البوابة — الضيف لازم يسجّل حساب الأول. */
-    if (!serverReady()) return guestSeasonGate();
+    if (!want) return fail("اكتب كود الدوري الأول");
+    /* الموسم أونلاين بس: الضيف بيتعرض عليه التسجيل والشيت بيفضل مكانه. */
+    if (!serverReady()) { fail("الموسم محتاج حساب — سجّل دخولك الأول"); return guestSeasonGate(); }
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
-      const hits = LEAGUE_ROWS.filter(function (r) { return seasonCode(r) === want; });
-      if (!hits.length) return toast("الكود مش معروف — يمكن الليج ده اتشال");
+      const coded = LEAGUE_ROWS.filter(function (r) { return !!seasonCode(r); });
+      const hits = coded.filter(function (r) { return seasonCode(r) === want; });
+      if (!hits.length) {
+        /* السيرفر لسه مابيبعتش أكواد (نسخة قديمة): بنقولها صريح بدل «الكود غلط» على الفاضي */
+        if (!coded.length) return fail("مش قادر أتحقق من الكود دلوقتي — جرّب تاني بعد شوية");
+        return fail("الكود غلط — مفيش دوري بالكود " + want);
+      }
       const row = hits.find(function (r) { return r.status === "wait"; }) || hits[0];
       const counts = EN.lobbyCounts(row);
-      if (row.status !== "wait") toast("الليج بدأ — تقدر تدخل بأي فريق لسه فاضي");
-      else if (counts.free <= 0) toast("الليج اتملى — الأماكن كلها اتاخدت");
+      if (counts.free <= 0) return fail(row.status === "wait" ? "الليج اتملى — الأماكن كلها اتاخدت" : "الليج بدأ وامتلا — مفيش مكان فاضي");
       LOBBY_LEAGUE = row.league;
       window.ggSeasonServer.lobbyState(row.id).then(function (st) {
         LOBBY = st;
         /* قاعد فيه خلاص؟ على موسمه على طول — شاشة اللوبي للاختيار بس. */
         if (EN.lobbyMine(st)) {
+          done();
           return openMySeasonInLeague(row.league, function (opened) { if (!opened) screenSeasonLeagues(); });
         }
+        done();
         openPickHub(row.league);
-      }, function (err) { toast(lobbyErr(err)); });
-    }, function (err) { toast(lobbyErr(err)); });
+      }, function (err) { fail(lobbyErr(err)); });
+    }, function (err) { fail(lobbyErr(err)); });
   }
 
   /* ---------- فتح لوبي الدوري ---------- */
@@ -4639,24 +4594,7 @@
     };
   }
 
-  /* ---------- الانسحاب بتأكيد ---------- */
-  function confirmWithdraw() {
-    if (!LOBBY) return;
-    return askWithdraw(LOBBY.id);
-  }
-
   /* ---------- تجهيز الفريق (نفس شاشات الموسم) ---------- */
-  /* الموسم بتاع اللوبي ده بالظبط؟ نفس الدوري، نفس النادي، نفس اللوبي، ولسه مخلصش.
-     أي حاجة تانية (دوري تاني، نادي تاني، لوبي تاني، أو موسم خلص) = موسم جديد نضيف. */
-  function lobbySeasonMatches(st, club) {
-    if (!st || !LOBBY) return false;
-    if (st.done) return false;
-    if (st.leagueId !== LOBBY_LEAGUE) return false;
-    if (st.myClub !== club) return false;
-    if (st.lobbyId && st.lobbyId !== LOBBY.id) return false;
-    return true;
-  }
-
   /* ---------- بعد توقيع العقد ----------
      شاشة الموسم على طول: مفيش شاشة لوبي/انتظار بعد العقد خالص. بنحدّث الليجات
      الأول عشان الدوري يبان في «دورياتي» فورًا. */
@@ -4681,25 +4619,6 @@
     toast("الليج لسه بيفتح الموسم — بنسأل تاني");
     setTimeout(function () { joinSeat(club, true); }, 1500);
   }
-  function prepSeason(club) {
-    if (!club) return toast("اختار فريق الأول");
-    if (!serverReady()) return toast("السيرفر مش متاح");
-    const lobbyId = LOBBY && LOBBY.id;
-    window.ggSeasonServer.boot().then(function (res) {
-      const st = res && res.state;
-      if (lobbySeasonMatches(st, club)) {
-        S = st; EN.save(S);
-        toast("فريقك جاهز — عدّل براحتك");
-        return afterSignScreen();
-      }
-      /* مفيش موسم مطابق للوبي ده: مفيش موسم من غير لوبي — بنسأل تاني. */
-      return askRetryJoin(club);
-    }, function () {
-      /* مش عارفين موسمه الحالي (الشبكة قطعت): مبنبدأش موسم جديد بالسكوت عشان ما نضيعش موسمه. */
-      toast("السيرفر مش متاح — جرب تاني بعد شوية");
-    });
-  }
-
   /* ---------- واجهة للشاشات التانية ----------
      أي شاشة (زي معاينة فريق في جدول الترتيب) تقدر تفتح بوكس «قدم سعر» للاعب معروض:
      GGSeasonMarket.offerBox(playerName, clubName, price) → Promise<boolean>
