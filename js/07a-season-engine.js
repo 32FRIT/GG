@@ -846,7 +846,8 @@
     return { key: "wait", label: "انتظار", hint: "الكل بيجهّز فريقه" };
   }
   function lobbyPrepLeft(lobby, at) {
-    const until = Number(lobby && (lobby.prepUntil || lobby.prep_until)) || 0;
+    /* v79: موعد أول جولة بقى openAt؛ الـprep_until القديم بيفضل fallback. */
+    const until = Number(lobby && (lobby.openAt || lobby.open_at || lobby.prepUntil || lobby.prep_until)) || 0;
     return Math.max(0, until - (at || now()));
   }
   /* الفرق اللي لسه فاضية: أندية الدوري ناقص اللي اتاخدوا */

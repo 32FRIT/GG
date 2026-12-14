@@ -150,8 +150,14 @@
       return res;
     });
   }
-  /* أرشفة الموسم الحالي (بيتنقل لجدول الأرشيف) عشان موسم جديد يبدأ نضيف */
-  function abandon(instance) { return call("season_abandon", withSeason({}, instance)); }
+  /* أرشفة الموسم الحالي (بيتنقل لجدول الأرشيف) عشان موسم جديد يبدأ نضيف.
+     الأرشفة بتمسح موسم اللاعب، فالسيرفر بيطلب confirm: true — بنبعتها من سؤال
+     اللاعب بس (أو من زرار «انسحاب» اللي اللاعب أكده بنفسه). */
+  function abandon(confirm, instance) {
+    var body = withSeason({}, instance);
+    if (confirm === true) body.confirm = true;
+    return call("season_abandon", body);
+  }
 
   function saveXI(xi, instance) { return call("xi", withSeason({ xi: xi }, instance)); }
   function train(name, instance) { return call("train", withSeason({ name: name }, instance)); }

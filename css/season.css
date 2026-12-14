@@ -1057,6 +1057,12 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 /* غلاف محتوى الهب: موسم واحد = شفاف (display:contents) فالشكل مايتغيرش،
    وأكتر من موسم = بيسكرول لوحده عشان الشريط السفلي يفضل ثابت. */
 .ss-hub-scroll{display:contents}
+/* وضع اختيار الفريق جوه شاشة الموسم: الهيرو + الفرق + الجدول + الجولات بيسكرولوا مع بعض */
+.ss-hub-pick .ss-hub-scroll{display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0;
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.ss-hub-pick .ss-hub-scroll > .ss-hero,
+.ss-hub-pick .ss-hub-scroll > .ss-box{flex:0 0 auto}
+.ss-hub-pick .ss-hub-scroll > .ss-fixbox .ss-fixlist{overflow:visible}
 .ss-hub-scroll.multi{display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0; overflow-y:auto;
   overscroll-behavior-y:contain; padding-bottom:2px}
 .ss-hub-scroll.multi > .ss-hero,
