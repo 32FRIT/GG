@@ -8354,11 +8354,13 @@ window.GG_CUSTOM_PLAYERS = [
     "n": "Kylian Mbappé", "ar": "كيليان إمبابي",
     "p": "F",
     "role": "ST",
-    "alt": [],
+    "alt": [
+      "LW"
+    ],
     "nat": "France",
     "era": "C",
     "r": 89,
-    "price": 4800000,
+    "price": 965000,
     "suggestedPrice": null,
     "rarity": "gold",
     "isIcon": false,
@@ -8371,7 +8373,20 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-kylian-mbappe-rm27.webp", "noTop": true,
     "isCustom": true,
     "club": "Real Madrid",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 27,
+    "history": [
+      {
+        "c": "Monaco",
+        "from": 2015,
+        "to": 2018
+      },
+      {
+        "c": "Paris Saint-Germain",
+        "from": 2017,
+        "to": 2024
+      }
+    ]
   },
   {
     "n": "Álvaro Valles", "ar": "الفارو فاليس",
@@ -44572,7 +44587,6 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Erling Haaland","ar": "إيرلينج هالاند","p":"F","role":"ST","alt":[],"nat":"Norway","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-erling-haaland-1w7gcc7.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"إيرلينج هالاند","age":26,"history":[{"c":"Bryne","from":2016,"to":2017},{"c":"Molde","from":2017,"to":2019},{"c":"Red Bull Salzburg","from":2019,"to":2020},{"c":"Borussia Dortmund","from":2020,"to":2022}]},
   {"n":"Luka Modrić","ar": "لوكا مودريتش","p":"M","role":"CM","alt":["CDM","CAM"],"nat":"Croatia","era":"C","r":85,"price":15500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":78,"mid":86,"def":63,"gk":10},"art":"./assets/custom-cards/custom-luka-modric-yxnbbwa.webp","noTop":true,"isCustom":true,"club":"AC Milan","league":"Serie A","ar":"لوكا مودريتش","age":41,"history":[{"c":"Zrinjski Mostar","from":2003,"to":2004},{"c":"Dinamo Zagreb","from":2003,"to":2008},{"c":"Inter Zaprešić","from":2004,"to":2005},{"c":"Tottenham Hotspur","from":2008,"to":2012},{"c":"Real Madrid","from":2012,"to":2025}]},
   {"n":"Virgil Van Dijk","ar": "فيرجيل فان دايك","p":"D","role":"CB","alt":[],"nat":"Netherlands","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":50,"mid":67,"def":88,"gk":13},"art":"./assets/custom-cards/custom-virgil-van-dijk-1msp8gk.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"فيرجيل فان دايك","age":35,"history":[{"c":"Groningen","from":2011,"to":2013},{"c":"Celtic","from":2013,"to":2015},{"c":"Southampton","from":2015,"to":2018}]},
-  {"n":"Kylian Mbappé","ar": "كيليان إمبابي","p":"F","role":"ST","alt":["LW"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-kylian-mbappe-kjvy9ga.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga","ar":"كيليان إمبابي","age":27,"history":[{"c":"Monaco","from":2015,"to":2018},{"c":"Paris Saint-Germain","from":2017,"to":2024}]},
   {"n":"Michael Olise","ar": "مايكل أوليسي","p":"M","role":"CAM","alt":["RM","RW"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-michael-olise-rb09voa.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"مايكل أوليسي","age":25,"history":[{"c":"Reading","from":2019,"to":2021},{"c":"Crystal Palace","from":2021,"to":2024}]},
   {"n":"Mohamed Salah","ar": "محمد صلاح","p":"F","role":"RW","alt":["RM","ST"],"nat":"Egypt","era":"C","r":87,"price":70000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":89,"mid":78,"def":42,"gk":10},"art":"./assets/custom-cards/custom-mohamed-salah-qaamw4a.webp","noTop":true,"isCustom":true,"club":"Trabzonspor","league":"Super Lig","ar":"محمد صلاح","age":34,"history":[{"c":"Al-Mokawloon","from":2010,"to":2012},{"c":"Basel","from":2012,"to":2014},{"c":"Chelsea","from":2014,"to":2016},{"c":"Fiorentina","from":2015,"to":2015},{"c":"Roma","from":2015,"to":2017},{"c":"Liverpool","from":2017,"to":2026}]},
   {"n":"Ousmane Dembélé","ar": "عثمان ديمبيلي","p":"F","role":"LW","alt":["LM","RM","RW","ST"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-ousmane-dembele-zuhki7a.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"عثمان ديمبيلي","age":29,"history":[{"c":"Rennes","from":2015,"to":2016},{"c":"Borussia Dortmund","from":2016,"to":2017},{"c":"Barcelona","from":2017,"to":2023}]},
