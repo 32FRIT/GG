@@ -15,7 +15,7 @@
 body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0px) - 18px) }
 /* ===== الهيرو: صورة اللاعب زي التصميم — قسم لوحده، مش مفرودة ورا التايلز ===== */
 #app .hp4-hero { position: relative; flex: 0 0 auto; height: clamp(190px, 30.6dvh, 290px); margin: 0 -12px; overflow: visible }
-#app .hp4-hero > img { position: fixed; top: 0; left: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; pointer-events: none }
+#app .hp4-hero > img { position: fixed; top: 0; left: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none }
 /* خلفية غامقة ناعمة ورا سطر الهيدر بس — الصورة نفسها واضحة */
 #app .hp4-hero::after { content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 1; height: var(--hp4-band, calc(var(--sat, 0px) + 8px + var(--hp4-ic, 48px))); pointer-events: none; background: linear-gradient(180deg, rgba(4,14,10,.84) 0%, rgba(4,14,10,.7) calc(100% - 7px), rgba(4,14,10,0) 100%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px) }
 /* سطر واحد كامل بدون خلفية: لوجو + اسم + كوينز + GG points + هدية + جرس */
@@ -274,7 +274,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       app.innerHTML = `
   <main class="start-screen hp4" aria-label="شاشة بداية GG">
     <section class="hp4-hero" aria-label="ابدأ رحلتك الكروية">
-      <img src="assets/home/hero.webp" alt="" aria-hidden="true">
+      <img src="assets/home/hero-tall.webp" alt="" aria-hidden="true">
       <header class="hp4-top">
         <button class="hp4-user" id="home-account" type="button" aria-label="حسابي">
           <span class="hp4-ava"><img src="assets/icon-512.png" alt=""><span class="hp4-crown">${HP_ICONS.crown}</span></span>
