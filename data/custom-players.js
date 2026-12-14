@@ -1,6 +1,6 @@
 window.GG_CUSTOM_PLAYERS = [
   {
-    "n": "Lionel Messi",
+    "n": "Lionel Messi", "ar": "ليونيل ميسي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -27,7 +27,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Diego Armando Maradona",
+    "n": "Diego Armando Maradona", "ar": "دييغو أرماندو مارادونا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -50,7 +50,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Pelé",
+    "n": "Pelé", "ar": "بيليه",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -73,7 +73,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ronaldo",
+    "n": "Ronaldo", "ar": "رونالدو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -94,7 +94,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Cristiano Ronaldo",
+    "n": "Cristiano Ronaldo", "ar": "كريستيانو رونالدو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -119,7 +119,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Neymar",
+    "n": "Neymar", "ar": "نيمار",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -146,7 +146,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Brasileirão Série A"
   },
   {
-    "n": "Zinedine Zidane",
+    "n": "Zinedine Zidane", "ar": "زين الدين زيدان",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -169,7 +169,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ronaldinho",
+    "n": "Ronaldinho", "ar": "رونالدينيو",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -193,7 +193,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Kylian Mbappé",
+    "n": "Kylian Mbappé", "ar": "كيليان إمبابي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -218,7 +218,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Franz Beckenbauer",
+    "n": "Franz Beckenbauer", "ar": "فرانز بيكنباور",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -242,7 +242,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Garrincha",
+    "n": "Garrincha", "ar": "غارينشا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -265,7 +265,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Johan Cruyff",
+    "n": "Johan Cruyff", "ar": "يوهان كرويف",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -288,7 +288,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Paolo Maldini",
+    "n": "Paolo Maldini", "ar": "باولو مالديني",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -311,7 +311,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ashley Cole",
+    "n": "Ashley Cole", "ar": "أشلي كول",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -332,7 +332,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Bobby Charlton",
+    "n": "Bobby Charlton", "ar": "بوبي تشارلتون",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -357,7 +357,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ferenc Puskás",
+    "n": "Ferenc Puskás", "ar": "فيرينك بوشكاش",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -378,7 +378,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Gerd Müller",
+    "n": "Gerd Müller", "ar": "جيرد مولر",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -399,7 +399,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Gianluigi Buffon",
+    "n": "Gianluigi Buffon", "ar": "جيانلويجي بوفون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -420,7 +420,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Iniesta",
+    "n": "Iniesta", "ar": "إنييستا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -446,7 +446,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Cafu",
+    "n": "Cafu", "ar": "كافو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -469,7 +469,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Kylian Mbappé",
+    "n": "Kylian Mbappé", "ar": "كيليان إمبابي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -494,7 +494,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carlos Alberto",
+    "n": "Carlos Alberto", "ar": "كارلوس ألبرتو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -517,7 +517,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Erling Haaland",
+    "n": "Erling Haaland", "ar": "إيرلينج هالاند",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -540,7 +540,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Enzo Fernández",
+    "n": "Enzo Fernández", "ar": "إنزو فرنانديز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -566,7 +566,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Franco Baresi",
+    "n": "Franco Baresi", "ar": "فرانكو باريزي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -587,7 +587,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Lamine Yamal",
+    "n": "Lamine Yamal", "ar": "لامين يامال",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -612,7 +612,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jude Bellingham",
+    "n": "Jude Bellingham", "ar": "جود بيلينجهام",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -641,7 +641,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marco van Basten",
+    "n": "Marco van Basten", "ar": "ماركو فان باستن",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -662,7 +662,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Alessandro Nesta",
+    "n": "Alessandro Nesta", "ar": "أليساندرو نيستا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -683,7 +683,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Michael Olise",
+    "n": "Michael Olise", "ar": "مايكل أوليسي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -709,7 +709,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Mohamed Salah",
+    "n": "Mohamed Salah", "ar": "محمد صلاح",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -735,7 +735,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Oliver Kahn",
+    "n": "Oliver Kahn", "ar": "أوليفر كان",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -756,7 +756,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ousmane Dembélé",
+    "n": "Ousmane Dembélé", "ar": "عثمان ديمبيلي",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -784,7 +784,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Pau Cubarsí",
+    "n": "Pau Cubarsí", "ar": "باو كوبارسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -807,7 +807,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pedri",
+    "n": "Pedri", "ar": "بيدري",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -835,7 +835,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Sergio Busquets",
+    "n": "Sergio Busquets", "ar": "سيرجيو بوسكيتس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -858,7 +858,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Sergio Ramos",
+    "n": "Sergio Ramos", "ar": "سيرجيو راموس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -879,7 +879,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Roberto Baggio",
+    "n": "Roberto Baggio", "ar": "روبرتو باجيو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -902,7 +902,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Rodri",
+    "n": "Rodri", "ar": "رودري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -927,7 +927,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Cha Bum Kun",
+    "n": "Cha Bum Kun", "ar": "تشا بوم كون",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -950,7 +950,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Pepe",
+    "n": "Pepe", "ar": "بيبي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -971,7 +971,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Thibaut Courtois",
+    "n": "Thibaut Courtois", "ar": "تيبو كورتوا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -994,7 +994,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Manuel Neuer",
+    "n": "Manuel Neuer", "ar": "مانويل نوير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -1017,7 +1017,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Roberto Carlos",
+    "n": "Roberto Carlos", "ar": "روبرتو كارلوس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -1040,7 +1040,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ruud Gullit",
+    "n": "Ruud Gullit", "ar": "رود خوليت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -1066,7 +1066,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Xavi Hernández",
+    "n": "Xavi Hernández", "ar": "تشافي هيرنانديز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1090,7 +1090,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Zico",
+    "n": "Zico", "ar": "زيكو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -1113,7 +1113,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Zlatan Ibrahimović",
+    "n": "Zlatan Ibrahimović", "ar": "زلاتان إبراهيموفيتش",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1134,7 +1134,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Alessandro Del Piero",
+    "n": "Alessandro Del Piero", "ar": "أليساندرو ديل بييرو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -1158,7 +1158,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Andrea Pirlo",
+    "n": "Andrea Pirlo", "ar": "أندريا بيرلو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1181,7 +1181,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Bobby Moore",
+    "n": "Bobby Moore", "ar": "بوبي مور",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -1202,7 +1202,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Iker Casillas",
+    "n": "Iker Casillas", "ar": "إيكر كاسياس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -1223,7 +1223,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Dennis Bergkamp",
+    "n": "Dennis Bergkamp", "ar": "دينيس بيركامب",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1246,7 +1246,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "George Best",
+    "n": "George Best", "ar": "جورج بيست",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -1272,7 +1272,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Harry Kane",
+    "n": "Harry Kane", "ar": "هاري كين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1295,7 +1295,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Joan García",
+    "n": "Joan García", "ar": "جوان جارسيا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -1318,7 +1318,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ricardo Kaká",
+    "n": "Ricardo Kaká", "ar": "كاكا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -1342,7 +1342,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Kenny Dalglish",
+    "n": "Kenny Dalglish", "ar": "كيني دالجليش",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1365,7 +1365,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Karl-Heinz Rummenigge",
+    "n": "Karl-Heinz Rummenigge", "ar": "كارل هينز رومينيجي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1389,7 +1389,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Lothar Matthäus",
+    "n": "Lothar Matthäus", "ar": "لوثار ماتيوس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1413,7 +1413,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Luís Figo",
+    "n": "Luís Figo", "ar": "لويس فيجو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -1437,7 +1437,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Luka Modrić",
+    "n": "Luka Modrić", "ar": "لوكا مودريتش",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1463,7 +1463,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Raúl",
+    "n": "Raúl", "ar": "راؤول",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1487,7 +1487,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Rivaldo",
+    "n": "Rivaldo", "ar": "ريفالدو",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -1515,7 +1515,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Rivellino",
+    "n": "Rivellino", "ar": "ريفيلينو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1539,7 +1539,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Toni Kroos",
+    "n": "Toni Kroos", "ar": "توني كروس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1563,7 +1563,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Vitinha",
+    "n": "Vitinha", "ar": "فيتينها",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1588,7 +1588,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Wayne Rooney",
+    "n": "Wayne Rooney", "ar": "واين روني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1612,7 +1612,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Alan Shearer",
+    "n": "Alan Shearer", "ar": "آلان شيرر",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1633,7 +1633,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Andriy Shevchenko",
+    "n": "Andriy Shevchenko", "ar": "أندريه شيفتشينكو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1656,7 +1656,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Virgil Van Dijk",
+    "n": "Virgil Van Dijk", "ar": "فيرجيل فان دايك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -1679,7 +1679,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fabio Cannavaro",
+    "n": "Fabio Cannavaro", "ar": "فابيو كانافارو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -1700,7 +1700,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Achraf Hakimi",
+    "n": "Achraf Hakimi", "ar": "أشرف حكيمي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -1725,7 +1725,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Alisson",
+    "n": "Alisson", "ar": "أليسون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -1748,7 +1748,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Carles Puyol",
+    "n": "Carles Puyol", "ar": "كارليس بويول",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -1771,7 +1771,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Bruno Fernandes",
+    "n": "Bruno Fernandes", "ar": "برونو فيرنانديز",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -1798,7 +1798,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Didier Drogba",
+    "n": "Didier Drogba", "ar": "ديدييه دروجبا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1819,7 +1819,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Emilio Butragueño",
+    "n": "Emilio Butragueño", "ar": "إميليو بوتراغينيو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1840,7 +1840,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Eric Cantona",
+    "n": "Eric Cantona", "ar": "إيريك كانتونا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1861,7 +1861,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Francesco Totti",
+    "n": "Francesco Totti", "ar": "فرانسيسكو توتي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -1887,7 +1887,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Frank Lampard",
+    "n": "Frank Lampard", "ar": "فرانك لامبارد",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -1911,7 +1911,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Gabriel",
+    "n": "Gabriel", "ar": "جابرييل",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -1935,7 +1935,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Gabriel Batistuta",
+    "n": "Gabriel Batistuta", "ar": "جابرييل باتيستوتا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -1956,7 +1956,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Gianluigi Donnarumma",
+    "n": "Gianluigi Donnarumma", "ar": "جيانلويجي دوناروما",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -1979,7 +1979,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Hristo Stoichkov",
+    "n": "Hristo Stoichkov", "ar": "هريستو ستويتشكوف",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -2006,7 +2006,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Federico Valverde",
+    "n": "Federico Valverde", "ar": "فيديريكو فالفيردي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -2032,7 +2032,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Florian Wirtz",
+    "n": "Florian Wirtz", "ar": "فلوريان فيرتز",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -2058,7 +2058,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Raphinha",
+    "n": "Raphinha", "ar": "رافينيا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -2087,7 +2087,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Hugo Sánchez",
+    "n": "Hugo Sánchez", "ar": "هوجو سانشيز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2108,7 +2108,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Jairzinho",
+    "n": "Jairzinho", "ar": "جايرزينهو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -2132,7 +2132,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Javier Zanetti",
+    "n": "Javier Zanetti", "ar": "خافيير زانيتي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -2156,7 +2156,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Jean-Pierre Papin",
+    "n": "Jean-Pierre Papin", "ar": "جان بيير بابان",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2177,7 +2177,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Khvicha Kvaratskhelia",
+    "n": "Khvicha Kvaratskhelia", "ar": "خفيتشا كفاراتسخيليا",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -2205,7 +2205,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lilian Thuram",
+    "n": "Lilian Thuram", "ar": "ليليان تورام",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -2229,7 +2229,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Joshua Kimmich",
+    "n": "Joshua Kimmich", "ar": "جوشوا كيميتش",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -2255,7 +2255,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Lúcio",
+    "n": "Lúcio", "ar": "لوسيو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -2276,7 +2276,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Marcelo",
+    "n": "Marcelo", "ar": "مارسيلو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -2299,7 +2299,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Nuno Mendes",
+    "n": "Nuno Mendes", "ar": "نونو مينديز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -2324,7 +2324,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Marcel Desailly",
+    "n": "Marcel Desailly", "ar": "مارسيل ديسايلي",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -2347,7 +2347,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Peter Schmeichel",
+    "n": "Peter Schmeichel", "ar": "بيتر شمايكل",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -2368,7 +2368,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Paul Scholes",
+    "n": "Paul Scholes", "ar": "بول سكولز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -2391,7 +2391,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Pavel Nedvěd",
+    "n": "Pavel Nedvěd", "ar": "بافيل نيدفيد",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -2415,7 +2415,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Philipp Lahm",
+    "n": "Philipp Lahm", "ar": "فيليب لام",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -2438,7 +2438,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Ruud van Nistelrooy",
+    "n": "Ruud van Nistelrooy", "ar": "رود فان نيستلروي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2459,7 +2459,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Samuel Eto'o",
+    "n": "Samuel Eto'o", "ar": "صامويل إيتو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2480,7 +2480,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Sergio Agüero",
+    "n": "Sergio Agüero", "ar": "سيرجيو أجويرو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2501,7 +2501,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Sócrates",
+    "n": "Sócrates", "ar": "سوكراتيس",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -2522,7 +2522,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Vini Jr",
+    "n": "Vini Jr", "ar": "فيني جر",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -2548,7 +2548,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Rio Ferdinand",
+    "n": "Rio Ferdinand", "ar": "ريو فيرديناند",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -2569,7 +2569,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Alexander Isak",
+    "n": "Alexander Isak", "ar": "ألكسندر إيزاك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2593,7 +2593,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Schweinsteiger",
+    "n": "Schweinsteiger", "ar": "شوينستيجير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -2616,7 +2616,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Bukayo Saka",
+    "n": "Bukayo Saka", "ar": "بوكايو ساكا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -2643,7 +2643,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ronald Koeman",
+    "n": "Ronald Koeman", "ar": "رونالد كويمان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -2664,7 +2664,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Roy Keane",
+    "n": "Roy Keane", "ar": "روي كين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -2687,7 +2687,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Marc Cucurella",
+    "n": "Marc Cucurella", "ar": "مارك كوكوريا",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -2711,7 +2711,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "David Beckham",
+    "n": "David Beckham", "ar": "ديفيد بيكهام",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -2736,7 +2736,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Edwin van der Sar",
+    "n": "Edwin van der Sar", "ar": "إدوين فان دير سار",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -2757,7 +2757,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Emiliano Martínez",
+    "n": "Emiliano Martínez", "ar": "إميليانو مارتينيز",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -2781,7 +2781,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fernando Hierro",
+    "n": "Fernando Hierro", "ar": "فرناندو هيرو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -2802,7 +2802,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Franck Ribéry",
+    "n": "Franck Ribéry", "ar": "فرانك ريبيري",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -2825,7 +2825,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Gareth Bale",
+    "n": "Gareth Bale", "ar": "جاريث بيل",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -2851,7 +2851,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Geoff Hurst",
+    "n": "Geoff Hurst", "ar": "جيوف هورست",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -2872,7 +2872,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Gheorghe Hagi",
+    "n": "Gheorghe Hagi", "ar": "غيورغي هاجي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -2896,7 +2896,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Thierry Henry",
+    "n": "Thierry Henry", "ar": "تيري هنري",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -2920,7 +2920,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Giorgio Chiellini",
+    "n": "Giorgio Chiellini", "ar": "جيورجيو تشيليني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -2941,7 +2941,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Jamal Musiala",
+    "n": "Jamal Musiala", "ar": "جمال موسيالا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -2970,7 +2970,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jan Oblak",
+    "n": "Jan Oblak", "ar": "جان وبلاك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -2994,7 +2994,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Juan Román Riquelme",
+    "n": "Juan Román Riquelme", "ar": "خوان رومان ريكويلمي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -3019,7 +3019,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Laurent Blanc",
+    "n": "Laurent Blanc", "ar": "لاورينت بلانك",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -3043,7 +3043,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Lautaro Martínez",
+    "n": "Lautaro Martínez", "ar": "لاوتارو مارتينيز",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -3070,7 +3070,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Maicon",
+    "n": "Maicon", "ar": "مايكون",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -3093,7 +3093,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Mario Kempes",
+    "n": "Mario Kempes", "ar": "ماريو كيمبيس",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -3117,7 +3117,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Michael Laudrup",
+    "n": "Michael Laudrup", "ar": "مايكل لاودروب",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -3141,7 +3141,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Michael Owen",
+    "n": "Michael Owen", "ar": "مايكل أوين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3162,7 +3162,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Miroslav Klose",
+    "n": "Miroslav Klose", "ar": "ميروسلاف كلوسي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3183,7 +3183,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Patrick Vieira",
+    "n": "Patrick Vieira", "ar": "باتريك فييرا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -3206,7 +3206,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Petr Čech",
+    "n": "Petr Čech", "ar": "بيتر تشيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -3227,7 +3227,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Raphaël Varane",
+    "n": "Raphaël Varane", "ar": "رافاييل فاراني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -3248,7 +3248,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Robert Lewandowski",
+    "n": "Robert Lewandowski", "ar": "روبرت ليفاندوفسكي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3272,7 +3272,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Robin van Persie",
+    "n": "Robin van Persie", "ar": "روبين فان بيرسي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3293,7 +3293,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Steven Gerrard",
+    "n": "Steven Gerrard", "ar": "ستيفن جيرارد",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -3316,7 +3316,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Alessandro Bastoni",
+    "n": "Alessandro Bastoni", "ar": "أليساندرو باستوني",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -3342,7 +3342,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alexis Mac Allister",
+    "n": "Alexis Mac Allister", "ar": "أليكسيس ماك أليستر",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -3368,7 +3368,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Bradley Barcola",
+    "n": "Bradley Barcola", "ar": "برادلي باركولا",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -3395,7 +3395,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Claude Makélélé",
+    "n": "Claude Makélélé", "ar": "كلاودي ماكيليلي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -3419,7 +3419,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Cole Palmer",
+    "n": "Cole Palmer", "ar": "كول بالمر",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -3447,7 +3447,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "David Alaba",
+    "n": "David Alaba", "ar": "ديفيد الابا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -3474,7 +3474,7 @@ window.GG_CUSTOM_PLAYERS = [
     "frame": {"zoom": 53, "x": 50, "y": 55}
   },
   {
-    "n": "Antoine Semenyo",
+    "n": "Antoine Semenyo", "ar": "أنطوان سيمينيو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -3505,7 +3505,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 152
   },
   {
-    "n": "Ricardo Horta",
+    "n": "Ricardo Horta", "ar": "ريكاردو هورتا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -3538,7 +3538,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 151
   },
   {
-    "n": "Rayan Cherki",
+    "n": "Rayan Cherki", "ar": "رايان شرقي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -3569,7 +3569,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 149
   },
   {
-    "n": "Rayan Aït-Nouri",
+    "n": "Rayan Aït-Nouri", "ar": "رايان ايت نوري",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -3599,7 +3599,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 148
   },
   {
-    "n": "Milan Škriniar",
+    "n": "Milan Škriniar", "ar": "ميلان سكرينيار",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -3627,7 +3627,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 147
   },
   {
-    "n": "Lucas Hernández",
+    "n": "Lucas Hernández", "ar": "لوكاس هيرنانديز",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -3658,7 +3658,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 146
   },
   {
-    "n": "Reece James",
+    "n": "Reece James", "ar": "ريس جيمس",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -3686,7 +3686,7 @@ window.GG_CUSTOM_PLAYERS = [
     "_num": 150
   },
   {
-    "n": "David Raya",
+    "n": "David Raya", "ar": "ديفيد رايا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -3710,7 +3710,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Declan Rice",
+    "n": "Declan Rice", "ar": "ديكلان رايس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -3736,7 +3736,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fernando Torres",
+    "n": "Fernando Torres", "ar": "فرناندو توريس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3759,7 +3759,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": null
   },
   {
-    "n": "Ian Rush",
+    "n": "Ian Rush", "ar": "إيان روش",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3782,7 +3782,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": null
   },
   {
-    "n": "Jonathan Tah",
+    "n": "Jonathan Tah", "ar": "جوناتان تاه",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -3806,7 +3806,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "José María Giménez",
+    "n": "José María Giménez", "ar": "خوسيه ماريا جيمينيز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -3830,7 +3830,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jules Koundé",
+    "n": "Jules Koundé", "ar": "جول كوندي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -3857,7 +3857,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Julián Alvarez",
+    "n": "Julián Alvarez", "ar": "خوليان ألفاريز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -3881,7 +3881,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Kevin De Bruyne",
+    "n": "Kevin De Bruyne", "ar": "كيفن دي بروين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -3907,7 +3907,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Marquinhos",
+    "n": "Marquinhos", "ar": "ماركوينهوس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -3931,7 +3931,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Martin Ødegaard",
+    "n": "Martin Ødegaard", "ar": "مارتن أوديغارد",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -3957,7 +3957,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mike Maignan",
+    "n": "Mike Maignan", "ar": "ميكي مايجنان",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -3981,7 +3981,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Moisés Caicedo",
+    "n": "Moisés Caicedo", "ar": "مويسيس كايسيدو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -4007,7 +4007,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nicolò Barella",
+    "n": "Nicolò Barella", "ar": "نيكولو باريلا",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -4031,7 +4031,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Omar Marmoush",
+    "n": "Omar Marmoush", "ar": "عمر مرموش",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -4062,7 +4062,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Robert Pirès",
+    "n": "Robert Pirès", "ar": "روبرت بيريس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -4088,7 +4088,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": null
   },
   {
-    "n": "Serhou Guirassy",
+    "n": "Serhou Guirassy", "ar": "سيرهو غيراسي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -4112,7 +4112,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Victor Osimhen",
+    "n": "Victor Osimhen", "ar": "فيكتور أوسيمين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -4136,7 +4136,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Viktor Gyökeres",
+    "n": "Viktor Gyökeres", "ar": "فيكتور غيوكيريس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -4160,7 +4160,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "William Saliba",
+    "n": "William Saliba", "ar": "ويليام ساليبا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -4184,7 +4184,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Yann Sommer",
+    "n": "Yann Sommer", "ar": "يان سومر",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -4208,7 +4208,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Antonio Rüdiger",
+    "n": "Antonio Rüdiger", "ar": "انتونيو روديجير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -4232,7 +4232,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Bruno Guimarães",
+    "n": "Bruno Guimarães", "ar": "برونو غيماريش",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -4258,7 +4258,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Gennaro Gattuso",
+    "n": "Gennaro Gattuso", "ar": "جينارو جاتوسو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -4283,7 +4283,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": null
   },
   {
-    "n": "Gregor Kobel",
+    "n": "Gregor Kobel", "ar": "جريجور كوبيل",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -4307,7 +4307,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ibrahima Konaté",
+    "n": "Ibrahima Konaté", "ar": "إبراهيما كوناتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -4331,7 +4331,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Michaël Essien",
+    "n": "Michaël Essien", "ar": "مايكل إيسيان",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -4356,7 +4356,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": null
   },
   {
-    "n": "Nico González",
+    "n": "Nico González", "ar": "نيكو جونزاليس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -4382,7 +4382,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nico Williams",
+    "n": "Nico Williams", "ar": "نيكو ويليامز",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -4409,7 +4409,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ollie Watkins",
+    "n": "Ollie Watkins", "ar": "ولي واتكينس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -4433,7 +4433,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Paulo Dybala",
+    "n": "Paulo Dybala", "ar": "باولو ديبالا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -4459,7 +4459,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Rafael Leão",
+    "n": "Rafael Leão", "ar": "رافاييل لياو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -4486,7 +4486,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Rúben Dias",
+    "n": "Rúben Dias", "ar": "روبن دياس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -4510,7 +4510,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Willian Pacho",
+    "n": "Willian Pacho", "ar": "ويليان باتشو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -4534,7 +4534,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Antoine Griezmann",
+    "n": "Antoine Griezmann", "ar": "أنطوان غريزمان",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -4561,7 +4561,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Dani Olmo",
+    "n": "Dani Olmo", "ar": "داني أولمو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -4588,7 +4588,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Désiré Doué",
+    "n": "Désiré Doué", "ar": "ديسيري دوي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -4616,7 +4616,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ederson",
+    "n": "Ederson", "ar": "إيدرسون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -4640,7 +4640,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Fabián Ruiz",
+    "n": "Fabián Ruiz", "ar": "فابيان رويز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -4666,7 +4666,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Granit Xhaka",
+    "n": "Granit Xhaka", "ar": "غرانيت تشاكا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -4692,7 +4692,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Iliman Ndiaye",
+    "n": "Iliman Ndiaye", "ar": "يليمان ندياي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -4719,7 +4719,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jack Grealish",
+    "n": "Jack Grealish", "ar": "جاك جرياليش",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -4746,7 +4746,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "João Neves",
+    "n": "João Neves", "ar": "جواو نيفيس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -4772,7 +4772,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Leon Goretzka",
+    "n": "Leon Goretzka", "ar": "ليون جوريتزكا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -4798,7 +4798,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcus Thuram",
+    "n": "Marcus Thuram", "ar": "ماركوس تورام",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -4822,7 +4822,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "N'Golo Kanté",
+    "n": "N'Golo Kanté", "ar": "ن جولو كانتي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -4848,7 +4848,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Nico Schlotterbeck",
+    "n": "Nico Schlotterbeck", "ar": "نيكو شلوتيربيك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -4872,7 +4872,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Patrik Schick",
+    "n": "Patrik Schick", "ar": "باتريك شيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -4896,7 +4896,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Phil Foden",
+    "n": "Phil Foden", "ar": "فيل فودين",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -4924,7 +4924,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Péter Gulácsi",
+    "n": "Péter Gulácsi", "ar": "بيتير جولاكسي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -4948,7 +4948,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Rodrygo",
+    "n": "Rodrygo", "ar": "رودريجو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -4975,7 +4975,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ryan Gravenberch",
+    "n": "Ryan Gravenberch", "ar": "رايان غرافينبيرخ",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -5001,7 +5001,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Scott McTominay",
+    "n": "Scott McTominay", "ar": "سكوت مكتوميناي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -5027,7 +5027,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Theo Hernández",
+    "n": "Theo Hernández", "ar": "تيو هيرنانديز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -5053,7 +5053,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Unai Simón",
+    "n": "Unai Simón", "ar": "أوناي سيمون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -5077,7 +5077,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Youri Tielemans",
+    "n": "Youri Tielemans", "ar": "يوري تيليمانس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -5104,7 +5104,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alexander Sørloth",
+    "n": "Alexander Sørloth", "ar": "ألكسندر سورلوت",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -5131,7 +5131,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Alphonso Davies",
+    "n": "Alphonso Davies", "ar": "الفونسو دافيس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -5157,7 +5157,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Aurélien Tchouaméni",
+    "n": "Aurélien Tchouaméni", "ar": "أوريلين تشواميني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -5184,7 +5184,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Bernardo Silva",
+    "n": "Bernardo Silva", "ar": "بيرناردو سيلفا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -5212,7 +5212,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Christian Pulisic",
+    "n": "Christian Pulisic", "ar": "كريستيان بوليسيك",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -5239,7 +5239,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Cody Gakpo",
+    "n": "Cody Gakpo", "ar": "كودي جاكبو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -5265,7 +5265,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jordan Pickford",
+    "n": "Jordan Pickford", "ar": "جوردان بيكفورد",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -5289,7 +5289,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "João Cancelo",
+    "n": "João Cancelo", "ar": "جواو كانسيلو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -5316,7 +5316,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Joško Gvardiol",
+    "n": "Joško Gvardiol", "ar": "جوسكو جفارديول",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -5343,7 +5343,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Rúben Neves",
+    "n": "Rúben Neves", "ar": "روبن نيفيز",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -5369,7 +5369,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Sancet",
+    "n": "Sancet", "ar": "سانسيت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -5396,7 +5396,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Sergej Milinković-Savić",
+    "n": "Sergej Milinković-Savić", "ar": "سيرجي ميلينكوفيتش-سافيتش",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -5423,7 +5423,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Willi Orbán",
+    "n": "Willi Orbán", "ar": "ويلي وربان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -5447,7 +5447,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Wojciech Szczęsny",
+    "n": "Wojciech Szczęsny", "ar": "وجسيتش سزكزيسني",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -5471,7 +5471,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Xavi Simons",
+    "n": "Xavi Simons", "ar": "كسافي سيمونس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -5498,7 +5498,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Álex Baena",
+    "n": "Álex Baena", "ar": "أليكس باينا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -5525,7 +5525,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Angelo Stiller",
+    "n": "Angelo Stiller", "ar": "انجيلو ستيلير",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -5551,7 +5551,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Anthony Gordon",
+    "n": "Anthony Gordon", "ar": "انتوني جوردون",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -5578,7 +5578,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Balde",
+    "n": "Balde", "ar": "بالدي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -5604,7 +5604,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Benjamin White",
+    "n": "Benjamin White", "ar": "بنجامين وايت",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -5628,7 +5628,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Boubacar Kamara",
+    "n": "Boubacar Kamara", "ar": "بوبكر كامارا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -5654,7 +5654,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dejan Kulusevski",
+    "n": "Dejan Kulusevski", "ar": "ديجان كولوسيفسكي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -5681,7 +5681,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dávid Hancko",
+    "n": "Dávid Hancko", "ar": "ديفيد هانكو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -5708,7 +5708,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Eberechi Eze",
+    "n": "Eberechi Eze", "ar": "إيبيريتشي إيزي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -5735,7 +5735,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ferran Torres",
+    "n": "Ferran Torres", "ar": "فيران توريس",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -5763,7 +5763,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Gianluca Mancini",
+    "n": "Gianluca Mancini", "ar": "جيانلوكا مانسيني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -5787,7 +5787,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Henrikh Mkhitaryan",
+    "n": "Henrikh Mkhitaryan", "ar": "هينريخ مخيتاريان",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -5811,7 +5811,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jarrod Bowen",
+    "n": "Jarrod Bowen", "ar": "جارود بوين",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -5835,10 +5835,10 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-jarrod-bowen-1vx0h0w.webp", "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Julian Brandt",
+    "n": "Julian Brandt", "ar": "خوليان براندت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -5864,7 +5864,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Kingsley Coman",
+    "n": "Kingsley Coman", "ar": "كينجسلي كومان",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -5891,7 +5891,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Leandro Trossard",
+    "n": "Leandro Trossard", "ar": "لياندرو تروسارد",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -5918,7 +5918,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Lucas Torreira",
+    "n": "Lucas Torreira", "ar": "لوكاس توريرا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -5944,7 +5944,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Matheus Cunha",
+    "n": "Matheus Cunha", "ar": "ماتيوس كونيا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -5971,7 +5971,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matz Sels",
+    "n": "Matz Sels", "ar": "ماتز سيلس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -5995,7 +5995,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mikel Merino",
+    "n": "Mikel Merino", "ar": "ميكيل ميرينو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -6021,7 +6021,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Oliver Baumann",
+    "n": "Oliver Baumann", "ar": "أوليفر باومان",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -6045,7 +6045,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Piero Hincapié",
+    "n": "Piero Hincapié", "ar": "بييرو هينكابييه",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -6072,7 +6072,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sadio Mané",
+    "n": "Sadio Mané", "ar": "ساديو ماني",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -6100,7 +6100,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Zubimendi",
+    "n": "Zubimendi", "ar": "زوبيميندي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -6126,7 +6126,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Álex Remiro",
+    "n": "Álex Remiro", "ar": "أليكس ريميرو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -6149,7 +6149,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Alessandro Buongiorno",
+    "n": "Alessandro Buongiorno", "ar": "اليساندرو بونجيورنو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6173,7 +6173,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Ante Budimir",
+    "n": "Ante Budimir", "ar": "انتي بوديمير",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -6197,7 +6197,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Aymeric Laporte",
+    "n": "Aymeric Laporte", "ar": "أيميريك لابورت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6221,7 +6221,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Brahim",
+    "n": "Brahim", "ar": "براهيم",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -6249,7 +6249,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Charles De Ketelaere",
+    "n": "Charles De Ketelaere", "ar": "تشارليس دي كيتيلايري",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -6276,7 +6276,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Chris Wood",
+    "n": "Chris Wood", "ar": "كريس وود",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -6300,7 +6300,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Cristian Romero",
+    "n": "Cristian Romero", "ar": "كريستيان روميرو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6324,7 +6324,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "David Raum",
+    "n": "David Raum", "ar": "ديفيد راوم",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -6350,7 +6350,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Dean Huijsen",
+    "n": "Dean Huijsen", "ar": "ديان هويجسين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6374,7 +6374,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Denis Zakaria",
+    "n": "Denis Zakaria", "ar": "دينيس زاكاريا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -6400,7 +6400,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Emre Can",
+    "n": "Emre Can", "ar": "يمري كان",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -6427,7 +6427,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ezri Konsa",
+    "n": "Ezri Konsa", "ar": "إزري كونسا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -6454,7 +6454,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fabian Schär",
+    "n": "Fabian Schär", "ar": "فابيان شار",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6478,7 +6478,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fabinho",
+    "n": "Fabinho", "ar": "فابينهو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -6504,7 +6504,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Felix Nmecha",
+    "n": "Felix Nmecha", "ar": "فيليكس إميتشا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -6530,7 +6530,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Kai Havertz",
+    "n": "Kai Havertz", "ar": "كاي هافيرتز",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -6557,7 +6557,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marc Guéhi",
+    "n": "Marc Guéhi", "ar": "مارك غيهي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6580,7 +6580,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mason Greenwood",
+    "n": "Mason Greenwood", "ar": "ميسون جرينود",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -6607,7 +6607,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Maximilian Mittelstädt",
+    "n": "Maximilian Mittelstädt", "ar": "ماكسيميليان ميتيلستادت",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -6633,7 +6633,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Micky van de Ven",
+    "n": "Micky van de Ven", "ar": "ميكي فان دي فين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6657,7 +6657,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Milos Kerkez",
+    "n": "Milos Kerkez", "ar": "ميلوس كيركيز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -6683,7 +6683,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Morgan Rogers",
+    "n": "Morgan Rogers", "ar": "مورجان روجرز",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -6711,7 +6711,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Pedro Porro",
+    "n": "Pedro Porro", "ar": "بيدرو بورو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -6737,7 +6737,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sven Botman",
+    "n": "Sven Botman", "ar": "سفين بوتمان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6761,7 +6761,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Waldemar Anton",
+    "n": "Waldemar Anton", "ar": "فالديمار أنتون",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6785,7 +6785,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Yassine Bounou",
+    "n": "Yassine Bounou", "ar": "ياسين بونو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -6808,7 +6808,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Ángel Di María",
+    "n": "Ángel Di María", "ar": "أنخل دي ماريا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -6834,7 +6834,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Profesional de Fútbol"
   },
   {
-    "n": "Andrej Kramarić",
+    "n": "Andrej Kramarić", "ar": "اندريج كراماريك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -6860,7 +6860,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Corentin Tolisso",
+    "n": "Corentin Tolisso", "ar": "كورينتين توليسو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -6887,7 +6887,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Evan Ndicka",
+    "n": "Evan Ndicka", "ar": "يفان نديكا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -6911,7 +6911,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giuliano",
+    "n": "Giuliano", "ar": "جيوليانو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -6939,7 +6939,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ivan Perišić",
+    "n": "Ivan Perišić", "ar": "إيفان بيريسيك",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -6966,7 +6966,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Ivan Toney",
+    "n": "Ivan Toney", "ar": "إيفان توني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -6990,7 +6990,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Karim Adeyemi",
+    "n": "Karim Adeyemi", "ar": "كريم اديمي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -7018,7 +7018,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Brice Samba",
+    "n": "Brice Samba", "ar": "بريسي سامبا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -7042,7 +7042,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Deniz Undav",
+    "n": "Deniz Undav", "ar": "دنيز أونداف",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -7068,7 +7068,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Harry Maguire",
+    "n": "Harry Maguire", "ar": "هاري ماجويري",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7092,7 +7092,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcel Sabitzer",
+    "n": "Marcel Sabitzer", "ar": "مارسيل سابيتزير",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -7118,7 +7118,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Leandro Paredes",
+    "n": "Leandro Paredes", "ar": "لياندرو باريديس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -7144,7 +7144,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Profesional de Fútbol"
   },
   {
-    "n": "Dominik Szoboszlai",
+    "n": "Dominik Szoboszlai", "ar": "دومينيك سوبوسلاي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -7170,7 +7170,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fermín",
+    "n": "Fermín", "ar": "فيرمين",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -7198,7 +7198,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Bryan Mbeumo",
+    "n": "Bryan Mbeumo", "ar": "بريان مبيومو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -7225,7 +7225,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lisandro Martínez",
+    "n": "Lisandro Martínez", "ar": "ليساندرو مارتينيز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7249,7 +7249,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dayot Upamecano",
+    "n": "Dayot Upamecano", "ar": "دايوت وباميكانو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7273,7 +7273,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Luis Díaz",
+    "n": "Luis Díaz", "ar": "لويس دياز",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -7300,7 +7300,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Mateo Kovačić",
+    "n": "Mateo Kovačić", "ar": "ماتيو كوفاسيك",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -7327,7 +7327,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James Maddison",
+    "n": "James Maddison", "ar": "جيمس ماديسون",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -7354,7 +7354,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sandro Tonali",
+    "n": "Sandro Tonali", "ar": "ساندرو تونالي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -7380,7 +7380,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Éder Militão",
+    "n": "Éder Militão", "ar": "إيدر ميليتاو",
     "p": "D",
     "role": "CB",
     "nat": "Brazil",
@@ -7404,7 +7404,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-eder-militao.webp", "noTop": true
   },
   {
-    "n": "Arda Güler",
+    "n": "Arda Güler", "ar": "اردا جولير",
     "p": "M",
     "role": "RM",
     "nat": "Türkiye",
@@ -7428,7 +7428,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-arda-guler.webp", "noTop": true
   },
   {
-    "n": "Eduardo Camavinga",
+    "n": "Eduardo Camavinga", "ar": "يدواردو كامافينجا",
     "p": "M",
     "role": "CM",
     "nat": "France",
@@ -7452,7 +7452,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-eduardo-camavinga.webp", "noTop": true
   },
   {
-    "n": "Trent Alexander-Arnold",
+    "n": "Trent Alexander-Arnold", "ar": "ترينت ألكسندر ارنولد",
     "p": "D",
     "role": "RB",
     "nat": "England",
@@ -7476,7 +7476,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-trent-alexander-arnold.webp", "noTop": true
   },
   {
-    "n": "Denzel Dumfries",
+    "n": "Denzel Dumfries", "ar": "دينزيل دومفريس",
     "p": "D",
     "role": "RB",
     "nat": "Netherlands",
@@ -7500,7 +7500,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-denzel-dumfries.webp", "noTop": true
   },
   {
-    "n": "Hugo Ekitiké",
+    "n": "Hugo Ekitiké", "ar": "هوغو إكيتيكي",
     "p": "F",
     "role": "ST",
     "nat": "France",
@@ -7524,7 +7524,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-hugo-ekitike.webp", "noTop": true
   },
   {
-    "n": "Jeremie Frimpong",
+    "n": "Jeremie Frimpong", "ar": "جيريمي فريمبونج",
     "p": "D",
     "role": "RB",
     "nat": "Netherlands",
@@ -7548,7 +7548,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-jeremie-frimpong.webp", "noTop": true
   },
   {
-    "n": "Giorgi Mamardashvili",
+    "n": "Giorgi Mamardashvili", "ar": "جيورجي مامارداشفيلي",
     "p": "G",
     "role": "GK",
     "nat": "Georgia",
@@ -7572,7 +7572,7 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-giorgi-mamardashvili.webp", "noTop": true
   },
   {
-    "n": "Frenkie de Jong",
+    "n": "Frenkie de Jong", "ar": "فرينكي دي جونج",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -7596,7 +7596,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Gavi",
+    "n": "Gavi", "ar": "جافي",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -7620,7 +7620,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Bremer",
+    "n": "Bremer", "ar": "بريمير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7644,7 +7644,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Matthijs de Ligt",
+    "n": "Matthijs de Ligt", "ar": "ماتيجس دي ليجت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7668,7 +7668,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jurriën Timber",
+    "n": "Jurriën Timber", "ar": "يورين تيمبر",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -7692,7 +7692,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Isco",
+    "n": "Isco", "ar": "يسكو",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -7716,7 +7716,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Diogo Costa",
+    "n": "Diogo Costa", "ar": "ديوجو كوستا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -7740,7 +7740,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "De Gea",
+    "n": "De Gea", "ar": "دي جيا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -7764,7 +7764,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Adrien Rabiot",
+    "n": "Adrien Rabiot", "ar": "أدريان رابيو",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -7787,88 +7787,88 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "AC Milan",
     "league": "Serie A"
   },
-  {"n": "Dean Henderson", "p": "G", "role": "GK", "alt": [], "nat": "England", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dean-henderson.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League"},
-  {"n": "Jean-Philippe Mateta", "p": "F", "role": "ST", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jean-philippe-mateta.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League"},
-  {"n": "Konstantinos Fortounis", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece"},
-  {"n": "Remo Freuler", "p": "M", "role": "CDM", "alt": [], "nat": "Switzerland", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-remo-freuler.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece"},
-  {"n": "Jonathan Burkardt", "p": "F", "role": "ST", "alt": [], "nat": "Germany", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jonathan-burkardt.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Eintracht Frankfurt", "league": "Bundesliga"},
-  {"n": "Riccardo Orsolini", "p": "M", "role": "RM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-riccardo-orsolini.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Bologna", "league": "Serie A"},
-  {"n": "Son Heung Min", "p": "F", "role": "LW", "alt": [], "nat": "Korea Republic", "era": "C", "r": 81, "ea_fc27": 81, "price": 2280000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-son-heung-min.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Los Angeles FC", "league": "MLS"},
-  {"n": "Kaoru Mitoma", "p": "M", "role": "LM", "alt": [], "nat": "Japan", "era": "C", "r": 81, "ea_fc27": 81, "price": 2280000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kaoru-mitoma.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Brighton", "league": "Premier League"},
-  {"n": "Konrad Laimer", "p": "D", "role": "RB", "alt": [], "nat": "Austria", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konrad-laimer.webp", "noTop": true, "stats": {"atk": 47, "mid": 64, "def": 85, "gk": 10}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga"},
-  {"n": "Kim Min Jae", "p": "D", "role": "CB", "alt": [], "nat": "Korea Republic", "era": "C", "r": 83, "ea_fc27": 83, "price": 2760000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kim-min-jae.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga"},
-  {"n": "Rodrigo De Paul", "p": "M", "role": "CM", "alt": [], "nat": "Argentina", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rodrigo-de-paul.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Inter Miami", "league": "MLS"},
-  {"n": "Mattia Zaccagni", "p": "M", "role": "LM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mattia-zaccagni.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Lazio", "league": "Serie A"},
-  {"n": "Mikel Oyarzabal", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-oyarzabal.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Real Sociedad", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Marc-André ter Stegen", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marc-andre-ter-stegen.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Ajax", "league": "Eredivisie"},
-  {"n": "Antony", "p": "F", "role": "RW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-antony.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Real Betis", "league": "LaLiga"},
-  {"n": "Murillo", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-murillo.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League"},
-  {"n": "Trincão", "p": "M", "role": "CAM", "alt": [], "nat": "Portugal", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-trincao.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
-  {"n": "Gerard Moreno", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-gerard-moreno.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Villarreal", "league": "LaLiga"},
-  {"n": "Galeno", "p": "M", "role": "LM", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-galeno.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
-  {"n": "Danilo Pereira", "p": "D", "role": "CB", "alt": [], "nat": "Portugal", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-danilo-pereira.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Ittihad", "league": "Saudi Pro League"},
-  {"n": "Koen Casteels", "p": "G", "role": "GK", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-koen-casteels.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
-  {"n": "Mateo Retegui", "p": "F", "role": "ST", "alt": [], "nat": "Italy", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mateo-retegui.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
-  {"n": "Mohamed Simakan", "p": "D", "role": "CB", "alt": [], "nat": "France", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mohamed-simakan.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Nassr", "league": "Saudi Pro League"},
-  {"n": "Yannick Carrasco", "p": "F", "role": "LW", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-yannick-carrasco.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Al Shabab", "league": "Saudi Pro League"},
-  {"n": "Ibañez", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ibanez.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
-  {"n": "Nacho Fernández", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-nacho-fernandez.webp", "noTop": true, "stats": {"atk": 43, "mid": 60, "def": 81, "gk": 6}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
-  {"n": "Iago Aspas", "p": "F", "role": "RW", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-iago-aspas.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Celta Vigo", "league": "LaLiga"},
-  {"n": "Vangelis Pavlidis", "p": "F", "role": "ST", "alt": [], "nat": "Greece", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vangelis-pavlidis.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Benfica", "league": "Liga Portugal"},
-  {"n": "Matthias Ginter", "p": "D", "role": "CB", "alt": [], "nat": "Germany", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matthias-ginter.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Freiburg", "league": "Bundesliga"},
-  {"n": "Edmond Tapsoba", "p": "D", "role": "CB", "alt": [], "nat": "Burkina Faso", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-edmond-tapsoba.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga"},
-  {"n": "Aleix García", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-aleix-garcia.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga"},
-  {"n": "Grimaldo", "p": "M", "role": "LM", "alt": [], "nat": "Spain", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-grimaldo.webp", "noTop": true, "stats": {"atk": 78, "mid": 86, "def": 63, "gk": 10}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Ademola Lookman", "p": "F", "role": "ST", "alt": [], "nat": "Nigeria", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ademola-lookman.webp", "noTop": true, "stats": {"atk": 85, "mid": 74, "def": 38, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Morten Hjulmand", "p": "M", "role": "CDM", "alt": [], "nat": "Denmark", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morten-hjulmand.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Pablo Barrios", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-pablo-barrios.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Koke", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-koke.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Robin Le Normand", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-robin-le-normand.webp", "noTop": true, "stats": {"atk": 43, "mid": 60, "def": 81, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Amir Rrahmani", "p": "D", "role": "CB", "alt": [], "nat": "Kosovo", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-amir-rrahmani.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
-  {"n": "Stanislav Lobotka", "p": "M", "role": "CM", "alt": [], "nat": "Slovakia", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stanislav-lobotka.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
-  {"n": "Ivan Provedel", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ivan-provedel.webp", "noTop": true, "stats": {"atk": 8, "mid": 33, "def": 49, "gk": 83}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
-  {"n": "Manuel Akanji", "p": "D", "role": "CB", "alt": [], "nat": "Switzerland", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-akanji.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
-  {"n": "John Stones", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-john-stones.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
-  {"n": "André-Franck Zambo Anguissa", "p": "M", "role": "CM", "alt": [], "nat": "Cameroon", "era": "C", "r": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-andre-franck-zambo-anguissa.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 7.2}},
-  {"n": "Alex Meret", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alex-meret.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
-  {"n": "Manuel Locatelli", "p": "M", "role": "CDM", "alt": [], "nat": "Italy", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-locatelli.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Juventus", "league": "Serie A"},
-  {"n": "Mattéo Guendouzi", "p": "M", "role": "CDM", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matteo-guendouzi.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig"},
-  {"n": "Marco Carnesecchi", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 86, "ea_fc27": 86, "price": 2600000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marco-carnesecchi.webp", "noTop": true, "stats": {"atk": 11, "mid": 36, "def": 52, "gk": 86}, "isCustom": true, "club": "Atalanta", "league": "Serie A"},
-  {"n": "Rui Silva", "p": "G", "role": "GK", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rui-silva.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Sporting CP", "league": "Liga Portugal"},
-  {"n": "Stefan de Vrij", "p": "D", "role": "CB", "alt": [], "nat": "Netherlands", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stefan-de-vrij.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Panathinaikos", "league": "Super League Greece"},
-  {"n": "Vivian", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vivian.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Athletic Club", "league": "LaLiga"},
-  {"n": "Mile Svilar", "p": "G", "role": "GK", "alt": [], "nat": "Serbia", "era": "C", "r": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mile-svilar.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 84}, "isCustom": true, "club": "AS Roma", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Orkun Kökçü", "p": "M", "role": "CM", "alt": [], "nat": "Türkiye", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-orkun-kokcu.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig"},
-  {"n": "Dušan Vlahović", "p": "F", "role": "ST", "alt": [], "nat": "Serbia", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dusan-vlahovic.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig"},
-  {"n": "Alexander Nübel", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 80, "ea_fc27": 80, "price": 1700000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alexander-nubel.webp", "noTop": true, "stats": {"atk": 5, "mid": 30, "def": 46, "gk": 80}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig"},
-  {"n": "Wladimiro Falcone", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-wladimiro-falcone.webp", "noTop": true, "stats": {"atk": 9, "mid": 34, "def": 50, "gk": 84}, "isCustom": true, "club": "Lecce", "league": "Serie A"},
-  {"n": "Domenico Berardi", "p": "F", "role": "RW", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-domenico-berardi.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Sassuolo", "league": "Serie A"},
-  {"n": "David Neres", "p": "F", "role": "LW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-david-neres.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
-  {"n": "Florian Thauvin", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-florian-thauvin.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "RC Lens", "league": "Ligue 1"},
-  {"n": "Éderson", "p": "M", "role": "CM", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ederson.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Atalanta", "league": "Serie A"},
-  {"n": "Morgan Gibbs-White", "p": "M", "role": "CAM", "alt": [], "nat": "England", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morgan-gibbs-white.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League"},
-  {"n": "Kalidou Koulibaly", "p": "D", "role": "CB", "alt": [], "nat": "Senegal", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Hilal", "league": "Saudi Pro League"},
-  {"n": "Hakan Çalhanoğlu", "p": "M", "role": "CDM", "alt": [], "nat": "Türkiye", "era": "C", "r": 85, "ea_fc27": 85, "price": 3000000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-hakan-calhanoglu.webp", "noTop": true, "stats": {"atk": 78, "mid": 86, "def": 63, "gk": 10}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
-  {"n": "Federico Dimarco", "p": "D", "role": "LB", "alt": [], "nat": "Italy", "era": "C", "r": 86, "ea_fc27": 86, "price": 3120000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-federico-dimarco.webp", "noTop": true, "stats": {"atk": 48, "mid": 65, "def": 86, "gk": 11}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
-  {"n": "Giovanni Di Lorenzo", "p": "D", "role": "RB", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-giovanni-di-lorenzo.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
-  {"n": "Khéphren Thuram", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-khephren-thuram.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Juventus", "league": "Serie A"},
-  {"n": "Marcos Llorente", "p": "D", "role": "RB", "alt": [], "nat": "Spain", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marcos-llorente.webp", "noTop": true, "stats": {"atk": 47, "mid": 64, "def": 85, "gk": 10}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
-  {"n": "Tijjani Reijnders", "p": "M", "role": "CM", "alt": [], "nat": "Netherlands", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-tijjani-reijnders.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
-  {"n": "Kamil Grabara", "p": "G", "role": "GK", "alt": [], "nat": "Poland", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kamil-grabara.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Juventus", "league": "Serie A"},
-  {"n": "Romelu Lukaku", "p": "F", "role": "ST", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-romelu-lukaku.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig"},
-  {"n": "Dunga", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Brazil", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-dunga-inqyhl1.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 86, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Emmanuel Petit", "p": "M", "role": "CDM", "alt": ["LB", "CM"], "nat": "France", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-emmanuel-petit-fccefag.webp", "noTop": true, "stats": {"atk": 69, "mid": 86, "def": 86, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Frank Rijkaard", "p": "M", "role": "CDM", "alt": ["CB", "CM"], "nat": "Netherlands", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-frank-rijkaard-br2hprg.webp", "noTop": true, "stats": {"atk": 68, "mid": 86, "def": 86, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Xabi Alonso", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Spain", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-xabi-alonso-qhfr9s7.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Yaya Touré", "p": "M", "role": "CDM", "alt": ["CM", "CAM"], "nat": "Ivory Coast", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-yaya-toure-6doj23b.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Nemanja Vidić", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-nemanja-vidic-0w6cylw.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Sol Campbell", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Gianluca Zambrotta", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-gianluca-zambrotta-avh6cgo.webp", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "John Barnes", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-john-barnes-a29mmwt.webp", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Hernán Crespo", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-hernan-crespo-8jzchxt.webp", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
-  {"n": "Ian Wright", "p": "F", "role": "ST", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-ian-wright-zkl3h4g.webp", "noTop": true, "stats": {"atk": 90, "mid": 75, "def": 39, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Dean Henderson", "ar": "ديان هينديرسون", "p": "G", "role": "GK", "alt": [], "nat": "England", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dean-henderson.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League"},
+  {"n": "Jean-Philippe Mateta", "ar": "جيان فيليبي ماتيتا", "p": "F", "role": "ST", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jean-philippe-mateta.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League"},
+  {"n": "Konstantinos Fortounis", "ar": "كونستانتينوس فورتونيس", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece"},
+  {"n": "Remo Freuler", "ar": "ريمو فريولير", "p": "M", "role": "CDM", "alt": [], "nat": "Switzerland", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-remo-freuler.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece"},
+  {"n": "Jonathan Burkardt", "ar": "جوناتان بوركاردت", "p": "F", "role": "ST", "alt": [], "nat": "Germany", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jonathan-burkardt.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Eintracht Frankfurt", "league": "Bundesliga"},
+  {"n": "Riccardo Orsolini", "ar": "ريكاردو ورسوليني", "p": "M", "role": "RM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-riccardo-orsolini.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Bologna", "league": "Serie A"},
+  {"n": "Son Heung Min", "ar": "سون هيونج مين", "p": "F", "role": "LW", "alt": [], "nat": "Korea Republic", "era": "C", "r": 81, "ea_fc27": 81, "price": 2280000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-son-heung-min.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Los Angeles FC", "league": "MLS"},
+  {"n": "Kaoru Mitoma", "ar": "كاورو ميتوما", "p": "M", "role": "LM", "alt": [], "nat": "Japan", "era": "C", "r": 81, "ea_fc27": 81, "price": 2280000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kaoru-mitoma.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Brighton", "league": "Premier League"},
+  {"n": "Konrad Laimer", "ar": "كونراد لايمير", "p": "D", "role": "RB", "alt": [], "nat": "Austria", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konrad-laimer.webp", "noTop": true, "stats": {"atk": 47, "mid": 64, "def": 85, "gk": 10}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga"},
+  {"n": "Kim Min Jae", "ar": "كيم مين جاي", "p": "D", "role": "CB", "alt": [], "nat": "Korea Republic", "era": "C", "r": 83, "ea_fc27": 83, "price": 2760000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kim-min-jae.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga"},
+  {"n": "Rodrigo De Paul", "ar": "رودريجو دي بول", "p": "M", "role": "CM", "alt": [], "nat": "Argentina", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rodrigo-de-paul.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Inter Miami", "league": "MLS"},
+  {"n": "Mattia Zaccagni", "ar": "ماتيا زاكاجني", "p": "M", "role": "LM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mattia-zaccagni.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Lazio", "league": "Serie A"},
+  {"n": "Mikel Oyarzabal", "ar": "ميكيل ويارزابال", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-oyarzabal.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Real Sociedad", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Marc-André ter Stegen", "ar": "مارك أندريه تير شتيجن", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marc-andre-ter-stegen.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Ajax", "league": "Eredivisie"},
+  {"n": "Antony", "ar": "انتوني", "p": "F", "role": "RW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-antony.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Real Betis", "league": "LaLiga"},
+  {"n": "Murillo", "ar": "موريلو", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-murillo.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League"},
+  {"n": "Trincão", "ar": "ترينكاو", "p": "M", "role": "CAM", "alt": [], "nat": "Portugal", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-trincao.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
+  {"n": "Gerard Moreno", "ar": "جيرارد مورينو", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-gerard-moreno.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Villarreal", "league": "LaLiga"},
+  {"n": "Galeno", "ar": "جالينو", "p": "M", "role": "LM", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-galeno.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
+  {"n": "Danilo Pereira", "ar": "دانيلو بيريرا", "p": "D", "role": "CB", "alt": [], "nat": "Portugal", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-danilo-pereira.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Ittihad", "league": "Saudi Pro League"},
+  {"n": "Koen Casteels", "ar": "كوين كاستيلس", "p": "G", "role": "GK", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-koen-casteels.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
+  {"n": "Mateo Retegui", "ar": "ماتيو ريتيجوي", "p": "F", "role": "ST", "alt": [], "nat": "Italy", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mateo-retegui.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
+  {"n": "Mohamed Simakan", "ar": "محمد سيماكان", "p": "D", "role": "CB", "alt": [], "nat": "France", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mohamed-simakan.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Nassr", "league": "Saudi Pro League"},
+  {"n": "Yannick Carrasco", "ar": "يانيك كاراسكو", "p": "F", "role": "LW", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-yannick-carrasco.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Al Shabab", "league": "Saudi Pro League"},
+  {"n": "Ibañez", "ar": "يبانيز", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ibanez.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
+  {"n": "Nacho Fernández", "ar": "ناتشو فرنانديز", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-nacho-fernandez.webp", "noTop": true, "stats": {"atk": 43, "mid": 60, "def": 81, "gk": 6}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
+  {"n": "Iago Aspas", "ar": "ياجو اسباس", "p": "F", "role": "RW", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-iago-aspas.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Celta Vigo", "league": "LaLiga"},
+  {"n": "Vangelis Pavlidis", "ar": "فانجيليس بافليديس", "p": "F", "role": "ST", "alt": [], "nat": "Greece", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vangelis-pavlidis.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Benfica", "league": "Liga Portugal"},
+  {"n": "Matthias Ginter", "ar": "ماتياس جينتير", "p": "D", "role": "CB", "alt": [], "nat": "Germany", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matthias-ginter.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Freiburg", "league": "Bundesliga"},
+  {"n": "Edmond Tapsoba", "ar": "يدموند تابسوبا", "p": "D", "role": "CB", "alt": [], "nat": "Burkina Faso", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-edmond-tapsoba.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga"},
+  {"n": "Aleix García", "ar": "أليكس غارسيا", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-aleix-garcia.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga"},
+  {"n": "Grimaldo", "ar": "جريمالدو", "p": "M", "role": "LM", "alt": [], "nat": "Spain", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-grimaldo.webp", "noTop": true, "stats": {"atk": 78, "mid": 86, "def": 63, "gk": 10}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Ademola Lookman", "ar": "اديمولا لوكمان", "p": "F", "role": "ST", "alt": [], "nat": "Nigeria", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ademola-lookman.webp", "noTop": true, "stats": {"atk": 85, "mid": 74, "def": 38, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Morten Hjulmand", "ar": "مورتين هجولماند", "p": "M", "role": "CDM", "alt": [], "nat": "Denmark", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morten-hjulmand.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Pablo Barrios", "ar": "بابلو باريوس", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-pablo-barrios.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Koke", "ar": "كوكي", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-koke.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Robin Le Normand", "ar": "روبين لي نورماند", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-robin-le-normand.webp", "noTop": true, "stats": {"atk": 43, "mid": 60, "def": 81, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Amir Rrahmani", "ar": "امير راهماني", "p": "D", "role": "CB", "alt": [], "nat": "Kosovo", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-amir-rrahmani.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
+  {"n": "Stanislav Lobotka", "ar": "ستانيسلاف لوبوتكا", "p": "M", "role": "CM", "alt": [], "nat": "Slovakia", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stanislav-lobotka.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
+  {"n": "Ivan Provedel", "ar": "إيفان بروفيديل", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ivan-provedel.webp", "noTop": true, "stats": {"atk": 8, "mid": 33, "def": 49, "gk": 83}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
+  {"n": "Manuel Akanji", "ar": "مانويل اكانجي", "p": "D", "role": "CB", "alt": [], "nat": "Switzerland", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-akanji.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
+  {"n": "John Stones", "ar": "جون ستونيس", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-john-stones.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
+  {"n": "André-Franck Zambo Anguissa", "ar": "اندري فرانك زامبو انجويسا", "p": "M", "role": "CM", "alt": [], "nat": "Cameroon", "era": "C", "r": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-andre-franck-zambo-anguissa.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 7.2}},
+  {"n": "Alex Meret", "ar": "أليكس ميريت", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alex-meret.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
+  {"n": "Manuel Locatelli", "ar": "مانويل لوكاتيلي", "p": "M", "role": "CDM", "alt": [], "nat": "Italy", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-locatelli.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Juventus", "league": "Serie A"},
+  {"n": "Mattéo Guendouzi", "ar": "ماتيو جويندوزي", "p": "M", "role": "CDM", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matteo-guendouzi.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig"},
+  {"n": "Marco Carnesecchi", "ar": "ماركو كارنيسيكي", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 86, "ea_fc27": 86, "price": 2600000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marco-carnesecchi.webp", "noTop": true, "stats": {"atk": 11, "mid": 36, "def": 52, "gk": 86}, "isCustom": true, "club": "Atalanta", "league": "Serie A"},
+  {"n": "Rui Silva", "ar": "روي سيلفا", "p": "G", "role": "GK", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rui-silva.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Sporting CP", "league": "Liga Portugal"},
+  {"n": "Stefan de Vrij", "ar": "ستيفان دي فريج", "p": "D", "role": "CB", "alt": [], "nat": "Netherlands", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stefan-de-vrij.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Panathinaikos", "league": "Super League Greece"},
+  {"n": "Vivian", "ar": "فيفيان", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vivian.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Athletic Club", "league": "LaLiga"},
+  {"n": "Mile Svilar", "ar": "ميلي سفيلار", "p": "G", "role": "GK", "alt": [], "nat": "Serbia", "era": "C", "r": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mile-svilar.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 84}, "isCustom": true, "club": "AS Roma", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Orkun Kökçü", "ar": "وركون كوكو", "p": "M", "role": "CM", "alt": [], "nat": "Türkiye", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-orkun-kokcu.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig"},
+  {"n": "Dušan Vlahović", "ar": "دوسان فلاهوفيك", "p": "F", "role": "ST", "alt": [], "nat": "Serbia", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dusan-vlahovic.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig"},
+  {"n": "Alexander Nübel", "ar": "ألكسندر نوبيل", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 80, "ea_fc27": 80, "price": 1700000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alexander-nubel.webp", "noTop": true, "stats": {"atk": 5, "mid": 30, "def": 46, "gk": 80}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig"},
+  {"n": "Wladimiro Falcone", "ar": "فلاديميرو فالكوني", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-wladimiro-falcone.webp", "noTop": true, "stats": {"atk": 9, "mid": 34, "def": 50, "gk": 84}, "isCustom": true, "club": "Lecce", "league": "Serie A"},
+  {"n": "Domenico Berardi", "ar": "دومينيكو بيراردي", "p": "F", "role": "RW", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-domenico-berardi.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Sassuolo", "league": "Serie A"},
+  {"n": "David Neres", "ar": "ديفيد نيريس", "p": "F", "role": "LW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-david-neres.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
+  {"n": "Florian Thauvin", "ar": "فلوريان تاوفين", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-florian-thauvin.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "RC Lens", "league": "Ligue 1"},
+  {"n": "Éderson", "ar": "يديرسون", "p": "M", "role": "CM", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ederson.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Atalanta", "league": "Serie A"},
+  {"n": "Morgan Gibbs-White", "ar": "مورجان جيبس وايت", "p": "M", "role": "CAM", "alt": [], "nat": "England", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morgan-gibbs-white.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League"},
+  {"n": "Kalidou Koulibaly", "ar": "كاليدو كوليبالي", "p": "D", "role": "CB", "alt": [], "nat": "Senegal", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kalidou-koulibaly.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Hilal", "league": "Saudi Pro League"},
+  {"n": "Hakan Çalhanoğlu", "ar": "هاكان تشالهانوغلو", "p": "M", "role": "CDM", "alt": [], "nat": "Türkiye", "era": "C", "r": 85, "ea_fc27": 85, "price": 3000000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-hakan-calhanoglu.webp", "noTop": true, "stats": {"atk": 78, "mid": 86, "def": 63, "gk": 10}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
+  {"n": "Federico Dimarco", "ar": "فيديريكو ديماركو", "p": "D", "role": "LB", "alt": [], "nat": "Italy", "era": "C", "r": 86, "ea_fc27": 86, "price": 3120000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-federico-dimarco.webp", "noTop": true, "stats": {"atk": 48, "mid": 65, "def": 86, "gk": 11}, "isCustom": true, "club": "Inter Milan", "league": "Serie A"},
+  {"n": "Giovanni Di Lorenzo", "ar": "جيوفاني دي لورينزو", "p": "D", "role": "RB", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-giovanni-di-lorenzo.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Napoli", "league": "Serie A"},
+  {"n": "Khéphren Thuram", "ar": "خيفرين تورام", "p": "M", "role": "CM", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-khephren-thuram.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Juventus", "league": "Serie A"},
+  {"n": "Marcos Llorente", "ar": "ماركوس لورينتي", "p": "D", "role": "RB", "alt": [], "nat": "Spain", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marcos-llorente.webp", "noTop": true, "stats": {"atk": 47, "mid": 64, "def": 85, "gk": 10}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Tijjani Reijnders", "ar": "تيجاني رايندرز", "p": "M", "role": "CM", "alt": [], "nat": "Netherlands", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-tijjani-reijnders.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
+  {"n": "Kamil Grabara", "ar": "كاميل جرابارا", "p": "G", "role": "GK", "alt": [], "nat": "Poland", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kamil-grabara.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Juventus", "league": "Serie A"},
+  {"n": "Romelu Lukaku", "ar": "روميلو لوكاكو", "p": "F", "role": "ST", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-romelu-lukaku.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig"},
+  {"n": "Dunga", "ar": "دونجا", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Brazil", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-dunga-inqyhl1.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 86, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Emmanuel Petit", "ar": "يمانويل بيتيت", "p": "M", "role": "CDM", "alt": ["LB", "CM"], "nat": "France", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-emmanuel-petit-fccefag.webp", "noTop": true, "stats": {"atk": 69, "mid": 86, "def": 86, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Frank Rijkaard", "ar": "فرانك ريجكارد", "p": "M", "role": "CDM", "alt": ["CB", "CM"], "nat": "Netherlands", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-frank-rijkaard-br2hprg.webp", "noTop": true, "stats": {"atk": 68, "mid": 86, "def": 86, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Xabi Alonso", "ar": "تشابي ألونسو", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Spain", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-xabi-alonso-qhfr9s7.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Yaya Touré", "ar": "يايا توريه", "p": "M", "role": "CDM", "alt": ["CM", "CAM"], "nat": "Ivory Coast", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-yaya-toure-6doj23b.webp", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Nemanja Vidić", "ar": "نيمانجا فيديك", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-nemanja-vidic-0w6cylw.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Sol Campbell", "ar": "سول كامبيل", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Gianluca Zambrotta", "ar": "جيانلوكا زامبروتا", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-gianluca-zambrotta-avh6cgo.webp", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "John Barnes", "ar": "جون بارنيس", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-john-barnes-a29mmwt.webp", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Hernán Crespo", "ar": "هيرنان كريسبو", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-hernan-crespo-8jzchxt.webp", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
+  {"n": "Ian Wright", "ar": "إيان رايت", "p": "F", "role": "ST", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-ian-wright-zkl3h4g.webp", "noTop": true, "stats": {"atk": 90, "mid": 75, "def": 39, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0}},
   {
-    "n": "Dominik Livaković",
+    "n": "Dominik Livaković", "ar": "دومينيك ليفاكوفيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -7891,7 +7891,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Xavi Espart",
+    "n": "Xavi Espart", "ar": "كسافي يسبارت",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -7914,7 +7914,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Andreas Christensen",
+    "n": "Andreas Christensen", "ar": "اندرياس تشريستينسين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7937,7 +7937,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Gerard Martín",
+    "n": "Gerard Martín", "ar": "جيرارد مارتن",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7960,7 +7960,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Eric García",
+    "n": "Eric García", "ar": "إيريك جارسيا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -7983,7 +7983,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Brian Fariñas",
+    "n": "Brian Fariñas", "ar": "بريان فاريناس",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -8006,7 +8006,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marc Bernal",
+    "n": "Marc Bernal", "ar": "مارك بيرنال",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -8029,7 +8029,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Gabriel Jesus",
+    "n": "Gabriel Jesus", "ar": "جابرييل جيسوس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -8052,7 +8052,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Roony Bardghji",
+    "n": "Roony Bardghji", "ar": "روني باردغجي",
     "p": "F",
     "role": "RW",
     "alt": [],
@@ -8075,7 +8075,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jesse Bisiwu",
+    "n": "Jesse Bisiwu", "ar": "جيسي بيسيو",
     "p": "F",
     "role": "LW",
     "alt": [],
@@ -8098,7 +8098,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Hamza Abdelkarim",
+    "n": "Hamza Abdelkarim", "ar": "حمزة ابديلكاريم",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -8121,7 +8121,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ronald Araújo",
+    "n": "Ronald Araújo", "ar": "رونالد اراوجو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8144,7 +8144,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joan García",
+    "n": "Joan García", "ar": "جوان جارسيا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -8167,7 +8167,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pau Cubarsí",
+    "n": "Pau Cubarsí", "ar": "باو كوبارسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8190,7 +8190,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pedri",
+    "n": "Pedri", "ar": "بيدري",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -8213,7 +8213,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Rodri",
+    "n": "Rodri", "ar": "رودري",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -8236,7 +8236,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lamine Yamal",
+    "n": "Lamine Yamal", "ar": "لامين يامال",
     "p": "F",
     "role": "RW",
     "alt": [],
@@ -8259,7 +8259,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Raphinha",
+    "n": "Raphinha", "ar": "رافينيا",
     "p": "F",
     "role": "RW",
     "alt": [],
@@ -8282,7 +8282,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Thibaut Courtois",
+    "n": "Thibaut Courtois", "ar": "تيبو كورتوا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -8305,7 +8305,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jude Bellingham",
+    "n": "Jude Bellingham", "ar": "جود بيلينجهام",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -8328,7 +8328,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Federico Valverde",
+    "n": "Federico Valverde", "ar": "فيديريكو فالفيردي",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -8351,7 +8351,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Kylian Mbappé",
+    "n": "Kylian Mbappé", "ar": "كيليان إمبابي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -8374,7 +8374,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Álvaro Valles",
+    "n": "Álvaro Valles", "ar": "الفارو فاليس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -8398,7 +8398,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Diego Conde",
+    "n": "Diego Conde", "ar": "دييجو كوندي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -8422,7 +8422,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Héctor Bellerín",
+    "n": "Héctor Bellerín", "ar": "هيكتور بيليرين",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -8446,7 +8446,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Diego Llorente",
+    "n": "Diego Llorente", "ar": "دييجو لورينتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8470,7 +8470,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Natan",
+    "n": "Natan", "ar": "ناتان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8494,7 +8494,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marc Bartra",
+    "n": "Marc Bartra", "ar": "مارك بارترا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8518,7 +8518,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Fran García",
+    "n": "Fran García", "ar": "فران جارسيا",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -8542,7 +8542,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ángel Ortiz",
+    "n": "Ángel Ortiz", "ar": "أنخل أورتيز",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -8566,7 +8566,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Valentín Gómez",
+    "n": "Valentín Gómez", "ar": "فالينتين جوميز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8590,7 +8590,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Junior Firpo",
+    "n": "Junior Firpo", "ar": "جونيور فيربو",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -8614,7 +8614,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Facundo Bernal",
+    "n": "Facundo Bernal", "ar": "فاكوندو بيرنال",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -8638,7 +8638,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pablo Fornals",
+    "n": "Pablo Fornals", "ar": "بابلو فورنالس",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -8662,7 +8662,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Iker Losada",
+    "n": "Iker Losada", "ar": "يكير لوسادا",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -8686,7 +8686,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Álvaro Fidalgo",
+    "n": "Álvaro Fidalgo", "ar": "الفارو فيدالجو",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -8710,7 +8710,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Nelson Deossa",
+    "n": "Nelson Deossa", "ar": "نيلسون ديوسا",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -8734,7 +8734,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marc Roca",
+    "n": "Marc Roca", "ar": "مارك روكا",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -8758,7 +8758,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Cucho Hernández",
+    "n": "Cucho Hernández", "ar": "كوتشو هيرنانديز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -8782,7 +8782,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Abde Ezzalzouli",
+    "n": "Abde Ezzalzouli", "ar": "ابدي يزالزولي",
     "p": "F",
     "role": "LW",
     "alt": [],
@@ -8806,7 +8806,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Rodrigo Riquelme",
+    "n": "Rodrigo Riquelme", "ar": "رودريجو ريكويلمي",
     "p": "F",
     "role": "LW",
     "alt": [],
@@ -8830,7 +8830,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Troy Parrott",
+    "n": "Troy Parrott", "ar": "تروي باروت",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -8854,7 +8854,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Aitor Ruibal",
+    "n": "Aitor Ruibal", "ar": "ايتور رويبال",
     "p": "F",
     "role": "RW",
     "alt": [],
@@ -8878,7 +8878,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lee Kang-in",
+    "n": "Lee Kang-in", "ar": "لي كانج ين",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -8902,7 +8902,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jonathan David",
+    "n": "Jonathan David", "ar": "جوناتان ديفيد",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -8926,7 +8926,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marc Pubill",
+    "n": "Marc Pubill", "ar": "مارك بوبيل",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -8950,7 +8950,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jon Aramburu",
+    "n": "Jon Aramburu", "ar": "جون ارامبورو",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -8974,7 +8974,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Igor Zubeldia",
+    "n": "Igor Zubeldia", "ar": "يجور زوبيلديا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -8998,7 +8998,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jon Gorrotxategi",
+    "n": "Jon Gorrotxategi", "ar": "جون جوروتكساتيجي",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -9022,7 +9022,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Mamadou Sarr",
+    "n": "Mamadou Sarr", "ar": "مامادو سار",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -9046,7 +9046,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Héctor Fort",
+    "n": "Héctor Fort", "ar": "هيكتور فورت",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -9070,7 +9070,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Orri Óskarsson",
+    "n": "Orri Óskarsson", "ar": "وري وسكارسون",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9094,7 +9094,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ander Barrenetxea",
+    "n": "Ander Barrenetxea", "ar": "اندير بارينيتكسيا",
     "p": "F",
     "role": "LW",
     "alt": [],
@@ -9118,7 +9118,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Kike Salas",
+    "n": "Kike Salas", "ar": "كيكي سالاس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -9142,7 +9142,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "José Ángel Carmona",
+    "n": "José Ángel Carmona", "ar": "خوسيه أنخل كارمونا",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -9166,7 +9166,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Peque Fernández",
+    "n": "Peque Fernández", "ar": "بيكوي فرنانديز",
     "p": "M",
     "role": "CAM",
     "alt": [],
@@ -9190,7 +9190,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Giorgi Kochorashvili",
+    "n": "Giorgi Kochorashvili", "ar": "جيورجي كوتشوراشفيلي",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -9214,7 +9214,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Isaac Romero",
+    "n": "Isaac Romero", "ar": "يساك روميرو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9238,7 +9238,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Fábio Cardoso",
+    "n": "Fábio Cardoso", "ar": "فابيو كاردوسو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -9262,7 +9262,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jon Guridi",
+    "n": "Jon Guridi", "ar": "جون جوريدي",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -9286,7 +9286,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lucien Agoumé",
+    "n": "Lucien Agoumé", "ar": "لوسين اجومي",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -9310,7 +9310,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Youssouf Fofana",
+    "n": "Youssouf Fofana", "ar": "يوسوف فوفانا",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -9334,7 +9334,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Cesc Fàbregas",
+    "n": "Cesc Fàbregas", "ar": "سيسك فابريجاس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -9365,7 +9365,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Arjen Robben",
+    "n": "Arjen Robben", "ar": "أريين روبن",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -9395,7 +9395,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Davor Šuker",
+    "n": "Davor Šuker", "ar": "دافور سوكير",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9422,7 +9422,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Ahmed Hassan",
+    "n": "Ahmed Hassan", "ar": "أحمد حسن",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -9452,7 +9452,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Alfredo Di Stéfano",
+    "n": "Alfredo Di Stéfano", "ar": "ألفريدو دي ستيفانو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -9481,7 +9481,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "David Silva",
+    "n": "David Silva", "ar": "ديفيد سيلفا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9511,7 +9511,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Gerard Piqué",
+    "n": "Gerard Piqué", "ar": "جيرارد بيكيه",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -9538,7 +9538,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Eusébio",
+    "n": "Eusébio", "ar": "أوزيبيو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9565,7 +9565,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Jordi Alba",
+    "n": "Jordi Alba", "ar": "جوردي البا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -9594,7 +9594,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "George Weah",
+    "n": "George Weah", "ar": "جورج ويا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9621,7 +9621,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Hossam Hassan",
+    "n": "Hossam Hassan", "ar": "حسام حسن",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9648,7 +9648,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Lev Yashin",
+    "n": "Lev Yashin", "ar": "ليف ياشين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -9675,7 +9675,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Mohamed Barakat",
+    "n": "Mohamed Barakat", "ar": "محمد بركات",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9705,7 +9705,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Mohamed El Shenawy",
+    "n": "Mohamed El Shenawy", "ar": "محمد يل شيناوي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -9734,7 +9734,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Egyptian Premier League"
   },
   {
-    "n": "Romário",
+    "n": "Romário", "ar": "روماريو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9761,7 +9761,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Víctor Valdés",
+    "n": "Víctor Valdés", "ar": "فيكتور فالديس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -9788,7 +9788,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Patrick Kluivert",
+    "n": "Patrick Kluivert", "ar": "باتريك كلويفيرت",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -9815,7 +9815,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Pedro Rodríguez",
+    "n": "Pedro Rodríguez", "ar": "بيدرو رودريجيز",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -9845,7 +9845,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Wesley Sneijder",
+    "n": "Wesley Sneijder", "ar": "ويسلي سنيجدير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9876,7 +9876,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Mohamed Aboutrika",
+    "n": "Mohamed Aboutrika", "ar": "محمد أبو تريكة",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9906,7 +9906,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Michel Platini",
+    "n": "Michel Platini", "ar": "ميشيل بلاتيني",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9936,7 +9936,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Mesut Özil",
+    "n": "Mesut Özil", "ar": "ميسوت وزيل",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9966,7 +9966,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Jay-Jay Okocha",
+    "n": "Jay-Jay Okocha", "ar": "جاي جاي وكوتشا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -9997,7 +9997,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Javier Mascherano",
+    "n": "Javier Mascherano", "ar": "جافير ماشيرانو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -10026,7 +10026,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Ivan Rakitić",
+    "n": "Ivan Rakitić", "ar": "إيفان راكيتيتش",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -10056,7 +10056,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Essam El Hadary",
+    "n": "Essam El Hadary", "ar": "عصام الحضري",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -10083,7 +10083,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Dani Alves",
+    "n": "Dani Alves", "ar": "داني ألفيش",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -10112,7 +10112,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Luis Suárez",
+    "n": "Luis Suárez", "ar": "لويس سواريز",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -10143,7 +10143,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "David Villa",
+    "n": "David Villa", "ar": "ديفيد فيلا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -10172,7 +10172,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Marc Casadó",
+    "n": "Marc Casadó", "ar": "مارك كاسادو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -10203,7 +10203,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga 2"
   },
   {
-    "n": "Ansu Fati",
+    "n": "Ansu Fati", "ar": "انسو فاتي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -10236,7 +10236,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Emam Ashour",
+    "n": "Emam Ashour", "ar": "يمام اشور",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -10267,7 +10267,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Egyptian Premier League"
   },
   {
-    "n": "Zizo",
+    "n": "Zizo", "ar": "زيزو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10299,7 +10299,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Egyptian Premier League"
   },
   {
-    "n": "Hussein El Shahat",
+    "n": "Hussein El Shahat", "ar": "هوسين يل شاهات",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10331,7 +10331,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Egyptian Premier League"
   },
   {
-    "n": "Trézéguet",
+    "n": "Trézéguet", "ar": "تريزيجيه",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -10363,7 +10363,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Mostafa Mohamed",
+    "n": "Mostafa Mohamed", "ar": "مصطفى محمد",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -10392,7 +10392,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Mohamed Elneny",
+    "n": "Mohamed Elneny", "ar": "محمد النني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -10421,7 +10421,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Thomas Müller",
+    "n": "Thomas Müller", "ar": "توماس مولر",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -10452,7 +10452,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Karim Benzema",
+    "n": "Karim Benzema", "ar": "كريم بنزيما",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -10481,7 +10481,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Eden Hazard",
+    "n": "Eden Hazard", "ar": "إيدن هازارد",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -10511,7 +10511,7 @@ window.GG_CUSTOM_PLAYERS = [
     }
   },
   {
-    "n": "Riyad Mahrez",
+    "n": "Riyad Mahrez", "ar": "رياض محرز",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10543,7 +10543,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Qatar Stars League"
   },
   {
-    "n": "Dani Carvajal",
+    "n": "Dani Carvajal", "ar": "داني كارفاجال",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -10574,7 +10574,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Casemiro",
+    "n": "Casemiro", "ar": "كاسيميرو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -10605,7 +10605,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Iñaki Williams",
+    "n": "Iñaki Williams", "ar": "يناكي ويليامس",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10632,7 +10632,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Yuri Berchiche",
+    "n": "Yuri Berchiche", "ar": "يوري بيرتشيتشي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -10658,7 +10658,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Berenguer",
+    "n": "Berenguer", "ar": "بيرينجوير",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10686,7 +10686,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Guruzeta",
+    "n": "Guruzeta", "ar": "جوروزيتا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -10710,7 +10710,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Robert Navarro",
+    "n": "Robert Navarro", "ar": "روبرت نافارو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10738,7 +10738,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Hugo Rincón",
+    "n": "Hugo Rincón", "ar": "هوجو رينكون",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -10765,7 +10765,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Peio Canales",
+    "n": "Peio Canales", "ar": "بيو كاناليس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -10791,7 +10791,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Maroan",
+    "n": "Maroan", "ar": "ماروان",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -10815,7 +10815,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Álex Padilla",
+    "n": "Álex Padilla", "ar": "أليكس باديلا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -10839,7 +10839,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Johaneko",
+    "n": "Johaneko", "ar": "جوهانيكو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -10866,7 +10866,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Guido Rodríguez",
+    "n": "Guido Rodríguez", "ar": "جويدو رودريجيز",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -10892,7 +10892,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Stole Dimitrievski",
+    "n": "Stole Dimitrievski", "ar": "ستولي ديميتريفسكي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -10916,7 +10916,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Umar Sadiq",
+    "n": "Umar Sadiq", "ar": "ومار ساديك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -10940,7 +10940,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Moleiro",
+    "n": "Moleiro", "ar": "موليرو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -10968,7 +10968,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Nicolas Pépé",
+    "n": "Nicolas Pépé", "ar": "نيكولاس بيبي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -10996,7 +10996,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carlos Romero",
+    "n": "Carlos Romero", "ar": "كارلوس روميرو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -11022,7 +11022,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pape Gueye",
+    "n": "Pape Gueye", "ar": "بابي جاي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -11048,7 +11048,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ayoze",
+    "n": "Ayoze", "ar": "ايوزي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -11076,7 +11076,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Sergi Cardona",
+    "n": "Sergi Cardona", "ar": "سيرجي كاردونا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -11102,7 +11102,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Santi Comesaña",
+    "n": "Santi Comesaña", "ar": "سانتي كوميسانا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -11128,7 +11128,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Georges Mikautadze",
+    "n": "Georges Mikautadze", "ar": "جيورجيس ميكاوتادزي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -11152,7 +11152,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Juan Foyth",
+    "n": "Juan Foyth", "ar": "خوان فويت",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -11178,7 +11178,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Renato Veiga",
+    "n": "Renato Veiga", "ar": "ريناتو فيجا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -11202,7 +11202,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Santiago Mouriño",
+    "n": "Santiago Mouriño", "ar": "سانتياجو مورينو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -11228,7 +11228,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Luiz Júnior",
+    "n": "Luiz Júnior", "ar": "لويز جونيور",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -11252,7 +11252,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Tajon Buchanan",
+    "n": "Tajon Buchanan", "ar": "تاجون بوتشانان",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -11278,7 +11278,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Logan Costa",
+    "n": "Logan Costa", "ar": "لوجان كوستا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -11302,7 +11302,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ilias Akhomach",
+    "n": "Ilias Akhomach", "ar": "يلياس اخوماتش",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -11328,7 +11328,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pau Navarro",
+    "n": "Pau Navarro", "ar": "باو نافارو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -11355,7 +11355,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Alex Freeman",
+    "n": "Alex Freeman", "ar": "أليكس فريمان",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -11381,7 +11381,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Tani Oluwaseyi",
+    "n": "Tani Oluwaseyi", "ar": "تاني ولواسي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -11407,7 +11407,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "David Soria",
+    "n": "David Soria", "ar": "ديفيد سوريا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -11431,7 +11431,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Martín Satriano",
+    "n": "Martín Satriano", "ar": "مارتن ساتريانو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -11458,7 +11458,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Dakonam Djené",
+    "n": "Dakonam Djené", "ar": "داكونام دجيني",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -11486,7 +11486,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Zaid Romero",
+    "n": "Zaid Romero", "ar": "زايد روميرو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -11512,7 +11512,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Borja Mayoral",
+    "n": "Borja Mayoral", "ar": "بورجا مايورال",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -11536,7 +11536,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Orel Mangala",
+    "n": "Orel Mangala", "ar": "وريل مانجالا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -11562,7 +11562,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Terrats",
+    "n": "Terrats", "ar": "تيراتس",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -11590,7 +11590,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Kiko Femenía",
+    "n": "Kiko Femenía", "ar": "كيكو فيمينيا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -11618,7 +11618,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Davinchi",
+    "n": "Davinchi", "ar": "دافينتشي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -11644,7 +11644,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Álvaro García",
+    "n": "Álvaro García", "ar": "الفارو جارسيا",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -11672,7 +11672,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Andrei Rațiu",
+    "n": "Andrei Rațiu", "ar": "اندري راتيو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -11699,7 +11699,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Augusto Batalla",
+    "n": "Augusto Batalla", "ar": "اوجوستو باتالا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -11723,7 +11723,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Florian Lejeune",
+    "n": "Florian Lejeune", "ar": "فلوريان ليجيوني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -11747,7 +11747,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Pathé Ciss",
+    "n": "Pathé Ciss", "ar": "باتي سيس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -11774,7 +11774,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Luiz Felipe",
+    "n": "Luiz Felipe", "ar": "لويز فيليبي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -11798,7 +11798,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Iván Balliu",
+    "n": "Iván Balliu", "ar": "إيفان باليو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -11826,7 +11826,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Sergio Camello",
+    "n": "Sergio Camello", "ar": "سيرجيو كاميلو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -11852,7 +11852,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Giorgi Tsitaishvili",
+    "n": "Giorgi Tsitaishvili", "ar": "جيورجي تسيتايشفيلي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -11879,7 +11879,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Borja Iglesias",
+    "n": "Borja Iglesias", "ar": "بورجا يجليسياس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -11903,7 +11903,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ilaix Moriba",
+    "n": "Ilaix Moriba", "ar": "يلايكس موريبا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -11929,7 +11929,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carl Starfelt",
+    "n": "Carl Starfelt", "ar": "كارل ستارفيلت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -11953,7 +11953,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Javi Rueda",
+    "n": "Javi Rueda", "ar": "جافي رويدا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -11980,7 +11980,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Javi Rodríguez",
+    "n": "Javi Rodríguez", "ar": "جافي رودريجيز",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -12006,7 +12006,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ferran Jutglà",
+    "n": "Ferran Jutglà", "ar": "فيران جوتجلا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -12034,7 +12034,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Elliot Anderson",
+    "n": "Elliot Anderson", "ar": "إليوت أندرسون",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -12060,7 +12060,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jérémy Doku",
+    "n": "Jérémy Doku", "ar": "جيريمي دوكو",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -12088,7 +12088,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nico O'Reilly",
+    "n": "Nico O'Reilly", "ar": "نيكو و ريلي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -12115,7 +12115,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matheus Nunes",
+    "n": "Matheus Nunes", "ar": "ماتيوس نونيس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -12141,7 +12141,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Abdukodir Khusanov",
+    "n": "Abdukodir Khusanov", "ar": "ابدوكودير خوسانوف",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -12165,7 +12165,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Gerónimo Rulli",
+    "n": "Gerónimo Rulli", "ar": "جيرونيمو رولي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -12189,7 +12189,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Rico Lewis",
+    "n": "Rico Lewis", "ar": "ريكو لويس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -12217,7 +12217,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Vitor Reis",
+    "n": "Vitor Reis", "ar": "فيتور ريس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -12241,7 +12241,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcus Bettinelli",
+    "n": "Marcus Bettinelli", "ar": "ماركوس بيتينيلي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -12265,7 +12265,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Igor Thiago",
+    "n": "Igor Thiago", "ar": "يجور تياجو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -12289,7 +12289,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mamadou Sangaré",
+    "n": "Mamadou Sangaré", "ar": "مامادو سانجاري",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -12315,7 +12315,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Michael Kayode",
+    "n": "Michael Kayode", "ar": "مايكل كايودي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -12341,7 +12341,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Caoimhín Kelleher",
+    "n": "Caoimhín Kelleher", "ar": "كاويمهين كيليهير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -12365,7 +12365,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mathias Jensen",
+    "n": "Mathias Jensen", "ar": "ماتياس جينسين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -12392,7 +12392,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mikkel Damsgaard",
+    "n": "Mikkel Damsgaard", "ar": "ميكيل دامسجارد",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -12419,7 +12419,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dango Ouattara",
+    "n": "Dango Ouattara", "ar": "دانجو واتارا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -12447,7 +12447,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kevin Schade",
+    "n": "Kevin Schade", "ar": "كيفن شادي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -12474,7 +12474,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nathan Collins",
+    "n": "Nathan Collins", "ar": "ناثان كولينز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -12498,7 +12498,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Vitaly Janelt",
+    "n": "Vitaly Janelt", "ar": "فيتالي جانيلت",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -12524,7 +12524,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sepp van den Berg",
+    "n": "Sepp van den Berg", "ar": "سيب فان دين بيرج",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -12548,7 +12548,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Keane Lewis-Potter",
+    "n": "Keane Lewis-Potter", "ar": "كياني لويس بوتير",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -12576,7 +12576,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kristoffer Ajer",
+    "n": "Kristoffer Ajer", "ar": "كريستوفير اجير",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -12603,7 +12603,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Rico Henry",
+    "n": "Rico Henry", "ar": "ريكو هنري",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -12629,7 +12629,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jaidon Anthony",
+    "n": "Jaidon Anthony", "ar": "جايدون انتوني",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -12657,7 +12657,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Callum Wilson",
+    "n": "Callum Wilson", "ar": "كالوم ويلسون",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -12681,7 +12681,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Aaron Hickey",
+    "n": "Aaron Hickey", "ar": "آرون هيكي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -12709,7 +12709,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fábio Carvalho",
+    "n": "Fábio Carvalho", "ar": "فابيو كارفالهو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -12736,7 +12736,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Antoni Milambo",
+    "n": "Antoni Milambo", "ar": "انتوني ميلامبو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -12762,7 +12762,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Josh Dasilva",
+    "n": "Josh Dasilva", "ar": "جوش داسيلفا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -12788,7 +12788,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Hákon Valdimarsson",
+    "n": "Hákon Valdimarsson", "ar": "هاكون فالديمارسون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -12812,7 +12812,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jannik Schuster",
+    "n": "Jannik Schuster", "ar": "جانيك شوستير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -12836,7 +12836,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kaye Furo",
+    "n": "Kaye Furo", "ar": "كاي فورو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -12860,7 +12860,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kim Ji Soo",
+    "n": "Kim Ji Soo", "ar": "كيم جي سو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -12884,7 +12884,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Benjamin Fredrick",
+    "n": "Benjamin Fredrick", "ar": "بنجامين فريدريك",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -12910,7 +12910,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alex Scott",
+    "n": "Alex Scott", "ar": "أليكس سكوت",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -12937,7 +12937,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Adrien Truffert",
+    "n": "Adrien Truffert", "ar": "ادرين تروفيرت",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -12963,7 +12963,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Eli Junior Kroupi",
+    "n": "Eli Junior Kroupi", "ar": "يلي جونيور كروبي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -12989,7 +12989,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcus Tavernier",
+    "n": "Marcus Tavernier", "ar": "ماركوس تافيرنير",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -13017,7 +13017,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tyler Adams",
+    "n": "Tyler Adams", "ar": "تيلير ادامس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -13043,7 +13043,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Đorđe Petrović",
+    "n": "Đorđe Petrović", "ar": "دوردي بيتروفيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -13067,7 +13067,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Justin Kluivert",
+    "n": "Justin Kluivert", "ar": "جوستين كلويفيرت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -13094,7 +13094,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Bafodé Diakité",
+    "n": "Bafodé Diakité", "ar": "بافودي دياكيتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -13118,7 +13118,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ryan Christie",
+    "n": "Ryan Christie", "ar": "ريان تشريستي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -13144,7 +13144,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lewis Cook",
+    "n": "Lewis Cook", "ar": "لويس كوك",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -13171,7 +13171,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James Hill",
+    "n": "James Hill", "ar": "جيمس هيل",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -13197,7 +13197,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Amine Adli",
+    "n": "Amine Adli", "ar": "أمين ادلي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -13225,7 +13225,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "António Silva",
+    "n": "António Silva", "ar": "انتونيو سيلفا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -13249,7 +13249,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Juanlu Sánchez",
+    "n": "Juanlu Sánchez", "ar": "جوانلو سانشيز",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -13276,7 +13276,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "David Brooks",
+    "n": "David Brooks", "ar": "ديفيد بروكس",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -13302,7 +13302,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Álvaro Rodríguez",
+    "n": "Álvaro Rodríguez", "ar": "الفارو رودريجيز",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -13328,7 +13328,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Julián Araujo",
+    "n": "Julián Araujo", "ar": "خوليان اراوجو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -13354,7 +13354,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alex Tóth",
+    "n": "Alex Tóth", "ar": "أليكس توت",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -13380,7 +13380,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ben Gannon-Doak",
+    "n": "Ben Gannon-Doak", "ar": "بن جانون دواك",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -13406,7 +13406,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Fraser Forster",
+    "n": "Fraser Forster", "ar": "فراسير فورستير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -13430,7 +13430,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Max Aarons",
+    "n": "Max Aarons", "ar": "ماكس ارونس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -13456,7 +13456,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Julio Soler",
+    "n": "Julio Soler", "ar": "خوليو سولير",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -13482,7 +13482,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Daniel Jebbison",
+    "n": "Daniel Jebbison", "ar": "دانيال جيبيسون",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -13506,7 +13506,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Antonee Robinson",
+    "n": "Antonee Robinson", "ar": "انتوني روبينسون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -13532,7 +13532,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alex Iwobi",
+    "n": "Alex Iwobi", "ar": "أليكس يوبي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -13560,7 +13560,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Bernd Leno",
+    "n": "Bernd Leno", "ar": "بيرند لينو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -13584,7 +13584,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sander Berge",
+    "n": "Sander Berge", "ar": "ساندير بيرجي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -13610,7 +13610,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joachim Andersen",
+    "n": "Joachim Andersen", "ar": "جواتشيم انديرسين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -13634,7 +13634,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kenny Tete",
+    "n": "Kenny Tete", "ar": "كيني تيتي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -13660,7 +13660,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Calvin Bassey",
+    "n": "Calvin Bassey", "ar": "كالفين باسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -13684,7 +13684,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ryan Sessegnon",
+    "n": "Ryan Sessegnon", "ar": "ريان سيسيجنون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -13710,7 +13710,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Emile Smith Rowe",
+    "n": "Emile Smith Rowe", "ar": "يميلي سميث روي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -13738,7 +13738,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Rodrigo Muniz",
+    "n": "Rodrigo Muniz", "ar": "رودريجو مونيز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -13762,7 +13762,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Oscar Bobb",
+    "n": "Oscar Bobb", "ar": "أوسكار بوب",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -13790,7 +13790,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jorge Cuenca",
+    "n": "Jorge Cuenca", "ar": "خورخي كوينكا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -13814,7 +13814,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Timothy Castagne",
+    "n": "Timothy Castagne", "ar": "تيموتي كاستاجني",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -13840,7 +13840,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Josh King",
+    "n": "Josh King", "ar": "جوش كينج",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -13867,7 +13867,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tom Cairney",
+    "n": "Tom Cairney", "ar": "توم كايرني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -13893,7 +13893,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Shea Charles",
+    "n": "Shea Charles", "ar": "شيا تشارليس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -13919,7 +13919,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Benjamin Lecomte",
+    "n": "Benjamin Lecomte", "ar": "بنجامين ليكومتي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -13943,7 +13943,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Harrison Reed",
+    "n": "Harrison Reed", "ar": "هاريسون ريد",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -13969,7 +13969,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "César Palacios",
+    "n": "César Palacios", "ar": "سيسار بالاسيوس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -13996,7 +13996,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jonah Kusi-Asare",
+    "n": "Jonah Kusi-Asare", "ar": "جوناه كوسي اساري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -14020,7 +14020,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Daizen Maeda",
+    "n": "Daizen Maeda", "ar": "دايزين مايدا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -14048,7 +14048,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Saša Lukić",
+    "n": "Saša Lukić", "ar": "ساسا لوكيك",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -14074,7 +14074,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kjell Scherpen",
+    "n": "Kjell Scherpen", "ar": "كجيل شيربين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -14098,7 +14098,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jaden Philogene",
+    "n": "Jaden Philogene", "ar": "جادين فيلوجيني",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -14126,7 +14126,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Leif Davis",
+    "n": "Leif Davis", "ar": "ليف دافيس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -14152,7 +14152,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Abdul Fatawu",
+    "n": "Abdul Fatawu", "ar": "ابدول فاتاو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -14178,7 +14178,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jack Clarke",
+    "n": "Jack Clarke", "ar": "جاك كلارك",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -14204,7 +14204,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dara O'Shea",
+    "n": "Dara O'Shea", "ar": "دارا و شيا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -14228,7 +14228,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Issa Diop",
+    "n": "Issa Diop", "ar": "يسا ديوب",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -14252,7 +14252,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Emersonn",
+    "n": "Emersonn", "ar": "يميرسون",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -14276,7 +14276,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jacob Greaves",
+    "n": "Jacob Greaves", "ar": "جاكوب جريافيس",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -14302,7 +14302,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Cédric Kipré",
+    "n": "Cédric Kipré", "ar": "سيدريك كيبري",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -14326,7 +14326,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcelino Núñez",
+    "n": "Marcelino Núñez", "ar": "مارسيلينو نونيز",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -14353,7 +14353,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Christian Walton",
+    "n": "Christian Walton", "ar": "كريستيان والتون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -14377,7 +14377,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Darnell Furlong",
+    "n": "Darnell Furlong", "ar": "دارنيل فورلونج",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -14403,7 +14403,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Abdoul Ouattara",
+    "n": "Abdoul Ouattara", "ar": "ابدول واتارا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -14431,7 +14431,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jack Taylor",
+    "n": "Jack Taylor", "ar": "جاك تايلور",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -14458,7 +14458,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Anis Mehmeti",
+    "n": "Anis Mehmeti", "ar": "انيس ميهميتي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -14486,7 +14486,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kasey McAteer",
+    "n": "Kasey McAteer", "ar": "كاسي مكاتير",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -14514,7 +14514,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alex Palmer",
+    "n": "Alex Palmer", "ar": "أليكس بالمير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -14538,7 +14538,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Chuba Akpom",
+    "n": "Chuba Akpom", "ar": "تشوبا اكبوم",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -14564,7 +14564,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sindre Walle Egeli",
+    "n": "Sindre Walle Egeli", "ar": "سيندري والي يجيلي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -14590,7 +14590,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ousmane Diomande",
+    "n": "Ousmane Diomande", "ar": "وسماني ديوماندي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -14614,7 +14614,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Neco Williams",
+    "n": "Neco Williams", "ar": "نيكو ويليامس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -14640,7 +14640,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ola Aina",
+    "n": "Ola Aina", "ar": "ولا اينا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -14666,7 +14666,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Xaver Schlager",
+    "n": "Xaver Schlager", "ar": "كسافير شلاجير",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -14692,7 +14692,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nicolás Domínguez",
+    "n": "Nicolás Domínguez", "ar": "نيكولاس دومينجويز",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -14720,7 +14720,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ibrahim Sangaré",
+    "n": "Ibrahim Sangaré", "ar": "إبراهيم سانجاري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -14746,7 +14746,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Callum Hudson-Odoi",
+    "n": "Callum Hudson-Odoi", "ar": "كالوم هودسون ودوي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -14772,7 +14772,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Arnaud Kalimuendo",
+    "n": "Arnaud Kalimuendo", "ar": "ارناود كاليمويندو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -14800,7 +14800,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dan Ndoye",
+    "n": "Dan Ndoye", "ar": "دان ندوي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -14828,7 +14828,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Igor Jesus",
+    "n": "Igor Jesus", "ar": "يجور جيسوس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -14852,7 +14852,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nicolò Savona",
+    "n": "Nicolò Savona", "ar": "نيكولو سافونا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -14878,7 +14878,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ryan Yates",
+    "n": "Ryan Yates", "ar": "ريان ياتيس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -14904,7 +14904,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jair Cunha",
+    "n": "Jair Cunha", "ar": "جاير كونها",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -14928,7 +14928,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Luca Netz",
+    "n": "Luca Netz", "ar": "لوكا نيتز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -14955,7 +14955,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James McAtee",
+    "n": "James McAtee", "ar": "جيمس مكاتي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -14983,7 +14983,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "John Victor",
+    "n": "John Victor", "ar": "جون فيكتور",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -15007,7 +15007,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Steven Benda",
+    "n": "Steven Benda", "ar": "ستيفن بيندا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -15031,7 +15031,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Harry Wilson",
+    "n": "Harry Wilson", "ar": "هاري ويلسون",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -15058,7 +15058,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Anton Stach",
+    "n": "Anton Stach", "ar": "انتون ستاتش",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -15084,7 +15084,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ethan Ampadu",
+    "n": "Ethan Ampadu", "ar": "يتان امبادو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -15110,7 +15110,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James Trafford",
+    "n": "James Trafford", "ar": "جيمس ترافورد",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -15134,7 +15134,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dominic Calvert-Lewin",
+    "n": "Dominic Calvert-Lewin", "ar": "دومينيك كالفيرت ليوين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -15158,7 +15158,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Gabriel Gudmundsson",
+    "n": "Gabriel Gudmundsson", "ar": "جابرييل جودموندسون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -15184,7 +15184,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Noah Okafor",
+    "n": "Noah Okafor", "ar": "نواه وكافور",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -15212,7 +15212,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jaka Bijol",
+    "n": "Jaka Bijol", "ar": "جاكا بيجول",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -15236,7 +15236,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joe Rodon",
+    "n": "Joe Rodon", "ar": "جو رودون",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -15260,7 +15260,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ao Tanaka",
+    "n": "Ao Tanaka", "ar": "او تاناكا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -15286,7 +15286,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Brenden Aaronson",
+    "n": "Brenden Aaronson", "ar": "بريندين ارونسون",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -15314,7 +15314,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jayden Bogle",
+    "n": "Jayden Bogle", "ar": "جايدين بوجلي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -15340,7 +15340,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James Justin",
+    "n": "James Justin", "ar": "جيمس جوستين",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -15367,7 +15367,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sean Longstaff",
+    "n": "Sean Longstaff", "ar": "سيان لونجستاف",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -15393,7 +15393,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lukas Nmecha",
+    "n": "Lukas Nmecha", "ar": "لوكاس نميتشا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -15417,7 +15417,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Daniel James",
+    "n": "Daniel James", "ar": "دانيال جيمس",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -15443,7 +15443,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ilia Gruev",
+    "n": "Ilia Gruev", "ar": "يليا جرويف",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -15469,7 +15469,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tarik Muharemović",
+    "n": "Tarik Muharemović", "ar": "تاريك موهاريموفيك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -15493,7 +15493,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jayden Lienou",
+    "n": "Jayden Lienou", "ar": "جايدين لينو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -15519,7 +15519,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Konstantinos Tzolakis",
+    "n": "Konstantinos Tzolakis", "ar": "كونستانتينوس تزولاكيس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -15543,7 +15543,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Hidemasa Morita",
+    "n": "Hidemasa Morita", "ar": "هيديماسا موريتا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -15569,7 +15569,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nobel Mendy",
+    "n": "Nobel Mendy", "ar": "نوبيل ميندي",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -15595,7 +15595,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Oli McBurnie",
+    "n": "Oli McBurnie", "ar": "ولي مكبورني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -15619,7 +15619,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Elliot Stroud",
+    "n": "Elliot Stroud", "ar": "يليوت سترود",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -15646,7 +15646,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joe Gelhardt",
+    "n": "Joe Gelhardt", "ar": "جو جيلهاردت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -15674,7 +15674,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mohamed Belloumi",
+    "n": "Mohamed Belloumi", "ar": "محمد بيلومي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -15700,7 +15700,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ryan Giles",
+    "n": "Ryan Giles", "ar": "ريان جيليس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -15726,7 +15726,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Regan Slater",
+    "n": "Regan Slater", "ar": "ريجان سلاتير",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -15752,7 +15752,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Paddy McNair",
+    "n": "Paddy McNair", "ar": "بادي مكناير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -15776,7 +15776,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matt Targett",
+    "n": "Matt Targett", "ar": "مات تارجيت",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -15803,7 +15803,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "John Egan",
+    "n": "John Egan", "ar": "جون يجان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -15827,7 +15827,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matt Crooks",
+    "n": "Matt Crooks", "ar": "مات كروكس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -15854,7 +15854,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lucas Gourna-Douath",
+    "n": "Lucas Gourna-Douath", "ar": "لوكاس جورنا دوات",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -15880,7 +15880,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Óscar Zambrano",
+    "n": "Óscar Zambrano", "ar": "أوسكار زامبرانو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -15906,7 +15906,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lewie Coyle",
+    "n": "Lewie Coyle", "ar": "ليوي كويلي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -15934,7 +15934,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Semi Ajayi",
+    "n": "Semi Ajayi", "ar": "سيمي اجاي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -15958,7 +15958,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Abdülkadir Ömür",
+    "n": "Abdülkadir Ömür", "ar": "ابدولكادير ومور",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -15986,7 +15986,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jens Hjertø-Dahl",
+    "n": "Jens Hjertø-Dahl", "ar": "جينس هجيرتو داهل",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -16012,7 +16012,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kieran Dowell",
+    "n": "Kieran Dowell", "ar": "كيران دويل",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -16040,7 +16040,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lucas Herrington",
+    "n": "Lucas Herrington", "ar": "لوكاس هيرينجتون",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -16064,7 +16064,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Carl Rushworth",
+    "n": "Carl Rushworth", "ar": "كارل روشورت",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -16088,7 +16088,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matt Grimes",
+    "n": "Matt Grimes", "ar": "مات جريميس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -16114,7 +16114,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Frank Onyeka",
+    "n": "Frank Onyeka", "ar": "فرانك ونيكا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -16140,7 +16140,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jack Rudoni",
+    "n": "Jack Rudoni", "ar": "جاك رودوني",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -16167,7 +16167,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Milan van Ewijk",
+    "n": "Milan van Ewijk", "ar": "ميلان فان يويجك",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -16193,7 +16193,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ephron Mason-Clark",
+    "n": "Ephron Mason-Clark", "ar": "يفرون ميسون كلارك",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -16219,7 +16219,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tatsuhiro Sakamoto",
+    "n": "Tatsuhiro Sakamoto", "ar": "تاتسوهيرو ساكاموتو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -16245,7 +16245,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Bobby Thomas",
+    "n": "Bobby Thomas", "ar": "بوبي توماس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -16269,7 +16269,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Aurèle Amenda",
+    "n": "Aurèle Amenda", "ar": "اوريلي اميندا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -16295,7 +16295,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Victor Torp",
+    "n": "Victor Torp", "ar": "فيكتور تورب",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -16322,7 +16322,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Brandon Thomas-Asante",
+    "n": "Brandon Thomas-Asante", "ar": "براندون توماس اسانتي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -16350,7 +16350,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jay Dasilva",
+    "n": "Jay Dasilva", "ar": "جاي داسيلفا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -16376,7 +16376,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Loum Tchaouna",
+    "n": "Loum Tchaouna", "ar": "لوم تشاونا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -16403,7 +16403,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kaine Kesler-Hayden",
+    "n": "Kaine Kesler-Hayden", "ar": "كايني كيسلير هايدين",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -16431,7 +16431,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ellis Simms",
+    "n": "Ellis Simms", "ar": "يليس سيمس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -16455,7 +16455,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joel Latibeaudiere",
+    "n": "Joel Latibeaudiere", "ar": "جويل لاتيبياوديري",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -16481,7 +16481,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Adam Wharton",
+    "n": "Adam Wharton", "ar": "آدم وهارتون",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -16507,7 +16507,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ismaïla Sarr",
+    "n": "Ismaïla Sarr", "ar": "يسمايلا سار",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -16533,7 +16533,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Chris Richards",
+    "n": "Chris Richards", "ar": "كريس ريتشاردس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -16557,7 +16557,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Daichi Kamada",
+    "n": "Daichi Kamada", "ar": "دايتشي كامادا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -16583,7 +16583,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tyrick Mitchell",
+    "n": "Tyrick Mitchell", "ar": "تيريك ميتشيل",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -16609,7 +16609,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Yeremy Pino",
+    "n": "Yeremy Pino", "ar": "يريمي بينو",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -16637,7 +16637,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Anan Khalaili",
+    "n": "Anan Khalaili", "ar": "انان خالايلي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -16664,7 +16664,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Walter Benítez",
+    "n": "Walter Benítez", "ar": "والتير بينيتيز",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -16688,7 +16688,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Evann Guessand",
+    "n": "Evann Guessand", "ar": "يفان جويساند",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -16715,7 +16715,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jørgen Strand Larsen",
+    "n": "Jørgen Strand Larsen", "ar": "جورجين ستراند لارسين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -16739,7 +16739,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Will Hughes",
+    "n": "Will Hughes", "ar": "ويل هيوز",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -16765,7 +16765,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jefferson Lerma",
+    "n": "Jefferson Lerma", "ar": "جيفيرسون ليرما",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -16792,7 +16792,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dwight McNeil",
+    "n": "Dwight McNeil", "ar": "دويغت مكنيل",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -16819,7 +16819,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Cheick Doucouré",
+    "n": "Cheick Doucouré", "ar": "تشيك دوكوري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -16845,7 +16845,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Takehiro Tomiyasu",
+    "n": "Takehiro Tomiyasu", "ar": "تاكيهيرو تومياسو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -16873,7 +16873,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jaydee Canvot",
+    "n": "Jaydee Canvot", "ar": "جايدي كانفوت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -16897,7 +16897,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Eddie Nketiah",
+    "n": "Eddie Nketiah", "ar": "يدي نكيتياه",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -16921,7 +16921,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Chadi Riad",
+    "n": "Chadi Riad", "ar": "تشادي رياض",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -16945,7 +16945,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kiernan Dewsbury-Hall",
+    "n": "Kiernan Dewsbury-Hall", "ar": "كيرنان ديوسبوري هول",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -16972,7 +16972,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James Tarkowski",
+    "n": "James Tarkowski", "ar": "جيمس تاركوسكي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -16996,7 +16996,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Christian Nørgaard",
+    "n": "Christian Nørgaard", "ar": "كريستيان نورجارد",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -17022,7 +17022,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jarrad Branthwaite",
+    "n": "Jarrad Branthwaite", "ar": "جاراد برانتوايتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -17046,7 +17046,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Hayden Hackney",
+    "n": "Hayden Hackney", "ar": "هايدين هاكني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -17073,7 +17073,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Vitaliy Mykolenko",
+    "n": "Vitaliy Mykolenko", "ar": "فيتالي ميكولينكو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -17099,7 +17099,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jake O'Brien",
+    "n": "Jake O'Brien", "ar": "جاكي و برين",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -17126,7 +17126,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Thierno Barry",
+    "n": "Thierno Barry", "ar": "تيرنو باري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -17150,7 +17150,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Michael Keane",
+    "n": "Michael Keane", "ar": "مايكل كياني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -17174,7 +17174,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Merlin Röhl",
+    "n": "Merlin Röhl", "ar": "ميرلين روهل",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -17201,7 +17201,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tyler Dibling",
+    "n": "Tyler Dibling", "ar": "تيلير ديبلينج",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -17228,7 +17228,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Harrison Armstrong",
+    "n": "Harrison Armstrong", "ar": "هاريسون ارمسترونج",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -17255,7 +17255,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mark Travers",
+    "n": "Mark Travers", "ar": "مارك ترافيرس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -17279,7 +17279,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tyrique George",
+    "n": "Tyrique George", "ar": "تيريكوي جورج",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -17307,7 +17307,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tom King",
+    "n": "Tom King", "ar": "توم كينج",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -17331,7 +17331,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Robin Roefs",
+    "n": "Robin Roefs", "ar": "روبين رويفس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -17355,7 +17355,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nordi Mukiele",
+    "n": "Nordi Mukiele", "ar": "نوردي موكيلي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -17382,7 +17382,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Omar Alderete",
+    "n": "Omar Alderete", "ar": "عمر الديريتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -17406,7 +17406,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Noah Sadiki",
+    "n": "Noah Sadiki", "ar": "نواه ساديكي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -17433,7 +17433,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Enzo Le Fée",
+    "n": "Enzo Le Fée", "ar": "ينزو لي في",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -17461,7 +17461,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Thomas Meunier",
+    "n": "Thomas Meunier", "ar": "توماس ميونير",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -17487,7 +17487,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Trai Hume",
+    "n": "Trai Hume", "ar": "تراي هومي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -17514,7 +17514,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Brian Brobbey",
+    "n": "Brian Brobbey", "ar": "بريان بروبي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -17538,7 +17538,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Habib Diarra",
+    "n": "Habib Diarra", "ar": "هابيب ديارا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -17564,7 +17564,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Chemsdine Talbi",
+    "n": "Chemsdine Talbi", "ar": "تشيمسديني تالبي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -17592,7 +17592,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Wilson Isidor",
+    "n": "Wilson Isidor", "ar": "ويلسون يسيدور",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -17616,7 +17616,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Chris Rigg",
+    "n": "Chris Rigg", "ar": "كريس ريج",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -17643,7 +17643,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Luke O'Nien",
+    "n": "Luke O'Nien", "ar": "لوكي و نين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -17667,7 +17667,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nilson Angulo",
+    "n": "Nilson Angulo", "ar": "نيلسون انجولو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -17695,7 +17695,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alan Browne",
+    "n": "Alan Browne", "ar": "الان بروني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -17723,7 +17723,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jocelin Ta Bi",
+    "n": "Jocelin Ta Bi", "ar": "جوسيلين تا بي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -17749,7 +17749,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lewis Hall",
+    "n": "Lewis Hall", "ar": "لويس هول",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -17773,7 +17773,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tino Livramento",
+    "n": "Tino Livramento", "ar": "تينو ليفرامينتو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -17801,7 +17801,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Malick Thiaw",
+    "n": "Malick Thiaw", "ar": "ماليك تياو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -17825,7 +17825,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joelinton",
+    "n": "Joelinton", "ar": "جويلينتون",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -17851,7 +17851,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Harvey Barnes",
+    "n": "Harvey Barnes", "ar": "هارفي بارنيس",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -17879,7 +17879,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Yoane Wissa",
+    "n": "Yoane Wissa", "ar": "يواني ويسا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -17903,7 +17903,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Anthony Elanga",
+    "n": "Anthony Elanga", "ar": "انتوني يلانجا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -17929,7 +17929,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dan Burn",
+    "n": "Dan Burn", "ar": "دان بورن",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -17955,7 +17955,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jacob Ramsey",
+    "n": "Jacob Ramsey", "ar": "جاكوب رامسي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -17983,7 +17983,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nick Pope",
+    "n": "Nick Pope", "ar": "نيك بوبي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -18007,7 +18007,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Bazoumana Touré",
+    "n": "Bazoumana Touré", "ar": "بازومانا توريه",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -18035,7 +18035,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lewis Miley",
+    "n": "Lewis Miley", "ar": "لويس ميلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -18063,7 +18063,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lukáš Horníček",
+    "n": "Lukáš Horníček", "ar": "لوكاس هورنيسيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -18087,7 +18087,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Amar Dedić",
+    "n": "Amar Dedić", "ar": "امار ديديك",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -18111,7 +18111,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joe Willock",
+    "n": "Joe Willock", "ar": "جو ويلوك",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -18137,7 +18137,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "William Osula",
+    "n": "William Osula", "ar": "ويليام وسولا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -18161,7 +18161,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Sean Steur",
+    "n": "Sean Steur", "ar": "سيان ستيور",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -18188,7 +18188,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Aladji Bamba",
+    "n": "Aladji Bamba", "ar": "الادجي بامبا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -18214,7 +18214,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ewen Jaouen",
+    "n": "Ewen Jaouen", "ar": "يوين جاوين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -18238,7 +18238,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "John McGinn",
+    "n": "John McGinn", "ar": "جون مكجين",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -18266,7 +18266,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Amadou Onana",
+    "n": "Amadou Onana", "ar": "امادو ونانا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -18292,7 +18292,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matty Cash",
+    "n": "Matty Cash", "ar": "ماتي كاش",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -18318,7 +18318,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Pau Torres",
+    "n": "Pau Torres", "ar": "باو توريس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -18342,7 +18342,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Johan Manzambi",
+    "n": "Johan Manzambi", "ar": "جوهان مانزامبي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -18369,7 +18369,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Emiliano Buendía",
+    "n": "Emiliano Buendía", "ar": "يميليانو بوينديا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -18397,7 +18397,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ian Maatsen",
+    "n": "Ian Maatsen", "ar": "إيان ماتسين",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -18423,7 +18423,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matteo Ruggeri",
+    "n": "Matteo Ruggeri", "ar": "ماتيو روجيري",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -18449,7 +18449,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "João Gomes",
+    "n": "João Gomes", "ar": "جواو جوميس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -18475,7 +18475,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Aaron Wan-Bissaka",
+    "n": "Aaron Wan-Bissaka", "ar": "آرون وان بيساكا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -18501,7 +18501,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marco Bizot",
+    "n": "Marco Bizot", "ar": "ماركو بيزوت",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -18525,7 +18525,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ross Barkley",
+    "n": "Ross Barkley", "ar": "روس باركلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -18552,7 +18552,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alejandro Garnacho",
+    "n": "Alejandro Garnacho", "ar": "اليجاندرو جارناتشو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -18578,7 +18578,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tammy Abraham",
+    "n": "Tammy Abraham", "ar": "تامي ابراهام",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -18602,7 +18602,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Victor Lindelöf",
+    "n": "Victor Lindelöf", "ar": "فيكتور لينديلوف",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -18626,7 +18626,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tyrone Mings",
+    "n": "Tyrone Mings", "ar": "تيروني مينجس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -18650,7 +18650,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Zion Suzuki",
+    "n": "Zion Suzuki", "ar": "زيون سوزوكي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -18674,7 +18674,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lamare Bogarde",
+    "n": "Lamare Bogarde", "ar": "لاماري بوجاردي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -18701,7 +18701,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alysson",
+    "n": "Alysson", "ar": "اليسون",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -18727,7 +18727,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Modou Kéba Cissé",
+    "n": "Modou Kéba Cissé", "ar": "مودو كيبا سيسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -18751,7 +18751,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "George Hemmings",
+    "n": "George Hemmings", "ar": "جورج هيمينجس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -18778,7 +18778,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Brian Madjo",
+    "n": "Brian Madjo", "ar": "بريان مادجو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -18802,7 +18802,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Bart Verbruggen",
+    "n": "Bart Verbruggen", "ar": "بارت فيربروجين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -18826,7 +18826,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Luka Vušković",
+    "n": "Luka Vušković", "ar": "لوكا فوسكوفيك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -18850,7 +18850,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ferdi Kadıoğlu",
+    "n": "Ferdi Kadıoğlu", "ar": "فيردي كاديوجلو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -18877,7 +18877,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Yankuba Minteh",
+    "n": "Yankuba Minteh", "ar": "يانكوبا مينتيه",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -18905,7 +18905,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Yasin Ayari",
+    "n": "Yasin Ayari", "ar": "ياسين اياري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -18931,7 +18931,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mats Wieffer",
+    "n": "Mats Wieffer", "ar": "ماتس ويفير",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -18959,7 +18959,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Pascal Groß",
+    "n": "Pascal Groß", "ar": "باسكال جروس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -18985,7 +18985,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Maxim De Cuyper",
+    "n": "Maxim De Cuyper", "ar": "ماكسيم دي كويبير",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -19011,7 +19011,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Diego Gómez",
+    "n": "Diego Gómez", "ar": "دييجو جوميز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -19039,7 +19039,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Olivier Boscagli",
+    "n": "Olivier Boscagli", "ar": "وليفير بوسكاجلي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19063,7 +19063,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Georginio Rutter",
+    "n": "Georginio Rutter", "ar": "جيورجينيو روتير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -19089,7 +19089,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Matt O'Riley",
+    "n": "Matt O'Riley", "ar": "مات و ريلي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -19116,7 +19116,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lewis Dunk",
+    "n": "Lewis Dunk", "ar": "لويس دونك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19140,7 +19140,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Pascal Struijk",
+    "n": "Pascal Struijk", "ar": "باسكال سترويجك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19164,7 +19164,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Evan Ferguson",
+    "n": "Evan Ferguson", "ar": "يفان فيرجوسون",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -19190,7 +19190,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jason Steele",
+    "n": "Jason Steele", "ar": "جاسون ستيلي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -19214,7 +19214,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ibrahim Osman",
+    "n": "Ibrahim Osman", "ar": "إبراهيم وسمان",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -19242,7 +19242,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Malick Yalcouyé",
+    "n": "Malick Yalcouyé", "ar": "ماليك يالكوي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -19270,7 +19270,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mark O'Mahony",
+    "n": "Mark O'Mahony", "ar": "مارك و ماهوني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -19294,7 +19294,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tom McGill",
+    "n": "Tom McGill", "ar": "توم مكجيل",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -19318,7 +19318,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Riccardo Calafiori",
+    "n": "Riccardo Calafiori", "ar": "ريكاردو كالافيوري",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -19345,7 +19345,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Christos Tzolis",
+    "n": "Christos Tzolis", "ar": "تشريستوس تزوليس",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -19371,7 +19371,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Noni Madueke",
+    "n": "Noni Madueke", "ar": "نوني مادويكي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -19397,7 +19397,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kepa",
+    "n": "Kepa", "ar": "كيبا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -19421,7 +19421,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Myles Lewis-Skelly",
+    "n": "Myles Lewis-Skelly", "ar": "ميليس لويس سكيلي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -19448,7 +19448,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Cristhian Mosquera",
+    "n": "Cristhian Mosquera", "ar": "كريستيان موسكويرا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -19474,7 +19474,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Illan Meslier",
+    "n": "Illan Meslier", "ar": "يلان ميسلير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -19498,7 +19498,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "João Pedro",
+    "n": "João Pedro", "ar": "جواو بيدرو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -19524,7 +19524,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Maxence Lacroix",
+    "n": "Maxence Lacroix", "ar": "ماكسينسي لاكرويكس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19548,7 +19548,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Pedro Neto",
+    "n": "Pedro Neto", "ar": "بيدرو نيتو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -19576,7 +19576,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Levi Colwill",
+    "n": "Levi Colwill", "ar": "ليفي كولويل",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19600,7 +19600,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Danny Welbeck",
+    "n": "Danny Welbeck", "ar": "داني ويلبيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -19624,7 +19624,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Pep Chavarría",
+    "n": "Pep Chavarría", "ar": "بيب تشافاريا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -19650,7 +19650,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Malo Gusto",
+    "n": "Malo Gusto", "ar": "مالو جوستو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -19676,7 +19676,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Valentín Barco",
+    "n": "Valentín Barco", "ar": "فالينتين باركو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -19702,7 +19702,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Wesley Fofana",
+    "n": "Wesley Fofana", "ar": "ويسلي فوفانا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19726,7 +19726,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marco Palestra",
+    "n": "Marco Palestra", "ar": "ماركو باليسترا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -19752,7 +19752,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jordan Henderson",
+    "n": "Jordan Henderson", "ar": "جوردان هينديرسون",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -19778,7 +19778,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mike Penders",
+    "n": "Mike Penders", "ar": "ميكي بينديرس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -19802,7 +19802,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jorrel Hato",
+    "n": "Jorrel Hato", "ar": "جوريل هاتو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -19829,7 +19829,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Roméo Lavia",
+    "n": "Roméo Lavia", "ar": "روميو لافيا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -19855,7 +19855,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Emanuel Emegha",
+    "n": "Emanuel Emegha", "ar": "يمانويل يميغا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -19879,7 +19879,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jamie Gittens",
+    "n": "Jamie Gittens", "ar": "جامي جيتينس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -19905,7 +19905,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Geovany Quenda",
+    "n": "Geovany Quenda", "ar": "جيوفاني كويندا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -19933,7 +19933,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Josh Acheampong",
+    "n": "Josh Acheampong", "ar": "جوش اتشيامبونج",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -19959,7 +19959,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Aarón Anselmino",
+    "n": "Aarón Anselmino", "ar": "آرون انسيلمينو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -19983,7 +19983,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Gabriel Slonina",
+    "n": "Gabriel Slonina", "ar": "جابرييل سلونينا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20007,7 +20007,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Teddy Sharman-Lowe",
+    "n": "Teddy Sharman-Lowe", "ar": "تيدي شارمان لوي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20031,7 +20031,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Federico Chiesa",
+    "n": "Federico Chiesa", "ar": "فيديريكو تشيسا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -20058,7 +20058,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ronald Araújo",
+    "n": "Ronald Araújo", "ar": "رونالد اراوجو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -20084,7 +20084,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Conor Bradley",
+    "n": "Conor Bradley", "ar": "كونور برادلي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -20110,7 +20110,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Víctor Muñoz",
+    "n": "Víctor Muñoz", "ar": "فيكتور مونوز",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -20138,7 +20138,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joe Gomez",
+    "n": "Joe Gomez", "ar": "جو جوميز",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -20165,7 +20165,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Wataru Endo",
+    "n": "Wataru Endo", "ar": "واتارو يندو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -20191,7 +20191,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jérémy Jacquet",
+    "n": "Jérémy Jacquet", "ar": "جيريمي جاكويت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -20215,7 +20215,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kostas Tsimikas",
+    "n": "Kostas Tsimikas", "ar": "كوستاس تسيميكاس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -20241,7 +20241,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Rio Ngumoha",
+    "n": "Rio Ngumoha", "ar": "ريو نجوموها",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -20267,7 +20267,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Freddie Woodman",
+    "n": "Freddie Woodman", "ar": "فريدي ودمان",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20291,7 +20291,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Giovanni Leoni",
+    "n": "Giovanni Leoni", "ar": "جيوفاني ليوني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -20315,7 +20315,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lewis Koumas",
+    "n": "Lewis Koumas", "ar": "لويس كوماس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -20343,7 +20343,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "James McConnell",
+    "n": "James McConnell", "ar": "جيمس مكونيل",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -20369,7 +20369,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Trey Nyoni",
+    "n": "Trey Nyoni", "ar": "تري نيوني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -20396,7 +20396,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Harvey Davies",
+    "n": "Harvey Davies", "ar": "هارفي دافيس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20420,7 +20420,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Senne Lammens",
+    "n": "Senne Lammens", "ar": "سيني لامينس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20444,7 +20444,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcus Rashford",
+    "n": "Marcus Rashford", "ar": "ماركوس راشفورد",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -20471,7 +20471,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Benjamin Šeško",
+    "n": "Benjamin Šeško", "ar": "بنجامين سيسكو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -20495,7 +20495,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kobbie Mainoo",
+    "n": "Kobbie Mainoo", "ar": "كوبي ماينو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -20521,7 +20521,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Andrey Santos",
+    "n": "Andrey Santos", "ar": "اندري سانتوس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -20547,7 +20547,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Noussair Mazraoui",
+    "n": "Noussair Mazraoui", "ar": "نوساير مازراوي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -20573,7 +20573,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Luke Shaw",
+    "n": "Luke Shaw", "ar": "لوكي شاو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -20599,7 +20599,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Amad",
+    "n": "Amad", "ar": "اماد",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -20626,7 +20626,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Patrick Dorgu",
+    "n": "Patrick Dorgu", "ar": "باتريك دورجو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -20652,7 +20652,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Diogo Dalot",
+    "n": "Diogo Dalot", "ar": "ديوجو دالوت",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -20680,7 +20680,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mason Mount",
+    "n": "Mason Mount", "ar": "ميسون مونت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -20708,7 +20708,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Leny Yoro",
+    "n": "Leny Yoro", "ar": "ليني يورو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -20732,7 +20732,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Manuel Ugarte",
+    "n": "Manuel Ugarte", "ar": "مانويل وجارتي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -20758,7 +20758,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Joshua Zirkzee",
+    "n": "Joshua Zirkzee", "ar": "جوشوا زيركزي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -20782,7 +20782,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Karl Darlow",
+    "n": "Karl Darlow", "ar": "كارل دارلو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20806,7 +20806,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ayden Heaven",
+    "n": "Ayden Heaven", "ar": "ايدين هيافين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -20830,7 +20830,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Harry Amass",
+    "n": "Harry Amass", "ar": "هاري اماس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -20858,7 +20858,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tom Heaton",
+    "n": "Tom Heaton", "ar": "توم هياتون",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -20882,7 +20882,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tyler Fletcher",
+    "n": "Tyler Fletcher", "ar": "تيلير فليتشير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -20908,7 +20908,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Shea Lacey",
+    "n": "Shea Lacey", "ar": "شيا لاسي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -20934,7 +20934,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jack Fletcher",
+    "n": "Jack Fletcher", "ar": "جاك فليتشير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -20961,7 +20961,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marcos Senesi",
+    "n": "Marcos Senesi", "ar": "ماركوس سينيسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -20985,7 +20985,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mohammed Kudus",
+    "n": "Mohammed Kudus", "ar": "محمد كودوس",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -21013,7 +21013,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Jan Paul van Hecke",
+    "n": "Jan Paul van Hecke", "ar": "جان بول فان هيكي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -21037,7 +21037,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mateus Fernandes",
+    "n": "Mateus Fernandes", "ar": "ماتيوس فيرنانديس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -21064,7 +21064,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Andrew Robertson",
+    "n": "Andrew Robertson", "ar": "أندرو روبيرتسون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -21090,7 +21090,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Destiny Udogie",
+    "n": "Destiny Udogie", "ar": "ديستيني ودوجي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -21116,7 +21116,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Rodrigo Bentancur",
+    "n": "Rodrigo Bentancur", "ar": "رودريجو بينتانكور",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -21142,7 +21142,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Dominic Solanke",
+    "n": "Dominic Solanke", "ar": "دومينيك سولانكي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -21166,7 +21166,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Conor Gallagher",
+    "n": "Conor Gallagher", "ar": "كونور جالاغير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -21193,7 +21193,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Lucas Bergvall",
+    "n": "Lucas Bergvall", "ar": "لوكاس بيرجفال",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -21220,7 +21220,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Richarlison",
+    "n": "Richarlison", "ar": "ريتشارليسون",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -21247,7 +21247,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mathys Tel",
+    "n": "Mathys Tel", "ar": "ماتيس تيل",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -21275,7 +21275,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Wilson Odobert",
+    "n": "Wilson Odobert", "ar": "ويلسون ودوبيرت",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -21303,7 +21303,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Martin Dúbravka",
+    "n": "Martin Dúbravka", "ar": "مارتن دوبرافكا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -21327,7 +21327,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Antonín Kinský",
+    "n": "Antonín Kinský", "ar": "انتونين كينسكي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -21351,7 +21351,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Archie Gray",
+    "n": "Archie Gray", "ar": "ارتشي جراي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -21379,7 +21379,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ben Davies",
+    "n": "Ben Davies", "ar": "بن دافيس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -21403,7 +21403,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Brandon Austin",
+    "n": "Brandon Austin", "ar": "براندون اوستين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -21427,7 +21427,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Alfonso Herrero",
+    "n": "Alfonso Herrero", "ar": "الفونسو هيريرو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -21451,7 +21451,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Adrián Niño",
+    "n": "Adrián Niño", "ar": "ادريان نينو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -21477,7 +21477,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Haitam Abaida",
+    "n": "Haitam Abaida", "ar": "هايتام ابايدا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -21504,7 +21504,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Toni Martínez",
+    "n": "Toni Martínez", "ar": "توني مارتينيز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -21528,7 +21528,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lucas Boyé",
+    "n": "Lucas Boyé", "ar": "لوكاس بوي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -21554,7 +21554,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Denis Suárez",
+    "n": "Denis Suárez", "ar": "دينيس سواريز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -21582,7 +21582,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ángel Pérez",
+    "n": "Ángel Pérez", "ar": "أنخل بيريز",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -21610,7 +21610,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Hugo Novoa",
+    "n": "Hugo Novoa", "ar": "هوجو نوفوا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -21636,7 +21636,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Facundo Buonanotte",
+    "n": "Facundo Buonanotte", "ar": "فاكوندو بونانوتي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -21664,7 +21664,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Gonzalo Villar",
+    "n": "Gonzalo Villar", "ar": "جونزالو فيلار",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -21691,7 +21691,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Fer Niño",
+    "n": "Fer Niño", "ar": "فير نينو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -21717,7 +21717,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lucas Cepeda",
+    "n": "Lucas Cepeda", "ar": "لوكاس سيبيدا",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -21745,7 +21745,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Buba Sangaré",
+    "n": "Buba Sangaré", "ar": "بوبا سانجاري",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -21772,7 +21772,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Quilindschy Hartman",
+    "n": "Quilindschy Hartman", "ar": "كويليندشي هارتمان",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -21796,7 +21796,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Omar El Hilali",
+    "n": "Omar El Hilali", "ar": "عمر يل هيلالي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -21823,7 +21823,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Tyrhys Dolan",
+    "n": "Tyrhys Dolan", "ar": "تيرهيس دولان",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -21851,7 +21851,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Gabriel Moscardo",
+    "n": "Gabriel Moscardo", "ar": "جابرييل موسكاردو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -21878,7 +21878,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marcos Fernández",
+    "n": "Marcos Fernández", "ar": "ماركوس فرنانديز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -21902,7 +21902,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Thiago Fernández",
+    "n": "Thiago Fernández", "ar": "تياجو فرنانديز",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -21928,7 +21928,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Mario Gila",
+    "n": "Mario Gila", "ar": "ماريو جيلا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -21952,7 +21952,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alexis Saelemaekers",
+    "n": "Alexis Saelemaekers", "ar": "اليكسيس سايليمايكيرس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -21978,7 +21978,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Gonçalo Ramos",
+    "n": "Gonçalo Ramos", "ar": "جونكالو راموس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -22002,7 +22002,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Fikayo Tomori",
+    "n": "Fikayo Tomori", "ar": "فيكايو توموري",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22026,7 +22026,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Matteo Gabbia",
+    "n": "Matteo Gabbia", "ar": "ماتيو جابيا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22050,7 +22050,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Ruben Loftus-Cheek",
+    "n": "Ruben Loftus-Cheek", "ar": "روبن لوفتوس تشيك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22076,7 +22076,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Diego Moreira",
+    "n": "Diego Moreira", "ar": "دييجو موريرا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -22104,7 +22104,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Pervis Estupiñán",
+    "n": "Pervis Estupiñán", "ar": "بيرفيس يستوبينان",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -22130,7 +22130,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Strahinja Pavlović",
+    "n": "Strahinja Pavlović", "ar": "ستراهينجا بافلوفيك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22154,7 +22154,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Samuel Chukwueze",
+    "n": "Samuel Chukwueze", "ar": "صامويل تشوكويزي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -22182,7 +22182,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Ardon Jashari",
+    "n": "Ardon Jashari", "ar": "اردون جاشاري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -22208,7 +22208,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Pietro Terracciano",
+    "n": "Pietro Terracciano", "ar": "بيترو تيراكسيانو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -22232,7 +22232,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Koni De Winter",
+    "n": "Koni De Winter", "ar": "كوني دي وينتير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22256,7 +22256,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Davide Bartesaghi",
+    "n": "Davide Bartesaghi", "ar": "دافيدي بارتيساغي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -22282,7 +22282,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Yunus Musah",
+    "n": "Yunus Musah", "ar": "يونوس موساه",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -22308,7 +22308,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Filippo Terracciano",
+    "n": "Filippo Terracciano", "ar": "فيليبو تيراكسيانو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -22335,7 +22335,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Sankhoun Diawara",
+    "n": "Sankhoun Diawara", "ar": "سانخون دياوارا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -22361,7 +22361,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alphadjo Cissè",
+    "n": "Alphadjo Cissè", "ar": "الفادجو سيسي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22387,7 +22387,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Francesco Camarda",
+    "n": "Francesco Camarda", "ar": "فرانسيسكو كاماردا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -22411,7 +22411,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Christian Comotto",
+    "n": "Christian Comotto", "ar": "كريستيان كوموتو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -22437,7 +22437,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lorenzo Torriani",
+    "n": "Lorenzo Torriani", "ar": "لورينزو تورياني",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -22461,7 +22461,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kenan Yıldız",
+    "n": "Kenan Yıldız", "ar": "كينان يلديز",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22489,7 +22489,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Pierre Kalulu",
+    "n": "Pierre Kalulu", "ar": "بيري كالولو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -22515,7 +22515,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Weston McKennie",
+    "n": "Weston McKennie", "ar": "ويستون مكيني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -22543,7 +22543,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Andrea Cambiaso",
+    "n": "Andrea Cambiaso", "ar": "أندريا كامبياسو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -22571,7 +22571,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Guglielmo Vicario",
+    "n": "Guglielmo Vicario", "ar": "جوجليلمو فيكاريو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -22595,7 +22595,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Francisco Conceição",
+    "n": "Francisco Conceição", "ar": "فرانسيسكو كونسيكاو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22623,7 +22623,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Zeki Çelik",
+    "n": "Zeki Çelik", "ar": "زيكي سيليك",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -22650,7 +22650,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Federico Gatti",
+    "n": "Federico Gatti", "ar": "فيديريكو جاتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22674,7 +22674,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Teun Koopmeiners",
+    "n": "Teun Koopmeiners", "ar": "تيون كوبمينيرس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22702,7 +22702,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Douglas Luiz",
+    "n": "Douglas Luiz", "ar": "دوجلاس لويز",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -22728,7 +22728,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jérémie Boga",
+    "n": "Jérémie Boga", "ar": "جيريمي بوجا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22754,7 +22754,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Edon Zhegrova",
+    "n": "Edon Zhegrova", "ar": "يدون زهيجروفا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -22780,7 +22780,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lloyd Kelly",
+    "n": "Lloyd Kelly", "ar": "لويد كيلي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22804,7 +22804,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Randal Kolo Muani",
+    "n": "Randal Kolo Muani", "ar": "راندال كولو مواني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -22832,7 +22832,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jhon Lucumí",
+    "n": "Jhon Lucumí", "ar": "جهون لوكومي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22856,7 +22856,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Arkadiusz Milik",
+    "n": "Arkadiusz Milik", "ar": "اركاديوسز ميليك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -22880,7 +22880,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Daniele Rugani",
+    "n": "Daniele Rugani", "ar": "دانيلي روجاني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -22904,7 +22904,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kerim Alajbegović",
+    "n": "Kerim Alajbegović", "ar": "كيريم الاجبيجوفيك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -22932,7 +22932,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Carlo Pinsoglio",
+    "n": "Carlo Pinsoglio", "ar": "كارلو بينسوجليو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -22956,7 +22956,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jeff Ekhator",
+    "n": "Jeff Ekhator", "ar": "جيف يخاتور",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -22980,7 +22980,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Leonardo Spinazzola",
+    "n": "Leonardo Spinazzola", "ar": "ليوناردو سبينازولا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -23006,7 +23006,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Vanja Milinković-Savić",
+    "n": "Vanja Milinković-Savić", "ar": "فانجا ميلينكوفيك سافيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -23030,7 +23030,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Matteo Politano",
+    "n": "Matteo Politano", "ar": "ماتيو بوليتانو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -23056,7 +23056,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Noa Lang",
+    "n": "Noa Lang", "ar": "نوا لانج",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -23082,7 +23082,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Rasmus Højlund",
+    "n": "Rasmus Højlund", "ar": "راسموس هوجلوند",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -23106,7 +23106,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mathías Olivera",
+    "n": "Mathías Olivera", "ar": "ماتياس وليفيرا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -23133,7 +23133,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Benoît Badiashile",
+    "n": "Benoît Badiashile", "ar": "بينويت بادياشيلي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23157,7 +23157,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Rafa Marín",
+    "n": "Rafa Marín", "ar": "رافا مارين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23181,7 +23181,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Billy Gilmour",
+    "n": "Billy Gilmour", "ar": "بيلي جيلمور",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -23207,7 +23207,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lorenzo Lucca",
+    "n": "Lorenzo Lucca", "ar": "لورينزو لوكا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -23231,7 +23231,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alisson Santos",
+    "n": "Alisson Santos", "ar": "اليسون سانتوس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -23257,7 +23257,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giovane",
+    "n": "Giovane", "ar": "جيوفاني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -23283,7 +23283,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Antonio Vergara",
+    "n": "Antonio Vergara", "ar": "انتونيو فيرجارا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -23309,7 +23309,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Costantino Favasuli",
+    "n": "Costantino Favasuli", "ar": "كوستانتينو فافاسولي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -23335,7 +23335,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Donyell Malen",
+    "n": "Donyell Malen", "ar": "دونيل مالين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -23359,7 +23359,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Bryan Cristante",
+    "n": "Bryan Cristante", "ar": "بريان كريستانتي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -23385,7 +23385,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mario Hermoso",
+    "n": "Mario Hermoso", "ar": "ماريو هيرموسو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23409,7 +23409,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Matías Soulé",
+    "n": "Matías Soulé", "ar": "ماتياس سولي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -23435,7 +23435,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lorenzo Pellegrini",
+    "n": "Lorenzo Pellegrini", "ar": "لورينزو بيليجريني",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -23461,7 +23461,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nahuel Molina",
+    "n": "Nahuel Molina", "ar": "ناهويل مولينا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -23487,7 +23487,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Santiago Castro",
+    "n": "Santiago Castro", "ar": "سانتياجو كاسترو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -23511,7 +23511,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Rodrigo Mora",
+    "n": "Rodrigo Mora", "ar": "رودريجو مورا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -23539,7 +23539,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Konstantinos Koulierakis",
+    "n": "Konstantinos Koulierakis", "ar": "كونستانتينوس كوليراكيس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23563,7 +23563,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Devyne Rensch",
+    "n": "Devyne Rensch", "ar": "ديفيني رينش",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -23591,7 +23591,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Niccolò Pisilli",
+    "n": "Niccolò Pisilli", "ar": "نيكولو بيسيلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -23617,7 +23617,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Pierluigi Gollini",
+    "n": "Pierluigi Gollini", "ar": "بيرلويجي جوليني",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -23641,7 +23641,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Daniele Ghilardi",
+    "n": "Daniele Ghilardi", "ar": "دانيلي غيلاردي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23665,7 +23665,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Antonio Arena",
+    "n": "Antonio Arena", "ar": "انتونيو ارينا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -23689,7 +23689,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Davide Frattesi",
+    "n": "Davide Frattesi", "ar": "دافيدي فراتيسي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -23715,7 +23715,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Danilho Doekhi",
+    "n": "Danilho Doekhi", "ar": "دانيلهو دويخي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23739,7 +23739,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kenneth Taylor",
+    "n": "Kenneth Taylor", "ar": "كينيت تايلور",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -23765,7 +23765,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nuno Tavares",
+    "n": "Nuno Tavares", "ar": "نونو تافاريس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -23791,7 +23791,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Gustav Isaksen",
+    "n": "Gustav Isaksen", "ar": "جوستاف يساكسين",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -23817,7 +23817,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Josip Šutalo",
+    "n": "Josip Šutalo", "ar": "جوسيب سوتالو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23841,7 +23841,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Fisayo Dele-Bashiru",
+    "n": "Fisayo Dele-Bashiru", "ar": "فيسايو ديلي باشيرو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -23867,7 +23867,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Matteo Cancellieri",
+    "n": "Matteo Cancellieri", "ar": "ماتيو كانسيليري",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -23893,7 +23893,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Tijjani Noslin",
+    "n": "Tijjani Noslin", "ar": "تيجاني نوسلين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -23917,7 +23917,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Christos Mandas",
+    "n": "Christos Mandas", "ar": "تشريستوس مانداس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -23941,7 +23941,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Oliver Provstgaard",
+    "n": "Oliver Provstgaard", "ar": "أوليفر بروفستجارد",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -23965,7 +23965,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Reda Belahyane",
+    "n": "Reda Belahyane", "ar": "ريدا بيلاهياني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -23991,7 +23991,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Piotr Zieliński",
+    "n": "Piotr Zieliński", "ar": "بيوتر زيلينسكي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -24018,7 +24018,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Carlos Augusto",
+    "n": "Carlos Augusto", "ar": "كارلوس اوجوستو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -24045,7 +24045,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Curtis Jones",
+    "n": "Curtis Jones", "ar": "كورتيس جونز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -24072,7 +24072,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Benjamin Pavard",
+    "n": "Benjamin Pavard", "ar": "بنجامين بافارد",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24096,7 +24096,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Djed Spence",
+    "n": "Djed Spence", "ar": "دجيد سبينسي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -24122,7 +24122,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Luis Henrique",
+    "n": "Luis Henrique", "ar": "لويس هينريكوي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -24148,7 +24148,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Andy Diouf",
+    "n": "Andy Diouf", "ar": "اندي ديوف",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -24174,7 +24174,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Aleksandar Stanković",
+    "n": "Aleksandar Stanković", "ar": "اليكساندار ستانكوفيك",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -24200,7 +24200,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Josep Martínez",
+    "n": "Josep Martínez", "ar": "جوسيب مارتينيز",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -24224,7 +24224,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Raffaele Di Gennaro",
+    "n": "Raffaele Di Gennaro", "ar": "رافايلي دي جينارو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -24248,7 +24248,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Taty Castellanos",
+    "n": "Taty Castellanos", "ar": "تاتي كاستيلانوس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -24269,10 +24269,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Konstantinos Mavropanos",
+    "n": "Konstantinos Mavropanos", "ar": "كونستانتينوس مافروبانوس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24293,10 +24293,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Kyle Walker-Peters",
+    "n": "Kyle Walker-Peters", "ar": "كايل ووكر بيتيرس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -24319,10 +24319,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Jean-Clair Todibo",
+    "n": "Jean-Clair Todibo", "ar": "جيان كلاير توديبو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24346,7 +24346,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Tomáš Souček",
+    "n": "Tomáš Souček", "ar": "توماس سوسيك",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -24369,10 +24369,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Alphonse Areola",
+    "n": "Alphonse Areola", "ar": "الفونسي اريولا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -24393,10 +24393,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Mads Hermansen",
+    "n": "Mads Hermansen", "ar": "مادس هيرمانسين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -24417,10 +24417,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Maximilian Kilman",
+    "n": "Maximilian Kilman", "ar": "ماكسيميليان كيلمان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24441,10 +24441,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Soungoutou Magassa",
+    "n": "Soungoutou Magassa", "ar": "سونجوتو ماجاسا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -24468,10 +24468,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Lewis Orford",
+    "n": "Lewis Orford", "ar": "لويس ورفورد",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -24494,10 +24494,10 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "West Ham United",
-    "league": "Premier League"
+    "league": "EFL Championship"
   },
   {
-    "n": "Davide Zappacosta",
+    "n": "Davide Zappacosta", "ar": "دافيدي زاباكوستا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -24525,7 +24525,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mario Pašalić",
+    "n": "Mario Pašalić", "ar": "ماريو باساليك",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -24552,7 +24552,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Odilon Kossounou",
+    "n": "Odilon Kossounou", "ar": "وديلون كوسونو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24576,7 +24576,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giorgio Scalvini",
+    "n": "Giorgio Scalvini", "ar": "جيورجيو سكالفيني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24600,7 +24600,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Raoul Bellanova",
+    "n": "Raoul Bellanova", "ar": "راول بيلانوفا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -24626,7 +24626,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nicola Zalewski",
+    "n": "Nicola Zalewski", "ar": "نيكولا زاليوسكي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -24654,7 +24654,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Sead Kolašinac",
+    "n": "Sead Kolašinac", "ar": "سياد كولاسيناك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24678,7 +24678,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lazar Samardžić",
+    "n": "Lazar Samardžić", "ar": "لازار ساماردزيك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -24704,7 +24704,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giacomo Raspadori",
+    "n": "Giacomo Raspadori", "ar": "جياكومو راسبادوري",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -24732,7 +24732,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Gianluca Scamacca",
+    "n": "Gianluca Scamacca", "ar": "جيانلوكا سكاماكا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -24756,7 +24756,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Eljif Elmas",
+    "n": "Eljif Elmas", "ar": "يلجيف يلماس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -24782,7 +24782,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nikola Krstović",
+    "n": "Nikola Krstović", "ar": "نيكولا كرستوفيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -24806,7 +24806,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kamaldeen Sulemana",
+    "n": "Kamaldeen Sulemana", "ar": "كامالدين سوليمانا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -24834,7 +24834,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Álex Jiménez",
+    "n": "Álex Jiménez", "ar": "أليكس جيمينيز",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -24860,7 +24860,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Franco Mastantuono",
+    "n": "Franco Mastantuono", "ar": "فرانكو ماستانتونو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -24887,7 +24887,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Arthur Atta",
+    "n": "Arthur Atta", "ar": "ارتور اتا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -24913,7 +24913,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nicolò Fagioli",
+    "n": "Nicolò Fagioli", "ar": "نيكولو فاجيولي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -24939,7 +24939,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Radu Drăgușin",
+    "n": "Radu Drăgușin", "ar": "رادو دراجوسين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -24963,7 +24963,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Cher Ndour",
+    "n": "Cher Ndour", "ar": "تشير ندور",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -24989,7 +24989,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mateo Pellegrino",
+    "n": "Mateo Pellegrino", "ar": "ماتيو بيليجرينو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25013,7 +25013,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Víctor Valdepeñas",
+    "n": "Víctor Valdepeñas", "ar": "فيكتور فالديبيناس",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -25040,7 +25040,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Artem Dovbyk",
+    "n": "Artem Dovbyk", "ar": "ارتيم دوفبيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25064,7 +25064,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lewis Ferguson",
+    "n": "Lewis Ferguson", "ar": "لويس فيرجوسون",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -25090,7 +25090,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Juan Miranda",
+    "n": "Juan Miranda", "ar": "خوان ميراندا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -25116,7 +25116,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nicolò Cambiaghi",
+    "n": "Nicolò Cambiaghi", "ar": "نيكولو كامبياغي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -25142,7 +25142,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Federico Bernardeschi",
+    "n": "Federico Bernardeschi", "ar": "فيديريكو بيرنارديشي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -25168,7 +25168,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Torbjørn Heggem",
+    "n": "Torbjørn Heggem", "ar": "توربجورن هيجيم",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -25192,7 +25192,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Tommaso Pobega",
+    "n": "Tommaso Pobega", "ar": "توماسو بوبيجا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -25218,7 +25218,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Massimo Pessina",
+    "n": "Massimo Pessina", "ar": "ماسيمو بيسينا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -25242,7 +25242,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nikola Vlašić",
+    "n": "Nikola Vlašić", "ar": "نيكولا فلاسيك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -25268,7 +25268,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Duván Zapata",
+    "n": "Duván Zapata", "ar": "دوفان زاباتا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25292,7 +25292,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Ché Adams",
+    "n": "Ché Adams", "ar": "تشي ادامس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25316,7 +25316,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giovanni Simeone",
+    "n": "Giovanni Simeone", "ar": "جيوفاني سيميوني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25340,7 +25340,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Cesare Casadei",
+    "n": "Cesare Casadei", "ar": "سيساري كاسادي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -25366,7 +25366,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Zakaria Aboukhlal",
+    "n": "Zakaria Aboukhlal", "ar": "زاكاريا ابوخلال",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -25394,7 +25394,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Gvidas Gineitis",
+    "n": "Gvidas Gineitis", "ar": "جفيداس جينيتيس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -25420,7 +25420,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kian Fitz-Jim",
+    "n": "Kian Fitz-Jim", "ar": "كيان فيتز جيم",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -25446,7 +25446,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Pietro Pellegri",
+    "n": "Pietro Pellegri", "ar": "بيترو بيليجري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25470,7 +25470,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alessio Cacciamani",
+    "n": "Alessio Cacciamani", "ar": "اليسيو كاكسياماني",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -25496,7 +25496,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Oumar Solet",
+    "n": "Oumar Solet", "ar": "ومار سوليت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -25520,7 +25520,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nicolò Zaniolo",
+    "n": "Nicolò Zaniolo", "ar": "نيكولو زانيولو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -25546,7 +25546,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mërgim Vojvoda",
+    "n": "Mërgim Vojvoda", "ar": "ميرجيم فوجفودا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -25572,7 +25572,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Maduka Okoye",
+    "n": "Maduka Okoye", "ar": "مادوكا وكوي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -25596,7 +25596,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Keinan Davis",
+    "n": "Keinan Davis", "ar": "كينان دافيس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -25620,7 +25620,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jesper Karlström",
+    "n": "Jesper Karlström", "ar": "جيسبير كارلستروم",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -25646,7 +25646,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giorgi Chakvetadze",
+    "n": "Giorgi Chakvetadze", "ar": "جيورجي تشاكفيتادزي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -25674,7 +25674,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lennon Miller",
+    "n": "Lennon Miller", "ar": "لينون ميلير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -25700,7 +25700,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "James Abankwah",
+    "n": "James Abankwah", "ar": "جيمس ابانكواه",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -25726,7 +25726,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nico Paz",
+    "n": "Nico Paz", "ar": "نيكو باز",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -25752,7 +25752,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Luis Milla",
+    "n": "Luis Milla", "ar": "لويس ميلا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -25778,7 +25778,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Trevoh Chalobah",
+    "n": "Trevoh Chalobah", "ar": "تريفوه تشالوباه",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -25802,7 +25802,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Martin Baturina",
+    "n": "Martin Baturina", "ar": "مارتن باتورينا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -25830,7 +25830,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jean Butez",
+    "n": "Jean Butez", "ar": "جيان بوتيز",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -25854,7 +25854,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lucas Da Cunha",
+    "n": "Lucas Da Cunha", "ar": "لوكاس دا كونها",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -25880,7 +25880,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Maxence Caqueret",
+    "n": "Maxence Caqueret", "ar": "ماكسينسي كاكويريت",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -25907,7 +25907,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Máximo Perrone",
+    "n": "Máximo Perrone", "ar": "ماكسيمو بيروني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -25933,7 +25933,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Yan Couto",
+    "n": "Yan Couto", "ar": "يان كوتو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -25960,7 +25960,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Assane Diao",
+    "n": "Assane Diao", "ar": "اساني دياو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -25988,7 +25988,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Marc-Oliver Kempf",
+    "n": "Marc-Oliver Kempf", "ar": "مارك أوليفر كيمبف",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26012,7 +26012,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jesús Rodríguez",
+    "n": "Jesús Rodríguez", "ar": "جيسوس رودريجيز",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -26038,7 +26038,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jacobo Ramón",
+    "n": "Jacobo Ramón", "ar": "جاكوبو رامون",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26062,7 +26062,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Álex Valle",
+    "n": "Álex Valle", "ar": "أليكس فالي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -26088,7 +26088,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Ivan Smolčić",
+    "n": "Ivan Smolčić", "ar": "إيفان سمولسيك",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -26114,7 +26114,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alberto Dossena",
+    "n": "Alberto Dossena", "ar": "البيرتو دوسينا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26138,7 +26138,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Edoardo Goldaniga",
+    "n": "Edoardo Goldaniga", "ar": "يدواردو جولدانيجا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26162,7 +26162,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jayden Addai",
+    "n": "Jayden Addai", "ar": "جايدين اداي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -26188,7 +26188,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mattia Liberali",
+    "n": "Mattia Liberali", "ar": "ماتيا ليبيرالي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -26214,7 +26214,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Adrian Lahdo",
+    "n": "Adrian Lahdo", "ar": "ادريان لاهدو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26240,7 +26240,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Djibril Sow",
+    "n": "Djibril Sow", "ar": "دجيبريل سو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26266,7 +26266,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Leo Østigård",
+    "n": "Leo Østigård", "ar": "ليو وستيجارد",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26290,7 +26290,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Justin Bijlow",
+    "n": "Justin Bijlow", "ar": "جوستين بيجلو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -26314,7 +26314,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Johan Vásquez",
+    "n": "Johan Vásquez", "ar": "جوهان فاسكويز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26338,7 +26338,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Junior Messias",
+    "n": "Junior Messias", "ar": "جونيور ميسياس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26364,7 +26364,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Samuel Wiafe",
+    "n": "Samuel Wiafe", "ar": "صامويل ويافي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26390,7 +26390,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Elia Caprile",
+    "n": "Elia Caprile", "ar": "يليا كابريلي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -26414,7 +26414,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Yerry Mina",
+    "n": "Yerry Mina", "ar": "يري مينا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26438,7 +26438,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Daniel Maldini",
+    "n": "Daniel Maldini", "ar": "دانيال مالديني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -26464,7 +26464,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Harry Winks",
+    "n": "Harry Winks", "ar": "هاري وينكس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -26490,7 +26490,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alessandro Romano",
+    "n": "Alessandro Romano", "ar": "اليساندرو رومانو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -26516,7 +26516,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Paul Mendy",
+    "n": "Paul Mendy", "ar": "بول ميندي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -26540,7 +26540,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mandela Keita",
+    "n": "Mandela Keita", "ar": "مانديلا كيتا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -26566,7 +26566,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "El Bilal Touré",
+    "n": "El Bilal Touré", "ar": "يل بلال توريه",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -26593,7 +26593,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Benjamin Cremaschi",
+    "n": "Benjamin Cremaschi", "ar": "بنجامين كريماشي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26621,7 +26621,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giovanni Daffara",
+    "n": "Giovanni Daffara", "ar": "جيوفاني دافارا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -26645,7 +26645,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nemanja Matić",
+    "n": "Nemanja Matić", "ar": "نيمانجا ماتيك",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -26671,7 +26671,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Ismaël Koné",
+    "n": "Ismaël Koné", "ar": "إسماعيل كوني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26697,7 +26697,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jay Idzes",
+    "n": "Jay Idzes", "ar": "جاي يدزيس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -26721,7 +26721,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Arijanet Murić",
+    "n": "Arijanet Murić", "ar": "اريجانيت موريك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -26745,7 +26745,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Josh Doig",
+    "n": "Josh Doig", "ar": "جوش دويج",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -26771,7 +26771,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Cristian Volpato",
+    "n": "Cristian Volpato", "ar": "كريستيان فولباتو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -26797,7 +26797,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Vasilije Adžić",
+    "n": "Vasilije Adžić", "ar": "فاسيليجي ادزيك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -26823,7 +26823,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kieron Bowie",
+    "n": "Kieron Bowie", "ar": "كيرون بوي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -26847,7 +26847,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Darryl Bakola",
+    "n": "Darryl Bakola", "ar": "داريل باكولا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -26873,7 +26873,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Willem Geubbels",
+    "n": "Willem Geubbels", "ar": "ويليم جيوبيلس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -26897,7 +26897,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Christopher Nkunku",
+    "n": "Christopher Nkunku", "ar": "كريستوفر نكونكو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -26923,7 +26923,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Samuele Ricci",
+    "n": "Samuele Ricci", "ar": "سامويلي ريتشي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -26949,7 +26949,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Santiago Giménez",
+    "n": "Santiago Giménez", "ar": "سانتياجو جيمينيز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -26973,7 +26973,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Matías Dituro",
+    "n": "Matías Dituro", "ar": "ماتياس ديتورو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -26997,7 +26997,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "David Affengruber",
+    "n": "David Affengruber", "ar": "ديفيد افينجروبير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -27021,7 +27021,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Federico Redondo",
+    "n": "Federico Redondo", "ar": "فيديريكو ريدوندو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -27047,7 +27047,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Grady Diangana",
+    "n": "Grady Diangana", "ar": "جرادي ديانجانا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -27075,7 +27075,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Daniel Muñoz",
+    "n": "Daniel Muñoz", "ar": "دانيال مونوز",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -27101,7 +27101,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Justin Devenny",
+    "n": "Justin Devenny", "ar": "جوستين ديفيني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -27129,7 +27129,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Borna Sosa",
+    "n": "Borna Sosa", "ar": "بورنا سوسا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -27155,7 +27155,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Romain Esse",
+    "n": "Romain Esse", "ar": "روماين يسي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -27183,7 +27183,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Tim Iroegbunam",
+    "n": "Tim Iroegbunam", "ar": "تيم يرويجبونام",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -27209,7 +27209,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Nathan Patterson",
+    "n": "Nathan Patterson", "ar": "ناثان باتيرسون",
     "p": "D",
     "role": "RB",
     "alt": [],
@@ -27233,7 +27233,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Adam Aznou",
+    "n": "Adam Aznou", "ar": "آدم ازنو",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -27257,7 +27257,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Michele Di Gregorio",
+    "n": "Michele Di Gregorio", "ar": "ميتشيلي دي جريجوريو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -27281,7 +27281,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Mattia Perin",
+    "n": "Mattia Perin", "ar": "ماتيا بيرين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -27305,7 +27305,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie B"
   },
   {
-    "n": "Fabio Miretti",
+    "n": "Fabio Miretti", "ar": "فابيو ميريتي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -27331,7 +27331,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Alessio Romagnoli",
+    "n": "Alessio Romagnoli", "ar": "اليسيو روماجنولي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -27355,7 +27355,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Qatar Stars League"
   },
   {
-    "n": "Boulaye Dia",
+    "n": "Boulaye Dia", "ar": "بولاي ديا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -27381,7 +27381,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Samuel Gigot",
+    "n": "Samuel Gigot", "ar": "صامويل جيجوت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -27405,7 +27405,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Petar Ratkov",
+    "n": "Petar Ratkov", "ar": "بيتار راتكوف",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -27429,7 +27429,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Mathew Ryan",
+    "n": "Mathew Ryan", "ar": "ماتيو ريان",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -27453,7 +27453,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carlos Álvarez",
+    "n": "Carlos Álvarez", "ar": "كارلوس ألفاريز",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -27481,7 +27481,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Iván Romero",
+    "n": "Iván Romero", "ar": "إيفان روميرو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -27509,7 +27509,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Alemão",
+    "n": "Alemão", "ar": "اليماو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -27533,7 +27533,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Raúl De Tomás",
+    "n": "Raúl De Tomás", "ar": "راول دي توماس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -27557,7 +27557,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Etienne Eto'o",
+    "n": "Etienne Eto'o", "ar": "يتيني يتو و",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -27583,7 +27583,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Omari Hutchinson",
+    "n": "Omari Hutchinson", "ar": "وماري هوتشينسون",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -27610,7 +27610,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Dilane Bakwa",
+    "n": "Dilane Bakwa", "ar": "ديلاني باكوا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -27636,7 +27636,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Zach Abbott",
+    "n": "Zach Abbott", "ar": "زاتش ابوت",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -27662,7 +27662,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Marten de Roon",
+    "n": "Marten de Roon", "ar": "مارتين دي رون",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -27688,7 +27688,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Honest Ahanor",
+    "n": "Honest Ahanor", "ar": "هونيست اهانور",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -27712,7 +27712,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Mitchel Bakker",
+    "n": "Mitchel Bakker", "ar": "ميتشيل باكير",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -27738,7 +27738,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Moise Kean",
+    "n": "Moise Kean", "ar": "مويسي كيان",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -27762,7 +27762,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Albert Guðmundsson",
+    "n": "Albert Guðmundsson", "ar": "البيرت جوموندسون",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -27790,7 +27790,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Rolando Mandragora",
+    "n": "Rolando Mandragora", "ar": "رولاندو ماندراجورا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -27816,7 +27816,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Javi Galán",
+    "n": "Javi Galán", "ar": "جافي جالان",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -27842,7 +27842,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carles Pérez",
+    "n": "Carles Pérez", "ar": "كارليس بيريز",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -27870,7 +27870,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga 2"
   },
   {
-    "n": "Lucas Perri",
+    "n": "Lucas Perri", "ar": "لوكاس بيري",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -27894,7 +27894,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Wilfried Gnonto",
+    "n": "Wilfried Gnonto", "ar": "ويلفريد جنونتو",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -27922,7 +27922,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Neil El Aynaoui",
+    "n": "Neil El Aynaoui", "ar": "نيل يل ايناوي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -27948,7 +27948,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Robinio Vaz",
+    "n": "Robinio Vaz", "ar": "روبينيو فاز",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -27972,7 +27972,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Nicolas Kühn",
+    "n": "Nicolas Kühn", "ar": "نيكولاس كوهن",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -27998,7 +27998,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Noel Törnqvist",
+    "n": "Noel Törnqvist", "ar": "نويل تورنكفيست",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -28022,7 +28022,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Brooke Norton-Cuffy",
+    "n": "Brooke Norton-Cuffy", "ar": "بروكي نورتون كوفي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -28048,7 +28048,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Aarón Martín",
+    "n": "Aarón Martín", "ar": "آرون مارتن",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -28074,7 +28074,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ximo Navarro",
+    "n": "Ximo Navarro", "ar": "كسيمو نافارو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -28100,7 +28100,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marko Dmitrović",
+    "n": "Marko Dmitrović", "ar": "ماركو دميتروفيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -28124,7 +28124,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Ethan Pinnock",
+    "n": "Ethan Pinnock", "ar": "يتان بينوك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -28148,7 +28148,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Chiedozie Ogbene",
+    "n": "Chiedozie Ogbene", "ar": "تشيدوزي وجبيني",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -28174,7 +28174,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Kristjan Asllani",
+    "n": "Kristjan Asllani", "ar": "كريستجان اسلاني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -28200,7 +28200,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jonathan Rowe",
+    "n": "Jonathan Rowe", "ar": "جوناتان روي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -28228,7 +28228,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Alieu Njie",
+    "n": "Alieu Njie", "ar": "اليو نجي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -28252,7 +28252,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Sebastiano Esposito",
+    "n": "Sebastiano Esposito", "ar": "سيباستيانو إسبوزيتو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -28278,7 +28278,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Rafik Belghali",
+    "n": "Rafik Belghali", "ar": "رافيك بيلغالي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -28304,7 +28304,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lameck Banda",
+    "n": "Lameck Banda", "ar": "لاميك باندا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -28330,7 +28330,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Oliver Sørensen",
+    "n": "Oliver Sørensen", "ar": "أوليفر سورينسين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -28356,7 +28356,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Andrea Pinamonti",
+    "n": "Andrea Pinamonti", "ar": "أندريا بينامونتي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -28380,7 +28380,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Henrik Meister",
+    "n": "Henrik Meister", "ar": "هينريك ميستير",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -28404,7 +28404,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Warren Zaïre-Emery",
+    "n": "Warren Zaïre-Emery", "ar": "وارين زايري يميري",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -28432,7 +28432,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Matvey Safonov",
+    "n": "Matvey Safonov", "ar": "ماتفي سافونوف",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -28456,7 +28456,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Maghnes Akliouche",
+    "n": "Maghnes Akliouche", "ar": "ماغنيس اكليوتشي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -28484,7 +28484,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lucas Chevalier",
+    "n": "Lucas Chevalier", "ar": "لوكاس تشيفالير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -28508,7 +28508,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lucas Digne",
+    "n": "Lucas Digne", "ar": "لوكاس ديجني",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -28534,7 +28534,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Illia Zabarnyi",
+    "n": "Illia Zabarnyi", "ar": "يليا زابارني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -28558,7 +28558,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Senny Mayulu",
+    "n": "Senny Mayulu", "ar": "سيني مايولو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -28586,7 +28586,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lucas Beraldo",
+    "n": "Lucas Beraldo", "ar": "لوكاس بيرالدو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -28613,7 +28613,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mika Godts",
+    "n": "Mika Godts", "ar": "ميكا جودتس",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -28639,7 +28639,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Dro Fernández",
+    "n": "Dro Fernández", "ar": "درو فرنانديز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -28666,7 +28666,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Quentin Ndjantou",
+    "n": "Quentin Ndjantou", "ar": "كوينتين ندجانتو",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -28694,7 +28694,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Alessandro Longoni",
+    "n": "Alessandro Longoni", "ar": "اليساندرو لونجوني",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -28718,7 +28718,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Amine Gouiri",
+    "n": "Amine Gouiri", "ar": "أمين جويري",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -28744,7 +28744,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Pierre-Emile Højbjerg",
+    "n": "Pierre-Emile Højbjerg", "ar": "بيري يميلي هوجبجيرج",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -28770,7 +28770,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Nayef Aguerd",
+    "n": "Nayef Aguerd", "ar": "نايف اجويرد",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -28794,7 +28794,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Igor Paixão",
+    "n": "Igor Paixão", "ar": "يجور بايكساو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -28820,7 +28820,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Timothy Weah",
+    "n": "Timothy Weah", "ar": "تيموتي وياه",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -28846,7 +28846,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Emerson Palmieri",
+    "n": "Emerson Palmieri", "ar": "يميرسون بالميري",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -28872,7 +28872,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Geoffrey Kondogbia",
+    "n": "Geoffrey Kondogbia", "ar": "جيوفري كوندوجبيا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -28899,7 +28899,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Angel Gomes",
+    "n": "Angel Gomes", "ar": "أنخل جوميس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -28926,7 +28926,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Himad Abdelli",
+    "n": "Himad Abdelli", "ar": "هيماد ابديلي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -28953,7 +28953,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Bamo Meïté",
+    "n": "Bamo Meïté", "ar": "بامو ميتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -28977,7 +28977,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jeffrey de Lange",
+    "n": "Jeffrey de Lange", "ar": "جيفري دي لانجي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -29001,7 +29001,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Amine Harit",
+    "n": "Amine Harit", "ar": "أمين هاريت",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -29029,7 +29029,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Neal Maupay",
+    "n": "Neal Maupay", "ar": "نيال ماوباي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -29053,7 +29053,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Derek Cornelius",
+    "n": "Derek Cornelius", "ar": "ديريك كورنيليوس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29077,7 +29077,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ulisses Garcia",
+    "n": "Ulisses Garcia", "ar": "وليسيس جارسيا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -29103,7 +29103,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Tochukwu Nnadi",
+    "n": "Tochukwu Nnadi", "ar": "توتشوكو نادي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -29129,7 +29129,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Keyliane Abdallah",
+    "n": "Keyliane Abdallah", "ar": "كيلياني عبد الله",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -29156,7 +29156,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Tadjidine Mmadi",
+    "n": "Tadjidine Mmadi", "ar": "تادجيديني مادي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -29183,7 +29183,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Nouhoum Kamissoko",
+    "n": "Nouhoum Kamissoko", "ar": "نوهوم كاميسوكو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -29209,7 +29209,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lamine Camara",
+    "n": "Lamine Camara", "ar": "لامين كامارا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -29235,7 +29235,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Folarin Balogun",
+    "n": "Folarin Balogun", "ar": "فولارين بالوجون",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -29259,7 +29259,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lukáš Hrádecký",
+    "n": "Lukáš Hrádecký", "ar": "لوكاس هراديكي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -29283,7 +29283,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jordan Teze",
+    "n": "Jordan Teze", "ar": "جوردان تيزي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -29311,7 +29311,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Takumi Minamino",
+    "n": "Takumi Minamino", "ar": "تاكومي مينامينو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -29339,7 +29339,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Eric Dier",
+    "n": "Eric Dier", "ar": "إيريك دير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29363,7 +29363,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Matthis Abline",
+    "n": "Matthis Abline", "ar": "ماتيس ابليني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -29391,7 +29391,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mika Biereth",
+    "n": "Mika Biereth", "ar": "ميكا بيريت",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -29415,7 +29415,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mohammed Salisu",
+    "n": "Mohammed Salisu", "ar": "محمد ساليسو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29439,7 +29439,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Christian Mawissa",
+    "n": "Christian Mawissa", "ar": "كريستيان ماويسا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -29465,7 +29465,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mamadou Coulibaly",
+    "n": "Mamadou Coulibaly", "ar": "مامادو كوليبالي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -29491,7 +29491,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mathys Detourbet",
+    "n": "Mathys Detourbet", "ar": "ماتيس ديتوربيت",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -29517,7 +29517,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Sadibou Sané",
+    "n": "Sadibou Sané", "ar": "ساديبو ساني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29541,7 +29541,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Edan Diop",
+    "n": "Edan Diop", "ar": "يدان ديوب",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -29567,7 +29567,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Stanis Idumbo",
+    "n": "Stanis Idumbo", "ar": "ستانيس يدومبو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -29593,7 +29593,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Paris Brunner",
+    "n": "Paris Brunner", "ar": "باريس برونير",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -29619,7 +29619,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Dominik Greif",
+    "n": "Dominik Greif", "ar": "دومينيك جريف",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -29643,7 +29643,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Moussa Niakhaté",
+    "n": "Moussa Niakhaté", "ar": "موسا نياخاتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29667,7 +29667,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Loïs Openda",
+    "n": "Loïs Openda", "ar": "لويس وبيندا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -29693,7 +29693,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Tyler Morton",
+    "n": "Tyler Morton", "ar": "تيلير مورتون",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -29719,7 +29719,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Pavel Šulc",
+    "n": "Pavel Šulc", "ar": "بافيل سولك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -29745,7 +29745,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Nicolás Tagliafico",
+    "n": "Nicolás Tagliafico", "ar": "نيكولاس تاجليافيكو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -29771,7 +29771,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Clinton Mata",
+    "n": "Clinton Mata", "ar": "كلينتون ماتا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29795,7 +29795,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Abner Vinícius",
+    "n": "Abner Vinícius", "ar": "ابنير فينيسيوس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -29822,7 +29822,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Tanner Tessmann",
+    "n": "Tanner Tessmann", "ar": "تانير تيسمان",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -29848,7 +29848,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Rémy Descamps",
+    "n": "Rémy Descamps", "ar": "ريمي ديسكامبس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -29872,7 +29872,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ruben Kluivert",
+    "n": "Ruben Kluivert", "ar": "روبن كلويفيرت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -29896,7 +29896,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ernest Nuamah",
+    "n": "Ernest Nuamah", "ar": "يرنيست نواماه",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -29922,7 +29922,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mads Bidstrup",
+    "n": "Mads Bidstrup", "ar": "مادس بيدستروب",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -29948,7 +29948,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Khalis Merah",
+    "n": "Khalis Merah", "ar": "خاليس ميراه",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -29975,7 +29975,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Julien Duranville",
+    "n": "Julien Duranville", "ar": "جوليان دورانفيلي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -30003,7 +30003,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Felix Bacher",
+    "n": "Felix Bacher", "ar": "فيليكس باتشير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -30027,7 +30027,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Noah Nartey",
+    "n": "Noah Nartey", "ar": "نواه نارتي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -30054,7 +30054,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Kaïl Boudache",
+    "n": "Kaïl Boudache", "ar": "كايل بوداتشي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -30082,7 +30082,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Rémi Himbert",
+    "n": "Rémi Himbert", "ar": "ريمي هيمبيرت",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -30110,7 +30110,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mohamed Ouédraogo",
+    "n": "Mohamed Ouédraogo", "ar": "محمد ويدراوجو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -30137,7 +30137,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Zachary Athekame",
+    "n": "Zachary Athekame", "ar": "زاتشاري اتيكامي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -30163,7 +30163,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Noham Kamara",
+    "n": "Noham Kamara", "ar": "نوهام كامارا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -30187,7 +30187,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Adil Hamdani",
+    "n": "Adil Hamdani", "ar": "اديل هامداني",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -30213,7 +30213,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Benjamin André",
+    "n": "Benjamin André", "ar": "بنجامين اندري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -30239,7 +30239,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Romain Perraud",
+    "n": "Romain Perraud", "ar": "روماين بيراود",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -30265,7 +30265,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Nabil Bentaleb",
+    "n": "Nabil Bentaleb", "ar": "نبيل بينتاليب",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -30291,7 +30291,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Nathan Ngoy",
+    "n": "Nathan Ngoy", "ar": "ناثان نجوي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -30315,7 +30315,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Olivier Giroud",
+    "n": "Olivier Giroud", "ar": "وليفير جيرود",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -30339,7 +30339,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Hamza Igamane",
+    "n": "Hamza Igamane", "ar": "حمزة يجاماني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -30365,7 +30365,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Gaëtan Perrin",
+    "n": "Gaëtan Perrin", "ar": "جايتان بيرين",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -30393,7 +30393,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Tanguy Nianzou",
+    "n": "Tanguy Nianzou", "ar": "تانجوي نيانزو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -30417,7 +30417,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jonathan Clauss",
+    "n": "Jonathan Clauss", "ar": "جوناتان كلاوس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -30443,7 +30443,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Sofiane Diop",
+    "n": "Sofiane Diop", "ar": "سوفياني ديوب",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -30471,7 +30471,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Gauthier Hein",
+    "n": "Gauthier Hein", "ar": "جاوتير هين",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -30499,7 +30499,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Axel Witsel",
+    "n": "Axel Witsel", "ar": "اكسيل ويتسيل",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -30526,7 +30526,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Hicham Boudaoui",
+    "n": "Hicham Boudaoui", "ar": "هيتشام بوداوي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -30552,7 +30552,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Morgan Sanson",
+    "n": "Morgan Sanson", "ar": "مورجان سانسون",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -30579,7 +30579,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Matthieu Udol",
+    "n": "Matthieu Udol", "ar": "ماتيو ودول",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -30605,7 +30605,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Robin Risser",
+    "n": "Robin Risser", "ar": "روبين ريسير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -30629,7 +30629,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Odsonne Édouard",
+    "n": "Odsonne Édouard", "ar": "ودسوني يدوارد",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -30653,7 +30653,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Saud Abdulhamid",
+    "n": "Saud Abdulhamid", "ar": "سعود ابدولهاميد",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -30681,7 +30681,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ismaëlo Ganiou",
+    "n": "Ismaëlo Ganiou", "ar": "يسمايلو جانيو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -30705,7 +30705,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ruben Aguilar",
+    "n": "Ruben Aguilar", "ar": "روبن اجويلار",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -30731,7 +30731,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Amadou Haidara",
+    "n": "Amadou Haidara", "ar": "امادو هايدارا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -30757,7 +30757,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Thorgan Hazard",
+    "n": "Thorgan Hazard", "ar": "تورجان هازارد",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -30785,7 +30785,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Franjo Ivanović",
+    "n": "Franjo Ivanović", "ar": "فرانجو يفانوفيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -30809,7 +30809,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Florian Sotoca",
+    "n": "Florian Sotoca", "ar": "فلوريان سوتوكا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -30837,7 +30837,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Abdallah Sima",
+    "n": "Abdallah Sima", "ar": "عبد الله سيما",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -30863,7 +30863,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Yacine Titraoui",
+    "n": "Yacine Titraoui", "ar": "ياسيني تيتراوي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -30889,7 +30889,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Michaël Cuisance",
+    "n": "Michaël Cuisance", "ar": "مايكل كويسانسي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -30917,7 +30917,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Michał Skóraś",
+    "n": "Michał Skóraś", "ar": "ميتشال سكوراس",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -30943,7 +30943,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Kyllian Antonio",
+    "n": "Kyllian Antonio", "ar": "كيليان انتونيو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -30967,7 +30967,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Filip Jörgensen",
+    "n": "Filip Jörgensen", "ar": "فيليب جورجينسين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -30991,7 +30991,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Martial Godo",
+    "n": "Martial Godo", "ar": "مارتيال جودو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -31017,7 +31017,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Samir El Mourabet",
+    "n": "Samir El Mourabet", "ar": "سمير يل مورابيت",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -31043,7 +31043,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Sebastian Nanasi",
+    "n": "Sebastian Nanasi", "ar": "سيباستيان ناناسي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -31071,7 +31071,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Gessime Yassine",
+    "n": "Gessime Yassine", "ar": "جيسيمي ياسين",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -31099,7 +31099,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Karim Coulibaly",
+    "n": "Karim Coulibaly", "ar": "كريم كوليبالي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -31123,7 +31123,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Maxi Oyedele",
+    "n": "Maxi Oyedele", "ar": "ماكسي ويديلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -31149,7 +31149,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Sékou Mara",
+    "n": "Sékou Mara", "ar": "سيكو مارا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -31173,7 +31173,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jeyland Mitchell",
+    "n": "Jeyland Mitchell", "ar": "جيلاند ميتشيل",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -31199,7 +31199,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Omari Kellyman",
+    "n": "Omari Kellyman", "ar": "وماري كيليمان",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -31227,7 +31227,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jacobo Ortega",
+    "n": "Jacobo Ortega", "ar": "جاكوبو ورتيجا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -31251,7 +31251,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Guillaume Restes",
+    "n": "Guillaume Restes", "ar": "جويلاومي ريستيس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -31275,7 +31275,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "David Odogu",
+    "n": "David Odogu", "ar": "ديفيد ودوجو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -31299,7 +31299,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Romain Faivre",
+    "n": "Romain Faivre", "ar": "روماين فايفري",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -31325,7 +31325,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Danny Namaso",
+    "n": "Danny Namaso", "ar": "داني ناماسو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -31353,7 +31353,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ludovic Ajorque",
+    "n": "Ludovic Ajorque", "ar": "لودوفيك اجوركوي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -31377,7 +31377,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Romain Del Castillo",
+    "n": "Romain Del Castillo", "ar": "روماين ديل كاستيلو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -31403,7 +31403,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Kenny Lala",
+    "n": "Kenny Lala", "ar": "كيني لالا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -31429,7 +31429,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Bradley Locko",
+    "n": "Bradley Locko", "ar": "برادلي لوكو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -31455,7 +31455,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Kamory Doumbia",
+    "n": "Kamory Doumbia", "ar": "كاموري دومبيا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -31481,7 +31481,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mama Baldé",
+    "n": "Mama Baldé", "ar": "ماما بالدي",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -31508,7 +31508,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lucas Tousart",
+    "n": "Lucas Tousart", "ar": "لوكاس توسارت",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -31535,7 +31535,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Egil Selvik",
+    "n": "Egil Selvik", "ar": "يجيل سيلفيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -31559,7 +31559,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Raphaël Le Guen",
+    "n": "Raphaël Le Guen", "ar": "رافاييل لي جوين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -31583,7 +31583,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Mory Diaw",
+    "n": "Mory Diaw", "ar": "موري دياو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -31607,7 +31607,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Amir Richardson",
+    "n": "Amir Richardson", "ar": "امير ريتشاردسون",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -31633,7 +31633,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jordan Lefort",
+    "n": "Jordan Lefort", "ar": "جوردان ليفورت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -31657,7 +31657,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Anthony Lopes",
+    "n": "Anthony Lopes", "ar": "انتوني لوبيس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -31681,7 +31681,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Branco van den Boomen",
+    "n": "Branco van den Boomen", "ar": "برانكو فان دين بومين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -31707,7 +31707,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Amine Sbaï",
+    "n": "Amine Sbaï", "ar": "أمين سباي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -31734,7 +31734,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jacques Ekomié",
+    "n": "Jacques Ekomié", "ar": "جاكويس يكومي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -31760,7 +31760,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Amine El Ouazzani",
+    "n": "Amine El Ouazzani", "ar": "أمين يل وازاني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -31784,7 +31784,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Joseph Kalulu",
+    "n": "Joseph Kalulu", "ar": "جوسيف كالولو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -31810,7 +31810,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Yvon Mvogo",
+    "n": "Yvon Mvogo", "ar": "يفون مفوجو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -31834,7 +31834,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Isaak Touré",
+    "n": "Isaak Touré", "ar": "يساك توريه",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -31858,7 +31858,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Noah Mbamba",
+    "n": "Noah Mbamba", "ar": "نواه مبامبا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -31885,7 +31885,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Kevin Trapp",
+    "n": "Kevin Trapp", "ar": "كيفن تراب",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -31909,7 +31909,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Pierre Lees-Melou",
+    "n": "Pierre Lees-Melou", "ar": "بيري ليس ميلو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -31935,7 +31935,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Lassine Sinayoko",
+    "n": "Lassine Sinayoko", "ar": "لاسيني سينايوكو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -31963,7 +31963,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ilan Kebbal",
+    "n": "Ilan Kebbal", "ar": "يلان كيبال",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -31991,7 +31991,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Moses Simon",
+    "n": "Moses Simon", "ar": "موسيس سيمون",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -32017,7 +32017,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Pablo Pagis",
+    "n": "Pablo Pagis", "ar": "بابلو باجيس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32045,7 +32045,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Hamari Traoré",
+    "n": "Hamari Traoré", "ar": "هاماري تراوري",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -32071,7 +32071,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Maxime Lopez",
+    "n": "Maxime Lopez", "ar": "ماكسيمي لوبيز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -32098,7 +32098,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jonathan Ikoné",
+    "n": "Jonathan Ikoné", "ar": "جوناتان يكوني",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -32124,7 +32124,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Diego Coppola",
+    "n": "Diego Coppola", "ar": "دييجو كوبولا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -32148,7 +32148,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Rudy Matondo",
+    "n": "Rudy Matondo", "ar": "رودي ماتوندو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -32174,7 +32174,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jean-Philippe Krasso",
+    "n": "Jean-Philippe Krasso", "ar": "جيان فيليبي كراسو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -32200,7 +32200,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Luca Koleosho",
+    "n": "Luca Koleosho", "ar": "لوكا كوليوشو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -32228,7 +32228,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Patrick Zabi",
+    "n": "Patrick Zabi", "ar": "باتريك زابي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -32254,7 +32254,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Samir Chergui",
+    "n": "Samir Chergui", "ar": "سمير تشيرجوي",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -32280,7 +32280,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Habib Diallo",
+    "n": "Habib Diallo", "ar": "هابيب ديالو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -32304,7 +32304,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Bouna Sarr",
+    "n": "Bouna Sarr", "ar": "بونا سار",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -32330,7 +32330,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Ismael Saibari",
+    "n": "Ismael Saibari", "ar": "إسماعيل سايباري",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32358,7 +32358,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Aleksandar Pavlović",
+    "n": "Aleksandar Pavlović", "ar": "اليكساندار بافلوفيك",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -32384,7 +32384,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Serge Gnabry",
+    "n": "Serge Gnabry", "ar": "سيرجي جنابري",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32412,7 +32412,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Nathaniel Brown",
+    "n": "Nathaniel Brown", "ar": "ناتانيل براون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -32438,7 +32438,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Josip Stanišić",
+    "n": "Josip Stanišić", "ar": "جوسيب ستانيسيك",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -32466,7 +32466,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Tom Bischof",
+    "n": "Tom Bischof", "ar": "توم بيشوف",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -32493,7 +32493,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Hiroki Ito",
+    "n": "Hiroki Ito", "ar": "هيروكي يتو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -32519,7 +32519,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Lennart Karl",
+    "n": "Lennart Karl", "ar": "لينارت كارل",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -32547,7 +32547,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Sacha Boey",
+    "n": "Sacha Boey", "ar": "ساتشا بوي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -32573,7 +32573,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Sven Ulreich",
+    "n": "Sven Ulreich", "ar": "سفين ولريتش",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -32597,7 +32597,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Julian Ryerson",
+    "n": "Julian Ryerson", "ar": "خوليان ريرسون",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -32625,7 +32625,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Joey Veerman",
+    "n": "Joey Veerman", "ar": "جوي فيرمان",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -32652,7 +32652,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Maximilian Beier",
+    "n": "Maximilian Beier", "ar": "ماكسيميليان بير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32680,7 +32680,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ramy Bensebaini",
+    "n": "Ramy Bensebaini", "ar": "رامي بينسيبايني",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -32707,7 +32707,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Giannis Konstantelias",
+    "n": "Giannis Konstantelias", "ar": "جيانيس كونستانتيلياس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32735,7 +32735,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Carney Chukwuemeka",
+    "n": "Carney Chukwuemeka", "ar": "كارني تشوكويميكا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32762,7 +32762,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Fábio Silva",
+    "n": "Fábio Silva", "ar": "فابيو سيلفا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -32790,7 +32790,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jobe Bellingham",
+    "n": "Jobe Bellingham", "ar": "جوبي بيلينغام",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -32816,7 +32816,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Konstantinos Karetsas",
+    "n": "Konstantinos Karetsas", "ar": "كونستانتينوس كاريتساس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32844,7 +32844,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Samuele Inácio",
+    "n": "Samuele Inácio", "ar": "سامويلي يناسيو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32870,7 +32870,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Joane Gadou",
+    "n": "Joane Gadou", "ar": "جواني جادو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -32894,7 +32894,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Kauã Prates",
+    "n": "Kauã Prates", "ar": "كاوا براتيس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -32921,7 +32921,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Luca Reggiani",
+    "n": "Luca Reggiani", "ar": "لوكا ريجياني",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -32945,7 +32945,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Justin Lerma",
+    "n": "Justin Lerma", "ar": "جوستين ليرما",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -32972,7 +32972,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Mathis Albert",
+    "n": "Mathis Albert", "ar": "ماتيس البيرت",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -33000,7 +33000,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Filippo Mané",
+    "n": "Filippo Mané", "ar": "فيليبو ماني",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -33026,7 +33026,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Enzo dos Santos",
+    "n": "Enzo dos Santos", "ar": "ينزو دوس سانتوس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -33052,7 +33052,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Miguel Gutiérrez",
+    "n": "Miguel Gutiérrez", "ar": "ميجيل جوتيريز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -33078,7 +33078,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ibrahim Maza",
+    "n": "Ibrahim Maza", "ar": "إبراهيم مازا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33105,7 +33105,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Malik Tillman",
+    "n": "Malik Tillman", "ar": "ماليك تيلمان",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33133,7 +33133,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Facundo Medina",
+    "n": "Facundo Medina", "ar": "فاكوندو ميدينا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -33159,7 +33159,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Robert Andrich",
+    "n": "Robert Andrich", "ar": "روبرت اندريتش",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -33186,7 +33186,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Afonso Moreira",
+    "n": "Afonso Moreira", "ar": "افونسو موريرا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -33212,7 +33212,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Nathan Tella",
+    "n": "Nathan Tella", "ar": "ناثان تيلا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -33240,7 +33240,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Mark Flekken",
+    "n": "Mark Flekken", "ar": "مارك فليكين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -33264,7 +33264,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jarell Quansah",
+    "n": "Jarell Quansah", "ar": "جاريل كوانساه",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -33290,7 +33290,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Martin Terrier",
+    "n": "Martin Terrier", "ar": "مارتن تيرير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33318,7 +33318,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Christian Kofane",
+    "n": "Christian Kofane", "ar": "كريستيان كوفاني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -33342,7 +33342,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Loïc Badé",
+    "n": "Loïc Badé", "ar": "لويك بادي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -33366,7 +33366,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jonas Hofmann",
+    "n": "Jonas Hofmann", "ar": "يوناس هوفمان",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33392,7 +33392,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Victor Boniface",
+    "n": "Victor Boniface", "ar": "فيكتور بونيفاسي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -33418,7 +33418,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Lucas Vázquez",
+    "n": "Lucas Vázquez", "ar": "لوكاس فازكويز",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -33444,7 +33444,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Eliesse Ben Seghir",
+    "n": "Eliesse Ben Seghir", "ar": "يليسي بن سيغير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33472,7 +33472,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Kennet Eichhorn",
+    "n": "Kennet Eichhorn", "ar": "كينيت يتشهورن",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -33498,7 +33498,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ritsu Doan",
+    "n": "Ritsu Doan", "ar": "ريتسو دوان",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -33526,7 +33526,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Robin Koch",
+    "n": "Robin Koch", "ar": "روبين كوتش",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -33550,7 +33550,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Raphael Onyedika",
+    "n": "Raphael Onyedika", "ar": "رافاييل ونيديكا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -33576,7 +33576,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Can Uzun",
+    "n": "Can Uzun", "ar": "كان وزون",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33603,7 +33603,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Mario Götze",
+    "n": "Mario Götze", "ar": "ماريو جوتزي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -33631,7 +33631,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Farès Chaïbi",
+    "n": "Farès Chaïbi", "ar": "فاريس تشايبي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33659,7 +33659,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Oscar Højlund",
+    "n": "Oscar Højlund", "ar": "أوسكار هوجلوند",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -33685,7 +33685,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Younes Ebnoutalib",
+    "n": "Younes Ebnoutalib", "ar": "يونيس يبنوتاليب",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -33711,7 +33711,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ermedin Demirović",
+    "n": "Ermedin Demirović", "ar": "يرميدين ديميروفيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -33735,7 +33735,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jamie Leweling",
+    "n": "Jamie Leweling", "ar": "جامي ليويلينج",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -33763,7 +33763,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Chris Führich",
+    "n": "Chris Führich", "ar": "كريس فوهريتش",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -33791,7 +33791,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Bilal El Khannouss",
+    "n": "Bilal El Khannouss", "ar": "بلال يل خانوس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -33819,7 +33819,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Josha Vagnoman",
+    "n": "Josha Vagnoman", "ar": "جوشا فاجنومان",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -33845,7 +33845,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Dženan Pejčinović",
+    "n": "Dženan Pejčinović", "ar": "دزينان بيجسينوفيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -33869,7 +33869,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Finn Jeltsch",
+    "n": "Finn Jeltsch", "ar": "فين جيلتش",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -33893,7 +33893,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Leo Sauer",
+    "n": "Leo Sauer", "ar": "ليو ساوير",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -33919,7 +33919,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Dan-Axel Zagadou",
+    "n": "Dan-Axel Zagadou", "ar": "دان اكسيل زاجادو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -33943,7 +33943,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Dennis Seimen",
+    "n": "Dennis Seimen", "ar": "دينيس سيمين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -33967,7 +33967,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Vladimír Coufal",
+    "n": "Vladimír Coufal", "ar": "فلاديمير كوفال",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -33993,7 +33993,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Fisnik Asllani",
+    "n": "Fisnik Asllani", "ar": "فيسنيك اسلاني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -34019,7 +34019,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ozan Kabak",
+    "n": "Ozan Kabak", "ar": "وزان كاباك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -34043,7 +34043,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Adam Hložek",
+    "n": "Adam Hložek", "ar": "آدم هلوزيك",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -34071,7 +34071,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Adam Daghim",
+    "n": "Adam Daghim", "ar": "آدم داغيم",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -34099,7 +34099,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Nathan De Cat",
+    "n": "Nathan De Cat", "ar": "ناثان دي كات",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -34125,7 +34125,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Bambasé Conté",
+    "n": "Bambasé Conté", "ar": "بامباسي كونتي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -34151,7 +34151,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Luis Engelns",
+    "n": "Luis Engelns", "ar": "لويس ينجيلنس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -34177,7 +34177,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Kaishū Sano",
+    "n": "Kaishū Sano", "ar": "كايشو سانو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -34203,7 +34203,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Nadiem Amiri",
+    "n": "Nadiem Amiri", "ar": "ناديم اميري",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -34229,7 +34229,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Lee Jae Sung",
+    "n": "Lee Jae Sung", "ar": "لي جاي سونج",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -34256,7 +34256,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Rani Khedira",
+    "n": "Rani Khedira", "ar": "راني خيديرا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -34282,7 +34282,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Oliver Burke",
+    "n": "Oliver Burke", "ar": "أوليفر بوركي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -34310,7 +34310,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Emmanuel Latte Lath",
+    "n": "Emmanuel Latte Lath", "ar": "يمانويل لاتي لات",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34334,7 +34334,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Niclas Füllkrug",
+    "n": "Niclas Füllkrug", "ar": "نيكلاس فولكروج",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34358,7 +34358,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Karl Hein",
+    "n": "Karl Hein", "ar": "كارل هين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -34382,7 +34382,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Cedric Itten",
+    "n": "Cedric Itten", "ar": "سيدريك يتين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34406,7 +34406,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Finn Dahmen",
+    "n": "Finn Dahmen", "ar": "فين داهمين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -34430,7 +34430,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Michael Gregoritsch",
+    "n": "Michael Gregoritsch", "ar": "مايكل جريجوريتش",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34454,7 +34454,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Hennes Behrens",
+    "n": "Hennes Behrens", "ar": "هينيس بيهرينس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -34481,7 +34481,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Noahkai Banks",
+    "n": "Noahkai Banks", "ar": "نواهكاي بانكس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -34505,7 +34505,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Steve Mounié",
+    "n": "Steve Mounié", "ar": "ستيفي موني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34529,7 +34529,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Kevin Diks",
+    "n": "Kevin Diks", "ar": "كيفن ديكس",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -34557,7 +34557,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ko Itakura",
+    "n": "Ko Itakura", "ar": "كو يتاكورا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -34584,7 +34584,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jens Castrop",
+    "n": "Jens Castrop", "ar": "جينس كاستروب",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -34612,7 +34612,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Joe Scally",
+    "n": "Joe Scally", "ar": "جو سكالي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -34639,7 +34639,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Wael Mohya",
+    "n": "Wael Mohya", "ar": "وايل موهيا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -34665,7 +34665,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Albert Sambi Lokonga",
+    "n": "Albert Sambi Lokonga", "ar": "البيرت سامبي لوكونجا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -34691,7 +34691,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Bilal Nadir",
+    "n": "Bilal Nadir", "ar": "بلال نادير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -34717,7 +34717,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Terem Moffi",
+    "n": "Terem Moffi", "ar": "تيريم موفي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -34744,7 +34744,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Yussuf Poulsen",
+    "n": "Yussuf Poulsen", "ar": "يوسوف بولسين",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34768,7 +34768,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Patson Daka",
+    "n": "Patson Daka", "ar": "باتسون داكا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34792,7 +34792,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Youri Baas",
+    "n": "Youri Baas", "ar": "يوري باس",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -34819,7 +34819,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Marcos Leonardo",
+    "n": "Marcos Leonardo", "ar": "ماركوس ليوناردو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -34845,7 +34845,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Caio Henrique",
+    "n": "Caio Henrique", "ar": "كايو هينريكوي",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -34871,7 +34871,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Kasper Dolberg",
+    "n": "Kasper Dolberg", "ar": "كاسبير دولبيرج",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -34895,7 +34895,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Oscar Gloukh",
+    "n": "Oscar Gloukh", "ar": "أوسكار جلوخ",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -34923,7 +34923,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Davy Klaassen",
+    "n": "Davy Klaassen", "ar": "دافي كلاسين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -34949,7 +34949,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Steven Berghuis",
+    "n": "Steven Berghuis", "ar": "ستيفن بيرغويس",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -34977,7 +34977,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Daley Blind",
+    "n": "Daley Blind", "ar": "دالي بليند",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -35004,7 +35004,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Tolu Arokodare",
+    "n": "Tolu Arokodare", "ar": "تولو اروكوداري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -35028,7 +35028,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Owen Wijndal",
+    "n": "Owen Wijndal", "ar": "وين ويجندال",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -35054,7 +35054,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Jorthy Mokio",
+    "n": "Jorthy Mokio", "ar": "جورتي موكيو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -35081,7 +35081,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Maarten Paes",
+    "n": "Maarten Paes", "ar": "مارتين بايس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -35105,7 +35105,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Rayane Bounida",
+    "n": "Rayane Bounida", "ar": "راياني بونيدا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -35132,7 +35132,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Aaron Bouwman",
+    "n": "Aaron Bouwman", "ar": "آرون بومان",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -35156,7 +35156,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Abdellah Ouazane",
+    "n": "Abdellah Ouazane", "ar": "ابديلاه وازاني",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -35184,7 +35184,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Jofre Torrents",
+    "n": "Jofre Torrents", "ar": "جوفري تورينتس",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -35208,7 +35208,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Mauro Júnior",
+    "n": "Mauro Júnior", "ar": "ماورو جونيور",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -35236,7 +35236,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Jerdy Schouten",
+    "n": "Jerdy Schouten", "ar": "جيردي شوتين",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -35263,7 +35263,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Sergiño Dest",
+    "n": "Sergiño Dest", "ar": "سيرجينو ديست",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -35291,7 +35291,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Guus Til",
+    "n": "Guus Til", "ar": "جوس تيل",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -35319,7 +35319,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Lutsharel Geertruida",
+    "n": "Lutsharel Geertruida", "ar": "لوتشاريل جيرترويدا",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -35347,7 +35347,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Ricardo Pepi",
+    "n": "Ricardo Pepi", "ar": "ريكاردو بيبي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -35371,7 +35371,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Filip Kostić",
+    "n": "Filip Kostić", "ar": "فيليب كوستيك",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -35397,7 +35397,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Dennis Man",
+    "n": "Dennis Man", "ar": "دينيس مان",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -35423,7 +35423,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Kodai Sano",
+    "n": "Kodai Sano", "ar": "كوداي سانو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -35449,7 +35449,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Alassane Pléa",
+    "n": "Alassane Pléa", "ar": "الاساني بليا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -35477,7 +35477,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Sven Mijnans",
+    "n": "Sven Mijnans", "ar": "سفين ميجنانس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -35504,7 +35504,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Matěj Kovář",
+    "n": "Matěj Kovář", "ar": "ماتيج كوفار",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -35528,7 +35528,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Paul Wanner",
+    "n": "Paul Wanner", "ar": "بول وانير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -35556,7 +35556,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Esmir Bajraktarević",
+    "n": "Esmir Bajraktarević", "ar": "يسمير باجراكتاريفيك",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -35582,7 +35582,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Ruben van Bommel",
+    "n": "Ruben van Bommel", "ar": "روبن فان بوميل",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -35608,7 +35608,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Armando Obispo",
+    "n": "Armando Obispo", "ar": "ارماندو وبيسبو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -35632,7 +35632,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Tsuyoshi Watanabe",
+    "n": "Tsuyoshi Watanabe", "ar": "تسويوشي واتانابي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -35656,7 +35656,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Luciano Valente",
+    "n": "Luciano Valente", "ar": "لوسيانو فالينتي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -35683,7 +35683,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Sem Steijn",
+    "n": "Sem Steijn", "ar": "سيم ستيجن",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -35710,7 +35710,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Anis Hadj Moussa",
+    "n": "Anis Hadj Moussa", "ar": "انيس هادج موسا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -35736,7 +35736,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Jordan Bos",
+    "n": "Jordan Bos", "ar": "جوردان بوس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -35763,7 +35763,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Givairo Read",
+    "n": "Givairo Read", "ar": "جيفايرو رياد",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -35789,7 +35789,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Oussama Targhalline",
+    "n": "Oussama Targhalline", "ar": "وساما تارغاليني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -35815,7 +35815,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Mika Mármol",
+    "n": "Mika Mármol", "ar": "ميكا مارمول",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -35841,7 +35841,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Gjivai Zechiël",
+    "n": "Gjivai Zechiël", "ar": "جيفاي زيتشيل",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -35868,7 +35868,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Javi López",
+    "n": "Javi López", "ar": "جافي لوبيز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -35894,7 +35894,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Nacho Ferri",
+    "n": "Nacho Ferri", "ar": "ناتشو فيري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -35918,7 +35918,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Shaqueel van Persie",
+    "n": "Shaqueel van Persie", "ar": "شاكويل فان بيرسي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -35945,7 +35945,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Jordy Clasie",
+    "n": "Jordy Clasie", "ar": "جوردي كلاسي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -35971,7 +35971,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Kees Smit",
+    "n": "Kees Smit", "ar": "كيس سميت",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -35998,7 +35998,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Peer Koopmeiners",
+    "n": "Peer Koopmeiners", "ar": "بير كوبمينيرس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -36024,7 +36024,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Mexx Meerdink",
+    "n": "Mexx Meerdink", "ar": "ميكسكس ميردينك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -36048,7 +36048,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Jari De Busser",
+    "n": "Jari De Busser", "ar": "جاري دي بوسير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -36072,7 +36072,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Mateo Chávez",
+    "n": "Mateo Chávez", "ar": "ماتيو تشافيز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -36098,7 +36098,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Mohamed Ihattaren",
+    "n": "Mohamed Ihattaren", "ar": "محمد يهاتارين",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36126,7 +36126,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Édouard Michut",
+    "n": "Édouard Michut", "ar": "يدوارد ميتشوت",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -36152,7 +36152,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Ole Romeny",
+    "n": "Ole Romeny", "ar": "ولي روميني",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36180,7 +36180,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Justin Hubner",
+    "n": "Justin Hubner", "ar": "جوستين هوبنير",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -36206,7 +36206,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Artem Stepanov",
+    "n": "Artem Stepanov", "ar": "ارتيم ستيبانوف",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -36230,7 +36230,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Miliano Jonathans",
+    "n": "Miliano Jonathans", "ar": "ميليانو جوناتانس",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -36258,7 +36258,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Wout Weghorst",
+    "n": "Wout Weghorst", "ar": "وت ويغورست",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -36282,7 +36282,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Ruud Nijstad",
+    "n": "Ruud Nijstad", "ar": "رود نيجستاد",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -36306,7 +36306,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Marko Pjaca",
+    "n": "Marko Pjaca", "ar": "ماركو بجاكا",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -36334,7 +36334,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Dušan Tadić",
+    "n": "Dušan Tadić", "ar": "دوسان تاديك",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36362,7 +36362,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Tjaronn Chery",
+    "n": "Tjaronn Chery", "ar": "تجارون تشيري",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36388,7 +36388,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Emre Mor",
+    "n": "Emre Mor", "ar": "يمري مور",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36416,7 +36416,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Alireza Jahanbakhsh",
+    "n": "Alireza Jahanbakhsh", "ar": "اليريزا جاهانباخش",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -36442,7 +36442,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Dean James",
+    "n": "Dean James", "ar": "ديان جيمس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -36468,7 +36468,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Nathan Tjoe-A-On",
+    "n": "Nathan Tjoe-A-On", "ar": "ناثان تجوي ا ون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -36494,7 +36494,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Ronald Koeman Jr.",
+    "n": "Ronald Koeman Jr.", "ar": "رونالد كويمان جر",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -36518,7 +36518,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Eredivisie"
   },
   {
-    "n": "Salem Al Dawsari",
+    "n": "Salem Al Dawsari", "ar": "سالم ال داوساري",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -36544,7 +36544,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Crysencio Summerville",
+    "n": "Crysencio Summerville", "ar": "كريسينسيو سوميرفيلي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -36572,7 +36572,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Saïmon Bouabré",
+    "n": "Saïmon Bouabré", "ar": "سايمون بوابري",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -36600,7 +36600,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Yusuf Akçiçek",
+    "n": "Yusuf Akçiçek", "ar": "يوسف اكسيسيك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -36624,7 +36624,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Youssef En-Nesyri",
+    "n": "Youssef En-Nesyri", "ar": "يوسف ين نيسيري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -36648,7 +36648,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Houssem Aouar",
+    "n": "Houssem Aouar", "ar": "هوسيم اوار",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36676,7 +36676,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Steven Bergwijn",
+    "n": "Steven Bergwijn", "ar": "ستيفن بيرجويجن",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36704,7 +36704,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Predrag Rajković",
+    "n": "Predrag Rajković", "ar": "بريدراج راجكوفيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -36728,7 +36728,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Roger Fernandes",
+    "n": "Roger Fernandes", "ar": "روجر فيرنانديس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -36756,7 +36756,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "George Ilenikhena",
+    "n": "George Ilenikhena", "ar": "جورج يلينيخينا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -36780,7 +36780,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Jan-Carlo Simić",
+    "n": "Jan-Carlo Simić", "ar": "جان كارلو سيميك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -36804,7 +36804,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Mukhtar Ali",
+    "n": "Mukhtar Ali", "ar": "موختار علي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -36830,7 +36830,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "João Félix",
+    "n": "João Félix", "ar": "جواو فيليكس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -36858,7 +36858,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Iñigo Martínez",
+    "n": "Iñigo Martínez", "ar": "ينيجو مارتينيز",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -36884,7 +36884,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Bento",
+    "n": "Bento", "ar": "بينتو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -36908,7 +36908,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Samú Costa",
+    "n": "Samú Costa", "ar": "سامو كوستا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -36934,7 +36934,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Abdullah Al Hamdan",
+    "n": "Abdullah Al Hamdan", "ar": "عبد الله ال هامدان",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -36962,7 +36962,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Édouard Mendy",
+    "n": "Édouard Mendy", "ar": "يدوارد ميندي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -36986,7 +36986,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Merih Demiral",
+    "n": "Merih Demiral", "ar": "ميريه ديميرال",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -37010,7 +37010,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Artem Bondarenko",
+    "n": "Artem Bondarenko", "ar": "ارتيم بوندارينكو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -37037,7 +37037,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Valentin Atangana",
+    "n": "Valentin Atangana", "ar": "فالينتين اتانجانا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -37063,7 +37063,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Eduard Spertsyan",
+    "n": "Eduard Spertsyan", "ar": "يدوارد سبيرتسيان",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -37091,7 +37091,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Matheus Gonçalves",
+    "n": "Matheus Gonçalves", "ar": "ماتيوس جونكالفيس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -37119,7 +37119,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Thomas Partey",
+    "n": "Thomas Partey", "ar": "توماس بارتي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -37145,7 +37145,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Roger Martínez",
+    "n": "Roger Martínez", "ar": "روجر مارتينيز",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37171,7 +37171,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Yacine Adli",
+    "n": "Yacine Adli", "ar": "ياسيني ادلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -37198,7 +37198,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Daniel Podence",
+    "n": "Daniel Podence", "ar": "دانيال بودينسي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -37226,7 +37226,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Josh Brownhill",
+    "n": "Josh Brownhill", "ar": "جوش برونهيل",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -37253,7 +37253,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Hammam Al Hammami",
+    "n": "Hammam Al Hammami", "ar": "هامام ال هامامي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -37279,7 +37279,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Malang Sarr",
+    "n": "Malang Sarr", "ar": "مالانج سار",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -37303,7 +37303,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Saïd Benrahma",
+    "n": "Saïd Benrahma", "ar": "سايد بينراهما",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -37331,7 +37331,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Marcin Bułka",
+    "n": "Marcin Bułka", "ar": "مارسين بولكا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -37355,7 +37355,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Alexandre Lacazette",
+    "n": "Alexandre Lacazette", "ar": "اليكساندري لاكازيتي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37381,7 +37381,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Georgios Masouras",
+    "n": "Georgios Masouras", "ar": "جيورجيوس ماسوراس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -37409,7 +37409,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Nathan Zézé",
+    "n": "Nathan Zézé", "ar": "ناثان زيزي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -37433,7 +37433,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Amadou Koné",
+    "n": "Amadou Koné", "ar": "امادو كوني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -37459,7 +37459,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Idrissa Gueye",
+    "n": "Idrissa Gueye", "ar": "يدريسا جاي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -37485,7 +37485,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Berat Djimsiti",
+    "n": "Berat Djimsiti", "ar": "بيرات دجيمسيتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -37509,7 +37509,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Gaëtan Laborde",
+    "n": "Gaëtan Laborde", "ar": "جايتان لابوردي",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37536,7 +37536,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Darwin Núñez",
+    "n": "Darwin Núñez", "ar": "داروين نونيز",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37563,7 +37563,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Enzo Millot",
+    "n": "Enzo Millot", "ar": "ينزو ميلوت",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -37590,7 +37590,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Nikola Vasilj",
+    "n": "Nikola Vasilj", "ar": "نيكولا فاسيلج",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -37614,7 +37614,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Chancel Mbemba",
+    "n": "Chancel Mbemba", "ar": "تشانسيل مبيمبا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -37638,7 +37638,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Jack Hendry",
+    "n": "Jack Hendry", "ar": "جاك هيندري",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -37662,7 +37662,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Bersant Celina",
+    "n": "Bersant Celina", "ar": "بيرسانت سيلينا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -37690,7 +37690,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Moussa Dembélé",
+    "n": "Moussa Dembélé", "ar": "موسا ديمبيلي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -37714,7 +37714,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Rayane Messi",
+    "n": "Rayane Messi", "ar": "راياني ميسي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -37742,7 +37742,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Julián Quiñones",
+    "n": "Julián Quiñones", "ar": "خوليان كوينونيس",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37770,7 +37770,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Julian Weigl",
+    "n": "Julian Weigl", "ar": "خوليان ويجل",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -37796,7 +37796,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Nahitan Nández",
+    "n": "Nahitan Nández", "ar": "ناهيتان نانديز",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -37824,7 +37824,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Abderrazak Hamdallah",
+    "n": "Abderrazak Hamdallah", "ar": "ابديرازاك هامدالاه",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37850,7 +37850,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Nedim Bajrami",
+    "n": "Nedim Bajrami", "ar": "نيديم باجرامي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -37878,7 +37878,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Joshua King",
+    "n": "Joshua King", "ar": "جوشوا كينج",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37905,7 +37905,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "John Buckley",
+    "n": "John Buckley", "ar": "جون بوكلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -37931,7 +37931,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Afimico Pululu",
+    "n": "Afimico Pululu", "ar": "افيميكو بولولو",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -37957,7 +37957,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Théo Bongonda",
+    "n": "Théo Bongonda", "ar": "تيو بونجوندا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -37984,7 +37984,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Christian Bassogog",
+    "n": "Christian Bassogog", "ar": "كريستيان باسوجوج",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -38012,7 +38012,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Nabil Fekir",
+    "n": "Nabil Fekir", "ar": "نبيل فيكير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -38039,7 +38039,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Michy Batshuayi",
+    "n": "Michy Batshuayi", "ar": "ميتشي باتشواي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -38063,7 +38063,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Abdou Diallo",
+    "n": "Abdou Diallo", "ar": "عبدو ديالو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -38089,7 +38089,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Fredrik Aursnes",
+    "n": "Fredrik Aursnes", "ar": "فريدريك اورسنيس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -38117,7 +38117,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Anatoliy Trubin",
+    "n": "Anatoliy Trubin", "ar": "اناتولي تروبين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -38141,7 +38141,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Dodi Lukébakio",
+    "n": "Dodi Lukébakio", "ar": "دودي لوكيباكيو",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -38169,7 +38169,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Andreas Schjelderup",
+    "n": "Andreas Schjelderup", "ar": "اندرياس شجيلديروب",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -38195,7 +38195,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Alexander Bah",
+    "n": "Alexander Bah", "ar": "ألكسندر باه",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -38221,7 +38221,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jhon Durán",
+    "n": "Jhon Durán", "ar": "جهون دوران",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -38245,7 +38245,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Tomás Araújo",
+    "n": "Tomás Araújo", "ar": "توماس اراوجو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -38271,7 +38271,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Leandro Barreiro",
+    "n": "Leandro Barreiro", "ar": "لياندرو باريرو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -38298,7 +38298,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jakub Kamiński",
+    "n": "Jakub Kamiński", "ar": "جاكوب كامينسكي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -38326,7 +38326,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Enzo Barrenechea",
+    "n": "Enzo Barrenechea", "ar": "ينزو بارينيتشيا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -38352,7 +38352,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Clément Lenglet",
+    "n": "Clément Lenglet", "ar": "كليمينت لينجليت",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -38376,7 +38376,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Samuel Dahl",
+    "n": "Samuel Dahl", "ar": "صامويل داهل",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -38402,7 +38402,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Gianluca Prestianni",
+    "n": "Gianluca Prestianni", "ar": "جيانلوكا بريستياني",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -38430,7 +38430,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Alessandro Circati",
+    "n": "Alessandro Circati", "ar": "اليساندرو سيركاتي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -38454,7 +38454,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Samuel Soares",
+    "n": "Samuel Soares", "ar": "صامويل سواريس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -38478,7 +38478,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Victor Froholdt",
+    "n": "Victor Froholdt", "ar": "فيكتور فروهولدت",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -38505,7 +38505,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jakub Kiwior",
+    "n": "Jakub Kiwior", "ar": "جاكوب كيويور",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -38531,7 +38531,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jan Bednarek",
+    "n": "Jan Bednarek", "ar": "جان بيدناريك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -38555,7 +38555,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Gabri Veiga",
+    "n": "Gabri Veiga", "ar": "جابري فيجا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -38581,7 +38581,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Alan Varela",
+    "n": "Alan Varela", "ar": "الان فاريلا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -38607,7 +38607,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Alberto Costa",
+    "n": "Alberto Costa", "ar": "البيرتو كوستا",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -38633,7 +38633,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Pablo Rosario",
+    "n": "Pablo Rosario", "ar": "بابلو روساريو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -38660,7 +38660,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "André Silva",
+    "n": "André Silva", "ar": "اندري سيلفا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -38684,7 +38684,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "William Gomes",
+    "n": "William Gomes", "ar": "ويليام جوميس",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -38712,7 +38712,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Borja Sainz",
+    "n": "Borja Sainz", "ar": "بورجا ساينز",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -38738,7 +38738,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Hwang In Beom",
+    "n": "Hwang In Beom", "ar": "هوانج ين بيوم",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -38765,7 +38765,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Nehuén Pérez",
+    "n": "Nehuén Pérez", "ar": "نيهوين بيريز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -38789,7 +38789,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Oskar Pietuszewski",
+    "n": "Oskar Pietuszewski", "ar": "وسكار بيتوسزيوسكي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -38817,7 +38817,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Barış Alper Yılmaz",
+    "n": "Barış Alper Yılmaz", "ar": "باريس البير يلماز",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -38845,7 +38845,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Gabriel Sara",
+    "n": "Gabriel Sara", "ar": "جابرييل سارا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -38872,7 +38872,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Uğurcan Çakır",
+    "n": "Uğurcan Çakır", "ar": "وجوركان كاكير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -38896,7 +38896,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Davinson Sánchez",
+    "n": "Davinson Sánchez", "ar": "دافينسون سانشيز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -38920,7 +38920,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Leroy Sané",
+    "n": "Leroy Sané", "ar": "ليروي ساني",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -38948,7 +38948,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Yunus Akgün",
+    "n": "Yunus Akgün", "ar": "يونوس اكجون",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -38976,7 +38976,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Abdülkerim Bardakcı",
+    "n": "Abdülkerim Bardakcı", "ar": "ابدولكيريم بارداكسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -39000,7 +39000,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Mario Lemina",
+    "n": "Mario Lemina", "ar": "ماريو ليمينا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -39027,7 +39027,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Roland Sallai",
+    "n": "Roland Sallai", "ar": "رولاند سالاي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -39053,7 +39053,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Wilfried Singo",
+    "n": "Wilfried Singo", "ar": "ويلفريد سينجو",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -39079,7 +39079,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "İlkay Gündoğan",
+    "n": "İlkay Gündoğan", "ar": "يلكاي جوندوجان",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -39106,7 +39106,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Lesley Ugochukwu",
+    "n": "Lesley Ugochukwu", "ar": "ليسلي وجوتشوكو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -39133,7 +39133,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Ismail Jakobs",
+    "n": "Ismail Jakobs", "ar": "إسماعيل جاكوبس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -39159,7 +39159,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Marco Asensio",
+    "n": "Marco Asensio", "ar": "ماركو اسينسيو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -39185,7 +39185,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Vedat Muriqi",
+    "n": "Vedat Muriqi", "ar": "فيدات موريكي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -39209,7 +39209,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Nathan Aké",
+    "n": "Nathan Aké", "ar": "ناثان اكي",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -39236,7 +39236,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Kerem Aktürkoğlu",
+    "n": "Kerem Aktürkoğlu", "ar": "كيريم اكتوركوجلو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -39264,7 +39264,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Nélson Semedo",
+    "n": "Nélson Semedo", "ar": "نيلسون سيميدو",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -39290,7 +39290,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Dorgeles Nene",
+    "n": "Dorgeles Nene", "ar": "دورجيليس نيني",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -39318,7 +39318,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Oğuz Aydın",
+    "n": "Oğuz Aydın", "ar": "وجوز ايدين",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -39346,7 +39346,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "İrfan Can Kahveci",
+    "n": "İrfan Can Kahveci", "ar": "يرفان كان كاهفيسي",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -39374,7 +39374,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Archie Brown",
+    "n": "Archie Brown", "ar": "ارتشي براون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -39401,7 +39401,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Thomas Strakosha",
+    "n": "Thomas Strakosha", "ar": "توماس ستراكوشا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -39425,7 +39425,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Luka Jović",
+    "n": "Luka Jović", "ar": "لوكا جوفيك",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -39449,7 +39449,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Barnabás Varga",
+    "n": "Barnabás Varga", "ar": "بارناباس فارجا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -39473,7 +39473,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Răzvan Marin",
+    "n": "Răzvan Marin", "ar": "رازفان مارين",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -39499,7 +39499,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Lovro Majer",
+    "n": "Lovro Majer", "ar": "لوفرو ماجير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -39527,7 +39527,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Kervin Arriaga",
+    "n": "Kervin Arriaga", "ar": "كيرفين ارياجا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -39554,7 +39554,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Domagoj Vida",
+    "n": "Domagoj Vida", "ar": "دوماجوج فيدا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -39578,7 +39578,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Stavros Pilios",
+    "n": "Stavros Pilios", "ar": "ستافروس بيليوس",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -39602,7 +39602,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Ayoub El Kaabi",
+    "n": "Ayoub El Kaabi", "ar": "ايوب يل كابي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -39626,7 +39626,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Santiago Hezze",
+    "n": "Santiago Hezze", "ar": "سانتياجو هيزي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -39652,7 +39652,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Gelson Martins",
+    "n": "Gelson Martins", "ar": "جيلسون مارتينس",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -39679,7 +39679,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Panagiotis Retsos",
+    "n": "Panagiotis Retsos", "ar": "باناجيوتيس ريتسوس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -39703,7 +39703,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Rodinei",
+    "n": "Rodinei", "ar": "روديني",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -39730,7 +39730,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Brasileirão Série A"
   },
   {
-    "n": "Mehdi Taremi",
+    "n": "Mehdi Taremi", "ar": "ميهدي تاريمي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -39754,7 +39754,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "UAE Pro League"
   },
   {
-    "n": "Rodrigo Zalazar",
+    "n": "Rodrigo Zalazar", "ar": "رودريجو زالازار",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -39781,7 +39781,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Maximiliano Araújo",
+    "n": "Maximiliano Araújo", "ar": "ماكسيميليانو اراوجو",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -39808,7 +39808,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Gonçalo Inácio",
+    "n": "Gonçalo Inácio", "ar": "جونكالو يناسيو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -39832,7 +39832,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Geny Catamo",
+    "n": "Geny Catamo", "ar": "جيني كاتامو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -39860,7 +39860,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Zeno Debast",
+    "n": "Zeno Debast", "ar": "زينو ديباست",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -39887,7 +39887,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Eduardo Quaresma",
+    "n": "Eduardo Quaresma", "ar": "يدواردو كواريسما",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -39913,7 +39913,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Fotis Ioannidis",
+    "n": "Fotis Ioannidis", "ar": "فوتيس يوانيديس",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -39937,7 +39937,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Georgios Vagiannidis",
+    "n": "Georgios Vagiannidis", "ar": "جيورجيوس فاجيانيديس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -39963,7 +39963,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Silas Andersen",
+    "n": "Silas Andersen", "ar": "سيلاس انديرسين",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -39989,7 +39989,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Issa Doumbia",
+    "n": "Issa Doumbia", "ar": "يسا دومبيا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40015,7 +40015,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Luis Guilherme",
+    "n": "Luis Guilherme", "ar": "لويس جويلهيرمي",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -40043,7 +40043,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Nestory Irankunda",
+    "n": "Nestory Irankunda", "ar": "نيستوري يرانكوندا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -40071,7 +40071,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jesse Derry",
+    "n": "Jesse Derry", "ar": "جيسي ديري",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -40097,7 +40097,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Flávio Gonçalves",
+    "n": "Flávio Gonçalves", "ar": "فلافيو جونكالفيس",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -40125,7 +40125,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "João Moutinho",
+    "n": "João Moutinho", "ar": "جواو موتينهو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40151,7 +40151,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Pau Víctor",
+    "n": "Pau Víctor", "ar": "باو فيكتور",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -40179,7 +40179,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jonas Wind",
+    "n": "Jonas Wind", "ar": "يوناس ويند",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -40205,7 +40205,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Gonçalo Paciência",
+    "n": "Gonçalo Paciência", "ar": "جونكالو باسينسيا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -40229,7 +40229,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Renato Marin",
+    "n": "Renato Marin", "ar": "ريناتو مارين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -40253,7 +40253,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Odysseas Vlachodimos",
+    "n": "Odysseas Vlachodimos", "ar": "وديسياس فلاتشوديموس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -40277,7 +40277,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Rubén Vargas",
+    "n": "Rubén Vargas", "ar": "روبن فارجاس",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -40305,7 +40305,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Chidera Ejuke",
+    "n": "Chidera Ejuke", "ar": "تشيديرا يجوكي",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -40333,7 +40333,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Juan Iglesias",
+    "n": "Juan Iglesias", "ar": "خوان يجليسياس",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -40361,7 +40361,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Arouna Sangante",
+    "n": "Arouna Sangante", "ar": "ارونا سانجانتي",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -40387,7 +40387,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Marcão",
+    "n": "Marcão", "ar": "ماركاو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -40411,7 +40411,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Andrés Castrín",
+    "n": "Andrés Castrín", "ar": "أندريس كاسترين",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -40435,7 +40435,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Robbie Ure",
+    "n": "Robbie Ure", "ar": "روبي وري",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -40459,7 +40459,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Manu Bueno",
+    "n": "Manu Bueno", "ar": "مانو بوينو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40486,7 +40486,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Miguel Sierra",
+    "n": "Miguel Sierra", "ar": "ميجيل سيرا",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -40514,7 +40514,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Yan Diomande",
+    "n": "Yan Diomande", "ar": "يان ديوماندي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -40542,7 +40542,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Álvaro Carreras",
+    "n": "Álvaro Carreras", "ar": "الفارو كاريراس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -40569,7 +40569,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Andriy Lunin",
+    "n": "Andriy Lunin", "ar": "اندري لونين",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -40593,7 +40593,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Endrick",
+    "n": "Endrick", "ar": "يندريك",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -40621,7 +40621,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carlos Espí",
+    "n": "Carlos Espí", "ar": "كارلوس يسبي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -40645,7 +40645,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Thiago Pitarch",
+    "n": "Thiago Pitarch", "ar": "تياجو بيتارتش",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40672,7 +40672,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Daniel Yáñez",
+    "n": "Daniel Yáñez", "ar": "دانيال يانيز",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -40698,7 +40698,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Sergio Mestre",
+    "n": "Sergio Mestre", "ar": "سيرجيو ميستري",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -40722,7 +40722,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Takefusa Kubo",
+    "n": "Takefusa Kubo", "ar": "تاكيفوسا كوبو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -40748,7 +40748,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Carlos Soler",
+    "n": "Carlos Soler", "ar": "كارلوس سولير",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40775,7 +40775,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Yangel Herrera",
+    "n": "Yangel Herrera", "ar": "يانجيل هيريرا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40801,7 +40801,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Sergio Gómez",
+    "n": "Sergio Gómez", "ar": "سيرجيو جوميز",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -40828,7 +40828,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Jon Martín",
+    "n": "Jon Martín", "ar": "جون مارتن",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -40852,7 +40852,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Luka Sučić",
+    "n": "Luka Sučić", "ar": "لوكا سوسيك",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -40879,7 +40879,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Arsen Zakharyan",
+    "n": "Arsen Zakharyan", "ar": "ارسين زاخاريان",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -40907,7 +40907,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Juan Musso",
+    "n": "Juan Musso", "ar": "خوان موسو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -40931,7 +40931,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Johnny Cardoso",
+    "n": "Johnny Cardoso", "ar": "جوهني كاردوسو",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -40957,7 +40957,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lee Kang-in",
+    "n": "Lee Kang-in", "ar": "لي كانج ين",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -40985,7 +40985,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Álvaro Cortés",
+    "n": "Álvaro Cortés", "ar": "الفارو كورتيس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -41009,7 +41009,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Giovani Lo Celso",
+    "n": "Giovani Lo Celso", "ar": "جيوفاني لو سيلسو",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -41036,7 +41036,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Romano Schmid",
+    "n": "Romano Schmid", "ar": "رومانو شميد",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -41064,7 +41064,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Farès Ghedjemis",
+    "n": "Farès Ghedjemis", "ar": "فاريس غيدجيميس",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -41090,7 +41090,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Antonio Raimondo",
+    "n": "Antonio Raimondo", "ar": "انتونيو رايموندو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41114,7 +41114,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Luis Hasa",
+    "n": "Luis Hasa", "ar": "لويس هاسا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -41140,7 +41140,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Giorgi Kvernadze",
+    "n": "Giorgi Kvernadze", "ar": "جيورجي كفيرنادزي",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -41166,7 +41166,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Lorenzo Palmisani",
+    "n": "Lorenzo Palmisani", "ar": "لورينزو بالميساني",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -41190,7 +41190,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Seydou Fini",
+    "n": "Seydou Fini", "ar": "سيدو فيني",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -41216,7 +41216,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Patrick Cutrone",
+    "n": "Patrick Cutrone", "ar": "باتريك كوتروني",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -41242,7 +41242,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Gustavo Varela",
+    "n": "Gustavo Varela", "ar": "جوستافو فاريلا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41266,7 +41266,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Jay Robinson",
+    "n": "Jay Robinson", "ar": "جاي روبينسون",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -41294,7 +41294,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Omari Forson",
+    "n": "Omari Forson", "ar": "وماري فورسون",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -41320,7 +41320,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Eddy Kouadio",
+    "n": "Eddy Kouadio", "ar": "يدي كواديو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -41344,7 +41344,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Albion Rrahmani",
+    "n": "Albion Rrahmani", "ar": "البيون راهماني",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41368,7 +41368,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Gianluca Busio",
+    "n": "Gianluca Busio", "ar": "جيانلوكا بوسيو",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -41394,7 +41394,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Filip Stanković",
+    "n": "Filip Stanković", "ar": "فيليب ستانكوفيك",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -41418,7 +41418,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "John Yeboah",
+    "n": "John Yeboah", "ar": "جون يبواه",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -41444,7 +41444,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Redouane Halhal",
+    "n": "Redouane Halhal", "ar": "ريدواني هالهال",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -41468,7 +41468,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Kouadio Manu Koné",
+    "n": "Kouadio Manu Koné", "ar": "كواديو مانو كوني",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -41494,7 +41494,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Serie A"
   },
   {
-    "n": "Djibril Sidibé",
+    "n": "Djibril Sidibé", "ar": "دجيبريل سيديبي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -41521,7 +41521,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Billal Brahimi",
+    "n": "Billal Brahimi", "ar": "بيلال براهيمي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -41549,7 +41549,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Louis Mafouta",
+    "n": "Louis Mafouta", "ar": "لويس مافوتا",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41573,7 +41573,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Adil Bourabaa",
+    "n": "Adil Bourabaa", "ar": "اديل بورابا",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -41601,7 +41601,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Jean Vercruysse",
+    "n": "Jean Vercruysse", "ar": "جيان فيركرويسي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -41627,7 +41627,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Renaud Ripart",
+    "n": "Renaud Ripart", "ar": "ريناود ريبارت",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -41655,7 +41655,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Ligue 1"
   },
   {
-    "n": "Robin Gosens",
+    "n": "Robin Gosens", "ar": "روبين جوسينس",
     "p": "D",
     "role": "LB",
     "alt": [],
@@ -41679,7 +41679,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Edin Džeko",
+    "n": "Edin Džeko", "ar": "يدين دزيكو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41703,7 +41703,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Loris Karius",
+    "n": "Loris Karius", "ar": "لوريس كاريوس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -41727,7 +41727,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Soufiane El-Faouzi",
+    "n": "Soufiane El-Faouzi", "ar": "سوفياني يل فاوزي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -41754,7 +41754,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Maximilian Wöber",
+    "n": "Maximilian Wöber", "ar": "ماكسيميليان وبير",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -41780,7 +41780,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Adil Aouchiche",
+    "n": "Adil Aouchiche", "ar": "اديل اوتشيتشي",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -41808,7 +41808,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Nikola Katić",
+    "n": "Nikola Katić", "ar": "نيكولا كاتيك",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -41832,7 +41832,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Junior Adamu",
+    "n": "Junior Adamu", "ar": "جونيور ادامو",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41856,7 +41856,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Satoshi Tanaka",
+    "n": "Satoshi Tanaka", "ar": "ساتوشي تاناكا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -41883,7 +41883,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Tomáš Kalas",
+    "n": "Tomáš Kalas", "ar": "توماس كالاس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -41907,7 +41907,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Emil Højlund",
+    "n": "Emil Højlund", "ar": "يميل هوجلوند",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -41931,7 +41931,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Saïd El Mala",
+    "n": "Saïd El Mala", "ar": "سايد يل مالا",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -41959,7 +41959,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ellyes Skhiri",
+    "n": "Ellyes Skhiri", "ar": "يليس سخيري",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -41985,7 +41985,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Thijs Dallinga",
+    "n": "Thijs Dallinga", "ar": "تيجس دالينجا",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -42011,7 +42011,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Ron-Robert Zieler",
+    "n": "Ron-Robert Zieler", "ar": "رون روبرت زيلير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -42035,7 +42035,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Jahmai Simpson-Pusey",
+    "n": "Jahmai Simpson-Pusey", "ar": "جاهماي سيمبسون بوسي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -42059,7 +42059,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Paul Okon-Engstler",
+    "n": "Paul Okon-Engstler", "ar": "بول وكون ينجستلير",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -42085,7 +42085,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Reigan Heskey",
+    "n": "Reigan Heskey", "ar": "ريجان هيسكي",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -42112,7 +42112,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Lukas Petkov",
+    "n": "Lukas Petkov", "ar": "لوكاس بيتكوف",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -42138,7 +42138,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Francis Onyeka",
+    "n": "Francis Onyeka", "ar": "فرانسيس ونيكا",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -42165,7 +42165,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Maurice Krattenmacher",
+    "n": "Maurice Krattenmacher", "ar": "ماوريسي كراتينماتشير",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -42193,7 +42193,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Noah Darvich",
+    "n": "Noah Darvich", "ar": "نواه دارفيتش",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -42221,7 +42221,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Cole Campbell",
+    "n": "Cole Campbell", "ar": "كولي كامبيل",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -42247,7 +42247,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Nicholas Mickelson",
+    "n": "Nicholas Mickelson", "ar": "نيتشولاس ميكيلسون",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -42275,7 +42275,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Mio Backhaus",
+    "n": "Mio Backhaus", "ar": "ميو باكهاوس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -42299,7 +42299,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Santiago Castañeda",
+    "n": "Santiago Castañeda", "ar": "سانتياجو كاستانيدا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -42325,7 +42325,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Bundesliga"
   },
   {
-    "n": "Hans Vanaken",
+    "n": "Hans Vanaken", "ar": "هانس فاناكين",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -42352,7 +42352,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Brandon Mechele",
+    "n": "Brandon Mechele", "ar": "براندون ميتشيلي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -42376,7 +42376,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Jan Virgili",
+    "n": "Jan Virgili", "ar": "جان فيرجيلي",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -42404,7 +42404,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Joel Ordoñez",
+    "n": "Joel Ordoñez", "ar": "جويل وردونيز",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -42428,7 +42428,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Carlos Forbs",
+    "n": "Carlos Forbs", "ar": "كارلوس فوربس",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -42456,7 +42456,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Nicolò Tresoldi",
+    "n": "Nicolò Tresoldi", "ar": "نيكولو تريسولدي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -42480,7 +42480,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Joaquin Seys",
+    "n": "Joaquin Seys", "ar": "جواكوين سيس",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -42508,7 +42508,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Félix Lemaréchal",
+    "n": "Félix Lemaréchal", "ar": "فيليكس ليماريتشال",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -42535,7 +42535,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Freddie Potts",
+    "n": "Freddie Potts", "ar": "فريدي بوتس",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -42561,7 +42561,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Romeo Vermant",
+    "n": "Romeo Vermant", "ar": "روميو فيرمانت",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -42585,7 +42585,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Kyriani Sabbe",
+    "n": "Kyriani Sabbe", "ar": "كيرياني سابي",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -42613,7 +42613,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Lee Han Beom",
+    "n": "Lee Han Beom", "ar": "لي هان بيوم",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -42637,7 +42637,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Hugo Vetlesen",
+    "n": "Hugo Vetlesen", "ar": "هوجو فيتليسين",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -42665,7 +42665,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Cheveyo Tsawa",
+    "n": "Cheveyo Tsawa", "ar": "تشيفيو تساوا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -42693,7 +42693,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Tian Nai Koren",
+    "n": "Tian Nai Koren", "ar": "تيان ناي كورين",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -42719,7 +42719,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Oliver Antman",
+    "n": "Oliver Antman", "ar": "أوليفر انتمان",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -42747,7 +42747,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Danylo Sikan",
+    "n": "Danylo Sikan", "ar": "دانيلو سيكان",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -42775,7 +42775,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Mihajlo Cvetković",
+    "n": "Mihajlo Cvetković", "ar": "ميهاجلو كفيتكوفيك",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -42802,7 +42802,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Ali Maamar",
+    "n": "Ali Maamar", "ar": "علي مامار",
     "p": "D",
     "role": "RB",
     "alt": [
@@ -42830,7 +42830,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Jules Ahoka",
+    "n": "Jules Ahoka", "ar": "جوليس اهوكا",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -42856,7 +42856,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Junya Ito",
+    "n": "Junya Ito", "ar": "جونيا يتو",
     "p": "M",
     "role": "RM",
     "alt": [
@@ -42884,7 +42884,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Lucca Brughmans",
+    "n": "Lucca Brughmans", "ar": "لوكا بروغمانس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -42908,7 +42908,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Christian Burgess",
+    "n": "Christian Burgess", "ar": "كريستيان بورجيس",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -42932,7 +42932,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Max Dean",
+    "n": "Max Dean", "ar": "ماكس ديان",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -42958,7 +42958,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Leo Kokubo",
+    "n": "Leo Kokubo", "ar": "ليو كوكوبو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -42982,7 +42982,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Samed Baždar",
+    "n": "Samed Baždar", "ar": "ساميد بازدار",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -43008,7 +43008,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Norman Bassette",
+    "n": "Norman Bassette", "ar": "نورمان باسيتي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -43032,7 +43032,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Tayo Adaramola",
+    "n": "Tayo Adaramola", "ar": "تايو ادارامولا",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -43058,7 +43058,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Hervé Koffi",
+    "n": "Hervé Koffi", "ar": "هيرفي كوفي",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -43082,7 +43082,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Adem Zorgane",
+    "n": "Adem Zorgane", "ar": "اديم زورجاني",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -43108,7 +43108,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Kevin Mac Allister",
+    "n": "Kevin Mac Allister", "ar": "كيفن ماك اليستير",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -43132,7 +43132,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Besfort Zeneli",
+    "n": "Besfort Zeneli", "ar": "بيسفورت زينيلي",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -43159,7 +43159,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Relebohile Mofokeng",
+    "n": "Relebohile Mofokeng", "ar": "ريليبوهيلي موفوكينج",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -43187,7 +43187,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Nikki Havenaar",
+    "n": "Nikki Havenaar", "ar": "نيكي هافينار",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -43211,7 +43211,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Sverre Nypan",
+    "n": "Sverre Nypan", "ar": "سفيري نيبان",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -43238,7 +43238,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Joey Pelupessy",
+    "n": "Joey Pelupessy", "ar": "جوي بيلوبيسي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -43264,7 +43264,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "1A Pro League"
   },
   {
-    "n": "Sascha Horvath",
+    "n": "Sascha Horvath", "ar": "ساشا هورفات",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -43291,7 +43291,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Robert Ljubičić",
+    "n": "Robert Ljubičić", "ar": "روبرت لجوبيسيك",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -43319,7 +43319,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Moses Usor",
+    "n": "Moses Usor", "ar": "موسيس وسور",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -43347,7 +43347,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Andrés Andrade",
+    "n": "Andrés Andrade", "ar": "أندريس اندرادي",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -43371,7 +43371,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Xavier Mbuyamba",
+    "n": "Xavier Mbuyamba", "ar": "كسافير مبويامبا",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -43395,7 +43395,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "George Bello",
+    "n": "George Bello", "ar": "جورج بيلو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -43422,7 +43422,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Melayro Bogarde",
+    "n": "Melayro Bogarde", "ar": "ميلايرو بوجاردي",
     "p": "M",
     "role": "CDM",
     "alt": [
@@ -43450,7 +43450,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Samuel Adeniran",
+    "n": "Samuel Adeniran", "ar": "صامويل ادينيران",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -43474,7 +43474,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Christoph Lang",
+    "n": "Christoph Lang", "ar": "تشريستوف لانج",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -43502,7 +43502,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Miguel Freckleton",
+    "n": "Miguel Freckleton", "ar": "ميجيل فريكليتون",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -43529,7 +43529,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Yvan Dibango",
+    "n": "Yvan Dibango", "ar": "يفان ديبانجو",
     "p": "D",
     "role": "LB",
     "alt": [
@@ -43555,7 +43555,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Austrian Bundesliga"
   },
   {
-    "n": "Richard Ríos",
+    "n": "Richard Ríos", "ar": "ريتشارد ريوس",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -43582,7 +43582,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Saudi Pro League"
   },
   {
-    "n": "Bruma",
+    "n": "Bruma", "ar": "بروما",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -43608,7 +43608,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super League Greece"
   },
   {
-    "n": "Pepê",
+    "n": "Pepê", "ar": "بيبي",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -43636,7 +43636,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Pedro Gonçalves",
+    "n": "Pedro Gonçalves", "ar": "بيدرو جونكالفيس",
     "p": "M",
     "role": "LM",
     "alt": [
@@ -43663,7 +43663,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Daniel Bragança",
+    "n": "Daniel Bragança", "ar": "دانيال براجانكا",
     "p": "M",
     "role": "CM",
     "alt": [
@@ -43690,7 +43690,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "João Virgínia",
+    "n": "João Virgínia", "ar": "جواو فيرجينيا",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -43714,7 +43714,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Liga Portugal"
   },
   {
-    "n": "Jayden Oosterwolde",
+    "n": "Jayden Oosterwolde", "ar": "جايدين وستيرولدي",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -43740,7 +43740,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Germán Berterame",
+    "n": "Germán Berterame", "ar": "جيرمان بيرتيرامي",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -43764,7 +43764,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Dayne St. Clair",
+    "n": "Dayne St. Clair", "ar": "دايني ست كلاير",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -43788,7 +43788,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Telasco Segovia",
+    "n": "Telasco Segovia", "ar": "تيلاسكو سيجوفيا",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -43812,7 +43812,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Tadeo Allende",
+    "n": "Tadeo Allende", "ar": "تاديو اليندي",
     "p": "M",
     "role": "RM",
     "alt": [],
@@ -43836,7 +43836,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Yannick Bright",
+    "n": "Yannick Bright", "ar": "يانيك بريغت",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -43860,7 +43860,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "David Ayala",
+    "n": "David Ayala", "ar": "ديفيد ايالا",
     "p": "M",
     "role": "CDM",
     "alt": [],
@@ -43884,7 +43884,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Maximiliano Falcón",
+    "n": "Maximiliano Falcón", "ar": "ماكسيميليانو فالكون",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -43908,7 +43908,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Mateo Silvetti",
+    "n": "Mateo Silvetti", "ar": "ماتيو سيلفيتي",
     "p": "M",
     "role": "RM",
     "alt": [],
@@ -43932,7 +43932,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Rocco Ríos Novo",
+    "n": "Rocco Ríos Novo", "ar": "روكو ريوس نوفو",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -43956,7 +43956,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Fricio Caicedo",
+    "n": "Fricio Caicedo", "ar": "فريسيو كايسيدو",
     "p": "D",
     "role": "CB",
     "alt": [],
@@ -43980,7 +43980,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Denis Bouanga",
+    "n": "Denis Bouanga", "ar": "دينيس بوانجا",
     "p": "F",
     "role": "LW",
     "alt": [],
@@ -44004,7 +44004,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Hugo Lloris",
+    "n": "Hugo Lloris", "ar": "هوجو لوريس",
     "p": "G",
     "role": "GK",
     "alt": [],
@@ -44028,7 +44028,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Timothy Tillman",
+    "n": "Timothy Tillman", "ar": "تيموتي تيلمان",
     "p": "M",
     "role": "CM",
     "alt": [],
@@ -44052,7 +44052,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "MLS"
   },
   {
-    "n": "Jacob Shaffelburg",
+    "n": "Jacob Shaffelburg", "ar": "جاكوب شافيلبورج",
     "p": "M",
     "role": "RM",
     "alt": [],
@@ -44075,570 +44075,570 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "Los Angeles FC",
     "league": "MLS"
   },
-  {"n": "Riquelme Fillipi","p": "F","role": "RW","alt": ["RM","LW"],"nat": "Brazil","era": "C","r": 58,"ea_fc27": 58,"price": 3000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 49,"def": 13,"gk": 1},"art": "./assets/custom-cards/custom-riquelme-marinho-de-souza-mia.webp","noTop": true,"isCustom": true,"club": "Inter Miami","league": "MLS"},
-  {"n": "Noah Allen","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Greece","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-noah-allen-mia.webp","noTop": true,"isCustom": true,"club": "Inter Miami","league": "MLS"},
-  {"n": "Brian White","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-brian-white-van.webp","noTop": true,"isCustom": true,"club": "Vancouver Whitecaps","league": "MLS"},
-  {"n": "Chris Brady","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-chris-brady-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
-  {"n": "Jack Elliott","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-jack-elliott-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
-  {"n": "Mbekezeli Mbokazi","p": "D","role": "CB","alt": [],"nat": "South Africa","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-mbekezeli-mbokazi-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
-  {"n": "Philip Zinckernagel","p": "M","role": "RM","alt": ["RW"],"nat": "Denmark","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-philip-zinckernagel-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
-  {"n": "Jonathan Bamba","p": "F","role": "LW","alt": ["LM"],"nat": "Côte d'Ivoire","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-jonathan-bamba-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
-  {"n": "Leo Walta","p": "M","role": "CAM","alt": ["CM","CDM"],"nat": "Finland","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-leo-walta-laf.webp","noTop": true,"isCustom": true,"club": "Los Angeles FC","league": "MLS"},
-  {"n": "Igor Jesus Lima","p": "M","role": "CM","alt": ["CDM"],"nat": "Brazil","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 58,"mid": 66,"def": 43,"gk": 1},"art": "./assets/custom-cards/custom-igor-jesus-lima-laf.webp","noTop": true,"isCustom": true,"club": "Los Angeles FC","league": "MLS"},
-  {"n": "Sergio Roberto Carnicer","p": "M","role": "CDM","alt": ["CM","RB"],"nat": "Spain","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-sergio-roberto-carnicer-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
-  {"n": "Marco Reus","p": "M","role": "CAM","alt": ["CM","CDM"],"nat": "Germany","era": "C","r": 78,"ea_fc27": 78,"price": 1140000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 79,"def": 56,"gk": 3},"art": "./assets/custom-cards/custom-marco-reus-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
-  {"n": "Robert Taylor","p": "F","role": "LW","alt": ["LM","RM","RW"],"nat": "Finland","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-robert-taylor-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
-  {"n": "Hirving Lozano","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Mexico","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-hirving-lozano-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
-  {"n": "Maya Yoshida","p": "D","role": "CB","alt": [],"nat": "Japan","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 29,"mid": 46,"def": 67,"gk": 1},"art": "./assets/custom-cards/custom-maya-yoshida-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
-  {"n": "Matt Freese","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-matt-freese-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
-  {"n": "Nicolás Fernández","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Argentina","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-nicolas-fernandez-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
-  {"n": "Matt Miazga","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-matt-miazga-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
-  {"n": "Richie Laryea","p": "M","role": "RM","alt": ["RB"],"nat": "Canada","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-richie-laryea-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
-  {"n": "Theo Corbeanu","p": "M","role": "RM","alt": ["LM","ST","RW"],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 59,"mid": 67,"def": 44,"gk": 1},"art": "./assets/custom-cards/custom-theo-corbeanu-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
-  {"n": "Josh Sargent","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-josh-sargent-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
-  {"n": "Lewis Morgan","p": "F","role": "ST","alt": ["LM","CAM","LW"],"nat": "Scotland","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-lewis-morgan-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
-  {"n": "Maxime Crépeau","p": "G","role": "GK","alt": [],"nat": "Canada","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 23,"def": 39,"gk": 73},"art": "./assets/custom-cards/custom-maxime-crepeau-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
-  {"n": "Marco Pašalić","p": "M","role": "RM","alt": ["CAM","RW"],"nat": "Croatia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-marco-pasalic-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
-  {"n": "Martín Ojeda","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Argentina","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-martin-ojeda-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
-  {"n": "Justin Ellis","p": "F","role": "ST","alt": ["RM","CAM"],"nat": "United States","era": "C","r": 64,"ea_fc27": 64,"price": 15000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 55,"def": 19,"gk": 1},"art": "./assets/custom-cards/custom-justin-ellis-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
-  {"n": "Daryl Dike","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-daryl-dike-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
-  {"n": "Brais Méndez Portela","p": "M","role": "CM","alt": ["ST","RW","CAM"],"nat": "Spain","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 79,"def": 56,"gk": 3},"art": "./assets/custom-cards/custom-brais-mendez-portela-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
-  {"n": "Gonzalo Tapia","p": "F","role": "ST","alt": ["RW"],"nat": "Chile","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-gonzalo-tapia-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
-  {"n": "Santiago Rodríguez","p": "M","role": "RM","alt": ["LM","CAM","RW"],"nat": "Uruguay","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-santiago-rodriguez-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
-  {"n": "Josef Martínez","p": "F","role": "ST","alt": [],"nat": "Venezuela","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-josef-martinez-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
-  {"n": "André Gomes","p": "M","role": "CDM","alt": ["CM"],"nat": "Portugal","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-andre-filipe-tavares-gomes-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
-  {"n": "Eric Bailly","p": "D","role": "CB","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-eric-bailly-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
-  {"n": "Evander","p": "M","role": "CAM","alt": ["CM","ST","CDM"],"nat": "Brazil","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-evander-da-silva-ferreira-cin.webp","noTop": true,"isCustom": true,"club": "FC Cincinnati","league": "MLS"},
-  {"n": "Miles Robinson","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-miles-robinson-cin.webp","noTop": true,"isCustom": true,"club": "FC Cincinnati","league": "MLS"},
-  {"n": "Brian Schwake","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-brian-schwake-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
-  {"n": "Cristian Espinoza","p": "M","role": "RM","alt": ["RW","CAM","CM"],"nat": "Argentina","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-cristian-espinoza-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
-  {"n": "Hany Mukhtar","p": "M","role": "CAM","alt": ["ST","CM","CDM"],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-hany-mukhtar-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
-  {"n": "Sam Surridge","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-sam-surridge-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
-  {"n": "Alex Muyl","p": "M","role": "LM","alt": ["RM","LB","RB"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-alex-muyl-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
-  {"n": "Ashley Westwood","p": "M","role": "CDM","alt": ["CM"],"nat": "England","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-ashley-westwood-clt.webp","noTop": true,"isCustom": true,"club": "Charlotte FC","league": "MLS"},
-  {"n": "Liel Abada","p": "M","role": "RM","alt": ["LM","RW","LW"],"nat": "Israel","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-liel-abada-clt.webp","noTop": true,"isCustom": true,"club": "Charlotte FC","league": "MLS"},
-  {"n": "Tim Ream","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-tim-ream-clt.webp","noTop": true,"isCustom": true,"club": "Charlotte FC","league": "MLS"},
-  {"n": "Cristian Roldan","p": "M","role": "CDM","alt": ["CM","RM"],"nat": "United States","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-cristian-roldan-sea.webp","noTop": true,"isCustom": true,"club": "Seattle Sounders","league": "MLS"},
-  {"n": "Jordan Morris","p": "F","role": "ST","alt": ["LM","RM","LW"],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-jordan-morris-sea.webp","noTop": true,"isCustom": true,"club": "Seattle Sounders","league": "MLS"},
-  {"n": "Dejan Joveljić","p": "F","role": "ST","alt": [],"nat": "Serbia","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-dejan-joveljic-sea.webp","noTop": true,"isCustom": true,"club": "Seattle Sounders","league": "MLS"},
-  {"n": "Héctor Herrera","p": "M","role": "CM","alt": ["CDM"],"nat": "Mexico","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-hector-herrera-hou.webp","noTop": true,"isCustom": true,"club": "Houston Dynamo","league": "MLS"},
-  {"n": "Matt Turner","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 25,"def": 41,"gk": 75},"art": "./assets/custom-cards/custom-matt-turner-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Carles Gil Pareja","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Spain","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-carles-gil-pareja-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Dor Turgeman","p": "F","role": "ST","alt": [],"nat": "Israel","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-dor-turgeman-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Peyton Miller","p": "D","role": "LB","alt": ["LM","LW"],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-peyton-miller-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Luca Langoni","p": "M","role": "RM","alt": ["ST","RW","CAM"],"nat": "Argentina","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-luca-langoni-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Jack Harrison","p": "M","role": "RM","alt": ["RW"],"nat": "England","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-jack-harrison-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Leonardo Campana","p": "F","role": "ST","alt": [],"nat": "Ecuador","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 58,"def": 22,"gk": 1},"art": "./assets/custom-cards/custom-leonardo-campana-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
-  {"n": "Paulo Díaz","p": "D","role": "CB","alt": [],"nat": "Chile","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-paulo-diaz-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
-  {"n": "Júnior Alonso","p": "D","role": "CB","alt": ["LB"],"nat": "Paraguay","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-junior-alonso-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
-  {"n": "Giuliano Galoppo","p": "M","role": "CM","alt": ["CAM","RW"],"nat": "Argentina","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-giuliano-galoppo-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
-  {"n": "Fafà Picault","p": "F","role": "LW","alt": ["ST","LM"],"nat": "Haiti","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 59,"def": 23,"gk": 1},"art": "./assets/custom-cards/custom-fafa-picault-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
-  {"n": "Miguel Almirón","p": "F","role": "LW","alt": ["RW","ST","LM"],"nat": "Paraguay","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-miguel-almiron-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
-  {"n": "Steven Alzate","p": "M","role": "CM","alt": ["CDM"],"nat": "Colombia","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-steven-alzate-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
-  {"n": "Vincent Janssen","p": "F","role": "ST","alt": ["CAM","CM","CDM"],"nat": "Netherlands","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-vincent-janssen-por.webp","noTop": true,"isCustom": true,"club": "Portland Timbers","league": "MLS"},
-  {"n": "Antony Alves Santos","p": "M","role": "LM","alt": ["RM","LW","RW"],"nat": "Brazil","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-antony-alves-santos-por.webp","noTop": true,"isCustom": true,"club": "Portland Timbers","league": "MLS"},
-  {"n": "Nectarios Triantis","p": "M","role": "CM","alt": ["CDM","CB"],"nat": "Greece","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-nectarios-triantis-min.webp","noTop": true,"isCustom": true,"club": "Minnesota United","league": "MLS"},
-  {"n": "DeAndre Yedlin","p": "D","role": "RB","alt": ["RM","CB","RW"],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-deandre-yedlin-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS"},
-  {"n": "Luc De Fougerolles","p": "D","role": "CB","alt": [],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 28,"mid": 45,"def": 66,"gk": 1},"art": "./assets/custom-cards/custom-luc-de-fougerolles-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS"},
-  {"n": "Angus Gunn","p": "G","role": "GK","alt": [],"nat": "Scotland","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-angus-gunn-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS"},
-  {"n": "Timo Werner","p": "M","role": "LM","alt": ["ST","LW","CAM"],"nat": "Germany","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-timo-werner-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS"},
-  {"n": "Ronaldo Vieira","p": "M","role": "CDM","alt": ["CM"],"nat": "Guinea-Bissau","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-ronaldo-augusto-vieira-nan-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS"},
-  {"n": "Petar Musa","p": "F","role": "ST","alt": ["CAM"],"nat": "Croatia","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 80,"mid": 69,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-petar-musa-dal.webp","noTop": true,"isCustom": true,"club": "FC Dallas","league": "MLS"},
-  {"n": "Facundo Torres","p": "M","role": "RM","alt": ["LM","CAM","RW"],"nat": "Uruguay","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-facundo-torres-aus.webp","noTop": true,"isCustom": true,"club": "Austin FC","league": "MLS"},
-  {"n": "Myrto Uzuni","p": "F","role": "ST","alt": ["LW","LM"],"nat": "Albania","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-myrto-uzuni-aus.webp","noTop": true,"isCustom": true,"club": "Austin FC","league": "MLS"},
-  {"n": "Tai Baribo","p": "F","role": "ST","alt": [],"nat": "Israel","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-tai-baribo-dcu.webp","noTop": true,"isCustom": true,"club": "D.C. United","league": "MLS"},
-  {"n": "Roman Bürki","p": "G","role": "GK","alt": [],"nat": "Switzerland","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-roman-burki-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
-  {"n": "Carlo Holse","p": "M","role": "CAM","alt": ["CM","CDM"],"nat": "Denmark","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-carlo-holse-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
-  {"n": "Rafael Navarro Leal","p": "F","role": "ST","alt": [],"nat": "Brazil","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-rafael-navarro-leal-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
-  {"n": "Damion Downs","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-damion-downs-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
-  {"n": "Cédric Bakambu","p": "F","role": "ST","alt": ["LW","LM"],"nat": "Congo DR","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-cedric-bakambu-sdg.webp","noTop": true,"isCustom": true,"club": "San Diego FC","league": "MLS"},
-  {"n": "Cavan Sullivan","p": "M","role": "RM","alt": ["LM","RW","LW"],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 62,"mid": 70,"def": 47,"gk": 1},"art": "./assets/custom-cards/custom-cavan-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
-  {"n": "Milan Iloski","p": "F","role": "ST","alt": ["LM","CAM","LW"],"nat": "United States","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-milan-iloski-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
-  {"n": "Quinn Sullivan","p": "M","role": "RM","alt": ["CM","LM","RW"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-quinn-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
-  {"n": "Rob Holding","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-rob-holding-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS"},
-  {"n": "Morgan Whittaker","p": "M","role": "RM","alt": ["CAM","RW","ST"],"nat": "England","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-morgan-whittaker-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS"},
-  {"n": "Zack Steffen","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 19,"def": 35,"gk": 69},"art": "./assets/custom-cards/custom-zack-steffen-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS"},
-  {"n": "Cade Cowell","p": "F","role": "RW","alt": ["LM","LW","RM"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 58,"def": 22,"gk": 1},"art": "./assets/custom-cards/custom-cade-cowell-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
-  {"n": "Jorge Ruvalcaba","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Mexico","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-jorge-ruvalcaba-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
-  {"n": "Eric Maxim Choupo-Moting","p": "F","role": "ST","alt": ["CAM"],"nat": "Cameroon","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-eric-maxim-choupo-moting-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
-  {"n": "Sekou Koné","p": "M","role": "CDM","alt": ["CM"],"nat": "Mali","era": "C","r": 55,"ea_fc27": 55,"price": 1000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 48,"mid": 56,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-sekou-kone-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
-  {"n": "Thomas Gillier","p": "G","role": "GK","alt": [],"nat": "Chile","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 16,"def": 32,"gk": 66},"art": "./assets/custom-cards/custom-thomas-gillier-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
-  {"n": "Matty Longstaff","p": "M","role": "CM","alt": ["CDM"],"nat": "England","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 61,"mid": 69,"def": 46,"gk": 1},"art": "./assets/custom-cards/custom-matty-longstaff-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
-  {"n": "Prince Owusu","p": "F","role": "ST","alt": [],"nat": "Ghana","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-prince-owusu-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
-  {"n": "Alexis Sánchez","p": "F","role": "ST","alt": ["CAM","CM"],"nat": "Chile","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-alexis-sanchez-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
-  {"n": "Olger Escobar","p": "M","role": "CAM","alt": ["RW","CM"],"nat": "Guatemala","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 54,"mid": 62,"def": 39,"gk": 1},"art": "./assets/custom-cards/custom-olger-escobar-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
-  {"n": "Thilo Kehrer","p": "D","role": "CB","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-thilo-kehrer-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie"},
-  {"n": "Sofyan Amrabat","p": "M","role": "CDM","alt": ["CM"],"nat": "Morocco","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-sofyan-amrabat-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie"},
-  {"n": "Simon Adingra","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Côte d'Ivoire","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-simon-adingra-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie"},
-  {"n": "Yarek Gąsiorowski","p": "D","role": "CB","alt": ["LB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-yarek-gasiorowski-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie"},
-  {"n": "Mikkel Bro Hansen","p": "F","role": "ST","alt": [],"nat": "Denmark","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 52,"def": 16,"gk": 1},"art": "./assets/custom-cards/custom-mikkel-bro-hansen-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie"},
-  {"n": "Mika Mármol Medina","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Spain","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-mika-marmol-medina-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
-  {"n": "Javier López Carballo","p": "D","role": "LB","alt": ["LM"],"nat": "Spain","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-javier-lopez-carballo-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
-  {"n": "Reiss Nelson","p": "F","role": "RW","alt": ["LW","RM","LM"],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-reiss-nelson-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
-  {"n": "Wesley Hoedt","p": "D","role": "CB","alt": [],"nat": "Netherlands","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-wesley-hoedt-az.webp","noTop": true,"isCustom": true,"club": "AZ Alkmaar","league": "Eredivisie"},
-  {"n": "Mees Hilgers","p": "D","role": "CB","alt": [],"nat": "Indonesia","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-mees-hilgers-hee.webp","noTop": true,"isCustom": true,"club": "SC Heerenveen","league": "Eredivisie"},
-  {"n": "Andrej Kostić","p": "F","role": "ST","alt": ["LM","LW"],"nat": "Montenegro","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 58,"def": 22,"gk": 1},"art": "./assets/custom-cards/custom-andrej-kostic-spa.webp","noTop": true,"isCustom": true,"club": "Sparta Rotterdam","league": "Eredivisie"},
-  {"n": "Chido Obi","p": "F","role": "ST","alt": [],"nat": "Denmark","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 56,"def": 20,"gk": 1},"art": "./assets/custom-cards/custom-chido-obi-wil.webp","noTop": true,"isCustom": true,"club": "Willem II","league": "Eredivisie"},
-  {"n": "Gabriel Martinelli","p": "F","role": "LW","alt": ["LM","RW","RM"],"nat": "Brazil","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-gabriel-teodoro-martinelli-silva-hil.webp","noTop": true,"isCustom": true,"club": "Al Hilal","league": "Saudi Pro League"},
-  {"n": "Hayder Abdulkareem","p": "M","role": "CM","alt": ["CDM"],"nat": "Iraq","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 54,"mid": 62,"def": 39,"gk": 1},"art": "./assets/custom-cards/custom-hayder-abdulkareem-nas.webp","noTop": true,"isCustom": true,"club": "Al Nassr","league": "Saudi Pro League"},
-  {"n": "Georginio Wijnaldum","p": "M","role": "CAM","alt": ["ST","CM","CDM"],"nat": "Netherlands","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-georginio-wijnaldum-itt.webp","noTop": true,"isCustom": true,"club": "Al Ittihad","league": "Saudi Pro League"},
-  {"n": "Jordan Larsson","p": "M","role": "RM","alt": ["ST","RW"],"nat": "Sweden","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-jordan-larsson-ett.webp","noTop": true,"isCustom": true,"club": "Al Ettifaq","league": "Saudi Pro League"},
-  {"n": "Diego Kochen","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 13,"def": 29,"gk": 63},"art": "./assets/custom-cards/custom-diego-kochen-38yvah.webp","noTop": true,"isCustom": true,"club": "Barcelona","league": "LaLiga"},
-  {"n": "Áron Yaakobishvili","p": "G","role": "GK","alt": [],"nat": "Hungary","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 19,"def": 35,"gk": 69},"art": "./assets/custom-cards/custom-aron-yaakobishvili-38yvah.webp","noTop": true,"isCustom": true,"club": "Barcelona","league": "LaLiga"},
-  {"n": "Ferland Mendy","p": "D","role": "LB","alt": [],"nat": "France","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-ferland-mendy-1li4fde.webp","noTop": true,"isCustom": true,"club": "Real Madrid","league": "LaLiga"},
-  {"n": "Adama Boiro","p": "D","role": "LB","alt": ["LM","LW"],"nat": "Spain","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-adama-boiro-ocrago.webp","noTop": true,"isCustom": true,"club": "Athletic Club","league": "LaLiga"},
-  {"n": "Willy Kambwala","p": "D","role": "CB","alt": [],"nat": "Congo DR","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-willy-kambwala-l0u2md.webp","noTop": true,"isCustom": true,"club": "Villarreal","league": "LaLiga"},
-  {"n": "Job Ochieng","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Kenya","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-job-ochieng-1oscuqr.webp","noTop": true,"isCustom": true,"club": "Real Sociedad","league": "LaLiga"},
-  {"n": "Sebastián Cáceres","p": "D","role": "CB","alt": [],"nat": "Uruguay","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-sebastian-caceres-aspas.webp","noTop": true,"isCustom": true,"club": "Celta Vigo","league": "LaLiga"},
-  {"n": "Couhaib Driouech","p": "F","role": "LW","alt": ["RM","LM"],"nat": "Morocco","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-couhaib-driouech-aspas.webp","noTop": true,"isCustom": true,"club": "Celta Vigo","league": "LaLiga"},
-  {"n": "Emil Audero","p": "G","role": "GK","alt": [],"nat": "Indonesia","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-emil-audero-ray27.webp","noTop": true,"isCustom": true,"club": "Rayo Vallecano","league": "LaLiga"},
-  {"n": "Jonathan Dubasin","p": "F","role": "RW","alt": ["LW","ST","RM"],"nat": "Spain","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-jonathan-dubasin-1u5alzr.webp","noTop": true,"isCustom": true,"club": "Osasuna","league": "LaLiga"},
-  {"n": "Arnaut Danjuma","p": "F","role": "LW","alt": ["ST","LM"],"nat": "Netherlands","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-arnaut-danjuma-v.webp","noTop": true,"isCustom": true,"club": "Valencia","league": "LaLiga"},
-  {"n": "Kayne van Oevelen","p": "G","role": "GK","alt": [],"nat": "Netherlands","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 19,"def": 35,"gk": 69},"art": "./assets/custom-cards/custom-kayne-van-oevelen-v.webp","noTop": true,"isCustom": true,"club": "Valencia","league": "LaLiga"},
-  {"n": "Mouctar Diakhaby","p": "D","role": "CB","alt": [],"nat": "Guinea","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-mouctar-diakhaby-v.webp","noTop": true,"isCustom": true,"club": "Valencia","league": "LaLiga"},
-  {"n": "Lucas Stassin","p": "F","role": "ST","alt": ["CAM"],"nat": "Belgium","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-lucas-stassin-sev27.webp","noTop": true,"isCustom": true,"club": "Sevilla","league": "LaLiga"},
-  {"n": "Nemanja Gudelj","p": "D","role": "CB","alt": ["CDM","CM"],"nat": "Serbia","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-nemanja-gudelj-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga"},
-  {"n": "Enes Ünal","p": "F","role": "ST","alt": [],"nat": "Türkiye","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-enes-unal-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga"},
-  {"n": "Christantus Uche","p": "F","role": "ST","alt": ["CAM","CM","CDM"],"nat": "Nigeria","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-christantus-uche-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga"},
-  {"n": "Facundo Garcés","p": "D","role": "CB","alt": [],"nat": "Malaysia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-facundo-garces-a.webp","noTop": true,"isCustom": true,"club": "Alavés","league": "LaLiga"},
-  {"n": "Adrián De La Fuente","p": "D","role": "CB","alt": ["RB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-adrian-de-la-fuente-laz.webp","noTop": true,"isCustom": true,"club": "Levante","league": "LaLiga"},
-  {"n": "Tommy Setford","p": "G","role": "GK","alt": [],"nat": "England","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 13,"def": 29,"gk": 63},"art": "./assets/custom-cards/custom-tommy-setford-1idhut9.webp","noTop": true,"isCustom": true,"club": "Arsenal","league": "Premier League"},
-  {"n": "Ryan McAidoo","p": "F","role": "RW","alt": ["RM"],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-ryan-mcaidoo-17n4ar9.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League"},
-  {"n": "Max Alleyne","p": "D","role": "CB","alt": ["CDM"],"nat": "England","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 32,"mid": 49,"def": 70,"gk": 1},"art": "./assets/custom-cards/custom-max-alleyne-17n4ar9.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League"},
-  {"n": "Vítězslav Jaroš","p": "G","role": "GK","alt": [],"nat": "Czechia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 22,"def": 38,"gk": 72},"art": "./assets/custom-cards/custom-vitezslav-jaros-bk11yx.webp","noTop": true,"isCustom": true,"club": "Liverpool","league": "Premier League"},
-  {"n": "Kieran Morrison","p": "M","role": "RM","alt": ["CAM","LM","RW"],"nat": "Northern Ireland","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 58,"mid": 66,"def": 43,"gk": 1},"art": "./assets/custom-cards/custom-kieran-morrison-bk11yx.webp","noTop": true,"isCustom": true,"club": "Liverpool","league": "Premier League"},
-  {"n": "Ármin Pécsi","p": "G","role": "GK","alt": [],"nat": "Hungary","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 15,"def": 31,"gk": 65},"art": "./assets/custom-cards/custom-armin-pecsi-bk11yx.webp","noTop": true,"isCustom": true,"club": "Liverpool","league": "Premier League"},
-  {"n": "Kevin Danso","p": "D","role": "CB","alt": [],"nat": "Austria","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-kevin-danso-1rbz9wq.webp","noTop": true,"isCustom": true,"club": "Tottenham Hotspur","league": "Premier League"},
-  {"n": "Mikey Moore","p": "M","role": "CAM","alt": ["LM","LW","CM"],"nat": "England","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-mikey-moore-1rbz9wq.webp","noTop": true,"isCustom": true,"club": "Tottenham Hotspur","league": "Premier League"},
-  {"n": "Altay Bayındır","p": "G","role": "GK","alt": [],"nat": "Türkiye","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 25,"def": 41,"gk": 75},"art": "./assets/custom-cards/custom-altay-bay-nd-r-1cdfc7l.webp","noTop": true,"isCustom": true,"club": "Manchester United","league": "Premier League"},
-  {"n": "André Onana","p": "G","role": "GK","alt": [],"nat": "Cameroon","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-andre-onana-1cdfc7l.webp","noTop": true,"isCustom": true,"club": "Manchester United","league": "Premier League"},
-  {"n": "Mykhailo Mudryk","p": "M","role": "LM","alt": ["LW"],"nat": "Ukraine","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-mykhailo-mudryk-6m3bdp.webp","noTop": true,"isCustom": true,"club": "Chelsea","league": "Premier League"},
-  {"n": "Jacob Murphy","p": "F","role": "RW","alt": ["RM"],"nat": "England","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 80,"mid": 69,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-jacob-murphy-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
-  {"n": "Alex Murphy","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Republic of Ireland","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 29,"mid": 46,"def": 67,"gk": 1},"art": "./assets/custom-cards/custom-alex-murphy-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
-  {"n": "Harrison Ashby","p": "D","role": "RB","alt": ["LB"],"nat": "Scotland","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 25,"mid": 42,"def": 63,"gk": 1},"art": "./assets/custom-cards/custom-harrison-ashby-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
-  {"n": "Sean Neave","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 64,"ea_fc27": 64,"price": 15000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 55,"def": 19,"gk": 1},"art": "./assets/custom-cards/custom-sean-neave-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
-  {"n": "Leo Shahar","p": "D","role": "RB","alt": ["RM"],"nat": "England","era": "C","r": 60,"ea_fc27": 60,"price": 5000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 22,"mid": 39,"def": 60,"gk": 1},"art": "./assets/custom-cards/custom-leo-shahar-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
-  {"n": "James Wright","p": "G","role": "GK","alt": [],"nat": "England","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 11,"def": 27,"gk": 61},"art": "./assets/custom-cards/custom-james-wright-iitjw4.webp","noTop": true,"isCustom": true,"club": "Aston Villa","league": "Premier League"},
-  {"n": "Romelle Donovan","p": "M","role": "RM","alt": ["LM","CAM","RW"],"nat": "England","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-romelle-donovan-bre.webp","noTop": true,"isCustom": true,"club": "Brentford","league": "Premier League"},
-  {"n": "Ben Chilwell","p": "D","role": "LB","alt": ["LM"],"nat": "England","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-ben-chilwell-henderson.webp","noTop": true,"isCustom": true,"club": "Crystal Palace","league": "Premier League"},
-  {"n": "Joël Piroe","p": "F","role": "ST","alt": [],"nat": "Suriname","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-joel-piroe-lee.webp","noTop": true,"isCustom": true,"club": "Leeds United","league": "Premier League"},
-  {"n": "Ben Johnson","p": "D","role": "RB","alt": ["RM","LB"],"nat": "England","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-ben-johnson-ips.webp","noTop": true,"isCustom": true,"club": "Ipswich Town","league": "Premier League"},
-  {"n": "Sammie Szmodics","p": "M","role": "CAM","alt": ["LM","ST","CM"],"nat": "Republic of Ireland","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-sammie-szmodics-ips.webp","noTop": true,"isCustom": true,"club": "Ipswich Town","league": "Premier League"},
-  {"n": "Leonardo Balerdi","p": "D","role": "CB","alt": [],"nat": "Argentina","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-leonardo-balerdi-rom.webp","noTop": true,"isCustom": true,"club": "Roma","league": "Serie A"},
-  {"n": "Emanuele Lulli","p": "D","role": "RB","alt": [],"nat": "Italy","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 31,"mid": 48,"def": 69,"gk": 1},"art": "./assets/custom-cards/custom-emanuele-lulli-rom.webp","noTop": true,"isCustom": true,"club": "Roma","league": "Serie A"},
-  {"n": "Giorgio De Marzi","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 60,"ea_fc27": 60,"price": 5000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 10,"def": 26,"gk": 60},"art": "./assets/custom-cards/custom-giorgio-de-marzi-rom.webp","noTop": true,"isCustom": true,"club": "Roma","league": "Serie A"},
-  {"n": "Relja Obrić","p": "D","role": "CB","alt": [],"nat": "Slovenia","era": "C","r": 64,"ea_fc27": 64,"price": 15000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 26,"mid": 43,"def": 64,"gk": 1},"art": "./assets/custom-cards/custom-relja-obric-ata.webp","noTop": true,"isCustom": true,"club": "Atalanta","league": "Serie A"},
-  {"n": "Bruno Galassi","p": "M","role": "CDM","alt": [],"nat": "Argentina","era": "C","r": 60,"ea_fc27": 60,"price": 5000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 53,"mid": 61,"def": 38,"gk": 1},"art": "./assets/custom-cards/custom-bruno-galassi-laz.webp","noTop": true,"isCustom": true,"club": "Lazio","league": "Serie A"},
-  {"n": "Arthur Theate","p": "D","role": "CB","alt": [],"nat": "Belgium","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-arthur-theate-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
-  {"n": "Samuel Mbangula","p": "M","role": "LM","alt": [],"nat": "Belgium","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-samuel-mbangula-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
-  {"n": "Matteo Darmian","p": "D","role": "RB","alt": [],"nat": "Italy","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-matteo-darmian-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
-  {"n": "Marco Libra","p": "M","role": "CM","alt": [],"nat": "Venezuela","era": "C","r": 58,"ea_fc27": 58,"price": 3000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 51,"mid": 59,"def": 36,"gk": 1},"art": "./assets/custom-cards/custom-marco-libra-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
-  {"n": "Jay Enem","p": "F","role": "ST","alt": [],"nat": "Netherlands","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 59,"def": 23,"gk": 1},"art": "./assets/custom-cards/custom-jay-enem-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
-  {"n": "Ricardo Rodríguez","p": "D","role": "LB","alt": [],"nat": "Switzerland","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-ricardo-rodriguez-tor.webp","noTop": true,"isCustom": true,"club": "Torino","league": "Serie A"},
-  {"n": "Nick Woltemade","p": "F","role": "ST","alt": [],"nat": "Germany","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-nick-woltemade-juv.webp","noTop": true,"isCustom": true,"club": "Juventus","league": "Serie A"},
-  {"n": "Pape Matar Sarr","p": "M","role": "CM","alt": [],"nat": "Senegal","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-pape-matar-sarr-juv.webp","noTop": true,"isCustom": true,"club": "Juventus","league": "Serie A"},
-  {"n": "CJ Egan-Riley","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-cj-egan-riley-mar.webp","noTop": true,"isCustom": true,"club": "Marseille","league": "Ligue 1"},
-  {"n": "Keito Nakamura","p": "F","role": "LW","alt": [],"nat": "Japan","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-keito-nakamura-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1"},
-  {"n": "A. Gomes Rodríguez","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-alejandro-gomes-rodriguez-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1"},
-  {"n": "Orlando Gill","p": "G","role": "GK","alt": [],"nat": "Paraguay","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 22,"def": 38,"gk": 72},"art": "./assets/custom-cards/custom-orlando-gill-lil.webp","noTop": true,"isCustom": true,"club": "Lille","league": "Ligue 1"},
-  {"n": "Niels Nkounkou","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-niels-nkounkou-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1"},
-  {"n": "Elye Wahi","p": "F","role": "ST","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 79,"mid": 68,"def": 32,"gk": 1},"art": "./assets/custom-cards/custom-elye-wahi-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1"},
-  {"n": "Melvin Bard","p": "D","role": "LB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-melvin-bard-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1"},
-  {"n": "Mezian Mesloub","p": "F","role": "RW","alt": [],"nat": "Portugal","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-mezian-mesloub-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
-  {"n": "Junior Kadile","p": "F","role": "LW","alt": [],"nat": "France","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-junior-kadile-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
-  {"n": "Rayan Fofana","p": "F","role": "ST","alt": [],"nat": "France","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-rayan-fofana-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
-  {"n": "Arijon Ibrahimović","p": "M","role": "RM","alt": [],"nat": "Germany","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-arijon-ibrahimovic-fcb.webp","noTop": true,"isCustom": true,"club": "Bayern Munich","league": "Bundesliga"},
-  {"n": "Ethan Nwaneri","p": "F","role": "RW","alt": [],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-ethan-nwaneri-bvb.webp","noTop": true,"isCustom": true,"club": "Borussia Dortmund","league": "Bundesliga"},
-  {"n": "Maarten Vandevoordt","p": "G","role": "GK","alt": [],"nat": "Belgium","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-maarten-vandevoordt-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Ridle Baku","p": "D","role": "RB","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-ridle-baku-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Castello Lukeba","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 81,"ea_fc27": 81,"price": 1900000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 43,"mid": 60,"def": 81,"gk": 6},"art": "./assets/custom-cards/custom-castello-lukeba-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Rocco Reitz","p": "M","role": "CM","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-rocco-reitz-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Ezechiel Banzuzi","p": "M","role": "CM","alt": [],"nat": "Congo DR","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-ezechiel-banzuzi-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Brajan Gruda","p": "F","role": "RW","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 81,"mid": 70,"def": 34,"gk": 2},"art": "./assets/custom-cards/custom-brajan-gruda-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Antonio Nusa","p": "F","role": "LW","alt": [],"nat": "Norway","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-antonio-nusa-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Christoph Baumgartner","p": "M","role": "CAM","alt": [],"nat": "Austria","era": "C","r": 82,"ea_fc27": 82,"price": 2200000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 75,"mid": 83,"def": 60,"gk": 7},"art": "./assets/custom-cards/custom-christoph-baumgartner-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Tidiam Gomis","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-tidiam-gomis-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Maxime Estève","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-maxime-esteve-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Ørjan Nyland","p": "G","role": "GK","alt": [],"nat": "Norway","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-rjan-nyland-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Andrija Maksimović","p": "F","role": "RW","alt": [],"nat": "Serbia","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-andrija-maksimovic-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Johan Bakayoko","p": "F","role": "RW","alt": [],"nat": "Belgium","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-johan-bakayoko-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Lukas Klostermann","p": "D","role": "CB","alt": [],"nat": "Germany","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 36,"mid": 53,"def": 74,"gk": 1},"art": "./assets/custom-cards/custom-lukas-klostermann-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Assan Ouédraogo","p": "M","role": "CM","alt": [],"nat": "Germany","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-assan-ouedraogo-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Arthur Vermeeren","p": "M","role": "CM","alt": [],"nat": "Belgium","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-arthur-vermeeren-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "El Chadaille Bitshiabu","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-el-chadaille-bitshiabu-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
-  {"n": "Moussa Diaby","p": "M","role": "RM","alt": [],"nat": "France","era": "C","r": 82,"ea_fc27": 82,"price": 2200000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 75,"mid": 83,"def": 60,"gk": 7},"art": "./assets/custom-cards/custom-moussa-diaby-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
-  {"n": "Guéla Doué","p": "D","role": "RB","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-guela-doue-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
-  {"n": "Jeanuël Belocian","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-jeanuel-belocian-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
-  {"n": "Ernest Poku","p": "M","role": "RM","alt": [],"nat": "Netherlands","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-ernest-poku-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
-  {"n": "Noah Atubolu","p": "G","role": "GK","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-noah-atubolu-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
-  {"n": "Lilian Brassier","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-lilian-brassier-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
-  {"n": "Jean-Mattéo Bahoya","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-jean-matteo-bahoya-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
-  {"n": "Hugo Larsson","p": "M","role": "CM","alt": [],"nat": "Sweden","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-hugo-larsson-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
-  {"n": "Badredine Bouanani","p": "M","role": "RM","alt": [],"nat": "Algeria","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-badredine-bouanani-vfb.webp","noTop": true,"isCustom": true,"club": "VfB Stuttgart","league": "Bundesliga"},
-  {"n": "Zakaria El Ouahdi","p": "D","role": "RB","alt": [],"nat": "Morocco","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-zakaria-el-ouahdi-hsv.webp","noTop": true,"isCustom": true,"club": "Hamburger SV","league": "Bundesliga"},
-  {"n": "David Møller Wolfe","p": "D","role": "LB","alt": [],"nat": "Norway","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-david-m-ller-wolfe-hsv.webp","noTop": true,"isCustom": true,"club": "Hamburger SV","league": "Bundesliga"},
-  {"n": "Pierre-Emerick Aubameyang","p": "F","role": "ST","alt": [],"nat": "Gabon","era": "C","r": 79,"ea_fc27": 79,"price": 1560000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 81,"mid": 70,"def": 34,"gk": 2},"art": "./assets/custom-cards/custom-pierre-emerick-aubameyang-dep.webp","noTop": true,"isCustom": true,"club": "Deportivo La Coruña","league": "LaLiga 2"},
-  {"n": "Savinho","p": "F","role": "RW","alt": ["LW","RM","LM"],"nat": "Brazil","era": "C","r": 82,"ea_fc27": 82,"price": 2200000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 84,"mid": 73,"def": 37,"gk": 5},"art": "./assets/custom-cards/custom-savinho-mci.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League"},
-  {"n": "John Terry","p": "D","role": "CB","alt": [],"nat": "England","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 50,"mid": 67,"def": 88,"gk": 13},"art": "./assets/custom-cards/custom-john-terry-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Gonzalo Higuaín","p": "F","role": "ST","alt": [],"nat": "Argentina","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-gonzalo-higuain-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Michael Ballack","p": "M","role": "CM","alt": ["CAM","CDM"],"nat": "Germany","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-michael-ballack-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Jürgen Klinsmann","p": "F","role": "ST","alt": [],"nat": "Germany","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-jurgen-klinsmann-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Adriano","p": "F","role": "ST","alt": [],"nat": "Brazil","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-adriano-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Edgar Davids","p": "M","role": "CM","alt": ["CDM","CAM"],"nat": "Netherlands","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-edgar-davids-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Clarence Seedorf","p": "M","role": "CM","alt": ["CAM","CDM"],"nat": "Netherlands","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-clarence-seedorf-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Deco","p": "M","role": "CAM","alt": ["CM"],"nat": "Portugal","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-deco-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Carlos Tévez","p": "F","role": "ST","alt": [],"nat": "Argentina","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-carlos-tevez-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
-  {"n": "Raheem Sterling","p": "F","role": "RW","alt": ["LW","RM","LM"],"nat": "England","era": "C","r": 78,"ea_fc27": 78,"price": 1140000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 80,"mid": 69,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-raheem-sterling-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
-  {"n": "Mostafa Shobeir","p":"G","role":"GK","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":264000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":23,"def":39,"gk":73},"art":"./assets/custom-cards/custom-mostafa-shobeir-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League"},
-  {"n": "El Mahdy Soliman","p":"G","role":"GK","alt":[],"nat":"Egypt","era":"C","r":68,"ea_fc27":68,"price":59000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":18,"def":34,"gk":68},"art":"./assets/custom-cards/custom-el-mahdy-soliman-zam.webp","noTop":true,"isCustom":true,"club":"Zamalek","league":"Egyptian Premier League"},
-  {"n": "Ramy Rabia","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-ramy-rabia-ain.webp","noTop":true,"isCustom":true,"club":"Al Ain","league":"UAE Pro League"},
-  {"n": "Mohamed Abdelmonem","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-mohamed-abdelmonem-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue 1"},
-  {"n": "Mohamed Hany","p":"D","role":"RB","alt":["RM"],"nat":"Egypt","era":"C","r":74,"ea_fc27":74,"price":360000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-mohamed-hany-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League"},
-  {"n": "Karim Hafez","p":"D","role":"LB","alt":["LM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-karim-hafez-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"},
-  {"n": "Tarek Alaa","p":"D","role":"RB","alt":[],"nat":"Egypt","era":"C","r":66,"ea_fc27":66,"price":32000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":28,"mid":45,"def":66,"gk":1},"art":"./assets/custom-cards/custom-tarek-alaa-zed.webp","noTop":true,"isCustom":true,"club":"ZED","league":"Egyptian Premier League"},
-  {"n": "Marwan Attia","p":"M","role":"CDM","alt":["CM"],"nat":"Egypt","era":"C","r":74,"ea_fc27":74,"price":360000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-marwan-attia-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League"},
-  {"n": "Mohanad Lasheen","p":"M","role":"CDM","alt":["CM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-mohanad-lasheen-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"},
-  {"n": "Haissem Hassan","p":"F","role":"RW","alt":["RM"],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-haissem-hassan-cel.webp","noTop":true,"isCustom":true,"club":"Celtic","league":"Scottish Premiership"},
-  {"n": "Ibrahim Adel","p":"F","role":"LW","alt":["RW","LM","RM"],"nat":"Egypt","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-ibrahim-adel-fcn.webp","noTop":true,"isCustom":true,"club":"Nordsjaelland","league":"Danish Superliga"},
-  {"n": "Mahmoud Saber","p":"M","role":"CM","alt":["CAM","CDM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-mahmoud-saber-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"}
+  {"n": "Riquelme Fillipi", "ar": "ريكيلمي فيليبي","p": "F","role": "RW","alt": ["RM","LW"],"nat": "Brazil","era": "C","r": 58,"ea_fc27": 58,"price": 3000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 49,"def": 13,"gk": 1},"art": "./assets/custom-cards/custom-riquelme-marinho-de-souza-mia.webp","noTop": true,"isCustom": true,"club": "Inter Miami","league": "MLS"},
+  {"n": "Noah Allen", "ar": "نواه ألين","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Greece","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-noah-allen-mia.webp","noTop": true,"isCustom": true,"club": "Inter Miami","league": "MLS"},
+  {"n": "Brian White", "ar": "بريان وايت","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-brian-white-van.webp","noTop": true,"isCustom": true,"club": "Vancouver Whitecaps","league": "MLS"},
+  {"n": "Chris Brady", "ar": "كريس برادي","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-chris-brady-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
+  {"n": "Jack Elliott", "ar": "جاك إليوت","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-jack-elliott-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
+  {"n": "Mbekezeli Mbokazi", "ar": "مبيكيزيلي مبوكازي","p": "D","role": "CB","alt": [],"nat": "South Africa","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-mbekezeli-mbokazi-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
+  {"n": "Philip Zinckernagel", "ar": "فيليب زينكرناجل","p": "M","role": "RM","alt": ["RW"],"nat": "Denmark","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-philip-zinckernagel-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
+  {"n": "Jonathan Bamba", "ar": "جوناثان بامبا","p": "F","role": "LW","alt": ["LM"],"nat": "Côte d'Ivoire","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-jonathan-bamba-chi.webp","noTop": true,"isCustom": true,"club": "Chicago Fire","league": "MLS"},
+  {"n": "Leo Walta", "ar": "ليو والتا","p": "M","role": "CAM","alt": ["CM","CDM"],"nat": "Finland","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-leo-walta-laf.webp","noTop": true,"isCustom": true,"club": "Los Angeles FC","league": "MLS"},
+  {"n": "Igor Jesus Lima", "ar": "إيغور جيسوس ليما","p": "M","role": "CM","alt": ["CDM"],"nat": "Brazil","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 58,"mid": 66,"def": 43,"gk": 1},"art": "./assets/custom-cards/custom-igor-jesus-lima-laf.webp","noTop": true,"isCustom": true,"club": "Los Angeles FC","league": "MLS"},
+  {"n": "Sergio Roberto Carnicer", "ar": "سيرجيو روبرتو كارنيسير","p": "M","role": "CDM","alt": ["CM","RB"],"nat": "Spain","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-sergio-roberto-carnicer-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
+  {"n": "Marco Reus", "ar": "ماركو رويس","p": "M","role": "CAM","alt": ["CM","CDM"],"nat": "Germany","era": "C","r": 78,"ea_fc27": 78,"price": 1140000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 79,"def": 56,"gk": 3},"art": "./assets/custom-cards/custom-marco-reus-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
+  {"n": "Robert Taylor", "ar": "روبرت تايلور","p": "F","role": "LW","alt": ["LM","RM","RW"],"nat": "Finland","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-robert-taylor-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
+  {"n": "Hirving Lozano", "ar": "هيرفينج لوزانو","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Mexico","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-hirving-lozano-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
+  {"n": "Maya Yoshida", "ar": "مايا يوشيدا","p": "D","role": "CB","alt": [],"nat": "Japan","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 29,"mid": 46,"def": 67,"gk": 1},"art": "./assets/custom-cards/custom-maya-yoshida-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS"},
+  {"n": "Matt Freese", "ar": "مات فريز","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-matt-freese-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
+  {"n": "Nicolás Fernández", "ar": "نيكولاس فرنانديز","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Argentina","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-nicolas-fernandez-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
+  {"n": "Matt Miazga", "ar": "مات ميازجا","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-matt-miazga-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
+  {"n": "Richie Laryea", "ar": "ريتشي لارييا","p": "M","role": "RM","alt": ["RB"],"nat": "Canada","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-richie-laryea-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
+  {"n": "Theo Corbeanu", "ar": "تيو كوربيانو","p": "M","role": "RM","alt": ["LM","ST","RW"],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 59,"mid": 67,"def": 44,"gk": 1},"art": "./assets/custom-cards/custom-theo-corbeanu-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
+  {"n": "Josh Sargent", "ar": "جوش سارجنت","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-josh-sargent-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
+  {"n": "Lewis Morgan", "ar": "لويس مورجان","p": "F","role": "ST","alt": ["LM","CAM","LW"],"nat": "Scotland","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-lewis-morgan-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS"},
+  {"n": "Maxime Crépeau", "ar": "ماكسيم كريبو","p": "G","role": "GK","alt": [],"nat": "Canada","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 23,"def": 39,"gk": 73},"art": "./assets/custom-cards/custom-maxime-crepeau-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
+  {"n": "Marco Pašalić", "ar": "ماركو باشاليتش","p": "M","role": "RM","alt": ["CAM","RW"],"nat": "Croatia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-marco-pasalic-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
+  {"n": "Martín Ojeda", "ar": "مارتن أوخيدا","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Argentina","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-martin-ojeda-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
+  {"n": "Justin Ellis", "ar": "جستن إليس","p": "F","role": "ST","alt": ["RM","CAM"],"nat": "United States","era": "C","r": 64,"ea_fc27": 64,"price": 15000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 55,"def": 19,"gk": 1},"art": "./assets/custom-cards/custom-justin-ellis-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
+  {"n": "Daryl Dike", "ar": "داريل دايك","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-daryl-dike-orc.webp","noTop": true,"isCustom": true,"club": "Orlando City SC","league": "MLS"},
+  {"n": "Brais Méndez Portela", "ar": "برايس مينديز بورتيلا","p": "M","role": "CM","alt": ["ST","RW","CAM"],"nat": "Spain","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 79,"def": 56,"gk": 3},"art": "./assets/custom-cards/custom-brais-mendez-portela-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
+  {"n": "Gonzalo Tapia", "ar": "جونزالو تابيا","p": "F","role": "ST","alt": ["RW"],"nat": "Chile","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-gonzalo-tapia-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
+  {"n": "Santiago Rodríguez", "ar": "سانتياغو رودريغيز","p": "M","role": "RM","alt": ["LM","CAM","RW"],"nat": "Uruguay","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-santiago-rodriguez-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
+  {"n": "Josef Martínez", "ar": "يوسف مارتينيز","p": "F","role": "ST","alt": [],"nat": "Venezuela","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-josef-martinez-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
+  {"n": "André Gomes", "ar": "أندريه جوميز","p": "M","role": "CDM","alt": ["CM"],"nat": "Portugal","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-andre-filipe-tavares-gomes-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
+  {"n": "Eric Bailly", "ar": "إريك بايي","p": "D","role": "CB","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-eric-bailly-clb.webp","noTop": true,"isCustom": true,"club": "Columbus Crew","league": "MLS"},
+  {"n": "Evander", "ar": "إيفاندر","p": "M","role": "CAM","alt": ["CM","ST","CDM"],"nat": "Brazil","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-evander-da-silva-ferreira-cin.webp","noTop": true,"isCustom": true,"club": "FC Cincinnati","league": "MLS"},
+  {"n": "Miles Robinson", "ar": "مايلز روبنسون","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-miles-robinson-cin.webp","noTop": true,"isCustom": true,"club": "FC Cincinnati","league": "MLS"},
+  {"n": "Brian Schwake", "ar": "بريان شواكي","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-brian-schwake-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
+  {"n": "Cristian Espinoza", "ar": "كريستيان إسبينوزا","p": "M","role": "RM","alt": ["RW","CAM","CM"],"nat": "Argentina","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-cristian-espinoza-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
+  {"n": "Hany Mukhtar", "ar": "هاني مختار","p": "M","role": "CAM","alt": ["ST","CM","CDM"],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-hany-mukhtar-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
+  {"n": "Sam Surridge", "ar": "سام سوريدج","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-sam-surridge-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
+  {"n": "Alex Muyl", "ar": "أليكس مويل","p": "M","role": "LM","alt": ["RM","LB","RB"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-alex-muyl-nsh.webp","noTop": true,"isCustom": true,"club": "Nashville SC","league": "MLS"},
+  {"n": "Ashley Westwood", "ar": "أشلي ويستوود","p": "M","role": "CDM","alt": ["CM"],"nat": "England","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-ashley-westwood-clt.webp","noTop": true,"isCustom": true,"club": "Charlotte FC","league": "MLS"},
+  {"n": "Liel Abada", "ar": "ليل أبادا","p": "M","role": "RM","alt": ["LM","RW","LW"],"nat": "Israel","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-liel-abada-clt.webp","noTop": true,"isCustom": true,"club": "Charlotte FC","league": "MLS"},
+  {"n": "Tim Ream", "ar": "تيم ريم","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-tim-ream-clt.webp","noTop": true,"isCustom": true,"club": "Charlotte FC","league": "MLS"},
+  {"n": "Cristian Roldan", "ar": "كريستيان رولدان","p": "M","role": "CDM","alt": ["CM","RM"],"nat": "United States","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-cristian-roldan-sea.webp","noTop": true,"isCustom": true,"club": "Seattle Sounders","league": "MLS"},
+  {"n": "Jordan Morris", "ar": "جوردان موريس","p": "F","role": "ST","alt": ["LM","RM","LW"],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-jordan-morris-sea.webp","noTop": true,"isCustom": true,"club": "Seattle Sounders","league": "MLS"},
+  {"n": "Dejan Joveljić", "ar": "ديان يوفيلجيتش","p": "F","role": "ST","alt": [],"nat": "Serbia","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-dejan-joveljic-sea.webp","noTop": true,"isCustom": true,"club": "Seattle Sounders","league": "MLS"},
+  {"n": "Héctor Herrera", "ar": "هيكتور هيريرا","p": "M","role": "CM","alt": ["CDM"],"nat": "Mexico","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-hector-herrera-hou.webp","noTop": true,"isCustom": true,"club": "Houston Dynamo","league": "MLS"},
+  {"n": "Matt Turner", "ar": "مات تيرنر","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 25,"def": 41,"gk": 75},"art": "./assets/custom-cards/custom-matt-turner-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Carles Gil Pareja", "ar": "كارليس جيل بارخا","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Spain","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-carles-gil-pareja-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Dor Turgeman", "ar": "دور تورجمان","p": "F","role": "ST","alt": [],"nat": "Israel","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 71,"mid": 60,"def": 24,"gk": 1},"art": "./assets/custom-cards/custom-dor-turgeman-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Peyton Miller", "ar": "بيتون ميلر","p": "D","role": "LB","alt": ["LM","LW"],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-peyton-miller-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Luca Langoni", "ar": "لوكا لانجوني","p": "M","role": "RM","alt": ["ST","RW","CAM"],"nat": "Argentina","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-luca-langoni-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Jack Harrison", "ar": "جاك هاريسون","p": "M","role": "RM","alt": ["RW"],"nat": "England","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-jack-harrison-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Leonardo Campana", "ar": "ليوناردو كامبانا","p": "F","role": "ST","alt": [],"nat": "Ecuador","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 58,"def": 22,"gk": 1},"art": "./assets/custom-cards/custom-leonardo-campana-ne.webp","noTop": true,"isCustom": true,"club": "New England Revolution","league": "MLS"},
+  {"n": "Paulo Díaz", "ar": "باولو دياز","p": "D","role": "CB","alt": [],"nat": "Chile","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-paulo-diaz-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
+  {"n": "Júnior Alonso", "ar": "جونيور ألونسو","p": "D","role": "CB","alt": ["LB"],"nat": "Paraguay","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-junior-alonso-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
+  {"n": "Giuliano Galoppo", "ar": "جوليانو جالوبو","p": "M","role": "CM","alt": ["CAM","RW"],"nat": "Argentina","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-giuliano-galoppo-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
+  {"n": "Fafà Picault", "ar": "فافا بيكو","p": "F","role": "LW","alt": ["ST","LM"],"nat": "Haiti","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 59,"def": 23,"gk": 1},"art": "./assets/custom-cards/custom-fafa-picault-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
+  {"n": "Miguel Almirón", "ar": "ميغيل ألميرون","p": "F","role": "LW","alt": ["RW","ST","LM"],"nat": "Paraguay","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-miguel-almiron-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
+  {"n": "Steven Alzate", "ar": "ستيفن ألزاتي","p": "M","role": "CM","alt": ["CDM"],"nat": "Colombia","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-steven-alzate-atl.webp","noTop": true,"isCustom": true,"club": "Atlanta United","league": "MLS"},
+  {"n": "Vincent Janssen", "ar": "فنسنت يانسن","p": "F","role": "ST","alt": ["CAM","CM","CDM"],"nat": "Netherlands","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-vincent-janssen-por.webp","noTop": true,"isCustom": true,"club": "Portland Timbers","league": "MLS"},
+  {"n": "Antony Alves Santos", "ar": "أنتوني ألفيس سانتوس","p": "M","role": "LM","alt": ["RM","LW","RW"],"nat": "Brazil","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-antony-alves-santos-por.webp","noTop": true,"isCustom": true,"club": "Portland Timbers","league": "MLS"},
+  {"n": "Nectarios Triantis", "ar": "نكتاريوس تريانتيس","p": "M","role": "CM","alt": ["CDM","CB"],"nat": "Greece","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-nectarios-triantis-min.webp","noTop": true,"isCustom": true,"club": "Minnesota United","league": "MLS"},
+  {"n": "DeAndre Yedlin", "ar": "دي أندريه يدلين","p": "D","role": "RB","alt": ["RM","CB","RW"],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-deandre-yedlin-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS"},
+  {"n": "Luc De Fougerolles", "ar": "لوك دي فوجيرول","p": "D","role": "CB","alt": [],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 28,"mid": 45,"def": 66,"gk": 1},"art": "./assets/custom-cards/custom-luc-de-fougerolles-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS"},
+  {"n": "Angus Gunn", "ar": "أنجوس جان","p": "G","role": "GK","alt": [],"nat": "Scotland","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-angus-gunn-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS"},
+  {"n": "Timo Werner", "ar": "تيمو فيرنر","p": "M","role": "LM","alt": ["ST","LW","CAM"],"nat": "Germany","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-timo-werner-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS"},
+  {"n": "Ronaldo Vieira", "ar": "رونالدو فييرا","p": "M","role": "CDM","alt": ["CM"],"nat": "Guinea-Bissau","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-ronaldo-augusto-vieira-nan-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS"},
+  {"n": "Petar Musa", "ar": "بيتار موسا","p": "F","role": "ST","alt": ["CAM"],"nat": "Croatia","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 80,"mid": 69,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-petar-musa-dal.webp","noTop": true,"isCustom": true,"club": "FC Dallas","league": "MLS"},
+  {"n": "Facundo Torres", "ar": "فاكوندو توريس","p": "M","role": "RM","alt": ["LM","CAM","RW"],"nat": "Uruguay","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-facundo-torres-aus.webp","noTop": true,"isCustom": true,"club": "Austin FC","league": "MLS"},
+  {"n": "Myrto Uzuni", "ar": "ميرتو أوزوني","p": "F","role": "ST","alt": ["LW","LM"],"nat": "Albania","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-myrto-uzuni-aus.webp","noTop": true,"isCustom": true,"club": "Austin FC","league": "MLS"},
+  {"n": "Tai Baribo", "ar": "تاي باريبو","p": "F","role": "ST","alt": [],"nat": "Israel","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-tai-baribo-dcu.webp","noTop": true,"isCustom": true,"club": "D.C. United","league": "MLS"},
+  {"n": "Roman Bürki", "ar": "رومان بوركي","p": "G","role": "GK","alt": [],"nat": "Switzerland","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-roman-burki-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
+  {"n": "Carlo Holse", "ar": "كارلو هولسه","p": "M","role": "CAM","alt": ["CM","CDM"],"nat": "Denmark","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-carlo-holse-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
+  {"n": "Rafael Navarro Leal", "ar": "رافاييل نافارو ليال","p": "F","role": "ST","alt": [],"nat": "Brazil","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-rafael-navarro-leal-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
+  {"n": "Damion Downs", "ar": "داميون داونز","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-damion-downs-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS"},
+  {"n": "Cédric Bakambu", "ar": "سيدريك باكامبو","p": "F","role": "ST","alt": ["LW","LM"],"nat": "Congo DR","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-cedric-bakambu-sdg.webp","noTop": true,"isCustom": true,"club": "San Diego FC","league": "MLS"},
+  {"n": "Cavan Sullivan", "ar": "كافان سوليفان","p": "M","role": "RM","alt": ["LM","RW","LW"],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 62,"mid": 70,"def": 47,"gk": 1},"art": "./assets/custom-cards/custom-cavan-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
+  {"n": "Milan Iloski", "ar": "ميلان إيلوسكي","p": "F","role": "ST","alt": ["LM","CAM","LW"],"nat": "United States","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-milan-iloski-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
+  {"n": "Quinn Sullivan", "ar": "كوين سوليفان","p": "M","role": "RM","alt": ["CM","LM","RW"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-quinn-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
+  {"n": "Rob Holding", "ar": "روب هولدينج","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-rob-holding-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS"},
+  {"n": "Morgan Whittaker", "ar": "مورجان ويتيكر","p": "M","role": "RM","alt": ["CAM","RW","ST"],"nat": "England","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-morgan-whittaker-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS"},
+  {"n": "Zack Steffen", "ar": "زاك ستيفن","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 19,"def": 35,"gk": 69},"art": "./assets/custom-cards/custom-zack-steffen-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS"},
+  {"n": "Cade Cowell", "ar": "كيد كويل","p": "F","role": "RW","alt": ["LM","LW","RM"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 58,"def": 22,"gk": 1},"art": "./assets/custom-cards/custom-cade-cowell-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
+  {"n": "Jorge Ruvalcaba", "ar": "خورخي روفالكابا","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Mexico","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-jorge-ruvalcaba-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
+  {"n": "Eric Maxim Choupo-Moting", "ar": "إريك ماكسيم تشوبو موتينج","p": "F","role": "ST","alt": ["CAM"],"nat": "Cameroon","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-eric-maxim-choupo-moting-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
+  {"n": "Sekou Koné", "ar": "سيكو كوني","p": "M","role": "CDM","alt": ["CM"],"nat": "Mali","era": "C","r": 55,"ea_fc27": 55,"price": 1000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 48,"mid": 56,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-sekou-kone-rbny.webp","noTop": true,"isCustom": true,"club": "New York Red Bulls","league": "MLS"},
+  {"n": "Thomas Gillier", "ar": "توماس جيلييه","p": "G","role": "GK","alt": [],"nat": "Chile","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 16,"def": 32,"gk": 66},"art": "./assets/custom-cards/custom-thomas-gillier-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
+  {"n": "Matty Longstaff", "ar": "ماتي لونجستاف","p": "M","role": "CM","alt": ["CDM"],"nat": "England","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 61,"mid": 69,"def": 46,"gk": 1},"art": "./assets/custom-cards/custom-matty-longstaff-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
+  {"n": "Prince Owusu", "ar": "برينس أووسو","p": "F","role": "ST","alt": [],"nat": "Ghana","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-prince-owusu-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
+  {"n": "Alexis Sánchez", "ar": "أليكسيس سانشيز","p": "F","role": "ST","alt": ["CAM","CM"],"nat": "Chile","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-alexis-sanchez-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
+  {"n": "Olger Escobar", "ar": "أولجر إسكوبار","p": "M","role": "CAM","alt": ["RW","CM"],"nat": "Guatemala","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 54,"mid": 62,"def": 39,"gk": 1},"art": "./assets/custom-cards/custom-olger-escobar-mtl.webp","noTop": true,"isCustom": true,"club": "CF Montréal","league": "MLS"},
+  {"n": "Thilo Kehrer", "ar": "تيلو كيرر","p": "D","role": "CB","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-thilo-kehrer-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie"},
+  {"n": "Sofyan Amrabat", "ar": "سفيان أمرابط","p": "M","role": "CDM","alt": ["CM"],"nat": "Morocco","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-sofyan-amrabat-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie"},
+  {"n": "Simon Adingra", "ar": "سيمون أدينجرا","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Côte d'Ivoire","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-simon-adingra-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie"},
+  {"n": "Yarek Gąsiorowski", "ar": "ياريك جاسيوروفسكي","p": "D","role": "CB","alt": ["LB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-yarek-gasiorowski-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie"},
+  {"n": "Mikkel Bro Hansen", "ar": "ميكل برو هانسن","p": "F","role": "ST","alt": [],"nat": "Denmark","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 52,"def": 16,"gk": 1},"art": "./assets/custom-cards/custom-mikkel-bro-hansen-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie"},
+  {"n": "Mika Mármol Medina", "ar": "ميكا مارمول ميدينا","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Spain","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-mika-marmol-medina-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
+  {"n": "Javier López Carballo", "ar": "خافيير لوبيز كارباييو","p": "D","role": "LB","alt": ["LM"],"nat": "Spain","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-javier-lopez-carballo-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
+  {"n": "Reiss Nelson", "ar": "ريس نيلسون","p": "F","role": "RW","alt": ["LW","RM","LM"],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-reiss-nelson-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
+  {"n": "Wesley Hoedt", "ar": "ويسلي هويدت","p": "D","role": "CB","alt": [],"nat": "Netherlands","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-wesley-hoedt-az.webp","noTop": true,"isCustom": true,"club": "AZ Alkmaar","league": "Eredivisie"},
+  {"n": "Mees Hilgers", "ar": "ميس هيلجرز","p": "D","role": "CB","alt": [],"nat": "Indonesia","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-mees-hilgers-hee.webp","noTop": true,"isCustom": true,"club": "SC Heerenveen","league": "Eredivisie"},
+  {"n": "Andrej Kostić", "ar": "أندريا كوستيتش","p": "F","role": "ST","alt": ["LM","LW"],"nat": "Montenegro","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 58,"def": 22,"gk": 1},"art": "./assets/custom-cards/custom-andrej-kostic-spa.webp","noTop": true,"isCustom": true,"club": "Sparta Rotterdam","league": "Eredivisie"},
+  {"n": "Chido Obi", "ar": "شيدو أوبي","p": "F","role": "ST","alt": [],"nat": "Denmark","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 56,"def": 20,"gk": 1},"art": "./assets/custom-cards/custom-chido-obi-wil.webp","noTop": true,"isCustom": true,"club": "Willem II","league": "Eredivisie"},
+  {"n": "Gabriel Martinelli", "ar": "جابرييل مارتينيلي","p": "F","role": "LW","alt": ["LM","RW","RM"],"nat": "Brazil","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-gabriel-teodoro-martinelli-silva-hil.webp","noTop": true,"isCustom": true,"club": "Al Hilal","league": "Saudi Pro League"},
+  {"n": "Hayder Abdulkareem", "ar": "حيدر عبد الكريم","p": "M","role": "CM","alt": ["CDM"],"nat": "Iraq","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 54,"mid": 62,"def": 39,"gk": 1},"art": "./assets/custom-cards/custom-hayder-abdulkareem-nas.webp","noTop": true,"isCustom": true,"club": "Al Nassr","league": "Saudi Pro League"},
+  {"n": "Georginio Wijnaldum", "ar": "جورجينيو فينالدوم","p": "M","role": "CAM","alt": ["ST","CM","CDM"],"nat": "Netherlands","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-georginio-wijnaldum-itt.webp","noTop": true,"isCustom": true,"club": "Al Ittihad","league": "Saudi Pro League"},
+  {"n": "Jordan Larsson", "ar": "جوردان لارسون","p": "M","role": "RM","alt": ["ST","RW"],"nat": "Sweden","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-jordan-larsson-ett.webp","noTop": true,"isCustom": true,"club": "Al Ettifaq","league": "Saudi Pro League"},
+  {"n": "Diego Kochen", "ar": "دييغو كوخن","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 13,"def": 29,"gk": 63},"art": "./assets/custom-cards/custom-diego-kochen-38yvah.webp","noTop": true,"isCustom": true,"club": "Barcelona","league": "LaLiga"},
+  {"n": "Áron Yaakobishvili", "ar": "آرون ياكوبيشفيلي","p": "G","role": "GK","alt": [],"nat": "Hungary","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 19,"def": 35,"gk": 69},"art": "./assets/custom-cards/custom-aron-yaakobishvili-38yvah.webp","noTop": true,"isCustom": true,"club": "Barcelona","league": "LaLiga"},
+  {"n": "Ferland Mendy", "ar": "فيرلاند ميندي","p": "D","role": "LB","alt": [],"nat": "France","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-ferland-mendy-1li4fde.webp","noTop": true,"isCustom": true,"club": "Real Madrid","league": "LaLiga"},
+  {"n": "Adama Boiro", "ar": "أداما بويرو","p": "D","role": "LB","alt": ["LM","LW"],"nat": "Spain","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-adama-boiro-ocrago.webp","noTop": true,"isCustom": true,"club": "Athletic Club","league": "LaLiga"},
+  {"n": "Willy Kambwala", "ar": "ويلي كامبوالا","p": "D","role": "CB","alt": [],"nat": "Congo DR","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-willy-kambwala-l0u2md.webp","noTop": true,"isCustom": true,"club": "Villarreal","league": "LaLiga"},
+  {"n": "Job Ochieng", "ar": "جوب أوتشينج","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Kenya","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-job-ochieng-1oscuqr.webp","noTop": true,"isCustom": true,"club": "Real Sociedad","league": "LaLiga"},
+  {"n": "Sebastián Cáceres", "ar": "سيباستيان كاسيريس","p": "D","role": "CB","alt": [],"nat": "Uruguay","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-sebastian-caceres-aspas.webp","noTop": true,"isCustom": true,"club": "Celta Vigo","league": "LaLiga"},
+  {"n": "Couhaib Driouech", "ar": "كوهيب دريوش","p": "F","role": "LW","alt": ["RM","LM"],"nat": "Morocco","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-couhaib-driouech-aspas.webp","noTop": true,"isCustom": true,"club": "Celta Vigo","league": "LaLiga"},
+  {"n": "Emil Audero", "ar": "إميل أوديرو","p": "G","role": "GK","alt": [],"nat": "Indonesia","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-emil-audero-ray27.webp","noTop": true,"isCustom": true,"club": "Rayo Vallecano","league": "LaLiga"},
+  {"n": "Jonathan Dubasin", "ar": "جوناثان دوباسين","p": "F","role": "RW","alt": ["LW","ST","RM"],"nat": "Spain","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-jonathan-dubasin-1u5alzr.webp","noTop": true,"isCustom": true,"club": "Osasuna","league": "LaLiga"},
+  {"n": "Arnaut Danjuma", "ar": "أرنوت دانجوما","p": "F","role": "LW","alt": ["ST","LM"],"nat": "Netherlands","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-arnaut-danjuma-v.webp","noTop": true,"isCustom": true,"club": "Valencia","league": "LaLiga"},
+  {"n": "Kayne van Oevelen", "ar": "كاين فان أوفيلين","p": "G","role": "GK","alt": [],"nat": "Netherlands","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 19,"def": 35,"gk": 69},"art": "./assets/custom-cards/custom-kayne-van-oevelen-v.webp","noTop": true,"isCustom": true,"club": "Valencia","league": "LaLiga"},
+  {"n": "Mouctar Diakhaby", "ar": "موكتار جاخابي","p": "D","role": "CB","alt": [],"nat": "Guinea","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-mouctar-diakhaby-v.webp","noTop": true,"isCustom": true,"club": "Valencia","league": "LaLiga"},
+  {"n": "Lucas Stassin", "ar": "لوكاس ستاسين","p": "F","role": "ST","alt": ["CAM"],"nat": "Belgium","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-lucas-stassin-sev27.webp","noTop": true,"isCustom": true,"club": "Sevilla","league": "LaLiga"},
+  {"n": "Nemanja Gudelj", "ar": "نيمانيا جوديلي","p": "D","role": "CB","alt": ["CDM","CM"],"nat": "Serbia","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-nemanja-gudelj-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga"},
+  {"n": "Enes Ünal", "ar": "إينيس أونال","p": "F","role": "ST","alt": [],"nat": "Türkiye","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-enes-unal-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga"},
+  {"n": "Christantus Uche", "ar": "كريستانتوس أوتشي","p": "F","role": "ST","alt": ["CAM","CM","CDM"],"nat": "Nigeria","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-christantus-uche-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga"},
+  {"n": "Facundo Garcés", "ar": "فاكوندو غارسيس","p": "D","role": "CB","alt": [],"nat": "Malaysia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-facundo-garces-a.webp","noTop": true,"isCustom": true,"club": "Alavés","league": "LaLiga"},
+  {"n": "Adrián De La Fuente", "ar": "أدريان دي لا فوينتي","p": "D","role": "CB","alt": ["RB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-adrian-de-la-fuente-laz.webp","noTop": true,"isCustom": true,"club": "Levante","league": "LaLiga"},
+  {"n": "Tommy Setford", "ar": "تومي سيتفورد","p": "G","role": "GK","alt": [],"nat": "England","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 13,"def": 29,"gk": 63},"art": "./assets/custom-cards/custom-tommy-setford-1idhut9.webp","noTop": true,"isCustom": true,"club": "Arsenal","league": "Premier League"},
+  {"n": "Ryan McAidoo", "ar": "ريان ماكيدو","p": "F","role": "RW","alt": ["RM"],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-ryan-mcaidoo-17n4ar9.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League"},
+  {"n": "Max Alleyne", "ar": "ماكس ألين","p": "D","role": "CB","alt": ["CDM"],"nat": "England","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 32,"mid": 49,"def": 70,"gk": 1},"art": "./assets/custom-cards/custom-max-alleyne-17n4ar9.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League"},
+  {"n": "Vítězslav Jaroš", "ar": "فيتيزسلاف ياروش","p": "G","role": "GK","alt": [],"nat": "Czechia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 22,"def": 38,"gk": 72},"art": "./assets/custom-cards/custom-vitezslav-jaros-bk11yx.webp","noTop": true,"isCustom": true,"club": "Liverpool","league": "Premier League"},
+  {"n": "Kieran Morrison", "ar": "كيران موريسون","p": "M","role": "RM","alt": ["CAM","LM","RW"],"nat": "Northern Ireland","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 58,"mid": 66,"def": 43,"gk": 1},"art": "./assets/custom-cards/custom-kieran-morrison-bk11yx.webp","noTop": true,"isCustom": true,"club": "Liverpool","league": "Premier League"},
+  {"n": "Ármin Pécsi", "ar": "أرمين بيتشي","p": "G","role": "GK","alt": [],"nat": "Hungary","era": "C","r": 65,"ea_fc27": 65,"price": 20000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 15,"def": 31,"gk": 65},"art": "./assets/custom-cards/custom-armin-pecsi-bk11yx.webp","noTop": true,"isCustom": true,"club": "Liverpool","league": "Premier League"},
+  {"n": "Kevin Danso", "ar": "كيفن دانسو","p": "D","role": "CB","alt": [],"nat": "Austria","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-kevin-danso-1rbz9wq.webp","noTop": true,"isCustom": true,"club": "Tottenham Hotspur","league": "Premier League"},
+  {"n": "Mikey Moore", "ar": "مايكي مور","p": "M","role": "CAM","alt": ["LM","LW","CM"],"nat": "England","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-mikey-moore-1rbz9wq.webp","noTop": true,"isCustom": true,"club": "Tottenham Hotspur","league": "Premier League"},
+  {"n": "Altay Bayındır", "ar": "ألتاي بايندير","p": "G","role": "GK","alt": [],"nat": "Türkiye","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 25,"def": 41,"gk": 75},"art": "./assets/custom-cards/custom-altay-bay-nd-r-1cdfc7l.webp","noTop": true,"isCustom": true,"club": "Manchester United","league": "Premier League"},
+  {"n": "André Onana", "ar": "أندريه أونانا","p": "G","role": "GK","alt": [],"nat": "Cameroon","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-andre-onana-1cdfc7l.webp","noTop": true,"isCustom": true,"club": "Manchester United","league": "Premier League"},
+  {"n": "Mykhailo Mudryk", "ar": "ميخايلو مودريك","p": "M","role": "LM","alt": ["LW"],"nat": "Ukraine","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-mykhailo-mudryk-6m3bdp.webp","noTop": true,"isCustom": true,"club": "Chelsea","league": "Premier League"},
+  {"n": "Jacob Murphy", "ar": "جاكوب مورفي","p": "F","role": "RW","alt": ["RM"],"nat": "England","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 80,"mid": 69,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-jacob-murphy-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
+  {"n": "Alex Murphy", "ar": "أليكس مورفي","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Republic of Ireland","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 29,"mid": 46,"def": 67,"gk": 1},"art": "./assets/custom-cards/custom-alex-murphy-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
+  {"n": "Harrison Ashby", "ar": "هاريسون أشبي","p": "D","role": "RB","alt": ["LB"],"nat": "Scotland","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 25,"mid": 42,"def": 63,"gk": 1},"art": "./assets/custom-cards/custom-harrison-ashby-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
+  {"n": "Sean Neave", "ar": "شون نيف","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 64,"ea_fc27": 64,"price": 15000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 55,"def": 19,"gk": 1},"art": "./assets/custom-cards/custom-sean-neave-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
+  {"n": "Leo Shahar", "ar": "ليو شاهر","p": "D","role": "RB","alt": ["RM"],"nat": "England","era": "C","r": 60,"ea_fc27": 60,"price": 5000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 22,"mid": 39,"def": 60,"gk": 1},"art": "./assets/custom-cards/custom-leo-shahar-r7kxe2.webp","noTop": true,"isCustom": true,"club": "Newcastle United","league": "Premier League"},
+  {"n": "James Wright", "ar": "جيمس رايت","p": "G","role": "GK","alt": [],"nat": "England","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 11,"def": 27,"gk": 61},"art": "./assets/custom-cards/custom-james-wright-iitjw4.webp","noTop": true,"isCustom": true,"club": "Aston Villa","league": "Premier League"},
+  {"n": "Romelle Donovan", "ar": "روميل دونوفان","p": "M","role": "RM","alt": ["LM","CAM","RW"],"nat": "England","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-romelle-donovan-bre.webp","noTop": true,"isCustom": true,"club": "Brentford","league": "Premier League"},
+  {"n": "Ben Chilwell", "ar": "بن تشيلويل","p": "D","role": "LB","alt": ["LM"],"nat": "England","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-ben-chilwell-henderson.webp","noTop": true,"isCustom": true,"club": "Crystal Palace","league": "Premier League"},
+  {"n": "Joël Piroe", "ar": "جويل بيرو","p": "F","role": "ST","alt": [],"nat": "Suriname","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-joel-piroe-lee.webp","noTop": true,"isCustom": true,"club": "Leeds United","league": "Premier League"},
+  {"n": "Ben Johnson", "ar": "بن جونسون","p": "D","role": "RB","alt": ["RM","LB"],"nat": "England","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-ben-johnson-ips.webp","noTop": true,"isCustom": true,"club": "Ipswich Town","league": "Premier League"},
+  {"n": "Sammie Szmodics", "ar": "سامي سموديكس","p": "M","role": "CAM","alt": ["LM","ST","CM"],"nat": "Republic of Ireland","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-sammie-szmodics-ips.webp","noTop": true,"isCustom": true,"club": "Ipswich Town","league": "Premier League"},
+  {"n": "Leonardo Balerdi", "ar": "ليوناردو باليردي","p": "D","role": "CB","alt": [],"nat": "Argentina","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-leonardo-balerdi-rom.webp","noTop": true,"isCustom": true,"club": "Roma","league": "Serie A"},
+  {"n": "Emanuele Lulli", "ar": "إيمانويل لولي","p": "D","role": "RB","alt": [],"nat": "Italy","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 31,"mid": 48,"def": 69,"gk": 1},"art": "./assets/custom-cards/custom-emanuele-lulli-rom.webp","noTop": true,"isCustom": true,"club": "Roma","league": "Serie A"},
+  {"n": "Giorgio De Marzi", "ar": "جورجيو دي مارزي","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 60,"ea_fc27": 60,"price": 5000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 10,"def": 26,"gk": 60},"art": "./assets/custom-cards/custom-giorgio-de-marzi-rom.webp","noTop": true,"isCustom": true,"club": "Roma","league": "Serie A"},
+  {"n": "Relja Obrić", "ar": "ريليا أوبريتش","p": "D","role": "CB","alt": [],"nat": "Slovenia","era": "C","r": 64,"ea_fc27": 64,"price": 15000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 26,"mid": 43,"def": 64,"gk": 1},"art": "./assets/custom-cards/custom-relja-obric-ata.webp","noTop": true,"isCustom": true,"club": "Atalanta","league": "Serie A"},
+  {"n": "Bruno Galassi", "ar": "برونو غالاسي","p": "M","role": "CDM","alt": [],"nat": "Argentina","era": "C","r": 60,"ea_fc27": 60,"price": 5000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 53,"mid": 61,"def": 38,"gk": 1},"art": "./assets/custom-cards/custom-bruno-galassi-laz.webp","noTop": true,"isCustom": true,"club": "Lazio","league": "Serie A"},
+  {"n": "Arthur Theate", "ar": "أرتور ثيات","p": "D","role": "CB","alt": [],"nat": "Belgium","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-arthur-theate-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
+  {"n": "Samuel Mbangula", "ar": "صامويل مبانجولا","p": "M","role": "LM","alt": [],"nat": "Belgium","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-samuel-mbangula-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
+  {"n": "Matteo Darmian", "ar": "ماتيو دارميان","p": "D","role": "RB","alt": [],"nat": "Italy","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-matteo-darmian-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
+  {"n": "Marco Libra", "ar": "ماركو ليبرا","p": "M","role": "CM","alt": [],"nat": "Venezuela","era": "C","r": 58,"ea_fc27": 58,"price": 3000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 51,"mid": 59,"def": 36,"gk": 1},"art": "./assets/custom-cards/custom-marco-libra-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
+  {"n": "Jay Enem", "ar": "جاي إنيم","p": "F","role": "ST","alt": [],"nat": "Netherlands","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 59,"def": 23,"gk": 1},"art": "./assets/custom-cards/custom-jay-enem-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A"},
+  {"n": "Ricardo Rodríguez", "ar": "ريكاردو رودريغيز","p": "D","role": "LB","alt": [],"nat": "Switzerland","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-ricardo-rodriguez-tor.webp","noTop": true,"isCustom": true,"club": "Torino","league": "Serie A"},
+  {"n": "Nick Woltemade", "ar": "نيك فولتيمادي","p": "F","role": "ST","alt": [],"nat": "Germany","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-nick-woltemade-juv.webp","noTop": true,"isCustom": true,"club": "Juventus","league": "Serie A"},
+  {"n": "Pape Matar Sarr", "ar": "باب ماتار سار","p": "M","role": "CM","alt": [],"nat": "Senegal","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-pape-matar-sarr-juv.webp","noTop": true,"isCustom": true,"club": "Juventus","league": "Serie A"},
+  {"n": "CJ Egan-Riley", "ar": "سي جيه إيجان رايلي","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-cj-egan-riley-mar.webp","noTop": true,"isCustom": true,"club": "Marseille","league": "Ligue 1"},
+  {"n": "Keito Nakamura", "ar": "كيتو ناكامورا","p": "F","role": "LW","alt": [],"nat": "Japan","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-keito-nakamura-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1"},
+  {"n": "A. Gomes Rodríguez", "ar": "أ. غوميز رودريغيز","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-alejandro-gomes-rodriguez-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1"},
+  {"n": "Orlando Gill", "ar": "أورلاندو جيل","p": "G","role": "GK","alt": [],"nat": "Paraguay","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 22,"def": 38,"gk": 72},"art": "./assets/custom-cards/custom-orlando-gill-lil.webp","noTop": true,"isCustom": true,"club": "Lille","league": "Ligue 1"},
+  {"n": "Niels Nkounkou", "ar": "نيلس نكونكو","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-niels-nkounkou-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1"},
+  {"n": "Elye Wahi", "ar": "إيلي واهي","p": "F","role": "ST","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 79,"mid": 68,"def": 32,"gk": 1},"art": "./assets/custom-cards/custom-elye-wahi-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1"},
+  {"n": "Melvin Bard", "ar": "ميلفين بارد","p": "D","role": "LB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-melvin-bard-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1"},
+  {"n": "Mezian Mesloub", "ar": "مزيان مسلوب","p": "F","role": "RW","alt": [],"nat": "Portugal","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-mezian-mesloub-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
+  {"n": "Junior Kadile", "ar": "جونيور كاديل","p": "F","role": "LW","alt": [],"nat": "France","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-junior-kadile-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
+  {"n": "Rayan Fofana", "ar": "ريان فوفانا","p": "F","role": "ST","alt": [],"nat": "France","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-rayan-fofana-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
+  {"n": "Arijon Ibrahimović", "ar": "أريون إبراهيموفيتش","p": "M","role": "RM","alt": [],"nat": "Germany","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-arijon-ibrahimovic-fcb.webp","noTop": true,"isCustom": true,"club": "Bayern Munich","league": "Bundesliga"},
+  {"n": "Ethan Nwaneri", "ar": "إيثان نوانيري","p": "F","role": "RW","alt": [],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-ethan-nwaneri-bvb.webp","noTop": true,"isCustom": true,"club": "Borussia Dortmund","league": "Bundesliga"},
+  {"n": "Maarten Vandevoordt", "ar": "مارتن فانديفورت","p": "G","role": "GK","alt": [],"nat": "Belgium","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-maarten-vandevoordt-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Ridle Baku", "ar": "ريدل باكو","p": "D","role": "RB","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-ridle-baku-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Castello Lukeba", "ar": "كاستيلو لوكيبا","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 81,"ea_fc27": 81,"price": 1900000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 43,"mid": 60,"def": 81,"gk": 6},"art": "./assets/custom-cards/custom-castello-lukeba-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Rocco Reitz", "ar": "روكو رايتس","p": "M","role": "CM","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-rocco-reitz-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Ezechiel Banzuzi", "ar": "إيزيكيل بانزوزي","p": "M","role": "CM","alt": [],"nat": "Congo DR","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-ezechiel-banzuzi-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Brajan Gruda", "ar": "برايان جرودا","p": "F","role": "RW","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 81,"mid": 70,"def": 34,"gk": 2},"art": "./assets/custom-cards/custom-brajan-gruda-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Antonio Nusa", "ar": "أنطونيو نوسا","p": "F","role": "LW","alt": [],"nat": "Norway","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-antonio-nusa-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Christoph Baumgartner", "ar": "كريستوف باومجارتنر","p": "M","role": "CAM","alt": [],"nat": "Austria","era": "C","r": 82,"ea_fc27": 82,"price": 2200000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 75,"mid": 83,"def": 60,"gk": 7},"art": "./assets/custom-cards/custom-christoph-baumgartner-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Tidiam Gomis", "ar": "تيديام جوميس","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 66,"mid": 74,"def": 51,"gk": 1},"art": "./assets/custom-cards/custom-tidiam-gomis-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Maxime Estève", "ar": "ماكسيم إستيف","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-maxime-esteve-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Ørjan Nyland", "ar": "أوريان نيلاند","p": "G","role": "GK","alt": [],"nat": "Norway","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-rjan-nyland-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Andrija Maksimović", "ar": "أندريا ماكسيموفيتش","p": "F","role": "RW","alt": [],"nat": "Serbia","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-andrija-maksimovic-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Johan Bakayoko", "ar": "يوهان باكايوكو","p": "F","role": "RW","alt": [],"nat": "Belgium","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-johan-bakayoko-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Lukas Klostermann", "ar": "لوكاس كلوسترمان","p": "D","role": "CB","alt": [],"nat": "Germany","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 36,"mid": 53,"def": 74,"gk": 1},"art": "./assets/custom-cards/custom-lukas-klostermann-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Assan Ouédraogo", "ar": "أسان ويدراوغو","p": "M","role": "CM","alt": [],"nat": "Germany","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-assan-ouedraogo-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Arthur Vermeeren", "ar": "أرتور فيرميرين","p": "M","role": "CM","alt": [],"nat": "Belgium","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-arthur-vermeeren-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "El Chadaille Bitshiabu", "ar": "إل شاداي بيتشيابو","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-el-chadaille-bitshiabu-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Moussa Diaby", "ar": "موسى ديابي","p": "M","role": "RM","alt": [],"nat": "France","era": "C","r": 82,"ea_fc27": 82,"price": 2200000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 75,"mid": 83,"def": 60,"gk": 7},"art": "./assets/custom-cards/custom-moussa-diaby-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
+  {"n": "Guéla Doué", "ar": "غيلا دوي","p": "D","role": "RB","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-guela-doue-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
+  {"n": "Jeanuël Belocian", "ar": "جانويل بيلوسيان","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-jeanuel-belocian-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
+  {"n": "Ernest Poku", "ar": "إرنست بوكو","p": "M","role": "RM","alt": [],"nat": "Netherlands","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-ernest-poku-b04.webp","noTop": true,"isCustom": true,"club": "Bayer Leverkusen","league": "Bundesliga"},
+  {"n": "Noah Atubolu", "ar": "نواه أتوبولو","p": "G","role": "GK","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-noah-atubolu-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
+  {"n": "Lilian Brassier", "ar": "ليليان براسييه","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-lilian-brassier-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
+  {"n": "Jean-Mattéo Bahoya", "ar": "جان ماتيو باهويا","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 69,"mid": 77,"def": 54,"gk": 1},"art": "./assets/custom-cards/custom-jean-matteo-bahoya-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
+  {"n": "Hugo Larsson", "ar": "هوغو لارسون","p": "M","role": "CM","alt": [],"nat": "Sweden","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-hugo-larsson-sge.webp","noTop": true,"isCustom": true,"club": "Eintracht Frankfurt","league": "Bundesliga"},
+  {"n": "Badredine Bouanani", "ar": "بدر الدين بوعناني","p": "M","role": "RM","alt": [],"nat": "Algeria","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 67,"mid": 75,"def": 52,"gk": 1},"art": "./assets/custom-cards/custom-badredine-bouanani-vfb.webp","noTop": true,"isCustom": true,"club": "VfB Stuttgart","league": "Bundesliga"},
+  {"n": "Zakaria El Ouahdi", "ar": "زكريا الواحدي","p": "D","role": "RB","alt": [],"nat": "Morocco","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-zakaria-el-ouahdi-hsv.webp","noTop": true,"isCustom": true,"club": "Hamburger SV","league": "Bundesliga"},
+  {"n": "David Møller Wolfe", "ar": "دافيد مولر فولف","p": "D","role": "LB","alt": [],"nat": "Norway","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-david-m-ller-wolfe-hsv.webp","noTop": true,"isCustom": true,"club": "Hamburger SV","league": "Bundesliga"},
+  {"n": "Pierre-Emerick Aubameyang", "ar": "بيير إيميريك أوباميانج","p": "F","role": "ST","alt": [],"nat": "Gabon","era": "C","r": 79,"ea_fc27": 79,"price": 1560000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 81,"mid": 70,"def": 34,"gk": 2},"art": "./assets/custom-cards/custom-pierre-emerick-aubameyang-dep.webp","noTop": true,"isCustom": true,"club": "Deportivo La Coruña","league": "LaLiga 2"},
+  {"n": "Savinho", "ar": "سافينيو","p": "F","role": "RW","alt": ["LW","RM","LM"],"nat": "Brazil","era": "C","r": 82,"ea_fc27": 82,"price": 2200000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 84,"mid": 73,"def": 37,"gk": 5},"art": "./assets/custom-cards/custom-savinho-mci.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League"},
+  {"n": "John Terry", "ar": "جون تيري","p": "D","role": "CB","alt": [],"nat": "England","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 50,"mid": 67,"def": 88,"gk": 13},"art": "./assets/custom-cards/custom-john-terry-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Gonzalo Higuaín", "ar": "جونزالو هيغواين","p": "F","role": "ST","alt": [],"nat": "Argentina","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-gonzalo-higuain-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Michael Ballack", "ar": "مايكل بالاك","p": "M","role": "CM","alt": ["CAM","CDM"],"nat": "Germany","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-michael-ballack-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Jürgen Klinsmann", "ar": "يورجن كلينسمان","p": "F","role": "ST","alt": [],"nat": "Germany","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-jurgen-klinsmann-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Adriano", "ar": "أدريانو","p": "F","role": "ST","alt": [],"nat": "Brazil","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-adriano-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Edgar Davids", "ar": "إدغار دافيدز","p": "M","role": "CM","alt": ["CDM","CAM"],"nat": "Netherlands","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-edgar-davids-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Clarence Seedorf", "ar": "كلارنس سيدورف","p": "M","role": "CM","alt": ["CAM","CDM"],"nat": "Netherlands","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-clarence-seedorf-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Deco", "ar": "ديكو","p": "M","role": "CAM","alt": ["CM"],"nat": "Portugal","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-deco-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Carlos Tévez", "ar": "كارلوس تيفيز","p": "F","role": "ST","alt": [],"nat": "Argentina","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-carlos-tevez-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null},
+  {"n": "Raheem Sterling", "ar": "رحيم سترلينج","p": "F","role": "RW","alt": ["LW","RM","LM"],"nat": "England","era": "C","r": 78,"ea_fc27": 78,"price": 1140000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 80,"mid": 69,"def": 33,"gk": 1},"art": "./assets/custom-cards/custom-raheem-sterling-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie"},
+  {"n": "Mostafa Shobeir", "ar": "مصطفى شوبير","p":"G","role":"GK","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":264000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":23,"def":39,"gk":73},"art":"./assets/custom-cards/custom-mostafa-shobeir-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League"},
+  {"n": "El Mahdy Soliman", "ar": "المهدي سليمان","p":"G","role":"GK","alt":[],"nat":"Egypt","era":"C","r":68,"ea_fc27":68,"price":59000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":18,"def":34,"gk":68},"art":"./assets/custom-cards/custom-el-mahdy-soliman-zam.webp","noTop":true,"isCustom":true,"club":"Zamalek","league":"Egyptian Premier League"},
+  {"n": "Ramy Rabia", "ar": "رامي ربيعة","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-ramy-rabia-ain.webp","noTop":true,"isCustom":true,"club":"Al Ain","league":"UAE Pro League"},
+  {"n": "Mohamed Abdelmonem", "ar": "محمد عبد المنعم","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-mohamed-abdelmonem-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue 1"},
+  {"n": "Mohamed Hany", "ar": "محمد هاني","p":"D","role":"RB","alt":["RM"],"nat":"Egypt","era":"C","r":74,"ea_fc27":74,"price":360000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-mohamed-hany-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League"},
+  {"n": "Karim Hafez", "ar": "كريم حافظ","p":"D","role":"LB","alt":["LM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-karim-hafez-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"},
+  {"n": "Tarek Alaa", "ar": "طارق علاء","p":"D","role":"RB","alt":[],"nat":"Egypt","era":"C","r":66,"ea_fc27":66,"price":32000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":28,"mid":45,"def":66,"gk":1},"art":"./assets/custom-cards/custom-tarek-alaa-zed.webp","noTop":true,"isCustom":true,"club":"ZED","league":"Egyptian Premier League"},
+  {"n": "Marwan Attia", "ar": "مروان عطية","p":"M","role":"CDM","alt":["CM"],"nat":"Egypt","era":"C","r":74,"ea_fc27":74,"price":360000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-marwan-attia-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League"},
+  {"n": "Mohanad Lasheen", "ar": "مهند لاشين","p":"M","role":"CDM","alt":["CM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-mohanad-lasheen-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"},
+  {"n": "Haissem Hassan", "ar": "هيثم حسن","p":"F","role":"RW","alt":["RM"],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-haissem-hassan-cel.webp","noTop":true,"isCustom":true,"club":"Celtic","league":"Scottish Premiership"},
+  {"n": "Ibrahim Adel", "ar": "إبراهيم عادل","p":"F","role":"LW","alt":["RW","LM","RM"],"nat":"Egypt","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-ibrahim-adel-fcn.webp","noTop":true,"isCustom":true,"club":"Nordsjaelland","league":"Danish Superliga"},
+  {"n": "Mahmoud Saber", "ar": "محمود صابر","p":"M","role":"CM","alt":["CAM","CDM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-mahmoud-saber-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"}
 ,
-  {"n":"Mahmoud Marei","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":72,"ea_fc27":72,"price":192000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-mahmoud-marei-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"},
-  {"n":"Sergio Martínez Montero","p":"M","role":"CDM","alt":["CM"],"nat":"Spain","era":"C","r":64,"ea_fc27":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":65,"def":42,"gk":1},"art":"./assets/custom-cards/custom-sergio-martinez-montero-rea.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga"},
-  {"n":"Alexis Ciria Flores","p":"F","role":"LW","alt":["LM"],"nat":"Spain","era":"C","r":65,"ea_fc27":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":56,"def":20,"gk":1},"art":"./assets/custom-cards/custom-alexis-ciria-flores-rea.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga"},
-  {"n":"Arnau Ortiz Sánchez","p":"F","role":"LW","alt":["LM"],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-arnau-ortiz-sanchez-atl.webp","noTop":true,"isCustom":true,"club":"Atletico Madrid","league":"LaLiga"},
-  {"n":"Obed Vargas","p":"M","role":"CDM","alt":["CM","LM","LW"],"nat":"Mexico","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-obed-vargas-atl.webp","noTop":true,"isCustom":true,"club":"Atletico Madrid","league":"LaLiga"},
-  {"n":"Daniel Martinez Moreno","p":"D","role":"CB","alt":["LB","CDM","CM"],"nat":"Spain","era":"C","r":65,"ea_fc27":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":27,"mid":44,"def":65,"gk":1},"art":"./assets/custom-cards/custom-daniel-martinez-moreno-atl.webp","noTop":true,"isCustom":true,"club":"Atletico Madrid","league":"LaLiga"},
-  {"n":"Ayyoub Bouaddi","p":"M","role":"CM","alt":[],"nat":"Morocco","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-ayyoub-bouaddi-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
-  {"n":"Kaden Braithwaite","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":65,"ea_fc27":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":27,"mid":44,"def":65,"gk":1},"art":"./assets/custom-cards/custom-kaden-braithwaite-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
-  {"n":"Floyd Samba","p":"M","role":"CM","alt":[],"nat":"England","era":"C","r":64,"ea_fc27":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":65,"def":42,"gk":1},"art":"./assets/custom-cards/custom-floyd-samba-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
-  {"n":"Tosin Adarabioyo","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-tosin-adarabioyo-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
-  {"n":"Luca Williams-Barnett","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-luca-williams-barnett-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
-  {"n":"Allan Andrade Elias","p":"F","role":"RW","alt":[],"nat":"Brazil","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-allan-andrade-elias-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
-  {"n":"Sávio Moreira de Oliveira","p":"F","role":"RW","alt":[],"nat":"Brazil","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":71,"def":35,"gk":3},"art":"./assets/custom-cards/custom-savio-moreira-de-oliveira-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
-  {"n":"Mykhailo Mudryk","p":"M","role":"LM","alt":[],"nat":"Ukraine","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-mykhailo-mudryk-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
-  {"n":"Exequiel Palacios","p":"M","role":"CM","alt":[],"nat":"Argentina","era":"C","r":83,"ea_fc27":83,"price":2300000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":76,"mid":84,"def":61,"gk":8},"art":"./assets/custom-cards/custom-exequiel-palacios-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"EPL"},
-  {"n":"James Garner","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":82,"ea_fc27":82,"price":2200000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":75,"mid":83,"def":60,"gk":7},"art":"./assets/custom-cards/custom-james-garner-eve.webp","noTop":true,"isCustom":true,"club":"Everton Fc","league":"EPL"},
-  {"n":"Carlos Baleba","p":"M","role":"CDM","alt":[],"nat":"Cameroon","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-carlos-baleba-man.webp","noTop":true,"isCustom":true,"club":"Manchester United","league":"EPL"},
-  {"n":"Estêvão Willian Almeida","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-estevao-willian-almeida-che.webp","noTop":true,"isCustom":true,"club":"Chelsea Fc","league":"EPL"},
-  {"n":"Yehor Yarmoliuk","p":"M","role":"CDM","alt":[],"nat":"Ukraine","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-yehor-yarmoliuk-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"EPL"},
-  {"n":"El Hadji Malick Diouf","p":"D","role":"LB","alt":[],"nat":"Senegal","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-el-hadji-malick-diouf-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"EPL"},
-  {"n":"Nico Elvedi","p":"D","role":"CB","alt":[],"nat":"Switzerland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-nico-elvedi-lee.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"EPL"},
-  {"n":"Julio César Enciso","p":"M","role":"CAM","alt":[],"nat":"Paraguay","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-julio-cesar-enciso-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"EPL"},
-  {"n":"Brennan Johnson","p":"F","role":"RW","alt":[],"nat":"Wales","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-brennan-johnson-eve.webp","noTop":true,"isCustom":true,"club":"Everton Fc","league":"EPL"},
-  {"n":"Hugo Larsson","p":"M","role":"CM","alt":[],"nat":"Sweden","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-hugo-larsson-ful.webp","noTop":true,"isCustom":true,"club":"Fulham Fc","league":"EPL"},
-  {"n":"Yann Gboho","p":"M","role":"LM","alt":[],"nat":"Ivory Coast","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-yann-gboho-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"EPL"},
-  {"n":"Thomas Lemar","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-thomas-lemar-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
-  {"n":"Iñigo Ruiz de Galarreta","p":"M","role":"CDM","alt":[],"nat":"","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-inigo-ruiz-de-galarreta-ath.webp","noTop":true,"isCustom":true,"club":"Athletic Club","league":"LaLiga"},
-  {"n":"Pierre-Emerick Aubameyang","p":"F","role":"ST","alt":[],"nat":"Gabon","era":"C","r":79,"ea_fc27":79,"price":1560000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":81,"mid":70,"def":34,"gk":2},"art":"./assets/custom-cards/custom-pierre-emerick-aubameyang-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Daniel Ballard","p":"D","role":"CB","alt":[],"nat":"Northern Ireland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-daniel-ballard-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
-  {"n":"Kevin Danso","p":"D","role":"CB","alt":[],"nat":"Austria","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-kevin-danso-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
-  {"n":"Marcos Alonso Mendoza","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":78,"ea_fc27":78,"price":1140000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-marcos-alonso-mendoza-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
-  {"n":"Aleix Febas Pérez","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-aleix-febas-perez-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
-  {"n":"Jack Hinshelwood","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-jack-hinshelwood-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"EPL"},
-  {"n":"Malick Fofana","p":"M","role":"LM","alt":[],"nat":"Belgium","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-malick-fofana-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
-  {"n":"Sergio Carreira Vilariño","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-sergio-carreira-vilarino-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
-  {"n":"Leo Román Riquelme","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":2,"mid":27,"def":43,"gk":77},"art":"./assets/custom-cards/custom-leo-roman-riquelme-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Yeremay Hernández Cubas","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-yeremay-hernandez-cubas-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Nahuel Tenaglia","p":"D","role":"CB","alt":[],"nat":"Argentina","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-nahuel-tenaglia-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Andrés Martín García","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-andres-martin-garcia-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-  {"n":"Iñigo Vicente Elorduy","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-inigo-vicente-elorduy-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-  {"n":"Abel Bretones Cruz","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-abel-bretones-cruz-cao.webp","noTop":true,"isCustom":true,"club":"Ca Osasuna","league":"LaLiga"},
-  {"n":"Moisés Gómez Bordonado","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-moises-gomez-bordonado-cao.webp","noTop":true,"isCustom":true,"club":"Ca Osasuna","league":"LaLiga"},
-  {"n":"José Luis García Vayá","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-jose-luis-garcia-vaya-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
-  {"n":"Luis Rioja González","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-luis-rioja-gonzalez-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
-  {"n":"Hugo Duro Perales","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":67,"def":31,"gk":1},"art":"./assets/custom-cards/custom-hugo-duro-perales-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
-  {"n":"Michael Zetterer","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":25,"def":41,"gk":75},"art":"./assets/custom-cards/custom-michael-zetterer-lee.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"EPL"},
-  {"n":"Charalampos Kostoulas","p":"F","role":"ST","alt":[],"nat":"Greece","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":30,"gk":1},"art":"./assets/custom-cards/custom-charalampos-kostoulas-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"EPL"},
-  {"n":"Dayann Methalie","p":"D","role":"LB","alt":[],"nat":"France","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-dayann-methalie-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
-  {"n":"Azor Matusiwa","p":"M","role":"CDM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-azor-matusiwa-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"EPL"},
-  {"n":"Gustavo Hamer","p":"M","role":"LM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-gustavo-hamer-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"EPL"},
-  {"n":"Sorba Thomas","p":"M","role":"LM","alt":[],"nat":"Wales","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-sorba-thomas-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"EPL"},
-  {"n":"Javier Hernández Coarasa","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-javier-hernandez-coarasa-rcd.webp","noTop":true,"isCustom":true,"club":"Rcd Espanyol","league":"LaLiga"},
-  {"n":"Pedro Bigas Rigo","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-pedro-bigas-rigo-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
-  {"n":"Pablo Martínez Andrés","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-pablo-martinez-andres-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"David Larrubia Romano","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":30,"gk":1},"art":"./assets/custom-cards/custom-david-larrubia-romano-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Wesley Vinícius França Lima","p":"D","role":"LB","alt":[],"nat":"Brazil","era":"C","r":81,"ea_fc27":81,"price":1900000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":43,"mid":60,"def":81,"gk":6},"art":"./assets/custom-cards/custom-wesley-vinicius-franca-lima-rom.webp","noTop":true,"isCustom":true,"club":"Roma","league":"SerieA"},
-  {"n":"Julian Chabot","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":81,"ea_fc27":81,"price":1900000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":43,"mid":60,"def":81,"gk":6},"art":"./assets/custom-cards/custom-julian-chabot-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Nicolas Seiwald","p":"M","role":"CDM","alt":[],"nat":"Austria","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-nicolas-seiwald-rbl.webp","noTop":true,"isCustom":true,"club":"RB Leipzig","league":"Bundesliga"},
-  {"n":"Berke Özer","p":"G","role":"GK","alt":[],"nat":"Turkey","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":5,"mid":30,"def":46,"gk":80},"art":"./assets/custom-cards/custom-berke-ozer-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
-  {"n":"Franck Yannick Kessié","p":"M","role":"CDM","alt":[],"nat":"Ivory Coast","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":80,"def":57,"gk":4},"art":"./assets/custom-cards/custom-franck-yannick-kessie-ata.webp","noTop":true,"isCustom":true,"club":"Atalanta","league":"SerieA"},
-  {"n":"Isak Hien","p":"D","role":"CB","alt":[],"nat":"Sweden","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":58,"def":79,"gk":4},"art":"./assets/custom-cards/custom-isak-hien-ata.webp","noTop":true,"isCustom":true,"club":"Atalanta","league":"SerieA"},
-  {"n":"Jonas Urbig","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":4,"mid":29,"def":45,"gk":79},"art":"./assets/custom-cards/custom-jonas-urbig-bay.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga"},
-  {"n":"Daniel Svensson","p":"D","role":"LB","alt":[],"nat":"Sweden","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":58,"def":79,"gk":4},"art":"./assets/custom-cards/custom-daniel-svensson-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
-  {"n":"Hákon Arnar Haraldsson","p":"M","role":"CM","alt":[],"nat":"Iceland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-hakon-arnar-haraldsson-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
-  {"n":"Viktor Tsygankov","p":"F","role":"RW","alt":[],"nat":"Ukraine","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":69,"def":33,"gk":1},"art":"./assets/custom-cards/custom-viktor-tsygankov-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
-  {"n":"Danilo Cataldi","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-danilo-cataldi-laz.webp","noTop":true,"isCustom":true,"club":"Lazio","league":"SerieA"},
-  {"n":"Adam Marušić","p":"D","role":"RB","alt":[],"nat":"Montenegro","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-adam-marusic-laz.webp","noTop":true,"isCustom":true,"club":"Lazio","league":"SerieA"},
-  {"n":"Norberto Gomes Betuncal","p":"F","role":"ST","alt":[],"nat":"Guinea-Bissau","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-norberto-gomes-betuncal-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
-  {"n":"Łukasz Skorupski","p":"G","role":"GK","alt":[],"nat":"Poland","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":2,"mid":27,"def":43,"gk":77},"art":"./assets/custom-cards/custom-ukasz-skorupski-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA"},
-  {"n":"Ardian Ismajli","p":"D","role":"CB","alt":[],"nat":"Albania","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-ardian-ismajli-tor.webp","noTop":true,"isCustom":true,"club":"Torino","league":"SerieA"},
-  {"n":"Ezequiel Fernández","p":"M","role":"CDM","alt":[],"nat":"Argentina","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-ezequiel-fernandez-bay.webp","noTop":true,"isCustom":true,"club":"Bayer Leverkusen","league":"Bundesliga"},
-  {"n":"Ramon Hendriks","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-ramon-hendriks-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Yehvann Diouf","p":"G","role":"GK","alt":[],"nat":"Senegal","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":26,"def":42,"gk":76},"art":"./assets/custom-cards/custom-yehvann-diouf-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue1"},
-  {"n":"Jonathan Gradit","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-jonathan-gradit-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
-  {"n":"Ângelo Gabriel","p":"M","role":"CM","alt":[],"nat":"Brazil","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-angelo-gabriel-borges-damaceno-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
-  {"n":"Charles Vanhoutte","p":"M","role":"CDM","alt":[],"nat":"Belgium","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-charles-vanhoutte-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Calvin Stengs","p":"M","role":"CAM","alt":[],"nat":"The Netherlands","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-calvin-stengs-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
-  {"n":"Atakan Karazor","p":"D","role":"CB","alt":[],"nat":"Turkey","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-atakan-karazor-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Ngal'ayel Mukau","p":"M","role":"CDM","alt":[],"nat":"DR Congo","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-ngal-ayel-mukau-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
-  {"n":"Ethan Mbappé","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-ethan-mbappe-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
-  {"n":"Tiago Carvalho Santos","p":"D","role":"CB","alt":[],"nat":"Portugal","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-tiago-carvalho-santos-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
-  {"n":"Youssouf Ndayishimiye","p":"M","role":"CDM","alt":[],"nat":"Burundi","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-youssouf-ndayishimiye-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue1"},
-  {"n":"Ryan Flamingo","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-ryan-flamingo-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
-  {"n":"Nick Olij","p":"G","role":"GK","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":25,"def":41,"gk":75},"art":"./assets/custom-cards/custom-nick-olij-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
-  {"n":"Diego Villares Yáñez","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-diego-villares-yanez-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Sebastián Boselli","p":"D","role":"CB","alt":[],"nat":"Uruguay","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-sebastian-boselli-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
-  {"n":"Carles Aleñá Castillo","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-carles-alena-castillo-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Jeremy Toljan","p":"D","role":"RB","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-jeremy-toljan-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
-  {"n":"Jon Ander Olasagasti Imizcoz","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-jon-ander-olasagasti-imizcoz-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
-  {"n":"Víctor Chust García","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-victor-chust-garcia-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
-  {"n":"Marc Aguado Pallarés","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-marc-aguado-pallares-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
-  {"n":"Roberto Piccoli","p":"F","role":"ST","alt":[],"nat":"Italy","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":65,"def":29,"gk":1},"art":"./assets/custom-cards/custom-roberto-piccoli-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA"},
-  {"n":"Alexander Meyer","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-alexander-meyer-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
-  {"n":"Janis Blaswich","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-janis-blaswich-bay.webp","noTop":true,"isCustom":true,"club":"Bayer Leverkusen","league":"Bundesliga"},
-  {"n":"Noël Aséko","p":"M","role":"CDM","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-noel-aseko-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
-  {"n":"Nnamdi Collins","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-nnamdi-collins-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
-  {"n":"Lorenz Assignon","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-lorenz-assignon-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Nikolas Nartey","p":"M","role":"CM","alt":[],"nat":"Denmark","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-nikolas-nartey-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Stefanos Tzimas","p":"F","role":"ST","alt":[],"nat":"Greece","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-stefanos-tzimas-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"EPL"},
-  {"n":"Caleb Yirenkyi","p":"M","role":"CM","alt":[],"nat":"Ghana","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-caleb-yirenkyi-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"EPL"},
-  {"n":"Christos Mouzakitis","p":"M","role":"CM","alt":[],"nat":"Greece","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-christos-mouzakitis-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"EPL"},
-  {"n":"Ilyas Ansah","p":"F","role":"ST","alt":[],"nat":"Germany","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-ilyas-ansah-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"EPL"},
-  {"n":"Yoel Lago Amil","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-yoel-lago-amil-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
-  {"n":"Abde Rebbach","p":"F","role":"LW","alt":[],"nat":"Algeria","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-abde-rebbach-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Nicolás Valentini","p":"D","role":"CB","alt":[],"nat":"Argentina","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-nicolas-valentini-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Oriol Rey Erenas","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-oriol-rey-erenas-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
-  {"n":"Enzo Bardeli","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-enzo-bardeli-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
-  {"n":"Jens-Lys Cajuste","p":"M","role":"CDM","alt":[],"nat":"Sweden","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-jens-lys-cajuste-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Marin Pongračić","p":"D","role":"CB","alt":[],"nat":"Croatia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-marin-pongracic-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
-  {"n":"Andrija Bulatović","p":"M","role":"CM","alt":[],"nat":"Montenegro","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-andrija-bulatovic-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
-  {"n":"Abdulelah Al Amri","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-abdulelah-al-amri-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
-  {"n":"Dion Lopy","p":"M","role":"CDM","alt":[],"nat":"Senegal","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-dion-lopy-ali.webp","noTop":true,"isCustom":true,"club":"Al Ittihad","league":"Saudi"},
-  {"n":"Gijs Smal","p":"D","role":"LB","alt":[],"nat":"The Netherlands","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-gijs-smal-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Denso Kasius","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-denso-kasius-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
-  {"n":"Couhaib Driouech","p":"F","role":"LW","alt":[],"nat":"Morocco","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-couhaib-driouech-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
-  {"n":"Stefan Bajcetic Maquieira","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-stefan-bajcetic-maquieira-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
-  {"n":"Dimitri Foulquier","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-dimitri-foulquier-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
-  {"n":"Zakaria Eddahchouri","p":"F","role":"ST","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-zakaria-eddahchouri-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Ricardo Rodríguez Gil","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-ricardo-rodriguez-gil-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Francho Serrano Gracia","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-francho-serrano-gracia-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
-  {"n":"Ville Koski","p":"D","role":"CB","alt":[],"nat":"Finland","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-ville-koski-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Mariano Díaz Mejía","p":"F","role":"ST","alt":[],"nat":"Dominican Republic","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-mariano-diaz-mejia-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Yassir Zabiri","p":"F","role":"ST","alt":[],"nat":"Morocco","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-yassir-zabiri-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-  {"n":"Carlos Puga Medina","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-carlos-puga-medina-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Daniel Lorenzo Guerrero","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-daniel-lorenzo-guerrero-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Devis Vásquez","p":"G","role":"GK","alt":[],"nat":"Colombia","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-devis-vasquez-rom.webp","noTop":true,"isCustom":true,"club":"Roma","league":"SerieA"},
-  {"n":"Marco Brescianini","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-marco-brescianini-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
-  {"n":"Christ Ravynel Inao Oulaï","p":"M","role":"CDM","alt":[],"nat":"Ivory Coast","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-christ-ravynel-inao-oulai-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
-  {"n":"Mohamed Kader Meïté","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-mohamed-kader-meite-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
-  {"n":"Tin Jedvaj","p":"D","role":"CB","alt":[],"nat":"Croatia","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-tin-jedvaj-als.webp","noTop":true,"isCustom":true,"club":"Al Shabab","league":"Saudi"},
-  {"n":"Sam Lammers","p":"F","role":"ST","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-sam-lammers-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
-  {"n":"Kiliann Sildillia","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-kiliann-sildillia-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
-  {"n":"Tjark Ernst","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-tjark-ernst-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Mats Deijl","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-mats-deijl-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Florian Kastenmeier","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-florian-kastenmeier-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Thomas Beelen","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-thomas-beelen-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Bart Nieuwkoop","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-bart-nieuwkoop-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
-  {"n":"Jesús Vázquez Alcalde","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-jesus-vazquez-alcalde-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
-  {"n":"Ryunosuke Sato","p":"M","role":"LM","alt":[],"nat":"Japan","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":72,"def":49,"gk":1},"art":"./assets/custom-cards/custom-ryunosuke-sato-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
-  {"n":"Vanja Drkušić","p":"D","role":"CB","alt":[],"nat":"Slovenia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-vanja-drkusic-rcd.webp","noTop":true,"isCustom":true,"club":"Rcd Espanyol","league":"LaLiga"},
-  {"n":"Bil Nsongo","p":"F","role":"ST","alt":[],"nat":"Cameroon","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-bil-nsongo-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Daniel Barcia Rama","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-daniel-barcia-rama-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-  {"n":"Juan Miguel Jiménez López","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-juan-miguel-jimenez-lopez-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
-  {"n":"Daniel Requena Sánchez","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":72,"def":49,"gk":1},"art":"./assets/custom-cards/custom-daniel-requena-sanchez-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
-  {"n":"Romano Floriani Mussolini","p":"D","role":"RB","alt":[],"nat":"Italy","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-romano-floriani-mussolini-laz.webp","noTop":true,"isCustom":true,"club":"Lazio","league":"SerieA"},
-  {"n":"Oliver Christensen","p":"G","role":"GK","alt":[],"nat":"Denmark","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-oliver-christensen-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
-  {"n":"Rahim Alhassane","p":"D","role":"LB","alt":[],"nat":"Niger","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-rahim-alhassane-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA"},
-  {"n":"Sandro Kulenović","p":"F","role":"ST","alt":[],"nat":"Croatia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-sandro-kulenovic-tor.webp","noTop":true,"isCustom":true,"club":"Torino","league":"SerieA"},
-  {"n":"Patrick Drewes","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-patrick-drewes-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
-  {"n":"Marc Guiu Paz","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-marc-guiu-paz-rbl.webp","noTop":true,"isCustom":true,"club":"RB Leipzig","league":"Bundesliga"},
-  {"n":"Kauã Morais","p":"G","role":"GK","alt":[],"nat":"Brazil","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-kaua-morais-vieira-dos-santos-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
-  {"n":"Leonidas Stergiou","p":"D","role":"CB","alt":[],"nat":"Switzerland","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-leonidas-stergiou-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Ameen Al Dakhil","p":"D","role":"CB","alt":[],"nat":"Belgium","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ameen-al-dakhil-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
-  {"n":"Ali Majrashi","p":"D","role":"RB","alt":[],"nat":"Saudi Arabia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ali-majrashi-ala.webp","noTop":true,"isCustom":true,"club":"Al Ahli","league":"Saudi"},
-  {"n":"Anton Gaaei","p":"D","role":"RB","alt":[],"nat":"Denmark","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-anton-gaaei-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
-  {"n":"Oliver Edvardsen","p":"F","role":"LW","alt":[],"nat":"Norway","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-oliver-edvardsen-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
-  {"n":"Elijah Dijkstra","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-elijah-dijkstra-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
-  {"n":"Dave Kwakman","p":"M","role":"CM","alt":[],"nat":"The Netherlands","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":72,"def":49,"gk":1},"art":"./assets/custom-cards/custom-dave-kwakman-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
-  {"n":"Iván Azón Monzón","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-ivan-azon-monzon-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
-  {"n":"Youssef Enríquez Lekhedim","p":"D","role":"LB","alt":[],"nat":"Morocco","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-youssef-enriquez-lekhedim-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
-  {"n":"Yago de Santiago Alonso","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-yago-de-santiago-alonso-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
-  {"n":"Pedro Felipe de Jesus Gomes","p":"D","role":"CB","alt":[],"nat":"Brazil","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-pedro-felipe-de-jesus-gomes-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-  {"n":"Juan Carlos Arana Gómez","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-juan-carlos-arana-gomez-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-  {"n":"Mathieu Gorgelin","p":"G","role":"GK","alt":[],"nat":"France","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mathieu-gorgelin-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
-  {"n":"Maik Nawrocki","p":"D","role":"CB","alt":[],"nat":"Poland","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-maik-nawrocki-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
-  {"n":"Sultan Mandash","p":"M","role":"RM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-sultan-mandash-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
-  {"n":"Mohammed Al Owais","p":"G","role":"GK","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mohammed-al-owais-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
-  {"n":"Ayman Yahya","p":"D","role":"LB","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-ayman-yahya-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
-  {"n":"Abdullah Al Khaibari","p":"M","role":"CDM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-abdullah-al-khaibari-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
-  {"n":"Hassan Kadesh","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-hassan-kadesh-ali.webp","noTop":true,"isCustom":true,"club":"Al Ittihad","league":"Saudi"},
-  {"n":"Dies Janse","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-dies-janse-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
-{"n":"Adam Smith","p":"D","role":"RB","alt":[],"nat":"England","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":68,"def":70,"gk":10},"art":"./assets/custom-cards/custom-adam-smith-pe1sbj.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
-{"n":"Veljko Milosavljević","p":"D","role":"CB","alt":[],"nat":"Serbia","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":49,"def":77,"gk":14},"art":"./assets/custom-cards/custom-milosavljevic-wm9nc1.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
-{"n":"Rayan","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":72,"def":46,"gk":10},"art":"./assets/custom-cards/custom-rayan-t2o74a.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
-{"n":"Evanilson","p":"F","role":"ST","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":69,"def":32,"gk":7},"art":"./assets/custom-cards/custom-evanilson-5cyr8n.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
-{"n":"Álvaro Ferllo","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":28,"def":41,"gk":74},"art":"./assets/custom-cards/custom-alvaro-ferllo-yxy2fm.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Germán Parreño","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":27,"def":39,"gk":69},"art":"./assets/custom-cards/custom-german-parreno-2xbtfz.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Bright Ede","p":"D","role":"CB","alt":[],"nat":"Poland","era":"C","r":66,"price":27000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":44,"def":68,"gk":10},"art":"./assets/custom-cards/custom-bright-ede-xr839f.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Lucas Noubi","p":"D","role":"CB","alt":[],"nat":"Belgium","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":53,"def":74,"gk":7},"art":"./assets/custom-cards/custom-lucas-noubi-oui5s8.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Arnau Comas","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":30,"mid":43,"def":67,"gk":9},"art":"./assets/custom-cards/custom-arnau-comas-v1o1qw.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Giacomo Quagliata","p":"D","role":"LB","alt":[],"nat":"Italy","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":62,"def":68,"gk":11},"art":"./assets/custom-cards/custom-giacomo-quagliata-xk1i2i.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Angeliño","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":68,"def":77,"gk":9},"art":"./assets/custom-cards/custom-angelino-nnj6qs.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Adrià Altimira","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":64,"def":74,"gk":13},"art":"./assets/custom-cards/custom-adria-altimira-vbzafz.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Miguel Loureiro","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":62,"def":68,"gk":11},"art":"./assets/custom-cards/custom-miguel-loureiro-jx46dm.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Lorenzo Amatucci","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":72,"def":50,"gk":7},"art":"./assets/custom-cards/custom-lorenzo-amatucci-rvlmdf.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Jonathan Asp Jensen","p":"F","role":"LW","alt":[],"nat":"Denmark","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":66,"def":32,"gk":7},"art":"./assets/custom-cards/custom-jonathan-asp-jensen-s2dysl.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Mario Soriano","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":77,"def":37,"gk":8},"art":"./assets/custom-cards/custom-mario-soriano-yn51bf.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"David Mella","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":67,"def":41,"gk":12},"art":"./assets/custom-cards/custom-david-mella-oa76i5.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Luismi Cruz","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":31,"gk":9},"art":"./assets/custom-cards/custom-luismi-cruz-wcvoi6.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
-{"n":"Alex Borto","p":"G","role":"GK","alt":[],"nat":"United States","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":12,"mid":21,"def":31,"gk":60},"art":"./assets/custom-cards/custom-alex-borto-bepkec.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
-{"n":"Manuel Ángel","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":53,"mid":69,"def":44,"gk":11},"art":"./assets/custom-cards/custom-manuel-angel-2gfap9.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
-{"n":"Gonzalo García","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":64,"def":30,"gk":7},"art":"./assets/custom-cards/custom-gonzalo-garcia-m6knrk.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
-{"n":"Kevin","p":"M","role":"LM","alt":[],"nat":"Brazil","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":73,"def":43,"gk":11},"art":"./assets/custom-cards/custom-kevin-ns1ukm.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
-{"n":"Melvin Bard","p":"D","role":"LB","alt":[],"nat":"France","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":66,"def":72,"gk":9},"art":"./assets/custom-cards/custom-melvin-bard-jewpcg.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League"},
-{"n":"Jean-Mattéo Bahoya","p":"M","role":"LM","alt":[],"nat":"France","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":73,"def":40,"gk":13},"art":"./assets/custom-cards/custom-jean-matteo-bahoya-0yy4is.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League"},
-{"n":"Mateo Joseph","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":61,"def":24,"gk":11},"art":"./assets/custom-cards/custom-mateo-joseph-eecsm0.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League"},
-{"n":"Ángel Fortuño","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":12,"mid":24,"def":38,"gk":65},"art":"./assets/custom-cards/custom-angel-fortuno-hyroet.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Andoni Gorosabel","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":67,"def":73,"gk":11},"art":"./assets/custom-cards/custom-andoni-gorosabel-qyy5bp.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Clemens Riedel","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":31,"mid":51,"def":75,"gk":10},"art":"./assets/custom-cards/custom-clemens-riedel-ny7od5.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Leandro Cabrera","p":"D","role":"CB","alt":[],"nat":"Uruguay","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":57,"def":78,"gk":14},"art":"./assets/custom-cards/custom-leandro-cabrera-qmcp5w.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Unai Núñez","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":56,"def":77,"gk":9},"art":"./assets/custom-cards/custom-unai-nunez-yimx59.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Roger Hinojo","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":51,"mid":60,"def":69,"gk":12},"art":"./assets/custom-cards/custom-roger-hinojo-lcs7gi.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Urko González de Zárate","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":52,"mid":75,"def":71,"gk":8},"art":"./assets/custom-cards/custom-urko-gonzalez-2amr1l.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Edu Expósito","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":78,"def":38,"gk":14},"art":"./assets/custom-cards/custom-edu-exposito-ucjj1s.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Pol Lozano","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":51,"mid":72,"def":68,"gk":10},"art":"./assets/custom-cards/custom-pol-lozano-5cz3e2.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Álex Calatrava","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":78,"def":41,"gk":7},"art":"./assets/custom-cards/custom-alex-calatrava-4ixe8q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Rafel Bauzà","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":47,"mid":65,"def":64,"gk":13},"art":"./assets/custom-cards/custom-rafel-bauza-60gya9.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Javi Puado","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":74,"def":34,"gk":7},"art":"./assets/custom-cards/custom-javi-puado-6mtoc1.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Roberto Fernández","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":27,"gk":9},"art":"./assets/custom-cards/custom-roberto-fernandez-3rrj0q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Pere Milla","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":72,"def":39,"gk":7},"art":"./assets/custom-cards/custom-pere-milla-uqvwo1.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Bryan Zaragoza","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":72,"def":35,"gk":10},"art":"./assets/custom-cards/custom-bryan-zaragoza-4im3za.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Jofre Carreras","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":32,"gk":9},"art":"./assets/custom-cards/custom-jofre-carreras-ig2oeq.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Kike García","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":65,"def":27,"gk":12},"art":"./assets/custom-cards/custom-kike-garcia-c2hjxh.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
-{"n":"Michael Svoboda","p":"D","role":"CB","alt":[],"nat":"Austria","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":49,"def":77,"gk":14},"art":"./assets/custom-cards/custom-michael-svoboda-cmplyg.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Costinha","p":"D","role":"RB","alt":[],"nat":"Portugal","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":68,"def":74,"gk":9},"art":"./assets/custom-cards/custom-costinha-p599qu.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Jaouen Hadjam","p":"D","role":"LB","alt":[],"nat":"Algeria","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":52,"mid":62,"def":65,"gk":13},"art":"./assets/custom-cards/custom-jaouen-hadjam-4n3iv2.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Chema Andrés","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":73,"def":73,"gk":8},"art":"./assets/custom-cards/custom-chema-andres-2fs4gl.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Zadok Yohanna","p":"M","role":"RM","alt":[],"nat":"Nigeria","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":64,"def":34,"gk":10},"art":"./assets/custom-cards/custom-zadok-yohanna-o7d961.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Femi Azeez","p":"M","role":"RM","alt":[],"nat":"Nigeria","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":71,"def":41,"gk":6},"art":"./assets/custom-cards/custom-femi-azeez-n04lsf.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Promise David","p":"F","role":"ST","alt":[],"nat":"Canada","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":81,"mid":64,"def":27,"gk":11},"art":"./assets/custom-cards/custom-promise-david-kr7zho.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
-{"n":"Simon Moore","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":28,"def":40,"gk":66},"art":"./assets/custom-cards/custom-simon-moore-9sv31d.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
-{"n":"Melker Ellborg","p":"G","role":"GK","alt":[],"nat":"Sweden","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":13,"mid":26,"def":40,"gk":68},"art":"./assets/custom-cards/custom-melker-ellborg-uuekw1.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
-{"n":"Reinildo","p":"D","role":"LB","alt":[],"nat":"Mozambique","era":"C","r":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":68,"mid":75,"def":77,"gk":10},"art":"./assets/custom-cards/custom-reinildo-ewlj9r.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
-{"n":"Jules Ahoka","p":"M","role":"CDM","alt":[],"nat":"Congo DR","era":"C","r":61,"price":7000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":59,"def":59,"gk":10},"art":"./assets/custom-cards/custom-jules-ahoka-ay8lj2.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
-{"n":"Romaine Mundle","p":"M","role":"LM","alt":[],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":70,"def":40,"gk":9},"art":"./assets/custom-cards/custom-romaine-mundle-fxuf0f.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
-{"n":"Ainsley Maitland-Niles","p":"D","role":"RB","alt":[],"nat":"England","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":60,"mid":69,"def":75,"gk":11},"art":"./assets/custom-cards/custom-ainsley-maitland-niles-c16azn.webp","noTop":true,"isCustom":true,"club":"Everton","league":"Premier League"},
-{"n":"Charly Alcaraz","p":"M","role":"CAM","alt":[],"nat":"Argentina","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":75,"def":42,"gk":7},"art":"./assets/custom-cards/custom-charly-alcaraz-ozzqh7.webp","noTop":true,"isCustom":true,"club":"Everton","league":"Premier League"},
-{"n":"Julen Agirrezabala","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":8,"mid":35,"def":49,"gk":76},"art":"./assets/custom-cards/custom-julen-agirrezabala-6viaeb.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Simon Eriksson","p":"G","role":"GK","alt":[],"nat":"Sweden","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":10,"mid":32,"def":44,"gk":68},"art":"./assets/custom-cards/custom-simon-eriksson-t07p6k.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Facundo González","p":"D","role":"CB","alt":[],"nat":"Uruguay","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":49,"def":73,"gk":13},"art":"./assets/custom-cards/custom-facundo-gonzalez-vforv5.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Manu Hernando","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":45,"def":72,"gk":8},"art":"./assets/custom-cards/custom-manu-hernando-x5ucjv.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Pablo Ramón","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":47,"def":68,"gk":8},"art":"./assets/custom-cards/custom-pablo-ramon-84ae6h.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Jorge Salinas","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":56,"mid":61,"def":67,"gk":10},"art":"./assets/custom-cards/custom-jorge-salinas-z1tr40.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Álvaro Mantilla","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":58,"mid":63,"def":66,"gk":8},"art":"./assets/custom-cards/custom-alvaro-mantilla-2wtlci.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Maguette Gueye","p":"M","role":"CDM","alt":[],"nat":"Senegal","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":68,"def":64,"gk":10},"art":"./assets/custom-cards/custom-maguette-gueye-cjpnsm.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Íñigo Sainz-Maza","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":44,"mid":69,"def":61,"gk":7},"art":"./assets/custom-cards/custom-inigo-sainz-maza-atplk8.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Sergio Canales","p":"M","role":"RM","alt":["CAM"],"nat":"Spain","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":75,"def":41,"gk":13},"art":"./assets/custom-cards/custom-sergio-canales-pwl52s.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Giorgi Guliashvili","p":"F","role":"ST","alt":["LM"],"nat":"Georgia","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":60,"def":26,"gk":14},"art":"./assets/custom-cards/custom-giorgi-guliashvili-fc8yg0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Iván Martín","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":79,"def":54,"gk":9},"art":"./assets/custom-cards/custom-ivan-martin-2jhsig.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Jeanuël Belocian","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":52,"def":73,"gk":9},"art":"./assets/custom-cards/custom-jeanuel-belocian-4z8fsr.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Matteo Prati","p":"M","role":"CDM","alt":[],"nat":"Italy","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":75,"def":67,"gk":8},"art":"./assets/custom-cards/custom-matteo-prati-h32loq.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"André Almeida","p":"M","role":"CAM","alt":[],"nat":"Portugal","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":77,"def":40,"gk":6},"art":"./assets/custom-cards/custom-andre-almeida-itmls0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Iker Luque","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":55,"def":25,"gk":9},"art":"./assets/custom-cards/custom-iker-luque-af1vb7.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Pablo García","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":67,"def":33,"gk":13},"art":"./assets/custom-cards/custom-pablo-garcia-ce0tdr.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Asier Villalibre","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":60,"def":29,"gk":8},"art":"./assets/custom-cards/custom-asier-villalibre-58swn8.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
-{"n":"Sergio Herrera","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":9,"mid":37,"def":49,"gk":78},"art":"./assets/custom-cards/custom-s-herrera-1lvoj1.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Aitor Fernández","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":33,"def":45,"gk":76},"art":"./assets/custom-cards/custom-aitor-fdez-v3vt4o.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Jorge Herrando","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":54,"def":78,"gk":13},"art":"./assets/custom-cards/custom-herrando-taekzw.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Diego Rico","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":71,"def":74,"gk":13},"art":"./assets/custom-cards/custom-rico-ba903p.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Valentin Rosier","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":69,"def":75,"gk":11},"art":"./assets/custom-cards/custom-v-rosier-9nevi3.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Enzo Boyomo","p":"D","role":"CB","alt":[],"nat":"Cameroon","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":42,"mid":59,"def":83,"gk":6},"art":"./assets/custom-cards/custom-boyomo-rjheyc.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Alejandro Catena","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":54,"def":78,"gk":8},"art":"./assets/custom-cards/custom-catena-m9x7r4.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Iñigo Arguibide","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":53,"def":63,"gk":9},"art":"./assets/custom-cards/custom-arguibide-ajcn61.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Rockson Yeboah","p":"D","role":"CB","alt":[],"nat":"Ghana","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":24,"mid":44,"def":65,"gk":14},"art":"./assets/custom-cards/custom-rockson-t3761k.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Lucas Torró","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":79,"def":71,"gk":8},"art":"./assets/custom-cards/custom-torro-cv37lp.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Jon Moncayola","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":82,"def":56,"gk":13},"art":"./assets/custom-cards/custom-moncayola-3tfbtk.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Iker Muñoz","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":72,"def":72,"gk":8},"art":"./assets/custom-cards/custom-iker-munoz-jsb6gx.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Aimar Oroz","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":79,"def":38,"gk":14},"art":"./assets/custom-cards/custom-aimar-kzyjzr.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Rubén García","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":76,"def":46,"gk":13},"art":"./assets/custom-cards/custom-ruben-garcia-0648s6.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Mauro Echegoyen","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":44,"mid":60,"def":56,"gk":14},"art":"./assets/custom-cards/custom-mauro-s5z2pd.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Asier Osambela","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":66,"price":27000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":53,"mid":68,"def":49,"gk":6},"art":"./assets/custom-cards/custom-a-osambela-0vev4c.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Raúl García","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":65,"def":31,"gk":6},"art":"./assets/custom-cards/custom-raul-c9fpco.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Kike Barja","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":68,"def":34,"gk":14},"art":"./assets/custom-cards/custom-kike-barja-1wzo4f.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Raúl Moro","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":71,"def":37,"gk":7},"art":"./assets/custom-cards/custom-moro-fxqu79.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-{"n":"Carlos López","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":62,"price":9000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":28,"def":37,"gk":62},"art":"./assets/custom-cards/custom-carlos-lopez-hpdsce.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Fernando Calero","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":52,"def":80,"gk":14},"art":"./assets/custom-cards/custom-fernando-calero-49g4u6.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Diego Murillo","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":49,"def":73,"gk":11},"art":"./assets/custom-cards/custom-diego-murillo-rxtryh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Juan Berrocal","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":44,"def":68,"gk":7},"art":"./assets/custom-cards/custom-juan-berrocal-hwzwfx.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Ángel Recio","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":42,"def":70,"gk":8},"art":"./assets/custom-cards/custom-angel-recio-sj0qeh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Einar Galilea","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":30,"mid":45,"def":69,"gk":6},"art":"./assets/custom-cards/custom-einar-galilea-bn2gqm.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Álex Pastor","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":31,"mid":48,"def":72,"gk":11},"art":"./assets/custom-cards/custom-alex-pastor-4cjjss.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Adam Aznou","p":"D","role":"LB","alt":[],"nat":"Morocco","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":56,"mid":56,"def":65,"gk":9},"art":"./assets/custom-cards/custom-adam-aznou-9l66w9.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"José Salinas","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":56,"mid":63,"def":72,"gk":6},"art":"./assets/custom-cards/custom-jose-salinas-p0bede.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Rafita Garrido","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":51,"mid":58,"def":64,"gk":8},"art":"./assets/custom-cards/custom-rafita-garrido-0hvtib.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Izan Merino","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":45,"mid":68,"def":67,"gk":14},"art":"./assets/custom-cards/custom-izan-merino-1rk5ld.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Carlos Dotor","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":74,"def":33,"gk":11},"art":"./assets/custom-cards/custom-carlos-dotor-jn8ldh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Ramón Enríquez","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":66,"def":44,"gk":13},"art":"./assets/custom-cards/custom-ramon-enriquez-rezb1d.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Rafa Rodríguez","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":66,"def":33,"gk":14},"art":"./assets/custom-cards/custom-rafa-rodriguez-y851ht.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Joaquín Muñoz","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":65,"def":31,"gk":12},"art":"./assets/custom-cards/custom-joaquin-munoz-1lpkhl.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Juan Cruz","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":68,"def":38,"gk":7},"art":"./assets/custom-cards/custom-juan-cruz-99ia4q.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Chupe","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":67,"def":33,"gk":7},"art":"./assets/custom-cards/custom-chupe-7kkwu9.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Eneko Jauregi","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":58,"def":24,"gk":6},"art":"./assets/custom-cards/custom-eneko-jauregi-ee2v2g.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-{"n":"Remi Matthews","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":30,"def":42,"gk":64},"art":"./assets/custom-cards/custom-remi-matthews-vtuquc.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Axel Disasi","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":53,"def":81,"gk":13},"art":"./assets/custom-cards/custom-axel-disasi-2vxbpx.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Honest Ahanor","p":"D","role":"CB","alt":[],"nat":"Italy","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":49,"def":76,"gk":8},"art":"./assets/custom-cards/custom-honest-ahanor-j99faa.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Óscar Mingueza","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":63,"mid":72,"def":81,"gk":12},"art":"./assets/custom-cards/custom-oscar-mingueza-xy5fel.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Quinten Timber","p":"M","role":"CM","alt":[],"nat":"Netherlands","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":81,"def":56,"gk":14},"art":"./assets/custom-cards/custom-quinten-timber-oj96vy.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Zavier Gozo","p":"M","role":"RM","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":65,"def":35,"gk":11},"art":"./assets/custom-cards/custom-zavier-gozo-9k0ort.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Darío Osorio","p":"M","role":"RM","alt":[],"nat":"Chile","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":67,"def":40,"gk":12},"art":"./assets/custom-cards/custom-dario-osorio-x338se.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
-{"n":"Finlay Herrick","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":22,"def":32,"gk":59},"art":"./assets/custom-cards/custom-herrick-ap19uw.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Morato","p":"D","role":"CB","alt":[],"nat":"Brazil","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":76,"gk":14},"art":"./assets/custom-cards/custom-morato-0k31v1.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Adama Boiro","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":58,"mid":67,"def":73,"gk":13},"art":"./assets/custom-cards/custom-boiro-rm60si.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Ollie Scarles","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":63,"def":72,"gk":10},"art":"./assets/custom-cards/custom-scarles-lyc4xc.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Joël Veltman","p":"D","role":"RB","alt":["CB"],"nat":"Netherlands","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":71,"def":78,"gk":12},"art":"./assets/custom-cards/custom-veltman-9k4f5e.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Airidas Golambeckis","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":61,"price":7000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":23,"mid":42,"def":62,"gk":6},"art":"./assets/custom-cards/custom-golambeckis-pslhkk.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Ezra Mayers","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":60,"price":5000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":19,"mid":41,"def":62,"gk":6},"art":"./assets/custom-cards/custom-mayers-n5y2w0.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Edson Álvarez","p":"M","role":"CDM","alt":[],"nat":"Mexico","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":75,"def":71,"gk":10},"art":"./assets/custom-cards/custom-alvarez-vyd1db.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Arne Engels","p":"M","role":"CM","alt":["RB","RW"],"nat":"Belgium","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":76,"def":54,"gk":9},"art":"./assets/custom-cards/custom-engels-eivwbp.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Divine Mukasa","p":"M","role":"CAM","alt":[],"nat":"England","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":70,"def":30,"gk":14},"art":"./assets/custom-cards/custom-mukasa-m67j55.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Mohamadou Kanté","p":"M","role":"CDM","alt":[],"nat":"France","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":60,"def":56,"gk":14},"art":"./assets/custom-cards/custom-kante-b98rbq.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Keiber Lamadrid","p":"M","role":"LM","alt":["LW"],"nat":"Venezuela","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":67,"def":37,"gk":11},"art":"./assets/custom-cards/custom-lamadrid-apm5k7.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Joël Piroe","p":"F","role":"ST","alt":[],"nat":"Suriname","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":65,"def":28,"gk":6},"art":"./assets/custom-cards/custom-piroe-x49fw7.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Manor Solomon","p":"M","role":"LM","alt":["RM"],"nat":"Israel","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":69,"def":43,"gk":13},"art":"./assets/custom-cards/custom-solomon-xug9eq.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Pablo","p":"F","role":"ST","alt":[],"nat":"Portugal","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":24,"gk":9},"art":"./assets/custom-cards/custom-pablo-ofwbeu.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Maxwel Cornet","p":"M","role":"LM","alt":["LW"],"nat":"Ivory Coast","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":72,"def":42,"gk":6},"art":"./assets/custom-cards/custom-cornet-7kha7h.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Edvin Austbø","p":"F","role":"LW","alt":["LM"],"nat":"Norway","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":64,"def":30,"gk":14},"art":"./assets/custom-cards/custom-austbo-64bq20.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Joshua Ajala","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":60,"price":5000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":50,"def":13,"gk":12},"art":"./assets/custom-cards/custom-ajala-rt2jti.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"Premier League"},
-{"n":"Ben Wilson","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":10,"mid":33,"def":38,"gk":69},"art":"./assets/custom-cards/custom-wilson-wx3hr7.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Dan Bentley","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":31,"def":46,"gk":70},"art":"./assets/custom-cards/custom-bentley-hfegej.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Ethan Pinnock","p":"D","role":"CB","alt":[],"nat":"Jamaica","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":56,"def":80,"gk":13},"art":"./assets/custom-cards/custom-pinnock-4ahof2.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Stephen Mfuni","p":"D","role":"CB","alt":["LB"],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":48,"def":72,"gk":9},"art":"./assets/custom-cards/custom-mfuni-xmr02l.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Jake Bidwell","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":62,"def":68,"gk":10},"art":"./assets/custom-cards/custom-bidwell-lrufve.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Luke Woolfenden","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":51,"def":71,"gk":10},"art":"./assets/custom-cards/custom-woolfenden-9wxx8q.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Josh Eccles","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":47,"mid":70,"def":66,"gk":11},"art":"./assets/custom-cards/custom-eccles-b2iri6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Haji Wright","p":"F","role":"ST","alt":[],"nat":"United States","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":29,"gk":9},"art":"./assets/custom-cards/custom-wright-5wa3ct.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Taiwo Awoniyi","p":"F","role":"ST","alt":[],"nat":"Nigeria","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":60,"def":29,"gk":6},"art":"./assets/custom-cards/custom-awoniyi-gnnce6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Sidiki Cherif","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":60,"def":26,"gk":6},"art":"./assets/custom-cards/custom-cherif-rrqg10.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"Lionel Messi","p":"M","role":"CAM","alt":["RM","RW","ST"],"nat":"Argentina","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-leo-messi-j8x2x4a.webp","noTop":true,"isCustom":true,"club":"Inter Miami","league":"MLS","ar":"ليو ميسي","age":39,"history":[{"c":"Barcelona","from":2004,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2023}]},
-{"n":"Cristiano Ronaldo","p":"F","role":"ST","alt":["LW"],"nat":"Portugal","era":"C","r":84,"price":700,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":86,"mid":75,"def":39,"gk":7},"art":"./assets/custom-cards/custom-cristiano-ronaldo-1wd9n3o.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi Pro League","ar":"كريستيانو رونالدو","age":41,"history":[{"c":"Sporting CP","from":2002,"to":2003},{"c":"Manchester United","from":2003,"to":2009},{"c":"Real Madrid","from":2009,"to":2018},{"c":"Juventus","from":2018,"to":2021}]},
-{"n":"Neymar","p":"F","role":"LW","alt":["CAM","LM","ST"],"nat":"Brazil","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-neymar-bpeq9fa.webp","noTop":true,"isCustom":true,"club":"Santos","league":"Brasileirão Série A","ar":"نيمار","age":34,"history":[{"c":"Barcelona","from":2013,"to":2017},{"c":"Paris Saint-Germain","from":2017,"to":2023},{"c":"Al-Hilal","from":2023,"to":2025}]},
-{"n":"Erling Haaland","p":"F","role":"ST","alt":[],"nat":"Norway","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-erling-haaland-1w7gcc7.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"إيرلينج هالاند","age":26,"history":[{"c":"Bryne","from":2016,"to":2017},{"c":"Molde","from":2017,"to":2019},{"c":"Red Bull Salzburg","from":2019,"to":2020},{"c":"Borussia Dortmund","from":2020,"to":2022}]},
-{"n":"Luka Modrić","p":"M","role":"CM","alt":["CDM","CAM"],"nat":"Croatia","era":"C","r":85,"price":15500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":78,"mid":86,"def":63,"gk":10},"art":"./assets/custom-cards/custom-luka-modric-yxnbbwa.webp","noTop":true,"isCustom":true,"club":"AC Milan","league":"Serie A","ar":"لوكا مودريتش","age":41,"history":[{"c":"Zrinjski Mostar","from":2003,"to":2004},{"c":"Dinamo Zagreb","from":2003,"to":2008},{"c":"Inter Zaprešić","from":2004,"to":2005},{"c":"Tottenham Hotspur","from":2008,"to":2012},{"c":"Real Madrid","from":2012,"to":2025}]},
-{"n":"Virgil Van Dijk","p":"D","role":"CB","alt":[],"nat":"Netherlands","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":50,"mid":67,"def":88,"gk":13},"art":"./assets/custom-cards/custom-virgil-van-dijk-1msp8gk.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"فيرجيل فان دايك","age":35,"history":[{"c":"Groningen","from":2011,"to":2013},{"c":"Celtic","from":2013,"to":2015},{"c":"Southampton","from":2015,"to":2018}]},
-{"n":"Kylian Mbappé","p":"F","role":"ST","alt":["LW"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-kylian-mbappe-kjvy9ga.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga","ar":"كيليان إمبابي","age":27,"history":[{"c":"Monaco","from":2015,"to":2018},{"c":"Paris Saint-Germain","from":2017,"to":2024}]},
-{"n":"Michael Olise","p":"M","role":"CAM","alt":["RM","RW"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-michael-olise-rb09voa.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"مايكل أوليسي","age":25,"history":[{"c":"Reading","from":2019,"to":2021},{"c":"Crystal Palace","from":2021,"to":2024}]},
-{"n":"Mohamed Salah","p":"F","role":"RW","alt":["RM","ST"],"nat":"Egypt","era":"C","r":87,"price":70000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":89,"mid":78,"def":42,"gk":10},"art":"./assets/custom-cards/custom-mohamed-salah-qaamw4a.webp","noTop":true,"isCustom":true,"club":"Trabzonspor","league":"Super Lig","ar":"محمد صلاح","age":34,"history":[{"c":"Al-Mokawloon","from":2010,"to":2012},{"c":"Basel","from":2012,"to":2014},{"c":"Chelsea","from":2014,"to":2016},{"c":"Fiorentina","from":2015,"to":2015},{"c":"Roma","from":2015,"to":2017},{"c":"Liverpool","from":2017,"to":2026}]},
-{"n":"Ousmane Dembélé","p":"F","role":"LW","alt":["LM","RM","RW","ST"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-ousmane-dembele-zuhki7a.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"عثمان ديمبيلي","age":29,"history":[{"c":"Rennes","from":2015,"to":2016},{"c":"Borussia Dortmund","from":2016,"to":2017},{"c":"Barcelona","from":2017,"to":2023}]},
-{"n":"Harry Kane","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-harry-kane-k2ashka.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"هاري كين","age":33,"history":[{"c":"Tottenham Hotspur","from":2009,"to":2023},{"c":"Leyton Orient","from":2011,"to":2011},{"c":"Millwall","from":2012,"to":2012},{"c":"Norwich City","from":2012,"to":2013},{"c":"Leicester City","from":2013,"to":2013}]},
-{"n":"Vitinha","p":"M","role":"CM","alt":["CDM"],"nat":"Portugal","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-vitinha-1htbopr.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"فيتينها","age":26,"history":[{"c":"Porto","from":2019,"to":2022},{"c":"Wolverhampton Wanderers","from":2020,"to":2021}]},
-{"n":"Enzo Fernández","p":"M","role":"CM","alt":["CDM","CAM"],"nat":"Argentina","era":"C","r":86,"price":34500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":79,"mid":87,"def":64,"gk":11},"art":"./assets/custom-cards/custom-enzo-fernandez-1wyhiks.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"إنزو فرنانديز","age":25,"history":[{"c":"River Plate","from":2019,"to":2022},{"c":"Defensa y Justicia","from":2020,"to":2021},{"c":"Benfica","from":2022,"to":2023},{"c":"Chelsea","from":2023,"to":2026}]},
-{"n":"Manuel Neuer","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":81,"price":650,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":6,"mid":31,"def":47,"gk":81},"art":"./assets/custom-cards/custom-manuel-neuer-bx5l6za.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"مانويل نوير","age":40,"history":[{"c":"Schalke 04","from":2005,"to":2011}]},
-{"n":"Achraf Hakimi","p":"D","role":"RB","alt":["RM"],"nat":"Morocco","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":50,"mid":67,"def":88,"gk":13},"art":"./assets/custom-cards/custom-achraf-hakimi-1ni6s38.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"أشرف حكيمي","age":28,"history":[{"c":"Real Madrid","from":2017,"to":2020},{"c":"Borussia Dortmund","from":2018,"to":2020},{"c":"Inter Milan","from":2020,"to":2021}]},
-{"n":"Alisson","p":"G","role":"GK","alt":[],"nat":"Brazil","era":"C","r":87,"price":70000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":12,"mid":37,"def":53,"gk":87},"art":"./assets/custom-cards/custom-alisson-1ndz8bj.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"أليسون","age":34,"history":[{"c":"Internacional","from":2013,"to":2016},{"c":"Roma","from":2016,"to":2018}]},
-{"n":"Gianluigi Donnarumma","p":"G","role":"GK","alt":[],"nat":"Italy","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":14,"mid":39,"def":55,"gk":89},"art":"./assets/custom-cards/custom-gianluigi-donnarumma-10i9qnk.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"جيانلويجي دوناروما","age":27,"history":[{"c":"AC Milan","from":2015,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2025}]},
-{"n":"Florian Wirtz","p":"M","role":"CAM","alt":["CM","ST"],"nat":"Germany","era":"C","r":86,"price":34500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":79,"mid":87,"def":64,"gk":11},"art":"./assets/custom-cards/custom-florian-wirtz-fkmfc8a.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"فلوريان فيرتز","age":23,"history":[{"c":"Bayer Leverkusen","from":2020,"to":2025}]},
-{"n":"Khvicha Kvaratskhelia","p":"F","role":"LW","alt":["LM","RM","RW","ST"],"nat":"Georgia","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-khvicha-kvaratskhelia-1rukdfc.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"خفيتشا كفاراتسخيليا","age":25,"history":[{"c":"Dinamo Tbilisi","from":2017,"to":2018},{"c":"Rustavi","from":2018,"to":2019},{"c":"Lokomotiv Moscow","from":2019,"to":2019},{"c":"Rubin Kazan","from":2019,"to":2022},{"c":"Dinamo Batumi","from":2022,"to":2022},{"c":"Napoli","from":2022,"to":2025}]},
-{"n":"Joshua Kimmich","p":"M","role":"CDM","alt":["RB","CM"],"nat":"Germany","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":81,"mid":89,"def":66,"gk":13},"art":"./assets/custom-cards/custom-joshua-kimmich-9m3hm8a.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"جوشوا كيميتش","age":31,"history":[{"c":"RB Leipzig","from":2013,"to":2015}]},
-{"n":"Nuno Mendes","p":"D","role":"LB","alt":["LM"],"nat":"Portugal","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":51,"mid":68,"def":89,"gk":14},"art":"./assets/custom-cards/custom-nuno-mendes-xt2ddya.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"نونو مينديز","age":24,"history":[{"c":"Sporting CP","from":2020,"to":2022}]},
-{"n":"Vini Jr","p":"F","role":"LW","alt":["LM","ST"],"nat":"Brazil","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-vini-jr-1ivqpip.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga","ar":"فيني جر","age":26,"history":[{"c":"Flamengo","from":2017,"to":2018}]}
+  {"n":"Mahmoud Marei","ar": "محمود مرعي","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":72,"ea_fc27":72,"price":192000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-mahmoud-marei-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League"},
+  {"n":"Sergio Martínez Montero","ar": "سيرجيو مارتينيز مونتيرو","p":"M","role":"CDM","alt":["CM"],"nat":"Spain","era":"C","r":64,"ea_fc27":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":65,"def":42,"gk":1},"art":"./assets/custom-cards/custom-sergio-martinez-montero-rea.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga"},
+  {"n":"Alexis Ciria Flores","ar": "أليكسيس سيريا فلوريس","p":"F","role":"LW","alt":["LM"],"nat":"Spain","era":"C","r":65,"ea_fc27":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":56,"def":20,"gk":1},"art":"./assets/custom-cards/custom-alexis-ciria-flores-rea.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga"},
+  {"n":"Arnau Ortiz Sánchez","ar": "أرناو أورتيز سانشيز","p":"F","role":"LW","alt":["LM"],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-arnau-ortiz-sanchez-atl.webp","noTop":true,"isCustom":true,"club":"Atletico Madrid","league":"LaLiga"},
+  {"n":"Obed Vargas","ar": "أوبيد فارجاس","p":"M","role":"CDM","alt":["CM","LM","LW"],"nat":"Mexico","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-obed-vargas-atl.webp","noTop":true,"isCustom":true,"club":"Atletico Madrid","league":"LaLiga"},
+  {"n":"Daniel Martinez Moreno","ar": "دانيال مارتينيز مورينو","p":"D","role":"CB","alt":["LB","CDM","CM"],"nat":"Spain","era":"C","r":65,"ea_fc27":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":27,"mid":44,"def":65,"gk":1},"art":"./assets/custom-cards/custom-daniel-martinez-moreno-atl.webp","noTop":true,"isCustom":true,"club":"Atletico Madrid","league":"LaLiga"},
+  {"n":"Ayyoub Bouaddi","ar": "أيوب بوعادي","p":"M","role":"CM","alt":[],"nat":"Morocco","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-ayyoub-bouaddi-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
+  {"n":"Kaden Braithwaite","ar": "كيدن بريثويت","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":65,"ea_fc27":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":27,"mid":44,"def":65,"gk":1},"art":"./assets/custom-cards/custom-kaden-braithwaite-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
+  {"n":"Floyd Samba","ar": "فلويد سامبا","p":"M","role":"CM","alt":[],"nat":"England","era":"C","r":64,"ea_fc27":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":65,"def":42,"gk":1},"art":"./assets/custom-cards/custom-floyd-samba-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
+  {"n":"Tosin Adarabioyo","ar": "توسين أداريابيو","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-tosin-adarabioyo-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
+  {"n":"Luca Williams-Barnett","ar": "لوكا ويليامز بارنيت","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-luca-williams-barnett-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
+  {"n":"Allan Andrade Elias","ar": "ألان أندرادي إلياس","p":"F","role":"RW","alt":[],"nat":"Brazil","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-allan-andrade-elias-man.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"EPL"},
+  {"n":"Sávio Moreira de Oliveira","ar": "سافيو موريرا دي أوليفيرا","p":"F","role":"RW","alt":[],"nat":"Brazil","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":71,"def":35,"gk":3},"art":"./assets/custom-cards/custom-savio-moreira-de-oliveira-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
+  {"n":"Mykhailo Mudryk","ar": "ميخايلو مودريك","p":"M","role":"LM","alt":[],"nat":"Ukraine","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-mykhailo-mudryk-tot.webp","noTop":true,"isCustom":true,"club":"Tottenham Hotspur","league":"EPL"},
+  {"n":"Exequiel Palacios","ar": "إكسيكيل بالاسيوس","p":"M","role":"CM","alt":[],"nat":"Argentina","era":"C","r":83,"ea_fc27":83,"price":2300000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":76,"mid":84,"def":61,"gk":8},"art":"./assets/custom-cards/custom-exequiel-palacios-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"EPL"},
+  {"n":"James Garner","ar": "جيمس جارنر","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":82,"ea_fc27":82,"price":2200000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":75,"mid":83,"def":60,"gk":7},"art":"./assets/custom-cards/custom-james-garner-eve.webp","noTop":true,"isCustom":true,"club":"Everton Fc","league":"EPL"},
+  {"n":"Carlos Baleba","ar": "كارلوس باليبا","p":"M","role":"CDM","alt":[],"nat":"Cameroon","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-carlos-baleba-man.webp","noTop":true,"isCustom":true,"club":"Manchester United","league":"EPL"},
+  {"n":"Estêvão Willian Almeida","ar": "إستيفاو ويليان ألميدا","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-estevao-willian-almeida-che.webp","noTop":true,"isCustom":true,"club":"Chelsea Fc","league":"EPL"},
+  {"n":"Yehor Yarmoliuk","ar": "إيهور يارموليوك","p":"M","role":"CDM","alt":[],"nat":"Ukraine","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-yehor-yarmoliuk-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"EPL"},
+  {"n":"El Hadji Malick Diouf","ar": "الحاج مالك ديوف","p":"D","role":"LB","alt":[],"nat":"Senegal","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-el-hadji-malick-diouf-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"EPL"},
+  {"n":"Nico Elvedi","ar": "نيكو إلفيدي","p":"D","role":"CB","alt":[],"nat":"Switzerland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-nico-elvedi-lee.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"EPL"},
+  {"n":"Julio César Enciso","ar": "خوليو سيزار إنسيسو","p":"M","role":"CAM","alt":[],"nat":"Paraguay","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-julio-cesar-enciso-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"EPL"},
+  {"n":"Brennan Johnson","ar": "برينان جونسون","p":"F","role":"RW","alt":[],"nat":"Wales","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-brennan-johnson-eve.webp","noTop":true,"isCustom":true,"club":"Everton Fc","league":"EPL"},
+  {"n":"Hugo Larsson","ar": "هوغو لارسون","p":"M","role":"CM","alt":[],"nat":"Sweden","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-hugo-larsson-ful.webp","noTop":true,"isCustom":true,"club":"Fulham Fc","league":"EPL"},
+  {"n":"Yann Gboho","ar": "يان جبوهو","p":"M","role":"LM","alt":[],"nat":"Ivory Coast","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-yann-gboho-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"EPL"},
+  {"n":"Thomas Lemar","ar": "توماس ليمار","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-thomas-lemar-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
+  {"n":"Iñigo Ruiz de Galarreta","ar": "إينيغو رويز دي غالاريتا","p":"M","role":"CDM","alt":[],"nat":"","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-inigo-ruiz-de-galarreta-ath.webp","noTop":true,"isCustom":true,"club":"Athletic Club","league":"LaLiga"},
+  {"n":"Pierre-Emerick Aubameyang","ar": "بيير إيميريك أوباميانج","p":"F","role":"ST","alt":[],"nat":"Gabon","era":"C","r":79,"ea_fc27":79,"price":1560000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":81,"mid":70,"def":34,"gk":2},"art":"./assets/custom-cards/custom-pierre-emerick-aubameyang-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Daniel Ballard","ar": "دانيال بالارد","p":"D","role":"CB","alt":[],"nat":"Northern Ireland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-daniel-ballard-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
+  {"n":"Kevin Danso","ar": "كيفن دانسو","p":"D","role":"CB","alt":[],"nat":"Austria","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-kevin-danso-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
+  {"n":"Marcos Alonso Mendoza","ar": "ماركوس ألونسو ميندوزا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":78,"ea_fc27":78,"price":1140000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-marcos-alonso-mendoza-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
+  {"n":"Aleix Febas Pérez","ar": "أليكس فيباس بيريز","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-aleix-febas-perez-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
+  {"n":"Jack Hinshelwood","ar": "جاك هينشلوود","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-jack-hinshelwood-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"EPL"},
+  {"n":"Malick Fofana","ar": "مالك فوفانا","p":"M","role":"LM","alt":[],"nat":"Belgium","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-malick-fofana-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
+  {"n":"Sergio Carreira Vilariño","ar": "سيرجيو كارييرا فيلارينيو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-sergio-carreira-vilarino-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
+  {"n":"Leo Román Riquelme","ar": "ليو رومان ريكيلمي","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":2,"mid":27,"def":43,"gk":77},"art":"./assets/custom-cards/custom-leo-roman-riquelme-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Yeremay Hernández Cubas","ar": "يريماي هيرنانديز كوباس","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-yeremay-hernandez-cubas-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Nahuel Tenaglia","ar": "ناويل تيناجليا","p":"D","role":"CB","alt":[],"nat":"Argentina","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-nahuel-tenaglia-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Andrés Martín García","ar": "أندريس مارتن غارسيا","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-andres-martin-garcia-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"Iñigo Vicente Elorduy","ar": "إينيغو فيسينتي إيلوردوي","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-inigo-vicente-elorduy-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"Abel Bretones Cruz","ar": "أبيل بريتونيس كروز","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-abel-bretones-cruz-cao.webp","noTop":true,"isCustom":true,"club":"Ca Osasuna","league":"LaLiga"},
+  {"n":"Moisés Gómez Bordonado","ar": "مويسيس غوميز بوردونادو","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-moises-gomez-bordonado-cao.webp","noTop":true,"isCustom":true,"club":"Ca Osasuna","league":"LaLiga"},
+  {"n":"José Luis García Vayá","ar": "خوسيه لويس غارسيا فايا","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-jose-luis-garcia-vaya-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
+  {"n":"Luis Rioja González","ar": "لويس ريوكا غونزاليس","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-luis-rioja-gonzalez-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
+  {"n":"Hugo Duro Perales","ar": "هوغو دورو بيراليس","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":67,"def":31,"gk":1},"art":"./assets/custom-cards/custom-hugo-duro-perales-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
+  {"n":"Michael Zetterer","ar": "مايكل تسيتيرر","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":25,"def":41,"gk":75},"art":"./assets/custom-cards/custom-michael-zetterer-lee.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"EPL"},
+  {"n":"Charalampos Kostoulas","ar": "خارالامبوس كوستولاس","p":"F","role":"ST","alt":[],"nat":"Greece","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":30,"gk":1},"art":"./assets/custom-cards/custom-charalampos-kostoulas-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"EPL"},
+  {"n":"Dayann Methalie","ar": "دايان ميتالي","p":"D","role":"LB","alt":[],"nat":"France","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-dayann-methalie-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"EPL"},
+  {"n":"Azor Matusiwa","ar": "أزور ماتوسيوا","p":"M","role":"CDM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-azor-matusiwa-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"EPL"},
+  {"n":"Gustavo Hamer","ar": "غوستافو هامر","p":"M","role":"LM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-gustavo-hamer-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"EPL"},
+  {"n":"Sorba Thomas","ar": "سوربا توماس","p":"M","role":"LM","alt":[],"nat":"Wales","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-sorba-thomas-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"EPL"},
+  {"n":"Javier Hernández Coarasa","ar": "خافيير هيرنانديز كواراسا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-javier-hernandez-coarasa-rcd.webp","noTop":true,"isCustom":true,"club":"Rcd Espanyol","league":"LaLiga"},
+  {"n":"Pedro Bigas Rigo","ar": "بيدرو بيغاس ريغو","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-pedro-bigas-rigo-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
+  {"n":"Pablo Martínez Andrés","ar": "بابلو مارتينيز أندريس","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-pablo-martinez-andres-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"David Larrubia Romano","ar": "دافيد لاروبيا رومانو","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":30,"gk":1},"art":"./assets/custom-cards/custom-david-larrubia-romano-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"Wesley Vinícius França Lima","ar": "ويسلي فينيسيوس فرانكا ليما","p":"D","role":"LB","alt":[],"nat":"Brazil","era":"C","r":81,"ea_fc27":81,"price":1900000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":43,"mid":60,"def":81,"gk":6},"art":"./assets/custom-cards/custom-wesley-vinicius-franca-lima-rom.webp","noTop":true,"isCustom":true,"club":"Roma","league":"SerieA"},
+  {"n":"Julian Chabot","ar": "جوليان شابو","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":81,"ea_fc27":81,"price":1900000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":43,"mid":60,"def":81,"gk":6},"art":"./assets/custom-cards/custom-julian-chabot-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Nicolas Seiwald","ar": "نيكولاس سايفالد","p":"M","role":"CDM","alt":[],"nat":"Austria","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-nicolas-seiwald-rbl.webp","noTop":true,"isCustom":true,"club":"RB Leipzig","league":"Bundesliga"},
+  {"n":"Berke Özer","ar": "بيركه أوزر","p":"G","role":"GK","alt":[],"nat":"Turkey","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":5,"mid":30,"def":46,"gk":80},"art":"./assets/custom-cards/custom-berke-ozer-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
+  {"n":"Franck Yannick Kessié","ar": "فرانك يانيك كيسي","p":"M","role":"CDM","alt":[],"nat":"Ivory Coast","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":80,"def":57,"gk":4},"art":"./assets/custom-cards/custom-franck-yannick-kessie-ata.webp","noTop":true,"isCustom":true,"club":"Atalanta","league":"SerieA"},
+  {"n":"Isak Hien","ar": "إسحاق هيين","p":"D","role":"CB","alt":[],"nat":"Sweden","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":58,"def":79,"gk":4},"art":"./assets/custom-cards/custom-isak-hien-ata.webp","noTop":true,"isCustom":true,"club":"Atalanta","league":"SerieA"},
+  {"n":"Jonas Urbig","ar": "يوناس أوربيج","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":4,"mid":29,"def":45,"gk":79},"art":"./assets/custom-cards/custom-jonas-urbig-bay.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga"},
+  {"n":"Daniel Svensson","ar": "دانيال سفينسون","p":"D","role":"LB","alt":[],"nat":"Sweden","era":"C","r":79,"ea_fc27":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":58,"def":79,"gk":4},"art":"./assets/custom-cards/custom-daniel-svensson-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
+  {"n":"Hákon Arnar Haraldsson","ar": "هاكون أرنار هارالدسون","p":"M","role":"CM","alt":[],"nat":"Iceland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-hakon-arnar-haraldsson-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
+  {"n":"Viktor Tsygankov","ar": "فيكتور تسيجانكوف","p":"F","role":"RW","alt":[],"nat":"Ukraine","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":69,"def":33,"gk":1},"art":"./assets/custom-cards/custom-viktor-tsygankov-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
+  {"n":"Danilo Cataldi","ar": "دانييلو كاتالدي","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":78,"def":55,"gk":2},"art":"./assets/custom-cards/custom-danilo-cataldi-laz.webp","noTop":true,"isCustom":true,"club":"Lazio","league":"SerieA"},
+  {"n":"Adam Marušić","ar": "آدم ماروسيتش","p":"D","role":"RB","alt":[],"nat":"Montenegro","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":77,"gk":2},"art":"./assets/custom-cards/custom-adam-marusic-laz.webp","noTop":true,"isCustom":true,"club":"Lazio","league":"SerieA"},
+  {"n":"Norberto Gomes Betuncal","ar": "نوربرتو غوميز بيتونكال","p":"F","role":"ST","alt":[],"nat":"Guinea-Bissau","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":68,"def":32,"gk":1},"art":"./assets/custom-cards/custom-norberto-gomes-betuncal-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
+  {"n":"Łukasz Skorupski","ar": "لوكاش سكوروبسكي","p":"G","role":"GK","alt":[],"nat":"Poland","era":"C","r":77,"ea_fc27":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":2,"mid":27,"def":43,"gk":77},"art":"./assets/custom-cards/custom-ukasz-skorupski-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA"},
+  {"n":"Ardian Ismajli","ar": "أرديان إسماعيلي","p":"D","role":"CB","alt":[],"nat":"Albania","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-ardian-ismajli-tor.webp","noTop":true,"isCustom":true,"club":"Torino","league":"SerieA"},
+  {"n":"Ezequiel Fernández","ar": "إكسيكيل فرنانديز","p":"M","role":"CDM","alt":[],"nat":"Argentina","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-ezequiel-fernandez-bay.webp","noTop":true,"isCustom":true,"club":"Bayer Leverkusen","league":"Bundesliga"},
+  {"n":"Ramon Hendriks","ar": "رامون هندريكس","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-ramon-hendriks-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Yehvann Diouf","ar": "يفان ديوف","p":"G","role":"GK","alt":[],"nat":"Senegal","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":26,"def":42,"gk":76},"art":"./assets/custom-cards/custom-yehvann-diouf-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue1"},
+  {"n":"Jonathan Gradit","ar": "جوناثان غراديت","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":55,"def":76,"gk":1},"art":"./assets/custom-cards/custom-jonathan-gradit-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
+  {"n":"Ângelo Gabriel","ar": "أنجيلو غابرييل","p":"M","role":"CM","alt":[],"nat":"Brazil","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-angelo-gabriel-borges-damaceno-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
+  {"n":"Charles Vanhoutte","ar": "شارل فانهاوت","p":"M","role":"CDM","alt":[],"nat":"Belgium","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-charles-vanhoutte-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Calvin Stengs","ar": "كالفين ستينجز","p":"M","role":"CAM","alt":[],"nat":"The Netherlands","era":"C","r":76,"ea_fc27":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":77,"def":54,"gk":1},"art":"./assets/custom-cards/custom-calvin-stengs-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
+  {"n":"Atakan Karazor","ar": "أتاكان كارازور","p":"D","role":"CB","alt":[],"nat":"Turkey","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-atakan-karazor-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Ngal'ayel Mukau","ar": "نجالايل موكاو","p":"M","role":"CDM","alt":[],"nat":"DR Congo","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-ngal-ayel-mukau-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
+  {"n":"Ethan Mbappé","ar": "إيثان إمبابي","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-ethan-mbappe-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
+  {"n":"Tiago Carvalho Santos","ar": "تياجو كارفالهو سانتوس","p":"D","role":"CB","alt":[],"nat":"Portugal","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-tiago-carvalho-santos-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
+  {"n":"Youssouf Ndayishimiye","ar": "يوسف ندايشيميي","p":"M","role":"CDM","alt":[],"nat":"Burundi","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-youssouf-ndayishimiye-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue1"},
+  {"n":"Ryan Flamingo","ar": "ريان فلامينجو","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-ryan-flamingo-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
+  {"n":"Nick Olij","ar": "نيك أوليج","p":"G","role":"GK","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":25,"def":41,"gk":75},"art":"./assets/custom-cards/custom-nick-olij-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
+  {"n":"Diego Villares Yáñez","ar": "دييغو فيلاريس يانيز","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-diego-villares-yanez-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Sebastián Boselli","ar": "سيباستيان بوسيلي","p":"D","role":"CB","alt":[],"nat":"Uruguay","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-sebastian-boselli-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
+  {"n":"Carles Aleñá Castillo","ar": "كارليس ألينيا كاستيو","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-carles-alena-castillo-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Jeremy Toljan","ar": "جيريمي توليان","p":"D","role":"RB","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-jeremy-toljan-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
+  {"n":"Jon Ander Olasagasti Imizcoz","ar": "يون أندر أولاساجاستي إميسكوز","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-jon-ander-olasagasti-imizcoz-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
+  {"n":"Víctor Chust García","ar": "فيكتور تشوست غارسيا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-victor-chust-garcia-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
+  {"n":"Marc Aguado Pallarés","ar": "مارك أغوادو بالاريس","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-marc-aguado-pallares-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
+  {"n":"Roberto Piccoli","ar": "روبرتو بيكولي","p":"F","role":"ST","alt":[],"nat":"Italy","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":65,"def":29,"gk":1},"art":"./assets/custom-cards/custom-roberto-piccoli-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA"},
+  {"n":"Alexander Meyer","ar": "ألكسندر ماير","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-alexander-meyer-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
+  {"n":"Janis Blaswich","ar": "يانيس بلاسفيش","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-janis-blaswich-bay.webp","noTop":true,"isCustom":true,"club":"Bayer Leverkusen","league":"Bundesliga"},
+  {"n":"Noël Aséko","ar": "نويل أسيكو","p":"M","role":"CDM","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-noel-aseko-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
+  {"n":"Nnamdi Collins","ar": "نامدي كولينز","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-nnamdi-collins-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
+  {"n":"Lorenz Assignon","ar": "لورينز أسينيون","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-lorenz-assignon-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Nikolas Nartey","ar": "نيكولاس نارتي","p":"M","role":"CM","alt":[],"nat":"Denmark","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-nikolas-nartey-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Stefanos Tzimas","ar": "ستيفانوس تسيماس","p":"F","role":"ST","alt":[],"nat":"Greece","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-stefanos-tzimas-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"EPL"},
+  {"n":"Caleb Yirenkyi","ar": "كاليب ييرينكي","p":"M","role":"CM","alt":[],"nat":"Ghana","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-caleb-yirenkyi-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"EPL"},
+  {"n":"Christos Mouzakitis","ar": "خريستوس موزاكيتيس","p":"M","role":"CM","alt":[],"nat":"Greece","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-christos-mouzakitis-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"EPL"},
+  {"n":"Ilyas Ansah","ar": "إلياس أنساه","p":"F","role":"ST","alt":[],"nat":"Germany","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-ilyas-ansah-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"EPL"},
+  {"n":"Yoel Lago Amil","ar": "يويل لاغو أميل","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-yoel-lago-amil-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
+  {"n":"Abde Rebbach","ar": "عبده ريباش","p":"F","role":"LW","alt":[],"nat":"Algeria","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-abde-rebbach-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Nicolás Valentini","ar": "نيكولاس فالنتيني","p":"D","role":"CB","alt":[],"nat":"Argentina","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-nicolas-valentini-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Oriol Rey Erenas","ar": "أوريول ري إيريناس","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-oriol-rey-erenas-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
+  {"n":"Enzo Bardeli","ar": "إنزو بارديلي","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-enzo-bardeli-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
+  {"n":"Jens-Lys Cajuste","ar": "ينس ليس كايوستي","p":"M","role":"CDM","alt":[],"nat":"Sweden","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-jens-lys-cajuste-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"Marin Pongračić","ar": "مارين بونجراتشيتش","p":"D","role":"CB","alt":[],"nat":"Croatia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-marin-pongracic-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
+  {"n":"Andrija Bulatović","ar": "أندريا بولاتوفيتش","p":"M","role":"CM","alt":[],"nat":"Montenegro","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-andrija-bulatovic-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
+  {"n":"Abdulelah Al Amri","ar": "عبدالإله العمري","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-abdulelah-al-amri-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
+  {"n":"Dion Lopy","ar": "ديون لوبي","p":"M","role":"CDM","alt":[],"nat":"Senegal","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-dion-lopy-ali.webp","noTop":true,"isCustom":true,"club":"Al Ittihad","league":"Saudi"},
+  {"n":"Gijs Smal","ar": "خيس سمول","p":"D","role":"LB","alt":[],"nat":"The Netherlands","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-gijs-smal-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Denso Kasius","ar": "دينسو كاسيوس","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-denso-kasius-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
+  {"n":"Couhaib Driouech","ar": "كوهيب دريوش","p":"F","role":"LW","alt":[],"nat":"Morocco","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-couhaib-driouech-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
+  {"n":"Stefan Bajcetic Maquieira","ar": "ستيفان بايستيتش ماكييرا","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-stefan-bajcetic-maquieira-rcc.webp","noTop":true,"isCustom":true,"club":"Rc Celta","league":"LaLiga"},
+  {"n":"Dimitri Foulquier","ar": "ديميتري فولكييه","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-dimitri-foulquier-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
+  {"n":"Zakaria Eddahchouri","ar": "زكريا الدحشوري","p":"F","role":"ST","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-zakaria-eddahchouri-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Ricardo Rodríguez Gil","ar": "ريكاردو رودريغيز خيل","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-ricardo-rodriguez-gil-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Francho Serrano Gracia","ar": "فرانشو سيرانو غراسيا","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-francho-serrano-gracia-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
+  {"n":"Ville Koski","ar": "فيله كوسكي","p":"D","role":"CB","alt":[],"nat":"Finland","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-ville-koski-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Mariano Díaz Mejía","ar": "ماريانو دياز ميخيا","p":"F","role":"ST","alt":[],"nat":"Dominican Republic","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-mariano-diaz-mejia-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Yassir Zabiri","ar": "ياسر زبيري","p":"F","role":"ST","alt":[],"nat":"Morocco","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-yassir-zabiri-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"Carlos Puga Medina","ar": "كارلوس بوغا ميدينا","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-carlos-puga-medina-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"Daniel Lorenzo Guerrero","ar": "دانيال لورينزو غيريرو","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-daniel-lorenzo-guerrero-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"Devis Vásquez","ar": "ديفيس فاسكيز","p":"G","role":"GK","alt":[],"nat":"Colombia","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-devis-vasquez-rom.webp","noTop":true,"isCustom":true,"club":"Roma","league":"SerieA"},
+  {"n":"Marco Brescianini","ar": "ماركو بريشيانيني","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-marco-brescianini-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
+  {"n":"Christ Ravynel Inao Oulaï","ar": "كريست رافينيل إيناو أولاي","p":"M","role":"CDM","alt":[],"nat":"Ivory Coast","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-christ-ravynel-inao-oulai-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
+  {"n":"Mohamed Kader Meïté","ar": "محمد كادر ميتي","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-mohamed-kader-meite-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
+  {"n":"Tin Jedvaj","ar": "تين يدفاي","p":"D","role":"CB","alt":[],"nat":"Croatia","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-tin-jedvaj-als.webp","noTop":true,"isCustom":true,"club":"Al Shabab","league":"Saudi"},
+  {"n":"Sam Lammers","ar": "سام لامرز","p":"F","role":"ST","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-sam-lammers-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
+  {"n":"Kiliann Sildillia","ar": "كيلين سيلديليا","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-kiliann-sildillia-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie"},
+  {"n":"Tjark Ernst","ar": "تيارك إرنست","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-tjark-ernst-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Mats Deijl","ar": "ماتس ديل","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-mats-deijl-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Florian Kastenmeier","ar": "فلوريان كاستنماير","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-florian-kastenmeier-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Thomas Beelen","ar": "توماس بيلين","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-thomas-beelen-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Bart Nieuwkoop","ar": "بارت نيووكوب","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-bart-nieuwkoop-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie"},
+  {"n":"Jesús Vázquez Alcalde","ar": "خيسوس فاسكيز ألكالدي","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-jesus-vazquez-alcalde-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
+  {"n":"Ryunosuke Sato","ar": "ريونوسكي ساتو","p":"M","role":"LM","alt":[],"nat":"Japan","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":72,"def":49,"gk":1},"art":"./assets/custom-cards/custom-ryunosuke-sato-val.webp","noTop":true,"isCustom":true,"club":"Valencia Cf","league":"LaLiga"},
+  {"n":"Vanja Drkušić","ar": "فانيا دركوشيتش","p":"D","role":"CB","alt":[],"nat":"Slovenia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-vanja-drkusic-rcd.webp","noTop":true,"isCustom":true,"club":"Rcd Espanyol","league":"LaLiga"},
+  {"n":"Bil Nsongo","ar": "بيل نسونجو","p":"F","role":"ST","alt":[],"nat":"Cameroon","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-bil-nsongo-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Daniel Barcia Rama","ar": "دانيال بارسيا راما","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-daniel-barcia-rama-rcd.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+  {"n":"Juan Miguel Jiménez López","ar": "خوان ميغيل خيمينيز لوبيز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-juan-miguel-jimenez-lopez-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
+  {"n":"Daniel Requena Sánchez","ar": "دانيال ريكينا سانشيز","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":72,"def":49,"gk":1},"art":"./assets/custom-cards/custom-daniel-requena-sanchez-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga"},
+  {"n":"Romano Floriani Mussolini","ar": "رومانو فلورياني موسوليني","p":"D","role":"RB","alt":[],"nat":"Italy","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-romano-floriani-mussolini-laz.webp","noTop":true,"isCustom":true,"club":"Lazio","league":"SerieA"},
+  {"n":"Oliver Christensen","ar": "أوليفر كريستنسن","p":"G","role":"GK","alt":[],"nat":"Denmark","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-oliver-christensen-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
+  {"n":"Rahim Alhassane","ar": "راهيم ألهاساني","p":"D","role":"LB","alt":[],"nat":"Niger","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-rahim-alhassane-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA"},
+  {"n":"Sandro Kulenović","ar": "ساندرو كولينوفيتش","p":"F","role":"ST","alt":[],"nat":"Croatia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-sandro-kulenovic-tor.webp","noTop":true,"isCustom":true,"club":"Torino","league":"SerieA"},
+  {"n":"Patrick Drewes","ar": "باتريك دريفيس","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-patrick-drewes-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
+  {"n":"Marc Guiu Paz","ar": "مارك جيو باز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-marc-guiu-paz-rbl.webp","noTop":true,"isCustom":true,"club":"RB Leipzig","league":"Bundesliga"},
+  {"n":"Kauã Morais","ar": "كاوا مورايس","p":"G","role":"GK","alt":[],"nat":"Brazil","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-kaua-morais-vieira-dos-santos-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
+  {"n":"Leonidas Stergiou","ar": "ليونيداس ستيرجيو","p":"D","role":"CB","alt":[],"nat":"Switzerland","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-leonidas-stergiou-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Ameen Al Dakhil","ar": "أمين الدخيل","p":"D","role":"CB","alt":[],"nat":"Belgium","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ameen-al-dakhil-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Ali Majrashi","ar": "علي مجرشي","p":"D","role":"RB","alt":[],"nat":"Saudi Arabia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ali-majrashi-ala.webp","noTop":true,"isCustom":true,"club":"Al Ahli","league":"Saudi"},
+  {"n":"Anton Gaaei","ar": "أنطون جايا","p":"D","role":"RB","alt":[],"nat":"Denmark","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-anton-gaaei-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
+  {"n":"Oliver Edvardsen","ar": "أوليفر إدفاردسن","p":"F","role":"LW","alt":[],"nat":"Norway","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-oliver-edvardsen-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
+  {"n":"Elijah Dijkstra","ar": "إليجا دايكسترا","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-elijah-dijkstra-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
+  {"n":"Dave Kwakman","ar": "ديف كواكمان","p":"M","role":"CM","alt":[],"nat":"The Netherlands","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":72,"def":49,"gk":1},"art":"./assets/custom-cards/custom-dave-kwakman-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie"},
+  {"n":"Iván Azón Monzón","ar": "إيفان أثون مونثون","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-ivan-azon-monzon-get.webp","noTop":true,"isCustom":true,"club":"Getafe Cf","league":"LaLiga"},
+  {"n":"Youssef Enríquez Lekhedim","ar": "يوسف إنريكيز لخديم","p":"D","role":"LB","alt":[],"nat":"Morocco","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-youssef-enriquez-lekhedim-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga"},
+  {"n":"Yago de Santiago Alonso","ar": "ياغو دي سانتياغو ألونسو","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-yago-de-santiago-alonso-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga"},
+  {"n":"Pedro Felipe de Jesus Gomes","ar": "بيدرو فيليبي دي خيسوس غوميز","p":"D","role":"CB","alt":[],"nat":"Brazil","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-pedro-felipe-de-jesus-gomes-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"Juan Carlos Arana Gómez","ar": "خوان كارلوس أرانا غوميز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":61,"def":25,"gk":1},"art":"./assets/custom-cards/custom-juan-carlos-arana-gomez-rac.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"Mathieu Gorgelin","ar": "ماتيو جورجولين","p":"G","role":"GK","alt":[],"nat":"France","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mathieu-gorgelin-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
+  {"n":"Maik Nawrocki","ar": "مايك نافروتسكي","p":"D","role":"CB","alt":[],"nat":"Poland","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-maik-nawrocki-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1"},
+  {"n":"Sultan Mandash","ar": "سلطان مندش","p":"M","role":"RM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-sultan-mandash-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
+  {"n":"Mohammed Al Owais","ar": "محمد العويس","p":"G","role":"GK","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mohammed-al-owais-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
+  {"n":"Ayman Yahya","ar": "أيمن يحيى","p":"D","role":"LB","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-ayman-yahya-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
+  {"n":"Abdullah Al Khaibari","ar": "عبدالله الخيبري","p":"M","role":"CDM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-abdullah-al-khaibari-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
+  {"n":"Hassan Kadesh","ar": "حسن كادش","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-hassan-kadesh-ali.webp","noTop":true,"isCustom":true,"club":"Al Ittihad","league":"Saudi"},
+  {"n":"Dies Janse","ar": "ديس يانسه","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-dies-janse-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie"},
+{"n":"Adam Smith","ar": "آدم سميث","p":"D","role":"RB","alt":[],"nat":"England","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":68,"def":70,"gk":10},"art":"./assets/custom-cards/custom-adam-smith-pe1sbj.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
+{"n":"Veljko Milosavljević","ar": "فيلكو ميلوسافليفيتش","p":"D","role":"CB","alt":[],"nat":"Serbia","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":49,"def":77,"gk":14},"art":"./assets/custom-cards/custom-milosavljevic-wm9nc1.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
+{"n":"Rayan","ar": "رايان","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":72,"def":46,"gk":10},"art":"./assets/custom-cards/custom-rayan-t2o74a.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
+{"n":"Evanilson","ar": "إيفانيلسون","p":"F","role":"ST","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":69,"def":32,"gk":7},"art":"./assets/custom-cards/custom-evanilson-5cyr8n.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
+{"n":"Álvaro Ferllo","ar": "ألفارو فيرليو","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":28,"def":41,"gk":74},"art":"./assets/custom-cards/custom-alvaro-ferllo-yxy2fm.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Germán Parreño","ar": "جيرمان باريينيو","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":27,"def":39,"gk":69},"art":"./assets/custom-cards/custom-german-parreno-2xbtfz.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Bright Ede","ar": "برايت إيدي","p":"D","role":"CB","alt":[],"nat":"Poland","era":"C","r":66,"price":27000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":44,"def":68,"gk":10},"art":"./assets/custom-cards/custom-bright-ede-xr839f.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Lucas Noubi","ar": "لوكاس نوبي","p":"D","role":"CB","alt":[],"nat":"Belgium","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":53,"def":74,"gk":7},"art":"./assets/custom-cards/custom-lucas-noubi-oui5s8.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Arnau Comas","ar": "أرناو كوماس","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":30,"mid":43,"def":67,"gk":9},"art":"./assets/custom-cards/custom-arnau-comas-v1o1qw.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Giacomo Quagliata","ar": "جياكومو كواليالتا","p":"D","role":"LB","alt":[],"nat":"Italy","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":62,"def":68,"gk":11},"art":"./assets/custom-cards/custom-giacomo-quagliata-xk1i2i.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Angeliño","ar": "أنجيلينيو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":68,"def":77,"gk":9},"art":"./assets/custom-cards/custom-angelino-nnj6qs.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Adrià Altimira","ar": "أدريا ألتميرا","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":64,"def":74,"gk":13},"art":"./assets/custom-cards/custom-adria-altimira-vbzafz.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Miguel Loureiro","ar": "ميغيل لوريرو","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":62,"def":68,"gk":11},"art":"./assets/custom-cards/custom-miguel-loureiro-jx46dm.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Lorenzo Amatucci","ar": "لورينزو أماتوتشي","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":72,"def":50,"gk":7},"art":"./assets/custom-cards/custom-lorenzo-amatucci-rvlmdf.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Jonathan Asp Jensen","ar": "جوناثان أسب ينسن","p":"F","role":"LW","alt":[],"nat":"Denmark","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":66,"def":32,"gk":7},"art":"./assets/custom-cards/custom-jonathan-asp-jensen-s2dysl.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Mario Soriano","ar": "ماريو سوريانو","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":77,"def":37,"gk":8},"art":"./assets/custom-cards/custom-mario-soriano-yn51bf.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"David Mella","ar": "دافيد ميلا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":67,"def":41,"gk":12},"art":"./assets/custom-cards/custom-david-mella-oa76i5.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Luismi Cruz","ar": "لويس مي كروز","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":31,"gk":9},"art":"./assets/custom-cards/custom-luismi-cruz-wcvoi6.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
+{"n":"Alex Borto","ar": "أليكس بورتو","p":"G","role":"GK","alt":[],"nat":"United States","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":12,"mid":21,"def":31,"gk":60},"art":"./assets/custom-cards/custom-alex-borto-bepkec.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
+{"n":"Manuel Ángel","ar": "مانويل أنخيل","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":53,"mid":69,"def":44,"gk":11},"art":"./assets/custom-cards/custom-manuel-angel-2gfap9.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
+{"n":"Gonzalo García","ar": "جونزالو غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":64,"def":30,"gk":7},"art":"./assets/custom-cards/custom-gonzalo-garcia-m6knrk.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
+{"n":"Kevin","ar": "كيفن","p":"M","role":"LM","alt":[],"nat":"Brazil","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":73,"def":43,"gk":11},"art":"./assets/custom-cards/custom-kevin-ns1ukm.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
+{"n":"Melvin Bard","ar": "ميلفين بارد","p":"D","role":"LB","alt":[],"nat":"France","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":66,"def":72,"gk":9},"art":"./assets/custom-cards/custom-melvin-bard-jewpcg.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League"},
+{"n":"Jean-Mattéo Bahoya","ar": "جان ماتيو باهويا","p":"M","role":"LM","alt":[],"nat":"France","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":73,"def":40,"gk":13},"art":"./assets/custom-cards/custom-jean-matteo-bahoya-0yy4is.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League"},
+{"n":"Mateo Joseph","ar": "ماتيو جوزيف","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":61,"def":24,"gk":11},"art":"./assets/custom-cards/custom-mateo-joseph-eecsm0.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League"},
+{"n":"Ángel Fortuño","ar": "أنخيل فورتونيو","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":12,"mid":24,"def":38,"gk":65},"art":"./assets/custom-cards/custom-angel-fortuno-hyroet.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Andoni Gorosabel","ar": "أندوني غوروسابيل","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":67,"def":73,"gk":11},"art":"./assets/custom-cards/custom-andoni-gorosabel-qyy5bp.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Clemens Riedel","ar": "كليمنس ريدل","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":31,"mid":51,"def":75,"gk":10},"art":"./assets/custom-cards/custom-clemens-riedel-ny7od5.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Leandro Cabrera","ar": "لياندرو كابريرا","p":"D","role":"CB","alt":[],"nat":"Uruguay","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":57,"def":78,"gk":14},"art":"./assets/custom-cards/custom-leandro-cabrera-qmcp5w.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Unai Núñez","ar": "أوناي نونييز","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":56,"def":77,"gk":9},"art":"./assets/custom-cards/custom-unai-nunez-yimx59.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Roger Hinojo","ar": "روخير إينوخو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":51,"mid":60,"def":69,"gk":12},"art":"./assets/custom-cards/custom-roger-hinojo-lcs7gi.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Urko González de Zárate","ar": "أوركو غونزاليس دي ثاراتي","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":52,"mid":75,"def":71,"gk":8},"art":"./assets/custom-cards/custom-urko-gonzalez-2amr1l.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Edu Expósito","ar": "إيدو إكسبوسيتو","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":78,"def":38,"gk":14},"art":"./assets/custom-cards/custom-edu-exposito-ucjj1s.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Pol Lozano","ar": "بول لوزانو","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":51,"mid":72,"def":68,"gk":10},"art":"./assets/custom-cards/custom-pol-lozano-5cz3e2.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Álex Calatrava","ar": "أليكس كالاترافا","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":78,"def":41,"gk":7},"art":"./assets/custom-cards/custom-alex-calatrava-4ixe8q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Rafel Bauzà","ar": "رافيل باوثا","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":47,"mid":65,"def":64,"gk":13},"art":"./assets/custom-cards/custom-rafel-bauza-60gya9.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Javi Puado","ar": "خافي بوادو","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":74,"def":34,"gk":7},"art":"./assets/custom-cards/custom-javi-puado-6mtoc1.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Roberto Fernández","ar": "روبرتو فرنانديز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":27,"gk":9},"art":"./assets/custom-cards/custom-roberto-fernandez-3rrj0q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Pere Milla","ar": "بيري ميلا","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":72,"def":39,"gk":7},"art":"./assets/custom-cards/custom-pere-milla-uqvwo1.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Bryan Zaragoza","ar": "بريان ساراجوسا","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":72,"def":35,"gk":10},"art":"./assets/custom-cards/custom-bryan-zaragoza-4im3za.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Jofre Carreras","ar": "جوفري كارييراس","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":32,"gk":9},"art":"./assets/custom-cards/custom-jofre-carreras-ig2oeq.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Kike García","ar": "كيكي غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":65,"def":27,"gk":12},"art":"./assets/custom-cards/custom-kike-garcia-c2hjxh.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+{"n":"Michael Svoboda","ar": "مايكل سفوبودا","p":"D","role":"CB","alt":[],"nat":"Austria","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":49,"def":77,"gk":14},"art":"./assets/custom-cards/custom-michael-svoboda-cmplyg.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Costinha","ar": "كوستينيا","p":"D","role":"RB","alt":[],"nat":"Portugal","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":68,"def":74,"gk":9},"art":"./assets/custom-cards/custom-costinha-p599qu.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Jaouen Hadjam","ar": "جاوين حجام","p":"D","role":"LB","alt":[],"nat":"Algeria","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":52,"mid":62,"def":65,"gk":13},"art":"./assets/custom-cards/custom-jaouen-hadjam-4n3iv2.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Chema Andrés","ar": "تشيما أندريس","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":73,"def":73,"gk":8},"art":"./assets/custom-cards/custom-chema-andres-2fs4gl.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Zadok Yohanna","ar": "زادوك يوهانا","p":"M","role":"RM","alt":[],"nat":"Nigeria","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":64,"def":34,"gk":10},"art":"./assets/custom-cards/custom-zadok-yohanna-o7d961.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Femi Azeez","ar": "فيمي عزيز","p":"M","role":"RM","alt":[],"nat":"Nigeria","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":71,"def":41,"gk":6},"art":"./assets/custom-cards/custom-femi-azeez-n04lsf.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Promise David","ar": "بروميس ديفيد","p":"F","role":"ST","alt":[],"nat":"Canada","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":81,"mid":64,"def":27,"gk":11},"art":"./assets/custom-cards/custom-promise-david-kr7zho.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+{"n":"Simon Moore","ar": "سيمون مور","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":28,"def":40,"gk":66},"art":"./assets/custom-cards/custom-simon-moore-9sv31d.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
+{"n":"Melker Ellborg","ar": "ميلكر إلبورج","p":"G","role":"GK","alt":[],"nat":"Sweden","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":13,"mid":26,"def":40,"gk":68},"art":"./assets/custom-cards/custom-melker-ellborg-uuekw1.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
+{"n":"Reinildo","ar": "رينيلدو","p":"D","role":"LB","alt":[],"nat":"Mozambique","era":"C","r":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":68,"mid":75,"def":77,"gk":10},"art":"./assets/custom-cards/custom-reinildo-ewlj9r.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
+{"n":"Jules Ahoka","ar": "جوليس اهوكا","p":"M","role":"CDM","alt":[],"nat":"Congo DR","era":"C","r":61,"price":7000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":59,"def":59,"gk":10},"art":"./assets/custom-cards/custom-jules-ahoka-ay8lj2.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
+{"n":"Romaine Mundle","ar": "رومين ماندل","p":"M","role":"LM","alt":[],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":70,"def":40,"gk":9},"art":"./assets/custom-cards/custom-romaine-mundle-fxuf0f.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
+{"n":"Ainsley Maitland-Niles","ar": "أينسلي ميتلاند نايلز","p":"D","role":"RB","alt":[],"nat":"England","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":60,"mid":69,"def":75,"gk":11},"art":"./assets/custom-cards/custom-ainsley-maitland-niles-c16azn.webp","noTop":true,"isCustom":true,"club":"Everton","league":"Premier League"},
+{"n":"Charly Alcaraz","ar": "تشارلي ألكاراز","p":"M","role":"CAM","alt":[],"nat":"Argentina","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":75,"def":42,"gk":7},"art":"./assets/custom-cards/custom-charly-alcaraz-ozzqh7.webp","noTop":true,"isCustom":true,"club":"Everton","league":"Premier League"},
+{"n":"Julen Agirrezabala","ar": "خولين أغيريزابالا","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":8,"mid":35,"def":49,"gk":76},"art":"./assets/custom-cards/custom-julen-agirrezabala-6viaeb.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Simon Eriksson","ar": "سيمون إريكسون","p":"G","role":"GK","alt":[],"nat":"Sweden","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":10,"mid":32,"def":44,"gk":68},"art":"./assets/custom-cards/custom-simon-eriksson-t07p6k.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Facundo González","ar": "فاكوندو غونزاليس","p":"D","role":"CB","alt":[],"nat":"Uruguay","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":49,"def":73,"gk":13},"art":"./assets/custom-cards/custom-facundo-gonzalez-vforv5.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Manu Hernando","ar": "مانو هيرناندو","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":45,"def":72,"gk":8},"art":"./assets/custom-cards/custom-manu-hernando-x5ucjv.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Pablo Ramón","ar": "بابلو رامون","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":47,"def":68,"gk":8},"art":"./assets/custom-cards/custom-pablo-ramon-84ae6h.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Jorge Salinas","ar": "خورخي ساليناس","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":56,"mid":61,"def":67,"gk":10},"art":"./assets/custom-cards/custom-jorge-salinas-z1tr40.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Álvaro Mantilla","ar": "ألفارو مانتيا","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":58,"mid":63,"def":66,"gk":8},"art":"./assets/custom-cards/custom-alvaro-mantilla-2wtlci.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Maguette Gueye","ar": "ماجيت غي","p":"M","role":"CDM","alt":[],"nat":"Senegal","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":68,"def":64,"gk":10},"art":"./assets/custom-cards/custom-maguette-gueye-cjpnsm.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Íñigo Sainz-Maza","ar": "إينيغو ساينث ماثا","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":44,"mid":69,"def":61,"gk":7},"art":"./assets/custom-cards/custom-inigo-sainz-maza-atplk8.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Sergio Canales","ar": "سيرجيو كاناليس","p":"M","role":"RM","alt":["CAM"],"nat":"Spain","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":75,"def":41,"gk":13},"art":"./assets/custom-cards/custom-sergio-canales-pwl52s.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Giorgi Guliashvili","ar": "جورجي جولياسفيلي","p":"F","role":"ST","alt":["LM"],"nat":"Georgia","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":60,"def":26,"gk":14},"art":"./assets/custom-cards/custom-giorgi-guliashvili-fc8yg0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Iván Martín","ar": "إيفان مارتن","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":79,"def":54,"gk":9},"art":"./assets/custom-cards/custom-ivan-martin-2jhsig.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Jeanuël Belocian","ar": "جانويل بيلوسيان","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":52,"def":73,"gk":9},"art":"./assets/custom-cards/custom-jeanuel-belocian-4z8fsr.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Matteo Prati","ar": "ماتيو براتي","p":"M","role":"CDM","alt":[],"nat":"Italy","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":75,"def":67,"gk":8},"art":"./assets/custom-cards/custom-matteo-prati-h32loq.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"André Almeida","ar": "أندريه ألميدا","p":"M","role":"CAM","alt":[],"nat":"Portugal","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":77,"def":40,"gk":6},"art":"./assets/custom-cards/custom-andre-almeida-itmls0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Iker Luque","ar": "إيكر لوكي","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":55,"def":25,"gk":9},"art":"./assets/custom-cards/custom-iker-luque-af1vb7.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Pablo García","ar": "بابلو غارسيا","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":67,"def":33,"gk":13},"art":"./assets/custom-cards/custom-pablo-garcia-ce0tdr.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Asier Villalibre","ar": "أسير فيلاليبري","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":60,"def":29,"gk":8},"art":"./assets/custom-cards/custom-asier-villalibre-58swn8.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+{"n":"Sergio Herrera","ar": "سيرجيو هيريرا","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":9,"mid":37,"def":49,"gk":78},"art":"./assets/custom-cards/custom-s-herrera-1lvoj1.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Aitor Fernández","ar": "آيتور فرنانديز","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":33,"def":45,"gk":76},"art":"./assets/custom-cards/custom-aitor-fdez-v3vt4o.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Jorge Herrando","ar": "خورخي إيراندا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":54,"def":78,"gk":13},"art":"./assets/custom-cards/custom-herrando-taekzw.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Diego Rico","ar": "دييغو ريكو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":71,"def":74,"gk":13},"art":"./assets/custom-cards/custom-rico-ba903p.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Valentin Rosier","ar": "فالنتين روزييه","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":69,"def":75,"gk":11},"art":"./assets/custom-cards/custom-v-rosier-9nevi3.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Enzo Boyomo","ar": "إنزو بوياومو","p":"D","role":"CB","alt":[],"nat":"Cameroon","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":42,"mid":59,"def":83,"gk":6},"art":"./assets/custom-cards/custom-boyomo-rjheyc.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Alejandro Catena","ar": "أليخاندرو كاتينا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":54,"def":78,"gk":8},"art":"./assets/custom-cards/custom-catena-m9x7r4.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Iñigo Arguibide","ar": "إينيغو أرجيبيدي","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":53,"def":63,"gk":9},"art":"./assets/custom-cards/custom-arguibide-ajcn61.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Rockson Yeboah","ar": "روكسون يبواه","p":"D","role":"CB","alt":[],"nat":"Ghana","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":24,"mid":44,"def":65,"gk":14},"art":"./assets/custom-cards/custom-rockson-t3761k.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Lucas Torró","ar": "لوكاس تورو","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":79,"def":71,"gk":8},"art":"./assets/custom-cards/custom-torro-cv37lp.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Jon Moncayola","ar": "جون مونكايولا","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":82,"def":56,"gk":13},"art":"./assets/custom-cards/custom-moncayola-3tfbtk.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Iker Muñoz","ar": "إيكر مونيوز","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":72,"def":72,"gk":8},"art":"./assets/custom-cards/custom-iker-munoz-jsb6gx.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Aimar Oroz","ar": "أيمار أوروز","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":79,"def":38,"gk":14},"art":"./assets/custom-cards/custom-aimar-kzyjzr.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Rubén García","ar": "روبين غارسيا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":76,"def":46,"gk":13},"art":"./assets/custom-cards/custom-ruben-garcia-0648s6.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Mauro Echegoyen","ar": "ماورو إتشيغويين","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":44,"mid":60,"def":56,"gk":14},"art":"./assets/custom-cards/custom-mauro-s5z2pd.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Asier Osambela","ar": "أسير أوسامبيلا","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":66,"price":27000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":53,"mid":68,"def":49,"gk":6},"art":"./assets/custom-cards/custom-a-osambela-0vev4c.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Raúl García","ar": "راؤول غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":65,"def":31,"gk":6},"art":"./assets/custom-cards/custom-raul-c9fpco.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Kike Barja","ar": "كيكي بارخا","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":68,"def":34,"gk":14},"art":"./assets/custom-cards/custom-kike-barja-1wzo4f.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Raúl Moro","ar": "راؤول مورو","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":71,"def":37,"gk":7},"art":"./assets/custom-cards/custom-moro-fxqu79.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+{"n":"Carlos López","ar": "كارلوس لوبيز","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":62,"price":9000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":28,"def":37,"gk":62},"art":"./assets/custom-cards/custom-carlos-lopez-hpdsce.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Fernando Calero","ar": "فرناندو كاليرو","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":52,"def":80,"gk":14},"art":"./assets/custom-cards/custom-fernando-calero-49g4u6.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Diego Murillo","ar": "دييغو موريلو","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":49,"def":73,"gk":11},"art":"./assets/custom-cards/custom-diego-murillo-rxtryh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Juan Berrocal","ar": "خوان بيروكال","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":44,"def":68,"gk":7},"art":"./assets/custom-cards/custom-juan-berrocal-hwzwfx.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Ángel Recio","ar": "أنخيل ريسيو","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":29,"mid":42,"def":70,"gk":8},"art":"./assets/custom-cards/custom-angel-recio-sj0qeh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Einar Galilea","ar": "إينار غاليليا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":30,"mid":45,"def":69,"gk":6},"art":"./assets/custom-cards/custom-einar-galilea-bn2gqm.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Álex Pastor","ar": "أليكس باستور","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":31,"mid":48,"def":72,"gk":11},"art":"./assets/custom-cards/custom-alex-pastor-4cjjss.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Adam Aznou","ar": "آدم ازنو","p":"D","role":"LB","alt":[],"nat":"Morocco","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":56,"mid":56,"def":65,"gk":9},"art":"./assets/custom-cards/custom-adam-aznou-9l66w9.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"José Salinas","ar": "خوسيه ساليناس","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":56,"mid":63,"def":72,"gk":6},"art":"./assets/custom-cards/custom-jose-salinas-p0bede.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Rafita Garrido","ar": "رافيتا غاريدو","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":51,"mid":58,"def":64,"gk":8},"art":"./assets/custom-cards/custom-rafita-garrido-0hvtib.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Izan Merino","ar": "إيثان ميرينو","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":45,"mid":68,"def":67,"gk":14},"art":"./assets/custom-cards/custom-izan-merino-1rk5ld.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Carlos Dotor","ar": "كارلوس دوتور","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":74,"def":33,"gk":11},"art":"./assets/custom-cards/custom-carlos-dotor-jn8ldh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Ramón Enríquez","ar": "رامون إنريكيز","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":66,"def":44,"gk":13},"art":"./assets/custom-cards/custom-ramon-enriquez-rezb1d.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Rafa Rodríguez","ar": "رافا رودريغيز","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":66,"def":33,"gk":14},"art":"./assets/custom-cards/custom-rafa-rodriguez-y851ht.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Joaquín Muñoz","ar": "خواكين مونيوز","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":65,"def":31,"gk":12},"art":"./assets/custom-cards/custom-joaquin-munoz-1lpkhl.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Juan Cruz","ar": "خوان كروز","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":68,"def":38,"gk":7},"art":"./assets/custom-cards/custom-juan-cruz-99ia4q.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Chupe","ar": "تشوبي","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":67,"def":33,"gk":7},"art":"./assets/custom-cards/custom-chupe-7kkwu9.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Eneko Jauregi","ar": "إنيكو خاوريغي","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":58,"def":24,"gk":6},"art":"./assets/custom-cards/custom-eneko-jauregi-ee2v2g.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+{"n":"Remi Matthews","ar": "ريمي ماثيوز","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":30,"def":42,"gk":64},"art":"./assets/custom-cards/custom-remi-matthews-vtuquc.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Axel Disasi","ar": "أكسل ديساسي","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":53,"def":81,"gk":13},"art":"./assets/custom-cards/custom-axel-disasi-2vxbpx.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Honest Ahanor","ar": "هونيست اهانور","p":"D","role":"CB","alt":[],"nat":"Italy","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":49,"def":76,"gk":8},"art":"./assets/custom-cards/custom-honest-ahanor-j99faa.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Óscar Mingueza","ar": "أوسكار مينجويزا","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":63,"mid":72,"def":81,"gk":12},"art":"./assets/custom-cards/custom-oscar-mingueza-xy5fel.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Quinten Timber","ar": "كوينتن تيمبر","p":"M","role":"CM","alt":[],"nat":"Netherlands","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":81,"def":56,"gk":14},"art":"./assets/custom-cards/custom-quinten-timber-oj96vy.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Zavier Gozo","ar": "زافيير جوزو","p":"M","role":"RM","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":65,"def":35,"gk":11},"art":"./assets/custom-cards/custom-zavier-gozo-9k0ort.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Darío Osorio","ar": "داريو أوسوريو","p":"M","role":"RM","alt":[],"nat":"Chile","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":67,"def":40,"gk":12},"art":"./assets/custom-cards/custom-dario-osorio-x338se.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League"},
+{"n":"Finlay Herrick","ar": "فينلي هيريك","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":22,"def":32,"gk":59},"art":"./assets/custom-cards/custom-herrick-ap19uw.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Morato","ar": "موراتو","p":"D","role":"CB","alt":[],"nat":"Brazil","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":76,"gk":14},"art":"./assets/custom-cards/custom-morato-0k31v1.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Adama Boiro","ar": "أداما بويرو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":58,"mid":67,"def":73,"gk":13},"art":"./assets/custom-cards/custom-boiro-rm60si.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Ollie Scarles","ar": "أولي سكارلز","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":63,"def":72,"gk":10},"art":"./assets/custom-cards/custom-scarles-lyc4xc.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Joël Veltman","ar": "جويل فيلتمان","p":"D","role":"RB","alt":["CB"],"nat":"Netherlands","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":71,"def":78,"gk":12},"art":"./assets/custom-cards/custom-veltman-9k4f5e.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Airidas Golambeckis","ar": "إيريداس غولامبيكيس","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":61,"price":7000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":23,"mid":42,"def":62,"gk":6},"art":"./assets/custom-cards/custom-golambeckis-pslhkk.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Ezra Mayers","ar": "عزرا مايرز","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":60,"price":5000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":19,"mid":41,"def":62,"gk":6},"art":"./assets/custom-cards/custom-mayers-n5y2w0.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Edson Álvarez","ar": "إدسون ألفاريز","p":"M","role":"CDM","alt":[],"nat":"Mexico","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":75,"def":71,"gk":10},"art":"./assets/custom-cards/custom-alvarez-vyd1db.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Arne Engels","ar": "أرني إنجلز","p":"M","role":"CM","alt":["RB","RW"],"nat":"Belgium","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":76,"def":54,"gk":9},"art":"./assets/custom-cards/custom-engels-eivwbp.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Divine Mukasa","ar": "ديفاين موكاسا","p":"M","role":"CAM","alt":[],"nat":"England","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":70,"def":30,"gk":14},"art":"./assets/custom-cards/custom-mukasa-m67j55.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Mohamadou Kanté","ar": "محمدو كانتي","p":"M","role":"CDM","alt":[],"nat":"France","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":60,"def":56,"gk":14},"art":"./assets/custom-cards/custom-kante-b98rbq.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Keiber Lamadrid","ar": "كيبر لامادريد","p":"M","role":"LM","alt":["LW"],"nat":"Venezuela","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":67,"def":37,"gk":11},"art":"./assets/custom-cards/custom-lamadrid-apm5k7.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Joël Piroe","ar": "جويل بيرو","p":"F","role":"ST","alt":[],"nat":"Suriname","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":65,"def":28,"gk":6},"art":"./assets/custom-cards/custom-piroe-x49fw7.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Manor Solomon","ar": "مانور سولومون","p":"M","role":"LM","alt":["RM"],"nat":"Israel","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":69,"def":43,"gk":13},"art":"./assets/custom-cards/custom-solomon-xug9eq.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Pablo","ar": "بابلو","p":"F","role":"ST","alt":[],"nat":"Portugal","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":24,"gk":9},"art":"./assets/custom-cards/custom-pablo-ofwbeu.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Maxwel Cornet","ar": "ماكسويل كورنيه","p":"M","role":"LM","alt":["LW"],"nat":"Ivory Coast","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":72,"def":42,"gk":6},"art":"./assets/custom-cards/custom-cornet-7kha7h.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Edvin Austbø","ar": "إدفين أوستبو","p":"F","role":"LW","alt":["LM"],"nat":"Norway","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":64,"def":30,"gk":14},"art":"./assets/custom-cards/custom-austbo-64bq20.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Joshua Ajala","ar": "جوشوا أجالا","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":60,"price":5000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":50,"def":13,"gk":12},"art":"./assets/custom-cards/custom-ajala-rt2jti.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+{"n":"Ben Wilson","ar": "بن ويلسون","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":10,"mid":33,"def":38,"gk":69},"art":"./assets/custom-cards/custom-wilson-wx3hr7.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Dan Bentley","ar": "دان بنتلي","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":31,"def":46,"gk":70},"art":"./assets/custom-cards/custom-bentley-hfegej.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Ethan Pinnock","ar": "يتان بينوك","p":"D","role":"CB","alt":[],"nat":"Jamaica","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":56,"def":80,"gk":13},"art":"./assets/custom-cards/custom-pinnock-4ahof2.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Stephen Mfuni","ar": "ستيفن مفوني","p":"D","role":"CB","alt":["LB"],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":48,"def":72,"gk":9},"art":"./assets/custom-cards/custom-mfuni-xmr02l.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Jake Bidwell","ar": "جيك بيدويل","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":62,"def":68,"gk":10},"art":"./assets/custom-cards/custom-bidwell-lrufve.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Luke Woolfenden","ar": "لوك وولفندن","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":51,"def":71,"gk":10},"art":"./assets/custom-cards/custom-woolfenden-9wxx8q.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Josh Eccles","ar": "جوش إيكلز","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":47,"mid":70,"def":66,"gk":11},"art":"./assets/custom-cards/custom-eccles-b2iri6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Haji Wright","ar": "حاجي رايت","p":"F","role":"ST","alt":[],"nat":"United States","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":29,"gk":9},"art":"./assets/custom-cards/custom-wright-5wa3ct.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Taiwo Awoniyi","ar": "تاييو أونيي","p":"F","role":"ST","alt":[],"nat":"Nigeria","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":60,"def":29,"gk":6},"art":"./assets/custom-cards/custom-awoniyi-gnnce6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Sidiki Cherif","ar": "سيديكي شريف","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":60,"def":26,"gk":6},"art":"./assets/custom-cards/custom-cherif-rrqg10.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+{"n":"Lionel Messi","ar": "ليونيل ميسي","p":"M","role":"CAM","alt":["RM","RW","ST"],"nat":"Argentina","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-leo-messi-j8x2x4a.webp","noTop":true,"isCustom":true,"club":"Inter Miami","league":"MLS","ar":"ليو ميسي","age":39,"history":[{"c":"Barcelona","from":2004,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2023}]},
+{"n":"Cristiano Ronaldo","ar": "كريستيانو رونالدو","p":"F","role":"ST","alt":["LW"],"nat":"Portugal","era":"C","r":84,"price":700,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":86,"mid":75,"def":39,"gk":7},"art":"./assets/custom-cards/custom-cristiano-ronaldo-1wd9n3o.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi Pro League","ar":"كريستيانو رونالدو","age":41,"history":[{"c":"Sporting CP","from":2002,"to":2003},{"c":"Manchester United","from":2003,"to":2009},{"c":"Real Madrid","from":2009,"to":2018},{"c":"Juventus","from":2018,"to":2021}]},
+{"n":"Neymar","ar": "نيمار","p":"F","role":"LW","alt":["CAM","LM","ST"],"nat":"Brazil","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-neymar-bpeq9fa.webp","noTop":true,"isCustom":true,"club":"Santos","league":"Brasileirão Série A","ar":"نيمار","age":34,"history":[{"c":"Barcelona","from":2013,"to":2017},{"c":"Paris Saint-Germain","from":2017,"to":2023},{"c":"Al-Hilal","from":2023,"to":2025}]},
+{"n":"Erling Haaland","ar": "إيرلينج هالاند","p":"F","role":"ST","alt":[],"nat":"Norway","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-erling-haaland-1w7gcc7.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"إيرلينج هالاند","age":26,"history":[{"c":"Bryne","from":2016,"to":2017},{"c":"Molde","from":2017,"to":2019},{"c":"Red Bull Salzburg","from":2019,"to":2020},{"c":"Borussia Dortmund","from":2020,"to":2022}]},
+{"n":"Luka Modrić","ar": "لوكا مودريتش","p":"M","role":"CM","alt":["CDM","CAM"],"nat":"Croatia","era":"C","r":85,"price":15500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":78,"mid":86,"def":63,"gk":10},"art":"./assets/custom-cards/custom-luka-modric-yxnbbwa.webp","noTop":true,"isCustom":true,"club":"AC Milan","league":"Serie A","ar":"لوكا مودريتش","age":41,"history":[{"c":"Zrinjski Mostar","from":2003,"to":2004},{"c":"Dinamo Zagreb","from":2003,"to":2008},{"c":"Inter Zaprešić","from":2004,"to":2005},{"c":"Tottenham Hotspur","from":2008,"to":2012},{"c":"Real Madrid","from":2012,"to":2025}]},
+{"n":"Virgil Van Dijk","ar": "فيرجيل فان دايك","p":"D","role":"CB","alt":[],"nat":"Netherlands","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":50,"mid":67,"def":88,"gk":13},"art":"./assets/custom-cards/custom-virgil-van-dijk-1msp8gk.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"فيرجيل فان دايك","age":35,"history":[{"c":"Groningen","from":2011,"to":2013},{"c":"Celtic","from":2013,"to":2015},{"c":"Southampton","from":2015,"to":2018}]},
+{"n":"Kylian Mbappé","ar": "كيليان إمبابي","p":"F","role":"ST","alt":["LW"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-kylian-mbappe-kjvy9ga.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga","ar":"كيليان إمبابي","age":27,"history":[{"c":"Monaco","from":2015,"to":2018},{"c":"Paris Saint-Germain","from":2017,"to":2024}]},
+{"n":"Michael Olise","ar": "مايكل أوليسي","p":"M","role":"CAM","alt":["RM","RW"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-michael-olise-rb09voa.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"مايكل أوليسي","age":25,"history":[{"c":"Reading","from":2019,"to":2021},{"c":"Crystal Palace","from":2021,"to":2024}]},
+{"n":"Mohamed Salah","ar": "محمد صلاح","p":"F","role":"RW","alt":["RM","ST"],"nat":"Egypt","era":"C","r":87,"price":70000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":89,"mid":78,"def":42,"gk":10},"art":"./assets/custom-cards/custom-mohamed-salah-qaamw4a.webp","noTop":true,"isCustom":true,"club":"Trabzonspor","league":"Super Lig","ar":"محمد صلاح","age":34,"history":[{"c":"Al-Mokawloon","from":2010,"to":2012},{"c":"Basel","from":2012,"to":2014},{"c":"Chelsea","from":2014,"to":2016},{"c":"Fiorentina","from":2015,"to":2015},{"c":"Roma","from":2015,"to":2017},{"c":"Liverpool","from":2017,"to":2026}]},
+{"n":"Ousmane Dembélé","ar": "عثمان ديمبيلي","p":"F","role":"LW","alt":["LM","RM","RW","ST"],"nat":"France","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-ousmane-dembele-zuhki7a.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"عثمان ديمبيلي","age":29,"history":[{"c":"Rennes","from":2015,"to":2016},{"c":"Borussia Dortmund","from":2016,"to":2017},{"c":"Barcelona","from":2017,"to":2023}]},
+{"n":"Harry Kane","ar": "هاري كين","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-harry-kane-k2ashka.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"هاري كين","age":33,"history":[{"c":"Tottenham Hotspur","from":2009,"to":2023},{"c":"Leyton Orient","from":2011,"to":2011},{"c":"Millwall","from":2012,"to":2012},{"c":"Norwich City","from":2012,"to":2013},{"c":"Leicester City","from":2013,"to":2013}]},
+{"n":"Vitinha","ar": "فيتينها","p":"M","role":"CM","alt":["CDM"],"nat":"Portugal","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-vitinha-1htbopr.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"فيتينها","age":26,"history":[{"c":"Porto","from":2019,"to":2022},{"c":"Wolverhampton Wanderers","from":2020,"to":2021}]},
+{"n":"Enzo Fernández","ar": "إنزو فرنانديز","p":"M","role":"CM","alt":["CDM","CAM"],"nat":"Argentina","era":"C","r":86,"price":34500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":79,"mid":87,"def":64,"gk":11},"art":"./assets/custom-cards/custom-enzo-fernandez-1wyhiks.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"إنزو فرنانديز","age":25,"history":[{"c":"River Plate","from":2019,"to":2022},{"c":"Defensa y Justicia","from":2020,"to":2021},{"c":"Benfica","from":2022,"to":2023},{"c":"Chelsea","from":2023,"to":2026}]},
+{"n":"Manuel Neuer","ar": "مانويل نوير","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":81,"price":650,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":6,"mid":31,"def":47,"gk":81},"art":"./assets/custom-cards/custom-manuel-neuer-bx5l6za.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"مانويل نوير","age":40,"history":[{"c":"Schalke 04","from":2005,"to":2011}]},
+{"n":"Achraf Hakimi","ar": "أشرف حكيمي","p":"D","role":"RB","alt":["RM"],"nat":"Morocco","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":50,"mid":67,"def":88,"gk":13},"art":"./assets/custom-cards/custom-achraf-hakimi-1ni6s38.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"أشرف حكيمي","age":28,"history":[{"c":"Real Madrid","from":2017,"to":2020},{"c":"Borussia Dortmund","from":2018,"to":2020},{"c":"Inter Milan","from":2020,"to":2021}]},
+{"n":"Alisson","ar": "أليسون","p":"G","role":"GK","alt":[],"nat":"Brazil","era":"C","r":87,"price":70000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":12,"mid":37,"def":53,"gk":87},"art":"./assets/custom-cards/custom-alisson-1ndz8bj.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"أليسون","age":34,"history":[{"c":"Internacional","from":2013,"to":2016},{"c":"Roma","from":2016,"to":2018}]},
+{"n":"Gianluigi Donnarumma","ar": "جيانلويجي دوناروما","p":"G","role":"GK","alt":[],"nat":"Italy","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":14,"mid":39,"def":55,"gk":89},"art":"./assets/custom-cards/custom-gianluigi-donnarumma-10i9qnk.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"جيانلويجي دوناروما","age":27,"history":[{"c":"AC Milan","from":2015,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2025}]},
+{"n":"Florian Wirtz","ar": "فلوريان فيرتز","p":"M","role":"CAM","alt":["CM","ST"],"nat":"Germany","era":"C","r":86,"price":34500,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":79,"mid":87,"def":64,"gk":11},"art":"./assets/custom-cards/custom-florian-wirtz-fkmfc8a.webp","noTop":true,"isCustom":true,"club":"Liverpool","league":"Premier League","ar":"فلوريان فيرتز","age":23,"history":[{"c":"Bayer Leverkusen","from":2020,"to":2025}]},
+{"n":"Khvicha Kvaratskhelia","ar": "خفيتشا كفاراتسخيليا","p":"F","role":"LW","alt":["LM","RM","RW","ST"],"nat":"Georgia","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-khvicha-kvaratskhelia-1rukdfc.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"خفيتشا كفاراتسخيليا","age":25,"history":[{"c":"Dinamo Tbilisi","from":2017,"to":2018},{"c":"Rustavi","from":2018,"to":2019},{"c":"Lokomotiv Moscow","from":2019,"to":2019},{"c":"Rubin Kazan","from":2019,"to":2022},{"c":"Dinamo Batumi","from":2022,"to":2022},{"c":"Napoli","from":2022,"to":2025}]},
+{"n":"Joshua Kimmich","ar": "جوشوا كيميتش","p":"M","role":"CDM","alt":["RB","CM"],"nat":"Germany","era":"C","r":88,"price":700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":81,"mid":89,"def":66,"gk":13},"art":"./assets/custom-cards/custom-joshua-kimmich-9m3hm8a.webp","noTop":true,"isCustom":true,"club":"Bayern Munich","league":"Bundesliga","ar":"جوشوا كيميتش","age":31,"history":[{"c":"RB Leipzig","from":2013,"to":2015}]},
+{"n":"Nuno Mendes","ar": "نونو مينديز","p":"D","role":"LB","alt":["LM"],"nat":"Portugal","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":51,"mid":68,"def":89,"gk":14},"art":"./assets/custom-cards/custom-nuno-mendes-xt2ddya.webp","noTop":true,"isCustom":true,"club":"Paris Saint-Germain","league":"Ligue 1","ar":"نونو مينديز","age":24,"history":[{"c":"Sporting CP","from":2020,"to":2022}]},
+{"n":"Vini Jr","ar": "فيني جر","p":"F","role":"LW","alt":["LM","ST"],"nat":"Brazil","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-vini-jr-1ivqpip.webp","noTop":true,"isCustom":true,"club":"Real Madrid","league":"LaLiga","ar":"فيني جر","age":26,"history":[{"c":"Flamengo","from":2017,"to":2018}]}
 ];

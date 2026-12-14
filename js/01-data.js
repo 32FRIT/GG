@@ -72,6 +72,7 @@
         statColor: typeof player.statColor === "string" ? player.statColor : "",
         isCustom: player.isCustom === true,
         noTop: player.noTop === true,
+        ar: typeof player.ar === "string" ? player.ar : "",
         person: typeof player.person === "string" ? player.person.trim().toLowerCase() : ""
       };
     });

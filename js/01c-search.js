@@ -1,12 +1,17 @@
 /* ================= بحث موحّد: عربي + لاتيني + احتواء ================= */
 /* كل شاشات البحث في اللعبة بتستخدم الملف ده:
    - norm: تطبيع (تشيل التشكيل، أ/إ/آ→ا، ى→ي، ة→ه، ئ→ي، ؤ→و، حروف صغيرة).
-   - ar: الاسم العربي للاعب من data/players-ar.js.
+   - ar: الاسم العربي للاعب من حقل ar جوه data/custom-players.js.
    - blob: نص البحث الكامل (الاسم اللاتيني + العربي + النادي + الدوري + الجنسية).
    - hit: احتواء substring (مش بداية اسم) بعد التطبيع. */
 (function () {
   if (window.GGSearch) return;
-  const MAP = window.GG_PLAYER_AR || {};
+  /* الاسم العربي بقى جوه الكارت نفسه (data/custom-players.js → ar). الخريطة دي
+     بتتبني من الكتالوج عشان كل الأماكن اللي بتنادي GGSearch.ar(name) تفضل شغالة. */
+  const MAP = {};
+  (window.GG_CUSTOM_PLAYERS || []).forEach(p => {
+    if (p && typeof p.n === "string" && typeof p.ar === "string" && p.ar) MAP[p.n] = p.ar;
+  });
   const TASHKEEL = /[\u064B-\u0652\u0670\u0640]/g;
   function norm(value) {
     return String(value == null ? "" : value).toLowerCase()

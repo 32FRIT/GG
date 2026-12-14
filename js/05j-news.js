@@ -91,11 +91,11 @@
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } }
 
   /* الخبر بيتكتب على السيرفر باسم الكارت اللاتيني (gg_card_catalog)، وهنا بنبدّله
-     بالاسم العربي من data/players-ar.js لو الكارت موجود في الكتالوج المحلي. */
+     بالاسم العربي من حقل ar بتاع الكارت لو موجود في الكتالوج المحلي. */
   function cardAr(p) {
     var pl = playerOf(p && p.player_card_id);
     if (!pl || !pl.n) return null;
-    var ar = (window.GG_PLAYER_AR && window.GG_PLAYER_AR[pl.n]) || "";
+    var ar = pl.ar || "";
     return ar && ar !== pl.n ? { from: pl.n, to: ar } : null;
   }
   function localized(text, p) {
