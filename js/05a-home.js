@@ -31,14 +31,14 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
 #app .hp4-user-tx small i { font-style: normal; color: var(--gold-a); font-weight: 900 }
 #app .hp4-side { display: flex; align-items: center; gap: 6px; flex: none; padding-top: 0; direction: ltr }
 #app .hp4-stack { display: flex; flex-direction: column; gap: 2px; align-items: stretch; flex: none }
-#app .hp4-gem { display: flex; align-items: center; justify-content: flex-start; gap: 4px; width: 100%; padding: 1px 3px 1px 5px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(9,20,14,.96), rgba(4,10,8,.98)) padding-box, linear-gradient(180deg, #ffe9a8 0%, #f5c451 40%, #a9760d 76%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.6), 0 0 8px rgba(245,196,81,.22), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
-#app .hp4-gem-ic { width: 18px; height: 18px; flex: none; display: block; border-radius: 50%; border: 0; box-shadow: 0 0 5px rgba(245,196,81,.45), 0 1px 2px rgba(0,0,0,.55); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); image-rendering: auto }
+#app .hp4-gem { display: flex; align-items: center; justify-content: flex-start; gap: 3px; width: 100%; padding: 1px 2px 1px 4px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(9,20,14,.96), rgba(4,10,8,.98)) padding-box, linear-gradient(180deg, #ffe9a8 0%, #f5c451 40%, #a9760d 76%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.6), 0 0 8px rgba(245,196,81,.22), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
+#app .hp4-gem-ic { width: 18px; height: 18px; flex: none; display: block; border-radius: 50%; border: 1px solid rgba(255,226,150,.9); box-shadow: 0 0 5px rgba(245,196,81,.45), 0 1px 2px rgba(0,0,0,.55); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)) }
 #app .hp4-gem b { flex: 1; min-width: 0; font: 900 11px/1 Cairo, sans-serif; color: #eaf7ff; letter-spacing: .2px; text-align: center; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.8) }
-#app .hp4-cur { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; padding: 2px 3px 2px 6px; border-radius: 999px; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(10,16,8,.96), rgba(4,10,6,.98)) padding-box, linear-gradient(180deg, #fff3c4 0%, #f5c451 34%, #a9760d 70%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.65), 0 0 10px rgba(245,196,81,.3), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
+#app .hp4-cur { display: flex; align-items: center; justify-content: space-between; gap: 3px; flex: none; padding: 2px 2px 2px 4px; border-radius: 999px; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(10,16,8,.96), rgba(4,10,6,.98)) padding-box, linear-gradient(180deg, #fff3c4 0%, #f5c451 34%, #a9760d 70%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.65), 0 0 10px rgba(245,196,81,.3), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
 #app .hp4-eu { width: 17px; height: 17px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 900 10px/1 Cairo, sans-serif; color: #ffe9a8; background: radial-gradient(circle at 35% 30%, #14321f, #06120c); border: 1.5px solid #f5c451; box-shadow: 0 0 6px rgba(245,196,81,.55), inset 0 0 5px rgba(245,196,81,.4) }
 #app .hp4-cur b { font: 900 12.5px/1 Cairo, sans-serif; color: #fff; letter-spacing: .2px; text-shadow: 0 1px 3px rgba(0,0,0,.8) }
 /* عرض خانة الرصيد محجوز لـ 90,000,000 عشان الأرقام الكبيرة ما تلخبطش السطر */
-#app .hp4-cur .hp4-cur-v { font-size: 13px; padding-inline-start: 0; letter-spacing: .2px; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums }
+#app .hp4-cur .hp4-cur-v { font-size: 13px; padding-inline-start: 0; letter-spacing: .2px; min-width: 67px; text-align: center; font-variant-numeric: tabular-nums }
 #app .hp4-plus { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(245,196,81,.8); padding: 0 0 1px; font: 900 12px/1 Cairo, sans-serif; color: #ffe9a8; background: rgba(6,14,9,.6); box-shadow: inset 0 0 6px rgba(245,196,81,.15) }
 #app .hp4-ico { position: relative; width: 34px; height: var(--hp4-ic); padding: 0; border: 0; background: none; display: block; line-height: 0; color: #fff3d0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.95)) drop-shadow(0 0 6px rgba(0,0,0,.7)); -webkit-tap-highlight-color: transparent }
 #app .hp4-ico > svg { display: block; width: var(--hp4-ic); height: var(--hp4-ic); margin-inline: -6px }
@@ -75,10 +75,10 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
   #app .hp4-side { gap: 3px }
   #app .hp4-ico { width: 32px; height: var(--hp4-ic) }
   #app .hp4-ico > svg { margin-inline: -7px }
-  #app .hp4-cur { padding: 3px 3px 3px 7px }
-  #app .hp4-cur .hp4-cur-v { font-size: 11.5px; min-width: 62px }
+  #app .hp4-cur { padding: 2px 2px 2px 4px }
+  #app .hp4-cur .hp4-cur-v { font-size: 11.5px; min-width: 60px }
   #app .hp4-eu { width: 15px; height: 15px; font-size: 9px }
-  #app .hp4-gem { padding: 1px 2px 1px 4px }
+  #app .hp4-gem { padding: 1px 2px 1px 3px }
   #app .hp4-gem b { font-size: 9.5px }
   #app .hp4-gem-ic { width: 16px; height: 16px }
   #app .hp4-plus { width: 14px; height: 14px; font-size: 10px; padding: 0 0 1px }
