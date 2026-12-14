@@ -655,6 +655,18 @@
       "Oliver Kahn": "assets/custom-cards/photo/oliver-kahn.webp",
       "Sergio Ramos": "assets/custom-cards/photo/sergio-ramos.webp",
       "Roberto Baggio": "assets/custom-cards/photo/roberto-baggio.webp",
+      "Cha Bum Kun": "assets/custom-cards/photo/cha-bum-kun.webp",
+      "Pepe": "assets/custom-cards/photo/pepe.webp",
+      "Roberto Carlos": "assets/custom-cards/photo/roberto-carlos.webp",
+      "Ruud Gullit": "assets/custom-cards/photo/ruud-gullit.webp",
+      "Zico": "assets/custom-cards/photo/zico.webp",
+      "Zlatan Ibrahimović": "assets/custom-cards/photo/zlatan-ibrahimovic.webp",
+      "Alessandro Del Piero": "assets/custom-cards/photo/alessandro-del-piero.webp",
+      "Andrea Pirlo": "assets/custom-cards/photo/andrea-pirlo.webp",
+      "Bobby Moore": "assets/custom-cards/photo/bobby-moore.webp",
+      "Iker Casillas": "assets/custom-cards/photo/iker-casillas.webp",
+      "Dennis Bergkamp": "assets/custom-cards/photo/dennis-bergkamp.webp",
+      "George Best": "assets/custom-cards/photo/george-best.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
