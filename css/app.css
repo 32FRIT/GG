@@ -1617,6 +1617,8 @@
 
     .market-search[hidden],
     [data-market-search-item][hidden],
+    [data-store-item][hidden],
+    [data-store-empty][hidden],
     [data-market-empty][hidden] {
       display: none
     }
