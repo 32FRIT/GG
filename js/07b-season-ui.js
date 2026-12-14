@@ -906,8 +906,14 @@
     const original = window.findPlayer;
     if (typeof original !== "function") return build();
     window.findPlayer = function (ref) {
-      const player = original.apply(this, arguments);
+      let player = original.apply(this, arguments);
       if (!player) return player;
+      /* كارت الموسم = الجولد أو الأقل: لو اللاعب عنده نسخة أعلى مسجلة قبل كده في الكاتالوج،
+         الموسم بيعرض النسخة المؤهلة بدل الأعلى. */
+      try {
+        const seasonCard = typeof EN.seasonCardOf === "function" ? EN.seasonCardOf(player.n) : null;
+        if (seasonCard && seasonCard !== player) player = seasonCard;
+      } catch (e) { }
       /* بنحسب التقييم من المحرك مباشرة: ratingOf بينده findPlayer تاني، فالنداء
          من هنا بيعمل لفة لا نهائية. */
       let rated = 0;

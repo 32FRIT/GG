@@ -95,17 +95,21 @@
        فبنكمّل من بطاقة اللاعب نفسها عشان اختيار التشكيلة يعرف يوظّف البديل في مركزه. */
     let role = p.role || "";
     let alt = Array.isArray(p.alt) ? p.alt : [];
-    if (!role || !alt.length) {
+    let rating = Number(p.r) || 0;
+    if (!role || !alt.length || rating >= 90) {
       try {
-        const card = typeof findPlayer === "function" ? findPlayer(p.n) : null;
+        const card = seasonCardOf(p.n) || (typeof findPlayer === "function" ? findPlayer(p.n) : null);
         if (card) {
           if (!role && card.role) role = card.role;
           if (!alt.length && Array.isArray(card.alt)) alt = card.alt;
+          /* تقييم قائمة الدوري ممكن يكون جاي من نسخة أعلى (أسطوري/سبيشيال)؛ في الموسم
+             بنلعب ونعرض بكارت الجولد أو الأقل، فبناخد تقييمه. */
+          if (rating >= 90 && Number(card.r)) rating = Number(card.r);
         }
       } catch (e) { }
     }
     alt = alt.filter(x => typeof x === "string").slice(0, 6);
-    return { n: p.n, role: role, alt: alt, r: Number(p.r) || 0 };
+    return { n: p.n, role: role, alt: alt, r: rating };
   }
 
   /* بعض أندية الكتالوج عندها أقل من ١١ كارت، والمحرك بيربط التشكيلة بمعرّفات الكروت، فمحتاج ١١
@@ -115,15 +119,54 @@
   /* ---------- كارت الموسم: جولد وأقل بس ----------
      الأعلى من جولد (إيليت ٩٠+، أيقونة era=L، سبيشيال/أسطوري) مش بيدخل الموسم.
      الجولد (٨٠–٨٩) والسيلفر والبرونز مسموحين. */
+  function cardTierOf(src) {
+    const s = src || {};
+    const rarity = String(s.rarity || "").toLowerCase();
+    if (s.era === "L" || s.isIcon === true) return 2;
+    if (rarity === "special" || rarity === "icon" || rarity === "legendary" || rarity === "elite") return 2;
+    if ((Number(s.r) || 0) >= 90) return 2;
+    return 1;
+  }
+  /* كل كروت اللاعب في الكاتالوج بنفس الاسم (ممكن يكون عنده نسخة أسطوري/سبيشيال ونسخة جولد). */
+  function cardsOfName(name) {
+    const list = (typeof window !== "undefined" && window.GG_CUSTOM_PLAYERS) || [];
+    const out = [];
+    for (let i = 0; i < list.length; i++) { const c = list[i]; if (c && c.n === name) out.push(c); }
+    return out;
+  }
+  /* كارت اللاعب في الموسم = الجولد أو الأقل. لو عنده أكتر من نسخة، بنختار المؤهلة للموسم
+     (وأعلى تقييم بين المؤهلات)، مش أول نسخة في الكاتالوج. */
+  function seasonCardOf(name) {
+    if (!name) return null;
+    const cards = cardsOfName(name);
+    if (!cards.length) return null;
+    let best = null, bestTier = 3;
+    for (let i = 0; i < cards.length; i++) {
+      const c = cards[i], t = cardTierOf(c);
+      if (t < bestTier || (t === bestTier && Number(c.r || 0) > Number((best && best.r) || 0))) { best = c; bestTier = t; }
+    }
+    return best;
+  }
+  /* هوية اللاعب في الموسم: اللعبة بتحسب pid لكل كارت (اسم العائلة + الاسم الأول + الجنسية)،
+     فـ«LEO MESSI» و«Lionel Messi» نفس اللاعب. الموسم بيعتمد على الهوية دي عشان اللاعب
+     يظهر مرة واحدة بس مهما كان في الكاتالوج أكتر من سطر بنفس اللاعب. */
+  function personKeyOf(name) {
+    let card = null;
+    try { card = seasonCardOf(name); } catch (e) { card = null; }
+    if (!card) { try { card = typeof findPlayer === "function" ? findPlayer(name) : null; } catch (e) { card = null; } }
+    const norm = v => String(v == null ? "" : v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z\u0600-\u06ff\s]/g, " ").replace(/\s+/g, " ").trim();
+    const words = norm((card && card.n) || name).split(" ").filter(Boolean);
+    const surname = words.length ? words[words.length - 1] : "";
+    const nat = norm(card && card.nat);
+    /* «LEO MESSI» و«Lionel Messi» → messi|argentina، فبيتعاملوا كأنهم لاعب واحد في الموسم. */
+    if (surname) return surname + "|" + nat;
+    return norm((card && card.n) || name);
+  }
   function cardRankOf(p) {
     let card = null;
-    try { card = (p && p.n && typeof findPlayer === "function") ? findPlayer(p.n) : null; } catch (e) { card = null; }
-    const src = card || p || {};
-    const rarity = String(src.rarity || "").toLowerCase();
-    if (src.era === "L" || src.isIcon === true) return 2;
-    if (rarity === "special" || rarity === "icon" || rarity === "legendary" || rarity === "elite") return 2;
-    if ((Number(src.r) || 0) >= 90) return 2;
-    return 1;
+    try { card = seasonCardOf(p && p.n) || ((p && p.n && typeof findPlayer === "function") ? findPlayer(p.n) : null); } catch (e) { card = null; }
+    return cardTierOf(card || p);
   }
   function seasonEligible(p) { return !!p && cardRankOf(p) < 2; }
 
@@ -234,8 +277,9 @@
     const byName = {};
     (squad || []).forEach(p => {
       if (!p || !p.n) return;
-      const prev = byName[p.n];
-      if (!prev || Number(p.r) > Number(prev.r)) byName[p.n] = p;
+      const k = personKeyOf(p.n);
+      const prev = byName[k];
+      if (!prev || Number(p.r) > Number(prev.r)) byName[k] = p;
     });
     const pool = Object.keys(byName).map(n => byName[n]);
     if (!pool.length) return [];
@@ -313,7 +357,7 @@
     clubs.forEach(c => {
       /* كل لاعب كارتة أعلى من جولد بيتشال من الموسم، والفراغ بيتكمّل من جولد بنفس المركز. */
       const squad = (squadByName[c.club] || []).filter(seasonEligible).filter(function (p) {
-        const k = String((p && p.n) || "").trim().toLowerCase();
+        const k = personKeyOf(p && p.n);
         if (!k || usedNames[k]) return false;
         usedNames[k] = 1;
         return true;
@@ -897,7 +941,7 @@
     scoutRollsLeft, scoutRollOf, scoutPool, scoutRoll, scoutSign,
     listBand, listPriceAllowed, addPlayer, takeFromSquad, listPlayer, cancelListing, buyListing,
     rewardsFor, newsPush, markNewsRead, timeLabel, countdown, styleOf, keyPlayers, myClub, applyPostMatch,
-    groupOf, GROUP_AR, pickXI, attackOf,
+    groupOf, GROUP_AR, pickXI, attackOf, seasonCardOf, cardTierOf, personKeyOf,
     leagueSeats, leagueClubs, lobbyTable, lobbyCounts, lobbyMine, lobbyStatus, lobbyPrepLeft, lobbyFreeClubs,
     seasonEligible, cardRankOf
   };
