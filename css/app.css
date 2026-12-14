@@ -1873,9 +1873,28 @@
   position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; background: linear-gradient(110deg,#0d2318 30%,#16382a 50%,#0d2318 70%); background-size: 200% 100%; animation: ggShimmer 1.3s linear infinite; color: transparent;
 }
 
-    .fc.has-card-art> :not(.fc-card-art) {
+    .fc.has-card-art> :not(.fc-card-art):not(.fc-art-ph) {
       display: none;
     }
+
+    /* الـplaceholder اللي تحت صورة الكارت: ظل اللاعب واسمه بيبانوا لحد ما الصورة
+       تحمّل (أو لو فشلت تفضل هي). اللمعة بقت عليه بدل ما تكون على الصورة نفسها. */
+    .fc-art-ph {
+      position: absolute; inset: 0; display: block; z-index: 0;
+      background: linear-gradient(110deg,#0d2318 30%,#16382a 50%,#0d2318 70%);
+      background-size: 200% 100%; animation: ggShimmer 1.3s linear infinite;
+    }
+    .fc-art-ph .fc-player-silhouette { bottom: 20%; opacity: .34; }
+    .fc-ph-name {
+      position: absolute; left: 0; right: 0; bottom: 7%; text-align: center;
+      font-size: 9.4cqw; font-weight: 900; line-height: 1.15; direction: rtl;
+      color: #e6fff2; opacity: .6; padding: 0 6%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .fc:has(.fc-card-art.is-loaded) .fc-art-ph { animation: none; }
+    .fc.has-card-art .fc-card-art { background: transparent; animation: none; z-index: 1; }
+    .fc-card-art.is-broken { display: none; }
+    @media (prefers-reduced-motion: reduce) { .fc-art-ph { animation: none; } }
 
     .fc::after {
       content: "";

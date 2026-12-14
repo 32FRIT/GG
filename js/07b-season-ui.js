@@ -163,47 +163,15 @@
       '<div class="ss-list">' + items + '</div></main>',
       () => {
         el("ssBack").onclick = screenSeasonPick;
-        root().querySelectorAll("[data-club]").forEach(b => { b.onclick = () => startSeason(leagueId, b.dataset.club); });
+        /* مفيش موسم من غير لوبي: اختيار النادي هنا بيوديك على لوبي الدوري نفسه
+           (join)، ومفيش بداية موسم من بره اللوبي. */
+        root().querySelectorAll("[data-club]").forEach(b => {
+          b.onclick = function () {
+            if (!serverReady()) return toast("الموسم بيتلعب أونلاين — سجّل دخول الأول");
+            return openLeagueLobby(leagueId);
+          };
+        });
       });
-  }
-
-  /* موسم شغال بالفعل: بنسأل اللاعب قبل ما نأرشف موسمه ونبدأ غيره. */
-  function confirmNewSeason(info, onYes, leagueId) {
-    const r = Number(info && info.round) || 0;
-    const club = (info && info.club) ? String(info.club) : "";
-    /* الدوري اللي الموسم فيه: من اللي طلبه الشاشة، أو من موسم اللاعب نفسه. */
-    let leagueName = leagueId ? leagueLabel(leagueId) : "";
-    if (!leagueName) {
-      try {
-        const local = EN.load();
-        if (local) leagueName = local.leagueName || (local.leagueId ? leagueLabel(local.leagueId) : "");
-      } catch (e) { }
-    }
-    const sheet = document.createElement("div");
-    sheet.className = "ss-sheet";
-    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
-      '<b>عندك موسم في الدوري ده</b>' +
-      '<p>' + (club ? ('موسمك مع ' + esc2(club)) : 'موسمك الحالي') +
-      (r > 0 ? (' في الجولة ' + (r + 1)) : ' لسه في أوله') +
-      (leagueName ? (' · ' + esc2(leagueName)) : '') + '.<br>' +
-      'لو كملت، موسمك الحالي هيتأرشف وهتبدأ من الأول — مش هترجع له تاني.</p>' +
-      '<div class="ss-confirm-btns">' +
-      '<button type="button" class="ss-btn danger" data-yes="1">ابدأ موسم جديد</button>' +
-      '<button type="button" class="ss-btn ghost" data-no="1">رجوع لموسمي</button>' +
-      '</div></div>';
-    document.body.appendChild(sheet);
-    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
-    sheet.querySelector("[data-no]").onclick = function () {
-      sheet.remove();
-      /* «رجوع لموسمي»: بنفتح الموسم الموجود لنفس الدوري، مش شاشة فاضية. */
-      const hit = (SEASONS || []).find(function (it) {
-        return String(it.league || it.leagueId || "") === String(leagueId || "") && !it.done;
-      });
-      const inst = hit ? String(hit.instance || hit.instanceId || "") : "";
-      if (inst) { ACTIVE_INSTANCE = inst; HUB_NO_CLUB = null; HUB_READY_KEY = ""; SERVER_STATE = null; S = null; }
-      return screenSeasonHub();
-    };
-    sheet.querySelector("[data-yes]").onclick = function () { sheet.remove(); onYes(); };
   }
 
   /* خطأ بدء الموسم: رسالة مفهومة بدل توست عام. */
@@ -218,55 +186,6 @@
     sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
     sheet.querySelector("[data-ok]").onclick = function () { sheet.remove(); screenSeasonLeagues(); };
   }
-  /* الخطة اللي اللاعب شافها للنادي في شاشة النادي: المحفوظة لنفس النادي على
-     الجهاز (موسم سابق أو اختيار سابق)، وإلا فاضي والسيرفر بيستخدم خطة النادي. */
-  function plannedFormation(club) {
-    const ofClub = function (st) {
-      try {
-        const me = st && EN.myClub(st);
-        if (!me || !me.formation) return "";
-        return String(me.club || "") === String(club) ? String(me.formation) : "";
-      } catch (e) { return ""; }
-    };
-    let local = null;
-    try { local = EN.load(); } catch (e) { local = null; }
-    return ofClub(S) || ofClub(local);
-  }
-  function startSeason(leagueId, club, lobbyId, confirmed) {
-    /* الموسم بيبدأ على السيرفر لو اللاعب مسجل دخول */
-    if (window.ggSeasonServer && window.ggSeasonServer.ready()) {
-      toast("بنبدأ الموسم على السيرفر…");
-      window.ggSeasonServer.start(leagueId, club, lobbyId, confirmed === true, plannedFormation(club)).then(function (res) {
-        S = res.state; EN.save(S);
-        toast("يلا بينا مع " + club);
-        return afterSignScreen();
-      }, function (err) {
-        /* موسم شغال بالفعل: بنسأل اللاعب الأول — مفيش أرشفة بالسكوت. */
-        const code = String((err && (err.code || err.message)) || "");
-        /* اللوبي مش تابع للدوري اللي بيتفتح: رسالة مفهومة بدل «السيرفر مش متاح». */
-        if (code.indexOf("lobby_league_mismatch") >= 0) {
-          return startErrorSheet("اللوبي مش تابع للدوري ده",
-            "الفريق اللي بتختاره لازم يكون في نفس دوري اللوبي اللي انت فيه. ارجع لليجات، واختار فريق من دوري اللوبي، أو افتح لوبي جديد للدوري ده.");
-        }
-        if (confirmed !== true && code.indexOf("season_exists") >= 0) {
-          /* v75: الأرشفة بقت على السيرفر جوه start نفسها — النداء بـconfirm: true
-             (من زرار السؤال بس) هو اللي بأرشف الموسم القديم ويبدأ الجديد.
-             مفيش نداء abandon هنا خالص. */
-          return confirmNewSeason((err && err.payload) || {}, function () {
-            return startSeason(leagueId, club, lobbyId, true);
-          }, leagueId);
-        }
-        toast("السيرفر مش متاح — الموسم مش هيبدأ دلوقتي");
-      });
-      return;
-    }
-    const season = EN.newSeason(leagueId, club);
-    if (!season) return toast("مش قادر أبدأ الموسم");
-    S = season; EN.save(S);
-    toast("يلا بينا مع " + club);
-    return screenSeasonHub();
-  }
-
   /* ---------- الرئيسية ---------- */
   /* السيرفر رد بـ state: null = مفيش موسم عنده. الموسم اللي على الجهاز بقى شبح،
      فبنمسحه وبنروح لشاشة البداية (الليجات) بدل ما نفضل عارضين نسخة قديمة من
@@ -355,15 +274,31 @@
       if (changed) screenSeasonHub();
     }, function () { });
   }
-  /* الانسحاب من الموسم: تأكيد الأول، وبعدين السيرفر بيأرشف الموسم (abandon)
-     والمحلي بيتمسح — مفيش انسحاب بالسكوت. */
-  function confirmWithdrawSeason() {
-    if (!S) return;
+  /* ---------- انسحاب واحد في كل مكان ----------
+     نفس الزرار ونفس النص في الهب وفي شاشة الليجات وفي كرسي اللوبي: بيأرشف الموسم
+     (abandon) ويسيب المقعد (leave) مع بعض، ومفيش انسحاب بالسكوت. */
+  function withdrawFromSeasonAndLeague(lobbyId) {
+    const jobs = [];
+    const srv = window.ggSeasonServer;
+    if (srv && srv.ready && srv.ready()) {
+      if (typeof srv.abandon === "function" && (S || ACTIVE_INSTANCE)) {
+        /* v80: الأرشفة بـ confirm:true ومع الـinstance بتاع الموسم المفتوح. */
+        const inst = String((typeof EN.seasonInstance === "function" ? EN.seasonInstance(S) : "") ||
+          ACTIVE_INSTANCE || "");
+        jobs.push(srv.abandon(true, inst || undefined).then(function () { return true; }, function () { return false; }));
+      }
+      if (lobbyId && typeof srv.leaveLobby === "function") {
+        jobs.push(srv.leaveLobby(lobbyId).then(function () { return true; }, function () { return false; }));
+      }
+    }
+    return Promise.all(jobs);
+  }
+  function askWithdraw(lobbyId, onDone) {
     const sheet = document.createElement("div");
     sheet.className = "ss-sheet";
     sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
-      '<b>تنسحب من الموسم؟</b>' +
-      '<p>موسمك مع ' + esc2(S.myClub || "فريقك") + ' هيتأرشف، وتبدأ واحد جديد من الأول.</p>' +
+      '<b>تنسحب؟</b>' +
+      '<p>موسمك هيتأرشف وفريقك ومكانك هيتسيبوا. لو رجعت ممكن تلاقي الفريق ده اتاخد.</p>' +
       '<div class="ss-confirm-btns">' +
       '<button type="button" class="ss-btn danger" data-yes="1">انسحاب</button>' +
       '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
@@ -373,21 +308,26 @@
     sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
     sheet.querySelector("[data-yes]").onclick = function () {
       sheet.remove();
-      const done = function () {
-        EN.clear();
+      const inst = String((typeof EN.seasonInstance === "function" ? EN.seasonInstance(S) : "") ||
+        ACTIVE_INSTANCE || "");
+      const finish = function () {
+        try { if (inst) EN.clear(inst); } catch (e) { }
         S = null;
+        LOBBY = null;
         HUB_SYNC = "";
-        toast("انسحبت من الموسم");
-        screenSeasonPick();
+        HUB_READY_KEY = "";
+        toast("انسحبت");
+        if (onDone) onDone();
+        else screenSeasonLeagues();
       };
-      if (window.ggSeasonServer && window.ggSeasonServer.ready() && typeof window.ggSeasonServer.abandon === "function") {
-        window.ggSeasonServer.abandon(true).then(done, function () {
-          toast("السيرفر مش متاح دلوقتي — جرّب تاني");
-        });
-        return;
-      }
-      done();
+      withdrawFromSeasonAndLeague(lobbyId).then(finish, function () {
+        toast("السيرفر مش متاح دلوقتي — جرّب تاني");
+      });
     };
+  }
+  function confirmWithdrawSeason() {
+    if (!S && !LOBBY) return;
+    return askWithdraw((S && S.lobbyId) || (LOBBY && LOBBY.id) || "");
   }
   /* أول دخول على الهب: بنستنى رد السيرفر بدل ما نرندر نسخة قديمة من الجهاز
      (ومضة حالة قديمة). لو السيرفر مش متاح بنكمّل بالمحلي عادي. */
@@ -562,7 +502,8 @@
       });
       return;
     }
-    if (!S) return screenSeasonPick();
+    /* مفيش موسم محلي والسيرفر متاح: مكان الموسم هو شاشة الليجات، مش بداية سولو. */
+    if (!S) return serverReady() ? screenSeasonLeagues() : screenSeasonPick();
     const me = EN.myClub(S);
     const row = EN.myRow(S);
     const match = EN.myMatch(S);
@@ -764,9 +705,10 @@
   function liveNow() { const end = matchEndAt(); return !!end && Date.now() < end; }
   /* ٩ بالليل الجاي: اللي الزرار بيعّد له وقت الجولة المقفولة. */
   function countdownTo() {
-    const openAt = num(S && S.openAt);
-    if (openAt > Date.now()) return openAt;
-    try { return EN.nextOpenAt(Date.now()) || openAt || 0; } catch (e) { return openAt || 0; }
+    /* نفس رقم كارت الدوري بالظبط: openAt من السيرفر، من غير حساب محلي تاني. */
+    const openAt = openAtOf(S) || openAtOf(LOBBY);
+    if (openAt) return openAt;
+    try { return EN.nextOpenAt(Date.now()) || 0; } catch (e) { return 0; }
   }
   function shownRound() {
     const total = roundsTotal();
@@ -1874,6 +1816,32 @@
     return "منذ " + Math.floor(hrs / 24) + " يوم";
   }
   /* صف السيرفر → شكل واحد للشاشة */
+  /* ---------- قاعدة الدوري: كل لاعب مرة واحدة بس ----------
+     مفيش لاعب يظهر مرتين في السوق/الكشافه، ومفيش فريق يضم لاعب موجود في نادي تاني
+     في نفس الدوري. الحجز النهائي على السيرفر؛ ده الفلتر اللي بيظهر للاعب. */
+  function dedupeByPlayer(list, nameOf) {
+    const seen = Object.create(null);
+    return (list || []).filter(function (it) {
+      const n = String(nameOf(it) || "").trim().toLowerCase();
+      if (!n) return true;
+      if (seen[n]) return false;
+      seen[n] = 1;
+      return true;
+    });
+  }
+  /* اللاعب موجود في نادي تاني في نفس الدوري؟ بيرجّع اسم النادي أو "" */
+  function playerElsewhereInLeague(name) {
+    const want = String(name || "").trim().toLowerCase();
+    if (!want || !S || !Array.isArray(S.clubs)) return "";
+    const me = EN.myClub(S);
+    const mineClub = String((me && me.club) || "").toLowerCase();
+    const hit = S.clubs.find(function (c) {
+      if (String(c.club || "").toLowerCase() === mineClub) return false;
+      const names = [].concat(c.xi || [], (c.squad || []).map(function (p) { return (p && (p.n || p.name)) || ""; }));
+      return names.some(function (n) { return String(n || "").trim().toLowerCase() === want; });
+    });
+    return hit ? String(hit.club || "") : "";
+  }
   function listingOf(row) {
     if (!row || typeof row !== "object") return null;
     const name = String(row.n || row.player_name || "");
@@ -1996,6 +1964,8 @@
         });
         const retry = el("ssRetry");
         if (retry) retry.onclick = function () { refreshMarket(); screenSeasonMarket(); };
+        const scoutRetry = el("ssScoutRetry");
+        if (scoutRetry) scoutRetry.onclick = doScoutRoll;
         const goSquad = el("ssGoSquad");
         if (goSquad) goSquad.onclick = screenSeasonSquad;
         root().querySelectorAll("[data-listing]").forEach(b => {
@@ -2027,12 +1997,21 @@
 
   /* ---------- تبويب الكشافه ---------- */
   function marketScoutHTML() {
+    /* فشل الشبكة: رسالة واضحة وزرار «جرّب تاني» — مفيش فشل صامت. */
+    if (MARKET.error === "scout") {
+      return '<section class="ss-scout"><p class="ss-empty">' +
+        esc2(MARKET.errorText || "الكشافه مش متاحة دلوقتي") + '<br>' +
+        '<button type="button" class="ss-btn ghost" id="ssScoutRetry">جرّب تاني</button></p></section>';
+    }
     const left = EN.scoutRollsLeft(S);
     const roll = EN.scoutRollOf(S);
     const busy = MARKET.busy === "scout";
+    /* كل لاعب مرة واحدة في الكشف (السيرفر ممكن يرجّع نفس الاسم مرتين). */
+    const cands = dedupeByPlayer(roll && Array.isArray(roll.candidates) ? roll.candidates : [], function (c) { return c && c.n; })
+      .filter(function (c) { return !EN.seasonEligible || EN.seasonEligible({ n: c.n, r: c.r }); });
     const slots = [];
     for (let i = 0; i < EN.SCOUT_CARDS; i++) {
-      const c = roll && Array.isArray(roll.candidates) ? roll.candidates[i] : null;
+      const c = cands[i] || null;
       if (!c) {
         slots.push('<div class="ss-scout-slot"><span class="ss-scout-back">' + icon("scout") + '</span><b>؟</b><small>لسه مغطي</small></div>');
         continue;
@@ -2058,6 +2037,8 @@
 
   function doScoutRoll() {
     if (MARKET.busy) return;
+    MARKET.error = "";
+    MARKET.errorText = "";
     MARKET.busy = "scout";
     screenSeasonMarket();
     if (!serverReady()) {
@@ -2073,7 +2054,8 @@
       screenSeasonMarket();
     }, function (err) {
       MARKET.busy = "";
-      toast(serverErrorText(err, "الكشافه مش متاحة دلوقتي، جرّب تاني"));
+      MARKET.error = "scout";
+      MARKET.errorText = serverErrorText(err, "الكشافه مش متاحة دلوقتي — الشبكة قطعت");
       screenSeasonMarket();
     });
   }
@@ -2083,6 +2065,8 @@
     const roll = EN.scoutRollOf(S);
     const cand = roll && Array.isArray(roll.candidates) ? roll.candidates.find(c => c.n === name) : null;
     if (!cand) return toast("اللاعب مش في الكشف ده");
+    const otherClub = playerElsewhereInLeague(name);
+    if (otherClub) return toast("اللاعب ده في نادي " + otherClub + " في الدوري ده — كل لاعب مرة واحدة");
     MARKET.busy = "scout";
     screenSeasonMarket();
     if (!serverReady()) {
@@ -2100,7 +2084,8 @@
       screenSeasonMarket();
     }, function (err) {
       MARKET.busy = "";
-      toast(serverErrorText(err, "مش قدرنا نضم اللاعب"));
+      MARKET.error = "scout";
+      MARKET.errorText = serverErrorText(err, "مش قدرنا نضم اللاعب — جرّب تاني");
       screenSeasonMarket();
     });
   }
@@ -2118,8 +2103,10 @@
       return '<p class="ss-empty">مش قدرنا نجيب السوق دلوقتي.<br>' +
         '<button type="button" class="ss-btn ghost" id="ssRetry">جرّب تاني</button></p>';
     }
-    const rows = MARKET.transfer;
-    if (rows === null) return '<p class="ss-empty">بنجيب السوق...</p>';
+    /* كل لاعب مرة واحدة بس في قايمة السوق، ومفيش كارت أعلى من جولد في الموسم. */
+    const rows = dedupeByPlayer(MARKET.transfer, function (r) { const l = listingOf(r); return l && l.n; })
+      .filter(function (r) { const l = listingOf(r); return !l || !EN.seasonEligible || EN.seasonEligible({ n: l.n, r: l.r }); });
+    if (MARKET.transfer === null) return '<p class="ss-empty">بنجيب السوق...</p>';
     if (!rows.length) {
       return '<p class="ss-empty">مفيش لاعيبة معروضة دلوقتي.<br>' +
         '<button type="button" class="ss-btn ghost" id="ssGoSquad">اعرض لاعب من تشكيلتك</button></p>';
@@ -2263,6 +2250,9 @@
     if (!serverReady()) return toast("سجّل دخول عشان تشتري");
     const l = listingOf(findListingRow(listingId));
     if (!l) return toast("العرض ده اتقفل");
+    if (EN.seasonEligible && !EN.seasonEligible({ n: l.n, r: l.r })) return toast("الكارت ده أعلى من جولد — مش بيدخل الموسم");
+    const otherClub = playerElsewhereInLeague(l.n);
+    if (otherClub) return toast("اللاعب ده في نادي " + otherClub + " في الدوري ده — كل لاعب مرة واحدة");
     const after = num(S.budget) - l.price;
     const overlay = document.createElement("div");
     overlay.className = "ss-sheet ss-sheet-center";
@@ -2505,7 +2495,7 @@
       () => {
         el("ssBack").onclick = screenSeasonHub;
         claim();
-        el("ssNew").onclick = () => { EN.clear(); S = null; screenSeasonPick(); };
+        el("ssNew").onclick = () => { EN.clear(); S = null; if (serverReady()) return screenSeasonLeagues(); return screenSeasonPick(); };
       });
   }
 
@@ -3366,6 +3356,10 @@
     not_seated: "انت مش في اللوبي",
     prep_running: "لسه في وقت انتظار — صاحب اللوبي بس يقفل بدري",
     lobby_league_mismatch: "اللوبي ده مش تابع للدوري اللي بتفتحه — اختار فريق من نفس دوري اللوبي",
+    /* v80 */
+    lobby_required: "لازم تختار فريقك من اللوبي الأول",
+    club_not_yours: "الفريق ده مش بتاعك",
+    join_club_taken: "الفريق ده حد تاني شايله",
     network: "النت قطع — جرّب تاني",
     timeout: "السيرفر اتأخر — جرّب تاني"
   };
@@ -3440,9 +3434,12 @@
         return '<button type="button" data-lgtab="' + t.key + '"' +
           (LEAGUES_TAB === t.key ? ' class="on"' : '') + '>' + t.label + '</button>';
       }).join("") + '</div>' +
+      '<div class="ss-lg-code-row"><button type="button" class="ss-btn ghost" id="ssHaveCode">عندك كود دوري؟</button></div>' +
       '<div class="ss-lg-wrap" id="ssLeaguesBody"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
       () => {
         el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); };
+        const haveCode = el("ssHaveCode");
+        if (haveCode) haveCode.onclick = openJoinByCodeSheet;
         root().querySelectorAll("#ssTabs [data-lgtab]").forEach(function (b) {
           b.onclick = function () {
             if (LEAGUES_TAB === b.dataset.lgtab) return;
@@ -3566,36 +3563,40 @@
     return l ? (l.ar || l.name) : id;
   }
   /* كل دوري بيظهر في بوكس واحد بس: انتظار ← بتلعب ← لسه ما بدأش */
+  /* «دورياتي»/«في حالة انتظار»/«بتلعب حاليًا» كلهم من عضويتي أنا: كرسيي في اللوبي
+     أو lobbyId محفوظ على الجهاز (myLobbyRows). «انشاء دوري» بس هو اللي بيعرض كل
+     الدوريات عشان تبدأ واحد. */
   function leagueGroups() {
     const out = { wait: [], live: [], open: [] };
+    const mine = myLobbyRows();
     (EN.leagues() || []).forEach(function (l) {
-      const row = lobbyOfLeague(l.id);
-      const counts = row ? EN.lobbyCounts(row) : null;
-      /* «انشاء دوري» بيعرض كل الدوريات دايمًا: الدوري اللي اللاعب مضى فيه عقد
-         بيفضل موجود زي أي دوري تاني (مش بيتشال من القايمة). */
-      out.open.push({ league: l, row: row || null, counts: counts });
+      out.open.push({ league: l, row: lobbyOfLeague(l.id) || null, counts: null });
+      const row = mine.find(function (r) { return String(r.league) === String(l.id); });
       if (!row) return;
-      if (row.status === "live") { out.live.push({ league: l, row: row, counts: counts }); return; }
-      /* لوبي لسه محدش دخل فيه مش «في حالة انتظار» */
-      if (counts.humans > 0) { out.wait.push({ league: l, row: row, counts: counts }); return; }
+      const it = { league: l, row: row, counts: EN.lobbyCounts(row) };
+      if (row.status === "live") out.live.push(it);
+      else out.wait.push(it);
     });
     return out;
   }
   /* وقت أول جولة: السيرفر هو اللي بيحدده (prepUntil). لو مش باعته بنقول «لسه»
      بدل ما نعرض عدّاد بوقت مخمّن. */
+  /* مصدر واحد للعدّاد في كل الشاشات: openAt بتاع الجولة من السيرفر.
+     كارت الدوري والهب ووضع اختيار الفريق كلهم بيقروا نفس الرقم ده. */
+  function openAtOf(src) {
+    return Number(src && (src.openAt || src.open_at)) || 0;
+  }
   function prepUntilOf(row) {
-    /* v79: موعد أول جولة بقى openAt بتاع الموسم، والـprep_until القديم fallback. */
-    return Number(row && (row.openAt || row.open_at || row.prepUntil || row.prep_until)) || 0;
+    return openAtOf(row) || Number(row && (row.prepUntil || row.prep_until)) || 0;
   }
   function leagueCard(l, counts, badgeHTML, shareHTML) {
-    const sub = counts
-      ? (counts.humans + " لاعب · " + counts.free + " مكان فاضي")
-      : "مفيش لوبي — ابدأ واحد";
+    /* الكارت بيعرض عدد الأندية بس. أرقام اللاعبين والأماكن بقت في شاشة الموسم. */
+    const sub = l.clubs.length + " نادي";
     /* div بدل button: جوه الكارت فيه زرار مشاركة، وزرار جوه زرار مش صح في HTML */
     return '<div class="ss-pick ss-lg" role="button" tabindex="0" data-lg="' + esc2(l.id) + '">' +
       '<img class="ss-pick-logo" src="./assets/leagues/' + esc2(l.logo) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
       '<span class="ss-pick-txt"><b>' + esc2(l.ar || l.name) + '</b>' +
-      '<small>' + l.clubs.length + ' نادي · ' + esc2(sub) + '</small></span>' +
+      '<small>' + esc2(sub) + '</small></span>' +
       badgeHTML + (shareHTML || '') + '</div>';
   }
   function leagueBox(title, items, badgeOf, shareOf) {
@@ -3657,9 +3658,9 @@
     }
     const items = LEAGUES_TAB === "wait" ? g.wait : (LEAGUES_TAB === "live" ? g.live : g.open);
     if (!items.length) {
-      box.innerHTML = '<p class="ss-empty">' + (LEAGUES_TAB === "wait" ? "مفيش دوري مستني لاعبين دلوقتي"
-        : LEAGUES_TAB === "live" ? "مفيش دوري بيلعب دلوقتي"
-        : "كل الدوريات فيها لوبيهات — بص على «في حالة انتظار»") + '</p>';
+      box.innerHTML = '<p class="ss-empty">' + (LEAGUES_TAB === "wait" ? "مفيش دوري بتاعك مستني لاعبين — ابدأ واحد من «انشاء دوري»"
+        : LEAGUES_TAB === "live" ? "مفيش دوري بتاعك بيلعب دلوقتي"
+        : "اختار دوري وابدأ واحد") + '</p>';
       return;
     }
     const badgeOf = LEAGUES_TAB === "wait" ? waitBadge : (LEAGUES_TAB === "live" ? liveBadge : openBadge);
@@ -3713,29 +3714,10 @@
   /* الانسحاب من الدوري من شاشة الليجات: بناخد id الليج من الصف نفسه، مش من LOBBY. */
   function withdrawLeague(id) {
     if (!id) return;
-    const sheet = document.createElement("div");
-    sheet.className = "ss-sheet";
-    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
-      '<b>تنسحب من الدوري؟</b>' +
-      '<p>فريقك ومكانك هيتسيبوا فاضيين، ولو رجعت ممكن تلاقي الفريق ده اتاخد.</p>' +
-      '<div class="ss-confirm-btns">' +
-      '<button type="button" class="ss-btn danger" data-yes="1">انسحاب</button>' +
-      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
-      '</div></div>';
-    document.body.appendChild(sheet);
-    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
-    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
-    sheet.querySelector("[data-yes]").onclick = function () {
-      sheet.remove();
-      window.ggSeasonServer.leaveLobby(id).then(function () {
-        LOBBY = null;
-        toast("انسحبت من الليج");
-        return window.ggSeasonServer.lobbies().then(function (res) {
-          LEAGUE_ROWS = (res && res.lobbies) || [];
-          paintLeagues();
-        }, function () { paintLeagues(); });
-      }, function (err) { toast(lobbyErr(err)); });
-    };
+    /* نفس زرار الانسحاب ونفس النص: أرشفة الموسم + تسييب المقعد مع بعض. */
+    return askWithdraw(id, function () {
+      refreshLeaguesData().then(paintLeagues, paintLeagues);
+    });
   }
   function wireLeagues() {
     root().querySelectorAll("[data-out]").forEach(function (b) {
@@ -3782,13 +3764,10 @@
     const m = id.match(/[a-z]/i);
     return m ? m[0].toUpperCase() : "X";
   }
+  /* الكود بقى عمود lobby.code الفريد من السيرفر — مفيش توليد محلي خالص.
+     لو اللوبي لسه من غير كود، بنعرض «لسه» بدل كود مخترع. */
   function seasonCode(row) {
-    if (!row) return "";
-    if (row.code) return String(row.code).toUpperCase();
-    let n = codeHash("season|" + (row.league || "") + "|" + (row.id == null ? "" : row.id));
-    let out = "";
-    for (let i = 0; i < 4; i++) { out = CODE_AB.charAt(n % 32) + out; n = Math.floor(n / 32); }
-    return "GG-" + codeLetter(row.league) + out;
+    return (row && row.code) ? String(row.code).toUpperCase() : "";
   }
   /* الكود الصغير اللي في الهيدر: الضغط عليه بينسخه */
   function codeChipHTML(code) {
@@ -3910,9 +3889,41 @@
     });
   }
 
+  /* «عندك كود؟»: خانة كتابة الكود في شاشة الليجات، وبعدها joinByCode. */
+  function openJoinByCodeSheet() {
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>عندك كود دوري؟</b>' +
+      '<p>اكتب الكود اللي وصلك من صاحبك، وهتدخل نفس اللوبي وتختار فريقك.</p>' +
+      '<input class="ss-cg-search ss-code-in" id="ssCodeIn" type="text" dir="ltr" autocomplete="off" ' +
+      'spellcheck="false" placeholder="GG-E1234" aria-label="كود الدوري">' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn" data-go="1">انضم</button>' +
+      '<button type="button" class="ss-btn ghost" data-x="1">إلغاء</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    const input = sheet.querySelector("#ssCodeIn");
+    const close = function () { sheet.remove(); };
+    sheet.onclick = function (ev) { if (ev.target === sheet) close(); };
+    sheet.querySelector("[data-x]").onclick = close;
+    const go = function () {
+      const v = String((input && input.value) || "").trim();
+      if (!v) { if (input) input.focus(); return; }
+      close();
+      joinByCode(v);
+    };
+    sheet.querySelector("[data-go]").onclick = go;
+    if (input) {
+      input.onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); go(); } };
+      setTimeout(function () { try { input.focus(); } catch (e) { } }, 80);
+    }
+  }
   /* الدخول بكود من رسالة صاحبك: بندوّر على اللوبي صاحب الكود ونفتحه */
   function joinByCode(code) {
-    const want = String(code || "").trim().toUpperCase();
+    /* الكود ممكن يتكتب من غير GG- أو بحروف صغيرة: بنظبطه قبل البحث. */
+    let want = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (want && want.indexOf("GG-") !== 0 && /^[A-Z]{1,2}[0-9A-Z]{4}$/.test(want)) want = "GG-" + want;
     if (!want) return;
     /* كود دعوة دوري: نفس البوابة — الضيف لازم يسجّل حساب الأول. */
     if (!serverReady()) return guestSeasonGate();
@@ -4441,8 +4452,56 @@
   }
 
   /* ---------- الانضمام لفريق ---------- */
-  function joinSeat(club, retried) {
+  /* كل المواسم الشغالة للاعب (من قايمة السيرفر) — عشان التحذير يبقى بالأسامي. */
+  function runningSeasons() {
+    const out = [];
+    const seen = {};
+    (SEASONS || []).forEach(function (it) {
+      if (!it || it.done) return;
+      const inst = String(it.instance || it.instanceId || "");
+      if (!inst || seen[inst]) return;
+      seen[inst] = 1;
+      out.push({ instance: inst, club: String(it.club || ""), league: String(it.league || it.leagueId || "") });
+    });
+    return out;
+  }
+  /* قبل ما يبدأ موسم تاني: تحذير واضح بأسامي المواسم الشغالة وتأكيد.
+     بيرجع true لو كمّل على طول (مفيش مواسم تانية)، وfalse لو عرض التحذير. */
+  function askBeforeAnotherSeason(club, onYes) {
+    const others = runningSeasons().filter(function (it) {
+      return String(it.league) !== String(LOBBY_LEAGUE || "");
+    });
+    if (!others.length) { onYes(); return true; }
+    const listHTML = '<span class="ss-ms-list">' + others.map(function (it) {
+      const lg = it.league ? leagueLabel(it.league) : "";
+      return '<span class="ss-ms-item">' + esc2(it.club || "موسم") + (lg ? (' · ' + esc2(lg)) : "") + '</span>';
+    }).join("") + '</span>';
+    const sheet = document.createElement("div");
+    sheet.className = "ss-sheet";
+    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
+      '<b>عندك موسم شغال</b>' +
+      '<p>المواسم الشغالة عندك:' + listHTML +
+      'لو كملت هتاخد فريق في ' + esc2(leagueLabel(LOBBY_LEAGUE || "")) + ' كمان، والمواسم دي هتفضل شغالة.</p>' +
+      '<div class="ss-confirm-btns">' +
+      '<button type="button" class="ss-btn" data-yes="1">تمام، كمّل</button>' +
+      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
+      '</div></div>';
+    document.body.appendChild(sheet);
+    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
+    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
+    sheet.querySelector("[data-yes]").onclick = function () { sheet.remove(); onYes(); };
+    return false;
+  }
+  function joinSeat(club, retried, confirmed) {
     if (!LOBBY || !LOBBY.id) return;
+    if (!confirmed) {
+      /* تحذير قبل موسم تاني — والأسامي من قايمة المواسم الشغالة. */
+      const went = askBeforeAnotherSeason(club, function () { joinSeat(club, retried, true); });
+      if (!went) return;
+    }
+    /* الفريق اللي حد تاني شايله محجوز: مفيش عقد عليه. */
+    const held = seatOf(club);
+    if (held && !held.me) return toast("الفريق ده محجوز — اختار فريق تاني");
     /* حماية تانية: لو اللاعب مأخد فريق خلاص في اللوبي ده، مفيش عقد تاني */
     const seated = EN.lobbyMine(LOBBY);
     if (seated && seated.club) {
@@ -4504,9 +4563,8 @@
       const round = Number((window.__lastJoin && window.__lastJoin.round) || st.round || 0);
       /* الدخول المتأخر: بيكمّل من جولة الليج الحالية (الجولات اللي فاتت اتحسبت CPU على السيرفر) */
       toast(late ? ("دخلت الليج — بتبدأ من الجولة " + (round + 1)) : ("خدت " + club));
-      /* سيرفر قديم من غير started: بنكمّل بالمسار القديم. */
-      if (HUB_NO_CLUB) { HUB_NO_CLUB = null; return prepSeason(club); }
-      return afterSignScreen();
+      /* مفيش started من السيرفر: مفيش موسم من غير لوبي — بنسأل تاني بدل ما نبدأ بالسكوت. */
+      return askRetryJoin(club);
     }, function (err) {
       const code = String((err && (err.code || err.message)) || "");
       /* قاعد في لوبي تاني: بنعرضهوله بالاسم ونسحبه منه ونكمّل، بدل ما يتقفل */
@@ -4525,7 +4583,10 @@
   function joinErrTitle(err) {
     const code = String((err && (err.code || err.message)) || "").toLowerCase();
     if (code.indexOf("already_in_lobby") >= 0) return "انت في لوبي تاني";
-    if (code.indexOf("club_taken") >= 0) return "الفريق ده اتاخد";
+    if (code.indexOf("club_taken") >= 0 || code.indexOf("join_club_taken") >= 0) return "الفريق ده حد تاني شايله";
+    if (code.indexOf("lobby_required") >= 0) return "لازم تختار فريقك من اللوبي الأول";
+    if (code.indexOf("not_seated") >= 0) return "إنت مش في اللوبي";
+    if (code.indexOf("club_not_yours") >= 0) return "الفريق ده مش بتاعك";
     if (code.indexOf("lobby_full") >= 0) return "الليج اتملى";
     return "مش قادر تاخد الفريق";
   }
@@ -4575,26 +4636,7 @@
   /* ---------- الانسحاب بتأكيد ---------- */
   function confirmWithdraw() {
     if (!LOBBY) return;
-    const sheet = document.createElement("div");
-    sheet.className = "ss-sheet";
-    sheet.innerHTML = '<div class="ss-sheet-in ss-confirm">' +
-      '<b>تنسحب من الليج؟</b>' +
-      '<p>فريقك ومكانك هيتسيبوا فاضيين، ولو رجعت ممكن تلاقي الفريق ده اتاخد.</p>' +
-      '<div class="ss-confirm-btns">' +
-      '<button type="button" class="ss-btn danger" data-yes="1">انسحاب</button>' +
-      '<button type="button" class="ss-btn ghost" data-no="1">خلاص لا</button>' +
-      '</div></div>';
-    document.body.appendChild(sheet);
-    sheet.onclick = function (ev) { if (ev.target === sheet) sheet.remove(); };
-    sheet.querySelector("[data-no]").onclick = function () { sheet.remove(); };
-    sheet.querySelector("[data-yes]").onclick = function () {
-      sheet.remove();
-      window.ggSeasonServer.leaveLobby(LOBBY.id).then(function () {
-        LOBBY = null;
-        toast("انسحبت من الليج");
-        screenSeasonLeagues();
-      }, function (err) { toast(lobbyErr(err)); });
-    };
+    return askWithdraw(LOBBY.id);
   }
 
   /* ---------- تجهيز الفريق (نفس شاشات الموسم) ---------- */
@@ -4620,6 +4662,19 @@
     };
     return refreshRows().then(function () { screenSeasonHub(); }, function () { screenSeasonHub(); });
   }
+  /* مفيش موسم من غير لوبي: العقد هو اللي بيفتح الموسم. لو السيرفر لسه ما فتحش
+     الموسم، بنسأل تاني (مرتين) وبعدها رسالة واضحة — مش بنبدأ موسم من بره اللوبي. */
+  let JOIN_RETRY = 0;
+  function askRetryJoin(club) {
+    if (JOIN_RETRY >= 2) {
+      JOIN_RETRY = 0;
+      return startErrorSheet("الليج لسه بيفتح الموسم",
+        "موسمك في الليج ده لسه ما اتفتحش على السيرفر. استنى شوية، وافتح الدوري تاني من «دورياتي».");
+    }
+    JOIN_RETRY++;
+    toast("الليج لسه بيفتح الموسم — بنسأل تاني");
+    setTimeout(function () { joinSeat(club, true); }, 1500);
+  }
   function prepSeason(club) {
     if (!club) return toast("اختار فريق الأول");
     if (!serverReady()) return toast("السيرفر مش متاح");
@@ -4631,9 +4686,8 @@
         toast("فريقك جاهز — عدّل براحتك");
         return afterSignScreen();
       }
-      /* موسم قديم (أي دوري/نادي/لوبي) بيتأرشف، والموسم الجديد بيبدأ من الصفر:
-         تشكيلة النادي الأصلية، جولة ١، جدول صفر. */
-      return startSeason(LOBBY_LEAGUE, club, lobbyId);
+      /* مفيش موسم مطابق للوبي ده: مفيش موسم من غير لوبي — بنسأل تاني. */
+      return askRetryJoin(club);
     }, function () {
       /* مش عارفين موسمه الحالي (الشبكة قطعت): مبنبدأش موسم جديد بالسكوت عشان ما نضيعش موسمه. */
       toast("السيرفر مش متاح — جرب تاني بعد شوية");

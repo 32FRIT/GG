@@ -1057,6 +1057,14 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 /* غلاف محتوى الهب: موسم واحد = شفاف (display:contents) فالشكل مايتغيرش،
    وأكتر من موسم = بيسكرول لوحده عشان الشريط السفلي يفضل ثابت. */
 .ss-hub-scroll{display:contents}
+/* «عندك كود دوري؟» في شاشة الليجات + خانة كتابة الكود */
+.ss-lg-code-row{display:flex; justify-content:flex-end; padding:2px 2px 8px}
+.ss-lg-code-row .ss-btn{width:auto; padding:7px 14px; font-size:12px}
+.ss-code-in{margin:10px 0 2px; width:100%; text-align:center; letter-spacing:1px; font-weight:900}
+/* أسامي المواسم الشغالة في تحذير «أكتر من موسم شغال» */
+.ss-ms-list{display:block; margin:8px 0 6px}
+.ss-ms-item{display:block; padding:6px 10px; margin-top:5px; border-radius:10px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); font-weight:800; font-size:12px}
 /* وضع اختيار الفريق جوه شاشة الموسم: الهيرو + الفرق + الجدول + الجولات بيسكرولوا مع بعض */
 .ss-hub-pick .ss-hub-scroll{display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0;
   overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}

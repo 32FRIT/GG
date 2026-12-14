@@ -1776,41 +1776,27 @@
   }
 
   /* ---------- تعارض بين الجهاز والحساب ---------- */
+  /* السيرفر هو الأصل: مفيش خيار «امسح التقدم التاني» خالص. بنحتفظ بنسخة من تقدم
+     الجهاز محليًا (احتياطي، من غير ما يظهر للاعب) وبعدين بنظبط الجهاز على تقدم
+     الحساب — من غير مسح لأي حاجة ومن غير سؤال. */
   function askConflict(row, cloudData) {
-    dialog("في تقدمين مختلفين",
-      ["على الحساب فيه تقدم محفوظ من جهاز تاني، وعلى الجهاز ده فيه تقدم مختلف. اختار اللي تكمل بيه — التاني هيتمسح."],
-      [{
-        label: "كمّل بتقدم الحساب", kind: "w", run: function () {
-          adoptCloud(row, cloudData);
-        }
-      }, {
-        label: "كمّل بتقدم الجهاز ده", kind: "g", run: function () {
-          pushNow({ force: true });
-        }
-      }]);
+    try {
+      var local = snapshot();
+      if (local) localStorage.setItem("gg_device_backup_v1", JSON.stringify({ at: Date.now(), data: local }));
+    } catch (e) { }
+    adoptCloud(row, cloudData);
   }
 
-  /* ---------- مسح البيانات من اللعبة وهو مسجّل ---------- */
+  /* ---------- مسح البيانات من اللعبة وهو مسجّل ----------
+     السيرفر هو الأصل في اللعبة كلها: بيانات الجهاز اتمسحت → بنرجّع تقدم الحساب
+     تلقائيًا. مفيش خيار «امسح تقدم الحساب» خالص. */
   function askReset() {
-    dialog("انت مسحت بيانات اللعبة",
-      ["بيانات الجهاز اتمسحت. تقدمك على الحساب لسه موجود. تحب ترجّعه من السحابة ولا تمسحه من الحساب كمان؟"],
-      [{
-        label: "رجّع تقدم الحساب", kind: "w", run: function () {
-          var meta = getMeta();
-          delete meta.pendingReset;
-          saveMeta(meta);
-          state.ready = false;
-          syncFromCloud("manual").catch(function () { });
-        }
-      }, {
-        label: "امسح تقدم الحساب كمان", kind: "g", run: function () {
-          var meta = getMeta();
-          delete meta.pendingReset;
-          saveMeta(meta);
-          state.ready = true;
-          pushNow({ force: true, allowEmpty: true });
-        }
-      }]);
+    var meta = getMeta();
+    delete meta.pendingReset;
+    saveMeta(meta);
+    state.ready = false;
+    safeToast("بيانات الجهاز اتمسحت — بنرجّع تقدم حسابك");
+    syncFromCloud("manual").catch(function () { });
   }
 
   /* ---------- متابعة التغييرات ---------- */

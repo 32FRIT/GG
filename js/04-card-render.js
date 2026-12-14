@@ -630,9 +630,17 @@
       }
       /* لو المصغرة نفسها مش موجودة على السيرفر (404) بنرجع للأصل على طول. */
       const thumbSrc = marketThumb ? thumbArt(cardArt) : cardArt;
-      const thumbFallback = thumbSrc !== cardArt ? ` onerror="this.onerror=null;this.src='${escAttr(jsStr(cardArt))}'"` : "";
+      /* لو الصورة مش راجعة: بنجرب الأصل مرة، وبعدها بنسيب الـplaceholder (اسم + ظل)
+         يبان بدل مربع أسود. */
+      const fallbackJs = thumbSrc !== cardArt
+        ? `if(!this.dataset.fb){this.dataset.fb='1';this.src='${escAttr(jsStr(cardArt))}';}else{this.classList.add('is-broken');}`
+        : `this.classList.add('is-broken');`;
+      const thumbFallback = ` onerror="${escAttr(fallbackJs)}"`;
+      /* الـplaceholder بيتحط تحت الصورة: اسم اللاعب وظله بيبانوا لحد ما الصورة تحمّل،
+         ولو الصورة فشلت بيفضلوا هما. */
+      const artPlaceholder = `<span class="fc-art-ph" aria-hidden="true"><span class="fc-player-silhouette"></span><b class="fc-ph-name">${esc(x.n)}</b></span>`;
       const cardContent = cardArt
-        ? `<img class="fc-card-art" ${swapAttr} src="${escAttr(thumbSrc)}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
+        ? artPlaceholder + `<img class="fc-card-art" ${swapAttr} src="${escAttr(thumbSrc)}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
         : `
     <div class="fc-top"><b>${slotRating === null ? x.r : slotRating}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
     <div class="fc-era">${x.era === "L" ? "ICON" : esc(x.era)}</div>
@@ -693,6 +701,13 @@
     document.addEventListener("load", event => {
       const img = event.target;
       if (img && img.classList && img.classList.contains("fc-card-art")) img.classList.add("is-loaded");
+    }, true);
+    /* الصورة اللي بترجع 404 أو مش بتحمّل: بنشيلها من الرسمة عشان الـplaceholder يبان */
+    document.addEventListener("error", event => {
+      const img = event.target;
+      if (img && img.classList && img.classList.contains("fc-card-art") && img.dataset && img.dataset.fb === "1") {
+        img.classList.add("is-broken");
+      }
     }, true);
 
     (function injectStatsCss() {

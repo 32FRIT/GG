@@ -112,6 +112,21 @@
      لاعب حقيقي مش أسماء مخترعة. بنكمّل من لاعيبة الدوري نفسه اللي مش في الموسم، ولو مش كفاية
      من أي دوري تاني، بترتيب التقييم (والاسم للفصل عند التساوي) عشان التكميل يطلع نفسه كل مرة. */
   const FILL_SHAPE = { G: 1, D: 4, M: 4, F: 2 };
+  /* ---------- كارت الموسم: جولد وأقل بس ----------
+     الأعلى من جولد (إيليت ٩٠+، أيقونة era=L، سبيشيال/أسطوري) مش بيدخل الموسم.
+     الجولد (٨٠–٨٩) والسيلفر والبرونز مسموحين. */
+  function cardRankOf(p) {
+    let card = null;
+    try { card = (p && p.n && typeof findPlayer === "function") ? findPlayer(p.n) : null; } catch (e) { card = null; }
+    const src = card || p || {};
+    const rarity = String(src.rarity || "").toLowerCase();
+    if (src.era === "L" || src.isIcon === true) return 2;
+    if (rarity === "special" || rarity === "icon" || rarity === "legendary" || rarity === "elite") return 2;
+    if ((Number(src.r) || 0) >= 90) return 2;
+    return 1;
+  }
+  function seasonEligible(p) { return !!p && cardRankOf(p) < 2; }
+
   function fillThinSquads(season) {
     if (!season || !Array.isArray(season.clubs)) return 0;
     const league = leagueById(season.leagueId);
@@ -120,6 +135,7 @@
     const pool = [];
     const add = (entry, same) => {
       if (!entry || !entry.n || inSeason[entry.n]) return;
+      if (!seasonEligible(entry)) return;
       inSeason[entry.n] = 1;
       entry.same = !!same;
       pool.push(entry);
@@ -292,8 +308,16 @@
       .concat(picked.map((c, i) => ({ id: "c" + (i + 1), club: c.club, rating: c.rating })));
     const squadByName = {};
     all.forEach(c => { squadByName[c.club] = c.squad; });
+    /* كل لاعب مرة واحدة بس جوه الموسم: لو اسمه اتاخد لنادي قبل كده بيتشال من التاني. */
+    const usedNames = Object.create(null);
     clubs.forEach(c => {
-      const squad = (squadByName[c.club] || []).map(squadEntry);
+      /* كل لاعب كارتة أعلى من جولد بيتشال من الموسم، والفراغ بيتكمّل من جولد بنفس المركز. */
+      const squad = (squadByName[c.club] || []).filter(seasonEligible).filter(function (p) {
+        const k = String((p && p.n) || "").trim().toLowerCase();
+        if (!k || usedNames[k]) return false;
+        usedNames[k] = 1;
+        return true;
+      }).map(squadEntry);
       c.formation = clubFormation(c.club);
       c.squad = squad;
       /* موسم جديد: مفيش تقوية ولا جزاء لسه، فالتقييم الفعلي = الأصلي. بنمرّر موسم
@@ -823,8 +847,12 @@
     const seats = Number(lobby && lobby.seats) || 0;
     const table = lobbyTable(lobby);
     /* السيرفر بيبعت العدادات جاهزة؛ لو مش موجودة بنحسبها من الأماكن */
-    const humans = Number.isFinite(Number(lobby && lobby.humans)) ? Number(lobby.humans) : table.filter(s => !s.cpu).length;
-    const cpu = Number.isFinite(Number(lobby && lobby.cpu)) ? Number(lobby.cpu) : table.filter(s => s.cpu).length;
+    /* الأرقام بتتحسب من كراسي اللوبي نفسها لما تكون موجودة، عشان «مكان فاضي»
+       يساوي المقاعد الفاضية الحقيقية ومفيش رقمين مختلفين على نفس الشاشة. */
+    const humans = table.length ? table.filter(s => !s.cpu).length
+      : (Number.isFinite(Number(lobby && lobby.humans)) ? Number(lobby.humans) : 0);
+    const cpu = table.length ? table.filter(s => s.cpu).length
+      : (Number.isFinite(Number(lobby && lobby.cpu)) ? Number(lobby.cpu) : 0);
     const taken = table.length || (humans + cpu);
     /* الليج مش بيقفل: الأماكن اللي محدش خدها تفضل فاضية وتقدر تدخلها في أي وقت */
     const free = Math.max(0, seats - taken);
@@ -870,6 +898,7 @@
     listBand, listPriceAllowed, addPlayer, takeFromSquad, listPlayer, cancelListing, buyListing,
     rewardsFor, newsPush, markNewsRead, timeLabel, countdown, styleOf, keyPlayers, myClub, applyPostMatch,
     groupOf, GROUP_AR, pickXI, attackOf,
-    leagueSeats, leagueClubs, lobbyTable, lobbyCounts, lobbyMine, lobbyStatus, lobbyPrepLeft, lobbyFreeClubs
+    leagueSeats, leagueClubs, lobbyTable, lobbyCounts, lobbyMine, lobbyStatus, lobbyPrepLeft, lobbyFreeClubs,
+    seasonEligible, cardRankOf
   };
 })();
