@@ -1763,7 +1763,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-virgil-van-dijk-bk11yx.webp", "noTop": true,
     "isCustom": true,
     "club": "Liverpool",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 35,
+    "history": [{"c": "FC Groningen", "from": 2011, "to": 2013}, {"c": "Celtic", "from": 2013, "to": 2015}, {"c": "Southampton", "from": 2015, "to": 2018}, {"c": "Liverpool", "from": 2018, "to": null}]
   },
   {
     "n": "Fabio Cannavaro", "ar": "فابيو كانافارو",
@@ -1835,7 +1837,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-alisson-s4eaks.webp", "noTop": true,
     "isCustom": true,
     "club": "Liverpool",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 34,
+    "history": [{"c": "Internacional", "from": 2012, "to": 2016}, {"c": "Roma", "from": 2016, "to": 2018}, {"c": "Liverpool", "from": 2018, "to": null}]
   },
   {
     "n": "Carles Puyol", "ar": "كارليس بويول",
@@ -2030,7 +2034,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-gabriel-1idhut9.webp", "noTop": true,
     "isCustom": true,
     "club": "Arsenal",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 28,
+    "history": [{"c": "Avaí", "from": 2016, "to": 2016}, {"c": "Lille", "from": 2017, "to": 2017}, {"c": "Lille B", "from": 2017, "to": 2017}, {"c": "Troyes", "from": 2017, "to": 2018}, {"c": "Troyes B", "from": 2017, "to": 2018}, {"c": "Dinamo Zagreb II", "from": 2018, "to": 2018}, {"c": "Dinamo Zagreb", "from": 2018, "to": 2018}, {"c": "Lille B", "from": 2018, "to": 2019}, {"c": "Lille", "from": 2018, "to": 2020}, {"c": "Arsenal", "from": 2020, "to": null}]
   },
   {
     "n": "Gabriel Batistuta", "ar": "جابرييل باتيستوتا",
@@ -3845,7 +3851,9 @@ window.GG_CUSTOM_PLAYERS = [
     "_slug": "lucas-hernandez",
     "_futClub": "PSG",
     "_photo": "/art/lucas-hernandez.png",
-    "_num": 146
+    "_num": 146,
+    "age": 30,
+    "history": [{"c": "Atlético Madrileño", "from": 2013, "to": 2015}, {"c": "Atlético Madrid", "from": 2013, "to": 2019}, {"c": "Bayern München", "from": 2019, "to": 2023}, {"c": "Paris Saint-Germain", "from": 2023, "to": null}]
   },
   {
     "n": "Reece James", "ar": "ريس جيمس",
@@ -4305,7 +4313,8 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-robert-pir-s-1dwp167.webp", "noTop": true,
     "isCustom": true,
     "club": null,
-    "league": null
+    "league": null,
+    "history": [{"c": "Metz", "from": 1992, "to": 1998}, {"c": "Marseille", "from": 1998, "to": 2000}, {"c": "Arsenal", "from": 2000, "to": 2006}, {"c": "Villarreal", "from": 2006, "to": 2010}, {"c": "Aston Villa", "from": 2010, "to": 2011}, {"c": "FC Goa", "from": 2014, "to": 2014}]
   },
   {
     "n": "Serhou Guirassy", "ar": "سيرهو غيراسي",
@@ -4592,7 +4601,8 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-micha-l-essien-73s0cb.webp", "noTop": true,
     "isCustom": true,
     "club": null,
-    "league": null
+    "league": null,
+    "history": [{"c": "SC Bastia", "from": 2000, "to": 2003}, {"c": "Lyon", "from": 2003, "to": 2005}, {"c": "Chelsea", "from": 2005, "to": 2012}, {"c": "Real Madrid", "from": 2012, "to": 2013}, {"c": "Chelsea", "from": 2013, "to": 2014}, {"c": "Milan", "from": 2014, "to": 2015}, {"c": "Panathinaikos", "from": 2015, "to": 2016}, {"c": "Persib Bandung", "from": 2017, "to": 2018}, {"c": "Sabail", "from": 2019, "to": 2020}]
   },
   {
     "n": "Nico González", "ar": "نيكو جونزاليس",
@@ -4618,7 +4628,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-nico-gonz-lez-r7kxe2.webp", "noTop": true,
     "isCustom": true,
     "club": "Newcastle United",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 24,
+    "history": [{"c": "Barça Atlètic", "from": 2018, "to": 2019}, {"c": "Barça Atlètic", "from": 2020, "to": 2021}, {"c": "Barcelona", "from": 2021, "to": 2022}, {"c": "Valencia", "from": 2022, "to": 2023}, {"c": "Barcelona", "from": 2023, "to": 2023}, {"c": "FC Porto", "from": 2023, "to": 2025}, {"c": "Manchester City", "from": 2025, "to": 2026}, {"c": "Newcastle United", "from": 2026, "to": null}]
   },
   {
     "n": "Nico Williams", "ar": "نيكو ويليامز",
@@ -5339,7 +5351,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-theo-hern-ndez-aeota.webp", "noTop": true,
     "isCustom": true,
     "club": "Al Hilal",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 29,
+    "history": [{"c": "Atlético Madrid", "from": 2015, "to": 2016}, {"c": "Deportivo Alavés", "from": 2016, "to": 2017}, {"c": "Atlético Madrid", "from": 2017, "to": 2017}, {"c": "Real Madrid", "from": 2017, "to": 2018}, {"c": "Real Sociedad", "from": 2018, "to": 2019}, {"c": "Real Madrid", "from": 2019, "to": 2019}, {"c": "Milan", "from": 2019, "to": 2025}, {"c": "Al Hilal", "from": 2025, "to": null}]
   },
   {
     "n": "Unai Simón", "ar": "أوناي سيمون",
@@ -5706,7 +5720,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-sancet-nlwudf.webp", "noTop": true,
     "isCustom": true,
     "club": "Athletic Club",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 26,
+    "history": [{"c": "Athletic Club B", "from": 2018, "to": 2020}, {"c": "Athletic Club", "from": 2019, "to": null}]
   },
   {
     "n": "Sergej Milinković-Savić", "ar": "سيرجي ميلينكوفيتش-سافيتش",
@@ -5928,7 +5944,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-balde-1l77thn.webp", "noTop": true,
     "isCustom": true,
     "club": "Barcelona",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 23,
+    "history": [{"c": "Barça Atlètic", "from": 2020, "to": 2022}, {"c": "Barcelona", "from": 2021, "to": null}]
   },
   {
     "n": "Benjamin White", "ar": "بنجامين وايت",
@@ -6487,7 +6505,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-zubimendi-1uwdito.webp", "noTop": true,
     "isCustom": true,
     "club": "Arsenal",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 27,
+    "history": [{"c": "Real Sociedad B", "from": 2017, "to": 2020}, {"c": "Real Sociedad", "from": 2019, "to": 2025}, {"c": "Arsenal", "from": 2025, "to": null}]
   },
   {
     "n": "Álex Remiro", "ar": "أليكس ريميرو",
@@ -7362,7 +7382,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-giuliano-8gay7t.webp", "noTop": true,
     "isCustom": true,
     "club": "Atlético Madrid",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 23,
+    "history": [{"c": "Atlético Madrileño", "from": 2021, "to": 2022}, {"c": "Atlético Madrid", "from": 2021, "to": 2022}, {"c": "Real Zaragoza", "from": 2022, "to": 2023}, {"c": "Deportivo Alavés", "from": 2023, "to": 2024}, {"c": "Atlético Madrid", "from": 2024, "to": null}]
   },
   {
     "n": "Ivan Perišić", "ar": "إيفان بيريسيك",
@@ -7639,7 +7661,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-ferm-n-10700ga.webp", "noTop": true,
     "isCustom": true,
     "club": "Barcelona",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 23,
+    "history": [{"c": "Barça Atlètic", "from": 2022, "to": 2022}, {"c": "Linares Deportivo", "from": 2022, "to": 2023}, {"c": "Barça Atlètic", "from": 2023, "to": 2024}, {"c": "Barcelona", "from": 2023, "to": null}]
   },
   {
     "n": "Bryan Mbeumo", "ar": "بريان مبيومو",
@@ -7747,7 +7771,9 @@ window.GG_CUSTOM_PLAYERS = [
     "art": "./assets/custom-cards/custom-luis-d-az-1s2skxu.webp", "noTop": true,
     "isCustom": true,
     "club": "Bayern Munich",
-    "league": "Bundesliga"
+    "league": "Bundesliga",
+    "age": 29,
+    "history": [{"c": "Barranquilla FC", "from": 2016, "to": 2017}, {"c": "Junior FC", "from": 2017, "to": 2019}, {"c": "FC Porto", "from": 2019, "to": 2022}, {"c": "Liverpool", "from": 2022, "to": 2025}, {"c": "Bayern München", "from": 2025, "to": null}]
   },
   {
     "n": "Mateo Kovačić", "ar": "ماتيو كوفاسيك",
@@ -8279,21 +8305,21 @@ window.GG_CUSTOM_PLAYERS = [
   },
   {"n": "Dean Henderson", "ar": "ديان هينديرسون", "p": "G", "role": "GK", "alt": [], "nat": "England", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dean-henderson.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League","age":29,"history":[{"c":"Manchester United","from":2015,"to":2023},{"c":"Stockport County","from":2016,"to":2016},{"c":"Grimsby Town","from":2016,"to":2017},{"c":"Shrewsbury Town","from":2017,"to":2018},{"c":"Sheffield United","from":2018,"to":2019},{"c":"Sheffield United","from":2019,"to":2020},{"c":"Nottingham Forest","from":2022,"to":2023},{"c":"Crystal Palace","from":2023,"to":null}]},
   {"n": "Jean-Philippe Mateta", "ar": "جيان فيليبي ماتيتا", "p": "F", "role": "ST", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jean-philippe-mateta.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Crystal Palace", "league": "Premier League","age":29,"history":[{"c":"Châteauroux","from":2015,"to":2016},{"c":"Lyon","from":2016,"to":2018},{"c":"Le Havre","from":2017,"to":2018},{"c":"Mainz 05","from":2018,"to":2022},{"c":"Crystal Palace","from":2021,"to":2022},{"c":"Crystal Palace","from":2022,"to":null}]},
-  {"n": "Konstantinos Fortounis", "ar": "كونستانتينوس فورتونيس", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece"},
+  {"n": "Konstantinos Fortounis", "ar": "كونستانتينوس فورتونيس", "p": "M", "role": "CDM", "alt": [], "nat": "Greece", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konstantinos-fortounis.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece","age":34,"history":[{"c":"A.O. Trikala","from":2009,"to":2010},{"c":"Asteras Tripolis","from":2010,"to":2011},{"c":"Kaiserslautern","from":2011,"to":2014},{"c":"Olympiacos","from":2014,"to":2024},{"c":"Olympiakos CFP II","from":2022,"to":2023},{"c":"Al Khaleej","from":2024,"to":2026},{"c":"Olympiacos","from":2026,"to":null}]},
   {"n": "Remo Freuler", "ar": "ريمو فريولير", "p": "M", "role": "CDM", "alt": [], "nat": "Switzerland", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-remo-freuler.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Olympiacos", "league": "Super League Greece","age":34,"history":[{"c":"Winterthur","from":2009,"to":2010},{"c":"Grasshoppers","from":2010,"to":2011},{"c":"Winterthur","from":2011,"to":2014},{"c":"Luzern","from":2014,"to":2016},{"c":"Atalanta","from":2016,"to":2022},{"c":"Nottingham Forest","from":2022,"to":2024},{"c":"Bologna","from":2023,"to":2024},{"c":"Bologna","from":2024,"to":2026},{"c":"Olympiacos","from":2026,"to":null}]},
   {"n": "Jonathan Burkardt", "ar": "جوناتان بوركاردت", "p": "F", "role": "ST", "alt": [], "nat": "Germany", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-jonathan-burkardt.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Eintracht Frankfurt", "league": "Bundesliga","age":26,"history":[{"c":"Mainz 05","from":2018,"to":2025},{"c":"Mainz 05","from":2019,"to":2020},{"c":"Eintracht Frankfurt","from":2025,"to":null}]},
   {"n": "Riccardo Orsolini", "ar": "ريكاردو ورسوليني", "p": "M", "role": "RM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-riccardo-orsolini.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Bologna", "league": "Serie A","age":29,"history":[{"c":"Ascoli","from":2014,"to":2017},{"c":"Atalanta","from":2017,"to":2018},{"c":"Juventus","from":2017,"to":2019},{"c":"Bologna","from":2018,"to":2019},{"c":"Bologna","from":2019,"to":null}]},
   {"n": "Son Heung Min", "ar": "سون هيونج مين", "p": "F", "role": "LW", "alt": [], "nat": "Korea Republic", "era": "C", "r": 81, "ea_fc27": 81, "price": 2280000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-son-heung-min.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Los Angeles FC", "league": "MLS"},
   {"n": "Kaoru Mitoma", "ar": "كاورو ميتوما", "p": "M", "role": "LM", "alt": [], "nat": "Japan", "era": "C", "r": 81, "ea_fc27": 81, "price": 2280000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kaoru-mitoma.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Brighton", "league": "Premier League","age":29,"history":[{"c":"Kawasaki Frontale","from":2018,"to":2021},{"c":"Union SG","from":2021,"to":2022},{"c":"Brighton & Hove Albion","from":2021,"to":null}]},
   {"n": "Konrad Laimer", "ar": "كونراد لايمير", "p": "D", "role": "RB", "alt": [], "nat": "Austria", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-konrad-laimer.webp", "noTop": true, "stats": {"atk": 47, "mid": 64, "def": 85, "gk": 10}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga","age":29,"history":[{"c":"FC Liefering","from":2014,"to":2016},{"c":"Red Bull Salzburg","from":2014,"to":2017},{"c":"RB Leipzig","from":2017,"to":2023},{"c":"Bayern Munich","from":2023,"to":null}]},
-  {"n": "Kim Min Jae", "ar": "كيم مين جاي", "p": "D", "role": "CB", "alt": [], "nat": "Korea Republic", "era": "C", "r": 83, "ea_fc27": 83, "price": 2760000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kim-min-jae.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga"},
+  {"n": "Kim Min Jae", "ar": "كيم مين جاي", "p": "D", "role": "CB", "alt": [], "nat": "Korea Republic", "era": "C", "r": 83, "ea_fc27": 83, "price": 2760000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-kim-min-jae.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Bayern Munich", "league": "Bundesliga","age":30,"history":[{"c":"Gyeongju H & N","from":2016,"to":2016},{"c":"Jeonbuk Hyundai Motors FC","from":2017,"to":2019},{"c":"Beijing Guoan","from":2019,"to":2021},{"c":"Fenerbahçe","from":2021,"to":2022},{"c":"Napoli","from":2022,"to":2023},{"c":"Bayern München","from":2023,"to":null}]},
   {"n": "Rodrigo De Paul", "ar": "رودريجو دي بول", "p": "M", "role": "CM", "alt": [], "nat": "Argentina", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rodrigo-de-paul.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Inter Miami", "league": "MLS","age":32,"history":[{"c":"Racing Club","from":2012,"to":2014},{"c":"Valencia","from":2014,"to":2016},{"c":"Racing Club","from":2016,"to":2016},{"c":"Udinese","from":2016,"to":2021},{"c":"Atlético Madrid","from":2021,"to":2025},{"c":"Inter Miami","from":2025,"to":2025},{"c":"Inter Miami","from":2026,"to":null}]},
   {"n": "Mattia Zaccagni", "ar": "ماتيا زاكاجني", "p": "M", "role": "LM", "alt": [], "nat": "Italy", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mattia-zaccagni.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Lazio", "league": "Serie A","age":31,"history":[{"c":"Bellaria Igea","from":2012,"to":2014},{"c":"Hellas Verona","from":2013,"to":2014},{"c":"Venezia","from":2014,"to":2015},{"c":"Hellas Verona","from":2014,"to":2022},{"c":"Cittadella","from":2016,"to":2016},{"c":"Lazio","from":2021,"to":2022},{"c":"Lazio","from":2022,"to":null}]},
   {"n": "Mikel Oyarzabal", "ar": "ميكيل ويارزابال", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-oyarzabal.webp", "noTop": true, "stats": {"atk": 83, "mid": 73, "def": 39, "gk": 12}, "isCustom": true, "club": "Real Sociedad", "league": "LaLiga", "frame": {"zoom": 120, "x": 50, "y": 0.0},"age":29,"history":[{"c":"Real Sociedad","from":2015,"to":null}]},
   {"n": "Marc-André ter Stegen", "ar": "مارك أندريه تير شتيجن", "p": "G", "role": "GK", "alt": [], "nat": "Germany", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marc-andre-ter-stegen.webp", "noTop": true, "stats": {"atk": 7, "mid": 32, "def": 48, "gk": 82}, "isCustom": true, "club": "Ajax", "league": "Eredivisie","age":34,"history":[{"c":"Borussia Mönchengladbach","from":2010,"to":2014},{"c":"Barcelona","from":2014,"to":2026},{"c":"Girona","from":2026,"to":2026},{"c":"Ajax","from":2026,"to":null}]},
-  {"n": "Antony", "ar": "انتوني", "p": "F", "role": "RW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-antony.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Real Betis", "league": "LaLiga"},
+  {"n": "Antony", "ar": "انتوني", "p": "F", "role": "RW", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-antony.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Real Betis", "league": "LaLiga","age":26,"history":[{"c":"São Paulo","from":2018,"to":2020},{"c":"Ajax","from":2020,"to":2022},{"c":"Manchester United","from":2022,"to":2025},{"c":"Manchester United","from":2025,"to":2025},{"c":"Real Betis","from":2025,"to":2025},{"c":"Real Betis","from":2025,"to":null}]},
   {"n": "Murillo", "ar": "موريلو", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-murillo.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Nottingham Forest", "league": "Premier League","age":24,"history":[{"c":"Corinthians","from":2022,"to":2023},{"c":"Nottingham Forest","from":2023,"to":null}]},
-  {"n": "Trincão", "ar": "ترينكاو", "p": "M", "role": "CAM", "alt": [], "nat": "Portugal", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-trincao.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
+  {"n": "Trincão", "ar": "ترينكاو", "p": "M", "role": "CAM", "alt": [], "nat": "Portugal", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-trincao.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League","age":26,"history":[{"c":"Braga B","from":2015,"to":2019},{"c":"Braga","from":2018,"to":2020},{"c":"Barcelona","from":2020,"to":2021},{"c":"Wolverhampton Wanderers","from":2021,"to":2022},{"c":"Barcelona","from":2022,"to":2022},{"c":"Sporting CP","from":2022,"to":2023},{"c":"Sporting CP","from":2023,"to":2026},{"c":"Al Ahli","from":2026,"to":null}]},
   {"n": "Gerard Moreno", "ar": "جيرارد مورينو", "p": "F", "role": "ST", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-gerard-moreno.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Villarreal", "league": "LaLiga","age":34,"history":[{"c":"Villarreal","from":2012,"to":2015},{"c":"Mallorca","from":2013,"to":2014},{"c":"Espanyol","from":2015,"to":2018},{"c":"Villarreal","from":2018,"to":null}]},
   {"n": "Galeno", "ar": "جالينو", "p": "M", "role": "LM", "alt": [], "nat": "Brazil", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-galeno.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League","age":29,"history":[{"c":"Trindade","from":2015,"to":2016},{"c":"Grêmio Anápolis","from":2016,"to":2017},{"c":"Porto B","from":2016,"to":2017},{"c":"Porto","from":2017,"to":2019},{"c":"Portimonense","from":2018,"to":2018},{"c":"Rio Ave","from":2018,"to":2019},{"c":"Braga","from":2019,"to":2022},{"c":"Porto","from":2022,"to":2025},{"c":"Al-Ahli","from":2025,"to":null}]},
   {"n": "Danilo Pereira", "ar": "دانيلو بيريرا", "p": "D", "role": "CB", "alt": [], "nat": "Portugal", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-danilo-pereira.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Ittihad", "league": "Saudi Pro League","age":35,"history":[{"c":"Parma","from":2010,"to":2013},{"c":"Aris","from":2011,"to":2011},{"c":"Roda","from":2012,"to":2013},{"c":"Marítimo","from":2013,"to":2015},{"c":"Porto","from":2015,"to":2021},{"c":"Paris Saint-Germain","from":2020,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2024},{"c":"Al-Ittihad","from":2024,"to":null}]},
@@ -8301,14 +8327,14 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Mateo Retegui", "ar": "ماتيو ريتيجوي", "p": "F", "role": "ST", "alt": [], "nat": "Italy", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mateo-retegui.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League","age":27,"history":[{"c":"Boca Juniors","from":2018,"to":2023},{"c":"Estudiantes","from":2019,"to":2020},{"c":"Talleres","from":2020,"to":2021},{"c":"Tigre","from":2021,"to":2023},{"c":"Genoa","from":2023,"to":2024},{"c":"Atalanta","from":2024,"to":2025},{"c":"Al-Qadsiah","from":2025,"to":null}]},
   {"n": "Mohamed Simakan", "ar": "محمد سيماكان", "p": "D", "role": "CB", "alt": [], "nat": "France", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mohamed-simakan.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Al Nassr", "league": "Saudi Pro League","age":26,"history":[{"c":"Strasbourg","from":2019,"to":2021},{"c":"RB Leipzig","from":2021,"to":2024},{"c":"Al-Nassr","from":2024,"to":null}]},
   {"n": "Yannick Carrasco", "ar": "يانيك كاراسكو", "p": "F", "role": "LW", "alt": [], "nat": "Belgium", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-yannick-carrasco.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Al Shabab", "league": "Saudi Pro League","age":33,"history":[{"c":"Monaco","from":2012,"to":2015},{"c":"Atlético Madrid","from":2015,"to":2018},{"c":"Dalian Yifang","from":2018,"to":2020},{"c":"Atlético Madrid","from":2020,"to":2020},{"c":"Atlético Madrid","from":2020,"to":2023},{"c":"Al-Shabab","from":2023,"to":null}]},
-  {"n": "Ibañez", "ar": "يبانيز", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ibanez.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League"},
+  {"n": "Ibañez", "ar": "يبانيز", "p": "D", "role": "CB", "alt": [], "nat": "Brazil", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ibanez.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Al Ahli", "league": "Saudi Pro League","age":28,"history":[{"c":"Sergipe","from":2017,"to":2017},{"c":"Fluminense","from":2017,"to":2019},{"c":"Atalanta","from":2019,"to":2020},{"c":"Roma","from":2020,"to":2021},{"c":"Roma","from":2021,"to":2023},{"c":"Al Ahli","from":2023,"to":null}]},
   {"n": "Nacho Fernández", "ar": "ناتشو فرنانديز", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-nacho-fernandez.webp", "noTop": true, "stats": {"atk": 43, "mid": 60, "def": 81, "gk": 6}, "isCustom": true, "club": "Al Qadsiah", "league": "Saudi Pro League"},
   {"n": "Iago Aspas", "ar": "ياجو اسباس", "p": "F", "role": "RW", "alt": [], "nat": "Spain", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-iago-aspas.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Celta Vigo", "league": "LaLiga","age":39,"history":[{"c":"Celta","from":2008,"to":2013},{"c":"Liverpool","from":2013,"to":2015},{"c":"Sevilla","from":2014,"to":2015},{"c":"Celta","from":2015,"to":null}]},
   {"n": "Vangelis Pavlidis", "ar": "فانجيليس بافليديس", "p": "F", "role": "ST", "alt": [], "nat": "Greece", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vangelis-pavlidis.webp", "noTop": true, "stats": {"atk": 84, "mid": 73, "def": 37, "gk": 5}, "isCustom": true, "club": "Benfica", "league": "Liga Portugal","age":28,"history":[{"c":"VfL Bochum","from":2016,"to":2019},{"c":"AZ","from":2021,"to":2024},{"c":"Benfica","from":2024,"to":null}]},
   {"n": "Matthias Ginter", "ar": "ماتياس جينتير", "p": "D", "role": "CB", "alt": [], "nat": "Germany", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matthias-ginter.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Freiburg", "league": "Bundesliga","age":32,"history":[{"c":"SC Freiburg","from":2012,"to":2014},{"c":"Borussia Dortmund","from":2014,"to":2017},{"c":"Borussia Mönchengladbach","from":2017,"to":2022},{"c":"SC Freiburg","from":2022,"to":null}]},
   {"n": "Edmond Tapsoba", "ar": "يدموند تابسوبا", "p": "D", "role": "CB", "alt": [], "nat": "Burkina Faso", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-edmond-tapsoba.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga","age":27,"history":[{"c":"Salitas","from":2014,"to":2015},{"c":"US Ouagadougou","from":2015,"to":2017},{"c":"Leixões","from":2017,"to":2018},{"c":"Vitória de Guimarães","from":2019,"to":2020},{"c":"Bayer Leverkusen","from":2020,"to":null}]},
   {"n": "Aleix García", "ar": "أليكس غارسيا", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-aleix-garcia.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Bayer Leverkusen", "league": "Bundesliga","age":29,"history":[{"c":"Villarreal","from":2015,"to":2015},{"c":"Manchester City","from":2015,"to":2020},{"c":"Girona","from":2017,"to":2019},{"c":"Mouscron","from":2019,"to":2020},{"c":"Dinamo București","from":2020,"to":2021},{"c":"Eibar","from":2021,"to":2021},{"c":"Girona","from":2021,"to":2024},{"c":"Bayer Leverkusen","from":2024,"to":null}]},
-  {"n": "Grimaldo", "ar": "جريمالدو", "p": "M", "role": "LM", "alt": [], "nat": "Spain", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-grimaldo.webp", "noTop": true, "stats": {"atk": 78, "mid": 86, "def": 63, "gk": 10}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga"},
+  {"n": "Grimaldo", "ar": "جريمالدو", "p": "M", "role": "LM", "alt": [], "nat": "Spain", "era": "C", "r": 85, "ea_fc27": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-grimaldo.webp", "noTop": true, "stats": {"atk": 78, "mid": 86, "def": 63, "gk": 10}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga","age":31,"history":[{"c":"Barça Atlètic","from":2011,"to":2016},{"c":"Barcelona","from":2014,"to":2014},{"c":"Benfica","from":2016,"to":2023},{"c":"Bayer Leverkusen","from":2023,"to":2026},{"c":"Atlético Madrid","from":2026,"to":null}]},
   {"n": "Ademola Lookman", "ar": "اديمولا لوكمان", "p": "F", "role": "ST", "alt": [], "nat": "Nigeria", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ademola-lookman.webp", "noTop": true, "stats": {"atk": 85, "mid": 74, "def": 38, "gk": 6}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga","age":29,"history":[{"c":"Charlton Athletic","from":2015,"to":2017},{"c":"Everton","from":2017,"to":2019},{"c":"RB Leipzig","from":2018,"to":2018},{"c":"RB Leipzig","from":2019,"to":2022},{"c":"Fulham","from":2020,"to":2021},{"c":"Leicester City","from":2021,"to":2022},{"c":"Atalanta","from":2022,"to":2026},{"c":"Atlético Madrid","from":2026,"to":null}]},
   {"n": "Morten Hjulmand", "ar": "مورتين هجولماند", "p": "M", "role": "CDM", "alt": [], "nat": "Denmark", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-morten-hjulmand.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga","age":27,"history":[{"c":"Admira Wacker","from":2018,"to":2020},{"c":"Lecce","from":2021,"to":2023},{"c":"Sporting CP","from":2023,"to":2026},{"c":"Atlético Madrid","from":2026,"to":null}]},
   {"n": "Pablo Barrios", "ar": "بابلو باريوس", "p": "M", "role": "CM", "alt": [], "nat": "Spain", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-pablo-barrios.webp", "noTop": true, "stats": {"atk": 76, "mid": 84, "def": 61, "gk": 8}, "isCustom": true, "club": "Atlético Madrid", "league": "LaLiga","age":23,"history":[{"c":"Atlético Madrid","from":2022,"to":null}]},
@@ -8319,14 +8345,14 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Ivan Provedel", "ar": "إيفان بروفيديل", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-ivan-provedel.webp", "noTop": true, "stats": {"atk": 8, "mid": 33, "def": 49, "gk": 83}, "isCustom": true, "club": "Inter Milan", "league": "Serie A","age":32,"history":[{"c":"Pisa","from":2013,"to":2014},{"c":"Chievo","from":2013,"to":2017},{"c":"Perugia","from":2014,"to":2015},{"c":"Modena","from":2015,"to":2016},{"c":"Pro Vercelli","from":2016,"to":2017},{"c":"Empoli","from":2017,"to":2020},{"c":"Juve Stabia","from":2020,"to":2020},{"c":"Spezia","from":2020,"to":2022},{"c":"Lazio","from":2022,"to":2026},{"c":"Inter Milan","from":2026,"to":null}]},
   {"n": "Manuel Akanji", "ar": "مانويل اكانجي", "p": "D", "role": "CB", "alt": [], "nat": "Switzerland", "era": "C", "r": 83, "ea_fc27": 83, "price": 2300000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-akanji.webp", "noTop": true, "stats": {"atk": 45, "mid": 62, "def": 83, "gk": 8}, "isCustom": true, "club": "Inter Milan", "league": "Serie A","age":31,"history":[{"c":"FC Winterthur","from":2014,"to":2015},{"c":"FC Basel","from":2015,"to":2018},{"c":"Borussia Dortmund","from":2018,"to":2022},{"c":"Manchester City","from":2022,"to":2026},{"c":"Inter Milan","from":2025,"to":2026},{"c":"Inter Milan","from":2026,"to":null}]},
   {"n": "John Stones", "ar": "جون ستونيس", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "C", "r": 82, "ea_fc27": 82, "price": 2640000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-john-stones.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Inter Milan", "league": "Serie A","age":32,"history":[{"c":"Barnsley","from":2012,"to":2013},{"c":"Everton","from":2013,"to":2016},{"c":"Manchester City","from":2016,"to":2026},{"c":"Inter Milan","from":2026,"to":null}]},
-  {"n": "André-Franck Zambo Anguissa", "ar": "اندري فرانك زامبو انجويسا", "p": "M", "role": "CM", "alt": [], "nat": "Cameroon", "era": "C", "r": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-andre-franck-zambo-anguissa.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 7.2}},
+  {"n": "André-Franck Zambo Anguissa", "ar": "اندري فرانك زامبو انجويسا", "p": "M", "role": "CM", "alt": [], "nat": "Cameroon", "era": "C", "r": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-andre-franck-zambo-anguissa.webp", "noTop": true, "stats": {"atk": 75, "mid": 86, "def": 61, "gk": 12}, "isCustom": true, "club": "Napoli", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 7.2},"age":31,"history":[{"c":"Reims","from":2014,"to":2015},{"c":"Marseille B","from":2015,"to":2016},{"c":"Marseille","from":2015,"to":2018},{"c":"Fulham","from":2018,"to":2019},{"c":"Villarreal","from":2019,"to":2020},{"c":"Fulham","from":2020,"to":2021},{"c":"Napoli","from":2021,"to":2022},{"c":"Napoli","from":2022,"to":null}]},
   {"n": "Alex Meret", "ar": "أليكس ميريت", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-alex-meret.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Napoli", "league": "Serie A","age":29,"history":[{"c":"Udinese","from":2015,"to":2018},{"c":"SPAL","from":2016,"to":2017},{"c":"SPAL","from":2017,"to":2018},{"c":"Napoli","from":2018,"to":null}]},
   {"n": "Manuel Locatelli", "ar": "مانويل لوكاتيلي", "p": "M", "role": "CDM", "alt": [], "nat": "Italy", "era": "C", "r": 84, "ea_fc27": 84, "price": 2400000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-manuel-locatelli.webp", "noTop": true, "stats": {"atk": 77, "mid": 85, "def": 62, "gk": 9}, "isCustom": true, "club": "Juventus", "league": "Serie A","age":28,"history":[{"c":"AC Milan","from":2016,"to":2019},{"c":"Sassuolo","from":2018,"to":2019},{"c":"Sassuolo","from":2019,"to":2023},{"c":"Juventus","from":2021,"to":2023},{"c":"Juventus","from":2023,"to":null}]},
   {"n": "Mattéo Guendouzi", "ar": "ماتيو جويندوزي", "p": "M", "role": "CDM", "alt": [], "nat": "France", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-matteo-guendouzi.webp", "noTop": true, "stats": {"atk": 74, "mid": 82, "def": 59, "gk": 6}, "isCustom": true, "club": "Fenerbahçe", "league": "Super Lig","age":27,"history":[{"c":"Lorient","from":2016,"to":2018},{"c":"Arsenal","from":2018,"to":2022},{"c":"Hertha BSC","from":2020,"to":2021},{"c":"Marseille","from":2021,"to":2022},{"c":"Marseille","from":2022,"to":2024},{"c":"Lazio","from":2023,"to":2024},{"c":"Lazio","from":2024,"to":2026},{"c":"Fenerbahçe","from":2026,"to":null}]},
   {"n": "Marco Carnesecchi", "ar": "ماركو كارنيسيكي", "p": "G", "role": "GK", "alt": [], "nat": "Italy", "era": "C", "r": 86, "ea_fc27": 86, "price": 2600000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-marco-carnesecchi.webp", "noTop": true, "stats": {"atk": 11, "mid": 36, "def": 52, "gk": 86}, "isCustom": true, "club": "Atalanta", "league": "Serie A","age":26,"history":[{"c":"Trapani","from":2019,"to":2020},{"c":"Atalanta","from":2019,"to":2021},{"c":"Cremonese","from":2021,"to":2023}]},
   {"n": "Rui Silva", "ar": "روي سيلفا", "p": "G", "role": "GK", "alt": [], "nat": "Portugal", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-rui-silva.webp", "noTop": true, "stats": {"atk": 6, "mid": 31, "def": 47, "gk": 81}, "isCustom": true, "club": "Sporting CP", "league": "Liga Portugal","age":32,"history":[{"c":"Betis","from":2021,"to":2025},{"c":"Sporting CP","from":2025,"to":2025},{"c":"Sporting CP","from":2025,"to":null}]},
   {"n": "Stefan de Vrij", "ar": "ستيفان دي فريج", "p": "D", "role": "CB", "alt": [], "nat": "Netherlands", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-stefan-de-vrij.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Panathinaikos", "league": "Super League Greece","age":34,"history":[{"c":"Feyenoord","from":2009,"to":2014},{"c":"Lazio","from":2014,"to":2018},{"c":"Inter Milan","from":2018,"to":2026},{"c":"Panathinaikos","from":2026,"to":null}]},
-  {"n": "Vivian", "ar": "فيفيان", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vivian.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Athletic Club", "league": "LaLiga"},
+  {"n": "Vivian", "ar": "فيفيان", "p": "D", "role": "CB", "alt": [], "nat": "Spain", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-vivian.webp", "noTop": true, "stats": {"atk": 44, "mid": 61, "def": 82, "gk": 7}, "isCustom": true, "club": "Athletic Club", "league": "LaLiga","age":27,"history":[{"c":"Athletic Club B","from":2017,"to":2020},{"c":"Athletic Club","from":2018,"to":2020},{"c":"CD Mirandés","from":2020,"to":2021},{"c":"Athletic Club","from":2021,"to":null}]},
   {"n": "Mile Svilar", "ar": "ميلي سفيلار", "p": "G", "role": "GK", "alt": [], "nat": "Serbia", "era": "C", "r": 85, "price": 2500000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-mile-svilar.webp", "noTop": true, "stats": {"atk": 13, "mid": 34, "def": 51, "gk": 84}, "isCustom": true, "club": "AS Roma", "league": "Serie A", "frame": {"zoom": 120, "x": 50, "y": 0.0},"age":27,"history":[{"c":"Anderlecht","from":2016,"to":2017},{"c":"Benfica","from":2017,"to":2022},{"c":"Roma","from":2022,"to":null}]},
   {"n": "Orkun Kökçü", "ar": "وركون كوكو", "p": "M", "role": "CM", "alt": [], "nat": "Türkiye", "era": "C", "r": 82, "ea_fc27": 82, "price": 2200000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-orkun-kokcu.webp", "noTop": true, "stats": {"atk": 75, "mid": 83, "def": 60, "gk": 7}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig","age":25,"history":[{"c":"Feyenoord","from":2018,"to":2023},{"c":"Benfica","from":2023,"to":2026},{"c":"Beşiktaş","from":2025,"to":2026},{"c":"Beşiktaş","from":2026,"to":null}]},
   {"n": "Dušan Vlahović", "ar": "دوسان فلاهوفيك", "p": "F", "role": "ST", "alt": [], "nat": "Serbia", "era": "C", "r": 81, "ea_fc27": 81, "price": 1900000, "suggestedPrice": null, "rarity": "gold", "isIcon": false, "art": "./assets/custom-cards/custom-dusan-vlahovic.webp", "noTop": true, "stats": {"atk": 83, "mid": 72, "def": 36, "gk": 4}, "isCustom": true, "club": "Beşiktaş", "league": "Super Lig","age":26,"history":[{"c":"Partizan","from":2016,"to":2018},{"c":"Fiorentina","from":2018,"to":2022},{"c":"Juventus","from":2022,"to":2026},{"c":"Beşiktaş","from":2026,"to":null}]},
@@ -8905,7 +8931,8 @@ window.GG_CUSTOM_PLAYERS = [
     "club": "Real Madrid",
     "league": "LaLiga",
     "age": 27,
-    "history": [{"c": "Monaco", "from": 2015, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2017, "to": 2024}]
+    "history": [{"c": "Monaco", "from": 2015, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2017, "to": 2024}],
+    "history": [{"c": "Monaco", "from": 2015, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2017, "to": 2024}, {"c": "Real Madrid", "from": 2024, "to": null}]
   },
   {
     "n": "Álvaro Valles", "ar": "الفارو فاليس",
@@ -9033,7 +9060,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Real Betis",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 25,
+    "history": [{"c": "Flamengo", "from": 2020, "to": 2021}, {"c": "RB Bragantino", "from": 2021, "to": 2021}, {"c": "RB Bragantino", "from": 2022, "to": 2023}, {"c": "Napoli", "from": 2023, "to": 2024}, {"c": "Real Betis", "from": 2024, "to": 2025}, {"c": "Real Betis", "from": 2025, "to": null}]
   },
   {
     "n": "Marc Bartra", "ar": "مارك بارترا",
@@ -9109,7 +9138,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Real Betis",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 22,
+    "history": [{"c": "Betis Deportivo Balompie", "from": 2021, "to": 2025}, {"c": "Real Betis", "from": 2024, "to": null}]
   },
   {
     "n": "Valentín Gómez", "ar": "فالينتين جوميز",
@@ -9783,7 +9814,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Sevilla",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 24,
+    "history": [{"c": "UE Cornellà", "from": 2018, "to": 2019}, {"c": "Barça Atlètic", "from": 2020, "to": 2022}, {"c": "Racing Santander", "from": 2022, "to": 2024}, {"c": "Sevilla", "from": 2024, "to": null}]
   },
   {
     "n": "Giorgi Kochorashvili", "ar": "جيورجي كوتشوراشفيلي",
@@ -11349,7 +11382,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Athletic Club",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 31,
+    "history": [{"c": "Osasuna", "from": 2014, "to": 2017}, {"c": "Torino", "from": 2017, "to": 2020}, {"c": "Athletic Club", "from": 2020, "to": null}]
   },
   {
     "n": "Guruzeta", "ar": "جوروزيتا",
@@ -11373,7 +11408,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Athletic Club",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 30,
+    "history": [{"c": "Athletic Club B", "from": 2015, "to": 2020}, {"c": "Athletic Club", "from": 2018, "to": 2020}, {"c": "Sabadell", "from": 2020, "to": 2021}, {"c": "SD Amorebieta", "from": 2021, "to": 2022}, {"c": "Athletic Club", "from": 2022, "to": null}]
   },
   {
     "n": "Robert Navarro", "ar": "روبرت نافارو",
@@ -11484,7 +11521,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Athletic Club",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 25,
+    "history": [{"c": "CD Ariznabarra", "from": 2020, "to": 2021}, {"c": "CD San Ignacio", "from": 2021, "to": 2022}, {"c": "Deportivo Alavés II", "from": 2022, "to": 2024}, {"c": "Barakaldo", "from": 2024, "to": 2025}, {"c": "Athletic Club", "from": 2025, "to": null}]
   },
   {
     "n": "Álex Padilla", "ar": "أليكس باديلا",
@@ -11537,7 +11576,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Athletic Club",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 22,
+    "history": [{"c": "Bordeaux B", "from": 2021, "to": 2023}, {"c": "Bordeaux", "from": 2022, "to": 2023}, {"c": "Bordeaux B", "from": 2023, "to": 2023}, {"c": "Lugo", "from": 2023, "to": 2024}, {"c": "Bordeaux", "from": 2024, "to": 2024}, {"c": "Athletic Club B", "from": 2024, "to": 2025}, {"c": "Athletic Club", "from": 2025, "to": null}]
   },
   {
     "n": "Guido Rodríguez", "ar": "جويدو رودريجيز",
@@ -11644,7 +11685,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Villarreal",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 23,
+    "history": [{"c": "Las Palmas B", "from": 2019, "to": 2021}, {"c": "Las Palmas", "from": 2020, "to": 2025}, {"c": "UD Las Palmas III", "from": 2021, "to": 2021}, {"c": "Villarreal", "from": 2025, "to": null}]
   },
   {
     "n": "Nicolas Pépé", "ar": "نيكولاس بيبي",
@@ -11758,7 +11801,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Villarreal",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 33,
+    "history": [{"c": "Tenerife", "from": 2012, "to": 2014}, {"c": "Newcastle United", "from": 2014, "to": 2019}, {"c": "Leicester City", "from": 2019, "to": 2023}, {"c": "Real Betis", "from": 2023, "to": 2023}, {"c": "Real Betis", "from": 2023, "to": 2024}, {"c": "Villarreal", "from": 2024, "to": null}]
   },
   {
     "n": "Sergi Cardona", "ar": "سيرجي كاردونا",
@@ -12198,7 +12243,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Getafe CF",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 34,
+    "history": [{"c": "Coton Sport", "from": 2013, "to": 2014}, {"c": "Alcorcón", "from": 2014, "to": 2016}, {"c": "St.Truiden", "from": 2016, "to": 2017}, {"c": "Getafe", "from": 2017, "to": null}]
   },
   {
     "n": "Zaid Romero", "ar": "زايد روميرو",
@@ -12308,7 +12355,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Getafe CF",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 26,
+    "history": [{"c": "Sant Andreu", "from": 2019, "to": 2020}, {"c": "Girona", "from": 2020, "to": 2023}, {"c": "Girona FC II", "from": 2020, "to": 2023}, {"c": "Villarreal", "from": 2023, "to": 2023}, {"c": "Villarreal B", "from": 2023, "to": 2023}, {"c": "Villarreal", "from": 2023, "to": 2025}, {"c": "Getafe", "from": 2025, "to": 2025}, {"c": "Espanyol", "from": 2025, "to": 2026}, {"c": "Villarreal", "from": 2026, "to": 2026}, {"c": "Getafe", "from": 2026, "to": null}]
   },
   {
     "n": "Kiko Femenía", "ar": "كيكو فيمينيا",
@@ -12394,7 +12443,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Rayo Vallecano",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 34,
+    "history": [{"c": "San Fernando CD", "from": 2013, "to": 2013}, {"c": "Granada", "from": 2013, "to": 2014}, {"c": "Granada B", "from": 2013, "to": 2014}, {"c": "Racing Santander", "from": 2014, "to": 2015}, {"c": "Cádiz", "from": 2015, "to": 2016}, {"c": "Cádiz", "from": 2016, "to": 2018}, {"c": "Rayo Vallecano", "from": 2018, "to": null}]
   },
   {
     "n": "Andrei Rațiu", "ar": "اندري راتيو",
@@ -12528,7 +12579,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Rayo Vallecano",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 29,
+    "history": [{"c": "Ituano", "from": 2015, "to": 2016}, {"c": "Salernitana", "from": 2016, "to": 2017}, {"c": "Lazio", "from": 2017, "to": 2022}, {"c": "Real Betis", "from": 2022, "to": 2023}, {"c": "Al Ittihad", "from": 2023, "to": 2025}, {"c": "Marseille B", "from": 2025, "to": 2025}, {"c": "Marseille", "from": 2025, "to": 2025}, {"c": "Rayo Vallecano", "from": 2025, "to": null}]
   },
   {
     "n": "Iván Balliu", "ar": "إيفان باليو",
@@ -13752,7 +13805,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "AFC Bournemouth",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 23,
+    "history": [{"c": "Bristol City", "from": 2021, "to": 2023}, {"c": "AFC Bournemouth", "from": 2023, "to": null}]
   },
   {
     "n": "Adrien Truffert", "ar": "ادرين تروفيرت",
@@ -14030,7 +14085,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "AFC Bournemouth",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 24,
+    "history": [{"c": "Fleetwood Town", "from": 2018, "to": 2022}, {"c": "AFC Bournemouth", "from": 2022, "to": 2023}, {"c": "AFC Bournemouth", "from": 2023, "to": 2023}, {"c": "Heart of Midlothian", "from": 2023, "to": 2023}, {"c": "Blackburn Rovers", "from": 2023, "to": 2024}, {"c": "AFC Bournemouth", "from": 2024, "to": null}]
   },
   {
     "n": "Amine Adli", "ar": "أمين ادلي",
@@ -18475,7 +18532,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Everton",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 31,
+    "history": [{"c": "Millwall", "from": 2014, "to": 2015}, {"c": "Welling United", "from": 2015, "to": 2015}, {"c": "Millwall", "from": 2015, "to": 2016}, {"c": "Braintree Town", "from": 2016, "to": 2016}, {"c": "Millwall", "from": 2016, "to": 2018}, {"c": "Stevenage", "from": 2018, "to": 2018}, {"c": "AFC Wimbledon", "from": 2018, "to": 2019}, {"c": "Newport County", "from": 2019, "to": 2021}, {"c": "Salford City", "from": 2021, "to": 2023}, {"c": "Northampton Town", "from": 2023, "to": 2023}, {"c": "Wolverhampton Wanderers", "from": 2023, "to": 2025}, {"c": "Everton", "from": 2025, "to": null}]
   },
   {
     "n": "Robin Roefs", "ar": "روبين رويفس",
@@ -19976,7 +20035,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Aston Villa",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 20,
+    "history": [{"c": "Grêmio", "from": 2024, "to": 2026}, {"c": "Aston Villa", "from": 2026, "to": null}]
   },
   {
     "n": "Modou Kéba Cissé", "ar": "مودو كيبا سيسي",
@@ -20055,7 +20116,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Aston Villa",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 17,
+    "history": [{"c": "Metz B", "from": 2025, "to": 2026}, {"c": "Metz", "from": 2025, "to": 2026}, {"c": "Aston Villa", "from": 2026, "to": null}]
   },
   {
     "n": "Bart Verbruggen", "ar": "بارت فيربروجين",
@@ -20527,7 +20590,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Brighton",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 22,
+    "history": [{"c": "Asante Kotoko SC", "from": 2020, "to": 2023}, {"c": "Nordsjælland", "from": 2023, "to": 2024}, {"c": "Brighton & Hove Albion", "from": 2024, "to": 2024}, {"c": "Feyenoord", "from": 2024, "to": 2025}, {"c": "Brighton & Hove Albion", "from": 2025, "to": 2025}, {"c": "Auxerre", "from": 2025, "to": 2026}, {"c": "Birmingham City", "from": 2026, "to": 2026}, {"c": "Brighton & Hove Albion", "from": 2026, "to": null}]
   },
   {
     "n": "Malick Yalcouyé", "ar": "ماليك يالكوي",
@@ -21740,7 +21805,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Liverpool",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 22,
+    "history": [{"c": "Liverpool", "from": 2023, "to": 2025}, {"c": "Ajax", "from": 2025, "to": 2026}]
   },
   {
     "n": "Trey Nyoni", "ar": "تري نيوني",
@@ -22014,7 +22081,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Manchester United",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 24,
+    "history": [{"c": "Atalanta", "from": 2019, "to": 2021}, {"c": "Manchester United", "from": 2021, "to": 2022}, {"c": "Manchester United", "from": 2022, "to": 2022}, {"c": "Rangers", "from": 2022, "to": 2022}, {"c": "Sunderland", "from": 2022, "to": 2023}, {"c": "Manchester United", "from": 2023, "to": null}]
   },
   {
     "n": "Patrick Dorgu", "ar": "باتريك دورجو",
@@ -22372,7 +22441,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Manchester United",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 19,
+    "history": [{"c": "Manchester United", "from": 2024, "to": null}]
   },
   {
     "n": "Marcos Senesi", "ar": "ماركوس سينيسي",
@@ -22509,7 +22580,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Tottenham Hotspur",
-    "league": "Premier League"
+    "league": "Premier League",
+    "age": 32,
+    "history": [{"c": "Queen's Park", "from": 2012, "to": 2013}, {"c": "Dundee United", "from": 2013, "to": 2014}, {"c": "Hull City", "from": 2014, "to": 2017}, {"c": "Liverpool", "from": 2017, "to": 2026}, {"c": "Tottenham Hotspur", "from": 2026, "to": null}]
   },
   {
     "n": "Destiny Udogie", "ar": "ديستيني ودوجي",
@@ -23819,7 +23892,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "AC Milan",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 24,
+    "history": [{"c": "Valencia B", "from": 2019, "to": 2022}, {"c": "Valencia", "from": 2020, "to": 2023}, {"c": "Milan", "from": 2023, "to": 2025}, {"c": "Atalanta", "from": 2025, "to": 2026}, {"c": "Milan", "from": 2026, "to": null}]
   },
   {
     "n": "Filippo Terracciano", "ar": "فيليبو تيراكسيانو",
@@ -24866,7 +24941,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Napoli",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 23,
+    "history": [{"c": "Capivariano", "from": 2021, "to": 2021}, {"c": "Corinthians", "from": 2022, "to": 2025}, {"c": "Hellas Verona", "from": 2025, "to": 2026}, {"c": "Napoli", "from": 2026, "to": null}]
   },
   {
     "n": "Antonio Vergara", "ar": "انتونيو فيرجارا",
@@ -25440,7 +25517,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Lazio",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 25,
+    "history": [{"c": "FC Midtjylland", "from": 2019, "to": 2023}, {"c": "Lazio", "from": 2023, "to": null}]
   },
   {
     "n": "Josip Šutalo", "ar": "جوسيب سوتالو",
@@ -26563,7 +26642,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Fiorentina",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 21,
+    "history": [{"c": "Real Madrid Castilla", "from": 2021, "to": 2021}, {"c": "Real Madrid Castilla", "from": 2022, "to": 2023}, {"c": "Milan", "from": 2023, "to": 2024}, {"c": "Milan", "from": 2024, "to": 2025}, {"c": "Milan Futuro", "from": 2024, "to": 2025}, {"c": "AFC Bournemouth", "from": 2025, "to": 2026}, {"c": "AFC Bournemouth", "from": 2026, "to": 2026}, {"c": "Fiorentina", "from": 2026, "to": 2027}, {"c": "AFC Bournemouth", "from": 2027, "to": null}]
   },
   {
     "n": "Franco Mastantuono", "ar": "فرانكو ماستانتونو",
@@ -27550,7 +27631,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Como",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 32,
+    "history": [{"c": "Alcorcón", "from": 2014, "to": 2014}, {"c": "Rayo Vallecano B", "from": 2014, "to": 2015}, {"c": "Guijuelo", "from": 2015, "to": 2016}, {"c": "Fuenlabrada", "from": 2016, "to": 2017}, {"c": "Fuenlabrada", "from": 2017, "to": 2018}, {"c": "Tenerife", "from": 2018, "to": 2020}, {"c": "Granada", "from": 2020, "to": 2022}, {"c": "Getafe", "from": 2022, "to": 2026}, {"c": "Como", "from": 2026, "to": null}]
   },
   {
     "n": "Trevoh Chalobah", "ar": "تريفوه تشالوباه",
@@ -27658,7 +27741,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Como",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 25,
+    "history": [{"c": "Rennes B", "from": 2018, "to": 2020}, {"c": "Rennes", "from": 2019, "to": 2020}, {"c": "Nice", "from": 2020, "to": 2020}, {"c": "Lausanne", "from": 2020, "to": 2021}, {"c": "Nice", "from": 2021, "to": 2022}, {"c": "Clermont Foot", "from": 2022, "to": 2022}, {"c": "Nice", "from": 2022, "to": 2023}, {"c": "Como", "from": 2023, "to": null}]
   },
   {
     "n": "Maxence Caqueret", "ar": "ماكسينسي كاكويريت",
@@ -27826,7 +27911,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Como",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 21,
+    "history": [{"c": "Betis Deportivo Balompie", "from": 2023, "to": 2025}, {"c": "Real Betis", "from": 2024, "to": 2025}, {"c": "Como", "from": 2025, "to": null}]
   },
   {
     "n": "Jacobo Ramón", "ar": "جاكوبو رامون",
@@ -28148,7 +28235,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Genoa",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 28,
+    "history": [{"c": "Cimarrones de Sonora", "from": 2017, "to": 2018}, {"c": "Monterrey", "from": 2018, "to": 2019}, {"c": "Pumas", "from": 2020, "to": 2021}, {"c": "Pumas", "from": 2021, "to": 2021}, {"c": "Genoa", "from": 2021, "to": 2022}, {"c": "Genoa", "from": 2022, "to": 2022}, {"c": "Cremonese", "from": 2022, "to": 2023}, {"c": "Genoa", "from": 2023, "to": null}]
   },
   {
     "n": "Junior Messias", "ar": "جونيور ميسياس",
@@ -28584,7 +28673,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Sassuolo",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 28,
+    "history": [{"c": "Manchester City", "from": 2017, "to": 2018}, {"c": "NAC Breda", "from": 2018, "to": 2018}, {"c": "Manchester City", "from": 2018, "to": 2019}, {"c": "Nottingham Forest", "from": 2019, "to": 2020}, {"c": "Girona", "from": 2020, "to": 2021}, {"c": "Manchester City", "from": 2021, "to": 2021}, {"c": "Willem II", "from": 2021, "to": 2021}, {"c": "Adana Demirspor", "from": 2021, "to": 2022}, {"c": "Manchester City", "from": 2022, "to": 2022}, {"c": "Burnley", "from": 2022, "to": 2024}, {"c": "Ipswich Town", "from": 2024, "to": 2025}, {"c": "Sassuolo", "from": 2025, "to": 2026}, {"c": "Sassuolo", "from": 2026, "to": null}]
   },
   {
     "n": "Josh Doig", "ar": "جوش دويج",
@@ -29377,7 +29468,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Levante UD",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 25,
+    "history": [{"c": "Sevilla Atletico", "from": 2019, "to": 2022}, {"c": "Sevilla", "from": 2020, "to": 2022}, {"c": "Tenerife", "from": 2022, "to": 2023}, {"c": "Sevilla", "from": 2023, "to": 2023}, {"c": "Levante", "from": 2023, "to": null}]
   },
   {
     "n": "Alemão", "ar": "اليماو",
@@ -29401,7 +29494,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Rayo Vallecano",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 28,
+    "history": [{"c": "CA Metropolitano", "from": 2017, "to": 2017}, {"c": "Kyoto Sanga FC", "from": 2018, "to": 2018}, {"c": "Criciúma", "from": 2019, "to": 2019}, {"c": "Avaí", "from": 2020, "to": 2020}, {"c": "Grêmio Esportivo Juventus", "from": 2021, "to": 2021}, {"c": "Novo Hamburgo", "from": 2022, "to": 2022}, {"c": "Internacional", "from": 2022, "to": 2023}, {"c": "Real Oviedo", "from": 2023, "to": 2025}, {"c": "Pachuca", "from": 2025, "to": 2025}, {"c": "Internacional", "from": 2025, "to": 2025}, {"c": "Rayo Vallecano", "from": 2025, "to": null}]
   },
   {
     "n": "Raúl De Tomás", "ar": "راول دي توماس",
@@ -29425,7 +29520,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Rayo Vallecano",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 32,
+    "history": [{"c": "Real Madrid C", "from": 2012, "to": 2015}, {"c": "Real Madrid Castilla", "from": 2012, "to": 2015}, {"c": "Real Madrid", "from": 2014, "to": 2015}, {"c": "Córdoba", "from": 2015, "to": 2016}, {"c": "Real Valladolid", "from": 2016, "to": 2017}, {"c": "Real Madrid Castilla", "from": 2017, "to": 2017}, {"c": "Rayo Vallecano", "from": 2017, "to": 2018}, {"c": "Real Madrid", "from": 2018, "to": 2018}, {"c": "Rayo Vallecano", "from": 2018, "to": 2019}, {"c": "Benfica", "from": 2019, "to": 2020}, {"c": "Espanyol", "from": 2020, "to": 2022}, {"c": "Rayo Vallecano", "from": 2022, "to": 2025}, {"c": "Al-Wakrah", "from": 2025, "to": 2026}, {"c": "Rayo Vallecano", "from": 2026, "to": null}]
   },
   {
     "n": "Etienne Eto'o", "ar": "يتيني يتو و",
@@ -30006,7 +30103,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Deportivo La Coruna",
-    "league": "LaLiga"
+    "league": "LaLiga",
+    "age": 36,
+    "history": [{"c": "Mallorca B", "from": 2010, "to": 2011}, {"c": "Mallorca", "from": 2011, "to": 2011}, {"c": "Recreativo Huelva", "from": 2011, "to": 2012}, {"c": "Córdoba", "from": 2012, "to": 2012}, {"c": "Mallorca", "from": 2012, "to": 2014}, {"c": "Almería", "from": 2014, "to": 2017}, {"c": "Las Palmas", "from": 2017, "to": 2018}, {"c": "Deportivo Alavés", "from": 2018, "to": 2022}, {"c": "Fortuna Sittard", "from": 2022, "to": 2023}, {"c": "Deportivo A Coruña", "from": 2023, "to": null}]
   },
   {
     "n": "Marko Dmitrović", "ar": "ماركو دميتروفيك",
@@ -31584,7 +31683,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Monaco",
-    "league": "Ligue 1"
+    "league": "Ligue 1",
+    "age": 21,
+    "history": [{"c": "Jong Ajax", "from": 2023, "to": 2024}, {"c": "Sevilla", "from": 2024, "to": 2025}, {"c": "Sevilla Atletico", "from": 2024, "to": 2025}, {"c": "Monaco", "from": 2025, "to": null}]
   },
   {
     "n": "Paris Brunner", "ar": "باريس برونير",
@@ -34731,7 +34832,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Bayern Munich",
-    "league": "Bundesliga"
+    "league": "Bundesliga",
+    "age": 27,
+    "history": [{"c": "Júbilo Iwata", "from": 2017, "to": 2019}, {"c": "Nagoya Grampus", "from": 2019, "to": 2020}, {"c": "Júbilo Iwata", "from": 2020, "to": 2021}, {"c": "VfB Stuttgart II", "from": 2021, "to": 2021}, {"c": "VfB Stuttgart", "from": 2021, "to": 2022}, {"c": "VfB Stuttgart", "from": 2022, "to": 2024}, {"c": "Bayern München", "from": 2024, "to": null}]
   },
   {
     "n": "Lennart Karl", "ar": "لينارت كارل",
@@ -35274,7 +35377,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Borussia Dortmund",
-    "league": "Bundesliga"
+    "league": "Bundesliga",
+    "age": 21,
+    "history": [{"c": "Borussia Dortmund", "from": 2024, "to": 2024}, {"c": "Borussia Dortmund II", "from": 2024, "to": null}]
   },
   {
     "n": "Enzo dos Santos", "ar": "ينزو دوس سانتوس",
@@ -36594,7 +36699,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Mainz 05",
-    "league": "Bundesliga"
+    "league": "Bundesliga",
+    "age": 34,
+    "history": [{"c": "Jeonbuk Hyundai Motors FC", "from": 2014, "to": 2018}, {"c": "Holstein Kiel", "from": 2018, "to": 2021}, {"c": "Mainz 05", "from": 2021, "to": null}]
   },
   {
     "n": "Rani Khedira", "ar": "راني خيديرا",
@@ -37143,7 +37250,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Hamburger SV",
-    "league": "Bundesliga"
+    "league": "Bundesliga",
+    "age": 32,
+    "history": [{"c": "Lyngby", "from": 2011, "to": 2013}, {"c": "RB Leipzig", "from": 2013, "to": 2025}, {"c": "Hamburger SV", "from": 2025, "to": null}]
   },
   {
     "n": "Patson Daka", "ar": "باتسون داكا",
@@ -37278,7 +37387,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Ajax",
-    "league": "Eredivisie"
+    "league": "Eredivisie",
+    "age": 29,
+    "history": [{"c": "Silkeborg", "from": 2015, "to": 2015}, {"c": "Ajax", "from": 2016, "to": 2019}, {"c": "Jong Ajax", "from": 2018, "to": 2019}, {"c": "Nice", "from": 2019, "to": 2022}, {"c": "Sevilla", "from": 2022, "to": 2022}, {"c": "Hoffenheim", "from": 2023, "to": 2023}, {"c": "Anderlecht", "from": 2023, "to": 2025}, {"c": "Ajax", "from": 2025, "to": null}]
   },
   {
     "n": "Oscar Gloukh", "ar": "أوسكار جلوخ",
@@ -39049,7 +39160,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Al Hilal",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 35,
+    "history": [{"c": "Al Hilal", "from": 2011, "to": 2018}, {"c": "Villarreal", "from": 2018, "to": 2018}, {"c": "Al Hilal", "from": 2018, "to": 2023}, {"c": "Riyadh All-Star", "from": 2023, "to": 2023}]
   },
   {
     "n": "Crysencio Summerville", "ar": "كريسينسيو سوميرفيلي",
@@ -39604,7 +39717,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Al Ahli",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 21,
+    "history": [{"c": "Reims B", "from": 2021, "to": 2025}, {"c": "Reims", "from": 2023, "to": 2025}, {"c": "Al Ahli", "from": 2025, "to": null}]
   },
   {
     "n": "Eduard Spertsyan", "ar": "يدوارد سبيرتسيان",
@@ -39834,7 +39949,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Al Shabab",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 22,
+    "history": [{"c": "Al Ittihad", "from": 2023, "to": 2024}, {"c": "Al Kholood", "from": 2024, "to": 2025}, {"c": "Al Shabab", "from": 2025, "to": null}]
   },
   {
     "n": "Malang Sarr", "ar": "مالانج سار",
@@ -40026,7 +40143,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Neom",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 21,
+    "history": [{"c": "Reims", "from": 2023, "to": 2025}, {"c": "Reims B", "from": 2023, "to": 2025}, {"c": "Neom SC", "from": 2025, "to": null}]
   },
   {
     "n": "Idrissa Gueye", "ar": "يدريسا جاي",
@@ -40299,7 +40418,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Al Ettifaq",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 30,
+    "history": [{"c": "Fulham", "from": 2013, "to": 2016}, {"c": "Celtic", "from": 2016, "to": 2018}, {"c": "Lyon", "from": 2018, "to": 2021}, {"c": "Atlético Madrid", "from": 2021, "to": 2021}, {"c": "Lyon", "from": 2021, "to": 2023}, {"c": "Al-Ettifaq", "from": 2023, "to": null}]
   },
   {
     "n": "Rayane Messi", "ar": "راياني ميسي",
@@ -40529,7 +40650,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Al Kholood",
-    "league": "Saudi Pro League"
+    "league": "Saudi Pro League",
+    "age": 27,
+    "history": [{"c": "Blackburn Rovers", "from": 2019, "to": 2023}, {"c": "Sheffield Wednesday", "from": 2023, "to": 2024}, {"c": "Blackburn Rovers", "from": 2024, "to": 2025}, {"c": "Al Kholood", "from": 2025, "to": null}]
   },
   {
     "n": "Afimico Pululu", "ar": "افيميكو بولولو",
@@ -40838,7 +40961,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Benfica",
-    "league": "Liga Portugal"
+    "league": "Liga Portugal",
+    "age": 29,
+    "history": [{"c": "HB Køge", "from": 2016, "to": 2018}, {"c": "Sønderjyske", "from": 2018, "to": 2021}, {"c": "Slavia Prague", "from": 2021, "to": 2022}, {"c": "Benfica", "from": 2022, "to": null}]
   },
   {
     "n": "Jhon Durán", "ar": "جهون دوران",
@@ -41280,7 +41405,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Porto",
-    "league": "Liga Portugal"
+    "league": "Liga Portugal",
+    "age": 23,
+    "history": [{"c": "Vitória SC Guimarães II", "from": 2021, "to": 2024}, {"c": "Vitória de Guimarães", "from": 2022, "to": 2025}, {"c": "Juventus", "from": 2025, "to": 2025}, {"c": "FC Porto", "from": 2025, "to": null}]
   },
   {
     "n": "Pablo Rosario", "ar": "بابلو روساريو",
@@ -42967,7 +43094,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Braga",
-    "league": "Liga Portugal"
+    "league": "Liga Portugal",
+    "age": 27,
+    "history": [{"c": "FC København", "from": 2018, "to": 2022}, {"c": "Wolfsburg", "from": 2022, "to": 2026}, {"c": "Braga", "from": 2026, "to": null}]
   },
   {
     "n": "Gonçalo Paciência", "ar": "جونكالو باسينسيا",
@@ -44271,7 +44400,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Venezia",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 24,
+    "history": [{"c": "Inter", "from": 2020, "to": 2021}, {"c": "FC Volendam", "from": 2021, "to": 2023}, {"c": "Inter", "from": 2023, "to": 2023}, {"c": "Sampdoria", "from": 2023, "to": 2024}, {"c": "Inter", "from": 2024, "to": 2024}, {"c": "Venezia", "from": 2024, "to": 2025}, {"c": "Venezia", "from": 2025, "to": null}]
   },
   {
     "n": "John Yeboah", "ar": "جون يبواه",
@@ -44351,7 +44482,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "AS Roma",
-    "league": "Serie A"
+    "league": "Serie A",
+    "age": 25,
+    "history": [{"c": "Toulouse B", "from": 2018, "to": 2021}, {"c": "Toulouse", "from": 2019, "to": 2021}, {"c": "Toulouse", "from": 2021, "to": 2021}, {"c": "Borussia Mönchengladbach", "from": 2021, "to": 2021}, {"c": "Borussia Mönchengladbach", "from": 2021, "to": 2024}, {"c": "Roma", "from": 2024, "to": 2025}, {"c": "Roma", "from": 2025, "to": null}]
   },
   {
     "n": "Djibril Sidibé", "ar": "دجيبريل سيديبي",
@@ -45355,7 +45488,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Club Brugge",
-    "league": "1A Pro League"
+    "league": "1A Pro League",
+    "age": 22,
+    "history": [{"c": "Independiente del Valle", "from": 2022, "to": 2022}, {"c": "Club Brugge NXT", "from": 2022, "to": 2024}, {"c": "Club Brugge", "from": 2022, "to": null}]
   },
   {
     "n": "Carlos Forbs", "ar": "كارلوس فوربس",
@@ -45578,7 +45713,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "Club Brugge",
-    "league": "1A Pro League"
+    "league": "1A Pro League",
+    "age": 24,
+    "history": [{"c": "FC Seoul", "from": 2021, "to": 2023}, {"c": "FC Midtjylland", "from": 2023, "to": 2026}, {"c": "Club Brugge", "from": 2026, "to": null}]
   },
   {
     "n": "Hugo Vetlesen", "ar": "هوجو فيتليسين",
@@ -46360,7 +46497,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true,
     "club": "LASK",
-    "league": "Austrian Bundesliga"
+    "league": "Austrian Bundesliga",
+    "age": 28,
+    "history": [{"c": "San Francisco FC", "from": 2015, "to": 2018}, {"c": "LASK Juniors OÖ", "from": 2018, "to": 2020}, {"c": "LASK", "from": 2018, "to": 2021}, {"c": "Arminia Bielefeld", "from": 2021, "to": 2022}, {"c": "Arminia Bielefeld", "from": 2022, "to": 2023}, {"c": "LASK", "from": 2023, "to": null}]
   },
   {
     "n": "Xavier Mbuyamba", "ar": "كسافير مبويامبا",
@@ -47139,7 +47278,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Hirving Lozano", "ar": "هيرفينج لوزانو","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Mexico","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-hirving-lozano-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS","age":31,"history":[{"c":"Pachuca","from":2014,"to":2017},{"c":"PSV","from":2017,"to":2019},{"c":"Napoli","from":2019,"to":2023},{"c":"PSV","from":2023,"to":2024},{"c":"San Diego FC","from":2025,"to":2026},{"c":"LA Galaxy","from":2026,"to":null}]},
   {"n": "Maya Yoshida", "ar": "مايا يوشيدا","p": "D","role": "CB","alt": [],"nat": "Japan","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 29,"mid": 46,"def": 67,"gk": 1},"art": "./assets/custom-cards/custom-maya-yoshida-lag.webp","noTop": true,"isCustom": true,"club": "LA Galaxy","league": "MLS","age":38,"history":[{"c":"Nagoya Grampus","from":2007,"to":2010},{"c":"VVV-Venlo","from":2010,"to":2012},{"c":"Southampton","from":2012,"to":2020},{"c":"Sampdoria","from":2020,"to":2020},{"c":"Sampdoria","from":2020,"to":2022},{"c":"LA Galaxy","from":2023,"to":2026}]},
   {"n": "Matt Freese", "ar": "مات فريز","p": "G","role": "GK","alt": [],"nat": "United States","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 24,"def": 40,"gk": 74},"art": "./assets/custom-cards/custom-matt-freese-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS","age":28,"history":[{"c":"Bethlehem Steel","from":2017,"to":2017},{"c":"Philadelphia Union","from":2019,"to":2022},{"c":"New York City FC","from":2023,"to":null}]},
-  {"n": "Nicolás Fernández", "ar": "نيكولاس فرنانديز","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Argentina","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-nicolas-fernandez-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS"},
+  {"n": "Nicolás Fernández", "ar": "نيكولاس فرنانديز","p": "M","role": "CAM","alt": ["ST","CM"],"nat": "Argentina","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-nicolas-fernandez-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS","age":26,"history":[{"c":"San Lorenzo","from":2018,"to":2018},{"c":"San Lorenzo","from":2020,"to":2022},{"c":"Elche","from":2022,"to":2025},{"c":"New York City FC","from":2025,"to":null}]},
   {"n": "Matt Miazga", "ar": "مات ميازجا","p": "D","role": "CB","alt": [],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-matt-miazga-nyc.webp","noTop": true,"isCustom": true,"club": "New York City FC","league": "MLS","age":31,"history":[{"c":"New York Red Bulls","from":2013,"to":2015},{"c":"Vitesse","from":2016,"to":2018},{"c":"Chelsea","from":2016,"to":2022},{"c":"Nantes","from":2018,"to":2019},{"c":"Reading","from":2019,"to":2020},{"c":"Anderlecht","from":2020,"to":2021},{"c":"Alavés","from":2021,"to":2022},{"c":"FC Cincinnati","from":2022,"to":2026},{"c":"New York City FC","from":2026,"to":null}]},
   {"n": "Richie Laryea", "ar": "ريتشي لارييا","p": "M","role": "RM","alt": ["RB"],"nat": "Canada","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 65,"mid": 73,"def": 50,"gk": 1},"art": "./assets/custom-cards/custom-richie-laryea-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS","age":31,"history":[{"c":"Sigma FC","from":2015,"to":2015},{"c":"Orlando City B","from":2016,"to":2017},{"c":"Orlando City SC","from":2016,"to":2018},{"c":"Toronto FC","from":2019,"to":2021},{"c":"Toronto FC","from":2022,"to":2023},{"c":"Nottingham Forest","from":2022,"to":2024},{"c":"Vancouver Whitecaps FC","from":2023,"to":2023},{"c":"Toronto FC","from":2024,"to":null}]},
   {"n": "Theo Corbeanu", "ar": "تيو كوربيانو","p": "M","role": "RM","alt": ["LM","ST","RW"],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 59,"mid": 67,"def": 44,"gk": 1},"art": "./assets/custom-cards/custom-theo-corbeanu-tor.webp","noTop": true,"isCustom": true,"club": "Toronto FC","league": "MLS","age":24,"history":[{"c":"Toronto FC III","from":2018,"to":2018},{"c":"Sheffield Wednesday","from":2021,"to":2022},{"c":"Wolverhampton Wanderers","from":2021,"to":2024},{"c":"Milton Keynes Dons","from":2022,"to":2022},{"c":"Blackpool","from":2022,"to":2023},{"c":"Arminia Bielefeld","from":2023,"to":2023},{"c":"Grasshoppers","from":2023,"to":2024},{"c":"Granada","from":2024,"to":2026},{"c":"Toronto FC","from":2025,"to":2025},{"c":"Toronto FC","from":2026,"to":null}]},
@@ -47187,7 +47326,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Antony Alves Santos", "ar": "أنتوني ألفيس سانتوس","p": "M","role": "LM","alt": ["RM","LW","RW"],"nat": "Brazil","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-antony-alves-santos-por.webp","noTop": true,"isCustom": true,"club": "Portland Timbers","league": "MLS","age":25,"history":[{"c":"Joinville","from":2019,"to":2022},{"c":"Corinthians","from":2021,"to":2021},{"c":"Arouca","from":2021,"to":2022},{"c":"Arouca","from":2022,"to":2023},{"c":"Portland Timbers","from":2023,"to":null}]},
   {"n": "Nectarios Triantis", "ar": "نكتاريوس تريانتيس","p": "M","role": "CM","alt": ["CDM","CB"],"nat": "Greece","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 64,"mid": 72,"def": 49,"gk": 1},"art": "./assets/custom-cards/custom-nectarios-triantis-min.webp","noTop": true,"isCustom": true,"club": "Minnesota United","league": "MLS","history":[{"c":"Sydney FC NPL","from":2019,"to":2019},{"c":"Western Sydney Wanderers NPL","from":2020,"to":2022},{"c":"Western Sydney Wanderers","from":2021,"to":2022},{"c":"Central Coast Mariners","from":2022,"to":2023},{"c":"Sunderland","from":2023,"to":2025},{"c":"Hibernian","from":2024,"to":2024},{"c":"Hibernian","from":2024,"to":2025},{"c":"Minnesota United","from":2025,"to":null}]},
   {"n": "DeAndre Yedlin", "ar": "دي أندريه يدلين","p": "D","role": "RB","alt": ["RM","CB","RW"],"nat": "United States","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 30,"mid": 47,"def": 68,"gk": 1},"art": "./assets/custom-cards/custom-deandre-yedlin-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS","age":33,"history":[{"c":"Seattle Sounders FC","from":2013,"to":2014},{"c":"Tottenham Hotspur","from":2014,"to":2016},{"c":"Sunderland","from":2015,"to":2016},{"c":"Newcastle United","from":2016,"to":2021},{"c":"Galatasaray","from":2021,"to":2022},{"c":"Inter Miami","from":2022,"to":2024},{"c":"FC Cincinnati","from":2024,"to":2025},{"c":"Real Salt Lake","from":2025,"to":null}]},
-  {"n": "Luc De Fougerolles", "ar": "لوك دي فوجيرول","p": "D","role": "CB","alt": [],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 28,"mid": 45,"def": 66,"gk": 1},"art": "./assets/custom-cards/custom-luc-de-fougerolles-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS"},
+  {"n": "Luc De Fougerolles", "ar": "لوك دي فوجيرول","p": "D","role": "CB","alt": [],"nat": "Canada","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 28,"mid": 45,"def": 66,"gk": 1},"art": "./assets/custom-cards/custom-luc-de-fougerolles-rsl.webp","noTop": true,"isCustom": true,"club": "Real Salt Lake","league": "MLS","age":21,"history":[{"c":"Fulham","from":2023,"to":2024},{"c":"FCV Dender EH","from":2025,"to":2026},{"c":"Fulham","from":2026,"to":2026},{"c":"Real Salt Lake","from":2026,"to":2027},{"c":"Fulham","from":2027,"to":null}]},
   {"n": "Angus Gunn", "ar": "أنجوس جان","p": "G","role": "GK","alt": [],"nat": "Scotland","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 21,"def": 37,"gk": 71},"art": "./assets/custom-cards/custom-angus-gunn-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS","age":30,"history":[{"c":"Manchester City","from":2017,"to":2018},{"c":"Norwich City","from":2017,"to":2018},{"c":"Southampton","from":2018,"to":2021},{"c":"Stoke City","from":2020,"to":2021},{"c":"Norwich City","from":2021,"to":2025},{"c":"Nottingham Forest","from":2025,"to":2026},{"c":"San Jose Earthquakes","from":2026,"to":null}]},
   {"n": "Timo Werner", "ar": "تيمو فيرنر","p": "M","role": "LM","alt": ["ST","LW","CAM"],"nat": "Germany","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-timo-werner-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS","age":30,"history":[{"c":"VfB Stuttgart","from":2013,"to":2016},{"c":"RB Leipzig","from":2016,"to":2020},{"c":"Chelsea","from":2020,"to":2022},{"c":"RB Leipzig","from":2022,"to":2026},{"c":"Tottenham Hotspur","from":2024,"to":2025},{"c":"San Jose Earthquakes","from":2026,"to":null}]},
   {"n": "Ronaldo Vieira", "ar": "رونالدو فييرا","p": "M","role": "CDM","alt": ["CM"],"nat": "Guinea-Bissau","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 71,"def": 48,"gk": 1},"art": "./assets/custom-cards/custom-ronaldo-augusto-vieira-nan-sje.webp","noTop": true,"isCustom": true,"club": "San Jose Earthquakes","league": "MLS","age":28,"history":[{"c":"Leeds United","from":2016,"to":2018},{"c":"Sampdoria","from":2018,"to":2025},{"c":"Hellas Verona","from":2020,"to":2021},{"c":"Torino","from":2023,"to":2023},{"c":"San Jose Earthquakes","from":2025,"to":null}]},
@@ -47200,7 +47339,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Rafael Navarro Leal", "ar": "رافاييل نافارو ليال","p": "F","role": "ST","alt": [],"nat": "Brazil","era": "C","r": 74,"ea_fc27": 74,"price": 300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 76,"mid": 65,"def": 29,"gk": 1},"art": "./assets/custom-cards/custom-rafael-navarro-leal-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS","age":26,"history":[{"c":"Botafogo","from":2020,"to":2021},{"c":"Palmeiras","from":2022,"to":2024},{"c":"Colorado Rapids 2","from":2023,"to":2023},{"c":"Colorado Rapids","from":2023,"to":2024},{"c":"Colorado Rapids","from":2024,"to":2026},{"c":"St. Louis City","from":2026,"to":null}]},
   {"n": "Damion Downs", "ar": "داميون داونز","p": "F","role": "ST","alt": [],"nat": "United States","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 61,"def": 25,"gk": 1},"art": "./assets/custom-cards/custom-damion-downs-stl.webp","noTop": true,"isCustom": true,"club": "St. Louis City SC","league": "MLS","age":22,"history":[{"c":"1. FC Köln","from":2023,"to":2025},{"c":"Southampton","from":2025,"to":2026},{"c":"Hamburger SV","from":2026,"to":2026},{"c":"St. Louis City","from":2026,"to":null}]},
   {"n": "Cédric Bakambu", "ar": "سيدريك باكامبو","p": "F","role": "ST","alt": ["LW","LM"],"nat": "Congo DR","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-cedric-bakambu-sdg.webp","noTop": true,"isCustom": true,"club": "San Diego FC","league": "MLS","age":35,"history":[{"c":"Sochaux","from":2010,"to":2014},{"c":"Bursaspor","from":2014,"to":2015},{"c":"Villarreal","from":2015,"to":2018},{"c":"Beijing Guoan","from":2018,"to":2022},{"c":"Marseille","from":2022,"to":2022},{"c":"Olympiacos","from":2022,"to":2023},{"c":"Al-Nasr","from":2023,"to":2023},{"c":"Galatasaray","from":2023,"to":2024},{"c":"Betis","from":2024,"to":2026},{"c":"San Diego FC","from":2026,"to":null}]},
-  {"n": "Cavan Sullivan", "ar": "كافان سوليفان","p": "M","role": "RM","alt": ["LM","RW","LW"],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 62,"mid": 70,"def": 47,"gk": 1},"art": "./assets/custom-cards/custom-cavan-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS"},
+  {"n": "Cavan Sullivan", "ar": "كافان سوليفان","p": "M","role": "RM","alt": ["LM","RW","LW"],"nat": "United States","era": "C","r": 69,"ea_fc27": 69,"price": 67000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 62,"mid": 70,"def": 47,"gk": 1},"art": "./assets/custom-cards/custom-cavan-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS","age":17,"history":[{"c":"Philadelphia Union","from":2024,"to":2024},{"c":"Philadelphia Union II","from":2024,"to":null}]},
   {"n": "Milan Iloski", "ar": "ميلان إيلوسكي","p": "F","role": "ST","alt": ["LM","CAM","LW"],"nat": "United States","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-milan-iloski-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS","age":27,"history":[{"c":"Golden State Force","from":2018,"to":2018},{"c":"Ogden City SC","from":2019,"to":2019},{"c":"Real Salt Lake","from":2020,"to":2021},{"c":"Real Monarchs ()","from":2020,"to":2021},{"c":"Orange County SC","from":2022,"to":2023},{"c":"Nordsjælland","from":2024,"to":2025},{"c":"San Diego FC","from":2025,"to":2025},{"c":"Philadelphia Union","from":2025,"to":null}]},
   {"n": "Quinn Sullivan", "ar": "كوين سوليفان","p": "M","role": "RM","alt": ["CM","LM","RW"],"nat": "United States","era": "C","r": 67,"ea_fc27": 67,"price": 37000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 60,"mid": 68,"def": 45,"gk": 1},"art": "./assets/custom-cards/custom-quinn-sullivan-phi.webp","noTop": true,"isCustom": true,"club": "Philadelphia Union","league": "MLS","age":22,"history":[{"c":"Philadelphia Union","from":2021,"to":null}]},
   {"n": "Rob Holding", "ar": "روب هولدينج","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 33,"mid": 50,"def": 71,"gk": 1},"art": "./assets/custom-cards/custom-rob-holding-col.webp","noTop": true,"isCustom": true,"club": "Colorado Rapids","league": "MLS","age":31,"history":[{"c":"Bolton Wanderers","from":2014,"to":2016},{"c":"Bury","from":2015,"to":2015},{"c":"Arsenal","from":2016,"to":2023},{"c":"Crystal Palace","from":2023,"to":2025},{"c":"Sheffield United","from":2025,"to":2025},{"c":"Colorado Rapids","from":2025,"to":null}]},
@@ -47218,7 +47357,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Thilo Kehrer", "ar": "تيلو كيرر","p": "D","role": "CB","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-thilo-kehrer-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie","age":30,"history":[{"c":"Schalke 04","from":2016,"to":2018},{"c":"Paris Saint-Germain","from":2018,"to":2022},{"c":"West Ham United","from":2022,"to":2024},{"c":"Monaco","from":2024,"to":2024},{"c":"Monaco","from":2024,"to":2026},{"c":"Ajax","from":2026,"to":null}]},
   {"n": "Sofyan Amrabat", "ar": "سفيان أمرابط","p": "M","role": "CDM","alt": ["CM"],"nat": "Morocco","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-sofyan-amrabat-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie","age":30,"history":[{"c":"Utrecht","from":2014,"to":2017},{"c":"Feyenoord","from":2017,"to":2018},{"c":"Club Brugge","from":2018,"to":2020},{"c":"Hellas Verona","from":2019,"to":2020},{"c":"Fiorentina","from":2020,"to":2025},{"c":"Manchester United","from":2023,"to":2024},{"c":"Fenerbahçe","from":2024,"to":2025},{"c":"Fenerbahçe","from":2025,"to":2026},{"c":"Betis","from":2025,"to":2026},{"c":"Ajax","from":2026,"to":null}]},
   {"n": "Simon Adingra", "ar": "سيمون أدينجرا","p": "F","role": "LW","alt": ["RW","LM","RM"],"nat": "Côte d'Ivoire","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-simon-adingra-aja.webp","noTop": true,"isCustom": true,"club": "Ajax","league": "Eredivisie","age":24,"history":[{"c":"Nordsjælland","from":2021,"to":2022},{"c":"Union SG","from":2022,"to":2023},{"c":"Brighton & Hove Albion","from":2022,"to":2025},{"c":"Sunderland","from":2025,"to":2026},{"c":"Monaco","from":2026,"to":2026},{"c":"Ajax","from":2026,"to":null}]},
-  {"n": "Yarek Gąsiorowski", "ar": "ياريك جاسيوروفسكي","p": "D","role": "CB","alt": ["LB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-yarek-gasiorowski-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie"},
+  {"n": "Yarek Gąsiorowski", "ar": "ياريك جاسيوروفسكي","p": "D","role": "CB","alt": ["LB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-yarek-gasiorowski-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie","age":21,"history":[{"c":"Valencia B","from":2022,"to":2025},{"c":"Valencia","from":2023,"to":2025},{"c":"PSV Eindhoven","from":2025,"to":2026},{"c":"Jong PSV","from":2026,"to":null}]},
   {"n": "Mikkel Bro Hansen", "ar": "ميكل برو هانسن","p": "F","role": "ST","alt": [],"nat": "Denmark","era": "C","r": 61,"ea_fc27": 61,"price": 7000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 63,"mid": 52,"def": 16,"gk": 1},"art": "./assets/custom-cards/custom-mikkel-bro-hansen-psv.webp","noTop": true,"isCustom": true,"club": "PSV","league": "Eredivisie","age":17,"history":[{"c":"Bodø/Glimt","from":2025,"to":2026},{"c":"PSV","from":2026,"to":null}]},
   {"n": "Mika Mármol Medina", "ar": "ميكا مارمول ميدينا","p": "D","role": "LB","alt": ["CB","LM"],"nat": "Spain","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 39,"mid": 56,"def": 77,"gk": 2},"art": "./assets/custom-cards/custom-mika-marmol-medina-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie","age":25,"history":[{"c":"Barcelona","from":2022,"to":2022},{"c":"Andorra","from":2022,"to":2023},{"c":"Las Palmas","from":2023,"to":2026},{"c":"Feyenoord","from":2026,"to":null}]},
   {"n": "Javier López Carballo", "ar": "خافيير لوبيز كارباييو","p": "D","role": "LB","alt": ["LM"],"nat": "Spain","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-javier-lopez-carballo-fey.webp","noTop": true,"isCustom": true,"club": "Feyenoord","league": "Eredivisie","age":24,"history":[{"c":"Alavés","from":2020,"to":2024},{"c":"Real Sociedad","from":2024,"to":2025},{"c":"Oviedo","from":2025,"to":2026},{"c":"Feyenoord","from":2026,"to":null}]},
@@ -47249,7 +47388,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Enes Ünal", "ar": "إينيس أونال","p": "F","role": "ST","alt": [],"nat": "Türkiye","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-enes-unal-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga","age":29,"history":[{"c":"Bursaspor","from":2013,"to":2015},{"c":"Genk","from":2015,"to":2016},{"c":"Manchester City","from":2015,"to":2017},{"c":"NAC Breda","from":2016,"to":2016},{"c":"Twente","from":2016,"to":2017},{"c":"Levante","from":2017,"to":2017},{"c":"Villarreal","from":2017,"to":2020},{"c":"Valladolid","from":2018,"to":2020},{"c":"Getafe","from":2020,"to":2024},{"c":"Bournemouth","from":2024,"to":2024},{"c":"Bournemouth","from":2024,"to":2026},{"c":"Getafe","from":2026,"to":null}]},
   {"n": "Christantus Uche", "ar": "كريستانتوس أوتشي","p": "F","role": "ST","alt": ["CAM","CM","CDM"],"nat": "Nigeria","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 77,"mid": 66,"def": 30,"gk": 1},"art": "./assets/custom-cards/custom-christantus-uche-carvajal.webp","noTop": true,"isCustom": true,"club": "Getafe","league": "LaLiga","age":23,"history":[{"c":"Moralo","from":2023,"to":2023},{"c":"Ceuta","from":2023,"to":2024},{"c":"Getafe","from":2024,"to":2025},{"c":"Crystal Palace","from":2025,"to":2026}]},
   {"n": "Facundo Garcés", "ar": "فاكوندو غارسيس","p": "D","role": "CB","alt": [],"nat": "Malaysia","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-facundo-garces-a.webp","noTop": true,"isCustom": true,"club": "Alavés","league": "LaLiga","age":27,"history":[{"c":"Colón","from":2020,"to":2024},{"c":"Alavés","from":2025,"to":null}]},
-  {"n": "Adrián De La Fuente", "ar": "أدريان دي لا فوينتي","p": "D","role": "CB","alt": ["RB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-adrian-de-la-fuente-laz.webp","noTop": true,"isCustom": true,"club": "Levante","league": "LaLiga"},
+  {"n": "Adrián De La Fuente", "ar": "أدريان دي لا فوينتي","p": "D","role": "CB","alt": ["RB"],"nat": "Spain","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-adrian-de-la-fuente-laz.webp","noTop": true,"isCustom": true,"club": "Levante","league": "LaLiga","age":27,"history":[{"c":"Real Madrid Castilla","from":2018,"to":2020},{"c":"Real Madrid","from":2018,"to":2020},{"c":"Villarreal B","from":2020,"to":2023},{"c":"Villarreal","from":2021,"to":2023},{"c":"Levante","from":2023,"to":null}]},
   {"n": "Tommy Setford", "ar": "تومي سيتفورد","p": "G","role": "GK","alt": [],"nat": "England","era": "C","r": 63,"ea_fc27": 63,"price": 11000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 13,"def": 29,"gk": 63},"art": "./assets/custom-cards/custom-tommy-setford-1idhut9.webp","noTop": true,"isCustom": true,"club": "Arsenal","league": "Premier League","age":20,"history":[{"c":"Arsenal","from":2024,"to":2026},{"c":"Stevenage","from":2026,"to":null}]},
   {"n": "Ryan McAidoo", "ar": "ريان ماكيدو","p": "F","role": "RW","alt": ["RM"],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-ryan-mcaidoo-17n4ar9.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League","age":18,"history":[{"c":"Manchester City","from":2025,"to":null}]},
   {"n": "Max Alleyne", "ar": "ماكس ألين","p": "D","role": "CB","alt": ["CDM"],"nat": "England","era": "C","r": 70,"ea_fc27": 70,"price": 90000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 32,"mid": 49,"def": 70,"gk": 1},"art": "./assets/custom-cards/custom-max-alleyne-17n4ar9.webp","noTop": true,"isCustom": true,"club": "Manchester City","league": "Premier League","age":21,"history":[{"c":"Manchester City","from":2023,"to":2025},{"c":"Watford","from":2025,"to":2026},{"c":"Burnley","from":2026,"to":null}]},
@@ -47279,17 +47418,17 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Matteo Darmian", "ar": "ماتيو دارميان","p": "D","role": "RB","alt": [],"nat": "Italy","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-matteo-darmian-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A","age":37,"history":[{"c":"AC Milan","from":2006,"to":2010},{"c":"Padova","from":2009,"to":2010},{"c":"Palermo","from":2010,"to":2011},{"c":"Torino","from":2011,"to":2015},{"c":"Manchester United","from":2015,"to":2019},{"c":"Parma","from":2019,"to":2021},{"c":"Inter Milan","from":2020,"to":2021},{"c":"Inter Milan","from":2021,"to":2026},{"c":"Bologna","from":2026,"to":null}]},
   {"n": "Marco Libra", "ar": "ماركو ليبرا","p": "M","role": "CM","alt": [],"nat": "Venezuela","era": "C","r": 58,"ea_fc27": 58,"price": 3000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 51,"mid": 59,"def": 36,"gk": 1},"art": "./assets/custom-cards/custom-marco-libra-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A","age":18,"history":[{"c":"Bologna","from":2026,"to":null}]},
   {"n": "Jay Enem", "ar": "جاي إنيم","p": "F","role": "ST","alt": [],"nat": "Netherlands","era": "C","r": 68,"ea_fc27": 68,"price": 49000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 59,"def": 23,"gk": 1},"art": "./assets/custom-cards/custom-jay-enem-bol.webp","noTop": true,"isCustom": true,"club": "Bologna","league": "Serie A","age":23,"history":[{"c":"Venezia","from":2022,"to":2025},{"c":"Vis Pesaro","from":2023,"to":2023},{"c":"Ethnikos Achna","from":2023,"to":2024},{"c":"Omonia 29M","from":2024,"to":2025},{"c":"OFK Beograd","from":2025,"to":2026},{"c":"Red Star Belgrade","from":2026,"to":2026},{"c":"Bologna","from":2026,"to":null}]},
-  {"n": "Ricardo Rodríguez", "ar": "ريكاردو رودريغيز","p": "D","role": "LB","alt": [],"nat": "Switzerland","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-ricardo-rodriguez-tor.webp","noTop": true,"isCustom": true,"club": "Torino","league": "Serie A"},
+  {"n": "Ricardo Rodríguez", "ar": "ريكاردو رودريغيز","p": "D","role": "LB","alt": [],"nat": "Switzerland","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 34,"mid": 51,"def": 72,"gk": 1},"art": "./assets/custom-cards/custom-ricardo-rodriguez-tor.webp","noTop": true,"isCustom": true,"club": "Torino","league": "Serie A","age":34,"history":[{"c":"FC Zürich","from":2009,"to":2012},{"c":"Wolfsburg","from":2012,"to":2017},{"c":"Milan","from":2017,"to":2020},{"c":"PSV Eindhoven","from":2020,"to":2020},{"c":"Torino","from":2020,"to":2024},{"c":"Real Betis","from":2024,"to":2026},{"c":"Torino","from":2026,"to":null}]},
   {"n": "Nick Woltemade", "ar": "نيك فولتيمادي","p": "F","role": "ST","alt": [],"nat": "Germany","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-nick-woltemade-juv.webp","noTop": true,"isCustom": true,"club": "Juventus","league": "Serie A","age":24,"history":[{"c":"Werder Bremen","from":2020,"to":2024},{"c":"SV Elversberg","from":2022,"to":2023},{"c":"VfB Stuttgart","from":2024,"to":2025},{"c":"Newcastle United","from":2025,"to":2026},{"c":"Juventus","from":2026,"to":null}]},
   {"n": "Pape Matar Sarr", "ar": "باب ماتار سار","p": "M","role": "CM","alt": [],"nat": "Senegal","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 72,"mid": 80,"def": 57,"gk": 4},"art": "./assets/custom-cards/custom-pape-matar-sarr-juv.webp","noTop": true,"isCustom": true,"club": "Juventus","league": "Serie A","age":24,"history":[{"c":"Metz","from":2020,"to":2021},{"c":"Metz","from":2021,"to":2022},{"c":"Tottenham Hotspur","from":2021,"to":2026},{"c":"Juventus","from":2026,"to":null}]},
   {"n": "CJ Egan-Riley", "ar": "سي جيه إيجان رايلي","p": "D","role": "CB","alt": [],"nat": "England","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 37,"mid": 54,"def": 75,"gk": 1},"art": "./assets/custom-cards/custom-cj-egan-riley-mar.webp","noTop": true,"isCustom": true,"club": "Marseille","league": "Ligue 1","age":23,"history":[{"c":"Manchester City","from":2021,"to":2022},{"c":"Burnley","from":2022,"to":2025},{"c":"Hibernian","from":2023,"to":2023},{"c":"Marseille","from":2025,"to":null}]},
   {"n": "Keito Nakamura", "ar": "كيتو ناكامورا","p": "F","role": "LW","alt": [],"nat": "Japan","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 78,"mid": 67,"def": 31,"gk": 1},"art": "./assets/custom-cards/custom-keito-nakamura-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1","age":26,"history":[{"c":"Gamba Osaka","from":2018,"to":2021},{"c":"Twente","from":2019,"to":2020},{"c":"Sint-Truiden","from":2020,"to":2021},{"c":"Juniors OÖ","from":2021,"to":2021},{"c":"LASK","from":2021,"to":2023},{"c":"Reims","from":2023,"to":2026},{"c":"Lyon","from":2026,"to":null}]},
-  {"n": "A. Gomes Rodríguez", "ar": "أ. غوميز رودريغيز","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-alejandro-gomes-rodriguez-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1"},
+  {"n": "A. Gomes Rodríguez", "ar": "أ. غوميز رودريغيز","p": "F","role": "ST","alt": [],"nat": "England","era": "C","r": 66,"ea_fc27": 66,"price": 27000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 57,"def": 21,"gk": 1},"art": "./assets/custom-cards/custom-alejandro-gomes-rodriguez-lyo.webp","noTop": true,"isCustom": true,"club": "Lyon","league": "Ligue 1","age":18,"history":[{"c":"Lyon B","from":2024,"to":2026},{"c":"Lyon","from":2025,"to":2026},{"c":"Annecy FC","from":2026,"to":2026},{"c":"Lyon","from":2026,"to":2026},{"c":"Lyon B","from":2026,"to":null}]},
   {"n": "Orlando Gill", "ar": "أورلاندو جيل","p": "G","role": "GK","alt": [],"nat": "Paraguay","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 1,"mid": 22,"def": 38,"gk": 72},"art": "./assets/custom-cards/custom-orlando-gill-lil.webp","noTop": true,"isCustom": true,"club": "Lille","league": "Ligue 1","age":26,"history":[{"c":"CS San Lorenzo","from":2019,"to":2023},{"c":"San Lorenzo","from":2024,"to":2026},{"c":"Lille","from":2026,"to":null}]},
   {"n": "Niels Nkounkou", "ar": "نيلس نكونكو","p": "M","role": "LM","alt": [],"nat": "France","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-niels-nkounkou-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1","age":26,"history":[{"c":"Everton","from":2020,"to":2023},{"c":"Standard Liège","from":2021,"to":2022},{"c":"Cardiff City","from":2022,"to":2023},{"c":"Saint-Étienne","from":2023,"to":2023},{"c":"Eintracht Frankfurt","from":2023,"to":2025},{"c":"Torino","from":2025,"to":2026},{"c":"Nice","from":2026,"to":null}]},
   {"n": "Elye Wahi", "ar": "إيلي واهي","p": "F","role": "ST","alt": [],"nat": "Côte d'Ivoire","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 79,"mid": 68,"def": 32,"gk": 1},"art": "./assets/custom-cards/custom-elye-wahi-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1","age":23,"history":[{"c":"Montpellier","from":2020,"to":2023},{"c":"Lens","from":2023,"to":2024},{"c":"Marseille","from":2024,"to":2025},{"c":"Eintracht Frankfurt","from":2025,"to":2026},{"c":"Nice","from":2026,"to":null}]},
   {"n": "Melvin Bard", "ar": "ميلفين بارد","p": "D","role": "LB","alt": [],"nat": "France","era": "C","r": 76,"ea_fc27": 76,"price": 530000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 38,"mid": 55,"def": 76,"gk": 1},"art": "./assets/custom-cards/custom-melvin-bard-nic.webp","noTop": true,"isCustom": true,"club": "Nice","league": "Ligue 1","age":26,"history":[{"c":"Lyon","from":2019,"to":2021},{"c":"Nice","from":2021,"to":2026},{"c":"Leeds United","from":2026,"to":null}]},
-  {"n": "Mezian Mesloub", "ar": "مزيان مسلوب","p": "F","role": "RW","alt": [],"nat": "Portugal","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-mezian-mesloub-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1"},
+  {"n": "Mezian Mesloub", "ar": "مزيان مسلوب","p": "F","role": "RW","alt": [],"nat": "Portugal","era": "C","r": 71,"ea_fc27": 71,"price": 120000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 73,"mid": 62,"def": 26,"gk": 1},"art": "./assets/custom-cards/custom-mezian-mesloub-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1","age":17,"history":[{"c":"Lens","from":2026,"to":null}]},
   {"n": "Junior Kadile", "ar": "جونيور كاديل","p": "F","role": "LW","alt": [],"nat": "France","era": "C","r": 72,"ea_fc27": 72,"price": 160000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 74,"mid": 63,"def": 27,"gk": 1},"art": "./assets/custom-cards/custom-junior-kadile-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1","age":23,"history":[{"c":"Rennes","from":2021,"to":2023},{"c":"Famalicão","from":2022,"to":2023},{"c":"Laval","from":2023,"to":2024},{"c":"Almere City","from":2024,"to":2026},{"c":"Servette","from":2026,"to":2026},{"c":"Servette","from":2026,"to":2026},{"c":"Lens","from":2026,"to":null}]},
   {"n": "Rayan Fofana", "ar": "ريان فوفانا","p": "F","role": "ST","alt": [],"nat": "France","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 75,"mid": 64,"def": 28,"gk": 1},"art": "./assets/custom-cards/custom-rayan-fofana-len.webp","noTop": true,"isCustom": true,"club": "Lens","league": "Ligue 1","age":20,"history":[{"c":"Lens","from":2025,"to":2026},{"c":"Le Havre","from":2026,"to":null}]},
   {"n": "Arijon Ibrahimović", "ar": "أريون إبراهيموفيتش","p": "M","role": "RM","alt": [],"nat": "Germany","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-arijon-ibrahimovic-fcb.webp","noTop": true,"isCustom": true,"club": "Bayern Munich","league": "Bundesliga","age":21,"history":[{"c":"Frosinone","from":2023,"to":2024},{"c":"Bayern Munich","from":2023,"to":2025},{"c":"Lazio","from":2025,"to":2025},{"c":"1. FC Heidenheim","from":2025,"to":2026},{"c":"FC Augsburg","from":2026,"to":null}]},
@@ -47297,7 +47436,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Maarten Vandevoordt", "ar": "مارتن فانديفورت","p": "G","role": "GK","alt": [],"nat": "Belgium","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 4,"mid": 29,"def": 45,"gk": 79},"art": "./assets/custom-cards/custom-maarten-vandevoordt-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":24,"history":[{"c":"Genk","from":2019,"to":2024},{"c":"RB Leipzig","from":2024,"to":null}]},
   {"n": "Ridle Baku", "ar": "ريدل باكو","p": "D","role": "RB","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 41,"mid": 58,"def": 79,"gk": 4},"art": "./assets/custom-cards/custom-ridle-baku-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":28,"history":[{"c":"Mainz 05","from":2018,"to":2020},{"c":"VfL Wolfsburg","from":2020,"to":2025},{"c":"RB Leipzig","from":2025,"to":null}]},
   {"n": "Castello Lukeba", "ar": "كاستيلو لوكيبا","p": "D","role": "CB","alt": [],"nat": "France","era": "C","r": 81,"ea_fc27": 81,"price": 1900000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 43,"mid": 60,"def": 81,"gk": 6},"art": "./assets/custom-cards/custom-castello-lukeba-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":23,"history":[{"c":"Lyon","from":2021,"to":2023},{"c":"RB Leipzig","from":2023,"to":null}]},
-  {"n": "Rocco Reitz", "ar": "روكو رايتس","p": "M","role": "CM","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-rocco-reitz-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga"},
+  {"n": "Rocco Reitz", "ar": "روكو رايتس","p": "M","role": "CM","alt": [],"nat": "Germany","era": "C","r": 77,"ea_fc27": 77,"price": 710000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 70,"mid": 78,"def": 55,"gk": 2},"art": "./assets/custom-cards/custom-rocco-reitz-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":24,"history":[{"c":"Borussia Mönchengladbach II","from":2002,"to":2021},{"c":"Borussia Mönchengladbach","from":2020,"to":2021},{"c":"St.Truiden","from":2021,"to":2022},{"c":"Borussia Mönchengladbach II","from":2022,"to":2023},{"c":"Borussia Mönchengladbach","from":2022,"to":2023},{"c":"St.Truiden","from":2023,"to":2023},{"c":"Borussia Mönchengladbach","from":2023,"to":2026},{"c":"RB Leipzig","from":2026,"to":null}]},
   {"n": "Ezechiel Banzuzi", "ar": "إيزيكيل بانزوزي","p": "M","role": "CM","alt": [],"nat": "Congo DR","era": "C","r": 75,"ea_fc27": 75,"price": 400000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 68,"mid": 76,"def": 53,"gk": 1},"art": "./assets/custom-cards/custom-ezechiel-banzuzi-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":21,"history":[{"c":"NAC Breda","from":2021,"to":2023},{"c":"OH Leuven","from":2023,"to":2025},{"c":"RB Leipzig","from":2025,"to":null}]},
   {"n": "Brajan Gruda", "ar": "برايان جرودا","p": "F","role": "RW","alt": [],"nat": "Germany","era": "C","r": 79,"ea_fc27": 79,"price": 1300000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 81,"mid": 70,"def": 34,"gk": 2},"art": "./assets/custom-cards/custom-brajan-gruda-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":22,"history":[{"c":"Mainz 05","from":2023,"to":2024},{"c":"Brighton & Hove Albion","from":2024,"to":2026},{"c":"RB Leipzig","from":2026,"to":null}]},
   {"n": "Antonio Nusa", "ar": "أنطونيو نوسا","p": "F","role": "LW","alt": [],"nat": "Norway","era": "C","r": 80,"ea_fc27": 80,"price": 1700000,"suggestedPrice": null,"rarity": "gold","isIcon": false,"stats": {"atk": 82,"mid": 71,"def": 35,"gk": 3},"art": "./assets/custom-cards/custom-antonio-nusa-rbl.webp","noTop": true,"isCustom": true,"club": "RB Leipzig","league": "Bundesliga","age":21,"history":[{"c":"Stabæk","from":2020,"to":2021},{"c":"Club Brugge","from":2021,"to":2024},{"c":"Club NXT","from":2022,"to":2023},{"c":"RB Leipzig","from":2024,"to":null}]},
@@ -47339,7 +47478,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Mohamed Abdelmonem", "ar": "محمد عبد المنعم","p":"D","role":"CB","alt":[],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-mohamed-abdelmonem-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue 1","age":27,"history":[{"c":"Al Ahly","from":2018,"to":2024},{"c":"Smouha","from":2020,"to":2021},{"c":"Future","from":2021,"to":2022},{"c":"OGC Nice","from":2024,"to":null}]},
   {"n": "Mohamed Hany", "ar": "محمد هاني","p":"D","role":"RB","alt":["RM"],"nat":"Egypt","era":"C","r":74,"ea_fc27":74,"price":360000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-mohamed-hany-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League","age":30,"history":[{"c":"Al Ahly","from":2014,"to":null}]},
   {"n": "Karim Hafez", "ar": "كريم حافظ","p":"D","role":"LB","alt":["LM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-karim-hafez-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League","age":30,"history":[{"c":"Lierse","from":2014,"to":2018},{"c":"Omonia","from":2015,"to":2016},{"c":"Lens","from":2016,"to":2017},{"c":"Lens","from":2017,"to":2018},{"c":"Başakşehir","from":2018,"to":2019},{"c":"Wadi Degla","from":2018,"to":2020},{"c":"Kasımpaşa","from":2019,"to":2020},{"c":"Yeni Malatyaspor","from":2020,"to":2020},{"c":"Yeni Malatyaspor","from":2020,"to":2022},{"c":"Pyramids","from":2022,"to":null}]},
-  {"n": "Tarek Alaa", "ar": "طارق علاء","p":"D","role":"RB","alt":[],"nat":"Egypt","era":"C","r":66,"ea_fc27":66,"price":32000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":28,"mid":45,"def":66,"gk":1},"art":"./assets/custom-cards/custom-tarek-alaa-zed.webp","noTop":true,"isCustom":true,"club":"ZED","league":"Egyptian Premier League"},
+  {"n": "Tarek Alaa", "ar": "طارق علاء","p":"D","role":"RB","alt":[],"nat":"Egypt","era":"C","r":66,"ea_fc27":66,"price":32000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":28,"mid":45,"def":66,"gk":1},"art":"./assets/custom-cards/custom-tarek-alaa-zed.webp","noTop":true,"isCustom":true,"club":"ZED","league":"Egyptian Premier League","age":24,"history":[{"c":"Smouha SC","from":2022,"to":2024},{"c":"Pyramids FC","from":2024,"to":2026},{"c":"Pyramids FC","from":2026,"to":2026},{"c":"ZED FC","from":2026,"to":2026},{"c":"ZED FC","from":2026,"to":null}]},
   {"n": "Marwan Attia", "ar": "مروان عطية","p":"M","role":"CDM","alt":["CM"],"nat":"Egypt","era":"C","r":74,"ea_fc27":74,"price":360000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-marwan-attia-ahly.webp","noTop":true,"isCustom":true,"club":"Al Ahly","league":"Egyptian Premier League","age":28,"history":[{"c":"Al Ittihad","from":2019,"to":2023},{"c":"Al Ahly","from":2023,"to":null}]},
   {"n": "Mohanad Lasheen", "ar": "مهند لاشين","p":"M","role":"CDM","alt":["CM"],"nat":"Egypt","era":"C","r":70,"ea_fc27":70,"price":108000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-mohanad-lasheen-pyr.webp","noTop":true,"isCustom":true,"club":"Pyramids","league":"Egyptian Premier League","age":30,"history":[{"c":"Ismaily","from":2013,"to":2016},{"c":"Pyramids","from":2016,"to":2019},{"c":"Tala'ea El Gaish","from":2019,"to":2022},{"c":"Modern Future","from":2022,"to":2023},{"c":"Pyramids","from":2023,"to":null}]},
   {"n": "Haissem Hassan", "ar": "هيثم حسن","p":"F","role":"RW","alt":["RM"],"nat":"Egypt","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":64,"def":28,"gk":1},"art":"./assets/custom-cards/custom-haissem-hassan-cel.webp","noTop":true,"isCustom":true,"club":"Celtic","league":"Scottish Premiership","age":24,"history":[{"c":"Châteauroux","from":2018,"to":2020},{"c":"Mirandés","from":2021,"to":2022},{"c":"Villarreal","from":2023,"to":2024},{"c":"Sporting Gijón","from":2023,"to":2024},{"c":"Real Oviedo","from":2024,"to":2026},{"c":"Celtic","from":2026,"to":null}]},
@@ -47363,7 +47502,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"James Garner","ar": "جيمس جارنر","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":82,"ea_fc27":82,"price":2200000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":75,"mid":83,"def":60,"gk":7},"art":"./assets/custom-cards/custom-james-garner-eve.webp","noTop":true,"isCustom":true,"club":"Everton Fc","league":"Premier League","age":25,"history":[{"c":"Manchester United","from":2018,"to":2022},{"c":"Watford","from":2020,"to":2021},{"c":"Nottingham Forest","from":2021,"to":2022},{"c":"Everton","from":2022,"to":null}]},
   {"n":"Carlos Baleba","ar": "كارلوس باليبا","p":"M","role":"CDM","alt":[],"nat":"Cameroon","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-carlos-baleba-man.webp","noTop":true,"isCustom":true,"club":"Manchester United","league":"Premier League","age":22,"history":[{"c":"Lille","from":2022,"to":2023},{"c":"Brighton & Hove Albion","from":2023,"to":2026},{"c":"Manchester United","from":2026,"to":null}]},
   {"n":"Estêvão Willian Almeida","ar": "إستيفاو ويليان ألميدا","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":80,"ea_fc27":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":73,"mid":81,"def":58,"gk":5},"art":"./assets/custom-cards/custom-estevao-willian-almeida-che.webp","noTop":true,"isCustom":true,"club":"Chelsea Fc","league":"Premier League"},
-  {"n":"Yehor Yarmoliuk","ar": "إيهور يارموليوك","p":"M","role":"CDM","alt":[],"nat":"Ukraine","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-yehor-yarmoliuk-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"Premier League"},
+  {"n":"Yehor Yarmoliuk","ar": "إيهور يارموليوك","p":"M","role":"CDM","alt":[],"nat":"Ukraine","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-yehor-yarmoliuk-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"Premier League","age":22,"history":[{"c":"SC Dnipro-1","from":2020,"to":2022},{"c":"Brentford","from":2022,"to":null}]},
   {"n":"El Hadji Malick Diouf","ar": "الحاج مالك ديوف","p":"D","role":"LB","alt":[],"nat":"Senegal","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-el-hadji-malick-diouf-bre.webp","noTop":true,"isCustom":true,"club":"Brentford","league":"Premier League","age":21,"history":[{"c":"Tromsø","from":2023,"to":2024},{"c":"Slavia Prague","from":2024,"to":2025},{"c":"West Ham United","from":2025,"to":2026},{"c":"Brentford","from":2026,"to":null}]},
   {"n":"Nico Elvedi","ar": "نيكو إلفيدي","p":"D","role":"CB","alt":[],"nat":"Switzerland","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":40,"mid":57,"def":78,"gk":3},"art":"./assets/custom-cards/custom-nico-elvedi-lee.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League","age":30,"history":[{"c":"Zürich","from":2014,"to":2015},{"c":"Borussia Mönchengladbach","from":2015,"to":2026},{"c":"Leeds United","from":2026,"to":null}]},
   {"n":"Julio César Enciso","ar": "خوليو سيزار إنسيسو","p":"M","role":"CAM","alt":[],"nat":"Paraguay","era":"C","r":78,"ea_fc27":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":79,"def":56,"gk":3},"art":"./assets/custom-cards/custom-julio-cesar-enciso-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"Premier League","age":22,"history":[{"c":"Libertad","from":2019,"to":2022},{"c":"Brighton & Hove Albion","from":2022,"to":2025},{"c":"Ipswich Town","from":2025,"to":2025},{"c":"Strasbourg","from":2025,"to":2026},{"c":"Ipswich Town","from":2026,"to":null}]},
@@ -47394,7 +47533,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Charalampos Kostoulas","ar": "خارالامبوس كوستولاس","p":"F","role":"ST","alt":[],"nat":"Greece","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":30,"gk":1},"art":"./assets/custom-cards/custom-charalampos-kostoulas-bri.webp","noTop":true,"isCustom":true,"club":"Brighton Hove Albion","league":"Premier League","age":19,"history":[{"c":"Olympiacos","from":2024,"to":2025},{"c":"Brighton & Hove Albion","from":2025,"to":null}]},
   {"n":"Dayann Methalie","ar": "دايان ميتالي","p":"D","role":"LB","alt":[],"nat":"France","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-dayann-methalie-sun.webp","noTop":true,"isCustom":true,"club":"Sunderland Afc","league":"Premier League","age":20,"history":[{"c":"Toulouse","from":2025,"to":2026},{"c":"Sunderland","from":2026,"to":null}]},
   {"n":"Azor Matusiwa","ar": "أزور ماتوسيوا","p":"M","role":"CDM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-azor-matusiwa-ips.webp","noTop":true,"isCustom":true,"club":"Ipswich Town","league":"Premier League","age":28,"history":[{"c":"Ajax","from":2018,"to":2019},{"c":"De Graafschap","from":2019,"to":2019},{"c":"Groningen","from":2019,"to":2021},{"c":"Reims","from":2021,"to":2024},{"c":"Rennes","from":2024,"to":2025},{"c":"Ipswich Town","from":2025,"to":null}]},
-  {"n":"Gustavo Hamer","ar": "غوستافو هامر","p":"M","role":"LM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-gustavo-hamer-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+  {"n":"Gustavo Hamer","ar": "غوستافو هامر","p":"M","role":"LM","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-gustavo-hamer-cov.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":29,"history":[{"c":"Feyenoord","from":2016,"to":2017},{"c":"FC Dordrecht","from":2017,"to":2018},{"c":"PEC Zwolle","from":2018,"to":2020},{"c":"Coventry City","from":2020,"to":2023},{"c":"Sheffield United","from":2023,"to":2026},{"c":"Coventry City","from":2026,"to":null}]},
   {"n":"Sorba Thomas","ar": "سوربا توماس","p":"M","role":"LM","alt":[],"nat":"Wales","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-sorba-thomas-hul.webp","noTop":true,"isCustom":true,"club":"Hull City","league":"Premier League","age":27,"history":[{"c":"Boreham Wood","from":2016,"to":2021},{"c":"Cheshunt","from":2018,"to":2018},{"c":"Huddersfield Town","from":2021,"to":2025},{"c":"Blackburn Rovers","from":2023,"to":2023},{"c":"Nantes","from":2024,"to":2025},{"c":"Stoke City","from":2025,"to":2026},{"c":"Hull City","from":2026,"to":null}]},
   {"n":"Javier Hernández Coarasa","ar": "خافيير هيرنانديز كواراسا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-javier-hernandez-coarasa-rcd.webp","noTop":true,"isCustom":true,"club":"Rcd Espanyol","league":"LaLiga"},
   {"n":"Pedro Bigas Rigo","ar": "بيدرو بيغاس ريغو","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-pedro-bigas-rigo-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga","age":36,"history":[{"c":"Montuïri","from":2009,"to":2010},{"c":"Atlético Baleares","from":2010,"to":2011},{"c":"Mallorca","from":2011,"to":2015},{"c":"Las Palmas","from":2015,"to":2019},{"c":"Eibar","from":2018,"to":2019},{"c":"Eibar","from":2019,"to":2021},{"c":"Elche","from":2021,"to":null}]},
@@ -47425,7 +47564,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Atakan Karazor","ar": "أتاكان كارازور","p":"D","role":"CB","alt":[],"nat":"Turkey","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-atakan-karazor-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga","age":30,"history":[{"c":"Holstein Kiel","from":2017,"to":2019},{"c":"VfB Stuttgart","from":2019,"to":null}]},
   {"n":"Ngal'ayel Mukau","ar": "نجالايل موكاو","p":"M","role":"CDM","alt":[],"nat":"DR Congo","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-ngal-ayel-mukau-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1","age":22,"history":[{"c":"Mechelen","from":2023,"to":2024},{"c":"Lille","from":2024,"to":null}]},
   {"n":"Ethan Mbappé","ar": "إيثان إمبابي","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-ethan-mbappe-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1","age":19,"history":[{"c":"Paris Saint-Germain","from":2023,"to":2024},{"c":"Lille","from":2024,"to":null}]},
-  {"n":"Tiago Carvalho Santos","ar": "تياجو كارفالهو سانتوس","p":"D","role":"CB","alt":[],"nat":"Portugal","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-tiago-carvalho-santos-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1"},
+  {"n":"Tiago Carvalho Santos","ar": "تياجو كارفالهو سانتوس","p":"D","role":"CB","alt":[],"nat":"Portugal","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-tiago-carvalho-santos-lil.webp","noTop":true,"isCustom":true,"club":"Lille","league":"Ligue1","age":24,"history":[{"c":"Estoril","from":2022,"to":2023},{"c":"Lille","from":2023,"to":null}]},
   {"n":"Youssouf Ndayishimiye","ar": "يوسف ندايشيميي","p":"M","role":"CDM","alt":[],"nat":"Burundi","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":76,"def":53,"gk":1},"art":"./assets/custom-cards/custom-youssouf-ndayishimiye-nic.webp","noTop":true,"isCustom":true,"club":"Nice","league":"Ligue1","age":28,"history":[{"c":"Aigle Noir","from":2016,"to":2020},{"c":"Yeni Malatyaspor","from":2020,"to":2021},{"c":"İstanbul Başakşehir","from":2021,"to":2023},{"c":"Nice","from":2023,"to":null}]},
   {"n":"Ryan Flamingo","ar": "ريان فلامينجو","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":37,"mid":54,"def":75,"gk":1},"art":"./assets/custom-cards/custom-ryan-flamingo-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie","age":23,"history":[{"c":"Vitesse","from":2022,"to":2023},{"c":"Sassuolo","from":2022,"to":2024},{"c":"Utrecht","from":2023,"to":2024},{"c":"PSV","from":2024,"to":null}]},
   {"n":"Nick Olij","ar": "نيك أوليج","p":"G","role":"GK","alt":[],"nat":"The Netherlands","era":"C","r":75,"ea_fc27":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":25,"def":41,"gk":75},"art":"./assets/custom-cards/custom-nick-olij-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie","age":31,"history":[{"c":"AZ","from":2014,"to":2019},{"c":"TOP Oss","from":2018,"to":2019},{"c":"NAC Breda","from":2019,"to":2022},{"c":"Sparta Rotterdam","from":2022,"to":2025},{"c":"PSV","from":2025,"to":null}]},
@@ -47437,7 +47576,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Víctor Chust García","ar": "فيكتور تشوست غارسيا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-victor-chust-garcia-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga","age":26,"history":[{"c":"Real Madrid","from":2021,"to":2022},{"c":"Cádiz","from":2021,"to":2022},{"c":"Cádiz","from":2022,"to":2026},{"c":"Elche","from":2025,"to":2026},{"c":"Elche","from":2026,"to":null}]},
   {"n":"Marc Aguado Pallarés","ar": "مارك أغوادو بالاريس","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-marc-aguado-pallares-elc.webp","noTop":true,"isCustom":true,"club":"Elche Cf","league":"LaLiga","age":26,"history":[{"c":"Andorra","from":2020,"to":2023},{"c":"Zaragoza","from":2020,"to":2025},{"c":"Elche","from":2025,"to":null}]},
   {"n":"Roberto Piccoli","ar": "روبرتو بيكولي","p":"F","role":"ST","alt":[],"nat":"Italy","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":65,"def":29,"gk":1},"art":"./assets/custom-cards/custom-roberto-piccoli-bol.webp","noTop":true,"isCustom":true,"club":"Bologna","league":"SerieA","age":25,"history":[{"c":"Atalanta","from":2019,"to":2025},{"c":"Spezia","from":2020,"to":2021},{"c":"Genoa","from":2022,"to":2022},{"c":"Hellas Verona","from":2022,"to":2023},{"c":"Empoli","from":2023,"to":2023},{"c":"Lecce","from":2023,"to":2024},{"c":"Cagliari","from":2024,"to":2025},{"c":"Cagliari","from":2025,"to":2025},{"c":"Fiorentina","from":2025,"to":2026},{"c":"Bologna","from":2026,"to":null}]},
-  {"n":"Alexander Meyer","ar": "ألكسندر ماير","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-alexander-meyer-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga"},
+  {"n":"Alexander Meyer","ar": "ألكسندر ماير","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-alexander-meyer-bor.webp","noTop":true,"isCustom":true,"club":"Borussia Dortmund","league":"Bundesliga","age":35,"history":[{"c":"Hamburger SV II","from":2009,"to":2012},{"c":"Hamburger SV","from":2012,"to":2012},{"c":"TSV Havelse","from":2012,"to":2016},{"c":"Energie Cottbus","from":2016,"to":2017},{"c":"VfB Stuttgart","from":2017,"to":2019},{"c":"VfB Stuttgart II","from":2018,"to":2018},{"c":"Jahn Regensburg","from":2019,"to":2022},{"c":"Borussia Dortmund","from":2022,"to":null}]},
   {"n":"Janis Blaswich","ar": "يانيس بلاسفيش","p":"G","role":"GK","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":24,"def":40,"gk":74},"art":"./assets/custom-cards/custom-janis-blaswich-bay.webp","noTop":true,"isCustom":true,"club":"Bayer Leverkusen","league":"Bundesliga","age":35,"history":[{"c":"Borussia Mönchengladbach","from":2011,"to":2018},{"c":"Dynamo Dresden","from":2015,"to":2016},{"c":"Hansa Rostock","from":2017,"to":2018},{"c":"Heracles Almelo","from":2018,"to":2022},{"c":"RB Leipzig","from":2022,"to":2025},{"c":"Red Bull Salzburg","from":2024,"to":2025},{"c":"Bayer Leverkusen","from":2025,"to":null}]},
   {"n":"Noël Aséko","ar": "نويل أسيكو","p":"M","role":"CDM","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":75,"def":52,"gk":1},"art":"./assets/custom-cards/custom-noel-aseko-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga","age":21,"history":[{"c":"Bayern Munich","from":2023,"to":2026},{"c":"Hannover 96","from":2025,"to":2026},{"c":"Eintracht Frankfurt","from":2026,"to":null}]},
   {"n":"Nnamdi Collins","ar": "نامدي كولينز","p":"D","role":"CB","alt":[],"nat":"Germany","era":"C","r":74,"ea_fc27":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":53,"def":74,"gk":1},"art":"./assets/custom-cards/custom-nnamdi-collins-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga","age":22,"history":[{"c":"Eintracht Frankfurt","from":2023,"to":null}]},
@@ -47452,10 +47591,10 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Nicolás Valentini","ar": "نيكولاس فالنتيني","p":"D","role":"CB","alt":[],"nat":"Argentina","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-nicolas-valentini-dep.webp","noTop":true,"isCustom":true,"club":"Deportivo Alaves","league":"LaLiga","age":25,"history":[{"c":"Boca Juniors","from":2021,"to":2024},{"c":"Aldosivi","from":2022,"to":2022},{"c":"Fiorentina","from":2025,"to":2026},{"c":"Hellas Verona","from":2025,"to":2026},{"c":"Alavés","from":2026,"to":null}]},
   {"n":"Oriol Rey Erenas","ar": "أوريول ري إيريناس","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-oriol-rey-erenas-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga","age":28,"history":[{"c":"Leeds United","from":2018,"to":2019},{"c":"Conquense","from":2018,"to":2019},{"c":"Valladolid","from":2021,"to":2021},{"c":"Mirandés","from":2021,"to":2023},{"c":"Levante","from":2023,"to":null}]},
   {"n":"Enzo Bardeli","ar": "إنزو بارديلي","p":"M","role":"CM","alt":[],"nat":"France","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-enzo-bardeli-lev.webp","noTop":true,"isCustom":true,"club":"Levante Ud","league":"LaLiga","age":25,"history":[{"c":"Dunkerque","from":2021,"to":2026},{"c":"Levante","from":2026,"to":null}]},
-  {"n":"Jens-Lys Cajuste","ar": "ينس ليس كايوستي","p":"M","role":"CDM","alt":[],"nat":"Sweden","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-jens-lys-cajuste-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"Jens-Lys Cajuste","ar": "ينس ليس كايوستي","p":"M","role":"CDM","alt":[],"nat":"Sweden","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-jens-lys-cajuste-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":27,"history":[{"c":"Örgryte","from":2016,"to":2018},{"c":"FC Midtjylland","from":2018,"to":2022},{"c":"Reims","from":2022,"to":2023},{"c":"Napoli","from":2023,"to":2024},{"c":"Ipswich Town","from":2024,"to":2025},{"c":"Napoli","from":2025,"to":2025},{"c":"Ipswich Town","from":2025,"to":2026},{"c":"Napoli","from":2026,"to":2026},{"c":"Málaga","from":2026,"to":2027},{"c":"Napoli","from":2027,"to":null}]},
   {"n":"Marin Pongračić","ar": "مارين بونجراتشيتش","p":"D","role":"CB","alt":[],"nat":"Croatia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-marin-pongracic-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA","age":29,"history":[{"c":"1860 Munich","from":2017,"to":2017},{"c":"Red Bull Salzburg","from":2017,"to":2020},{"c":"VfL Wolfsburg","from":2020,"to":2023},{"c":"Borussia Dortmund","from":2021,"to":2022},{"c":"Lecce","from":2022,"to":2023},{"c":"Lecce","from":2023,"to":2024},{"c":"Fiorentina","from":2024,"to":null}]},
   {"n":"Andrija Bulatović","ar": "أندريا بولاتوفيتش","p":"M","role":"CM","alt":[],"nat":"Montenegro","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-andrija-bulatovic-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1","age":19,"history":[{"c":"Kom","from":2022,"to":2023},{"c":"Rudar Pljevlja","from":2024,"to":2024},{"c":"Budućnost Podgorica","from":2024,"to":2025},{"c":"Budućnost Podgorica","from":2025,"to":2025},{"c":"Lens","from":2025,"to":null}]},
-  {"n":"Abdulelah Al Amri","ar": "عبدالإله العمري","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-abdulelah-al-amri-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
+  {"n":"Abdulelah Al Amri","ar": "عبدالإله العمري","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-abdulelah-al-amri-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi","age":29,"history":[{"c":"Al Nassr FC","from":2017,"to":2018},{"c":"Al-Wehda","from":2018,"to":2019},{"c":"Al Nassr FC","from":2019,"to":2024},{"c":"Riyadh All-Star","from":2023,"to":2023},{"c":"Al Ittihad","from":2024,"to":2025},{"c":"Al Nassr FC","from":2025,"to":null}]},
   {"n":"Dion Lopy","ar": "ديون لوبي","p":"M","role":"CDM","alt":[],"nat":"Senegal","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":74,"def":51,"gk":1},"art":"./assets/custom-cards/custom-dion-lopy-ali.webp","noTop":true,"isCustom":true,"club":"Al Ittihad","league":"Saudi","age":24,"history":[{"c":"Reims","from":2021,"to":2023},{"c":"Almería","from":2023,"to":2026},{"c":"Al-Ittihad","from":2026,"to":null}]},
   {"n":"Gijs Smal","ar": "خيس سمول","p":"D","role":"LB","alt":[],"nat":"The Netherlands","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-gijs-smal-fey.webp","noTop":true,"isCustom":true,"club":"Feyenoord","league":"Eredivisie","age":29,"history":[{"c":"Volendam","from":2017,"to":2020},{"c":"Twente","from":2020,"to":2024},{"c":"Feyenoord","from":2024,"to":null}]},
   {"n":"Denso Kasius","ar": "دينسو كاسيوس","p":"D","role":"RB","alt":[],"nat":"The Netherlands","era":"C","r":73,"ea_fc27":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":35,"mid":52,"def":73,"gk":1},"art":"./assets/custom-cards/custom-denso-kasius-az.webp","noTop":true,"isCustom":true,"club":"AZ","league":"Eredivisie","age":24,"history":[{"c":"Volendam","from":2021,"to":2022},{"c":"Bologna","from":2022,"to":2023},{"c":"Rapid Wien","from":2023,"to":2023},{"c":"AZ Alkmaar","from":2023,"to":null}]},
@@ -47472,7 +47611,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Daniel Lorenzo Guerrero","ar": "دانيال لورينزو غيريرو","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-daniel-lorenzo-guerrero-mal.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
   {"n":"Devis Vásquez","ar": "ديفيس فاسكيز","p":"G","role":"GK","alt":[],"nat":"Colombia","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":22,"def":38,"gk":72},"art":"./assets/custom-cards/custom-devis-vasquez-rom.webp","noTop":true,"isCustom":true,"club":"Roma","league":"SerieA","age":28,"history":[{"c":"Patriotas","from":2017,"to":2018},{"c":"Guaraní","from":2021,"to":2023},{"c":"Sheffield Wednesday","from":2023,"to":2024},{"c":"AC Milan","from":2023,"to":2025},{"c":"Ascoli","from":2024,"to":2024},{"c":"Empoli","from":2024,"to":2025},{"c":"Roma","from":2025,"to":2026},{"c":"Beşiktaş","from":2026,"to":2026}]},
   {"n":"Marco Brescianini","ar": "ماركو بريشيانيني","p":"M","role":"CM","alt":[],"nat":"Italy","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-marco-brescianini-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA","age":26,"history":[{"c":"Virtus Entella","from":2020,"to":2021},{"c":"AC Milan","from":2020,"to":2023},{"c":"Monza","from":2021,"to":2022},{"c":"Cosenza","from":2022,"to":2023},{"c":"Frosinone","from":2023,"to":2025},{"c":"Atalanta","from":2024,"to":2025},{"c":"Atalanta","from":2025,"to":2026},{"c":"Fiorentina","from":2026,"to":2026},{"c":"Fiorentina","from":2026,"to":null}]},
-  {"n":"Christ Ravynel Inao Oulaï","ar": "كريست رافينيل إيناو أولاي","p":"M","role":"CDM","alt":[],"nat":"Ivory Coast","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-christ-ravynel-inao-oulai-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA"},
+  {"n":"Christ Ravynel Inao Oulaï","ar": "كريست رافينيل إيناو أولاي","p":"M","role":"CDM","alt":[],"nat":"Ivory Coast","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":73,"def":50,"gk":1},"art":"./assets/custom-cards/custom-christ-ravynel-inao-oulai-fio.webp","noTop":true,"isCustom":true,"club":"Fiorentina","league":"SerieA","age":20,"history":[{"c":"SC Bastia B","from":2024,"to":2025},{"c":"SC Bastia","from":2024,"to":2025},{"c":"Trabzonspor","from":2025,"to":2026},{"c":"Fiorentina","from":2026,"to":null}]},
   {"n":"Mohamed Kader Meïté","ar": "محمد كادر ميتي","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-mohamed-kader-meite-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi","age":19,"history":[{"c":"Rennes","from":2024,"to":2026},{"c":"Al Hilal","from":2026,"to":null}]},
   {"n":"Tin Jedvaj","ar": "تين يدفاي","p":"D","role":"CB","alt":[],"nat":"Croatia","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":51,"def":72,"gk":1},"art":"./assets/custom-cards/custom-tin-jedvaj-als.webp","noTop":true,"isCustom":true,"club":"Al Shabab","league":"Saudi","age":31,"history":[{"c":"Dinamo Zagreb","from":2013,"to":2013},{"c":"Roma","from":2013,"to":2015},{"c":"Bayer Leverkusen","from":2014,"to":2015},{"c":"Bayer Leverkusen","from":2015,"to":2021},{"c":"FC Augsburg","from":2019,"to":2020},{"c":"Lokomotiv Moscow","from":2021,"to":2024},{"c":"Al Ain","from":2023,"to":2023},{"c":"Panathinaikos","from":2023,"to":2024},{"c":"Panathinaikos","from":2024,"to":2026},{"c":"Al Shabab","from":2026,"to":null}]},
   {"n":"Sam Lammers","ar": "سام لامرز","p":"F","role":"ST","alt":[],"nat":"The Netherlands","era":"C","r":72,"ea_fc27":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":27,"gk":1},"art":"./assets/custom-cards/custom-sam-lammers-psv.webp","noTop":true,"isCustom":true,"club":"PSV","league":"Eredivisie","age":29,"history":[{"c":"PSV","from":2016,"to":2020},{"c":"Heerenveen","from":2018,"to":2019},{"c":"Atalanta","from":2020,"to":2023},{"c":"Eintracht Frankfurt","from":2021,"to":2022},{"c":"Empoli","from":2022,"to":2023},{"c":"Sampdoria","from":2023,"to":2023},{"c":"Rangers","from":2023,"to":2024},{"c":"Utrecht","from":2024,"to":2024},{"c":"Twente","from":2024,"to":2026},{"c":"PSV","from":2026,"to":null}]},
@@ -47497,7 +47636,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Marc Guiu Paz","ar": "مارك جيو باز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-marc-guiu-paz-rbl.webp","noTop":true,"isCustom":true,"club":"RB Leipzig","league":"Bundesliga","age":20,"history":[{"c":"Barcelona","from":2023,"to":2024},{"c":"Chelsea","from":2024,"to":2026},{"c":"Sunderland","from":2025,"to":2025},{"c":"RB Leipzig","from":2026,"to":null}]},
   {"n":"Kauã Morais","ar": "كاوا مورايس","p":"G","role":"GK","alt":[],"nat":"Brazil","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":21,"def":37,"gk":71},"art":"./assets/custom-cards/custom-kaua-morais-vieira-dos-santos-ein.webp","noTop":true,"isCustom":true,"club":"Eintracht Frankfurt","league":"Bundesliga"},
   {"n":"Leonidas Stergiou","ar": "ليونيداس ستيرجيو","p":"D","role":"CB","alt":[],"nat":"Switzerland","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-leonidas-stergiou-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga","age":24,"history":[{"c":"St. Gallen","from":2019,"to":2024},{"c":"VfB Stuttgart","from":2023,"to":2024},{"c":"VfB Stuttgart","from":2024,"to":2026},{"c":"1. FC Heidenheim","from":2026,"to":2026}]},
-  {"n":"Ameen Al Dakhil","ar": "أمين الدخيل","p":"D","role":"CB","alt":[],"nat":"Belgium","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ameen-al-dakhil-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga"},
+  {"n":"Ameen Al Dakhil","ar": "أمين الدخيل","p":"D","role":"CB","alt":[],"nat":"Belgium","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ameen-al-dakhil-vfb.webp","noTop":true,"isCustom":true,"club":"VfB Stuttgart","league":"Bundesliga","age":24,"history":[{"c":"Standard Liège","from":2021,"to":2022},{"c":"St.Truiden","from":2022,"to":2023},{"c":"Burnley","from":2023,"to":2024},{"c":"VfB Stuttgart II","from":2024,"to":2024},{"c":"VfB Stuttgart","from":2024,"to":null}]},
   {"n":"Ali Majrashi","ar": "علي مجرشي","p":"D","role":"RB","alt":[],"nat":"Saudi Arabia","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-ali-majrashi-ala.webp","noTop":true,"isCustom":true,"club":"Al Ahli","league":"Saudi","age":27,"history":[{"c":"Al-Shabab","from":2018,"to":2022},{"c":"Al-Faisaly","from":2021,"to":2021},{"c":"Al-Ahli","from":2022,"to":null}]},
   {"n":"Anton Gaaei","ar": "أنطون جايا","p":"D","role":"RB","alt":[],"nat":"Denmark","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":50,"def":71,"gk":1},"art":"./assets/custom-cards/custom-anton-gaaei-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie","age":24,"history":[{"c":"Viborg","from":2020,"to":2023},{"c":"Ajax","from":2023,"to":null}]},
   {"n":"Oliver Edvardsen","ar": "أوليفر إدفاردسن","p":"F","role":"LW","alt":[],"nat":"Norway","era":"C","r":71,"ea_fc27":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":62,"def":26,"gk":1},"art":"./assets/custom-cards/custom-oliver-edvardsen-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie","age":27,"history":[{"c":"Drøbak-Frogn","from":2014,"to":2015},{"c":"Grorud","from":2019,"to":2019},{"c":"Stabæk","from":2019,"to":2022},{"c":"Go Ahead Eagles","from":2022,"to":2025},{"c":"Ajax","from":2025,"to":null}]},
@@ -47511,14 +47650,14 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Mathieu Gorgelin","ar": "ماتيو جورجولين","p":"G","role":"GK","alt":[],"nat":"France","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mathieu-gorgelin-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1","age":36,"history":[{"c":"Lyon","from":2010,"to":2019},{"c":"Red Star","from":2011,"to":2012},{"c":"Le Havre","from":2019,"to":2025},{"c":"Lens","from":2026,"to":null}]},
   {"n":"Maik Nawrocki","ar": "مايك نافروتسكي","p":"D","role":"CB","alt":[],"nat":"Poland","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-maik-nawrocki-len.webp","noTop":true,"isCustom":true,"club":"Lens","league":"Ligue1","history":[{"c":"Warta Poznań","from":2021,"to":2021},{"c":"Legia Warsaw","from":2021,"to":2022},{"c":"Legia Warsaw","from":2022,"to":2023},{"c":"Celtic","from":2023,"to":2026},{"c":"Hannover 96","from":2025,"to":2026},{"c":"Lens","from":2026,"to":null}]},
   {"n":"Sultan Mandash","ar": "سلطان مندش","p":"M","role":"RM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-sultan-mandash-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi","age":32,"history":[{"c":"Al-Ittihad","from":2014,"to":2017},{"c":"Najran","from":2015,"to":2016},{"c":"Al-Faisaly","from":2017,"to":2019},{"c":"Al-Ahli","from":2019,"to":2021},{"c":"Al-Taawoun","from":2020,"to":2020},{"c":"Al-Fayha","from":2021,"to":2024},{"c":"Al-Taawoun","from":2024,"to":2026},{"c":"Al Hilal","from":2026,"to":null}]},
-  {"n":"Mohammed Al Owais","ar": "محمد العويس","p":"G","role":"GK","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mohammed-al-owais-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi"},
+  {"n":"Mohammed Al Owais","ar": "محمد العويس","p":"G","role":"GK","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":1,"mid":20,"def":36,"gk":70},"art":"./assets/custom-cards/custom-mohammed-al-owais-alh.webp","noTop":true,"isCustom":true,"club":"Al Hilal","league":"Saudi","age":35,"history":[{"c":"Al Shabab","from":2013,"to":2017},{"c":"Al Ahli","from":2017,"to":2022},{"c":"Al Hilal","from":2022,"to":2025},{"c":"Riyadh All-Star","from":2023,"to":2023},{"c":"Al-Ula FC","from":2025,"to":2026},{"c":"Al Hilal","from":2026,"to":null}]},
   {"n":"Ayman Yahya","ar": "أيمن يحيى","p":"D","role":"LB","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-ayman-yahya-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi","age":25,"history":[{"c":"Al-Nassr","from":2019,"to":2022},{"c":"Al-Ahli","from":2022,"to":2022}]},
-  {"n":"Abdullah Al Khaibari","ar": "عبدالله الخيبري","p":"M","role":"CDM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-abdullah-al-khaibari-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi"},
+  {"n":"Abdullah Al Khaibari","ar": "عبدالله الخيبري","p":"M","role":"CDM","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":71,"def":48,"gk":1},"art":"./assets/custom-cards/custom-abdullah-al-khaibari-aln.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi","age":30,"history":[{"c":"Al Shabab","from":2016,"to":2019},{"c":"Al Nassr FC","from":2019,"to":2023},{"c":"Riyadh All-Star","from":2023,"to":2023}]},
   {"n":"Hassan Kadesh","ar": "حسن كادش","p":"D","role":"CB","alt":[],"nat":"Saudi Arabia","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-hassan-kadesh-ali.webp","noTop":true,"isCustom":true,"club":"Al Ittihad","league":"Saudi","age":34,"history":[{"c":"Al-Ettifaq","from":2012,"to":2017},{"c":"Al-Hilal","from":2017,"to":2020},{"c":"Al-Taawoun","from":2020,"to":2023},{"c":"Al-Ittihad","from":2023,"to":null}]},
   {"n":"Dies Janse","ar": "ديس يانسه","p":"D","role":"CB","alt":[],"nat":"The Netherlands","era":"C","r":70,"ea_fc27":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":49,"def":70,"gk":1},"art":"./assets/custom-cards/custom-dies-janse-aja.webp","noTop":true,"isCustom":true,"club":"Ajax","league":"Eredivisie","age":20,"history":[{"c":"Ajax","from":2024,"to":2025},{"c":"Groningen","from":2025,"to":2026}]},
   {"n":"Adam Smith","ar": "آدم سميث","p":"D","role":"RB","alt":[],"nat":"England","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":68,"def":70,"gk":10},"art":"./assets/custom-cards/custom-adam-smith-pe1sbj.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League","age":35,"history":[{"c":"Wycombe Wanderers","from":2009,"to":2009},{"c":"Torquay United","from":2009,"to":2010},{"c":"Tottenham Hotspur","from":2009,"to":2014},{"c":"Bournemouth","from":2010,"to":2011},{"c":"Milton Keynes Dons","from":2011,"to":2012},{"c":"Leeds United","from":2012,"to":2012},{"c":"Millwall","from":2012,"to":2013},{"c":"Derby County","from":2013,"to":2013},{"c":"Bournemouth","from":2014,"to":null}]},
   {"n":"Veljko Milosavljević","ar": "فيلكو ميلوسافليفيتش","p":"D","role":"CB","alt":[],"nat":"Serbia","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":49,"def":77,"gk":14},"art":"./assets/custom-cards/custom-milosavljevic-wm9nc1.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League","age":19,"history":[{"c":"Red Star Belgrade","from":2023,"to":2025},{"c":"Grafičar Beograd (dual)","from":2024,"to":2024},{"c":"Bournemouth","from":2025,"to":null}]},
-  {"n":"Rayan","ar": "رايان","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":72,"def":46,"gk":10},"art":"./assets/custom-cards/custom-rayan-t2o74a.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League"},
+  {"n":"Rayan","ar": "رايان","p":"M","role":"RM","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":72,"def":46,"gk":10},"art":"./assets/custom-cards/custom-rayan-t2o74a.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League","age":20,"history":[{"c":"Vasco da Gama","from":2023,"to":2026},{"c":"AFC Bournemouth","from":2026,"to":null}]},
   {"n":"Evanilson","ar": "إيفانيلسون","p":"F","role":"ST","alt":[],"nat":"Brazil","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":69,"def":32,"gk":7},"art":"./assets/custom-cards/custom-evanilson-5cyr8n.webp","noTop":true,"isCustom":true,"club":"AFC Bournemouth","league":"Premier League","age":27,"history":[{"c":"Šamorín","from":2018,"to":2018},{"c":"Fluminense","from":2018,"to":2019},{"c":"Tombense","from":2020,"to":2020},{"c":"Fluminense","from":2020,"to":2020},{"c":"Porto","from":2020,"to":2024},{"c":"Bournemouth","from":2024,"to":null}]},
   {"n":"Álvaro Ferllo","ar": "ألفارو فيرليو","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":28,"def":41,"gk":74},"art":"./assets/custom-cards/custom-alvaro-ferllo-yxy2fm.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga"},
   {"n":"Germán Parreño","ar": "جيرمان باريينيو","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":27,"def":39,"gk":69},"art":"./assets/custom-cards/custom-german-parreno-2xbtfz.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga","age":33,"history":[{"c":"Espanyol","from":2012,"to":2016},{"c":"Racing Santander","from":2015,"to":2015},{"c":"Girona","from":2015,"to":2016},{"c":"Elche","from":2016,"to":2017},{"c":"UCAM Murcia","from":2017,"to":2019},{"c":"Ibiza","from":2019,"to":2023},{"c":"Deportivo A Coruña","from":2023,"to":null}]},
@@ -47534,9 +47673,9 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Mario Soriano","ar": "ماريو سوريانو","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":70,"mid":77,"def":37,"gk":8},"art":"./assets/custom-cards/custom-mario-soriano-yn51bf.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga","age":24,"history":[{"c":"Atlético Madrid","from":2021,"to":2022},{"c":"Deportivo La Coruña","from":2021,"to":2022},{"c":"Deportivo A Coruña","from":2022,"to":2023},{"c":"Eibar","from":2023,"to":2024}]},
   {"n":"David Mella","ar": "دافيد ميلا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":67,"def":41,"gk":12},"art":"./assets/custom-cards/custom-david-mella-oa76i5.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga","age":21,"history":[{"c":"Deportivo A Coruña","from":2023,"to":null}]},
   {"n":"Luismi Cruz","ar": "لويس مي كروز","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":31,"gk":9},"art":"./assets/custom-cards/custom-luismi-cruz-wcvoi6.webp","noTop":true,"isCustom":true,"club":"Rc Deportivo A Coruna","league":"LaLiga","age":25,"history":[{"c":"Sevilla","from":2021,"to":2024},{"c":"Barcelona B","from":2022,"to":2023},{"c":"Tenerife","from":2023,"to":2024},{"c":"Tenerife","from":2024,"to":2025},{"c":"Deportivo A Coruña","from":2025,"to":null}]},
-  {"n":"Alex Borto","ar": "أليكس بورتو","p":"G","role":"GK","alt":[],"nat":"United States","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":12,"mid":21,"def":31,"gk":60},"art":"./assets/custom-cards/custom-alex-borto-bepkec.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
+  {"n":"Alex Borto","ar": "أليكس بورتو","p":"G","role":"GK","alt":[],"nat":"United States","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":12,"mid":21,"def":31,"gk":60},"art":"./assets/custom-cards/custom-alex-borto-bepkec.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League","age":23,"history":[{"c":"Fulham","from":2023,"to":null}]},
   {"n":"Manuel Ángel","ar": "مانويل أنخيل","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":53,"mid":69,"def":44,"gk":11},"art":"./assets/custom-cards/custom-manuel-angel-2gfap9.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League","age":22,"history":[{"c":"Real Madrid","from":2026,"to":2026},{"c":"Fulham","from":2026,"to":null}]},
-  {"n":"Gonzalo García","ar": "جونزالو غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":64,"def":30,"gk":7},"art":"./assets/custom-cards/custom-gonzalo-garcia-m6knrk.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League"},
+  {"n":"Gonzalo García","ar": "جونزالو غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":64,"def":30,"gk":7},"art":"./assets/custom-cards/custom-gonzalo-garcia-m6knrk.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League","age":22,"history":[{"c":"Real Madrid Castilla","from":2021,"to":2025},{"c":"Real Madrid","from":2023,"to":2026},{"c":"Fulham","from":2026,"to":null}]},
   {"n":"Kevin","ar": "كيفن","p":"M","role":"LM","alt":[],"nat":"Brazil","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":73,"def":43,"gk":11},"art":"./assets/custom-cards/custom-kevin-ns1ukm.webp","noTop":true,"isCustom":true,"club":"Fulham","league":"Premier League","age":23,"history":[{"c":"Desportivo Brasil","from":2020,"to":2020},{"c":"Palmeiras","from":2021,"to":2024},{"c":"Shakhtar Donetsk","from":2024,"to":2025},{"c":"Fulham","from":2025,"to":null}]},
   {"n":"Melvin Bard","ar": "ميلفين بارد","p":"D","role":"LB","alt":[],"nat":"France","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":63,"mid":66,"def":72,"gk":9},"art":"./assets/custom-cards/custom-melvin-bard-jewpcg.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League","age":26,"history":[{"c":"Lyon","from":2019,"to":2021},{"c":"Nice","from":2021,"to":2026},{"c":"Leeds United","from":2026,"to":null}]},
   {"n":"Jean-Mattéo Bahoya","ar": "جان ماتيو باهويا","p":"M","role":"LM","alt":[],"nat":"France","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":72,"mid":73,"def":40,"gk":13},"art":"./assets/custom-cards/custom-jean-matteo-bahoya-0yy4is.webp","noTop":true,"isCustom":true,"club":"Leeds United","league":"Premier League","age":21,"history":[{"c":"Angers","from":2023,"to":2024},{"c":"Eintracht Frankfurt","from":2024,"to":2026},{"c":"Leeds United","from":2026,"to":null}]},
@@ -47553,13 +47692,13 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Álex Calatrava","ar": "أليكس كالاترافا","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":78,"def":41,"gk":7},"art":"./assets/custom-cards/custom-alex-calatrava-4ixe8q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":26,"history":[{"c":"Horta","from":2018,"to":2018},{"c":"Parets","from":2019,"to":2020},{"c":"Sants","from":2020,"to":2021},{"c":"Costa Brava","from":2021,"to":2022},{"c":"Castellón","from":2024,"to":2026},{"c":"Espanyol","from":2026,"to":null}]},
   {"n":"Rafel Bauzà","ar": "رافيل باوثا","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":47,"mid":65,"def":64,"gk":13},"art":"./assets/custom-cards/custom-rafel-bauza-60gya9.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":21,"history":[{"c":"Espanyol","from":2024,"to":2025},{"c":"Mirandés","from":2025,"to":2026}]},
   {"n":"Javi Puado","ar": "خافي بوادو","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":74,"def":34,"gk":7},"art":"./assets/custom-cards/custom-javi-puado-6mtoc1.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":28,"history":[{"c":"Espanyol","from":2018,"to":2019},{"c":"Zaragoza","from":2019,"to":2020}]},
-  {"n":"Roberto Fernández","ar": "روبرتو فرنانديز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":27,"gk":9},"art":"./assets/custom-cards/custom-roberto-fernandez-3rrj0q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+  {"n":"Roberto Fernández","ar": "روبرتو فرنانديز","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":65,"def":27,"gk":9},"art":"./assets/custom-cards/custom-roberto-fernandez-3rrj0q.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":24,"history":[{"c":"Atlético Malagueño (Málaga CF II)","from":2021,"to":2022},{"c":"Málaga","from":2021,"to":2022},{"c":"Barça Atlètic","from":2022,"to":2023},{"c":"Málaga","from":2023,"to":2024},{"c":"Braga","from":2024,"to":2025},{"c":"Espanyol","from":2025,"to":2025},{"c":"Espanyol","from":2025,"to":null}]},
   {"n":"Pere Milla","ar": "بيري ميلا","p":"M","role":"LM","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":72,"def":39,"gk":7},"art":"./assets/custom-cards/custom-pere-milla-uqvwo1.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":34,"history":[{"c":"Lleida Esportiu","from":2011,"to":2014},{"c":"Getafe","from":2015,"to":2015},{"c":"Logroñés","from":2015,"to":2016},{"c":"UCAM Murcia","from":2016,"to":2017},{"c":"Eibar","from":2016,"to":2019},{"c":"Numancia","from":2017,"to":2018},{"c":"Elche","from":2019,"to":2023},{"c":"Espanyol","from":2023,"to":null}]},
   {"n":"Bryan Zaragoza","ar": "بريان ساراجوسا","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":72,"def":35,"gk":10},"art":"./assets/custom-cards/custom-bryan-zaragoza-4im3za.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":25,"history":[{"c":"El Ejido","from":2020,"to":2021},{"c":"Granada","from":2021,"to":2024},{"c":"Bayern Munich","from":2024,"to":2024},{"c":"Osasuna","from":2024,"to":2025},{"c":"Bayern Munich","from":2024,"to":2025},{"c":"Celta","from":2025,"to":2026},{"c":"Roma","from":2026,"to":2026},{"c":"Espanyol","from":2026,"to":null}]},
   {"n":"Jofre Carreras","ar": "جوفري كارييراس","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":66,"def":32,"gk":9},"art":"./assets/custom-cards/custom-jofre-carreras-ig2oeq.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":25,"history":[{"c":"Espanyol","from":2020,"to":2022},{"c":"Mirandés","from":2022,"to":2023}]},
-  {"n":"Kike García","ar": "كيكي غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":65,"def":27,"gk":12},"art":"./assets/custom-cards/custom-kike-garcia-c2hjxh.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga"},
+  {"n":"Kike García","ar": "كيكي غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":79,"mid":65,"def":27,"gk":12},"art":"./assets/custom-cards/custom-kike-garcia-c2hjxh.webp","noTop":true,"isCustom":true,"club":"Espanyol","league":"LaLiga","age":37,"history":[{"c":"Real Murcia","from":2009,"to":2014},{"c":"Middlesbrough","from":2014,"to":2016},{"c":"Eibar","from":2016,"to":2021},{"c":"Osasuna","from":2021,"to":2023},{"c":"Deportivo Alavés","from":2023,"to":2025},{"c":"Espanyol","from":2025,"to":null}]},
   {"n":"Michael Svoboda","ar": "مايكل سفوبودا","p":"D","role":"CB","alt":[],"nat":"Austria","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":34,"mid":49,"def":77,"gk":14},"art":"./assets/custom-cards/custom-michael-svoboda-cmplyg.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League","age":28,"history":[{"c":"SV Schwechat","from":2016,"to":2016},{"c":"FC Stadlau","from":2016,"to":2018},{"c":"WSG Tirol","from":2018,"to":2020},{"c":"Venezia","from":2020,"to":2026},{"c":"Brighton & Hove Albion","from":2026,"to":null}]},
-  {"n":"Costinha","ar": "كوستينيا","p":"D","role":"RB","alt":[],"nat":"Portugal","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":68,"def":74,"gk":9},"art":"./assets/custom-cards/custom-costinha-p599qu.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League"},
+  {"n":"Costinha","ar": "كوستينيا","p":"D","role":"RB","alt":[],"nat":"Portugal","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":61,"mid":68,"def":74,"gk":9},"art":"./assets/custom-cards/custom-costinha-p599qu.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League","age":26,"history":[{"c":"Rio Ave","from":2018,"to":2024},{"c":"Rio Ave B","from":2020,"to":2024},{"c":"Olympiacos","from":2024,"to":2026},{"c":"Brighton & Hove Albion","from":2026,"to":null}]},
   {"n":"Jaouen Hadjam","ar": "جاوين حجام","p":"D","role":"LB","alt":[],"nat":"Algeria","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":52,"mid":62,"def":65,"gk":13},"art":"./assets/custom-cards/custom-jaouen-hadjam-4n3iv2.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League","age":23,"history":[{"c":"Paris FC","from":2020,"to":2023},{"c":"Nantes","from":2023,"to":2024},{"c":"Young Boys","from":2024,"to":2026},{"c":"Brighton & Hove Albion","from":2026,"to":null}]},
   {"n":"Chema Andrés","ar": "تشيما أندريس","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":73,"def":73,"gk":8},"art":"./assets/custom-cards/custom-chema-andres-2fs4gl.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League","age":21,"history":[{"c":"Real Madrid","from":2025,"to":2025},{"c":"VfB Stuttgart","from":2025,"to":2026},{"c":"Brighton & Hove Albion","from":2026,"to":null}]},
   {"n":"Zadok Yohanna","ar": "زادوك يوهانا","p":"M","role":"RM","alt":[],"nat":"Nigeria","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":64,"mid":64,"def":34,"gk":10},"art":"./assets/custom-cards/custom-zadok-yohanna-o7d961.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League","age":19,"history":[{"c":"AIK","from":2025,"to":2026},{"c":"Brighton & Hove Albion","from":2026,"to":null}]},
@@ -47567,7 +47706,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Promise David","ar": "بروميس ديفيد","p":"F","role":"ST","alt":[],"nat":"Canada","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":81,"mid":64,"def":27,"gk":11},"art":"./assets/custom-cards/custom-promise-david-kr7zho.webp","noTop":true,"isCustom":true,"club":"Brighton","league":"Premier League","age":25,"history":[{"c":"Trnje","from":2019,"to":2021},{"c":"Valletta","from":2022,"to":2022},{"c":"Sirens","from":2022,"to":2023},{"c":"Nõmme Kalju","from":2023,"to":2024},{"c":"Union SG","from":2024,"to":2026},{"c":"Brighton & Hove Albion","from":2026,"to":null}]},
   {"n":"Simon Moore","ar": "سيمون مور","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":28,"def":40,"gk":66},"art":"./assets/custom-cards/custom-simon-moore-9sv31d.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League","age":36,"history":[{"c":"Brading Town","from":2006,"to":2008},{"c":"Farnborough","from":2008,"to":2009},{"c":"Brentford","from":2009,"to":2013},{"c":"Basingstoke Town","from":2010,"to":2011},{"c":"Cardiff City","from":2013,"to":2016},{"c":"Bristol City","from":2014,"to":2014},{"c":"Sheffield United","from":2016,"to":2021},{"c":"Coventry City","from":2021,"to":2024},{"c":"Sunderland","from":2024,"to":null}]},
   {"n":"Melker Ellborg","ar": "ميلكر إلبورج","p":"G","role":"GK","alt":[],"nat":"Sweden","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":13,"mid":26,"def":40,"gk":68},"art":"./assets/custom-cards/custom-melker-ellborg-uuekw1.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League","age":23,"history":[{"c":"IFK Berga","from":2017,"to":2019},{"c":"Malmö FF","from":2021,"to":2025},{"c":"IFK Malmö","from":2022,"to":2022},{"c":"Ariana FC","from":2023,"to":2023},{"c":"Trelleborgs FF","from":2024,"to":2024},{"c":"Sunderland","from":2026,"to":null}]},
-  {"n":"Reinildo","ar": "رينيلدو","p":"D","role":"LB","alt":[],"nat":"Mozambique","era":"C","r":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":68,"mid":75,"def":77,"gk":10},"art":"./assets/custom-cards/custom-reinildo-ewlj9r.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League"},
+  {"n":"Reinildo","ar": "رينيلدو","p":"D","role":"LB","alt":[],"nat":"Mozambique","era":"C","r":80,"price":1700000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":68,"mid":75,"def":77,"gk":10},"art":"./assets/custom-cards/custom-reinildo-ewlj9r.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League","age":32,"history":[{"c":"Benfica","from":2016,"to":2016},{"c":"Benfica B","from":2016,"to":2017},{"c":"AD Fafe","from":2017,"to":2017},{"c":"Sporting Covilhã","from":2017,"to":2018},{"c":"Os Belenenses SAD","from":2018,"to":2019},{"c":"Lille","from":2019,"to":2019},{"c":"Lille","from":2019,"to":2022},{"c":"Atlético Madrid","from":2022,"to":2025},{"c":"Sunderland","from":2025,"to":null}]},
   {"n":"Jules Ahoka","ar": "جوليس اهوكا","p":"M","role":"CDM","alt":[],"nat":"Congo DR","era":"C","r":61,"price":7000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":59,"def":59,"gk":10},"art":"./assets/custom-cards/custom-jules-ahoka-ay8lj2.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League","age":20,"history":[{"c":"Royal Antwerp","from":2025,"to":2026},{"c":"Sunderland","from":2026,"to":null}]},
   {"n":"Romaine Mundle","ar": "رومين ماندل","p":"M","role":"LM","alt":[],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":70,"def":40,"gk":9},"art":"./assets/custom-cards/custom-romaine-mundle-fxuf0f.webp","noTop":true,"isCustom":true,"club":"Sunderland","league":"Premier League","age":23,"history":[{"c":"SL16 FC","from":2023,"to":2023},{"c":"Standard Liège","from":2023,"to":2024},{"c":"Sunderland","from":2024,"to":null}]},
   {"n":"Ainsley Maitland-Niles","ar": "أينسلي ميتلاند نايلز","p":"D","role":"RB","alt":[],"nat":"England","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":60,"mid":69,"def":75,"gk":11},"art":"./assets/custom-cards/custom-ainsley-maitland-niles-c16azn.webp","noTop":true,"isCustom":true,"club":"Everton","league":"Premier League","age":29,"history":[{"c":"Arsenal","from":2014,"to":2023},{"c":"Ipswich Town","from":2015,"to":2016},{"c":"West Bromwich Albion","from":2021,"to":2021},{"c":"Roma","from":2022,"to":2022},{"c":"Southampton","from":2022,"to":2023},{"c":"Lyon","from":2023,"to":2026},{"c":"Everton","from":2026,"to":null}]},
@@ -47583,19 +47722,19 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Íñigo Sainz-Maza","ar": "إينيغو ساينث ماثا","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":67,"price":37000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":44,"mid":69,"def":61,"gk":7},"art":"./assets/custom-cards/custom-inigo-sainz-maza-atplk8.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":28,"history":[{"c":"Racing Santander","from":2017,"to":null}]},
   {"n":"Sergio Canales","ar": "سيرجيو كاناليس","p":"M","role":"RM","alt":["CAM"],"nat":"Spain","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":75,"mid":75,"def":41,"gk":13},"art":"./assets/custom-cards/custom-sergio-canales-pwl52s.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":35,"history":[{"c":"Racing Santander","from":2008,"to":2010},{"c":"Real Madrid","from":2010,"to":2012},{"c":"Valencia","from":2011,"to":2012},{"c":"Valencia","from":2012,"to":2014},{"c":"Real Sociedad","from":2014,"to":2018},{"c":"Betis","from":2018,"to":2023},{"c":"Monterrey","from":2023,"to":2026},{"c":"Racing Santander","from":2026,"to":null}]},
   {"n":"Giorgi Guliashvili","ar": "جورجي جولياسفيلي","p":"F","role":"ST","alt":["LM"],"nat":"Georgia","era":"C","r":69,"price":67000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":60,"def":26,"gk":14},"art":"./assets/custom-cards/custom-giorgi-guliashvili-fc8yg0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":25,"history":[{"c":"Saburtalo","from":2019,"to":2023},{"c":"Velež Mostar","from":2023,"to":2024},{"c":"Sarajevo","from":2023,"to":2026},{"c":"Racing de Santander","from":2026,"to":null}]},
-  {"n":"Iván Martín","ar": "إيفان مارتن","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":79,"def":54,"gk":9},"art":"./assets/custom-cards/custom-ivan-martin-2jhsig.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"Iván Martín","ar": "إيفان مارتن","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":79,"def":54,"gk":9},"art":"./assets/custom-cards/custom-ivan-martin-2jhsig.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":27,"history":[{"c":"Villarreal B","from":2018,"to":2020},{"c":"Villarreal","from":2019,"to":2020},{"c":"CD Mirandés","from":2020,"to":2021},{"c":"Villarreal","from":2021,"to":2021},{"c":"Deportivo Alavés","from":2021,"to":2022},{"c":"Girona","from":2022,"to":2023},{"c":"Girona","from":2023,"to":2026},{"c":"Racing Santander","from":2026,"to":null}]},
   {"n":"Jeanuël Belocian","ar": "جانويل بيلوسيان","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":52,"def":73,"gk":9},"art":"./assets/custom-cards/custom-jeanuel-belocian-4z8fsr.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":21,"history":[{"c":"Rennes","from":2022,"to":2024},{"c":"Bayer Leverkusen","from":2024,"to":2026},{"c":"VfL Wolfsburg","from":2026,"to":2026},{"c":"Racing de Santander","from":2026,"to":null}]},
   {"n":"Matteo Prati","ar": "ماتيو براتي","p":"M","role":"CDM","alt":[],"nat":"Italy","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":75,"def":67,"gk":8},"art":"./assets/custom-cards/custom-matteo-prati-h32loq.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":22,"history":[{"c":"Ravenna","from":2021,"to":2022},{"c":"SPAL","from":2022,"to":2023},{"c":"Cagliari","from":2023,"to":2026},{"c":"Torino","from":2026,"to":2026},{"c":"Racing de Santander","from":2026,"to":null}]},
-  {"n":"André Almeida","ar": "أندريه ألميدا","p":"M","role":"CAM","alt":[],"nat":"Portugal","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":77,"def":40,"gk":6},"art":"./assets/custom-cards/custom-andre-almeida-itmls0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga"},
+  {"n":"André Almeida","ar": "أندريه ألميدا","p":"M","role":"CAM","alt":[],"nat":"Portugal","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":77,"def":40,"gk":6},"art":"./assets/custom-cards/custom-andre-almeida-itmls0.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":26,"history":[{"c":"Vitória SC Guimarães II","from":2016,"to":2019},{"c":"Vitória de Guimarães","from":2019,"to":2022},{"c":"Valencia","from":2022,"to":2026},{"c":"Racing Santander","from":2026,"to":2027},{"c":"Valencia","from":2027,"to":null}]},
   {"n":"Iker Luque","ar": "إيكر لوكي","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":64,"price":15000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":55,"def":25,"gk":9},"art":"./assets/custom-cards/custom-iker-luque-af1vb7.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":21,"history":[{"c":"Atlético Madrid","from":2026,"to":2026},{"c":"Racing Santander","from":2026,"to":null}]},
   {"n":"Pablo García","ar": "بابلو غارسيا","p":"F","role":"RW","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":67,"def":33,"gk":13},"art":"./assets/custom-cards/custom-pablo-garcia-ce0tdr.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":20,"history":[{"c":"Betis","from":2025,"to":2026},{"c":"Racing Santander","from":2026,"to":null}]},
   {"n":"Asier Villalibre","ar": "أسير فيلاليبري","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":78,"mid":60,"def":29,"gk":8},"art":"./assets/custom-cards/custom-asier-villalibre-58swn8.webp","noTop":true,"isCustom":true,"club":"Racing Santander","league":"LaLiga","age":29,"history":[{"c":"Basconia","from":2014,"to":2015},{"c":"Bilbao Athletic","from":2015,"to":2019},{"c":"Athletic Bilbao","from":2016,"to":2024},{"c":"Numancia","from":2017,"to":2017},{"c":"Valladolid","from":2017,"to":2018},{"c":"Lorca","from":2018,"to":2018},{"c":"Alavés","from":2023,"to":2023},{"c":"Alavés","from":2024,"to":2026},{"c":"Racing Santander","from":2025,"to":2026},{"c":"Racing Santander","from":2026,"to":null}]},
-  {"n":"Sergio Herrera","ar": "سيرجيو هيريرا","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":9,"mid":37,"def":49,"gk":78},"art":"./assets/custom-cards/custom-s-herrera-1lvoj1.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
-  {"n":"Aitor Fernández","ar": "آيتور فرنانديز","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":33,"def":45,"gk":76},"art":"./assets/custom-cards/custom-aitor-fdez-v3vt4o.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+  {"n":"Sergio Herrera","ar": "سيرجيو هيريرا","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":9,"mid":37,"def":49,"gk":78},"art":"./assets/custom-cards/custom-s-herrera-1lvoj1.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":33,"history":[{"c":"Deportivo Alavés","from":2012,"to":2013},{"c":"CD Laudio de Fútbol San Rokezar","from":2013,"to":2014},{"c":"Deportivo Alavés","from":2014,"to":2014},{"c":"SD Amorebieta","from":2015,"to":2016},{"c":"SD Huesca","from":2016,"to":2017},{"c":"Osasuna","from":2017,"to":null}]},
+  {"n":"Aitor Fernández","ar": "آيتور فرنانديز","p":"G","role":"GK","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":14,"mid":33,"def":45,"gk":76},"art":"./assets/custom-cards/custom-aitor-fdez-v3vt4o.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":35,"history":[{"c":"CD Baskonia","from":2008,"to":2010},{"c":"Athletic Club","from":2010,"to":2011},{"c":"Athletic Club B","from":2010,"to":2012},{"c":"Barakaldo","from":2012,"to":2013},{"c":"Athletic Club","from":2013,"to":2013},{"c":"Villarreal","from":2013,"to":2016},{"c":"Villarreal B","from":2013,"to":2016},{"c":"Numancia","from":2016,"to":2018},{"c":"Levante","from":2018,"to":2022},{"c":"Osasuna","from":2022,"to":null}]},
   {"n":"Jorge Herrando","ar": "خورخي إيراندا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":54,"def":78,"gk":13},"art":"./assets/custom-cards/custom-herrando-taekzw.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":25,"history":[{"c":"Osasuna","from":2020,"to":2021},{"c":"Logroñés","from":2021,"to":2022}]},
   {"n":"Diego Rico","ar": "دييغو ريكو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":59,"mid":71,"def":74,"gk":13},"art":"./assets/custom-cards/custom-rico-ba903p.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":33,"history":[{"c":"Zaragoza","from":2013,"to":2016},{"c":"Leganés","from":2016,"to":2018},{"c":"AFC Bournemouth","from":2018,"to":2021},{"c":"Real Sociedad","from":2021,"to":2024},{"c":"Getafe","from":2023,"to":2024},{"c":"Getafe","from":2024,"to":2026},{"c":"Osasuna","from":2026,"to":null}]},
   {"n":"Valentin Rosier","ar": "فالنتين روزييه","p":"D","role":"RB","alt":[],"nat":"France","era":"C","r":78,"price":950000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":69,"def":75,"gk":11},"art":"./assets/custom-cards/custom-v-rosier-9nevi3.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":30,"history":[{"c":"Rodez","from":2015,"to":2016},{"c":"Dijon","from":2016,"to":2019},{"c":"Sporting CP","from":2019,"to":2022},{"c":"Beşiktaş","from":2020,"to":2022},{"c":"Beşiktaş","from":2022,"to":2024},{"c":"Nice","from":2024,"to":2024},{"c":"Leganés","from":2024,"to":2025},{"c":"Osasuna","from":2025,"to":null}]},
-  {"n":"Enzo Boyomo","ar": "إنزو بوياومو","p":"D","role":"CB","alt":[],"nat":"Cameroon","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":42,"mid":59,"def":83,"gk":6},"art":"./assets/custom-cards/custom-boyomo-rjheyc.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+  {"n":"Enzo Boyomo","ar": "إنزو بوياومو","p":"D","role":"CB","alt":[],"nat":"Cameroon","era":"C","r":79,"price":1300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":42,"mid":59,"def":83,"gk":6},"art":"./assets/custom-cards/custom-boyomo-rjheyc.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":25,"history":[{"c":"Albacete Balompié II","from":2020,"to":2021},{"c":"Albacete","from":2020,"to":2023},{"c":"Real Valladolid","from":2023,"to":2024},{"c":"Osasuna","from":2024,"to":null}]},
   {"n":"Alejandro Catena","ar": "أليخاندرو كاتينا","p":"D","role":"CB","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":41,"mid":54,"def":78,"gk":8},"art":"./assets/custom-cards/custom-catena-m9x7r4.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":32,"history":[{"c":"Móstoles","from":2013,"to":2016},{"c":"Navalcarnero","from":2016,"to":2017},{"c":"Marbella","from":2017,"to":2018},{"c":"Reus","from":2018,"to":2019},{"c":"Rayo Vallecano","from":2019,"to":2023},{"c":"Osasuna","from":2023,"to":null}]},
   {"n":"Iñigo Arguibide","ar": "إينيغو أرجيبيدي","p":"D","role":"RB","alt":[],"nat":"Spain","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":53,"def":63,"gk":9},"art":"./assets/custom-cards/custom-arguibide-ajcn61.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":21,"history":[{"c":"Osasuna","from":2024,"to":null}]},
   {"n":"Rockson Yeboah","ar": "روكسون يبواه","p":"D","role":"CB","alt":[],"nat":"Ghana","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":24,"mid":44,"def":65,"gk":14},"art":"./assets/custom-cards/custom-rockson-t3761k.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":22,"history":[{"c":"Young African Promises","from":2023,"to":2024},{"c":"AEK Athens B","from":2023,"to":2024},{"c":"IFK Göteborg","from":2024,"to":2026},{"c":"Osasuna","from":2026,"to":null}]},
@@ -47603,7 +47742,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Jon Moncayola","ar": "جون مونكايولا","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":82,"def":56,"gk":13},"art":"./assets/custom-cards/custom-moncayola-3tfbtk.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":28,"history":[{"c":"Iruña","from":2017,"to":2018},{"c":"Osasuna","from":2019,"to":null}]},
   {"n":"Iker Muñoz","ar": "إيكر مونيوز","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":50,"mid":72,"def":72,"gk":8},"art":"./assets/custom-cards/custom-iker-munoz-jsb6gx.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":24,"history":[{"c":"Osasuna","from":2023,"to":null}]},
   {"n":"Aimar Oroz","ar": "أيمار أوروز","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":79,"def":38,"gk":14},"art":"./assets/custom-cards/custom-aimar-kzyjzr.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":25,"history":[{"c":"Osasuna","from":2019,"to":null}]},
-  {"n":"Rubén García","ar": "روبين غارسيا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":76,"def":46,"gk":13},"art":"./assets/custom-cards/custom-ruben-garcia-0648s6.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga"},
+  {"n":"Rubén García","ar": "روبين غارسيا","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":76,"mid":76,"def":46,"gk":13},"art":"./assets/custom-cards/custom-ruben-garcia-0648s6.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":33,"history":[{"c":"Atletico Levante UD","from":2011,"to":2013},{"c":"Levante","from":2012,"to":2017},{"c":"Sporting Gijón","from":2017,"to":2018},{"c":"Levante","from":2018,"to":2018},{"c":"Osasuna","from":2018,"to":2019},{"c":"Osasuna","from":2019,"to":null}]},
   {"n":"Mauro Echegoyen","ar": "ماورو إتشيغويين","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":44,"mid":60,"def":56,"gk":14},"art":"./assets/custom-cards/custom-mauro-s5z2pd.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":21,"history":[{"c":"Osasuna","from":2025,"to":null}]},
   {"n":"Asier Osambela","ar": "أسير أوسامبيلا","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":66,"price":27000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":53,"mid":68,"def":49,"gk":6},"art":"./assets/custom-cards/custom-a-osambela-0vev4c.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":22,"history":[{"c":"Subiza","from":2022,"to":2022},{"c":"Osasuna","from":2024,"to":null}]},
   {"n":"Raúl García","ar": "راؤول غارسيا","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":65,"def":31,"gk":6},"art":"./assets/custom-cards/custom-raul-c9fpco.webp","noTop":true,"isCustom":true,"club":"Osasuna","league":"LaLiga","age":40,"history":[{"c":"Osasuna","from":2004,"to":2007},{"c":"Atlético Madrid","from":2007,"to":2015},{"c":"Osasuna","from":2011,"to":2012},{"c":"Athletic Bilbao","from":2015,"to":2024}]},
@@ -47622,10 +47761,10 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Izan Merino","ar": "إيثان ميرينو","p":"M","role":"CDM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":45,"mid":68,"def":67,"gk":14},"art":"./assets/custom-cards/custom-izan-merino-1rk5ld.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":20,"history":[{"c":"Málaga","from":2023,"to":null}]},
   {"n":"Carlos Dotor","ar": "كارلوس دوتور","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":68,"mid":74,"def":33,"gk":11},"art":"./assets/custom-cards/custom-carlos-dotor-jn8ldh.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":25,"history":[{"c":"Celta","from":2023,"to":2024},{"c":"Oviedo","from":2024,"to":2025},{"c":"Sporting Gijón","from":2025,"to":2025},{"c":"Málaga","from":2025,"to":null}]},
   {"n":"Ramón Enríquez","ar": "رامون إنريكيز","p":"M","role":"CM","alt":[],"nat":"Spain","era":"C","r":65,"price":20000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":66,"def":44,"gk":13},"art":"./assets/custom-cards/custom-ramon-enriquez-rezb1d.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":25,"history":[{"c":"Málaga","from":2019,"to":null}]},
-  {"n":"Rafa Rodríguez","ar": "رافا رودريغيز","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":66,"def":33,"gk":14},"art":"./assets/custom-cards/custom-rafa-rodriguez-y851ht.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Joaquín Muñoz","ar": "خواكين مونيوز","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":65,"def":31,"gk":12},"art":"./assets/custom-cards/custom-joaquin-munoz-1lpkhl.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Juan Cruz","ar": "خوان كروز","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":68,"def":38,"gk":7},"art":"./assets/custom-cards/custom-juan-cruz-99ia4q.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
-  {"n":"Chupe","ar": "تشوبي","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":67,"def":33,"gk":7},"art":"./assets/custom-cards/custom-chupe-7kkwu9.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga"},
+  {"n":"Rafa Rodríguez","ar": "رافا رودريغيز","p":"M","role":"CAM","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":66,"mid":66,"def":33,"gk":14},"art":"./assets/custom-cards/custom-rafa-rodriguez-y851ht.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":23,"history":[{"c":"Atlético Malagueño (Málaga CF II)","from":2021,"to":2025},{"c":"Málaga","from":2023,"to":null}]},
+  {"n":"Joaquín Muñoz","ar": "خواكين مونيوز","p":"F","role":"LW","alt":[],"nat":"Spain","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":69,"mid":65,"def":31,"gk":12},"art":"./assets/custom-cards/custom-joaquin-munoz-1lpkhl.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":27,"history":[{"c":"Atlético Madrileño","from":2017,"to":2019},{"c":"Atlético Madrid","from":2018,"to":2019},{"c":"SD Huesca","from":2019,"to":2020},{"c":"SD Huesca","from":2020,"to":2020},{"c":"CD Mirandés","from":2020,"to":2020},{"c":"Málaga","from":2020,"to":2021},{"c":"SD Huesca","from":2021,"to":2025},{"c":"Málaga","from":2025,"to":null}]},
+  {"n":"Juan Cruz","ar": "خوان كروز","p":"M","role":"RM","alt":[],"nat":"Spain","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":67,"mid":68,"def":38,"gk":7},"art":"./assets/custom-cards/custom-juan-cruz-99ia4q.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":26,"history":[{"c":"Atlético Malagueño (Málaga CF II)","from":2018,"to":2021},{"c":"Málaga","from":2018,"to":2021},{"c":"Betis Deportivo Balompie","from":2021,"to":2023},{"c":"Real Betis","from":2022,"to":2024},{"c":"Leganés","from":2024,"to":2024},{"c":"Leganés","from":2024,"to":2026},{"c":"Málaga","from":2026,"to":2027},{"c":"Leganés","from":2027,"to":null}]},
+  {"n":"Chupe","ar": "تشوبي","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":76,"price":530000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":80,"mid":67,"def":33,"gk":7},"art":"./assets/custom-cards/custom-chupe-7kkwu9.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":22,"history":[{"c":"Atlético Malagueño (Málaga CF II)","from":2022,"to":2025},{"c":"Málaga","from":2024,"to":null}]},
   {"n":"Eneko Jauregi","ar": "إنيكو خاوريغي","p":"F","role":"ST","alt":[],"nat":"Spain","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":71,"mid":58,"def":24,"gk":6},"art":"./assets/custom-cards/custom-eneko-jauregi-ee2v2g.webp","noTop":true,"isCustom":true,"club":"Malaga Cf","league":"LaLiga","age":30,"history":[{"c":"Berio","from":2014,"to":2015},{"c":"Córdoba","from":2018,"to":2018},{"c":"Cádiz","from":2018,"to":2019},{"c":"Levante B","from":2018,"to":2019},{"c":"Asteras Tripolis","from":2019,"to":2020},{"c":"UCAM Murcia","from":2020,"to":2021},{"c":"Lleida Esportiu","from":2021,"to":2021},{"c":"SS Reyes","from":2021,"to":2022},{"c":"Amorebieta","from":2022,"to":2024},{"c":"Racing Ferrol","from":2024,"to":2025},{"c":"Málaga","from":2025,"to":null}]},
   {"n":"Remi Matthews","ar": "ريمي ماثيوز","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":63,"price":11000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":30,"def":42,"gk":64},"art":"./assets/custom-cards/custom-remi-matthews-vtuquc.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League","age":32,"history":[{"c":"Burton Albion","from":2014,"to":2014},{"c":"Norwich City","from":2014,"to":2019},{"c":"Burton Albion","from":2015,"to":2016},{"c":"Doncaster Rovers","from":2016,"to":2016},{"c":"Hamilton Academical","from":2016,"to":2017},{"c":"Plymouth Argyle","from":2017,"to":2017},{"c":"Plymouth Argyle","from":2017,"to":2018},{"c":"Bolton Wanderers","from":2018,"to":2019},{"c":"Bolton Wanderers","from":2019,"to":2020},{"c":"Sunderland","from":2020,"to":2021},{"c":"Crystal Palace","from":2021,"to":2022},{"c":"St Johnstone","from":2022,"to":2023}]},
   {"n":"Axel Disasi","ar": "أكسل ديساسي","p":"D","role":"CB","alt":[],"nat":"France","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":38,"mid":53,"def":81,"gk":13},"art":"./assets/custom-cards/custom-axel-disasi-2vxbpx.webp","noTop":true,"isCustom":true,"club":"Crystal Palace","league":"Premier League","age":28,"history":[{"c":"Paris FC","from":2015,"to":2016},{"c":"Reims","from":2016,"to":2020},{"c":"Monaco","from":2020,"to":2023},{"c":"Chelsea","from":2023,"to":2025},{"c":"Aston Villa","from":2025,"to":2025},{"c":"West Ham United","from":2026,"to":2026},{"c":"Crystal Palace","from":2026,"to":null}]},
@@ -47637,7 +47776,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Finlay Herrick","ar": "فينلي هيريك","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":59,"price":4000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":11,"mid":22,"def":32,"gk":59},"art":"./assets/custom-cards/custom-herrick-ap19uw.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":20,"history":[{"c":"West Ham United","from":2023,"to":2025},{"c":"Boreham Wood","from":2025,"to":2025}]},
   {"n":"Morato","ar": "موراتو","p":"D","role":"CB","alt":[],"nat":"Brazil","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":39,"mid":56,"def":76,"gk":14},"art":"./assets/custom-cards/custom-morato-0k31v1.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":25,"history":[{"c":"Benfica","from":2019,"to":2024},{"c":"Nottingham Forest","from":2024,"to":2026},{"c":"West Ham United","from":2026,"to":null}]},
   {"n":"Adama Boiro","ar": "أداما بويرو","p":"D","role":"LB","alt":[],"nat":"Spain","era":"C","r":73,"price":220000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":58,"mid":67,"def":73,"gk":13},"art":"./assets/custom-cards/custom-boiro-rm60si.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":24,"history":[{"c":"Athletic Bilbao","from":2024,"to":2026},{"c":"West Ham United","from":2026,"to":null}]},
-  {"n":"Ollie Scarles","ar": "أولي سكارلز","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":63,"def":72,"gk":10},"art":"./assets/custom-cards/custom-scarles-lyc4xc.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship"},
+  {"n":"Ollie Scarles","ar": "أولي سكارلز","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":54,"mid":63,"def":72,"gk":10},"art":"./assets/custom-cards/custom-scarles-lyc4xc.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":21,"history":[{"c":"West Ham United","from":2022,"to":null}]},
   {"n":"Joël Veltman","ar": "جويل فيلتمان","p":"D","role":"RB","alt":["CB"],"nat":"Netherlands","era":"C","r":77,"price":710000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":71,"def":78,"gk":12},"art":"./assets/custom-cards/custom-veltman-9k4f5e.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":34,"history":[{"c":"Ajax","from":2012,"to":2020},{"c":"Brighton & Hove Albion","from":2020,"to":2026},{"c":"West Ham United","from":2026,"to":null}]},
   {"n":"Airidas Golambeckis","ar": "إيريداس غولامبيكيس","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":61,"price":7000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":23,"mid":42,"def":62,"gk":6},"art":"./assets/custom-cards/custom-golambeckis-pslhkk.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":19,"history":[{"c":"West Ham United","from":2025,"to":null}]},
   {"n":"Ezra Mayers","ar": "عزرا مايرز","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":60,"price":5000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":19,"mid":41,"def":62,"gk":6},"art":"./assets/custom-cards/custom-mayers-n5y2w0.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":19,"history":[{"c":"West Ham United","from":2024,"to":null}]},
@@ -47654,14 +47793,14 @@ window.GG_CUSTOM_PLAYERS = [
   {"n":"Joshua Ajala","ar": "جوشوا أجالا","p":"F","role":"ST","alt":[],"nat":"England","era":"C","r":60,"price":5000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":65,"mid":50,"def":13,"gk":12},"art":"./assets/custom-cards/custom-ajala-rt2jti.webp","noTop":true,"isCustom":true,"club":"West Ham United","league":"EFL Championship","age":20,"history":[{"c":"West Ham United","from":2026,"to":null}]},
   {"n":"Ben Wilson","ar": "بن ويلسون","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":10,"mid":33,"def":38,"gk":69},"art":"./assets/custom-cards/custom-wilson-wx3hr7.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","history":[{"c":"Harrogate Town","from":2011,"to":2011},{"c":"Sunderland","from":2011,"to":2013},{"c":"Gateshead","from":2012,"to":2012},{"c":"Chesterfield","from":2012,"to":2013},{"c":"Cambridge United","from":2013,"to":2013},{"c":"Accrington Stanley","from":2013,"to":2013},{"c":"Cardiff City","from":2014,"to":2018},{"c":"AFC Wimbledon","from":2015,"to":2015},{"c":"Rochdale","from":2017,"to":2017},{"c":"Oldham Athletic","from":2017,"to":2018},{"c":"AFC Telford United","from":2018,"to":2018},{"c":"Bradford City","from":2018,"to":2019},{"c":"Coventry City","from":2019,"to":null}]},
   {"n":"Dan Bentley","ar": "دان بنتلي","p":"G","role":"GK","alt":[],"nat":"England","era":"C","r":70,"price":90000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":7,"mid":31,"def":46,"gk":70},"art":"./assets/custom-cards/custom-bentley-hfegej.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":33,"history":[{"c":"Southend United","from":2009,"to":2016},{"c":"Braintree Town","from":2011,"to":2011},{"c":"Brentford","from":2016,"to":2019},{"c":"Bristol City","from":2019,"to":2023},{"c":"Wolverhampton Wanderers","from":2023,"to":2026},{"c":"Coventry City","from":2026,"to":null}]},
-  {"n":"Ethan Pinnock","ar": "يتان بينوك","p":"D","role":"CB","alt":[],"nat":"Jamaica","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":56,"def":80,"gk":13},"art":"./assets/custom-cards/custom-pinnock-4ahof2.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+  {"n":"Ethan Pinnock","ar": "يتان بينوك","p":"D","role":"CB","alt":[],"nat":"Jamaica","era":"C","r":75,"price":400000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":36,"mid":56,"def":80,"gk":13},"art":"./assets/custom-cards/custom-pinnock-4ahof2.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":33,"history":[{"c":"Dulwich Hamlet","from":2015,"to":2016},{"c":"Forest Green Rovers","from":2016,"to":2017},{"c":"Barnsley","from":2017,"to":2019},{"c":"Brentford","from":2019,"to":2026},{"c":"Coventry City","from":2026,"to":null}]},
   {"n":"Stephen Mfuni","ar": "ستيفن مفوني","p":"D","role":"CB","alt":["LB"],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":33,"mid":48,"def":72,"gk":9},"art":"./assets/custom-cards/custom-mfuni-xmr02l.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":18,"history":[{"c":"Watford","from":2026,"to":2026},{"c":"Manchester City","from":2026,"to":2026},{"c":"Coventry City","from":2026,"to":null}]},
   {"n":"Jake Bidwell","ar": "جيك بيدويل","p":"D","role":"LB","alt":[],"nat":"England","era":"C","r":68,"price":49000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":57,"mid":62,"def":68,"gk":10},"art":"./assets/custom-cards/custom-bidwell-lrufve.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":33,"history":[{"c":"Everton","from":2009,"to":2013},{"c":"Brentford","from":2011,"to":2012},{"c":"Brentford","from":2012,"to":2013},{"c":"Brentford","from":2013,"to":2016},{"c":"Queens Park Rangers","from":2016,"to":2019},{"c":"Swansea City","from":2019,"to":2022},{"c":"Coventry City","from":2022,"to":null}]},
   {"n":"Luke Woolfenden","ar": "لوك وولفندن","p":"D","role":"CB","alt":[],"nat":"England","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":32,"mid":51,"def":71,"gk":10},"art":"./assets/custom-cards/custom-woolfenden-9wxx8q.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":28,"history":[{"c":"Bromley","from":2017,"to":2018},{"c":"Ipswich Town","from":2017,"to":2025},{"c":"Swindon Town","from":2018,"to":2019},{"c":"Coventry City","from":2025,"to":null}]},
   {"n":"Josh Eccles","ar": "جوش إيكلز","p":"M","role":"CDM","alt":[],"nat":"England","era":"C","r":71,"price":120000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":47,"mid":70,"def":66,"gk":11},"art":"./assets/custom-cards/custom-eccles-b2iri6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":26,"history":[{"c":"Coventry City","from":2018,"to":2020},{"c":"Gillingham","from":2020,"to":2021}]},
   {"n":"Haji Wright","ar": "حاجي رايت","p":"F","role":"ST","alt":[],"nat":"United States","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":29,"gk":9},"art":"./assets/custom-cards/custom-wright-5wa3ct.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":28,"history":[{"c":"New York Cosmos","from":2015,"to":2015},{"c":"Schalke 04","from":2016,"to":2019},{"c":"SV Sandhausen","from":2017,"to":2018},{"c":"VVV-Venlo","from":2019,"to":2020},{"c":"Sønderjyske","from":2020,"to":2022},{"c":"Antalyaspor","from":2021,"to":2022},{"c":"Antalyaspor","from":2022,"to":2023},{"c":"Coventry City","from":2023,"to":null}]},
   {"n":"Taiwo Awoniyi","ar": "تاييو أونيي","p":"F","role":"ST","alt":[],"nat":"Nigeria","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":60,"def":29,"gk":6},"art":"./assets/custom-cards/custom-awoniyi-gnnce6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":29,"history":[{"c":"FSV Frankfurt","from":2015,"to":2016},{"c":"Liverpool","from":2015,"to":2021},{"c":"NEC","from":2016,"to":2017},{"c":"Mouscron","from":2017,"to":2018},{"c":"Gent","from":2018,"to":2019},{"c":"Mouscron","from":2019,"to":2019},{"c":"Mainz 05","from":2019,"to":2020},{"c":"Union Berlin","from":2020,"to":2021},{"c":"Union Berlin","from":2021,"to":2022},{"c":"Nottingham Forest","from":2022,"to":2026},{"c":"Coventry City","from":2026,"to":null}]},
-  {"n":"Sidiki Cherif","ar": "سيديكي شريف","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":60,"def":26,"gk":6},"art":"./assets/custom-cards/custom-cherif-rrqg10.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
+  {"n":"Sidiki Cherif","ar": "سيديكي شريف","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":60,"def":26,"gk":6},"art":"./assets/custom-cards/custom-cherif-rrqg10.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League","age":19,"history":[{"c":"Angers B","from":2023,"to":2024},{"c":"Angers","from":2023,"to":2026},{"c":"Fenerbahçe","from":2026,"to":2026},{"c":"Fenerbahçe","from":2026,"to":2026},{"c":"Coventry City","from":2026,"to":null}]},
   {"n":"Lionel Messi","ar": "ليونيل ميسي","p":"M","role":"CAM","alt":["RM","RW","ST"],"nat":"Argentina","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-leo-messi-j8x2x4a.webp","noTop":true,"isCustom":true,"club":"Inter Miami","league":"MLS","ar":"ليو ميسي","age":39,"history":[{"c":"Barcelona","from":2004,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2023}]},
   {"n":"Cristiano Ronaldo","ar": "كريستيانو رونالدو","p":"F","role":"ST","alt":["LW"],"nat":"Portugal","era":"C","r":84,"price":700,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":86,"mid":75,"def":39,"gk":7},"art":"./assets/custom-cards/custom-cristiano-ronaldo-1wd9n3o.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi Pro League","ar":"كريستيانو رونالدو","age":41,"history":[{"c":"Sporting CP","from":2002,"to":2003},{"c":"Manchester United","from":2003,"to":2009},{"c":"Real Madrid","from":2009,"to":2018},{"c":"Juventus","from":2018,"to":2021}]},
   {"n":"Neymar","ar": "نيمار","p":"F","role":"LW","alt":["CAM","LM","ST"],"nat":"Brazil","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-neymar-bpeq9fa.webp","noTop":true,"isCustom":true,"club":"Santos","league":"Brasileirão Série A","ar":"نيمار","age":34,"history":[{"c":"Barcelona","from":2013,"to":2017},{"c":"Paris Saint-Germain","from":2017,"to":2023},{"c":"Al-Hilal","from":2023,"to":2025}]},
