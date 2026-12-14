@@ -321,23 +321,6 @@
     .start-screen {
   flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0;
 }
-    .start-head { display:flex;align-items:center;justify-content:space-between;gap:12px }
-    .start-brand { display:flex;align-items:center;gap:10px;direction:ltr }
-    .start-brand .logo { width:46px;height:46px;font-size:19px }
-    .start-wordmark { font-weight:900;letter-spacing:1.5px;font-size:17px }
-    .start-wordmark small { display:block;direction:rtl;letter-spacing:0;color:var(--mu);font-size:11px;font-weight:600;margin-top:2px }
-    .start-hero {
-  flex: 1; min-height: 190px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 24px 16px 32px; border: 1px solid rgba(46,224,138,.36); border-radius: 24px; background-image: linear-gradient(180deg,rgba(4,18,11,.34) 0%,rgba(4,18,11,.12) 42%,rgba(4,18,11,.35) 100%),url("../Background.jpg"); background-size: cover; background-position: center 25%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.06);
-}
-    .start-pitch { position:absolute;z-index:1;inset:12px;border:1.5px solid rgba(255,255,255,.54);border-radius:16px;pointer-events:none }
-    .start-pitch::before { content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.55) }
-    .start-pitch::after { content:"";position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;border:1px solid rgba(255,255,255,.52);border-radius:50%;transform:translate(-50%,-50%) }
-    .start-goal { position:absolute;left:50%;width:27%;height:14%;transform:translateX(-50%);border:1px solid rgba(255,255,255,.5) }
-    .start-goal.top { top:0;border-top:0 }
-    .start-goal.bottom { bottom:0;border-bottom:0 }
-    .start-ball { display:none }
-    .start-title { position:relative;z-index:2;margin:0 0 7px;font-size:clamp(26px,8vw,34px);font-weight:900;letter-spacing:1px;text-shadow:0 2px 12px rgba(0,0,0,.65) }
-    .start-caption { position:relative;z-index:2;color:#e6f2eb;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.8) }
     .start-team-summary { width:100%;min-height:68px;display:flex;align-items:center;gap:clamp(7px,2.5vw,13px);padding:10px 12px;border:1px solid rgba(46,224,138,.22);border-radius:14px;background:linear-gradient(110deg,rgba(18,58,38,.96),rgba(11,32,22,.96));text-align:right;cursor:pointer }
     .start-summary-title { flex:1;min-width:0 }
     .start-summary-title b { display:block;font-size:13px;font-weight:900 }
@@ -346,14 +329,6 @@
     .start-summary-value b { display:block;font-size:15px;font-weight:900;line-height:1.1 }
     .start-summary-rating { color:var(--gold) }
     .start-summary-arrow { color:var(--ac);font-size:20px }
-    .start-play { width:100%;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(126,240,184,.38);border-radius:15px;background:linear-gradient(100deg,#2ee08a,#19a966);color:#04150d;font-size:18px;font-weight:900;box-shadow:0 8px 24px rgba(46,224,138,.16);cursor:pointer }
-    .start-play span { font-size:22px;line-height:1 }
-    .start-shortcuts { display:grid;grid-template-columns:1fr 1fr;gap:10px }
-    .start-shortcut { min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:13px;background:var(--card);font-weight:800;cursor:pointer }
-    .start-shortcut:first-child { background:linear-gradient(150deg,#123a26,#0d2418);border-color:rgba(46,224,138,.25) }
-    .start-shortcut:last-child { border-color:rgba(245,196,81,.25);background:rgba(245,196,81,.06) }
-    .start-bottom { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 0;color:var(--mu);font-size:12px }
-    .start-bottom button { border:0;background:transparent;color:inherit;padding:8px 2px;cursor:pointer }
     .asset-slot { display:flex }
     .asset-slot:empty { display:none }
     .asset-card { width:100%;display:flex;flex-direction:column;gap:9px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--card) }
@@ -379,7 +354,6 @@
     .welcome-steps { display:grid;gap:8px;margin:15px 0 }
     .welcome-step { display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);font-size:12.5px;font-weight:800 }
     .welcome-step span { width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:rgba(46,224,138,.14);color:var(--ac);font-size:13px }
-    @media(max-height:720px){ .start-hero { min-height:260px } .start-screen { min-height:0 } }
     .play-menu {
   flex: 1; display: flex; flex-direction: column; gap: 10px;
 }
