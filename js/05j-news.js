@@ -203,6 +203,7 @@
     return '<img src="assets/clubs/' + esc(slug) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
   }
   function ggIcon() { return '<img src="assets/icon-512.png" alt="">'; }
+  function logoOrGG(slug) { return slug ? logoHTML(slug) : ggIcon(); }
   function mediaHTML(p) {
     if (p.kind === "match") {
       var msc = (p.home_score == null ? "-" : p.home_score) + " - " + (p.away_score == null ? "-" : p.away_score);
@@ -212,11 +213,11 @@
       return '<div class="ggn-tile one"><span class="ggn-cup">🏆</span></div>';
     }
     if (p.kind === "fixture") {
-      return '<div class="ggn-tile">' + logoHTML(p.home_club) + "<b>VS</b>" + logoHTML(p.away_club) + "</div>";
+      return '<div class="ggn-tile">' + logoOrGG(p.home_club) + "<b>VS</b>" + logoOrGG(p.away_club) + "</div>";
     }
     if (p.kind === "result") {
       var sc = (p.home_score == null ? "-" : p.home_score) + " - " + (p.away_score == null ? "-" : p.away_score);
-      return '<div class="ggn-tile score">' + logoHTML(p.home_club) + "<b>" + esc(sc) + "</b>" + logoHTML(p.away_club) + "</div>";
+      return '<div class="ggn-tile score">' + logoOrGG(p.home_club) + "<b>" + esc(sc) + "</b>" + logoOrGG(p.away_club) + "</div>";
     }
     if (p.kind === "coach") {
       return '<div class="ggn-tile one">' + logoHTML(p.club_slug || p.club_to) + "</div>";

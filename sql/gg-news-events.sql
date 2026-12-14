@@ -328,7 +328,7 @@ begin
                    else 'خسر' end;
 
     perform public.gg_news_push(
-      'result',
+      'match',
       'season:' || new.user_id || ':' || new.season || ':' || new.round,
       new.user_id,
       v_user || ' ' || v_verb || ' بنتيجة ' || new.gf || '-' || new.ga || ' في الموسم',
@@ -402,6 +402,13 @@ delete from public.gg_news
      'تشيلسي يحسم مدربه الجديد'
    );
 
+-- جولات الموسم اللي اتكتبت قبل التعديل كانت بنوع «نتيجة» من غير لوجوهات،
+-- فبقت «ماتش» زي باقي ماتشات اللعبة (نفس البوست، event_ref مش بيتلمس).
+update public.gg_news
+   set kind = 'match'
+ where kind = 'result'
+   and event_ref like 'season:%';
+
 -- ---------------------------------------------------------------------
 -- 7) باك-فيل: الأحداث اللي حصلت قبل التريجرات، بنفس صياغة الخبر
 --    (مرة واحدة، و event_ref بيمنع أي تكرار لو الملف اتشغّل تاني)
@@ -440,7 +447,7 @@ on conflict do nothing;
 
 insert into public.gg_news (kind, title, body, home_score, away_score,
                             competition, source, published_at, event_ref, actor)
-select 'result',
+select 'match',
        coalesce(us.username, 'لاعب') || ' '
          || case when r.gf > r.ga then 'كسب' when r.gf = r.ga then 'تعادل' else 'خسر' end
          || ' بنتيجة ' || r.gf || '-' || r.ga || ' في الموسم',
