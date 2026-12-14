@@ -26,7 +26,9 @@
     html {
       -webkit-text-size-adjust: 100%;
       /* بلا pinch-zoom وبلا double-tap zoom، والتمرير شغال */
-      touch-action: pan-x pan-y
+      touch-action: pan-x pan-y;
+      /* بلا سحب مطاطي ولا تحديث بالسحب: الصفحة اللي مالهاش سكرول تفضل ثابتة */
+      overscroll-behavior: none
     }
 
     body {

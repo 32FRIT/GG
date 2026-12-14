@@ -11,7 +11,7 @@
       check: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5 10-11.2"/></svg>'
     };
 
-    const HP_CSS = `#app .start-screen.hp4 { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; margin-top: calc(-14px - var(--sat, 0px)); padding: 0 12px; height: calc(100dvh - var(--sab, 0px) - 74px); margin-bottom: 12px; min-height: 0; flex: 0 0 auto; overflow: hidden; background: none; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --cream: #fff4d6; --hp4-satx: min(calc(var(--sat, 0px) / 4), 10px); --hp4-img-top: calc(var(--hp4-band, calc(var(--sat, 0px) + 8px + 46px + var(--hp4-satx, 0px))) + 14px - 31.8vw) }
+    const HP_CSS = `#app .start-screen.hp4 { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; margin-top: calc(-14px - var(--sat, 0px)); padding: 0 12px; height: calc(100dvh - var(--sab, 0px) - 96px); margin-bottom: 0; min-height: 0; flex: 0 0 auto; overflow: hidden; background: none; --gold-a: #ffe9a8; --gold-b: #f5c451; --gold-c: #c98a14; --cream: #fff4d6; --hp4-satx: min(calc(var(--sat, 0px) / 4), 10px); --hp4-img-top: calc(var(--hp4-band, calc(var(--sat, 0px) + 8px + 46px + var(--hp4-satx, 0px))) + 14px - 31.8vw) }
 body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0px) - 18px) }
 /* ===== الهيرو: صورة اللاعب زي التصميم — قسم لوحده، مش مفرودة ورا التايلز ===== */
 #app .hp4-hero { position: relative; flex: 0 0 auto; height: clamp(190px, 30.6dvh, 290px); margin: 0 -12px; overflow: visible }
@@ -91,7 +91,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
   #app .hp4-rw-t { font-size: 9.6px }
 }
 @media (max-height: 745px) {
-  #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0px) - 74px) }
+  #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0px) - 96px) }
   #app .hp4-hero { height: 180px }
   #app .hp4-row { height: 78px; margin-bottom: 4px }
   #app .hp4-grid { gap: 8px }
