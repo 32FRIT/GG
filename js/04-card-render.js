@@ -620,6 +620,16 @@
     const SHIELD_PHOTO = {
       "Cristiano Ronaldo": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
+      "Garrincha": "assets/custom-cards/photo/garrincha.webp",
+      "Johan Cruyff": "assets/custom-cards/photo/johan-cruyff.webp",
+      "Gianluigi Buffon": "assets/custom-cards/photo/gianluigi-buffon.webp",
+      "Iniesta": "assets/custom-cards/photo/iniesta.webp",
+      "Paolo Maldini": "assets/custom-cards/photo/paolo-maldini.webp",
+      "Sergio Busquets": "assets/custom-cards/photo/sergio-busquets.webp",
+      "Xavi Hernández": "assets/custom-cards/photo/xavi-hernandez.webp",
+      "Alfredo Di Stéfano": "assets/custom-cards/photo/alfredo-di-stefano.webp",
+      "Ferenc Puskás": "assets/custom-cards/photo/ferenc-puskas.webp",
+      "Rivaldo": "assets/custom-cards/photo/rivaldo.webp",
       "Neymar": "assets/custom-cards/photo/neymar.webp",
       "Pelé": "assets/custom-cards/photo/pele.webp",
       "Ronaldinho": "assets/custom-cards/photo/ronaldinho.webp",
@@ -638,6 +648,7 @@
     const SHIELD_PHOTO_FIT = {
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
+      "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
       "Ronaldinho": { left: "-73%", top: "-2%", width: "242%" },
       "Zinedine Zidane": { left: "-80%", top: "2%", width: "186%" }
     };
