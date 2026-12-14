@@ -8,7 +8,11 @@
        الترتيب الحقيقي بين اللاعبين محتاج سيرفر. */
     (function () {
       const DAILY_KEY = "gg_daily_v1";
-      const SEASON_KEY = "gg_season_v1";
+      /* حالة GG PASS ليها مفتاحها: كانت متخزنة في gg_season_v1 اللي هو نفسه مفتاح
+         موسم اللعبة (07a)، والاتنين كانوا بيدوسوا على بعض. المفتاح القديم بيتقرا مرة
+         وبيتنقل، ومش بنمسحه عشان ممكن يكون فيه موسم. */
+      const PASS_KEY = "gg_pass_season_v1";
+      const LEGACY_PASS_KEY = "gg_season_v1";
       const PLAYER_ID_KEY = "gg_player_id";
 
       /* ================= إعدادات الشحن (عدّل من هنا بس) ================= */
@@ -61,6 +65,18 @@
       };
       const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
       const safeInt = v => Number.isSafeInteger(v) && v >= 0 ? v : 0;
+      /* قراءة حالة الـPASS: الجديد الأول، وبعدين ترقية من المفتاح القديم لو كان
+         فيه حالة PASS (مش موسم — الموسم شكله مختلف وفيه v=1 وclubs). */
+      function readPass() {
+        const fresh = readJSON(PASS_KEY, null);
+        if (fresh) return fresh;
+        const old = readJSON(LEGACY_PASS_KEY, null);
+        if (old && !old.v && !old.clubs && Number.isSafeInteger(old.points)) {
+          writeJSON(PASS_KEY, old);
+          return old;
+        }
+        return null;
+      }
       const safeList = v => Array.isArray(v) ? v.filter(Number.isSafeInteger) : [];
 
       /* ---------- السيرفر (لو اللاعب مسجّل دخول) ----------
@@ -77,7 +93,7 @@
       function applySeasonFromServer(st) {
         if (!st || !Number.isSafeInteger(st.season)) return;
         const prev = seasonState();
-        writeJSON(SEASON_KEY, {
+        writeJSON(PASS_KEY, {
           season: st.season, points: safeInt(st.points), played: safeInt(st.played), wins: safeInt(st.wins),
           claimedFree: safeList(st.claimedFree), claimedPro: safeList(st.claimedPro), pro: st.pro === true,
           prevPoints: prev.season === st.season ? prev.prevPoints : prev.points
@@ -276,7 +292,7 @@
       }
       function seasonState() {
         const info = seasonInfo();
-        const s = readJSON(SEASON_KEY, null);
+        const s = readPass();
         if (!s || s.season !== info.index) {
           return { season: info.index, points: 0, played: 0, wins: 0, claimedFree: [], claimedPro: [], pro: false,
                    prevPoints: s && Number.isSafeInteger(s.points) ? s.points : 0 };
@@ -346,7 +362,7 @@
         const reward = track === "pro" ? tier.pro : tier.free;
         if (!grantReward(reward)) return;
         claimed.push(index);
-        writeJSON(SEASON_KEY, s);
+        writeJSON(PASS_KEY, s);
         toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}`);
         ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}`);
         screenSeason();
@@ -360,7 +376,7 @@
         s.played += 1;
         if (goalsFor > goalsAgainst) { s.wins += 1; s.points += 3; }
         else if (goalsFor === goalsAgainst) s.points += 1;
-        writeJSON(SEASON_KEY, s);
+        writeJSON(PASS_KEY, s);
         if (claimableCount(s) > before) ggBell("GG PASS: مستوى جديد اتفتح، استلم جايزتك ⭐");
       }
       if (baseRecord) {
@@ -664,6 +680,5 @@
         };
       }
     })();
-
 
 
