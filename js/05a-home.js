@@ -2,6 +2,7 @@
 /* ================= SCREENS ================= */
     const HP_ICONS = {
       ball: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v5M15.5 10.5L20 9M14.2 14.5l2.8 3.6M9.8 14.5L7 18.1M8.5 10.5L4 9"/></svg>',
+      news: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H4z"/><path d="M16 9h3.5v8.5A1.5 1.5 0 0 1 18 19H4"/><path d="M7 8.5h6M7 12h6M7 15.5h4"/></svg>',
       bell: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg>',
       gift: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C9 8 7.5 6.5 8.2 5.2 9.2 3.6 12 5.2 12 8zM12 8c3 0 4.5-1.5 3.8-2.8C14.8 3.6 12 5.2 12 8z"/></svg>',
       play: '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M15.5 5.5v13a1 1 0 01-1.6.8l-8-6.5a1 1 0 010-1.6l8-6.5a1 1 0 011.6.8z"/></svg>',
@@ -267,6 +268,7 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
     <section class="hp3-hero" aria-label="ابدأ رحلتك الكروية">
       <header class="hp3-top">
         <div class="hp3-actions">
+          <button type="button" class="hp3-ico" id="home-news" aria-label="الأخبار">${HP_ICONS.news}</button>
           <button type="button" class="hp3-ico" id="home-notifs" aria-label="الإشعارات">${HP_ICONS.bell}<span class="start-icon-badge" hidden></span></button>
           <button type="button" class="hp3-ico" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button>
         </div>
@@ -324,6 +326,7 @@ body:not(.gg-bar-on) #app .start-screen.hp3 { min-height: calc(100dvh - var(--sa
       const hpOn = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
       hpOn("home-account", () => { if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open(); });
       hpOn("home-topup", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
+      hpOn("home-news", () => { buzz(8); if (typeof window.screenNews === "function") window.screenNews(); else if (typeof toast === "function") toast("شاشة الأخبار مش متاحة"); });
       hpOn("home-notifs", () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); });
       hpOn("home-gifts", () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); });
       hpOn("hp-daily", () => {
