@@ -1,6 +1,6 @@
 window.GG_CUSTOM_PLAYERS = [
   {
-    "n": "LEO MESSI",
+    "n": "Lionel Messi",
     "p": "M",
     "role": "CAM",
     "alt": [
@@ -469,7 +469,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true
   },
   {
-    "n": "Kylian Mbappe",
+    "n": "Kylian Mbappé",
     "p": "F",
     "role": "ST",
     "alt": [
@@ -8351,7 +8351,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Kylian Mbappe",
+    "n": "Kylian Mbappé",
     "p": "F",
     "role": "ST",
     "alt": [],
@@ -20058,7 +20058,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Premier League"
   },
   {
-    "n": "Ronald Araujo",
+    "n": "Ronald Araújo",
     "p": "D",
     "role": "CB",
     "alt": [
@@ -40957,7 +40957,7 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "LaLiga"
   },
   {
-    "n": "Lee Kang In",
+    "n": "Lee Kang-in",
     "p": "F",
     "role": "RW",
     "alt": [
@@ -43740,30 +43740,6 @@ window.GG_CUSTOM_PLAYERS = [
     "league": "Super Lig"
   },
   {
-    "n": "Lionel Messi",
-    "p": "M",
-    "role": "CAM",
-    "alt": [],
-    "nat": "Argentina",
-    "era": "C",
-    "r": 89,
-    "price": 4800000,
-    "suggestedPrice": null,
-    "rarity": "gold",
-    "isIcon": false,
-    "stats": {
-      "atk": 82,
-      "mid": 90,
-      "def": 67,
-      "gk": 14
-    },
-    "art": "./assets/custom-cards/custom-lionel-messi-mia.webp",
-    "noTop": true,
-    "isCustom": true,
-    "club": "Inter Miami",
-    "league": "MLS"
-  },
-  {
     "n": "Germán Berterame",
     "p": "F",
     "role": "ST",
@@ -44643,7 +44619,7 @@ window.GG_CUSTOM_PLAYERS = [
 {"n":"Haji Wright","p":"F","role":"ST","alt":[],"nat":"United States","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":74,"mid":63,"def":29,"gk":9},"art":"./assets/custom-cards/custom-wright-5wa3ct.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
 {"n":"Taiwo Awoniyi","p":"F","role":"ST","alt":[],"nat":"Nigeria","era":"C","r":74,"price":300000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":73,"mid":60,"def":29,"gk":6},"art":"./assets/custom-cards/custom-awoniyi-gnnce6.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
 {"n":"Sidiki Cherif","p":"F","role":"ST","alt":[],"nat":"France","era":"C","r":72,"price":160000,"suggestedPrice":null,"rarity":"silver","isIcon":false,"stats":{"atk":77,"mid":60,"def":26,"gk":6},"art":"./assets/custom-cards/custom-cherif-rrqg10.webp","noTop":true,"isCustom":true,"club":"Coventry City","league":"Premier League"},
-{"n":"LEO MESSI","p":"M","role":"CAM","alt":["RM","RW","ST"],"nat":"Argentina","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-leo-messi-j8x2x4a.webp","noTop":true,"isCustom":true,"club":"Inter Miami","league":"MLS","ar":"ليو ميسي","age":39,"history":[{"c":"Barcelona","from":2004,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2023}]},
+{"n":"Lionel Messi","p":"M","role":"CAM","alt":["RM","RW","ST"],"nat":"Argentina","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":82,"mid":90,"def":67,"gk":14},"art":"./assets/custom-cards/custom-leo-messi-j8x2x4a.webp","noTop":true,"isCustom":true,"club":"Inter Miami","league":"MLS","ar":"ليو ميسي","age":39,"history":[{"c":"Barcelona","from":2004,"to":2021},{"c":"Paris Saint-Germain","from":2021,"to":2023}]},
 {"n":"Cristiano Ronaldo","p":"F","role":"ST","alt":["LW"],"nat":"Portugal","era":"C","r":84,"price":700,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":86,"mid":75,"def":39,"gk":7},"art":"./assets/custom-cards/custom-cristiano-ronaldo-1wd9n3o.webp","noTop":true,"isCustom":true,"club":"Al Nassr","league":"Saudi Pro League","ar":"كريستيانو رونالدو","age":41,"history":[{"c":"Sporting CP","from":2002,"to":2003},{"c":"Manchester United","from":2003,"to":2009},{"c":"Real Madrid","from":2009,"to":2018},{"c":"Juventus","from":2018,"to":2021}]},
 {"n":"Neymar","p":"F","role":"LW","alt":["CAM","LM","ST"],"nat":"Brazil","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-neymar-bpeq9fa.webp","noTop":true,"isCustom":true,"club":"Santos","league":"Brasileirão Série A","ar":"نيمار","age":34,"history":[{"c":"Barcelona","from":2013,"to":2017},{"c":"Paris Saint-Germain","from":2017,"to":2023},{"c":"Al-Hilal","from":2023,"to":2025}]},
 {"n":"Erling Haaland","p":"F","role":"ST","alt":[],"nat":"Norway","era":"C","r":89,"price":1000000,"suggestedPrice":null,"rarity":"gold","isIcon":false,"stats":{"atk":91,"mid":80,"def":44,"gk":12},"art":"./assets/custom-cards/custom-erling-haaland-1w7gcc7.webp","noTop":true,"isCustom":true,"club":"Manchester City","league":"Premier League","ar":"إيرلينج هالاند","age":26,"history":[{"c":"Bryne","from":2016,"to":2017},{"c":"Molde","from":2017,"to":2019},{"c":"Red Bull Salzburg","from":2019,"to":2020},{"c":"Borussia Dortmund","from":2020,"to":2022}]},
