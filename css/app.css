@@ -1508,6 +1508,13 @@
       width: 100%;
     }
 
+    /* كارت الدرع بيترسم بنسبة 3 / 4.05، وكروت الصور بنسبة 700 / 854 (أطول عرضًا)،
+       فلو خدناه بنفس العرض بيطلع أطول من اللي جنبه في الصف. 81.3% بتخليه بنفس الطول. */
+    .player-market-card .fc.shield-card {
+      width: 81.3%;
+      margin-inline: auto;
+    }
+
     .bench-slot .fc {
       width: 90%;
       margin-inline: auto;
@@ -1671,6 +1678,13 @@
 
     .player-market-card .fc {
       width: 100%;
+    }
+
+    /* كارت الدرع بيترسم بنسبة 3 / 4.05، وكروت الصور بنسبة 700 / 854 (أطول عرضًا)،
+       فلو خدناه بنفس العرض بيطلع أطول من اللي جنبه في الصف. 81.3% بتخليه بنفس الطول. */
+    .player-market-card .fc.shield-card {
+      width: 81.3%;
+      margin-inline: auto;
     }
 
     /* The grid cell is a column, so the row-layout flex basis (118px) must not

@@ -28,7 +28,11 @@
         Number.isSafeInteger(player.price) && player.price > 0 &&
         alt.every(value => !!CUSTOM_POSITION_GROUP[value] && value !== role) &&
         new Set(alt).size === alt.length &&
-        art.startsWith("./assets/custom-cards/") && !art.includes("..") && /\.webp$/i.test(art);
+        /* الكارت الجديد بيترسم من الداتا، فمسموح اللاعب يبقى من غير ملف كارت قديم
+           بشرط يكون له id ثابت (هوية الملكية) */
+        (art
+          ? art.startsWith("./assets/custom-cards/") && !art.includes("..") && /\.webp$/i.test(art)
+          : typeof player.id === "string" && player.id.trim().length > 0);
       if (!valid) {
         console.warn("Ignoring invalid custom player record:", index + 1);
         return;

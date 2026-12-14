@@ -28,7 +28,7 @@ window.GG_CUSTOM_PLAYERS = [
     "age": 39,
     "history": [{"c": "Barcelona", "from": 2004, "to": 2021}, {"c": "Paris Saint-Germain", "from": 2021, "to": 2023}, {"c": "Inter Miami", "from": 2023, "to": null}]
   },
-  {
+  {"id": "custom-diego-armando-maradona-1fe6jvy", 
     "n": "Diego Armando Maradona", "ar": "دييغو أرماندو مارادونا",
     "p": "M",
     "role": "CAM",
@@ -51,7 +51,7 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true
   },
-  {
+  {"id": "custom-pel-op08z1", 
     "n": "Pelé", "ar": "بيليه",
     "p": "M",
     "role": "CAM",
@@ -75,7 +75,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "history": [{"c": "Santos", "from": 1956, "to": 1974}, {"c": "New York Cosmos", "from": 1975, "to": 1977}]
   },
-  {
+  {"id": "custom-ronaldo-1ix82q4", 
     "n": "Ronaldo", "ar": "رونالدو",
     "p": "F",
     "role": "ST",
@@ -153,7 +153,7 @@ window.GG_CUSTOM_PLAYERS = [
     "age": 34,
     "history": [{"c": "Santos", "from": 2009, "to": 2013}, {"c": "Barcelona", "from": 2013, "to": 2017}, {"c": "Paris Saint-Germain", "from": 2017, "to": 2023}, {"c": "Al-Hilal", "from": 2023, "to": 2025}, {"c": "Santos", "from": 2025, "to": null}]
   },
-  {
+  {"id": "custom-zinedine-zidane-epu84y", 
     "n": "Zinedine Zidane", "ar": "زين الدين زيدان",
     "p": "M",
     "role": "CAM",
@@ -177,7 +177,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "history": [{"c": "Cannes", "from": 1989, "to": 1992}, {"c": "Bordeaux", "from": 1992, "to": 1996}, {"c": "Juventus", "from": 1996, "to": 2001}, {"c": "Real Madrid", "from": 2001, "to": 2006}]
   },
-  {
+  {"id": "custom-ronaldinho-cm1rl9", 
     "n": "Ronaldinho", "ar": "رونالدينيو",
     "p": "F",
     "role": "LW",
@@ -229,7 +229,7 @@ window.GG_CUSTOM_PLAYERS = [
     "age": 27,
     "history": [{"c": "Monaco", "from": 2015, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2017, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2018, "to": 2024}, {"c": "Real Madrid", "from": 2024, "to": null}]
   },
-  {
+  {"id": "custom-franz-beckenbauer-1csd7c7", 
     "n": "Franz Beckenbauer", "ar": "فرانز بيكنباور",
     "p": "D",
     "role": "CB",
@@ -692,7 +692,7 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "history": [{"c": "Ajax", "from": 1981, "to": 1987}, {"c": "AC Milan", "from": 1987, "to": 1995}]
   },
-  {
+  {"id": "custom-alessandro-nesta-d93vjc", 
     "n": "Alessandro Nesta", "ar": "أليساندرو نيستا",
     "p": "D",
     "role": "CB",
