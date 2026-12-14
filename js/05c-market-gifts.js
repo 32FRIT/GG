@@ -193,15 +193,15 @@
   border:1.5px solid var(--pkbc,#5ea8ff);
   box-shadow:0 0 0 1px var(--pkbglow,rgba(60,140,255,.3)),0 10px 22px rgba(0,0,0,.55),0 0 22px var(--pkbglow,rgba(60,140,255,.3))}
 .pkb-tier-green{--pkbc:#2ee08a;--pkbglow:rgba(46,224,138,.42);--ltx:#e0fff2;--lbc:rgba(46,224,138,.85)}
-.pkb-tier-gold{--pkbc:#f5c451;--pkbglow:rgba(245,196,81,.45);--ltx:#ffeeb8;--lbc:rgba(245,196,81,.85)}
+.pkb-tier-gold{--pkbc:#f5c451;--pkbglow:rgba(245,196,81,.45);--ltx:#ffeeb8;--lbc:rgba(245,196,81,.85);--ink:#302004}
 .pkb-tier-spark{--pkbc:#ffd479;--pkbglow:rgba(255,212,121,.55);--ltx:#fff0c6;--lbc:rgba(255,224,150,.95)}
 .pkb-tier-blue{--pkbc:#63e3ff;--pkbglow:rgba(99,227,255,.45);--ltx:#dcf7ff;--lbc:rgba(150,235,255,.9)}
 .pkb-tier-purple{--pkbc:#c07bff;--pkbglow:rgba(176,110,255,.45);--ltx:#f0e2ff;--lbc:rgba(200,150,255,.9)}
-.pkb-tier-bronze{--pkbc:#c98a55;--pkbglow:rgba(201,138,85,.42);--ltx:#ffe6cf;--lbc:rgba(214,156,101,.9)}
-.pkb-tier-silver{--pkbc:#cfd8e3;--pkbglow:rgba(207,216,227,.42);--ltx:#f2f7fc;--lbc:rgba(222,232,242,.92)}
-.pkb-tier-special{--pkbc:#2fd6b0;--pkbglow:rgba(47,214,176,.45);--ltx:#d8fff4;--lbc:rgba(110,240,208,.9)}
-.pkb-tier-legendary{--pkbc:#b47bff;--pkbglow:rgba(180,123,255,.48);--ltx:#f2e6ff;--lbc:rgba(198,152,255,.92)}
-.pkb-tier-icon{--pkbc:#fff0bd;--pkbglow:rgba(255,240,190,.6);--ltx:#fffaea;--lbc:rgba(255,244,208,.98)}
+.pkb-tier-bronze{--pkbc:#c98a55;--pkbglow:rgba(201,138,85,.42);--ltx:#ffe6cf;--lbc:rgba(214,156,101,.9);--ink:#2a1608}
+.pkb-tier-silver{--pkbc:#cfd8e3;--pkbglow:rgba(207,216,227,.42);--ltx:#f2f7fc;--lbc:rgba(222,232,242,.92);--ink:#1d2429}
+.pkb-tier-special{--pkbc:#2fd6b0;--pkbglow:rgba(47,214,176,.45);--ltx:#d8fff4;--lbc:rgba(110,240,208,.9);--ink:#fff1e0}
+.pkb-tier-legendary{--pkbc:#b47bff;--pkbglow:rgba(180,123,255,.48);--ltx:#f2e6ff;--lbc:rgba(198,152,255,.92);--ink:#f7d97a}
+.pkb-tier-icon{--pkbc:#fff0bd;--pkbglow:rgba(255,240,190,.6);--ltx:#fffaea;--lbc:rgba(255,244,208,.98);--ink:#f7d97a}
 .pkb-shot{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;filter:brightness(.8) saturate(.92) contrast(1.06)}
 .pkb-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,14,.72) 0%,rgba(4,8,14,.42) 38%,rgba(4,8,14,.5) 62%,rgba(4,8,14,.88) 100%)}
 .pkb-art{position:absolute;right:14px;top:50%;width:88px;height:124px;z-index:2;transform:translateY(-50%)}
@@ -224,17 +224,13 @@
 .bag-tail{height:64px}
 
 /* ===== شكل الباك: أصول حقيقية من صور طارق (شرائح شفافة) ===== */
-.pkc{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
-.pkc-img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
-/* بادج التقييم: أعلى شمال الدرع، بنفس مكان التقييم في كروت اللاعبين —
-   خلفية قوية مقروءة بلون الفئة، مش شفافة. */
-.pkc-label{position:absolute;top:1.5%;left:1%;z-index:3;min-width:37%;margin:0;padding:3px 6px 4px;
-  border-radius:9px;border:1.5px solid rgba(255,255,255,.88);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--pkbc,#cbd5e1) 58%,#fff) 0%,var(--pkbc,#cbd5e1) 56%,color-mix(in srgb,var(--pkbc,#cbd5e1) 84%,#000) 100%);
-  color:#0b1410;font:900 12.5px/1 "system-ui","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.02em;
-  text-align:center;direction:ltr;unicode-bidi:isolate;
-  text-shadow:0 1px 0 rgba(255,255,255,.5);
-  box-shadow:0 2px 7px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.62)}
+.pkc{position:relative;height:100%;width:auto;display:flex;align-items:flex-end;justify-content:center;container-type:inline-size}
+.pkc-img{height:100%;width:auto;max-width:100%;display:block;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+/* التقييم: نفس بادج كارت اللاعب بالظبط — رقم كبير بلون الفئة، أعلى شمال، بدون أي بليتة.
+   9.7% من الشمال، 10% من فوق، 14% من عرض الكارت، وزن 900، letter-spacing عادي. */
+.pkc-label{position:absolute;top:9%;left:9.7%;z-index:3;margin:0;padding:0;border:0;background:none;
+  color:var(--ink,#f7d97a);font:900 14cqw/1 "system-ui","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:normal;
+  text-align:left;direction:ltr;unicode-bidi:isolate;text-shadow:none;box-shadow:none}
 .pk{position:relative;flex:0 0 124px;width:124px;height:178px;isolation:isolate;cursor:default;margin:4px 2px 8px}
 .pk.r-silver{--c1:#ffffff;--c2:#e2ebf5;--c2b:#c2d2e2;--c3:#8ea2b8;--c4:#5b6d82;--gl:rgba(186,214,246,.55);--ptx:#f2f8ff;--line:rgba(255,255,255,.92);--line2:rgba(60,80,105,.45)}
 .pk.r-gold{--c1:#fffdf3;--c2:#ffe9a6;--c2b:#f6c851;--c3:#d59a1f;--c4:#8a5a0b;--gl:rgba(247,207,99,.62);--ptx:#fff3cf;--line:rgba(255,247,214,.95);--line2:rgba(120,78,6,.45)}
