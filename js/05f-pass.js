@@ -68,12 +68,12 @@
         { pts: 176, free: { coins: 600000 },                           pro: { coins: 1800000 } },
         { pts: 184, free: { coins: 650000 },                           pro: { coins: 1950000 } },
         { pts: 192, free: { coins: 700000 },                           pro: { coins: 2100000 } },
-        { pts: 200, free: { coins: 750000, packs: 1 },                 pro: { coins: 2250000, packs: 2, points: PASS_POINTS_STEP } },
+        { pts: 200, free: { coins: 750000, pack: "r85" },              pro: { coins: 2250000, pack: "g90", points: PASS_POINTS_STEP } },
         { pts: 208, free: { coins: 800000 },                           pro: { coins: 2400000 } },
         { pts: 216, free: { coins: 850000 },                           pro: { coins: 2550000 } },
         { pts: 224, free: { coins: 900000 },                           pro: { coins: 2700000 } },
         { pts: 232, free: { coins: 950000 },                           pro: { coins: 2850000 } },
-        { pts: 240, free: { coins: 1000000, packs: 2 },                pro: { coins: 3000000, packs: 3, points: PASS_POINTS_STEP } }
+        { pts: 240, free: { coins: 1000000, pack: "g90" },             pro: { coins: 3000000, pack: "g93", points: PASS_POINTS_STEP } }
       ];
 
       const pad = n => String(n).padStart(2, "0");
@@ -325,14 +325,24 @@
           pro: s.pro === true, prevPoints: safeInt(s.prevPoints)
         };
       }
+      /* الباكات الحقيقية اللي المستويات ببتديها (نفس باكات السوق، مش نسخة تانية):
+         باك 85+ و90+ من باكات اليورو، و90 و93+ من باكات النقاط. */
+      const packReward = id => {
+        const rating = (window.SlotPacks || {}).RATING_PACKS || [];
+        const points = ((window.GGPointsPacks || {}).list) || [];
+        return rating.concat(points).find(p => p.id === id) || null;
+      };
+      const packLabel = id => (packReward(id) || { label: id }).label;
       const rewardText = r => [
         r.coins ? `${formatCoins(r.coins)} 🪙` : "",
-        r.packs ? (r.packs === 1 ? "فرصة فتح 🎁" : r.packs === 2 ? "فرصتين فتح 🎁" : `${r.packs} فرص فتح 🎁`) : ""
+        r.packs ? (r.packs === 1 ? "فرصة فتح 🎁" : r.packs === 2 ? "فرصتين فتح 🎁" : `${r.packs} فرص فتح 🎁`) : "",
+        r.pack ? `باك ${packLabel(r.pack)}` : ""
       ].filter(Boolean).join(" + ");
       /* نفس الجايزة بس مقطّعة أجزاء ما تتكسرش في نص السطر جوه كارت المستوى */
       const rewardHTML = r => [
         r.coins ? `<span class="gg-rw">${formatCoins(r.coins)} 🪙</span>` : "",
-        r.packs ? `<span class="gg-rw">${r.packs === 1 ? "فرصة فتح" : r.packs === 2 ? "فرصتين فتح" : `${r.packs} فرص فتح`} 🎁</span>` : ""
+        r.packs ? `<span class="gg-rw">${r.packs === 1 ? "فرصة فتح" : r.packs === 2 ? "فرصتين فتح" : `${r.packs} فرص فتح`} 🎁</span>` : "",
+        r.pack ? `<span class="gg-rw">باك <bdi dir="ltr">${packLabel(r.pack)}</bdi> 🎴</span>` : ""
       ].filter(Boolean).join('<i class="gg-rw-plus">+</i>');
       /* نقاط المسار الذهبي بتتعرض في شريحة لوحدها جوه الخانة، عشان الأرقام العربية
          والإنجليزية ما يتلخبطوش مع بعض في نفس السطر. */
@@ -356,6 +366,11 @@
           if (!saveGuestProgress()) { guestProgress.coins -= coins; return false; }
         }
         if (packs) { freePackChances += packs; savePackChances(); }
+        if (r.pack) {
+          const pk = packReward(r.pack);
+          if (pk && window.SlotPacks && typeof window.SlotPacks.grantPack === "function") window.SlotPacks.grantPack(pk, () => screenSeason());
+          else toast("الباكة مش متاحة دلوقتي · كلم الدعم");
+        }
         if (r.points && window.GGPoints) window.GGPoints.add(r.points, "pass_tier");
         if (typeof window.ggRefreshHeaderBadges === "function") window.ggRefreshHeaderBadges();
         return true;
@@ -376,7 +391,7 @@
           const reward = track === "pro" ? SEASON_TIERS[index].pro : SEASON_TIERS[index].free;
           /* كوينز الجايزة بقت من السيرفر (r.balance)، والموبايل بياخد الباكات بس */
           if (Number.isFinite(Number(r.balance)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.balance));
-          if (!grantReward({ coins: 0, packs: r.packs || 0, points: reward.points || 0 })) return;
+          if (!grantReward({ coins: 0, packs: r.packs || 0, points: reward.points || 0, pack: reward.pack || null })) return;
           toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}${tierPoints(reward) ? " + " + tierPoints(reward) : ""}`);
           ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}${tierPoints(reward) ? " + " + tierPoints(reward) : ""}`);
           screenSeason(true);
@@ -537,14 +552,7 @@
   </div>`;
         }).join("")}</div>
   ${s.prevPoints ? `<p class="note">${curU()} الموسم اللي فات: <bdi dir="ltr">${s.prevPoints}</bdi></p>` : ""}
-  <div class="gg-season-prizes">
-    <div class="gg-sp-head"><b>جوايز الموسم · ${SEASON_ROUNDS} جولة</b></div>
-    <div class="gg-sp-row"><span>كل جولة</span><div><i>الأساسي · يورو + <bdi dir="ltr">10 ${curP()}</bdi></i></div></div>
-    <div class="gg-sp-row"><span>مستويات <bdi dir="ltr">5 · 10 · 15 · 20 · 25 · 30</bdi></span><div><i class="gold">البلص · <bdi dir="ltr">+${formatCoins(PASS_POINTS_STEP)} ${curU()}</bdi></i><i>جوه كارت المستوى مع الكوينز وفرص الفتح</i></div></div>
-    <div class="gg-sp-row"><span>جولة 25</span><div><i class="gold">البلص · باك <bdi dir="ltr">90</bdi></i><i>الأساسي · باك <bdi dir="ltr">85</bdi></i></div></div>
-    <div class="gg-sp-row"><span>جولة 30</span><div><i class="gold">البلص · باك <bdi dir="ltr">93+</bdi></i><i>الأساسي · باك <bdi dir="ltr">90</bdi></i></div></div>
-    <p class="gg-sp-foot">الموسم = شهر · ${SEASON_ROUNDS} جولة</p>
-  </div>
+
   <button class="btn w mt" id="season-play">العب مباراة</button>`;
         $("bk").onclick = screenHome;
         $("season-play").onclick = screenModes;
@@ -687,20 +695,6 @@
 .gg-pass-hero.owned small{color:rgba(210,245,226,.75)}
 .gg-pass-hero-btn{flex:none;border:none;border-radius:999px;padding:9px 16px;font:inherit;font-size:12.5px;font-weight:900;color:#3a2a00;background:linear-gradient(135deg,#ffe08a,#f0b72e);box-shadow:0 4px 12px rgba(240,183,46,.35);cursor:pointer;transition:transform .15s ease}
 .gg-pass-hero-btn:active{transform:scale(.95)}
-.gg-season-prizes{position:relative;margin:14px 0 2px;padding:12px 13px;border-radius:18px;border:1.5px solid rgba(245,196,81,.75);overflow:hidden;
-  background:linear-gradient(180deg,rgba(6,10,16,.86),rgba(6,10,16,.94)),url(assets/pack-stadium/stadium-neon.webp) center top/cover no-repeat;
-  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 18px rgba(245,196,81,.16)}
-.gg-sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.gg-sp-head b{font-size:13.5px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 6px rgba(0,0,0,.85)}
-.gg-sp-head em{font-size:9.5px;font-weight:900;font-style:normal;color:#3a2a00;background:linear-gradient(135deg,#ffe08a,#f0b72e);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.gg-sp-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
-.gg-sp-row:first-of-type{border-top:none;padding-top:2px}
-.gg-sp-row>span{flex:none;width:92px;font-size:11px;font-weight:900;color:var(--mu);line-height:1.5}
-.gg-sp-row>span small{display:block;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.35)}
-.gg-sp-row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.gg-sp-row i{font-style:normal;font-size:11px;font-weight:800;color:var(--tx);line-height:1.55;display:block}
-.gg-sp-row i.gold{color:#f0d48a}
-.gg-sp-foot{margin:8px 0 0;font-size:10px;color:var(--mu);text-align:center}
 .gg-pass-track{display:flex;flex-direction:column;position:relative}
 .gg-pass-track{padding-top:26px}
 .gg-pass-tier{display:flex;gap:10px;align-items:flex-start;padding:7px 0;position:relative}
