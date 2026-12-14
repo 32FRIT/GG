@@ -289,7 +289,7 @@
     const key = String(S.seed) + ":" + S.round;
     if (BYE_TRIED === key) return;
     BYE_TRIED = key;
-    window.ggSeasonServer.boot().then(function (res) {
+    bootShown().then(function (res) {
       const st = res && res.state;
       if (!st) return clearGhostSeason();
       if (st.round !== S.round || !!st.done !== !!S.done) {
@@ -308,7 +308,7 @@
     const key = [S.seed, S.lobbyId || "", S.round].join(":");
     if (HUB_SYNC === key) return;
     HUB_SYNC = key;
-    window.ggSeasonServer.boot().then(function (res) {
+    bootShown().then(function (res) {
       const st = res && res.state;
       if (!st) return clearGhostSeason();
       SERVER_STATE = st;
@@ -329,7 +329,7 @@
      ويلاقي السيرفر لسه ما سجّلش الجولة. */
   function pullSeasonState() {
     if (!serverReady() || !S) return;
-    window.ggSeasonServer.boot().then(function (res) {
+    bootShown().then(function (res) {
       const st = res && res.state;
       if (!st) return clearGhostSeason();
       const count = value => (Array.isArray(value) ? value.length : 0);
@@ -513,6 +513,8 @@
     if (window.ggSeasonServer && typeof window.ggSeasonServer.setInstance === "function") {
       try { window.ggSeasonServer.setInstance(EN.seasonInstance(S) || ACTIVE_INSTANCE || ""); } catch (e) { }
     }
+    /* لو مفيش موسم مفتوح، الافتراضي هو موسم اللوبي بتاعي مش أحدث موسم على السيرفر. */
+    if (!ACTIVE_INSTANCE) { const pref = preferredInstance(); if (pref) ACTIVE_INSTANCE = pref; }
     /* مفيش موسم محلي ومفيش instance: بنسأل السيرفر الأول (ممكن عنده مواسم) */
     if (!S && !ACTIVE_INSTANCE && !serverReady()) return screenSeasonPick();
     /* السيرفر بيبعت phase='done' لما الموسم يخلص — بنعامله زي done المحلي. */
@@ -3464,6 +3466,8 @@
       });
     window.ggSeasonServer.lobbies().then(function (res) {
       LEAGUE_ROWS = (res && res.lobbies) || [];
+      /* الفتح الافتراضي: موسم اللوبي اللي بيلعب فيه (أو المستني) بدل «أحدث موسم». */
+      if (!ACTIVE_INSTANCE) { const pref = preferredInstance(); if (pref) ACTIVE_INSTANCE = pref; }
       /* شاشة الليجات بقت هي مدخل الموسم: مفيش قفز تلقائي للهب، دوريي في تبويب
          «دورياتي» والدخول عليه من كارت الدوري نفسه. */
       paintLeagues();
@@ -3506,19 +3510,49 @@
   /* اللوبي اللي اللاعب قاعد فيه فعلًا (أي دوري) — عشان ما يبقاش تايه ومش عارف ينسحب.
      السيرفر بيحط mine على اللوبي بتاعك؛ لو مبعتهاش (لوبي لسه في الانتظار) بنشوف
      كرسيك جوه نفس الصف، وبعدها اللوبي المحفوظ على الجهاز. */
-  function myLobbyRow() {
+  /* كل اللوبيهات اللي أنا فيها (مش واحد بس): mine من السيرفر، أو كرسيي في الصف،
+     أو اللوبي المحفوظ على الجهاز. الشغّال الأول وبعده المستني. */
+  function myLobbyRows() {
     const rows = LEAGUE_ROWS || [];
-    const flagged = rows.find(function (l) { return !!(l && l.mine); });
-    if (flagged) return flagged;
-    const seated = rows.find(function (l) {
-      try { return !!EN.lobbyMine(l); } catch (e) { return false; }
+    const out = [];
+    const seen = Object.create(null);
+    const add = function (row) {
+      if (!row || row.id == null) return;
+      const key = String(row.id);
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push(row);
+    };
+    rows.forEach(function (l) { if (l && l.mine) add(l); });
+    rows.forEach(function (l) {
+      try { if (EN.lobbyMine(l)) add(l); } catch (e) { }
     });
-    if (seated) return seated;
     let local = null;
     try { local = EN.load(); } catch (e) { local = null; }
     const want = local && local.lobbyId;
-    if (!want) return null;
-    return rows.find(function (l) { return String(l.id) === String(want); }) || null;
+    if (want) add(rows.find(function (l) { return String(l.id) === String(want); }));
+    /* الشغّال الأول، وبعده المستني، وبعده أي حالة تانية — مع الحفاظ على ترتيب السيرفر. */
+    const rank = function (r) { return r.status === "live" ? 0 : (r.status === "wait" ? 1 : 2); };
+    return out.map(function (r, i) { return { r: r, i: i }; })
+      .sort(function (a, b) { return (rank(a.r) - rank(b.r)) || (a.i - b.i); })
+      .map(function (x) { return x.r; });
+  }
+  function myLobbyRow() { return myLobbyRows()[0] || null; }
+  /* الموسم الافتراضي لما اللاعب يفتح: موسم اللوبي اللي بيلعب فيه دلوقتي، وبعده اللي
+     مستني — مش «أحدث موسم» اللي السيرفر بيرجّعه لما مفيش instance. */
+  function preferredInstance() {
+    const rows = myLobbyRows();
+    const live = rows.find(function (r) { return r.status === "live"; });
+    if (live) return String(live.id);
+    const wait = rows.find(function (r) { return r.status === "wait"; });
+    return wait ? String(wait.id) : "";
+  }
+  /* boot دايمًا بـinstance الموسم المعروض: من غيره السيرفر بيرجّع «أحدث موسم»،
+     فالنداء ممكن يبدّل الموسم اللي اللاعب شايفه في نص الشاشة. */
+  function bootShown() {
+    let inst = ACTIVE_INSTANCE;
+    if (!inst) { try { inst = EN.seasonInstance(S) || ""; } catch (e) { inst = ""; } }
+    return window.ggSeasonServer.boot(inst || undefined);
   }
   function leagueLabel(id) {
     const l = EN.leagueById(id);
@@ -3591,21 +3625,23 @@
       return '<button type="button" class="ss-lg-share" data-share="' + esc2(it.league.id) +
         '" aria-label="شارك الدوري" title="شارك الدوري">' + icon("share") + '</button>';
     };
-    /* تبويب «دورياتي»: الدوري اللي أنا فيه في بوكس لوحده، ومعه «انسحاب». */
+    /* تبويب «دورياتي»: كل لوبيهاتي، كل واحد في بوكسه ومعاه «انسحاب». */
     if (LEAGUES_TAB === "mine") {
-      const row = myLobbyRow();
-      if (!row) {
+      const rows = myLobbyRows();
+      if (!rows.length) {
         box.innerHTML = '<p class="ss-empty">انت مش في دوري لسه — من تبويب «انشاء دوري» تختار دوري وتاخد فريق.</p>';
         return;
       }
-      const league = EN.leagueById(row.league) || { id: row.league, ar: row.league, name: row.league, clubs: [], logo: "" };
-      const it = { league: league, row: row, counts: EN.lobbyCounts(row) };
-      const badge = row.status === "live" ? liveBadge(it) : waitBadge(it);
-      const out = '<button type="button" class="ss-btn danger ss-lg-out" data-out="' + esc2(row.id) + '">انسحاب</button>';
-      box.innerHTML = '<div class="ss-lg-grid ss-lg-grid-1">' +
-        leagueCell(it, badge, shareOf(it), out) + '</div>';
+      const cells = rows.map(function (row) {
+        const league = EN.leagueById(row.league) || { id: row.league, ar: row.league, name: row.league, clubs: [], logo: "" };
+        const it = { league: league, row: row, counts: EN.lobbyCounts(row) };
+        const badge = row.status === "live" ? liveBadge(it) : waitBadge(it);
+        const out = '<button type="button" class="ss-btn danger ss-lg-out" data-out="' + esc2(row.id) + '">انسحاب</button>';
+        return leagueCell(it, badge, shareOf(it), out);
+      }).join("");
+      box.innerHTML = '<div class="ss-lg-grid ss-lg-grid-1">' + cells + '</div>';
       wireLeagues();
-      if (row.status !== "live") tickTimer = setInterval(tickLeagueClocks, 1000);
+      if (rows.some(function (r) { return r.status !== "live"; })) tickTimer = setInterval(tickLeagueClocks, 1000);
       return;
     }
     const items = LEAGUES_TAB === "wait" ? g.wait : (LEAGUES_TAB === "live" ? g.live : g.open);
