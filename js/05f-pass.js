@@ -26,6 +26,17 @@
         { id: "coins_2m", coins: 2000000, price: "250 ج.م", badge: "أفضل قيمة" }
       ];
       const PRO_PACK = { id: "season_pro", name: "⁦GG plus+⁩", price: SEASON_PRO_PRICE };
+      /* المسار الذهبي (GG Pass Plus) بيتفتح بعملة النقاط، ومش بيتباع بفلوس.
+         البلص 30 جولة، وكل 5 جولات (5·10·15·20·25·30) بيرجّع 200 نقطة:
+         6 محطات × 200 = 1,200 نقطة = تمن البلص بالظبط، يعني بيمول نفسه من غير ربح زيادة. */
+      const PASS_PLUS_COST = 1200;
+      const SEASON_ROUNDS = 30;        /* الموسم 30 جولة = شهر */
+      const STATION_EVERY = 5;         /* محطة كل 5 جولات */
+      const STATION_POINTS = 200;      /* اللي البلص بياخده في كل محطة */
+      const PASS_PLUS_REFUND_STEP = STATION_POINTS;
+      /* اسم العملة من مكان واحد بس (js/05k-points.js → window.GG_CURRENCY). */
+      const curU = () => (window.GG_CURRENCY || {}).unit || "GG Points";
+      const curP = () => (window.GG_CURRENCY || {}).plural || "GG Points";
       /* ================================================================== */
 
       /* GG: 20 مستوى، كل مستوى 8 نقط (فوز 3 · تعادل 1 · خسارة 0)، والموسم 30 يوم وبيتجدد لوحده.
@@ -308,6 +319,11 @@
         r.coins ? `${formatCoins(r.coins)} 🪙` : "",
         r.packs ? (r.packs === 1 ? "فرصة فتح 🎁" : r.packs === 2 ? "فرصتين فتح 🎁" : `${r.packs} فرص فتح 🎁`) : ""
       ].filter(Boolean).join(" + ");
+      /* نقاط المسار الذهبي بتتعرض في شريحة لوحدها جوه الخانة، عشان الأرقام العربية
+         والإنجليزية ما يتلخبطوش مع بعض في نفس السطر. */
+      /* نقاط البلص بقت بتتدفع على محطات الجولات (كل 5 جولات 200 نقطة)، مش على المستويات،
+         عشان مايتدفعش مرتين. */
+      const tierPoints = r => (r.points ? `+${r.points} ${curU()}` : "");
       function claimableCount(s) {
         let count = 0;
         SEASON_TIERS.forEach((t, i) => {
@@ -325,6 +341,7 @@
           if (!saveGuestProgress()) { guestProgress.coins -= coins; return false; }
         }
         if (packs) { freePackChances += packs; savePackChances(); }
+        if (r.points && window.GGPoints) window.GGPoints.add(r.points, "pass_tier");
         if (typeof window.ggRefreshHeaderBadges === "function") window.ggRefreshHeaderBadges();
         return true;
       }
@@ -345,8 +362,8 @@
           /* كوينز الجايزة بقت من السيرفر (r.balance)، والموبايل بياخد الباكات بس */
           if (Number.isFinite(Number(r.balance)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.balance));
           if (!grantReward({ coins: 0, packs: r.packs || 0 })) return;
-          toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}`);
-          ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}`);
+          toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}${tierPoints(reward) ? " + " + tierPoints(reward) : ""}`);
+          ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}${tierPoints(reward) ? " + " + tierPoints(reward) : ""}`);
           screenSeason(true);
         }).catch(() => { tierBusy = false; srvDown(); });
       }
@@ -446,11 +463,20 @@
   <button class="btn g sm" id="bk">رجوع</button></div>
   <div class="gg-pass-next">${done
     ? `<b>خلّصت كل مستويات الباس 🎉</b><small>استنى الموسم الجديد</small>`
-    : `<b>المستوى ${nextIndex + 1}</b><small>${s.points - prevPts}/${nextTier.pts - prevPts} نقط للمستوى الجاي</small>`}</div>
+    : `<b>المستوى ${nextIndex + 1}</b><small><bdi dir="ltr">${s.points - prevPts}/${nextTier.pts - prevPts} ${curU()}</bdi> للمستوى الجاي</small>`}</div>
   <div class="gg-progress"><i style="width:${barPct}%"></i></div>
+  <button type="button" class="gp-pass-chip" id="pass-points-chip">
+    <img src="assets/home/gg-coin-96.png" alt="" aria-hidden="true">
+    <bdi dir="ltr"><b>${formatCoins(window.GGPoints ? window.GGPoints.balance() : 0)}</b><small>${curU()}</small></bdi>
+    <span>شحن</span>
+  </button>
   ${s.pro
-    ? `<div class="gg-pass-hero owned"><span class="gg-pass-hero-icon" aria-hidden="true">👑</span><div><b>⁦GG plus+⁩ مفعّل</b><small>جوايز المسار الذهبي مفتوحة ليك الموسم ده</small></div></div>`
-    : `<div class="gg-pass-hero"><span class="gg-pass-hero-icon" aria-hidden="true">👑</span><div><b>⁦GG plus+⁩</b><small>جوايز أكبر في كل مستوى + فرص فتح حزم إضافية</small></div><button class="gg-pass-hero-btn" id="season-pro-buy">${SEASON_PRO_PRICE}</button></div>`}
+    ? `<div class="gg-pass-hero owned"><span class="gg-pass-hero-icon" aria-hidden="true">👑</span><div><b>GG Pass Plus مفعّل</b><small>المسار الذهبي مفتوح · كل 5 جولات ترجّع <bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi></small></div></div>`
+    : `<div class="gg-pass-hero"><span class="gg-pass-hero-icon" aria-hidden="true">👑</span><div><b>GG Pass Plus</b><small>المسار الذهبي كامل · كل 5 جولات ترجّع <bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi></small></div><button class="gg-pass-hero-btn" id="season-pro-buy"><bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi></button></div>`}
+  <div class="gp-plus-note">كل 5 جولات ترجّع <bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi> · ${SEASON_ROUNDS / STATION_EVERY} محطات = <bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi>، يعني البلص بلص بيمول نفسه</div>
+  ${s.pro ? "" : `<div class="gp-plus-note">${(window.GGPoints ? window.GGPoints.balance() : 0) >= PASS_PLUS_COST
+    ? "رصيدك كافي · اضغط الزرار وتفتح المسار الذهبي"
+    : `محتاج <bdi dir="ltr">${formatCoins(PASS_PLUS_COST - (window.GGPoints ? window.GGPoints.balance() : 0))} ${curU()}</bdi> كمان · اشحن من الشريط اللي فوق`}</div>`}
   <div class="gg-pass-track">${SEASON_TIERS.map((t, i) => {
           const reached = s.points >= t.pts;
           const freeDone = s.claimedFree.includes(i);
@@ -467,7 +493,7 @@
     <i class="gg-pass-link" aria-hidden="true"><i style="--fill:${linkFill}%"></i></i>
     <span class="gg-pass-node" aria-hidden="true">${reached ? "✓" : i + 1}</span>
     <div class="gg-pass-body">
-      <div class="gg-pass-tier-head"><b>المستوى ${i + 1}</b><span>${t.pts} نقطة</span></div>
+      <div class="gg-pass-tier-head"><b>المستوى ${i + 1}</b><span><bdi dir="ltr">${t.pts} ${curU()}</bdi></span></div>
       <div class="gg-pass-cells">
         <div class="gg-pass-cell"><small>مجاني</small><span class="gg-pass-reward">${rewardText(t.free)}</span>
         <button type="button" class="btn ${freeReady ? "gg-claim" : "g"} sm" data-season-claim="free:${i}" ${freeReady ? "" : "disabled"}>${freeDone ? "اتستلمت" : freeReady ? "استلم" : "مقفول"}</button></div>
@@ -477,12 +503,38 @@
     </div>
   </div>`;
         }).join("")}</div>
-  ${s.prevPoints ? `<p class="note">نقط الموسم اللي فات: ${s.prevPoints}</p>` : ""}
+  ${s.prevPoints ? `<p class="note">${curU()} الموسم اللي فات: <bdi dir="ltr">${s.prevPoints}</bdi></p>` : ""}
+  <div class="gg-season-prizes">
+    <div class="gg-sp-head"><b>جوايز الموسم · ${SEASON_ROUNDS} جولة</b></div>
+    <div class="gg-sp-row"><span>كل جولة</span><div><i>الأساسي · يورو + <bdi dir="ltr">10 ${curP()}</bdi></i></div></div>
+    <div class="gg-sp-row"><span>كل 5 جولات<small>5 · 10 · 15 · 20 · 25 · 30</small></span><div><i class="gold">البلص · +<bdi dir="ltr">${formatCoins(STATION_POINTS)} ${curU()}</bdi></i><i>${SEASON_ROUNDS / STATION_EVERY} محطات = <bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi> = تمن البلص</i></div></div>
+    <div class="gg-sp-row"><span>جولة 25</span><div><i class="gold">البلص · باك 90</i><i>الأساسي · باك 85</i></div></div>
+    <div class="gg-sp-row"><span>جولة 30</span><div><i class="gold">البلص · باك 93+</i><i>الأساسي · باك 90</i></div></div>
+    <p class="gg-sp-foot">الموسم = شهر · ${SEASON_ROUNDS} جولة</p>
+  </div>
   <button class="btn w mt" id="season-play">العب مباراة</button>`;
         $("bk").onclick = screenHome;
         $("season-play").onclick = screenModes;
+        const passChip = $("pass-points-chip");
+        if (passChip) passChip.onclick = () => {
+          if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
+        };
         const proBuy = $("season-pro-buy");
-        if (proBuy) proBuy.onclick = () => showTopupDialog(PRO_PACK);
+        if (proBuy) proBuy.onclick = () => {
+          const have = window.GGPoints ? window.GGPoints.balance() : 0;
+          if (have < PASS_PLUS_COST) {
+            toast(`محتاج ${formatCoins(PASS_PLUS_COST - have)} ${curU()} كمان`);
+            if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
+            return;
+          }
+          if (!confirm(`تفتح GG Pass Plus بـ ${formatCoins(PASS_PLUS_COST)} ${curU()}؟`)) return;
+          if (!window.GGPoints.spend(PASS_PLUS_COST, "pass_plus")) return toast("الرصيد مش كافي");
+          const cur = seasonState();
+          cur.pro = true;
+          writeJSON(PASS_KEY, cur);
+          toast("GG Pass Plus اتفتح ✓");
+          screenSeason(true);
+        };
         app.querySelectorAll("[data-season-claim]").forEach(b => b.onclick = () => {
           const parts = b.dataset.seasonClaim.split(":");
           claimSeasonTier(parts[0], Number(parts[1]));
@@ -602,6 +654,18 @@
 .gg-pass-hero.owned small{color:rgba(210,245,226,.75)}
 .gg-pass-hero-btn{flex:none;border:none;border-radius:999px;padding:9px 16px;font:inherit;font-size:12.5px;font-weight:900;color:#3a2a00;background:linear-gradient(135deg,#ffe08a,#f0b72e);box-shadow:0 4px 12px rgba(240,183,46,.35);cursor:pointer;transition:transform .15s ease}
 .gg-pass-hero-btn:active{transform:scale(.95)}
+.gg-season-prizes{margin:14px 0 2px;padding:12px 13px;border-radius:18px;border:1px dashed rgba(245,197,66,.4);background:linear-gradient(160deg,rgba(40,34,12,.85),rgba(16,20,14,.92))}
+.gg-sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.gg-sp-head b{font-size:13.5px;font-weight:900;color:#ffe9a8}
+.gg-sp-head em{font-size:9.5px;font-weight:900;font-style:normal;color:#3a2a00;background:linear-gradient(135deg,#ffe08a,#f0b72e);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.gg-sp-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.gg-sp-row:first-of-type{border-top:none;padding-top:2px}
+.gg-sp-row>span{flex:none;width:92px;font-size:11px;font-weight:900;color:var(--mu);line-height:1.5}
+.gg-sp-row>span small{display:block;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.35)}
+.gg-sp-row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gg-sp-row i{font-style:normal;font-size:11px;font-weight:800;color:var(--tx);line-height:1.55;display:block}
+.gg-sp-row i.gold{color:#f0d48a}
+.gg-sp-foot{margin:8px 0 0;font-size:10px;color:var(--mu);text-align:center}
 .gg-pass-track{display:flex;flex-direction:column;position:relative}
 .gg-pass-track{padding-top:26px}
 .gg-pass-tier{display:flex;gap:10px;align-items:flex-start;padding:7px 0;position:relative}

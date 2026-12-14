@@ -205,7 +205,12 @@
 .market-main-tab{appearance:none;-webkit-appearance:none;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:8px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
 .market-main-tab.is-main{grid-column:1/-1;min-height:46px;font-size:14px;background:var(--card2);border-color:rgba(46,224,138,.28)}
 .market-main-tab:active{transform:scale(.98)}
-.market-main-tab.active{background:var(--ac);color:#04150d;border-color:transparent;box-shadow:0 6px 16px rgba(46,224,138,.2)}`;
+.market-main-tab.active{background:var(--ac);color:#04150d;border-color:transparent;box-shadow:0 6px 16px rgba(46,224,138,.2)}
+.market-split-row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.market-split-row .market-main-tab{min-height:46px;font-size:14px}
+.market-points-tab{flex-direction:column;gap:1px;border-color:rgba(245,197,66,.5);background:linear-gradient(135deg,rgba(90,66,10,.9),rgba(40,30,8,.95));color:#ffe9a8}
+.market-points-tab b{font-size:13px;font-weight:900;line-height:1.2}
+.market-points-tab small{font-size:10.5px;font-weight:800;color:rgba(255,244,214,.8);font-variant-numeric:tabular-nums}`;
         document.head.appendChild(tabStyle);
       }
       /* الكوينز جنب كلمة السوق في نفس السطر: بادج صغير بدل الشريط العريض اللي كان تحت الهيدر */
@@ -221,8 +226,16 @@
         document.head.appendChild(hdrStyle);
       }
       const activeTab = position === "ALL" ? "PLAYERS" : position;
-      /* زرار اللاعبين بالعرض في أول صف، وباقي الأقسام في صف واحد */
-      const marketTabs = `<div class="market-main-tabs" role="tablist">${categoryOptions.map(([value,label]) => `<button type="button" role="tab" aria-selected="${activeTab === value}" class="market-main-tab ${value === "PLAYERS" ? "is-main" : ""} ${activeTab === value ? "active" : ""}" data-market-category="${value}">${label}</button>`).join("")}</div>`;
+      /* أول صف بقى زرارين: اللاعبون على اليمين و GG Points على الشمال (RTL: الأول يمين).
+         باقي الأقسام في صف تحته. */
+      const currencyName = (window.GG_CURRENCY || {}).name || "GG Points";
+      const pointsBalance = typeof window.GGPoints === "object" ? formatCoins(window.GGPoints.balance()) : "0";
+      const marketTabs = `<div class="market-main-tabs" role="tablist">
+        <div class="market-split-row" role="tablist">
+          <button type="button" role="tab" aria-selected="${activeTab === "PLAYERS"}" class="market-main-tab ${activeTab === "PLAYERS" ? "active" : ""}" data-market-category="PLAYERS">لاعبون</button>
+          <button type="button" class="market-main-tab market-points-tab" id="market-points"><b>${currencyName}</b><small>${pointsBalance}</small></button>
+        </div>
+        ${categoryOptions.filter(([value]) => value !== "PLAYERS").map(([value,label]) => `<button type="button" role="tab" aria-selected="${activeTab === value}" class="market-main-tab ${activeTab === value ? "active" : ""}" data-market-category="${value}">${label}</button>`).join("")}</div>`;
       const marketFilterControls = isTrade ? "" : `<div class="market-filter-wrap"><div class="market-actions">
         ${isPacksMarket || isCoachMarket || isFormationMarket ? "" : `<button type="button" class="market-filter-toggle" id="market-filter-toggle" aria-expanded="${marketContext.filtersOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16l-6.5 7.2V19l-3 1v-7.8L4 5z"/></svg><span>تصفية السوق</span>${filterCount ? `<span class="market-filter-count">${filterCount}</span>` : ""}</button>`}${isPacksMarket ? "" : `<button type="button" class="market-search-toggle" id="market-search-toggle" aria-label="بحث" title="بحث" aria-expanded="${marketContext.searchOpen}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg></button>`}</div>${marketTabs}<div class="market-search-box" ${marketContext.searchOpen ? "" : "hidden"}><input class="market-search" id="market-search" type="search" dir="auto" placeholder="ابحث بالاسم..." aria-label="بحث في السوق" autocomplete="off" value="${esc(marketContext.query)}"></div><div class="market-filter-panel" ${marketContext.filtersOpen && supportsPlayerFilters ? "" : "hidden"}>
           <div class="market-filter-fields">
@@ -326,6 +339,8 @@
         returnTo === "team" ? screenMyTeam : screenHome;
       const createClub = $("market-create-club");
       if (createClub) createClub.onclick = screenClubFormations;
+      const marketPoints = $("market-points");
+      if (marketPoints) marketPoints.onclick = () => { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); };
       const marketWallet = $("market-wallet");
       if (marketWallet) marketWallet.onclick = () => { if (typeof window.screenTopup === "function") window.screenTopup(); };
       const marketSearch = $("market-search");

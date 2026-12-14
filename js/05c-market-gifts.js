@@ -35,6 +35,9 @@
       { id: "r90", label: "90+", min: 90, max: 92, price: 1150000 },
       { id: "r92", label: "92+", min: 92, max: 93, price: 1550000 }
     ];
+    /* وصف واحد مشترك تحت كل باك (قرار طارق، 14 ديسمبر 2026): من غير تفاصيل تقنية
+       ومن غير نسب. بيتغيّر من هنا بس، وبيسري على باكات اليورو وباكات العملة مع بعض. */
+    const PACK_DESC = "كارت واحد من أي مركز… جرب حظك";
     const STARTER_KEY = "gg_starter_gifts_v1";
     /* باكة الأسبوع المميزة: مجانية، بتتفتح لما اللاعب يخلص 7 أيام دخول ورا بعض.
        بتطلع لاعب واحد (أي مركز) من المدى ده. عدّل المدى من هنا بس. */
@@ -180,6 +183,9 @@
 .bag-price{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);min-width:130px;padding:9px 18px;border-radius:999px;border:2px solid #2ee08a;background:linear-gradient(180deg,#14304a,#08121f);color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
 .bag-price:active{transform:translateX(-50%) scale(.97)}
 .bag-price:disabled{opacity:.45;cursor:default}
+.bag-price-points{border-color:#f5c451;background:linear-gradient(180deg,#3a2c0a,#1a1405);color:#ffe9a8;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.bag-price-points img{width:16px;height:16px;flex:none;border-radius:50%}
+.bag-points-note{margin:10px 2px 0;font-size:11px;line-height:1.7;color:var(--mu);text-align:center}
 .rp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .rp-tile{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;text-align:center;aspect-ratio:.72;padding:8px 4px;border-radius:12px;border:2px solid #f5c542;background:linear-gradient(160deg,#2a3a54,#0d1522);color:inherit;font:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .rp-tile:disabled{opacity:.45;cursor:default}
@@ -445,6 +451,38 @@
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
     }
 
+    /* شراء باكة بالنقاط (GG Points): نفس مسار الكسب والتخلي، بس الخصم من رصيد النقاط
+       بدل اليورو. باكات أقل من 90 بتفضل باليورو في السوق. */
+    function buyPointsPack(pack) {
+      const club = guestProgress.club;
+      if (!club) return toast("اختار تشكيلتك الأول");
+      if (!window.GGPoints) return toast("الرصيد مش متاح");
+      if (window.GGPoints.balance() < pack.cost) return toast("الرصيد مش كافي");
+      const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !isPackExcluded(p));
+      if (!pool.length) return toast("مفيش كروت متاحة في الباكة دي");
+      const player = pool[Math.floor(Math.random() * pool.length)];
+      if (!window.GGPoints.spend(pack.cost, "pack_" + pack.id)) return toast("الرصيد مش كافي");
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const status = addPlayersToClub([player], player.p)[0];
+      if (!commitClubProgress(previous)) {
+        saveClubStore(previousStore);
+        window.GGPoints.add(pack.cost, "refund_" + pack.id);
+        return;
+      }
+      ggBell(`باكة ${pack.label} · كسبت ${player.n} · تقييم ${player.r}`);
+      const releasePrice = cardSalePrice(player);
+      const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
+        (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
+      showPlayersReveal(`🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Points"}`, tierOf(player.r), [player],
+        status === "added" ? addedNote
+          : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
+            : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
+              : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
+        () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: () => screenMarket() })
+          : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
+    }
+
     /* التشكيلة ممتلئة وأضافي مليان كمان: نفس مسار "كسبت لاعب" الوحيد في js/05d-packs.js
        (استبدال بـ 30٪ أو تخلي عن اللاعب الفائز) عشان مفيش نسخة تالتة تختلف في السعر. */
 
@@ -506,7 +544,69 @@
           const n = ratingPackPool(pk).length;
           const off = !club || guestProgress.coins < pk.price || !n;
           const note = !club ? "اختار تشكيلتك الأول" : !n ? "مفيش كروت متاحة" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
-          return `<div class="bag-card bag-${pk.id}"><div class="bag-text"><b class="bag-title">باك <span style="display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate">${pk.min === pk.max ? "" : ""}${pk.label.replace("+","")}<span>+</span></span></b><p class="bag-desc">كارت واحد من أي مركز · ${ratingPackOddsText(pk)}</p>${note ? `<small class="bag-note">${note}</small>` : ""}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${pk.label}</span></div><button type="button" class="bag-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}>🪙 ${formatCoins(pk.price)}</button></div>`;
+          return `<div class="bag-card bag-${pk.id}"><div class="bag-text"><b class="bag-title">باك <span style="display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate">${pk.min === pk.max ? "" : ""}${pk.label.replace("+","")}<span>+</span></span></b><p class="bag-desc">${PACK_DESC}</p>${note ? `<small class="bag-note">${note}</small>` : ""}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${pk.label}</span></div><button type="button" class="bag-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}>🪙 ${formatCoins(pk.price)}</button></div>`;
+        }).join("")}</div></div>` + pointsPacksSection();
+    }
+
+    /* ===== عروض العملة: كارت لاعب بعينه، أو فتحات على باك معيّن =====
+       الخصم من الرصيد بيحصل في js/05k-points.js (صاحب العملة)، وهنا بننفّذ الجايزة بس.
+       لو التنفيذ فشل، الشاشة بترجّع النقاط. */
+    /* باك عروض فيه كروت لاعبين بعينهم (أسماء من بيانات اللعبة). */
+    function offerPlayerCards(names) {
+      const wanted = Array.isArray(names) ? names : [names];
+      const list = wanted.map(name => P.find(p => p.n === name)).filter(Boolean);
+      if (!list.length) return { ok: false, why: "الكروت مش موجودة" };
+      if (!guestProgress.club) return { ok: false, why: "اختار تشكيلتك الأول" };
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const added = [];
+      for (const player of list) {
+        const status = addPlayersToClub([player], player.p)[0];
+        if (status === "already-owned") continue;
+        added.push(player);
+      }
+      if (!added.length) { saveClubStore(previousStore); return { ok: false, why: "الكروت دي معاك بالفعل" }; }
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return { ok: false, why: "مش قادر أحفظ التغيير" }; }
+      showPlayersReveal("⭐ باك العروض", tierOf(added[0].r), added,
+        "الكروت بقت في تشكيلتك أو في أضافي اللاعبين.", () => screenMarket(), "عرض");
+      return { ok: true, count: added.length };
+    }
+
+    /* العروض على باكات الجواهر، فبنتسلم المدى والاسم من شاشة العملة بدل ما نربطها بباكات اليورو. */
+    function offerPackOpenings(range, count) {
+      const pack = range && Number.isFinite(range.min) && Number.isFinite(range.max) ? range : null;
+      if (!pack) return { ok: false, why: "الباك مش موجود" };
+      if (!guestProgress.club) return { ok: false, why: "اختار تشكيلتك الأول" };
+      const previous = snapshotClubProgress();
+      const previousStore = loadClubStore();
+      const drawn = [];
+      for (let i = 0; i < count; i += 1) {
+        const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !isPackExcluded(p) && drawn.indexOf(p) === -1);
+        if (!pool.length) break;
+        const player = pool[Math.floor(Math.random() * pool.length)];
+        drawn.push(player);
+        addPlayersToClub([player], player.p);
+      }
+      if (!drawn.length) return { ok: false, why: "مفيش كروت متاحة" };
+      if (!commitClubProgress(previous)) { saveClubStore(previousStore); return { ok: false, why: "مش قادر أحفظ التغيير" }; }
+      showPlayersReveal(`🎁 عرض · باك <bdi dir="ltr">${pack.label}</bdi>`, tierOf(drawn[0].r), drawn,
+        `الكروت بقت في تشكيلتك أو في أضافي اللاعبين · ${drawn.length} من ${count}`, () => screenMarket(), pack.label);
+      return { ok: true, count: drawn.length };
+    }
+
+    /* باكات العملة: مكانها هنا في تاب الباكات تحت باكات اليورو.
+       القايمة نفسها جاية من js/05k-points.js (window.GGPointsPacks) عشان الأرقام في مكان واحد. */
+    function pointsPacksSection() {
+      const src = window.GGPointsPacks;
+      if (!src || !Array.isArray(src.list) || !src.list.length) return "";
+      const money = window.GG_CURRENCY || {};
+      const unit = money.unit || "GG Points";
+      const curName = money.name || "GG Points";
+      const bal = window.GGPoints ? window.GGPoints.balance() : 0;
+      return `<div class="sp-sec"><div class="sec-title">💎 باكات ${curName}</div>
+        <div class="bag-list">${src.list.map(p => {
+          const can = bal >= p.cost;
+          return `<div class="bag-card bag-${p.id}"><div class="bag-text"><b class="bag-title">باك <span dir="ltr">${p.label}</span></b><p class="bag-desc">${p.desc || PACK_DESC}</p>${can ? "" : `<small class="bag-note">الرصيد مش كافي · <bdi dir="ltr">${bal} ${unit}</bdi></small>`}</div><div class="fc back bag-art" aria-hidden="true"><span dir="ltr">${p.label}</span></div><button type="button" class="bag-price bag-price-points" data-pp-buy="${p.id}" ${can ? "" : "disabled"}><img src="assets/home/gg-coin-96.png" alt="" aria-hidden="true">${formatCoins(p.cost)}</button></div>`;
         }).join("")}</div></div>`;
     }
 
@@ -517,6 +617,13 @@
       });
       app.querySelectorAll("[data-sp-open]").forEach(b => b.onclick = () => openGift(b.dataset.spOpen));
       app.querySelectorAll("[data-rp-buy]").forEach(b => b.onclick = () => buyRatingPack(b.dataset.rpBuy));
+      app.querySelectorAll("[data-pp-buy]").forEach(b => b.onclick = () => {
+        const src = window.GGPointsPacks;
+        const pack = src && Array.isArray(src.list) ? src.list.find(x => x.id === b.dataset.ppBuy) : null;
+        if (!pack) return toast("الباكة مش متاحة دلوقتي");
+        if (window.GGPoints && window.GGPoints.balance() < pack.cost) return toast("الرصيد مش كافي");
+        buyPointsPack(pack);
+      });
     }
     /* --- هدايا البداية على الشاشة الرئيسية ---
        الاستلام والكشف بقوا من علامة الهدية في الهيدر (وحدة الجرز والهدايا في آخر الملف).
@@ -556,5 +663,5 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, renderBags, bind, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
+    return { render, renderBags, bind, buyPointsPack, offerPlayerCards, offerPackOpenings, PACK_DESC, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
     })();
