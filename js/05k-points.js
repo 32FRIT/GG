@@ -106,8 +106,6 @@
 .gp-tab.active{background:var(--ac);color:#04150d;border-color:transparent;box-shadow:0 6px 16px rgba(46,224,138,.2)}
 .gp-tab.is-placeholder{border-style:dashed;color:var(--mu)}
 .gp-tab.is-placeholder.active{background:var(--card2);color:var(--tx);border-color:rgba(245,197,66,.45);box-shadow:none}
-.gp-note{display:flex;align-items:center;gap:7px;margin:4px 0 10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--mu)}
-.gp-note b{color:var(--tx)}
 .gp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 12px}
 .gp-pack{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 10px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--card2),var(--card));color:var(--tx);font:inherit;cursor:pointer;transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease}
 .gp-pack:active{transform:scale(.97)}
@@ -242,8 +240,7 @@
         <b>${fmt(p.points)}</b><small>${curUnit()}</small>
         <span class="gp-pack-price">${p.price}</span>
       </button>`).join("")}</div>
-      <div class="gp-note"><span>💬</span><div>الدفع بتحويل على المحفظة وتأكيد على واتساب، وبعدها ${curPlural()} بتتضاف بكود العملية.</div></div>
-      <div class="gp-note"><span>🃏</span><div>باكات ${curName()} نفسها (90 · 91–92 · 93+) موجودة في تاب الباكات في السوق.</div></div>`;
+`;
 
     const offersTab = `<div class="gp-offers">${OFFERS.map(offer => {
       const state = offerState(offer);
