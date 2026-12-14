@@ -197,6 +197,11 @@
 .pkb-tier-spark{--pkbc:#ffd479;--pkbglow:rgba(255,212,121,.55);--ltx:#fff0c6;--lbc:rgba(255,224,150,.95)}
 .pkb-tier-blue{--pkbc:#63e3ff;--pkbglow:rgba(99,227,255,.45);--ltx:#dcf7ff;--lbc:rgba(150,235,255,.9)}
 .pkb-tier-purple{--pkbc:#c07bff;--pkbglow:rgba(176,110,255,.45);--ltx:#f0e2ff;--lbc:rgba(200,150,255,.9)}
+.pkb-tier-bronze{--pkbc:#c98a55;--pkbglow:rgba(201,138,85,.42);--ltx:#ffe6cf;--lbc:rgba(214,156,101,.9)}
+.pkb-tier-silver{--pkbc:#cfd8e3;--pkbglow:rgba(207,216,227,.42);--ltx:#f2f7fc;--lbc:rgba(222,232,242,.92)}
+.pkb-tier-special{--pkbc:#2fd6b0;--pkbglow:rgba(47,214,176,.45);--ltx:#d8fff4;--lbc:rgba(110,240,208,.9)}
+.pkb-tier-legendary{--pkbc:#b47bff;--pkbglow:rgba(180,123,255,.48);--ltx:#f2e6ff;--lbc:rgba(198,152,255,.92)}
+.pkb-tier-icon{--pkbc:#fff0bd;--pkbglow:rgba(255,240,190,.6);--ltx:#fffaea;--lbc:rgba(255,244,208,.98)}
 .pkb-shot{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;filter:brightness(.8) saturate(.92) contrast(1.06)}
 .pkb-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,14,.72) 0%,rgba(4,8,14,.42) 38%,rgba(4,8,14,.5) 62%,rgba(4,8,14,.88) 100%)}
 .pkb-art{position:absolute;right:14px;top:50%;width:88px;height:124px;z-index:2;transform:translateY(-50%)}
@@ -661,7 +666,7 @@
           const off = !club || guestProgress.coins < pk.price || !n;
           const note = !club ? "اختار تشكيلتك الأول" : !n ? "مفيش كروت متاحة" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
           return `<div class="pkb-wrap">
-            <div class="pkb ${PACK_STADIUM_TIER[pk.id] || "pkb-tier-green"}">
+            <div class="pkb ${PACK_STADIUM_TIER[pk.id] || "pkb-tier-bronze"}">
               <i class="pkb-shot" style="background-image:url(${PACK_STADIUM_ART[pk.id] || PACK_STADIUM_ART.r80})"></i>
               <i class="pkb-scrim"></i>
               <div class="pkb-txt"><b class="pkb-title">باك <span dir="ltr">${pk.label}</span></b><p class="pkb-desc">${PACK_DESC}</p></div>
@@ -731,9 +736,9 @@
     const PACK_STADIUM_ART = { r80:"assets/pack-stadium/stadium-plain.webp", r82:"assets/pack-stadium/stadium-plain.webp", r85:"assets/pack-stadium/stadium-plain.webp",
       r90:"assets/pack-stadium/stadium-neon.webp", r92:"assets/pack-stadium/stadium-neon.webp",
       g90:"assets/pack-stadium/stadium-plain.webp", g91:"assets/pack-stadium/stadium-plain.webp", g93:"assets/pack-stadium/stadium-neon.webp" };
-    const PACK_STADIUM_TIER = { r80:"pkb-tier-green", r82:"pkb-tier-green", r85:"pkb-tier-gold",
-      r90:"pkb-tier-spark", r92:"pkb-tier-blue",
-      g90:"pkb-tier-green", g91:"pkb-tier-gold", g93:"pkb-tier-purple" };
+    const PACK_STADIUM_TIER = { r80:"pkb-tier-bronze", r82:"pkb-tier-silver", r85:"pkb-tier-gold",
+      r90:"pkb-tier-special", r92:"pkb-tier-legendary",
+      g90:"pkb-tier-special", g91:"pkb-tier-legendary", g93:"pkb-tier-icon" };
     function packArtVariant() {
       if (PACK_ART_FINAL) return PACK_ART_FINAL;
       try { const v = localStorage.getItem("gg_pack_variant"); if (v === "a" || v === "b" || v === "c") return v; } catch (_) {}
@@ -763,11 +768,14 @@
     }
 
     /* كارت الباك: صورة الأصل الحقيقي من طارق (شفافة) + الرقم مطبوع عليها */
-    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-green.webp", r82:"assets/pack-art/pack-green.webp",
-      r85:"assets/pack-art/pack-gold.webp", r90:"assets/pack-art/pack-spark.webp", r92:"assets/pack-art/pack-blue.webp",
-      g90:"assets/pack-art/pack-green.webp", g91:"assets/pack-art/pack-gold.webp", g93:"assets/pack-art/pack-purple.webp" };
+    /* دروع طارق الستة (14 ديسمبر 2026): برونز ← سيلفر ← جولد ← سبيشال ← ليجنداري ← أيقون.
+       الباكات بتاخد الدرع حسب فئتها: 80+ برونز · 82+ سيلفر · 85+ جولد · 90/90+ سبيشال ·
+       91+/92+ ليجنداري · 93+ أيقون. الملفات القديمة سايبها مكانها زي ما هي. */
+    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-shield-bronze.webp", r82:"assets/pack-art/pack-shield-silver.webp",
+      r85:"assets/pack-art/pack-shield-gold.webp", r90:"assets/pack-art/pack-shield-special.webp", r92:"assets/pack-art/pack-shield-legendary.webp",
+      g90:"assets/pack-art/pack-shield-special.webp", g91:"assets/pack-art/pack-shield-legendary.webp", g93:"assets/pack-art/pack-shield-icon.webp" };
     function packCard(p) {
-      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-green.webp";
+      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-shield-bronze.webp";
       const label = PACK_ART_LABEL[p.id] || p.label;
       return `<div class="pkc" aria-hidden="true">
           <img class="pkc-img" src="${src}" alt="">
