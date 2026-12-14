@@ -33,7 +33,7 @@
      PACK_DESC اللي في js/05c-market-gifts.js («كارت واحد من أي مركز… جرب حظك»). */
   const POINTS_PACKS = [
     { id: "g90", label: "90", min: 90, max: 92, cost: 100, desc: "" },
-    { id: "g91", label: "91–92", min: 91, max: 92, cost: 300, desc: "" },
+    { id: "g91", label: "91+", min: 91, max: 92, cost: 300, desc: "" },
     { id: "g93", label: "93+", min: 93, max: 99, cost: 400, desc: "" }
   ];
   /* نسبة باك 93+: 50% لاعب تحت 93 و50% فوق 93 (قرار طارق، 14 ديسمبر 2026). */
@@ -189,7 +189,7 @@
   const OFFER_CARD_PRICE = 800;
   const OFFERS = [
     { id: "cards_three", kind: "cards", players: ["Iniesta", "Xavi Hernández", "Sergio Busquets"], label: "مثلث برمودا", sub: "3 كروت مع بعض · شرا مرة واحدة", cost: OFFER_CARD_PRICE, once: true },
-    { id: "pack_91x3", kind: "pack", packId: "g91", art: "91+", openings: 3, label: "3 باك 91+", sub: "3 فتحات · شرا مرة واحدة", cost: OFFER_91X3_PRICE, once: true },
+    { id: "pack_91x3", kind: "pack", packId: "g91", openings: 3, label: "3 باك 91+", sub: "3 فتحات · شرا مرة واحدة", cost: OFFER_91X3_PRICE, once: true },
     { id: "pack_90x1", kind: "pack", packId: "g90", openings: 1, label: "باك 90+", sub: "فتحة واحدة كل يوم · بتتجدد 12 بالليل", cost: OFFER_DAILY_PRICE, daily: true }
   ];
 

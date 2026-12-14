@@ -444,26 +444,23 @@ window.GG_CUSTOM_PLAYERS = [
     "p": "M",
     "role": "CM",
     "alt": [
-      "CDM",
-      "CAM",
-      "LM",
-      "LW"
+      "CAM", "CDM", "LM", "LW"
     ],
     "nat": "Spain",
     "era": "L",
-    "r": 95,
-    "price": 9000000,
+    "r": 93,
+    "price": 4000000,
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
     "stats": {
-      "atk": 74,
-      "mid": 97,
-      "def": 62,
-      "gk": 8
+      "atk": 86,
+      "mid": 94,
+      "def": 71,
+      "gk": 18
     },
-    "art": "./assets/custom-cards/custom-iniesta-h9lm9u.webp", "noTop": true,
-    "isCustom": true
+    "art": "./assets/custom-cards/custom-iniesta-jqrefwa.webp", "noTop": false, "baked": true,
+    "isCustom": true, "packOnly": true
   },
   {
     "n": "Cafu", "ar": "كافو",
@@ -883,25 +880,25 @@ window.GG_CUSTOM_PLAYERS = [
   {
     "n": "Sergio Busquets", "ar": "سيرجيو بوسكيتس",
     "p": "M",
-    "role": "CDM",
+    "role": "CM",
     "alt": [
-      "CM"
+      "CDM"
     ],
     "nat": "Spain",
     "era": "L",
-    "r": 95,
-    "price": 9000000,
+    "r": 93,
+    "price": 4000000,
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
     "stats": {
-      "atk": 45,
-      "mid": 86,
-      "def": 94,
-      "gk": 8
+      "atk": 86,
+      "mid": 94,
+      "def": 71,
+      "gk": 18
     },
-    "art": "./assets/custom-cards/custom-sergio-busquets-sai7qc.webp", "noTop": true,
-    "isCustom": true,
+    "art": "./assets/custom-cards/custom-sergio-busquets-1b6owk6.webp", "noTop": false, "baked": true,
+    "isCustom": true, "packOnly": true,
     "history": [{"c": "Barcelona", "from": 2008, "to": 2023}, {"c": "Inter Miami", "from": 2023, "to": 2025}]
   },
   {
@@ -1128,24 +1125,23 @@ window.GG_CUSTOM_PLAYERS = [
     "p": "M",
     "role": "CM",
     "alt": [
-      "CDM",
-      "CAM"
+      "CAM", "CDM"
     ],
     "nat": "Spain",
     "era": "L",
-    "r": 94,
-    "price": 9000000,
+    "r": 93,
+    "price": 4000000,
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
     "stats": {
-      "atk": 66,
-      "mid": 97,
-      "def": 68,
-      "gk": 10
+      "atk": 86,
+      "mid": 94,
+      "def": 71,
+      "gk": 18
     },
-    "art": "./assets/custom-cards/custom-xavi-hern-ndez-drds2s.webp", "noTop": true,
-    "isCustom": true,
+    "art": "./assets/custom-cards/custom-xavi-hernandez-8dwr8wa.webp", "noTop": false, "baked": true,
+    "isCustom": true, "packOnly": true,
     "history": [{"c": "Barcelona", "from": 1998, "to": 2015}, {"c": "Al Sadd", "from": 2015, "to": 2019}]
   },
   {

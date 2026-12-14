@@ -179,7 +179,7 @@
       const items = isPacksMarket ? [] : isCoachMarket
         ? COACHES.slice().sort((a, b) => b.r - a.r || a.price - b.price)
         : isFormationMarket ? FORMATIONS :
-          P.filter(player => marketPositionMatches(player, listPosition, marketContext.roles, target))
+          P.filter(player => !player.packOnly && marketPositionMatches(player, listPosition, marketContext.roles, target))
             .sort((a, b) => {
               if (marketContext.priceSort) {
                 const pa = Number.isSafeInteger(a.price) && a.price > 0 ? a.price : null;
@@ -219,7 +219,9 @@
         hdrStyle.id = "gg-market-hdr-style";
         hdrStyle.textContent = `.market-section-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 2px}
 .hdr.market-hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
-.market-hdr .l{justify-self:start;min-width:0}
+.market-hdr .l{justify-self:start;min-width:0;display:flex;align-items:center;gap:9px}
+.market-hdr .l-tx{display:flex;flex-direction:column;min-width:0}
+.market-logo{flex:none;width:31px;height:31px;border-radius:10px;object-fit:cover;border:1px solid rgba(245,196,81,.5);box-shadow:0 0 12px rgba(245,196,81,.22),inset 0 0 0 1px rgba(0,0,0,.4)}
 .market-hdr .market-hdr-back{justify-self:end}
 .wallet-badge.market-head-wallet{justify-self:center;display:inline-flex;align-items:center;gap:6px;min-height:0;padding:6px 13px;border-radius:999px;border:1px solid rgba(245,196,81,.34);background:rgba(245,196,81,.12);color:var(--gold);font-size:15.5px;font-weight:900;line-height:1;white-space:nowrap}
 .market-head-wallet .gg-wallet-plus{font-size:12px;font-weight:900;color:#04150d;background:var(--ac);border-radius:999px;padding:2px 6px;margin-inline-start:2px}`;
@@ -317,7 +319,7 @@
       const marketItems = isTrade ? tradePanelHTML() : isBagsMarket ? SlotPacks.renderBags() : isPacksMarket ? SlotPacks.render() : "";
       app.innerHTML = `
   <div class="market-sticky">
-  <div class="hdr market-hdr"><div class="l"><span class="pos">السوق</span><span class="cnt">${isTrade ? "تريد" : isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div>
+  <div class="hdr market-hdr"><div class="l"><img class="market-logo" src="assets/icon-512.png" alt="GG" aria-hidden="true"><div class="l-tx"><span class="pos">السوق</span><span class="cnt">${isTrade ? "تريد" : isBagsMarket ? "الباكات" : isPacksMarket ? "الحزم" : isCoachMarket ? "المدربين" : isFormationMarket ? "التشكيلات" : "اللاعبين"}</span></div></div>
   <button class="wallet-badge gg-wallet-topup market-head-wallet" id="market-wallet" type="button" aria-label="رصيدك ${formatCoins(guestProgress.coins)} كوينز · شحن الكوينز">🪙 <b>${formatCoins(guestProgress.coins)}</b><span class="gg-wallet-plus">+</span></button>
   <button class="btn g sm market-hdr-back" id="bk">رجوع</button></div>
   ${target ? "" : `<div class="market-section-tabs" role="tablist">
