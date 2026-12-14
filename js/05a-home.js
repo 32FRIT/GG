@@ -92,6 +92,14 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
   #app .hp4-row { height: 78px; margin-bottom: 4px }
   #app .hp4-grid { gap: 8px }
 }
+/* إعدادات اللعبة جوّه شاشة الحساب */
+#app .hp-account-actions { margin-top: 16px; display: grid; gap: 8px }
+#app .hp-account-actions .hp-aa-title { padding: 2px 4px; color: #9fb8ab; font-size: 12px; font-weight: 900 }
+#app .hp-account-actions button { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #eafff6; font: 900 13.5px/1.2 Cairo, sans-serif; text-align: right; cursor: pointer }
+#app .hp-account-actions button .hp-aa-ic { width: 20px; height: 20px; flex: none; color: #7ef0b8 }
+#app .hp-account-actions #hp-aa-reset { color: #fb7185; border-color: rgba(251,113,133,.3) }
+#app .hp-account-actions #hp-aa-reset .hp-aa-ic { color: #fb7185 }
+
 @media (min-width: 420px) {
   #app .hp4-grid { gap: 12px }
   #app .hp4-row { gap: 12px }
