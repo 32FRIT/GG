@@ -603,6 +603,15 @@
       { id: "normal", name: "متوسط", min: 85, max: 91, target: 88, coachTarget: 85 },
       { id: "hard", name: "صعب", min: 92, max: 98, target: 94, coachTarget: 92 }
     ];
+    /* ===== عملة الشاشة: مكان واحد للتبديل =====
+       symbol العلامة، position قبل الرقم ولا بعده، decimals كام خانة عشرية.
+       عايز العملة تتغير في اللعبة كلها؟ غيّر السطرين دول وبس. */
+    const GG_MONEY = { symbol: "€", position: "before", decimals: 0, name: "يورو" };
+    const formatMoney = amount => {
+      const n = Number(amount) || 0;
+      const txt = n.toLocaleString("en-US", { minimumFractionDigits: GG_MONEY.decimals, maximumFractionDigits: GG_MONEY.decimals });
+      return GG_MONEY.position === "before" ? GG_MONEY.symbol + txt : txt + " " + GG_MONEY.symbol;
+    };
     const formatCoins = amount => amount.toLocaleString("en-US");
     const cardSalePrice = card => Number.isSafeInteger(card.price) && card.price > 0
       ? Math.floor(card.price * SALE_PRICE_PERCENT / 100)

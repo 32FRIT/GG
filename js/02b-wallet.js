@@ -40,7 +40,7 @@
     function ggRefreshCoinsUI() {
       try {
         /* كل مكان بيعرض الرصيد: بادج السوق، وشاشة البداية (القديمة والجديدة). */
-        document.querySelectorAll("#market-wallet b, .brand-wallet b, .hp3-cur b").forEach(el => {
+        document.querySelectorAll("#market-wallet b, .brand-wallet b, .hp4-cur b").forEach(el => {
           if (el && typeof formatCoins === "function") el.textContent = formatCoins(guestProgress.coins);
         });
       } catch (_) { }
