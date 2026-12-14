@@ -97,3 +97,54 @@
     if (app.querySelector(".start-screen")) return { tab: "home", root: true };
     if (app.querySelector(".squad-screen")) return { tab: "team", root: true };
     if (app.querySelector(".play-menu") && topName() === "screenModes") return { tab: "play", root: true };
+    if (app.querySelector("#ggc-login, #ggc-signup, .ggc-account-card")) return { tab: "acct", root: true };
+    if (app.querySelector("#market-wallet")) {
+      var ctx = null;
+      try { ctx = marketContext; } catch (e) { }
+      if (ctx && ctx.returnTo === "home" && !ctx.target) return { tab: "market", root: true };
+      return { tab: "team", root: false };
+    }
+    if (app.querySelector("#open-star-keeper-pack, [data-open-pack]")) return { tab: "home", root: true, packs: true };
+    var tn = topName();
+    if (tn === "screenClubModes" || tn === "screenDraftModes" || tn === "screenEvents") return { tab: "play", root: false };
+    if (RELATED[tn] && lastTab) return { tab: lastTab, root: false };
+    return null;
+  }
+
+  function update() {
+    scheduled = false;
+    build();
+    var c = classify();
+    if (!c) {
+      document.body.classList.remove("gg-bar-on");
+      document.body.removeAttribute("data-gg-root");
+      return;
+    }
+    lastTab = c.tab;
+    document.body.classList.add("gg-bar-on");
+    if (c.root) document.body.setAttribute("data-gg-root", c.tab); else document.body.removeAttribute("data-gg-root");
+    bar.querySelectorAll(".gg-tab").forEach(function (b) {
+      var on = b.dataset.tab === c.tab;
+      b.classList.toggle("on", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(update);
+  }
+
+  function start() {
+    var app = document.getElementById("app");
+    if (!app) return;
+    build();
+    new MutationObserver(schedule).observe(app, { childList: true });
+    window.addEventListener("popstate", schedule);
+    update();
+  }
+
+  window.__ggTabBar = { update: update, classify: classify };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
