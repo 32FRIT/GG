@@ -90,6 +90,19 @@
   }
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } }
 
+  /* الخبر بيتكتب على السيرفر باسم الكارت اللاتيني (gg_card_catalog)، وهنا بنبدّله
+     بالاسم العربي من data/players-ar.js لو الكارت موجود في الكتالوج المحلي. */
+  function cardAr(p) {
+    var pl = playerOf(p && p.player_card_id);
+    if (!pl || !pl.n) return null;
+    var ar = (window.GG_PLAYER_AR && window.GG_PLAYER_AR[pl.n]) || "";
+    return ar && ar !== pl.n ? { from: pl.n, to: ar } : null;
+  }
+  function localized(text, p) {
+    var s = String(text == null ? "" : text), m = cardAr(p);
+    return m ? s.split(m.from).join(m.to) : s;
+  }
+
   /* «منذ 3 د» / «منذ ساعتين» / «أمس» / «منذ 3 أيام» */
   function timeAgo(iso) {
     var t = Date.parse(iso);
@@ -146,6 +159,7 @@
       ".ggn-badge img{width:16px;height:16px;object-fit:contain;display:block}",
       ".ggn-tile{width:76px;height:99px;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(245,196,81,.28);background:radial-gradient(90% 60% at 50% 0%,rgba(46,224,138,.16),transparent 70%),linear-gradient(165deg,#123726,#071a12 62%,#04100b);box-shadow:0 6px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}",
       ".ggn-tile img{width:34px;height:34px;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}",
+      ".ggn-cup{font-size:32px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}",
       ".ggn-tile b{font:900 8px/1 Cairo,sans-serif;letter-spacing:.5px;color:#04150d;padding:2px 5px;border-radius:5px;background:linear-gradient(180deg,#ffe9a8,#f5c451 60%,#c98a14)}",
       ".ggn-tile.score b{font:900 11px/1 Cairo,sans-serif;padding:3px 6px}",
       ".ggn-tile.one img{width:44px;height:44px}",
@@ -176,7 +190,11 @@
     contract: { label: "عقد", green: false, gold: false },
     fixture: { label: "مواجهة", green: true, gold: true },
     result: { label: "نتيجة", green: true, gold: false },
-    coach: { label: "مدرب", green: false, gold: false }
+    coach: { label: "مدرب", green: false, gold: false },
+    /* الأنواع اللي بتتولّد من أحداث اللعبة نفسها (sql/gg-news-events.sql) */
+    pack: { label: "كارت", green: true, gold: false },
+    match: { label: "ماتش", green: true, gold: false },
+    cup: { label: "بطولة", green: false, gold: true }
   };
 
   /* ---------- الميديا ---------- */
@@ -184,7 +202,15 @@
     if (!slug) return '<span class="ggn-miss">?</span>';
     return '<img src="assets/clubs/' + esc(slug) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
   }
+  function ggIcon() { return '<img src="assets/icon-512.png" alt="">'; }
   function mediaHTML(p) {
+    if (p.kind === "match") {
+      var msc = (p.home_score == null ? "-" : p.home_score) + " - " + (p.away_score == null ? "-" : p.away_score);
+      return '<div class="ggn-tile score">' + ggIcon() + "<b>" + esc(msc) + "</b>" + ggIcon() + "</div>";
+    }
+    if (p.kind === "cup") {
+      return '<div class="ggn-tile one"><span class="ggn-cup">🏆</span></div>';
+    }
     if (p.kind === "fixture") {
       return '<div class="ggn-tile">' + logoHTML(p.home_club) + "<b>VS</b>" + logoHTML(p.away_club) + "</div>";
     }
@@ -215,8 +241,8 @@
           '<span class="ggn-time">' + esc(timeAgo(p.published_at)) + "</span>" +
           '<span class="ggn-kind' + (k.green ? " green" : "") + '">' + esc(k.label) + "</span>" +
         "</div>" +
-        '<h3 class="ggn-h">' + esc(p.title) + "</h3>" +
-        (p.body ? '<p class="ggn-b">' + esc(p.body) + "</p>" : "") +
+        '<h3 class="ggn-h">' + esc(localized(p.title, p)) + "</h3>" +
+        (p.body ? '<p class="ggn-b">' + esc(localized(p.body, p)) + "</p>" : "") +
         '<div class="ggn-acts">' +
           '<button type="button" class="ggn-act like' + (liked ? " on" : "") + '" data-like="' + esc(p.id) + '" aria-pressed="' + (liked ? "true" : "false") + '" aria-label="لايك">' +
             '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7 3.1C19 15.6 12 20 12 20z"/></svg>' +
@@ -459,12 +485,12 @@
       ctx.textAlign = "right";
       ctx.fillStyle = "#fff"; ctx.font = "900 54px Cairo, sans-serif";
       var ty = imgs[1] ? mediaTop + 96 : 460;
-      wrapLines(ctx, p.title, textW).slice(0, 4).forEach(function (line) {
+      wrapLines(ctx, localized(p.title, p), textW).slice(0, 4).forEach(function (line) {
         ctx.fillText(line, tx, ty); ty += 70;
       });
       ctx.fillStyle = "#b7d0c2"; ctx.font = "600 28px Cairo, sans-serif";
       ty += 16;
-      wrapLines(ctx, p.body || "", textW).slice(0, 6).forEach(function (line) {
+      wrapLines(ctx, localized(p.body || "", p), textW).slice(0, 6).forEach(function (line) {
         ctx.fillText(line, tx, ty); ty += 46;
       });
 
