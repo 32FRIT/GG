@@ -607,9 +607,10 @@
        symbol العلامة، position قبل الرقم ولا بعده، decimals كام خانة عشرية.
        عايز العملة تتغير في اللعبة كلها؟ غيّر السطرين دول وبس. */
     const GG_MONEY = { symbol: "€", position: "before", decimals: 0, name: "يورو" };
-    const formatMoney = amount => {
+    const formatMoney = (amount, opts) => {
       const n = Number(amount) || 0;
       const txt = n.toLocaleString("en-US", { minimumFractionDigits: GG_MONEY.decimals, maximumFractionDigits: GG_MONEY.decimals });
+      if (opts && opts.bare) return txt;   /* الرقم بس — للشاشات اللي بترسم أيقونة العملة بنفسها */
       return GG_MONEY.position === "before" ? GG_MONEY.symbol + txt : txt + " " + GG_MONEY.symbol;
     };
     const formatCoins = amount => amount.toLocaleString("en-US");

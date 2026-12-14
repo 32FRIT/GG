@@ -33,6 +33,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
 #app .hp4-gem-ic { width: 18px; height: 18px; flex: none; display: block; border-radius: 50%; border: 1px solid rgba(255,226,150,.9); box-shadow: 0 0 5px rgba(245,196,81,.45), 0 1px 2px rgba(0,0,0,.55); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)) }
 #app .hp4-gem b { flex: 1; min-width: 0; font: 900 11px/1 Cairo, sans-serif; color: #eaf7ff; letter-spacing: .2px; text-align: center; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.8) }
 #app .hp4-cur { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; padding: 2px 3px 2px 6px; border-radius: 999px; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(10,16,8,.96), rgba(4,10,6,.98)) padding-box, linear-gradient(180deg, #fff3c4 0%, #f5c451 34%, #a9760d 70%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.65), 0 0 10px rgba(245,196,81,.3), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
+#app .hp4-eu { width: 17px; height: 17px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 900 10px/1 Cairo, sans-serif; color: #ffe9a8; background: radial-gradient(circle at 35% 30%, #14321f, #06120c); border: 1.5px solid #f5c451; box-shadow: 0 0 6px rgba(245,196,81,.55), inset 0 0 5px rgba(245,196,81,.4) }
 #app .hp4-cur b { font: 900 12.5px/1 Cairo, sans-serif; color: #fff; letter-spacing: .2px; text-shadow: 0 1px 3px rgba(0,0,0,.8) }
 /* عرض خانة الرصيد محجوز لـ 90,000,000 عشان الأرقام الكبيرة ما تلخبطش السطر */
 #app .hp4-cur .hp4-cur-v { font-size: 13px; padding-inline-start: 0; letter-spacing: .2px; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums }
@@ -74,6 +75,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
   #app .hp4-ico > svg { margin-inline: -7px }
   #app .hp4-cur { padding: 3px 3px 3px 7px }
   #app .hp4-cur .hp4-cur-v { font-size: 11.5px; min-width: 62px }
+  #app .hp4-eu { width: 15px; height: 15px; font-size: 9px }
   #app .hp4-gem { padding: 1px 2px 1px 4px }
   #app .hp4-gem b { font-size: 9.5px }
   #app .hp4-gem-ic { width: 16px; height: 16px }
@@ -273,7 +275,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
         </button>
         <div class="hp4-side">
           <div class="hp4-stack">
-            <div class="hp4-cur"><b class="hp4-cur-v">${formatMoney(guestProgress.coins)}</b><button type="button" class="hp4-plus" id="home-topup" aria-label="زود الرصيد">+</button></div>
+            <div class="hp4-cur"><span class="hp4-eu" aria-hidden="true">${GG_MONEY.symbol}</span><b class="hp4-cur-v">${formatMoney(guestProgress.coins, { bare: true })}</b><button type="button" class="hp4-plus" id="home-topup" aria-label="زود الرصيد">+</button></div>
             <button type="button" class="hp4-gem" id="home-gems" aria-label="جواهر GG — زود الجواهر">
               <img class="hp4-gem-ic" src="assets/home/gg-coin-24.webp" srcset="assets/home/gg-coin-24.webp 1x, assets/home/gg-coin-48.webp 2x" width="18" height="18" alt="" aria-hidden="true">
               <b>${formatCoins(ggGemsBalance())}</b>
