@@ -96,6 +96,13 @@ language sql immutable as $$
   end;
 $$;
 
+-- النتيجة تفضل مقروءة جوه جملة عربي: بنحطها جوه عزل LTR
+-- عشان "8-1" ماتتقلبش لـ"1-8" في وسط الكلام العربي.
+create or replace function public.gg_news_score(p_gf int, p_ga int) returns text
+language sql immutable as $$
+  select E'\u2066' || coalesce(p_gf::text, '-') || '-' || coalesce(p_ga::text, '-') || E'\u2069';
+$$;
+
 -- النشر نفسه: مكان واحد بيدخل منه كل بوست.
 --   p_event_ref → لو الحدث ده اتكتب قبل كده، مفيش بوست تاني.
 --   p_throttle  → نفس اللاعب مايطلعش أكتر من بوست كل 10 دقايق لكل نوع.
@@ -291,7 +298,7 @@ begin
       'match',
       'div:' || coalesce(new.match_key, new.id::text),
       new.user_id,
-      v_user || ' ' || v_verb || ' بنتيجة ' || new.gf || '-' || new.ga
+      v_user || ' ' || v_verb || ' بنتيجة ' || public.gg_news_score(new.gf, new.ga)
         || ' في ديفيجن ' || coalesce(new.division::text, '-'),
       case when v_opp is not null then 'الخصم: ' || v_opp || '. ' else '' end
         || 'الريتينج ' || v_delta || '.',
@@ -331,7 +338,7 @@ begin
       'match',
       'season:' || new.user_id || ':' || new.season || ':' || new.round,
       new.user_id,
-      v_user || ' ' || v_verb || ' بنتيجة ' || new.gf || '-' || new.ga || ' في الموسم',
+      v_user || ' ' || v_verb || ' بنتيجة ' || public.gg_news_score(new.gf, new.ga) || ' في الموسم',
       'الجولة ' || (coalesce(new.round, 0) + 1) || ' خلصت. النتيجة محسوبة على السيرفر.',
       jsonb_build_object(
         'home_score', new.gf,
@@ -402,6 +409,13 @@ delete from public.gg_news
      'تشيلسي يحسم مدربه الجديد'
    );
 
+-- النتائج القديمة اللي اتكتبت قبل عزل الاتجاه: بنلف الرقم-الرقم بعزل LTR
+update public.gg_news
+   set title = regexp_replace(title, '([0-9]+-[0-9]+)', E'\u2066\\1\u2069', 'g')
+ where kind in ('match', 'result')
+   and event_ref is not null
+   and title !~ E'\u2066';
+
 -- جولات الموسم اللي اتكتبت قبل التعديل كانت بنوع «نتيجة» من غير لوجوهات،
 -- فبقت «ماتش» زي باقي ماتشات اللعبة (نفس البوست، event_ref مش بيتلمس).
 update public.gg_news
@@ -432,7 +446,7 @@ insert into public.gg_news (kind, title, body, player_card_id, home_score, away_
 select 'match',
        coalesce(us.username, 'لاعب') || ' '
          || case when m.gf > m.ga then 'كسب' when m.gf = m.ga then 'تعادل' else 'خسر' end
-         || ' بنتيجة ' || m.gf || '-' || m.ga || ' في ديفيجن ' || coalesce(m.division::text, '-'),
+         || ' بنتيجة ' || public.gg_news_score(m.gf, m.ga) || ' في ديفيجن ' || coalesce(m.division::text, '-'),
        case when uo.username is not null then 'الخصم: ' || uo.username || '. ' else '' end
          || 'الريتينج ' || case when coalesce(m.rating_delta, 0) >= 0
                                 then '+' || coalesce(m.rating_delta, 0)::text
@@ -450,7 +464,7 @@ insert into public.gg_news (kind, title, body, home_score, away_score,
 select 'match',
        coalesce(us.username, 'لاعب') || ' '
          || case when r.gf > r.ga then 'كسب' when r.gf = r.ga then 'تعادل' else 'خسر' end
-         || ' بنتيجة ' || r.gf || '-' || r.ga || ' في الموسم',
+         || ' بنتيجة ' || public.gg_news_score(r.gf, r.ga) || ' في الموسم',
        'الجولة ' || (coalesce(r.round, 0) + 1) || ' خلصت. النتيجة محسوبة على السيرفر.',
        r.gf, r.ga, 'الموسم', 'الموسم', coalesce(r.ended_at, r.created_at, now()),
        'season:' || r.user_id || ':' || r.season || ':' || r.round, r.user_id
