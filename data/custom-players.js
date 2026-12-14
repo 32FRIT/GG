@@ -1041,7 +1041,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 37,
       "gk": 7
     },
-    "art": "./assets/custom-cards/custom-cha-bum-kun-yb4e7n.webp", "noTop": true,
+    "id":"custom-cha-bum-kun-yb4e7n", "noTop": true,
     "isCustom": true
   },
   {
@@ -1062,7 +1062,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 92,
       "gk": 7
     },
-    "art": "./assets/custom-cards/custom-pepe-1gffh4t.webp", "noTop": true,
+    "id":"custom-pepe-1gffh4t", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Marítimo", "from": 2002, "to": 2004}, {"c": "Porto", "from": 2004, "to": 2007}, {"c": "Real Madrid", "from": 2007, "to": 2017}, {"c": "Beşiktaş", "from": 2017, "to": 2018}, {"c": "Porto", "from": 2019, "to": 2024}]
   },
@@ -1136,7 +1136,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 86,
       "gk": 7
     },
-    "art": "./assets/custom-cards/custom-roberto-carlos-nyxoma.webp", "noTop": true,
+    "id":"custom-roberto-carlos-nyxoma", "noTop": true,
     "isCustom": true,
     "history": [{"c": "União São João", "from": 1991, "to": 1993}, {"c": "Atlético Mineiro", "from": 1992, "to": 1993}, {"c": "Palmeiras", "from": 1993, "to": 1995}, {"c": "Inter Milan", "from": 1995, "to": 1996}, {"c": "Real Madrid", "from": 1996, "to": 2007}, {"c": "Fenerbahçe", "from": 2007, "to": 2009}, {"c": "Corinthians", "from": 2010, "to": 2011}, {"c": "Anzhi Makhachkala", "from": 2011, "to": 2012}, {"c": "Delhi Dynamos", "from": 2015, "to": 2016}]
   },
@@ -1163,7 +1163,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 58,
       "gk": 7
     },
-    "art": "./assets/custom-cards/custom-ruud-gullit-1crkqti.webp", "noTop": true,
+    "id":"custom-ruud-gullit-1crkqti", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Haarlem", "from": 1979, "to": 1982}, {"c": "Feyenoord", "from": 1982, "to": 1985}, {"c": "PSV", "from": 1985, "to": 1987}, {"c": "AC Milan", "from": 1987, "to": 1994}, {"c": "Sampdoria", "from": 1993, "to": 1994}, {"c": "Sampdoria", "from": 1994, "to": 1995}, {"c": "Chelsea", "from": 1995, "to": 1998}]
   },
@@ -1235,7 +1235,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 55,
       "gk": 14
     },
-    "art": "./assets/custom-cards/custom-zico-1o9w8wm.webp", "noTop": true,
+    "id":"custom-zico-1o9w8wm", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Flamengo", "from": 1971, "to": 1983}, {"c": "Udinese", "from": 1983, "to": 1985}, {"c": "Flamengo", "from": 1985, "to": 1989}, {"c": "Kashima Antlers", "from": 1991, "to": 1994}]
   },
@@ -1257,7 +1257,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 45,
       "gk": 10
     },
-    "art": "./assets/custom-cards/custom-zlatan-ibrahimovi-1n09ego.webp", "noTop": true,
+    "id":"custom-zlatan-ibrahimovi-1n09ego", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Malmö FF", "from": 1999, "to": 2001}, {"c": "Ajax", "from": 2001, "to": 2004}, {"c": "Juventus", "from": 2004, "to": 2006}, {"c": "Inter Milan", "from": 2006, "to": 2009}, {"c": "Barcelona", "from": 2009, "to": 2011}, {"c": "AC Milan", "from": 2010, "to": 2011}, {"c": "AC Milan", "from": 2011, "to": 2012}, {"c": "Paris Saint-Germain", "from": 2012, "to": 2016}, {"c": "Manchester United", "from": 2016, "to": 2018}, {"c": "LA Galaxy", "from": 2018, "to": 2019}, {"c": "AC Milan", "from": 2019, "to": 2023}]
   },
@@ -1282,7 +1282,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 57,
       "gk": 6
     },
-    "art": "./assets/custom-cards/custom-alessandro-del-piero-1o5iiwx.webp", "noTop": true,
+    "id":"custom-alessandro-del-piero-1o5iiwx", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Padova", "from": 1991, "to": 1993}, {"c": "Juventus", "from": 1993, "to": 2012}, {"c": "Sydney FC", "from": 2012, "to": 2014}, {"c": "Delhi Dynamos", "from": 2014, "to": 2014}]
   },
@@ -1306,7 +1306,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 64,
       "gk": 10
     },
-    "art": "./assets/custom-cards/custom-andrea-pirlo-1yjed30.webp", "noTop": true,
+    "id":"custom-andrea-pirlo-1yjed30", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Brescia", "from": 1995, "to": 1998}, {"c": "Inter Milan", "from": 1998, "to": 2001}, {"c": "Reggina", "from": 1999, "to": 2000}, {"c": "Brescia", "from": 2001, "to": 2001}, {"c": "AC Milan", "from": 2001, "to": 2011}, {"c": "Juventus", "from": 2011, "to": 2015}, {"c": "New York City FC", "from": 2015, "to": 2017}]
   },
@@ -1328,7 +1328,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 90,
       "gk": 11
     },
-    "art": "./assets/custom-cards/custom-bobby-moore-zck221.webp", "noTop": true,
+    "id":"custom-bobby-moore-zck221", "noTop": true,
     "isCustom": true,
     "history": [{"c": "West Ham United", "from": 1958, "to": 1974}, {"c": "Fulham", "from": 1974, "to": 1977}, {"c": "San Antonio Thunder", "from": 1976, "to": 1976}, {"c": "Seattle Sounders", "from": 1978, "to": 1978}, {"c": "Herning Fremad", "from": 1978, "to": 1978}, {"c": "Eastern", "from": 1981, "to": 1981}, {"c": "Carolina Lightnin'", "from": 1983, "to": 1983}]
   },
@@ -1350,7 +1350,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 50,
       "gk": 90
     },
-    "art": "./assets/custom-cards/custom-iker-casillas-sz21k6.webp", "noTop": true,
+    "id":"custom-iker-casillas-sz21k6", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Real Madrid", "from": 1999, "to": 2015}, {"c": "Porto", "from": 2015, "to": 2020}]
   },
@@ -1374,7 +1374,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 45,
       "gk": 13
     },
-    "art": "./assets/custom-cards/custom-dennis-bergkamp-73hbe9.webp", "noTop": true,
+    "id":"custom-dennis-bergkamp-73hbe9", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Ajax", "from": 1986, "to": 1993}, {"c": "Inter Milan", "from": 1993, "to": 1995}, {"c": "Arsenal", "from": 1995, "to": 2006}]
   },
@@ -1401,7 +1401,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 48,
       "gk": 13
     },
-    "art": "./assets/custom-cards/custom-george-best-up8r3i.webp", "noTop": true,
+    "id":"custom-george-best-up8r3i", "noTop": true,
     "isCustom": true,
     "history": [{"c": "Manchester United", "from": 1963, "to": 1974}, {"c": "Jewish Guild", "from": 1974, "to": 1974}, {"c": "Dunstable Town", "from": 1974, "to": 1974}, {"c": "Stockport County", "from": 1975, "to": 1975}, {"c": "Cork Celtic", "from": 1975, "to": 1976}, {"c": "Los Angeles Aztecs", "from": 1976, "to": 1976}, {"c": "Fulham", "from": 1976, "to": 1977}, {"c": "Los Angeles Aztecs", "from": 1977, "to": 1978}, {"c": "Fort Lauderdale Strikers", "from": 1978, "to": 1979}, {"c": "Hibernian", "from": 1979, "to": 1980}, {"c": "San Jose Earthquakes", "from": 1980, "to": 1981}, {"c": "Sea Bee", "from": 1982, "to": 1982}, {"c": "Hong Kong Rangers", "from": 1982, "to": 1982}, {"c": "AFC Bournemouth", "from": 1982, "to": 1983}, {"c": "Brisbane Lions", "from": 1983, "to": 1983}, {"c": "Tobermore United", "from": 1984, "to": 1984}]
   },
