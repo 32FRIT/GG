@@ -628,6 +628,36 @@
       "Alessandro Nesta": "assets/custom-cards/photo/alessandro-nesta.webp",
       "Franz Beckenbauer": "assets/custom-cards/photo/franz-beckenbauer.webp"
     };
+    /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
+       assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
+       القديم بالكامل، ومفيش أي طلب لصورة ناقصة يعني مفيش 404 في الكونسول.
+       لما الصور تتحط على الموقع، ضيف أسماء ملفاتها في المانيفست وهتظهر كروت الدرع. */
+    const SHIELD_PHOTO_MANIFEST = "assets/custom-cards/photo/manifest.json";
+    const SHIELD_PHOTO_OK = {};
+    let shieldPhotoManifestLoaded = false;
+    let shieldPhotoManifestProbe = null;
+    function shieldPhotoAvailable(name) {
+      if (!SHIELD_PHOTO[name]) return false;
+      if (!shieldPhotoManifestLoaded) {
+        if (!shieldPhotoManifestProbe && typeof fetch === "function") {
+          shieldPhotoManifestProbe = fetch(SHIELD_PHOTO_MANIFEST, { cache: "no-cache" })
+            .then(res => res && res.ok ? res.json() : null)
+            .then(list => { (Array.isArray(list) ? list : []).forEach(f => { SHIELD_PHOTO_OK[String(f).split("/").pop()] = true; }); })
+            .catch(() => { })
+            .then(() => {
+              shieldPhotoManifestLoaded = true;
+              try { window.dispatchEvent(new Event("gg-shield-photos-ready")); } catch (e) { }
+            });
+        }
+        return false;
+      }
+      return SHIELD_PHOTO_OK[SHIELD_PHOTO[name].split("/").pop()] === true;
+    }
+    window.addEventListener("gg-shield-photos-ready", () => {
+      try {
+        if (typeof window.screenMarket === "function" && document.querySelector(".market-item.player-market-card")) window.screenMarket();
+      } catch (e) { }
+    });
     const SHIELD_FLAG = { Argentina: "ar", Portugal: "pt", Brazil: "br", France: "fr", Italy: "it", Germany: "de" };
     const SHIELD_TIERS = [
       { min: 93, c1: "#fff3c9", c2: "#a9741a", line: "#ffeeb0", ink: "#f7d97a" },
@@ -717,7 +747,7 @@
       /* كروت السوق بتاخد المصغرة؛ التشكيلة وفتح الكارت بيفضلوا على الصورة الأصلية. */
       const marketThumb = !!(cls && /market-player-card/.test(cls));
       /* كروت السوق اللي ليها صورة لاعب شفافة بترندر بكارت الدرع (إطار/اسم/تقييم/لوجوهات من الداتا). */
-      if (marketThumb && SHIELD_PHOTO[x.n]) return shieldCardHTML(x, cls, extra);
+      if (marketThumb && shieldPhotoAvailable(x.n)) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);
