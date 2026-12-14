@@ -612,6 +612,132 @@
       if (x.r >= 70) return "t-silver";
       return "t-bronze";
     }
+
+    /* ===== كارت الدرع =====
+       الإطار + كريست GG + التقييم + الاسم + المركز + المراكز البديلة + لوجو النادي والمنتخب:
+       كلهم من الكود والداتا. الأصل الوحيد من صورة هو صورة اللاعب الشفافة.
+       كارت الأيقون: صورة اللاعب بس أبيض وأسود، والباقي بألوانه. */
+    const SHIELD_PHOTO = {
+      "Cristiano Ronaldo": "assets/custom-cards/photo/cristiano-ronaldo.webp",
+      "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
+      "Neymar": "assets/custom-cards/photo/neymar.webp",
+      "Pelé": "assets/custom-cards/photo/pele.webp",
+      "Ronaldinho": "assets/custom-cards/photo/ronaldinho.webp",
+      "Ronaldo": "assets/custom-cards/photo/ronaldo.webp",
+      "Zinedine Zidane": "assets/custom-cards/photo/zinedine-zidane.webp",
+      "Alessandro Nesta": "assets/custom-cards/photo/alessandro-nesta.webp",
+      "Franz Beckenbauer": "assets/custom-cards/photo/franz-beckenbauer.webp"
+    };
+    /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
+       assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
+       القديم بالكامل، ومفيش أي طلب لصورة ناقصة يعني مفيش 404 في الكونسول.
+       لما الصور تتحط على الموقع، ضيف أسماء ملفاتها في المانيفست وهتظهر كروت الدرع. */
+    const SHIELD_PHOTO_MANIFEST = "assets/custom-cards/photo/manifest.json";
+    const SHIELD_PHOTO_OK = {};
+    let shieldPhotoManifestLoaded = false;
+    let shieldPhotoManifestProbe = null;
+    function shieldPhotoAvailable(name) {
+      if (!SHIELD_PHOTO[name]) return false;
+      if (!shieldPhotoManifestLoaded) {
+        if (!shieldPhotoManifestProbe && typeof fetch === "function") {
+          shieldPhotoManifestProbe = fetch(SHIELD_PHOTO_MANIFEST, { cache: "no-cache" })
+            .then(res => res && res.ok ? res.json() : null)
+            .then(list => { (Array.isArray(list) ? list : []).forEach(f => { SHIELD_PHOTO_OK[String(f).split("/").pop()] = true; }); })
+            .catch(() => { })
+            .then(() => {
+              shieldPhotoManifestLoaded = true;
+              try { window.dispatchEvent(new Event("gg-shield-photos-ready")); } catch (e) { }
+            });
+        }
+        return false;
+      }
+      return SHIELD_PHOTO_OK[SHIELD_PHOTO[name].split("/").pop()] === true;
+    }
+    window.addEventListener("gg-shield-photos-ready", () => {
+      try {
+        if (typeof window.screenMarket === "function" && document.querySelector(".market-item.player-market-card")) window.screenMarket();
+      } catch (e) { }
+    });
+    const SHIELD_FLAG = { Argentina: "ar", Portugal: "pt", Brazil: "br", France: "fr", Italy: "it", Germany: "de" };
+    const SHIELD_TIERS = [
+      { min: 93, c1: "#fff3c9", c2: "#a9741a", line: "#ffeeb0", ink: "#f7d97a" },
+      { min: 91, c1: "#d6b4ff", c2: "#4a1f7a", line: "#c79bff", ink: "#f7d97a" },
+      { min: 90, c1: "#7ff0d6", c2: "#0a5c4c", line: "#6df0d0", ink: "#fff1e0" },
+      { min: 85, c1: "#ffe08a", c2: "#8a5a0b", line: "#ffd97a", ink: "#302004" },
+      { min: 82, c1: "#eef4fb", c2: "#6b7885", line: "#dbe6f2", ink: "#1d2429" },
+      { min: 0,  c1: "#e8b183", c2: "#6b3f1e", line: "#e0a878", ink: "#2a1608" }
+    ];
+    let shieldUid = 0;
+    const shieldSlug = v => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    function shieldTierOf(r) { return SHIELD_TIERS.find(t => r >= t.min) || SHIELD_TIERS[SHIELD_TIERS.length - 1]; }
+    function shieldCSS() {
+      if (document.getElementById("gg-shield-card-css")) return;
+      const st = document.createElement("style");
+      st.id = "gg-shield-card-css";
+      st.textContent = `
+.fc.shield-card{background:none;border:0;box-shadow:none;padding:0;container-type:inline-size;overflow:visible}
+.fc.shield-card > svg.shc-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fc.shield-card .shc-rating{position:absolute;left:13%;top:9%;z-index:3;margin:0;font-weight:900;
+  font-size:12.5cqw;line-height:1;letter-spacing:normal;direction:ltr;unicode-bidi:isolate;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.fc.shield-card .shc-pos{position:absolute;left:13%;top:24%;z-index:3;display:flex;flex-direction:column;
+  align-items:flex-start;gap:0;text-align:left}
+.fc.shield-card .shc-pos b{font-size:7.2cqw;font-weight:900;line-height:1.15;letter-spacing:.02em;direction:ltr;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card .shc-pos i{font-style:normal;font-size:5.4cqw;font-weight:800;line-height:1.25;direction:ltr;
+  opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.fc.shield-card .shc-name{position:absolute;left:4%;right:4%;bottom:12%;z-index:3;text-align:center;
+  font-size:8.2cqw;font-weight:900;line-height:1.1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+.fc.shield-card .shc-logos{position:absolute;left:8%;right:8%;bottom:3%;z-index:3;display:flex;
+  align-items:center;justify-content:center;gap:2cqw}
+.fc.shield-card .shc-logos img{height:8.4cqw;width:auto;max-width:13cqw;object-fit:contain;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+.fc.shield-card .shc-photo.is-bw{filter:grayscale(1) contrast(1.06)}`;
+      document.head.appendChild(st);
+    }
+    function shieldCardHTML(x, cls, extra) {
+      shieldCSS();
+      const t = shieldTierOf(x.r);
+      const id = "shc" + (++shieldUid);
+      const photo = SHIELD_PHOTO[x.n];
+      const bw = x.rarity === "icon" || x.era === "L" || x.isIcon;
+      const club = shieldSlug(x.club);
+      const flag = SHIELD_FLAG[x.nat] || "";
+      const alts = (Array.isArray(x.alt) ? x.alt : []).slice(0, 3).join(" · ");
+      const outer = "M100 6 L192 30 V150 Q192 226 100 274 Q8 226 8 150 V30 Z";
+      const inner = "M100 21 L179 42 V150 Q179 215 100 257 Q21 215 21 150 V42 Z";
+      return `<div class="fc shield-card t-elite ${cls || ""} ${extra || ""}">
+  <svg class="shc-svg" viewBox="0 0 200 280" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="0.22" y2="1">
+        <stop offset="0" stop-color="${t.c1}"/><stop offset="0.5" stop-color="${t.c2}"/><stop offset="1" stop-color="#08110e"/>
+      </linearGradient>
+      <clipPath id="${id}p"><path d="${inner}"/></clipPath>
+      <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#08110e" stop-opacity="0"/><stop offset="0.55" stop-color="#08110e" stop-opacity="0.82"/>
+        <stop offset="1" stop-color="#08110e" stop-opacity="0.95"/>
+      </linearGradient>
+    </defs>
+    <path d="${outer}" fill="url(#${id}g)" stroke="${t.line}" stroke-width="2.4"/>
+    <g clip-path="url(#${id}p)">
+      <rect x="0" y="0" width="200" height="280" fill="#0a1512"/>
+      ${photo ? `<image href="${photo}" x="21" y="42" width="158" height="215" preserveAspectRatio="xMidYMax meet" class="shc-photo${bw ? " is-bw" : ""}"/>` : ""}
+      <rect x="21" y="196" width="158" height="61" fill="url(#${id}s)"/>
+    </g>
+    <path d="${inner}" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.4"/>
+    <circle cx="100" cy="40" r="15" fill="url(#${id}g)" stroke="${t.line}" stroke-width="1.6"/>
+    <text x="100" y="45" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,Arial" font-size="12" font-weight="900" fill="#08130f">GG</text>
+  </svg>
+  <b class="shc-rating" style="color:${t.ink}">${x.r}</b>
+  <div class="shc-pos"><b style="color:${t.ink}">${x.role || x.p || ""}</b>${alts ? `<i style="color:${t.ink}">${alts}</i>` : ""}</div>
+  <div class="shc-name">${esc(x.ar || x.n)}</div>
+  <div class="shc-logos">
+    ${club ? `<img src="assets/clubs/${club}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+    ${flag ? `<img src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+  </div>
+</div>`;
+    }
+
     function cardHTML(x, cls, extra, role) {
       /* كل داتا الكارت من الكستوم بلايرز: الصورة والمركز والتقييم زي ما هما في بيانات اللاعب.
          لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
@@ -620,6 +746,8 @@
       let cardArt = x.art, swapAttr = "";
       /* كروت السوق بتاخد المصغرة؛ التشكيلة وفتح الكارت بيفضلوا على الصورة الأصلية. */
       const marketThumb = !!(cls && /market-player-card/.test(cls));
+      /* كروت السوق اللي ليها صورة لاعب شفافة بترندر بكارت الدرع (إطار/اسم/تقييم/لوجوهات من الداتا). */
+      if (marketThumb && shieldPhotoAvailable(x.n)) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);

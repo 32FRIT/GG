@@ -193,10 +193,15 @@
   border:1.5px solid var(--pkbc,#5ea8ff);
   box-shadow:0 0 0 1px var(--pkbglow,rgba(60,140,255,.3)),0 10px 22px rgba(0,0,0,.55),0 0 22px var(--pkbglow,rgba(60,140,255,.3))}
 .pkb-tier-green{--pkbc:#2ee08a;--pkbglow:rgba(46,224,138,.42);--ltx:#e0fff2;--lbc:rgba(46,224,138,.85)}
-.pkb-tier-gold{--pkbc:#f5c451;--pkbglow:rgba(245,196,81,.45);--ltx:#ffeeb8;--lbc:rgba(245,196,81,.85)}
+.pkb-tier-gold{--pkbc:#f5c451;--pkbglow:rgba(245,196,81,.45);--ltx:#ffeeb8;--lbc:rgba(245,196,81,.85);--ink:#0d0d0d;--halo:rgba(255,255,255,.55)}
 .pkb-tier-spark{--pkbc:#ffd479;--pkbglow:rgba(255,212,121,.55);--ltx:#fff0c6;--lbc:rgba(255,224,150,.95)}
 .pkb-tier-blue{--pkbc:#63e3ff;--pkbglow:rgba(99,227,255,.45);--ltx:#dcf7ff;--lbc:rgba(150,235,255,.9)}
 .pkb-tier-purple{--pkbc:#c07bff;--pkbglow:rgba(176,110,255,.45);--ltx:#f0e2ff;--lbc:rgba(200,150,255,.9)}
+.pkb-tier-bronze{--pkbc:#c98a55;--pkbglow:rgba(201,138,85,.42);--ltx:#ffe6cf;--lbc:rgba(214,156,101,.9);--ink:#0d0d0d;--halo:rgba(255,255,255,.5)}
+.pkb-tier-silver{--pkbc:#cfd8e3;--pkbglow:rgba(207,216,227,.42);--ltx:#f2f7fc;--lbc:rgba(222,232,242,.92);--ink:#0d0d0d;--halo:rgba(255,255,255,.5)}
+.pkb-tier-special{--pkbc:#2fd6b0;--pkbglow:rgba(47,214,176,.45);--ltx:#d8fff4;--lbc:rgba(110,240,208,.9);--ink:#fff1e0;--halo:rgba(0,0,0,.7)}
+.pkb-tier-legendary{--pkbc:#b47bff;--pkbglow:rgba(180,123,255,.48);--ltx:#f2e6ff;--lbc:rgba(198,152,255,.92);--ink:#f7d97a;--halo:rgba(0,0,0,.7)}
+.pkb-tier-icon{--pkbc:#fff0bd;--pkbglow:rgba(255,240,190,.6);--ltx:#fffaea;--lbc:rgba(255,244,208,.98);--ink:#f7d97a;--halo:rgba(0,0,0,.7)}
 .pkb-shot{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;filter:brightness(.8) saturate(.92) contrast(1.06)}
 .pkb-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,14,.72) 0%,rgba(4,8,14,.42) 38%,rgba(4,8,14,.5) 62%,rgba(4,8,14,.88) 100%)}
 .pkb-art{position:absolute;right:14px;top:50%;width:88px;height:124px;z-index:2;transform:translateY(-50%)}
@@ -219,11 +224,19 @@
 .bag-tail{height:64px}
 
 /* ===== شكل الباك: أصول حقيقية من صور طارق (شرائح شفافة) ===== */
-.pkc{position:relative;width:100%;height:100%;display:block}
-.pkc-img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
-.pkc-label{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);min-width:60%;padding:2px 8px 3px;border-radius:8px;
-  background:linear-gradient(180deg,rgba(3,7,12,.9),rgba(3,7,12,.58));box-shadow:inset 0 0 0 1px var(--lbc,rgba(255,255,255,.7)),0 2px 8px rgba(0,0,0,.6);
-  color:var(--ltx,#fff);font-size:15px;font-weight:900;line-height:1.3;text-align:center;direction:ltr;unicode-bidi:isolate;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.pkc{position:relative;height:100%;width:auto;display:flex;align-items:flex-end;justify-content:center;container-type:inline-size}
+.pkc-img{height:100%;width:auto;max-width:100%;display:block;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+/* التقييم: نفس بادج كارت اللاعب بالظبط — رقم كبير بلون الفئة، أعلى شمال، بدون أي بليتة.
+   9.7% من الشمال، 10% من فوق، 14% من عرض الكارت، وزن 900، letter-spacing عادي. */
+/* رقم الباك: بلاطة سودا في نص الدرع بالظبط والرقم دهبي فوقها.
+   البلاطة ليها حد دهبي رفيع وظل غامق عشان تبان على الجولد والليجنداري كمان. */
+.pkc-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0;
+  padding:.16em .46em .1em;border:0;border-radius:.26em;
+  background:linear-gradient(180deg,rgba(4,6,5,.9) 0%,rgba(10,13,11,.82) 100%);
+  box-shadow:0 1px 3px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,214,120,.55),inset 0 1px 0 rgba(255,226,150,.28);
+  color:#ffd873;font-family:inherit;font-weight:900;font-size:17cqw;line-height:1;letter-spacing:-.01em;
+  text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;
+  text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .pk{position:relative;flex:0 0 124px;width:124px;height:178px;isolation:isolate;cursor:default;margin:4px 2px 8px}
 .pk.r-silver{--c1:#ffffff;--c2:#e2ebf5;--c2b:#c2d2e2;--c3:#8ea2b8;--c4:#5b6d82;--gl:rgba(186,214,246,.55);--ptx:#f2f8ff;--line:rgba(255,255,255,.92);--line2:rgba(60,80,105,.45)}
 .pk.r-gold{--c1:#fffdf3;--c2:#ffe9a6;--c2b:#f6c851;--c3:#d59a1f;--c4:#8a5a0b;--gl:rgba(247,207,99,.62);--ptx:#fff3cf;--line:rgba(255,247,214,.95);--line2:rgba(120,78,6,.45)}
@@ -661,7 +674,7 @@
           const off = !club || guestProgress.coins < pk.price || !n;
           const note = !club ? "اختار تشكيلتك الأول" : !n ? "مفيش كروت متاحة" : guestProgress.coins < pk.price ? "رصيد غير كافٍ" : "";
           return `<div class="pkb-wrap">
-            <div class="pkb ${PACK_STADIUM_TIER[pk.id] || "pkb-tier-green"}">
+            <div class="pkb ${PACK_STADIUM_TIER[pk.id] || "pkb-tier-bronze"}">
               <i class="pkb-shot" style="background-image:url(${PACK_STADIUM_ART[pk.id] || PACK_STADIUM_ART.r80})"></i>
               <i class="pkb-scrim"></i>
               <div class="pkb-txt"><b class="pkb-title">باك <span dir="ltr">${pk.label}</span></b><p class="pkb-desc">${PACK_DESC}</p></div>
@@ -731,9 +744,9 @@
     const PACK_STADIUM_ART = { r80:"assets/pack-stadium/stadium-plain.webp", r82:"assets/pack-stadium/stadium-plain.webp", r85:"assets/pack-stadium/stadium-plain.webp",
       r90:"assets/pack-stadium/stadium-neon.webp", r92:"assets/pack-stadium/stadium-neon.webp",
       g90:"assets/pack-stadium/stadium-plain.webp", g91:"assets/pack-stadium/stadium-plain.webp", g93:"assets/pack-stadium/stadium-neon.webp" };
-    const PACK_STADIUM_TIER = { r80:"pkb-tier-green", r82:"pkb-tier-green", r85:"pkb-tier-gold",
-      r90:"pkb-tier-spark", r92:"pkb-tier-blue",
-      g90:"pkb-tier-green", g91:"pkb-tier-gold", g93:"pkb-tier-purple" };
+    const PACK_STADIUM_TIER = { r80:"pkb-tier-bronze", r82:"pkb-tier-silver", r85:"pkb-tier-gold",
+      r90:"pkb-tier-special", r92:"pkb-tier-legendary",
+      g90:"pkb-tier-special", g91:"pkb-tier-legendary", g93:"pkb-tier-icon" };
     function packArtVariant() {
       if (PACK_ART_FINAL) return PACK_ART_FINAL;
       try { const v = localStorage.getItem("gg_pack_variant"); if (v === "a" || v === "b" || v === "c") return v; } catch (_) {}
@@ -763,12 +776,16 @@
     }
 
     /* كارت الباك: صورة الأصل الحقيقي من طارق (شفافة) + الرقم مطبوع عليها */
-    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-green.webp", r82:"assets/pack-art/pack-green.webp",
-      r85:"assets/pack-art/pack-gold.webp", r90:"assets/pack-art/pack-spark.webp", r92:"assets/pack-art/pack-blue.webp",
-      g90:"assets/pack-art/pack-green.webp", g91:"assets/pack-art/pack-gold.webp", g93:"assets/pack-art/pack-purple.webp" };
+    /* دروع طارق الستة (14 ديسمبر 2026): برونز ← سيلفر ← جولد ← سبيشال ← ليجنداري ← أيقون.
+       الباكات بتاخد الدرع حسب فئتها: 80+ برونز · 82+ سيلفر · 85+ جولد · 90/90+ سبيشال ·
+       91+/92+ ليجنداري · 93+ أيقون. الملفات القديمة سايبها مكانها زي ما هي. */
+    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-shield-bronze.webp", r82:"assets/pack-art/pack-shield-silver.webp",
+      r85:"assets/pack-art/pack-shield-gold.webp", r90:"assets/pack-art/pack-shield-special.webp", r92:"assets/pack-art/pack-shield-legendary.webp",
+      g90:"assets/pack-art/pack-shield-special.webp", g91:"assets/pack-art/pack-shield-legendary.webp", g93:"assets/pack-art/pack-shield-icon.webp" };
     function packCard(p) {
-      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-green.webp";
+      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-shield-bronze.webp";
       const label = PACK_ART_LABEL[p.id] || p.label;
+      const tier = (PACK_STADIUM_TIER[p.id] || "pkb-tier-bronze").replace("pkb-tier-", "");
       return `<div class="pkc" aria-hidden="true">
           <img class="pkc-img" src="${src}" alt="">
           <b class="pkc-label">${label}</b>

@@ -513,7 +513,7 @@
       <p>المسار الذهبي ${s.pro ? "مفتوح" : "كامل"} · نقاطه جوه كروت المستويات</p>
     </div>
     <div class="gp-plus-art" aria-hidden="true">
-      <img src="assets/pack-art/pack-spark.webp" alt="">
+      <img src="assets/pack-art/pack-shield-icon.webp" alt="">
     </div>
     ${s.pro
       ? `<span class="gp-plus-price owned">✓ مفتوح</span>`
