@@ -825,8 +825,19 @@ body.ggq-modal-open{overflow:hidden}
     (h.also || []).forEach(x => parts.push(span(x[0], x[1])));
     return parts.join("، ");
   }
+  /* بعض أسماء الكاتالوج فيها أكسانت والمفتاح في GG_CLUB_HISTORY مكتوب من غيره
+     (زي "Kylian Mbappé" في الكاتالوج و"Kylian Mbappe" في التاريخ)، فبنقارن من غير الأكسانت. */
+  function clubHistoryOf(name) {
+    const H = window.GG_CLUB_HISTORY;
+    if (!H || !name) return null;
+    if (H[name]) return H[name];
+    const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const key = norm(name);
+    for (const k of Object.keys(H)) { if (norm(k) === key) return H[k]; }
+    return null;
+  }
   function historyRow(p) {
-    const list = p && window.GG_CLUB_HISTORY ? window.GG_CLUB_HISTORY[p.n] : null;
+    const list = p ? clubHistoryOf(p.n) : null;
     if (!list || !list.length) return "";
     const chips = list.slice().reverse().map(h =>
       `<span class="ggq-hchip"><b>${esc(arName("club", h.c))}</b><u>${esc(histYears(h))}</u>${h.loan ? "<em>إعارة</em>" : ""}</span>`
