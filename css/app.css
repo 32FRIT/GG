@@ -1849,7 +1849,9 @@
   position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; background: linear-gradient(110deg,#0d2318 30%,#16382a 50%,#0d2318 70%); background-size: 200% 100%; animation: ggShimmer 1.3s linear infinite; color: transparent;
 }
 
-    .fc.has-card-art> :not(.fc-card-art):not(.fc-art-ph) {
+    /* كل عناصر الكارت القديمة بتختفي لما تبقى فيه صورة — ما عدا أوفرلاي التقييم/المركز
+       (fc-toptext) وأوفرلاي الإحصائيات (fc-stats) اللي بيترسموا فوق الصورة من الداتا. */
+    .fc.has-card-art> :not(.fc-card-art):not(.fc-art-ph):not(.fc-toptext):not(.fc-stats) {
       display: none;
     }
 
