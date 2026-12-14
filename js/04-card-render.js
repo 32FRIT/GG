@@ -626,12 +626,21 @@
       "Ronaldo": "assets/custom-cards/photo/ronaldo.webp",
       "Zinedine Zidane": "assets/custom-cards/photo/zinedine-zidane.webp",
       "Alessandro Nesta": "assets/custom-cards/photo/alessandro-nesta.webp",
-      "Franz Beckenbauer": "assets/custom-cards/photo/franz-beckenbauer.webp"
+      "Franz Beckenbauer": "assets/custom-cards/photo/franz-beckenbauer.webp",
+      "Bukayo Saka": "assets/custom-cards/photo/bukayo-saka.webp",
+      "Bruno Fernandes": "assets/custom-cards/photo/bruno-fernandes.webp"
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
-       القديم بالكامل، ومفيش أي طلب لصورة ناقصة يعني مفيش 404 في الكونسول.
-       لما الصور تتحط على الموقع، ضيف أسماء ملفاتها في المانيفست وهتظهر كروت الدرع. */
+       القديم بالكامل، ومفيش أي طلب لصورة ناقصة يعني مفيش 404 في الكونسول. */
+    /* مش كل الصور نص-جسم: بعضها لقطة كاملة، فكل صورة ليها قصّة (إزاحة وتكبير) عشان الراس
+       تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
+    const SHIELD_PHOTO_FIT = {
+      "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
+      "Pelé": { left: "-41%", top: "-70%", width: "176%" },
+      "Ronaldinho": { left: "-73%", top: "-2%", width: "242%" },
+      "Zinedine Zidane": { left: "-80%", top: "2%", width: "186%" }
+    };
     const SHIELD_PHOTO_MANIFEST = "assets/custom-cards/photo/manifest.json";
     const SHIELD_PHOTO_OK = {};
     let shieldPhotoManifestLoaded = false;
@@ -658,7 +667,9 @@
         if (typeof window.screenMarket === "function" && document.querySelector(".market-item.player-market-card")) window.screenMarket();
       } catch (e) { }
     });
-    const SHIELD_FLAG = { Argentina: "ar", Portugal: "pt", Brazil: "br", France: "fr", Italy: "it", Germany: "de" };
+    /* أسماء دوريات مكتوبة بشكل مختصر في الداتا ومش طالعة نفس اسم ملف الشعار */
+    const LEAGUE_ALIAS = { seriea: "serie-a", ligue1: "ligue-1", saudi: "saudi-pro-league" };
+    const SHIELD_FLAG = { Argentina: "ar", Portugal: "pt", Brazil: "br", France: "fr", Italy: "it", Germany: "de", England: "eng", Spain: "es", Netherlands: "nl", Croatia: "hr", Belgium: "be", Uruguay: "uy" };
     const SHIELD_TIERS = [
       { min: 93, c1: "#fff3c9", c2: "#a9741a", line: "#ffeeb0", ink: "#f7d97a" },
       { min: 91, c1: "#d6b4ff", c2: "#4a1f7a", line: "#c79bff", ink: "#f7d97a" },
@@ -671,70 +682,138 @@
     const shieldSlug = v => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     function shieldTierOf(r) { return SHIELD_TIERS.find(t => r >= t.min) || SHIELD_TIERS[SHIELD_TIERS.length - 1]; }
+    /* ===== وش الكارت =====
+       وش الكارت هو درع الباك بتاع نفس فئة التقييم: نفس أصول دروع طارق الستة
+       (assets/pack-art) بعد ما اتصدّرت بمقاس أصل الكارت 700×854.
+       الصورة الشفافة للاعب جوّه الدرع، والباقي كله من الكود والداتا:
+       التقييم، المركز، المراكز البديلة، الاسم، لوجو النادي والمنتخب.
+       كارت الأيقون: صورة اللاعب بس أبيض وأسود. */
+    const SHIELD_FACE = {
+      hero: "assets/card-faces/face-hero.webp",
+      bronze: "assets/card-faces/face-bronze.webp",
+      silver: "assets/card-faces/face-silver.webp",
+      gold: "assets/card-faces/face-gold.webp",
+      special: "assets/card-faces/face-special.webp",
+      legendary: "assets/card-faces/face-legendary.webp",
+      icon: "assets/card-faces/face-icon.webp"
+    };
+    /* نفس تقسيم دروع الباكات: 93+ أيقون · 91+ ليجنداري · 90+ سبيشال · 85+ جولد · 82+ سيلفر · 80+ برونز */
+    function shieldFaceTier(r) {
+      /* درع الأيقون بأجنحته للباكات بس — بلاطته صغيرة على كارت لاعب */
+      if (r >= 91) return "legendary";
+      if (r >= 90) return "special";
+      if (r >= 85) return "gold";
+      if (r >= 82) return "silver";
+      return "bronze";
+    }
+    /* نفس حبر الرقم اللي على درع الباك */
+    const SHIELD_FACE_INK = { bronze: "#0d0d0d", silver: "#0d0d0d", gold: "#0d0d0d", special: "#fff1e0", legendary: "#f7d97a", icon: "#f7d97a" };
+    /* شعارات الأندية: بنرسم اللوجو بس لو النادي ليه ملف شعار فعلاً (قائمة TI_CLUBS في 13-team-identity)،
+       عشان الكروت اللي ناديها مش من غير شعار متعملش طلب 404 في الكونسول. */
+    let CLUB_LOGO_SLUGS = null;
+    function clubLogoAvailable(name) {
+      const slug = shieldSlug(name);
+      if (!slug) return false;
+      if (!CLUB_LOGO_SLUGS) {
+        CLUB_LOGO_SLUGS = new Set();
+        try { (typeof TI_CLUBS !== "undefined" ? TI_CLUBS : []).forEach(c => CLUB_LOGO_SLUGS.add(shieldSlug(c))); } catch (e) { }
+      }
+      return CLUB_LOGO_SLUGS.has(slug);
+    }
+    let CUSTOM_BY_NAME = null;
+    function customPlayerRecord(name) {
+      if (!CUSTOM_BY_NAME) {
+        CUSTOM_BY_NAME = new Map();
+        try { (window.GG_CUSTOM_PLAYERS || []).forEach(p => { if (p && p.n) CUSTOM_BY_NAME.set(p.n, p); }); } catch (e) { }
+      }
+      return CUSTOM_BY_NAME.get(name) || {};
+    }
     function shieldCSS() {
       if (document.getElementById("gg-shield-card-css")) return;
       const st = document.createElement("style");
       st.id = "gg-shield-card-css";
       st.textContent = `
-.fc.shield-card{background:none;border:0;box-shadow:none;padding:0;container-type:inline-size;overflow:visible}
-.fc.shield-card > svg.shc-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fc.shield-card .shc-rating{position:absolute;left:13%;top:9%;z-index:3;margin:0;font-weight:900;
-  font-size:12.5cqw;line-height:1;letter-spacing:normal;direction:ltr;unicode-bidi:isolate;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.fc.shield-card .shc-pos{position:absolute;left:13%;top:24%;z-index:3;display:flex;flex-direction:column;
-  align-items:flex-start;gap:0;text-align:left}
-.fc.shield-card .shc-pos b{font-size:7.2cqw;font-weight:900;line-height:1.15;letter-spacing:.02em;direction:ltr;
-  text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.fc.shield-card .shc-pos i{font-style:normal;font-size:5.4cqw;font-weight:800;line-height:1.25;direction:ltr;
-  opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.7)}
-.fc.shield-card .shc-name{position:absolute;left:4%;right:4%;bottom:12%;z-index:3;text-align:center;
-  font-size:8.2cqw;font-weight:900;line-height:1.1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95)}
-.fc.shield-card .shc-logos{position:absolute;left:8%;right:8%;bottom:3%;z-index:3;display:flex;
-  align-items:center;justify-content:center;gap:2cqw}
-.fc.shield-card .shc-logos img{height:8.4cqw;width:auto;max-width:13cqw;object-fit:contain;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
-.fc.shield-card .shc-photo.is-bw{filter:grayscale(1) contrast(1.06)}`;
+/* ===== كارت الدرع الجديد: نفس مرجع طارق بالحرف =====
+   الأصل الوحيد من صورة هو وش الكارت (أجنحة + تاج + كريست + رخام + استاد + شريط الاسم + النجمة).
+   التقييم والمركز والمراكز البديلة والاسم والأرقام والعلم بيتحرّكوا من الداتا فوق الوش. */
+.fc.shield-card{background:transparent;border:0;box-shadow:none;padding:0;overflow:hidden;
+  clip-path:none;border-radius:0;container-type:inline-size;position:relative}
+.fc.shield-card::after{display:none}
+.fc.shield-card .shf-face{position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:fill;pointer-events:none;z-index:0}
+/* اللاعب طالع من الاستاد من صدره لفوق، وبيتقطع عند أول شريط الاسم */
+.fc.shield-card .shf-photo{position:absolute;left:25%;width:50%;top:28.6%;height:38.8%;z-index:2;
+  overflow:hidden}
+.fc.shield-card .shf-photo img{position:absolute;width:100%;height:auto;left:0;top:0;display:block}
+.fc.shield-card .shf-photo.is-bw img{filter:grayscale(1) contrast(1.05)}
+.fc.shield-card .shf-rating{position:absolute;left:20.4%;top:25.6%;z-index:3;margin:0;
+  font-family:inherit;font-size:10.6cqw;font-weight:900;line-height:1;letter-spacing:-.02em;
+  direction:ltr;unicode-bidi:isolate;
+  background:linear-gradient(180deg,#c19a45 0%,#a67f2c 45%,#6f5115 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.fc.shield-card .shf-pos{position:absolute;left:22%;top:35.4%;z-index:3;
+  font-family:inherit;font-size:4.4cqw;font-weight:800;line-height:1;direction:ltr;
+  color:#8a6a2a;letter-spacing:.01em}
+/* شارة المركز البديل: كبسولة دهبي غامق زي المرجع */
+.fc.shield-card .shf-alts{position:absolute;right:12.2%;top:26.6%;z-index:3;display:flex;
+  flex-direction:column;align-items:flex-end;gap:1.1cqw;direction:ltr}
+.fc.shield-card .shf-alts span{display:flex;align-items:center;justify-content:center;
+  width:12.1cqw;height:5.3cqw;border-radius:2.65cqw;
+  background:linear-gradient(180deg,#4c3818 0%,#33240c 55%,#241905 100%);
+  border:.28cqw solid #c3a35c;color:#efdcae;font-family:inherit;font-size:2.9cqw;font-weight:800;
+  line-height:1;letter-spacing:.04em;
+  box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.18)}
+.fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:67.5%;z-index:3;text-align:center;
+  font-family:inherit;font-size:7cqw;font-weight:800;line-height:1.06;direction:ltr;
+  color:#5d4114;letter-spacing:0;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.fc.shield-card .shf-name.len-2{font-size:6cqw}
+.fc.shield-card .shf-name.len-3{font-size:5cqw}
+.fc.shield-card .shf-stats{position:absolute;inset:0;z-index:3;font-family:inherit;direction:ltr}
+.fc.shield-card .shf-stats .st{position:absolute;top:73.6%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;line-height:1}
+.fc.shield-card .shf-stats .st b{font-family:inherit;font-size:5.3cqw;font-weight:900;line-height:1;color:#573f14}
+.fc.shield-card .shf-stats .st i{font-style:normal;font-family:inherit;font-size:1.95cqw;font-weight:700;
+  line-height:1;color:#56431c;margin-top:.55cqw;letter-spacing:.06em}
+.fc.shield-card .shf-stats .sep{position:absolute;top:74.2%;height:4.1%;width:1px;
+  background:linear-gradient(180deg,rgba(176,138,58,.25),rgba(176,138,58,.85),rgba(176,138,58,.25))}
+/* العلم: بادج صغير بحدود دهبي جنب النجمة اللي في الوش */
+.fc.shield-card .shf-logos{position:absolute;left:44.3%;top:79.4%;z-index:3;display:flex;align-items:center;gap:1.2cqw}
+.fc.shield-card .shf-logos img{height:4.6cqw;width:5cqw;object-fit:cover;border-radius:.9cqw;
+  border:.22cqw solid #c8a95f;box-shadow:0 1px 3px rgba(0,0,0,.35)}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
-      const t = shieldTierOf(x.r);
-      const id = "shc" + (++shieldUid);
       const photo = SHIELD_PHOTO[x.n];
+      const fit = SHIELD_PHOTO_FIT[x.n];
+      const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       const bw = x.rarity === "icon" || x.era === "L" || x.isIcon;
-      const club = shieldSlug(x.club);
-      const flag = SHIELD_FLAG[x.nat] || "";
-      const alts = (Array.isArray(x.alt) ? x.alt : []).slice(0, 3).join(" · ");
-      const outer = "M100 6 L192 30 V150 Q192 226 100 274 Q8 226 8 150 V30 Z";
-      const inner = "M100 21 L179 42 V150 Q179 215 100 257 Q21 215 21 150 V42 Z";
+      /* كروت السوق بتبعت جزء من الداتا بس، فبنكمّل باقي الحقول من سجل اللاعب الأصلي
+         (الدوري مش موجود في سجل اللعبة، فبناخده من ملف الكستوم بلايرز) */
+      const rec = Object.assign({}, customPlayerRecord(x.n),
+        (typeof PLAYER_BY_NAME !== "undefined" && PLAYER_BY_NAME.get(x.n)) || {});
+      const natName = x.nat || rec.nat || "";
+      const flag = SHIELD_FLAG[natName] || "";
+      const altList = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : [])).slice(0, 3);
+      const mainPos = x.role || rec.role || x.p || "";
+      /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
+      const st = cardStatsOf(x);
+      const stLabels = ["ATK", "MID", "DEF", "GK"];
+      const stLeft = ["33%", "44.5%", "55.8%", "67%"];
+      const seps = ["38.7%", "50.1%", "61.5%"];
+      const statsHTML = st ? `<div class="shf-stats">${st.map((v, i) =>
+        `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
+        seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
       return `<div class="fc shield-card t-elite ${cls || ""} ${extra || ""}">
-  <svg class="shc-svg" viewBox="0 0 200 280" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="${id}g" x1="0" y1="0" x2="0.22" y2="1">
-        <stop offset="0" stop-color="${t.c1}"/><stop offset="0.5" stop-color="${t.c2}"/><stop offset="1" stop-color="#08110e"/>
-      </linearGradient>
-      <clipPath id="${id}p"><path d="${inner}"/></clipPath>
-      <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#08110e" stop-opacity="0"/><stop offset="0.55" stop-color="#08110e" stop-opacity="0.82"/>
-        <stop offset="1" stop-color="#08110e" stop-opacity="0.95"/>
-      </linearGradient>
-    </defs>
-    <path d="${outer}" fill="url(#${id}g)" stroke="${t.line}" stroke-width="2.4"/>
-    <g clip-path="url(#${id}p)">
-      <rect x="0" y="0" width="200" height="280" fill="#0a1512"/>
-      ${photo ? `<image href="${photo}" x="21" y="42" width="158" height="215" preserveAspectRatio="xMidYMax meet" class="shc-photo${bw ? " is-bw" : ""}"/>` : ""}
-      <rect x="21" y="196" width="158" height="61" fill="url(#${id}s)"/>
-    </g>
-    <path d="${inner}" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.4"/>
-    <circle cx="100" cy="40" r="15" fill="url(#${id}g)" stroke="${t.line}" stroke-width="1.6"/>
-    <text x="100" y="45" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,Arial" font-size="12" font-weight="900" fill="#08130f">GG</text>
-  </svg>
-  <b class="shc-rating" style="color:${t.ink}">${x.r}</b>
-  <div class="shc-pos"><b style="color:${t.ink}">${x.role || x.p || ""}</b>${alts ? `<i style="color:${t.ink}">${alts}</i>` : ""}</div>
-  <div class="shc-name">${esc(x.ar || x.n)}</div>
-  <div class="shc-logos">
-    ${club ? `<img src="assets/clubs/${club}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-    ${flag ? `<img src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-  </div>
+  <img class="shf-face" src="${SHIELD_FACE.hero}" alt="" loading="lazy" decoding="async" width="700" height="854">
+  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="lazy" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
+  <b class="shf-rating">${x.r}</b>
+  <div class="shf-pos">${esc(mainPos)}</div>
+  ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
+  <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
+  ${statsHTML}
+  <div class="shf-logos">${flag ? `<img src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
 </div>`;
     }
 
