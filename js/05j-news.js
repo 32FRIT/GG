@@ -129,7 +129,7 @@
     var st = document.createElement("style");
     st.id = STYLE_ID;
     st.textContent = [
-      "#app:has(.ggn-feed){padding-bottom:calc(104px + var(--sab,0px))}",
+      "#app:has(.ggn-feed){padding-bottom:calc(var(--gg-bar-h,68px) + var(--gg-bar-gap,12px) + 44px + env(safe-area-inset-bottom,0px)) !important}",
       ".ggn-hdr{margin-bottom:8px}",
       ".ggn-feed{display:flex;flex-direction:column;gap:9px}",
       ".ggn-post{position:relative;display:flex;gap:11px;align-items:flex-start;padding:10px 11px 9px;border-radius:17px;border:1px solid rgba(255,255,255,.075);background:linear-gradient(160deg,rgba(18,46,31,.92) 0%,rgba(7,22,15,.97) 58%,rgba(4,14,10,.98) 100%);box-shadow:0 8px 20px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}",
@@ -162,9 +162,13 @@
       ".ggn-cup{font-size:32px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}",
       ".ggn-tile b{font:900 8px/1 Cairo,sans-serif;letter-spacing:.5px;color:#04150d;padding:2px 5px;border-radius:5px;background:linear-gradient(180deg,#ffe9a8,#f5c451 60%,#c98a14)}",
       ".ggn-tile.score b{font:900 11px/1 Cairo,sans-serif;padding:3px 6px}",
+      /* ماتشات اللعبة: مربع نتيجة واحد واضح بدل بادجين متكررين */
+      ".ggn-tile.solo{gap:6px}",
+      ".ggn-tile.solo b{font:900 17px/1 Cairo,sans-serif;padding:6px 9px;letter-spacing:0;direction:ltr;unicode-bidi:isolate}",
+      ".ggn-cap{font:800 9px/1 Cairo,sans-serif;color:#8aa79a}",
       ".ggn-tile.one img{width:44px;height:44px}",
       ".ggn-tile .ggn-miss{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 14px/1 Cairo,sans-serif;color:#cfe6d9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}",
-      ".ggn-fade{position:fixed;left:0;right:0;bottom:0;height:118px;pointer-events:none;z-index:850;background:linear-gradient(to top,#06120c 34%,rgba(6,18,12,.92) 56%,rgba(6,18,12,0) 100%)}",
+      ".ggn-fade{position:fixed;left:0;right:0;bottom:0;height:96px;pointer-events:none;z-index:850;background:linear-gradient(to top,#06120c 46%,rgba(6,18,12,.85) 72%,rgba(6,18,12,0) 100%)}",
       ".ggn-empty{padding:34px 14px;text-align:center;color:#8aa79a;font:700 12.5px/1.7 Cairo,sans-serif}",
       ".ggn-more{display:block;width:100%;margin:10px 0 4px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cfe6d9;font:800 12.5px/1 Cairo,sans-serif}",
       ".ggn-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--sab,0px));z-index:950;padding:10px 16px;border-radius:999px;background:rgba(6,20,13,.96);border:1px solid rgba(46,224,138,.35);color:#eef7f1;font:700 12px/1 Cairo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6)}"
@@ -207,17 +211,17 @@
   function mediaHTML(p) {
     if (p.kind === "match") {
       var msc = (p.home_score == null ? "-" : p.home_score) + " - " + (p.away_score == null ? "-" : p.away_score);
-      return '<div class="ggn-tile score">' + ggIcon() + "<b>" + esc(msc) + "</b>" + ggIcon() + "</div>";
+      return '<div class="ggn-tile score solo"><b>' + esc(msc) + '</b><span class="ggn-cap">' + esc(p.competition || "GG") + '</span></div>';
     }
     if (p.kind === "cup") {
       return '<div class="ggn-tile one"><span class="ggn-cup">🏆</span></div>';
     }
     if (p.kind === "fixture") {
-      return '<div class="ggn-tile">' + logoOrGG(p.home_club) + "<b>VS</b>" + logoOrGG(p.away_club) + "</div>";
+      return '<div class="ggn-tile">' + logoOrGG(p.home_club) + "<b dir=\"ltr\">VS</b>" + logoOrGG(p.away_club) + "</div>";
     }
     if (p.kind === "result") {
       var sc = (p.home_score == null ? "-" : p.home_score) + " - " + (p.away_score == null ? "-" : p.away_score);
-      return '<div class="ggn-tile score">' + logoOrGG(p.home_club) + "<b>" + esc(sc) + "</b>" + logoOrGG(p.away_club) + "</div>";
+      return '<div class="ggn-tile score">' + logoOrGG(p.home_club) + "<b dir=\"ltr\">" + esc(sc) + "</b>" + logoOrGG(p.away_club) + "</div>";
     }
     if (p.kind === "coach") {
       return '<div class="ggn-tile one">' + logoHTML(p.club_slug || p.club_to) + "</div>";
