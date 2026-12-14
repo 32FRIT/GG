@@ -1,0 +1,48 @@
+name: Unpack card zips
+
+on:
+  push:
+    paths:
+      - 'incoming/*.zip'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unpack-cards
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Unpack zips into assets/custom-cards
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(incoming/*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "no zip to unpack"
+            exit 0
+          fi
+          for f in "${zips[@]}"; do
+            echo "unpacking $f"
+            unzip -o -j -O UTF-8 "$f" -d assets/custom-cards
+            rm -f "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Unpack card zip [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
