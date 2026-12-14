@@ -551,11 +551,8 @@
     </div>
   </div>`;
         }).join("")}</div>
-  ${s.prevPoints ? `<p class="note">${curU()} الموسم اللي فات: <bdi dir="ltr">${s.prevPoints}</bdi></p>` : ""}
-
-  <button class="btn w mt" id="season-play">العب مباراة</button>`;
+  ${s.prevPoints ? `<p class="note">${curU()} الموسم اللي فات: <bdi dir="ltr">${s.prevPoints}</bdi></p>` : ""}`;
         $("bk").onclick = screenHome;
-        $("season-play").onclick = screenModes;
         const passChip = $("pass-points-chip");
         if (passChip) passChip.onclick = () => {
           if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
@@ -586,7 +583,7 @@
             if (!st) return;
             const before = JSON.stringify(seasonState());
             applySeasonFromServer(st);
-            if (JSON.stringify(seasonState()) !== before && $("season-play")) screenSeason(true);
+            if (JSON.stringify(seasonState()) !== before) screenSeason(true);
           }).catch(() => { });
         }
       }
