@@ -28,6 +28,10 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
 #app .hp4-user-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; text-align: left }
 #app .hp4-user-tx b { font: 900 13px/1.1 Cairo, sans-serif; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.95); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; direction: rtl; text-align: left; unicode-bidi: plaintext }
 #app .hp4-user-tx small { font: 700 9px/1.1 Cairo, sans-serif; color: #dcefe4; text-shadow: 0 1px 3px rgba(0,0,0,.95); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; direction: rtl; text-align: left; unicode-bidi: plaintext }
+#app .hp4-user-tx b.hp4-name-load i { display: inline-block; width: 62px; height: 11px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.4) 50%, rgba(255,255,255,.16) 100%); background-size: 220% 100%; animation: hp4-skel 1.1s linear infinite }
+@keyframes hp4-skel { from { background-position: 130% 0 } to { background-position: -30% 0 } }
+@media (prefers-reduced-motion: reduce) { #app .hp4-user-tx b.hp4-name-load i { animation: none } }
+#app .hp4-user-tx b.hp4-name-unknown { color: #d5e8db; font-weight: 700 }
 #app .hp4-user-tx small i { font-style: normal; color: var(--gold-a); font-weight: 900 }
 #app .hp4-side { display: flex; align-items: center; gap: 6px; flex: none; padding-top: 0; direction: ltr }
 #app .hp4-stack { display: flex; flex-direction: column; gap: 2px; align-items: stretch; flex: none }
@@ -230,6 +234,62 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       if (card) card.innerHTML = hpDailyMarkup(window.GGDaily?.info?.());
     }
 
+    /* اسم اللاعب في الهيدر: الاسم الحقيقي من الحساب، أو «ضيف» لو مفيش حساب خالص.
+       الاسم ممكن يكون لسه في السكة (الجلسة بترجع بعد رسم الشاشة)، فبنعرض شكل
+       تحميل محايد بدل ما نكتب «ضيف» على حساب حقيقي. */
+    function hpHeaderName() {
+      let real = "";
+      try { real = window.ggCloud && typeof window.ggCloud.name === "function" ? String(window.ggCloud.name() || "").trim() : ""; } catch (_) { real = ""; }
+      if (real) return { text: real, loading: false };
+      let signed = false;
+      try { signed = !!(window.ggCloud && typeof window.ggCloud.signedIn === "function" && window.ggCloud.signedIn()); } catch (_) { signed = false; }
+      return signed ? { text: "", loading: true } : { text: "ضيف", loading: false };
+    }
+    /* اسم اللاعب سطر واحد: لو الاسم طويل بنصغّر الخط بدل ما يتقطع في نص الكلمة */
+    function hpFitName(el) {
+      if (!el || !el.clientWidth) return;
+      let hpFs = 14;
+      el.style.fontSize = hpFs + "px";
+      while (el.scrollWidth > el.clientWidth + 1 && hpFs > 8) {
+        hpFs -= 0.5;
+        el.style.fontSize = hpFs + "px";
+      }
+    }
+    /* تحديث الاسم لوحده من غير إعادة رسم الشاشة (الصورة والكروت مايترجفوش) */
+    let _hpNameWaitFrom = 0;
+    let _hpNameTimer = 0;
+    function hpPaintName() {
+      const el = document.querySelector("#home-account .hp4-user-tx b");
+      if (!el) return;
+      const n = hpHeaderName();
+      if (n.loading) {
+        /* لسه مش عارفين الاسم: شكل تحميل، وبعد ٦ ثواني كلمة محايدة بدل ما يفضل ينبض للأبد */
+        if (!_hpNameWaitFrom) _hpNameWaitFrom = Date.now();
+        if (!_hpNameTimer) _hpNameTimer = setTimeout(function () { _hpNameTimer = 0; hpPaintName(); }, 6200);
+        const late = Date.now() - _hpNameWaitFrom > 6000;
+        el.classList.toggle("hp4-name-load", !late);
+        el.classList.toggle("hp4-name-unknown", late);
+        el.style.fontSize = "";
+        if (late) { el.textContent = "حسابي"; hpFitName(el); }
+        else if (!el.querySelector("i")) el.innerHTML = "<i></i>";
+        return;
+      }
+      if (_hpNameTimer) { clearTimeout(_hpNameTimer); _hpNameTimer = 0; }
+      _hpNameWaitFrom = 0;
+      el.classList.remove("hp4-name-load", "hp4-name-unknown");
+      if (el.textContent !== n.text) el.textContent = n.text;
+      hpFitName(el);
+    }
+    let _hpNameBound = false;
+    function hpBindName() {
+      hpPaintName();
+      if (_hpNameBound) return;
+      _hpNameBound = true;
+      try {
+        if (window.ggCloud && typeof window.ggCloud.onName === "function") window.ggCloud.onName(hpPaintName);
+      } catch (_) { }
+    }
+
     function screenHome() {
       gameLive = false;
       cancelGameTimers(); killNet();
@@ -250,13 +310,9 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       const homeRating = homeBaseRating === null ? "—" : homeExact ? homeExact.raw.toFixed(1) : homeCoach ? coachAdjustedPower(homeBaseRating, homeCoach) : homeBaseRating;
       hpInjectStyle();
       /* اسم اللاعب في الهيدر = اسم الحساب الحقيقي (مش نص ثابت).
-         الأولوية: اسم الحساب من السحابة، بعده أي اسم محفوظ محليًا، وبعده اسم الفريق. */
-      let hpAccount = null;
-      try { hpAccount = window.ggCloud && typeof window.ggCloud.session === "function" ? window.ggCloud.session() : null; } catch (_) { hpAccount = null; }
-      const hpName = (hpAccount && hpAccount.username)
-        || (guestProgress && guestProgress.name)
-        || (homeClub && (homeClub.name || homeClub.club))
-        || "ضيف";
+         الشاشة بترسم قبل ما الجلسة تترجع في بعض الأحيان، فبنكتب الاسم اللي
+         عارفينه دلوقتي وبنحدّثه أول ما يوصل (hpBindName تحت). */
+      const hpName = hpHeaderName();
       /* الديفيجن الحالي من نظام الليج (ديفيجن 10 → 1) */
       let hpDiv = 0;
       try {
@@ -279,7 +335,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
         <button class="hp4-user" id="home-account" type="button" aria-label="حسابي">
           <span class="hp4-ava"><img src="assets/icon-512.png" alt=""><span class="hp4-crown">${HP_ICONS.crown}</span></span>
           <span class="hp4-user-tx">
-            <b>${esc(hpName)}</b>
+            <b${hpName.loading ? ' class="hp4-name-load"' : ""}>${hpName.loading ? "<i></i>" : esc(hpName.text)}</b>
             <small>${hpRatingLine}</small>
           </span>
         </button>
@@ -335,16 +391,9 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
     </div>
     <div class="asset-slot" id="asset-slot"></div>
   </main>`;
-      /* اسم اللاعب سطر واحد: لو الاسم طويل بنصغّر الخط بدل ما يتقطع في نص الكلمة */
-      const hpNameEl = document.querySelector(".hp4-user-tx b");
-      if (hpNameEl) {
-        let hpFs = 14;
-        hpNameEl.style.fontSize = hpFs + "px";
-        while (hpNameEl.scrollWidth > hpNameEl.clientWidth + 1 && hpFs > 8) {
-          hpFs -= 0.5;
-          hpNameEl.style.fontSize = hpFs + "px";
-        }
-      }
+      /* اسم اللاعب سطر واحد: لو الاسم طويل بنصغّر الخط بدل ما يتقطع في نص الكلمة،
+         وبنربط سطر الهيدر بالاسم الحقيقي عشان يتحدّث أول ما يوصل من السحابة. */
+      hpBindName();
       hp4FitBand();
       requestAnimationFrame(() => requestAnimationFrame(hp4FitBand));
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(hp4FitBand).catch(() => {});

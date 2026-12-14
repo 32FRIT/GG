@@ -120,7 +120,32 @@
     state.session = s;
     writeJSON(SESSION_KEY, s);
   }
-  function clearSession() { state.session = null; state.ready = false; try { localStorage.removeItem(SESSION_KEY); } catch (e) { } }
+  function clearSession() { state.session = null; state.ready = false; try { localStorage.removeItem(SESSION_KEY); } catch (e) { } notifyName(); }
+
+  /* ---------- اسم اللاعب اللي بيتعرض في الهيدر ----------
+     صف الحساب هو الحقيقة، وبعده الاسم المحفوظ في الجلسة. بيرجع "" معناها
+     «لسه مش عارفين الاسم»، ومش معناها إن اللاعب ضيف. */
+  function accountName() {
+    var n = (state.account && state.account.username) || (state.session && state.session.username) || "";
+    return String(n).trim();
+  }
+  /* الجلسة بقت في الذاكرة؟ بنقراها من الجهاز كمان، لأن الشاشة الرئيسية
+     بترسم قبل ما boot بتاعنا يشتغل (والـ state لسه فاضي وقتها). */
+  function storedSession() { return state.session || readSession(); }
+  function hasSession() { var s = storedSession(); return !!(s && s.access_token); }
+  var nameSubs = [];
+  /* بنبلّغ الشاشة الرئيسية أول ما الاسم يوصل أو يتغير، عشان سطر الهيدر يتحدّث
+     مكانه من غير إعادة رسم الصفحة كلها. */
+  function notifyName() {
+    var n = accountName();
+    for (var i = 0; i < nameSubs.length; i++) { try { nameSubs[i](n); } catch (e) { } }
+  }
+  function onName(fn) {
+    if (typeof fn !== "function") return function () { };
+    nameSubs.push(fn);
+    try { fn(accountName()); } catch (e) { }
+    return function () { var i = nameSubs.indexOf(fn); if (i >= 0) nameSubs.splice(i, 1); };
+  }
   function appEl() { return document.getElementById("app"); }
   function safeToast(msg) { try { if (typeof toast === "function") toast(msg); } catch (e) { } }
 
@@ -227,6 +252,7 @@
       if (row && row.player_id) {
         state.account = { username: row.username || "", player_id: row.player_id, email: row.email || "" };
         state.accountTried = true;
+        notifyName();
       }
       return row;
     });
@@ -256,6 +282,7 @@
           state.session.username = r.username;
           saveSession(state.session);
         }
+        notifyName();
       }).catch(function () { });
   }
 
@@ -1321,6 +1348,7 @@
               body: { username: v }
             }).catch(function () { });
           } catch (e2) { }
+          notifyName();
           overlay.remove();
           safeToast("الاسم اتغير");
           ggAccountScreen();
@@ -1871,6 +1899,7 @@
     setTimeout(maybeShowInstallGuide, 3000);
     state.session = readSession();
     if (state.session) saveSession(state.session);
+    notifyName();
     if (state.session) {
       /* بنقرا صف الحساب الأول: الاسم اللي على السيرفر هو الحقيقة،
          فجهاز تاني بيفتح باسم اللاعب الجديد قبل أي مزامنة. */
@@ -1901,6 +1930,10 @@
     /* شاشة الدخول/الحساب الجديد للضيف (اللي عنده موسم أو أي حاجة محتاجة حساب). */
     login: showLoginPopup,
     session: function () { return state.session; },
+    /* الاسم الحقيقي للهيدر ("" = لسه مش عارفينه) وتسجيل التغيير عليه. */
+    name: accountName,
+    signedIn: hasSession,
+    onName: onName,
     /* نداء دالة على السيرفر بتوكن اللاعب (للمكافآت والباس). بيرفض لو مفيش تسجيل دخول. */
     rpc: function (name, body) {
       return ensureToken().then(function (s) {
