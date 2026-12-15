@@ -829,9 +829,23 @@
       }
       return SHIELD_PHOTO_OK[photo.split("/").pop()] === true;
     }
+    /* أول رسم لأي شاشة بيحصل قبل ما قائمة صور الكروت توصل، فكانت كروت الأيقون
+       بتطلع دروع فاضية لحد ما اللاعب يفتح السوق (اللي كان الشاشة الوحيدة اللي
+       بتترسم تاني). بنسأل بدري، وأي شاشة فيها كروت بتترسم تاني لما القائمة توصل. */
+    (function shieldPhotosWarm() {
+      try { shieldPhotoAvailable({ n: "Pelé" }); } catch (e) { }
+    })();
+    function shieldRepaintCurrent() {
+      try {
+        if (document.querySelector(".market-item.player-market-card") && typeof window.screenMarket === "function") return window.screenMarket();
+        if (document.querySelector(".ss-squad-screen") && typeof window.screenSeasonSquad === "function") return window.screenSeasonSquad();
+        if (document.querySelector(".squad-screen") && typeof window.screenMyTeam === "function") return window.screenMyTeam();
+        if (document.querySelector(".wallet-badge") && typeof window.screenClubStore === "function") return window.screenClubStore();
+      } catch (e) { }
+    }
     window.addEventListener("gg-shield-photos-ready", () => {
       try {
-        if (typeof window.screenMarket === "function" && document.querySelector(".market-item.player-market-card")) window.screenMarket();
+        shieldRepaintCurrent();
       } catch (e) { }
     });
     /* أسماء دوريات مكتوبة بشكل مختصر في الداتا ومش طالعة نفس اسم ملف الشعار */
@@ -937,6 +951,8 @@
 .fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:67.5%;z-index:3;text-align:center;
   font-family:inherit;font-size:7cqw;font-weight:800;line-height:1.06;direction:ltr;
   color:#5d4114;letter-spacing:0;
+  /* مفيش طبقة ورا الاسم خلاص: النص بيقف على وش الكارت لوحده، فبنفصله بهالة فاتحة خفيفة على الحروف */
+  text-shadow:0 .1cqw .16cqw rgba(255,255,255,.95),0 .3cqw .55cqw rgba(255,252,240,.75);
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .fc.shield-card .shf-name.len-2{font-size:6cqw}
 .fc.shield-card .shf-name.len-3{font-size:5cqw}
@@ -958,11 +974,6 @@
 .fc.shield-card.r-legendary .shf-photo{left:18.9%;width:62%;top:27%;height:47.4%;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%)}
-/* تدرج ناعم ورا الاسم بدل البار */
-.fc.shield-card .shf-band{position:absolute;left:6%;right:6%;top:63.5%;height:13.5%;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,8,16,0) 0%,rgba(6,8,16,.52) 34%,rgba(6,8,16,.62) 72%,rgba(6,8,16,0) 100%);
-  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
 .fc.shield-card.r-legendary .shf-rating{
   left:21%;top:24.3%;font-size:13.6cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
@@ -979,7 +990,8 @@
 .fc.shield-card.r-legendary .shf-name{color:#ffeeb8;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
+  /* على الوش البنفسجي الغامق: ظل أقوى على الحروف نفسها بدل أي طبقة على الكارت */
+  filter:drop-shadow(0 .1cqw .12cqw rgba(24,10,0,.98)) drop-shadow(0 .34cqw .55cqw rgba(10,4,0,.92)) drop-shadow(0 0 .55cqw rgba(0,0,0,.72))}
 .fc.shield-card.r-legendary .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
 .fc.shield-card.r-legendary .shf-stats .sep{
@@ -1040,7 +1052,6 @@
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
-  <div class="shf-band"></div>
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
   <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp"${legend ? ` style="${logoH(`assets/flags/${flag}.webp`)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" style="${logoH(leagueFile)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}"${legend ? ` style="${logoH(clubFile)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
