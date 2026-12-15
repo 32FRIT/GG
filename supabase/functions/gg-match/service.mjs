@@ -73,6 +73,10 @@ export function makeMatchService(db, {now = Date.now, seed = seeds} = {}) {
    man of the match are stored once, in gg_live_division_match. No division rating, no rewards,
    no gg-season calls. */
 const DIVISION_LOG_LIMIT = 40;
+const stableJson = value => JSON.stringify(value && typeof value === 'object'
+  ? Array.isArray(value) ? value.map(item => JSON.parse(stableJson(item)))
+    : Object.fromEntries(Object.keys(value).sort().map(key => [key, JSON.parse(stableJson(value[key]))]))
+  : value);
 
 export function makeDivisionService(db, {seed = seeds} = {}) {
   return async function serveDivision(owner, body) {
@@ -213,6 +217,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
           .select('match_key, seed, home, away')
           .eq('owner_id', owner).eq('match_key', body.matchKey).single();
         if (existing.error) throw existing.error;
+        if (stableJson(existing.data.home) !== stableJson(home)) return fail('request_id_reused');
         return divisionTicket(existing.data);
       }
       return divisionTicket(data);
