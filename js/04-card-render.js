@@ -949,7 +949,7 @@
   border:.28cqw solid #c3a35c;color:#efdcae;font-family:inherit;font-size:2.9cqw;font-weight:800;
   line-height:1;letter-spacing:.04em;
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.18)}
-.fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:67.5%;z-index:3;text-align:center;
+.fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:69.4%;z-index:3;text-align:center;
   font-family:inherit;font-size:7cqw;font-weight:800;line-height:1.06;direction:ltr;
   color:#5d4114;letter-spacing:0;
   /* مفيش طبقة ورا الاسم خلاص: النص بيقف على وش الكارت لوحده، فبنفصله بهالة فاتحة خفيفة على الحروف */
