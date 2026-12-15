@@ -129,3 +129,31 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 - Workflow commit: `1798513fc99b5c48ca97cdc33e943a289663ea21`.
 - The local execution environment has Node.js but no Deno; GitHub Actions currently returns no run associated with this commit when queried. Therefore the suite is **not yet verified as passing**. Do not treat CI as green until a run appears and its job result is inspected.
 - No production deployment or feature flag change was made.
+
+
+## Division server-runtime groundwork (2026-12-15 continuation)
+
+### Atomic server-owned command journal
+
+- Extended `public.gg_live_division_match` with `seq`, `minute`, `status`, `started_at`, `updated_at`, and `request_receipts`.
+- Added `public.gg_division_append_command(...)`, an invoker-rights PL/pgSQL RPC that locks the match row, enforces expected sequence and monotonic minute, rejects closed sessions and unsupported command kinds, limits the journal to the same 40 entries accepted by the existing replay adapter, and stores an idempotent receipt with each accepted command.
+- Revoked function execution from PUBLIC/anon/authenticated and granted it to service_role only.
+- Applied the DDL directly to the connected database with `execute_sql`; the SQL is also committed as `sql/gg-live-division-command-journal.sql` (commit `73aed39d10d49846c66ad9b736eff5054febd66e`). This direct SQL application does not itself create a Supabase migration-history entry.
+- Live verification: table exists, RLS remains enabled, all five new columns exist, table has zero match rows, anon/authenticated cannot execute the RPC, service_role can execute it.
+- Isolated database smoke test passed: append, duplicate request idempotency, stale-sequence rejection, unsupported-command rejection, and persisted sequence check. The temporary test row was deleted.
+
+### Deterministic partial replay snapshots
+
+- Extended `replayDivision(game, log, untilMinute)` to rebuild the generated engine from its seed and return a partial snapshot at a server-selected minute, including clock/half, score, current players and bench, formation, tactics, ratings, and event feed.
+- Added Deno tests for deterministic partial snapshots, half transition, and invalid target-minute rejection.
+- Commits: engine `1ed5ad4e0473531fe81db3ca6e9d9e4e9f9fbc36`; tests `4bd8005c1d7aa41b9a21696a5f6710c9fa76fcf7`.
+- GitHub Actions was queried for the test commit but returned no workflow run. The Deno suite therefore remains unverified in CI and was not executable in the current local environment.
+
+### Important limits / next blockers
+
+- The new command journal RPC is a database foundation only; the deployed `gg-match` Edge Function does not yet call it.
+- The partial snapshot helper is not yet wired to a live Edge Function API or the browser renderer.
+- The current coach UI clock is driven by `performance.now()` and pauses during pause/halftime/substitution/penalty flows. A server-authoritative implementation must model those pause/resume states explicitly; it must not substitute a guessed wall-clock timer or let the client choose the authoritative minute.
+- The current client action log includes manual substitutions, position swaps, tactical changes, and penalty-taker choices. Existing engine AI also queues automatic substitutions and tactical changes. The server implementation must preserve their exact ordering and minute semantics.
+- No production Edge Function was redeployed, no browser code changed, no feature flag was enabled, and no match mode was switched to the partial snapshot path.
+- Acceptance tests, two-account browser tests, reconnect tests, abuse tests, and pre/post gameplay parity remain outstanding. Division is not yet server-authoritative.
