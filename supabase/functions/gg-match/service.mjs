@@ -223,6 +223,25 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       return divisionTicket(data);
     }
 
+    if (action === 'div_abandon') {
+      if (!exact(body, ['action', 'matchKey']) || !uuid(body.matchKey)) return fail('bad_request');
+      const {data: row, error} = await db.from('gg_live_division_match')
+        .select('match_key, seq, minute, status, result')
+        .eq('owner_id',owner).eq('match_key',body.matchKey).maybeSingle();
+      if (error) throw error;
+      if (!row) return fail('match_not_found');
+      if (row.result || row.status === 'finished') return {ok:true,status:'finished',result:row.result,stored:true};
+      if (row.status === 'abandoned') return {ok:true,status:'abandoned',seq:row.seq,minute:row.minute,stored:true};
+      if (row.status !== 'active') return fail('session_closed');
+      const {data: updated, error:updateError} = await db.from('gg_live_division_match')
+        .update({status:'abandoned',finished_at:new Date().toISOString(),updated_at:new Date().toISOString()})
+        .eq('owner_id',owner).eq('match_key',body.matchKey).eq('status','active').is('result',null)
+        .select('seq,minute,status').maybeSingle();
+      if (updateError) throw updateError;
+      if (!updated) return fail('session_closed');
+      return {ok:true,status:'abandoned',seq:updated.seq,minute:updated.minute};
+    }
+
     if (action === 'div_finish') {
       // Finalization is server-owned: clients cannot submit or replace the match log.
       if (!exact(body, ['action', 'matchKey']) || !uuid(body.matchKey)) return fail('bad_request');
