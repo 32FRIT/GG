@@ -292,7 +292,8 @@ function swapPitch(CG, ENG, aName, bName, minute) {
 
 function applyTactic(CG, ENG, entry, minute) {
   const group = entry.g || 'press';
-  if (!['press', 'line', 'build'].includes(group)) return 'bad_tactic';
+  const allowed = new Set([...(ENG.__shared.TAC_LIVE || []), ...(ENG.__shared.SP_KEYS || []), 'line']);
+  if (!allowed.has(group)) return 'bad_tactic';
   CG.tactics = ENG.normalizeTactics(Object.assign({}, CG.tactics, {[group]: entry.v}), CG.players, CG.slots);
   ENG.recompute(minute);
   return null;
