@@ -285,3 +285,14 @@ No gameplay source was changed in this continuation. Do not wire the live Divisi
 - Service commit: `390514ce9a7cb47906d1c6710788e23dd3e386ad`.
 - Test commit: `4e103fc4f1d7d38573957d4aa0d7ddc6dc8252df`.
 - Contract commit: `424d2e35b4106e05b3dd8aa9bde7db475a134efc`.
+
+
+## Verification and control-surface follow-up (2026-12-15)
+
+- Contract test CI run `49634386283` passed; the companion build-manifest run for that push was cancelled by the workflow environment, not a source test failure.
+- Snapshot-version CI run `49635324888` passed; build-manifest run `49635324564` passed.
+- Source inspection reconfirmed the old Coach path still calls local `ENG`, `advanceTo/loop`, `showEvent`, and local `finishMatch`. It has not been switched to the live API.
+- Existing replay journal records player-owned `tac`, `sub`, and `swap` actions. Penalty selection is recorded as `pen`; the server intentionally recalculates the outcome from seed/engine rather than accepting client outcome/keeper fields.
+- The current adapter's `liveCommand` generates a fresh command ID per call and refreshes the clock on stale sequence/clock. A future integrated client must retain the same command ID and payload across ambiguous network retries; adapter retry semantics need to be strengthened before live activation.
+- The Coach UI currently has local pause/resume, halftime confirmation, stats/lineup sheets, and exit/abandon flow. These are not yet all mapped to server clock/session operations. In particular, local halftime countdown and local event/clock loop must be replaced as a single coordinated render-only lifecycle, not patched piecemeal.
+- No match runtime, UI, rules, or production feature gates were changed in this follow-up.
