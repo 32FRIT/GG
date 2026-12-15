@@ -1,0 +1,88 @@
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { GENERATED_ENGINE, engineVersion } from "../engine.generated.mjs";
+import { makeDivisionService } from "../service.mjs";
+
+function squad() {
+  const formation = "4-3-3";
+  const used = new Set();
+  const lineup = GENERATED_ENGINE.formationRoleSlots(formation).map(role => {
+    const p = GENERATED_ENGINE.players.find(x => x?.id && !used.has(x.person) && GENERATED_ENGINE.playsRole(x, role));
+    used.add(p.person);
+    return p.id;
+  });
+  const bench = ["GK", "CB", "CM", "ST"].map(role => {
+    const p = GENERATED_ENGINE.players.find(x => x?.id && !used.has(x.person) && GENERATED_ENGINE.playsRole(x, role));
+    used.add(p.person);
+    return p.id;
+  });
+  return {lineup, bench, formation, coach:GENERATED_ENGINE.coaches[0].n};
+}
+
+function fakeDb({minute = 90, phase = "finished", log = []} = {}) {
+  const team = squad();
+  const row = {
+    match_key:"11111111-1111-4111-8111-111111111111",
+    seed:123456,
+    engine_version:engineVersion,
+    home:{...team,tactics:null},
+    away:team,
+    change_log:log,
+    result:null,
+    seq:log.length,
+    status:"active"
+  };
+  const state = {row, updates:[]};
+  const db = {
+    from() {
+      let update = null;
+      const q = {
+        select() { return q; },
+        eq() { return q; },
+        is() { return q; },
+        maybeSingle() { return Promise.resolve({data:update ? {result:update.result} : row,error:null}); },
+        single() { return Promise.resolve({data:row,error:null}); },
+        update(values) { update = values; state.updates.push(values); return q; }
+      };
+      return q;
+    },
+    async rpc(name) {
+      if (name !== "gg_division_clock_read") throw new Error("unexpected_rpc:" + name);
+      return {data:{ok:true,minute,phase,paused:false},error:null};
+    }
+  };
+  return {db,state};
+}
+
+const key = "11111111-1111-4111-8111-111111111111";
+
+Deno.test("division finish rejects a client-supplied log", async () => {
+  const {db,state} = fakeDb();
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    {action:"div_finish",matchKey:key,log:[{k:"tac",m:4,g:"press",v:"high"}]});
+  assertEquals(result.error,"bad_request");
+  assertEquals(state.updates.length,0);
+});
+
+Deno.test("division finish refuses to finalize before server clock reaches 90", async () => {
+  const {db,state} = fakeDb({minute:89,phase:"second_half"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    {action:"div_finish",matchKey:key});
+  assertEquals(result.error,"match_in_progress");
+  assertEquals(state.updates.length,0);
+});
+
+Deno.test("division finish derives result from persisted server journal and closes the session", async () => {
+  const serverLog = [{k:"tac",m:10,g:"press",v:"high"}];
+  const {db,state} = fakeDb({log:serverLog});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    {action:"div_finish",matchKey:key});
+  assertEquals(result.ok,true);
+  assertEquals(result.minute,90);
+  assertEquals(state.updates.length,1);
+  assertEquals(state.updates[0].status,"finished");
+  assertEquals(state.updates[0].minute,90);
+  assertEquals(state.updates[0].result.score,result.score);
+});
