@@ -620,6 +620,7 @@
     const SHIELD_PHOTO = {
       "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "custom-leo-messi-119h7h0": "assets/custom-cards/photo/messi.webp",
+      "custom-neymar-1e8cthh": "assets/custom-cards/photo/neymar.webp",
       "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
       "Garrincha": "assets/custom-cards/photo/garrincha.webp",
       "Johan Cruyff": "assets/custom-cards/photo/johan-cruyff.webp",
@@ -791,8 +792,9 @@
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
-      "Cristiano Ronaldo": { left: "-32%", top: "5%", width: "164%" },
-      "Lionel Messi": { left: "-26%", top: "6%", width: "152%" },
+      "Cristiano Ronaldo": { left: "-41%", top: "2%", width: "182%" },
+      "Lionel Messi": { left: "-42.5%", top: "-4.9%", width: "185%" },
+      "Neymar": { left: "-11%", top: "-4.5%", width: "122%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -952,18 +954,18 @@
    نفس وش كارت نيمار المعتمد: إطار بنفسجي/ذهبي، استاد وألعاب نارية، صورة ملونة،
    شعار النادي + العلم، ونفس أماكن التقييم والمراكز والاسم والأرقام. */
 .fc.shield-card.r-legendary .shf-photo{left:18.9%;width:62%;top:27%;height:47.4%;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 7%,#000 84%,rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 7%,#000 84%,rgba(0,0,0,0) 100%)}
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%)}
 /* تدرج ناعم ورا الاسم بدل البار */
 .fc.shield-card .shf-band{position:absolute;left:6%;right:6%;top:63.5%;height:13.5%;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,rgba(6,8,16,0) 0%,rgba(6,8,16,.52) 34%,rgba(6,8,16,.62) 72%,rgba(6,8,16,0) 100%);
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
 .fc.shield-card.r-legendary .shf-rating{
-  left:19%;font-size:11cqw;
+  left:19.6%;top:24.3%;font-size:13.6cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
   filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
-.fc.shield-card.r-legendary .shf-pos{left:21%;top:35.6%;font-size:5.6cqw;color:#ffeeb8;
+.fc.shield-card.r-legendary .shf-pos{left:19.6%;top:35.3%;font-size:6.6cqw;color:#ffeeb8;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
@@ -983,10 +985,13 @@
 /* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
    وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
    فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
+/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
+   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
+   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.5%;justify-content:center;gap:1.5cqw}
-.fc.shield-card.r-legendary .shf-logos img{height:5cqw;width:5.7cqw;border-radius:.9cqw}`;
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.4cqw}
+.fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:6.1cqw;border-radius:.9cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
@@ -1027,7 +1032,7 @@
       const leagueFile = (!bw && legend && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${cls || ""} ${extra || ""}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="854">
-  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="lazy" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
+  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}

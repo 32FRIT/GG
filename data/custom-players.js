@@ -127,6 +127,7 @@ window.GG_CUSTOM_PLAYERS = [
   },
   {
     "n": "Neymar", "ar": "نيمار",
+    "id": "custom-neymar-1e8cthh",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -147,7 +148,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 40,
       "gk": 9
     },
-    "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp", "baked": true,
+    "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp",
     "isCustom": true,
     "club": "Santos",
     "league": "Brasileirão Série A",
