@@ -44,6 +44,7 @@ require("../../../../js/07d-division-server.js");
 
 test("Division browser adapter calls the live server API for the whole session", async () => {
   const api = global.ggDivisionServer;
+  api.clearLiveMatch();
   assert.equal(api.ready(),true);
   const created = await api.createMatch({
     lineup:Array.from({length:11},(_,i)=>"p"+i),
@@ -94,6 +95,7 @@ test("Division browser adapter calls the live server API for the whole session",
 
 test("ambiguous command response retries the exact same idempotency key and payload", async () => {
   const api = global.ggDivisionServer;
+  api.clearLiveMatch();
   await api.createMatch({
     lineup:Array.from({length:11},(_,i)=>"r"+i),bench:["rb1","rb2","rb3","rb4"],
     formation:"4-3-3",coach:"Coach"
@@ -111,6 +113,7 @@ test("ambiguous command response retries the exact same idempotency key and payl
 
 test("pending command survives repeated network failure and can be retried after reload", async () => {
   const api = global.ggDivisionServer;
+  api.clearLiveMatch();
   await api.createMatch({
     lineup:Array.from({length:11},(_,i)=>"s"+i),bench:["sb1","sb2","sb3","sb4"],
     formation:"4-3-3",coach:"Coach"
