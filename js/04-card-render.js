@@ -1027,7 +1027,7 @@
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
   white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
-.fc.shield-card.r-gold .shf-name{top:68.85%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+.fc.shield-card.r-gold .shf-name{top:70.95%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
   text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
 .fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
 .fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
