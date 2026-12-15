@@ -618,6 +618,8 @@
        كلهم من الكود والداتا. الأصل الوحيد من صورة هو صورة اللاعب الشفافة.
        كارت الأيقون: صورة اللاعب بس أبيض وأسود، والباقي بألوانه. */
     const SHIELD_PHOTO = {
+      "custom-kylian-mbapp-1li4fde": "assets/custom-cards/photo/kylian-mbappe-r90.webp",
+      "custom-kylian-mbappe-n3jwym": "assets/custom-cards/photo/kylian-mbappe-r92.webp",
       "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "custom-leo-messi-119h7h0": "assets/custom-cards/photo/messi.webp",
       "custom-neymar-1e8cthh": "assets/custom-cards/photo/neymar.webp",
@@ -791,6 +793,10 @@
     /* مش كل الصور نص-جسم: بعضها لقطة كاملة، فكل صورة ليها قصّة (إزاحة وتكبير) عشان الراس
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
+      /* كروت السبشيال: الصور من footylogos بنفس معالجة صور الأيقونات،
+         والمقاس محسوب عشان الراس تطلع 30.7% من ارتفاع الكارت زي الليجنديري */
+      "custom-kylian-mbapp-1li4fde": { left: "-26.1%", top: "0%", width: "147.7%" },
+      "custom-kylian-mbappe-n3jwym": { left: "-26.2%", top: "0%", width: "150.3%" },
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
       "Lionel Messi": { left: "-29.9%", top: "-3.5%", width: "160.1%" },
@@ -809,7 +815,10 @@
        زي كارت السوق وكارت الباك)، وبعدين بالاسم كاحتياطي. */
     function shieldPhotoOf(x) {
       if (!x) return "";
-      return SHIELD_PHOTO[x.id] || SHIELD_PHOTO[x.n] || "";
+      /* الكارت ممكن ييجي من الكاتالوج (فيه id) أو من سجل خام زي كروت الباك،
+         فبنحسب نفس الـid اللي الكاتالوج بيحسبه بدل ما نفقد الصورة. */
+      const id = x.id || (typeof cardIdFor === "function" ? cardIdFor(x) : "");
+      return SHIELD_PHOTO[id] || SHIELD_PHOTO[x.n] || "";
     }
     function shieldPhotoAvailable(x) {
       const photo = shieldPhotoOf(x);
@@ -999,8 +1008,8 @@
    (30.7% من ارتفاع الكارت)، الرقم والمركز بعيدين عن الإطار والمركز في النص
    تحت الرقم، والصف اللي تحت علم | دوري | نادي من غير أي بلاطة أو بوردر. */
 .fc.shield-card.r-special .shf-photo{left:12.7%;width:74.7%;top:22%;height:52%;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 88%,rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 88%,rgba(0,0,0,0) 100%)}
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 100%)}
 .fc.shield-card.r-special .shf-band{top:61%;height:14%}
 .fc.shield-card.r-special .shf-rating{left:16%;top:21.7%;font-size:13.6cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
@@ -1051,7 +1060,8 @@
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
       const photo = shieldPhotoOf(x);
-      const fit = SHIELD_PHOTO_FIT[x.n];
+      const cardKey = x.id || (typeof cardIdFor === "function" ? cardIdFor(x) : "");
+      const fit = SHIELD_PHOTO_FIT[cardKey] || SHIELD_PHOTO_FIT[x.n];
       /* كارت اللجندري: وش الدرع البنفسجي/الذهبي · كارت السبشيال: وش الدرع الأخضر/الذهبي.
          الاتنين بنفس القواعد، والفرق بس مكان شباك الصورة على الوش. */
       const legend = x.rarity === "legendary" && !x.isIcon;
