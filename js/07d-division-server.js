@@ -184,12 +184,20 @@
       return r;
     });
   }
+  function liveAbandon() {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    return callMatch({action:"div_abandon",matchKey:liveMatch.matchKey}).then(function (r) {
+      liveMatch.status = r.status || "abandoned";
+      persistLiveMatch();
+      return r;
+    });
+  }
   function clearLiveMatch() { liveMatch = null; persistLiveMatch(); }
 
   window.ggDivisionServer = {
     ready: ready, boot: boot, global: global, play: play, finish: finish, claim: claim,
     createMatch:createMatch, clock:liveClock, command:liveCommand,
-    pause:livePause, resume:liveResume, finishLive:liveFinish, clearLiveMatch:clearLiveMatch,
+    pause:livePause, resume:liveResume, finishLive:liveFinish, abandon:liveAbandon, clearLiveMatch:clearLiveMatch,
     matchState:function(){return liveMatch ? Object.assign({},liveMatch) : null;},
     logChange: logChange, takeLog: takeLog, clearLog: clearLog,
     state: function () { return { last: last, error: lastError, logLength: log.length, online: ready(), match: liveMatch ? Object.assign({},liveMatch) : null }; }
