@@ -4,11 +4,14 @@ const crypto = require("node:crypto");
 
 global.window = global;
 global.crypto = crypto.webcrypto;
+const localStore = new Map();
 global.localStorage = {
   getItem(key) {
-    if (key !== "ggcloud_session_v1") return null;
-    return JSON.stringify({access_token:"test-access-token"});
-  }
+    if (key === "ggcloud_session_v1") return JSON.stringify({access_token:"test-access-token"});
+    return localStore.has(key) ? localStore.get(key) : null;
+  },
+  setItem(key,value) { localStore.set(key,String(value)); },
+  removeItem(key) { localStore.delete(key); }
 };
 
 const calls = [];
@@ -47,18 +50,25 @@ test("Division browser adapter calls the live server API for the whole session",
   assert.equal(created.ok,true);
   assert.equal(api.matchState().matchKey,created.matchKey);
   assert.equal(api.matchState().seq,0);
+  assert.ok(localStore.has("gg_live_division_match_v1"));
 
-  const clock = await api.clock();
+  // Simulate a page reload: the server-owned match key/cursor must be recoverable.
+  delete require.cache[require.resolve("../../../../js/07d-division-server.js")];
+  require("../../../../js/07d-division-server.js");
+  const reloadedApi = global.ggDivisionServer;
+  assert.equal(reloadedApi.matchState().matchKey,created.matchKey);
+
+  const clock = await reloadedApi.clock();
   assert.equal(clock.minute,1);
-  const command = await api.command({k:"tac",g:"press",v:"high"});
+  const command = await reloadedApi.command({k:"tac",g:"press",v:"high"});
   assert.equal(command.seq,1);
-  assert.equal(api.matchState().seq,1);
+  assert.equal(reloadedApi.matchState().seq,1);
 
-  await api.pause();
-  await api.resume();
-  const result = await api.finishLive();
+  await reloadedApi.pause();
+  await reloadedApi.resume();
+  const result = await reloadedApi.finishLive();
   assert.equal(result.score.me,1);
-  assert.equal(api.matchState().status,"finished");
+  assert.equal(reloadedApi.matchState().status,"finished");
 
   assert.deepEqual(calls.map(call=>call.body.action),[
     "div_create","div_clock","div_command","div_pause","div_resume","div_finish"
