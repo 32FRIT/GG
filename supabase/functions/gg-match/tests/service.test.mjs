@@ -46,9 +46,14 @@ function fakeDb({minute = 90, phase = "finished", log = []} = {}) {
       };
       return q;
     },
-    async rpc(name) {
-      if (name !== "gg_division_clock_read") throw new Error("unexpected_rpc:" + name);
-      return {data:{ok:true,minute,phase,paused:false},error:null};
+    async rpc(name,args) {
+      if (name === "gg_division_clock_read")
+        return {data:{ok:true,minute,phase,paused:false},error:null};
+      if (name === "gg_division_append_command") {
+        state.appended = args;
+        return {data:{ok:true,seq:(args.p_expected_seq || 0)+1,minute:args.p_minute,status:"active"},error:null};
+      }
+      throw new Error("unexpected_rpc:" + name);
     }
   };
   return {db,state};
@@ -130,4 +135,30 @@ Deno.test("division create persists the complete server-generated opponent squad
   assertEquals(Array.isArray(state.inserted.away.bench),true);
   assertEquals(state.inserted.away.bench.length > 0,true);
   assertEquals(result.opp.bench.length,state.inserted.away.bench.length);
+});
+
+Deno.test("division accepts a legal tactic only after server replay validation", async () => {
+  const {db,state} = fakeDb({minute:20,phase:"first_half"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_command",matchKey:key,expectedSeq:0,
+    commandId:"33333333-3333-4333-8333-333333333333",
+    command:{k:"tac",g:"press",v:"high"}
+  });
+  assertEquals(result.ok,true);
+  assertEquals(result.seq,1);
+  assertEquals(state.appended.p_command,{k:"tac",g:"press",v:"high"});
+  assertEquals(result.snapshot.clock.minute,20);
+});
+
+Deno.test("division rejects stale command sequence before appending", async () => {
+  const {db,state} = fakeDb({minute:20,phase:"first_half"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_command",matchKey:key,expectedSeq:4,
+    commandId:"44444444-4444-4444-8444-444444444444",
+    command:{k:"tac",g:"press",v:"high"}
+  });
+  assertEquals(result.error,"stale_seq");
+  assertEquals(state.appended,undefined);
 });
