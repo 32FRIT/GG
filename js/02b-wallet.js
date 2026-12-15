@@ -315,7 +315,7 @@
           try { toast((result && result.message) || "تعذر الشراء — الكارت مااتسجلش"); } catch (_) { }
           return false;
         }
-        try { return apply(result.local ? null : Number(result.balance)); }
+        try { return apply(result.local ? null : Number(result.balance), !!result.local); }
         catch (error) {
           console.error("GG buy apply:", error);
           try { toast("الكارت اتسجل على السيرفر — اعمل reload عشان يظهر"); } catch (_) { }

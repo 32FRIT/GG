@@ -25,9 +25,9 @@
       const slot = forceToStore ? null : findPlayerSlot(player, target);
       const chargesNow = forceToStore || (!slot && !target) || !!(club && club.confirmed);
       if (chargesNow && typeof ggBuyThen === "function") {
-        return ggBuyThen(cardRef(player), player.price, balance => {
-          if (Number.isFinite(balance)) guestProgress.coins = balance;
-          return buyMarketPlayerLocal(player, true);
+        return ggBuyThen(cardRef(player), player.price, (balance, isLocal) => {
+          if (!isLocal && Number.isFinite(balance)) guestProgress.coins = balance;
+          return buyMarketPlayerLocal(player, !isLocal);
         });
       }
       return buyMarketPlayerLocal(player, false);
@@ -118,9 +118,9 @@
       if (!Number.isSafeInteger(price) || price <= 0) return toast("سعر المدرب محتاج تحديد");
       /* قبل تأكيد التشكيلة مفيش كوينز بتتخصم، فالسيرفر بيتنده بعد التأكيد بس */
       if (club.confirmed && typeof ggBuyThen === "function") {
-        return ggBuyThen(coach.n, price, balance => {
-          if (Number.isFinite(balance)) guestProgress.coins = balance;
-          return buyMarketCoachLocal(coach, true);
+        return ggBuyThen(coach.n, price, (balance, isLocal) => {
+          if (!isLocal && Number.isFinite(balance)) guestProgress.coins = balance;
+          return buyMarketCoachLocal(coach, !isLocal);
         }, "coach");
       }
       return buyMarketCoachLocal(coach, false);
