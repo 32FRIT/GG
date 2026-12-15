@@ -181,3 +181,28 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 
 - GitHub Actions run `49627252121` for commit `20f9e387eb63829e6fdc48d9ed1642e7f18480ab` completed successfully. The `division-engine` job passed setup, checkout, Deno setup, and `deno test --allow-net supabase/functions/gg-match/tests`.
 - Updated `.github/workflows/gg-match-tests.yml` to also run `deno check supabase/functions/gg-match/service.mjs` before tests (commit `e28b2f914a31b632d790efd3a1d64309b65fccc2`). No run for this workflow edit had appeared at the time of this audit update, so the new type-check step is pending verification.
+
+
+## Progress update — 2026-12-15 (live Division service hardening)
+
+- The Division Edge service now has server-owned clock reads, pause/resume transitions, server-validated tactic/substitution/swap commands, idempotent command receipts, and server-journal-only finalization. Client-supplied final logs are rejected.
+- Penalty-taker commands are now accepted only when the replay at the authoritative server minute contains a home-side penalty and the selected taker is currently on the home pitch. Otherwise the server rejects the command.
+- Division match creation now persists the complete generated opponent squad, including its bench, and returns the opponent bench in its ticket. This closes a setup-shape gap that would otherwise prevent reliable replay of substitutions.
+- The browser Division adapter (js/07d-division-server.js) now exposes additive methods for creating a live match, reading the server clock/snapshot, submitting commands, pausing/resuming, and finalizing through gg-match. Existing Division standings/claim calls remain on gg-season.
+- The browser adapter has not yet been wired into js/06b-coach.js. The coach UI still runs window.ggEngine locally, advances its own timer, and locally applies changes/events. Merely adding the adapter does not meet server-only authority.
+- gg-match has not been deployed from the new source. The currently deployed function remains the earlier tester-gated version; its project allowlist, origin, and tester configuration must be verified before test deployment.
+- The current service tests cover rejection of client final logs, premature finish, server-journal finalization, unavailable penalty choices, complete opponent bench persistence, legal tactic acceptance, and stale sequence rejection. CI is being extended to syntax-check the browser integration as well as Deno tests.
+- No match mode has been activated or switched. No player-facing rules, controls, UI, or balance have been changed.
+
+## Remaining blockers before any Division activation
+
+1. Wire the adapter into the coach match lifecycle and replace the client-owned timer/engine/replay with server snapshots only. The browser may render returned state but must not compute match events, scores, ratings, or legality.
+2. Preserve and verify all current controls and their timing: lineup/formation, tactics, substitutions, position swaps, set-piece/penalty taker, pause budget, halftime, exit/forfeit, and result/rematch.
+3. Make the server own opponent setup and all automatic AI decisions, and make the official Division table/rating/result transaction consume only the finalized server result (not the client-reported score path in js/05b-league.js).
+4. Deploy only to an isolated tester gate, run two-account browser tests, disconnect/reconnect, duplicate/stale/forged command tests, result/reward abuse tests, and performance tests.
+5. Record baseline behavior from the current client engine and compare event order, score, substitutions, tactics, ratings, statistics, and every player control against the server runtime. Any mismatch blocks activation.
+6. Repeat the same migration and parity process for Season, Tournament, League, Quick/Casual, Draft, and any remaining match modes. The shared client engine is still used by multiple modes; moving Division alone is not the complete company-wide migration.
+
+## Current activation decision
+
+**Not ready to activate.** The service and adapter foundations are progressing, but the browser match still uses the client-side engine and the deployed function is not verified as the new runtime. Keep all live modes on their existing paths until each mode independently passes the acceptance criteria above.
