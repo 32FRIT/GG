@@ -308,3 +308,11 @@ No gameplay source was changed in this continuation. Do not wire the live Divisi
 - Adapter commit: `2fc4e17d3ad4cd18cbe43f69e034813e4db7476d`.
 - Test commit: `13e3f7319b8393293bdc6244256fb411d9b1f240`.
 - Contract doc commit: `01d4cc82376b267854e9c7ec9d86489f6c8f42e1`.
+
+
+### Adapter retry test correction
+
+- The first CI attempt for the new retry tests correctly caught a test-fixture omission: the mock fetch had not actually been configured to simulate network drops, so both failure-path assertions failed.
+- Updated the mock to throw a simulated network error for the requested number of `div_command` attempts. The production adapter implementation was not weakened to make tests pass.
+- Corrected test fixture commit: `d8cc293b5cc79e14bcdee4d56ff95fb76b93a934`.
+- Re-run verification is pending; do not treat the retry tests as passed until the workflow completes successfully.
