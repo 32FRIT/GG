@@ -14,7 +14,17 @@
        والكارت بيتحفظ على الجهاز بس بعد ما السيرفر يوافق (نفس منطق التخلي). */
     function buyMarketPlayer(player) {
       if (!Number.isSafeInteger(player.price) || player.price <= 0) return toast("سعر اللاعب محتاج تحديد");
-      if (typeof ggBuyThen === "function") {
+      /* بننده السيرفر بس لما الشراء فعلًا بيخصم كوينز دلوقتي: كارت بيروح
+         لأضافي بيتخصم فورًا، وكارت بيروح للتشكيلة بيخصم عند التأكيد بس. */
+      const club = guestProgress.club;
+      const target = marketContext.target;
+      const replaceName = target && target.kind === "player" && target.replaceName || null;
+      const activeCopy = club && clubHasOtherVersion(club, player, replaceName);
+      const sameCardTarget = !!replaceName && replaceName === cardRef(player);
+      const forceToStore = !!(activeCopy || sameCardTarget);
+      const slot = forceToStore ? null : findPlayerSlot(player, target);
+      const chargesNow = forceToStore || (!slot && !target) || !!(club && club.confirmed);
+      if (chargesNow && typeof ggBuyThen === "function") {
         return ggBuyThen(cardRef(player), player.price, balance => {
           if (Number.isFinite(balance)) guestProgress.coins = balance;
           return buyMarketPlayerLocal(player, true);
@@ -106,6 +116,17 @@
       const price = coachPrice(coach);
       if (!club) return toast("اختار تشكيلتك الأول");
       if (!Number.isSafeInteger(price) || price <= 0) return toast("سعر المدرب محتاج تحديد");
+      /* قبل تأكيد التشكيلة مفيش كوينز بتتخصم، فالسيرفر بيتنده بعد التأكيد بس */
+      if (club.confirmed && typeof ggBuyThen === "function") {
+        return ggBuyThen(coach.n, price, balance => {
+          if (Number.isFinite(balance)) guestProgress.coins = balance;
+          return buyMarketCoachLocal(coach, true);
+        }, "coach");
+      }
+      return buyMarketCoachLocal(coach, false);
+    }
+
+    function buyMarketCoachLocal(coach, serverPaid) {
       const target = marketContext.target;
       const oldName = target && target.replaceName;
       const oldCost = oldName ? club.assetCosts.coaches[oldName] : 0;
@@ -127,7 +148,7 @@
         if (club.confirmed && guestProgress.coins < price) return toast("رصيد الكوينز غير كافٍ");
       }
       const previous = snapshotClubProgress();
-      if (club.confirmed) { ggCoinTag(oldCost - price >= 0 ? "refund" : "spend", "market_coach"); guestProgress.coins += oldCost - price; }
+      if (club.confirmed && !serverPaid) { ggCoinTag(oldCost - price >= 0 ? "refund" : "spend", "market_coach"); guestProgress.coins += oldCost - price; }
       if (oldName) {
         club.coaches = club.coaches.filter(name => name !== oldName);
         delete club.assetCosts.coaches[oldName];
