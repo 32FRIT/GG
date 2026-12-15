@@ -138,6 +138,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         {p_owner: owner, p_match_key: body.matchKey});
       if (clockError) throw clockError;
       if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
+      if (clock.phase === 'finished') return fail('match_finished');
       const prior = row.request_receipts?.[body.commandId];
       if (prior) {
         const replayed = await db.rpc('gg_division_append_command', {
@@ -233,6 +234,11 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       if (row.result || row.status === 'finished') return {ok:true,status:'finished',result:row.result,stored:true};
       if (row.status === 'abandoned') return {ok:true,status:'abandoned',seq:row.seq,minute:row.minute,stored:true};
       if (row.status !== 'active') return fail('session_closed');
+      const {data: clock, error:clockError} = await db.rpc('gg_division_clock_read',
+        {p_owner:owner,p_match_key:body.matchKey});
+      if (clockError) throw clockError;
+      if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
+      if (clock.phase === 'finished') return fail('match_finished_requires_finish');
       const {data: updated, error:updateError} = await db.from('gg_live_division_match')
         .update({status:'abandoned',finished_at:new Date().toISOString(),updated_at:new Date().toISOString()})
         .eq('owner_id',owner).eq('match_key',body.matchKey).eq('status','active').is('result',null)
