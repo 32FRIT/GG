@@ -337,8 +337,8 @@
     ${isListMarket && !items.length ? `<div class="rows" data-market-empty><div class="row"><span class="n">مفيش عناصر متاحة في القسم ده.</span></div></div>` : ""}
     <div class="rows market-search-empty" id="market-search-empty" hidden><div class="row"><span class="n">مفيش نتائج مطابقة للبحث.</span></div></div>
   </div>`;
-      $("bk").onclick = returnTo === "coaches" ? screenClubCoaches :
-        returnTo === "team" ? screenMyTeam : screenHome;
+      $("bk").onclick = () => navBack(returnTo === "coaches" ? screenClubCoaches :
+        returnTo === "team" ? screenMyTeam : screenHome);
       const createClub = $("market-create-club");
       if (createClub) createClub.onclick = screenClubFormations;
       const marketPoints = $("market-points");
@@ -481,7 +481,7 @@
     <div class="row"><span class="n">اشتري لاعبين ومدربين وتشكيلات بالكوينز، وتخلى عن أي كارت مش محتاجه. الكارت اللي تشتريه بيتحفظ في أضافي النادي لو التشكيلة كاملة.</span></div>
   </div>
   <button class="btn w mt" id="go">يلا نبدأ</button>`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       $("go").onclick = screenModes;
     }
 

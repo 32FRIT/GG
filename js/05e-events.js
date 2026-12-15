@@ -24,7 +24,7 @@
     <button class="play-club-card secondary" id="mRoom"><span class="play-mode-icon">👥</span><span class="play-mode-copy"><b>العب مع صاحبك</b></span><span class="play-mode-arrow">‹</span></button>
     <button class="play-club-card secondary" id="mOn"><span class="play-mode-icon">🌐</span><span class="play-mode-copy"><b>أونلاين</b></span><span class="play-mode-arrow">‹</span></button>
   </main>`;
-      $("bk").onclick = screenModes;
+      $("bk").onclick = () => navBack(screenModes);
       app.querySelectorAll("[data-draft-mode]").forEach(b => b.onclick = () => {
         draftMode = b.dataset.draftMode;
         screenDraftModes();
@@ -49,7 +49,7 @@
       <b>${level.name}</b><small>تقييم لاعبين <bdi dir="ltr">${level.min}–${level.max}</bdi></small>
     </button>`).join("")}
   </div>`;
-      $("bk").onclick = screenModes;
+      $("bk").onclick = () => navBack(screenModes);
       app.querySelectorAll("[data-club-level]").forEach(button => {
         button.onclick = () => startClubMatch("ai", button.dataset.clubLevel);
       });
@@ -158,7 +158,7 @@
       ${formationThumbHTML(f)}<b>${f.id}</b>
     </button>`).join("")}
   </div>`;
-      $("bk").onclick = screenModes;
+      $("bk").onclick = () => navBack(screenModes);
       app.querySelectorAll("[data-formation]").forEach(button => button.onclick = () => {
         selectedFormation = button.dataset.formation;
         onContinue();
@@ -192,7 +192,7 @@
   <div class="sec-title">أو ادخل بكود</div>
   <input class="input" id="cd" placeholder="كود الغرفة" maxlength="${ROOM_CODE_LENGTH}" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <button class="btn w mt-s" id="jn">ادخل الغرفة</button>`;
-      $("bk").onclick = returnScreen;
+      $("bk").onclick = () => navBack(returnScreen);
       $("mk").onclick = () => {
         if (isClubMatch && !getClubMatchSetup()) return;
         hostRoom(newRoomCode(), false, gameType);

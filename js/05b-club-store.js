@@ -425,7 +425,7 @@
   <div class="market-list player-grid" id="store-list">${entries.map(storeCardHTML).join("") || `<div class="store-empty" data-store-empty><span class="store-empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 8l2-3h12l2 3"/><path d="M9.5 12.5h5"/></svg></span><b>الأضافي فاضي</b><p>أي لاعب تكسبه زيادة عن التشكيلة والاحتياطي بيتحفظ هنا، وتقدر تنقله للتشكيلة وقت ما تحب.</p></div>`}
     <div class="rows market-search-empty" id="store-search-empty" hidden><div class="row"><span class="n">مفيش نتائج مطابقة.</span></div></div>
   </div>`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       const search = $("store-search");
       const applyStoreFilters = () => {
         const query = search ? search.value : "";

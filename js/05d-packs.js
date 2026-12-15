@@ -8,7 +8,7 @@
     <header class="hdr"><div class="l"><span class="pos">الأحداث والبطولات</span></div><button class="btn g sm" id="bk">رجوع</button></header>
     ${Object.keys(EVENT_TOURNAMENTS).map(tournamentTileHTML).join("")}
   </main>`;
-      $("bk").onclick = screenModes;
+      $("bk").onclick = () => navBack(screenModes);
       app.querySelectorAll("[data-event]").forEach(button => button.onclick = () => startEventTournament(button.dataset.event));
     }
 
@@ -393,7 +393,7 @@
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span><span class="cnt">${freePackChances} فرصة فتح متاحة</span></div><button class="btn g sm" id="bk">رجوع</button></div>
         <button class="star-keeper-pack-tile" id="open-star-keeper-pack"><span class="star-keeper-pack-tile-copy"><b>حزمة حارس نجم</b><small>${freePackChances} فرصة فتح</small></span>${starKeeperCoverHTML()}</button>
         ${packs.map(pack => `<button class="star-keeper-pack-tile" data-open-pack="${esc(pack.id)}"><span class="star-keeper-pack-tile-copy"><b>${esc(pack.name)}</b><small>${freePackChances} فرصة فتح</small></span>${packCoverHTML(pack)}</button>`).join("")}`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       $("open-star-keeper-pack").onclick = screenStarKeeperPackDetails;
       app.querySelectorAll("[data-open-pack]").forEach(button => button.onclick = () => screenPackDetails(button.dataset.openPack));
       ggPackSyncChances().then(() => ggPackRefreshCounters());
@@ -403,7 +403,7 @@
       _origPush(() => screenPacks(), "packs");
       if (!window.GG_PACKS) {
         app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span></div><button class="btn g sm" id="bk">رجوع</button></div><p class="note">بنحمّل ملف الحزم…</p>`;
-        $("bk").onclick = screenHome;
+        $("bk").onclick = () => navBack(screenHome);
         loadPacks().then(renderPacksScreen).catch(error => {
           console.warn("Could not load packs.", error);
           renderPacksScreen();
@@ -446,7 +446,7 @@
         <div class="sec-title">اللاعبون داخل الحزمة · ${packPlayers.length}</div>
         <div class="keeper-pack-list">${packPlayers.map((player, index) => { const owned = starKeeperWonPlayers.includes(cardRef(player)) || ownedRefs.has(cardRef(player)); const tag = starKeeperWonPlayers.includes(cardRef(player)) ? "فزت به" : owned ? (storeRefs.has(cardRef(player)) ? "في أضافي" : "في تشكيلتك") : ""; return `<div class="keeper-pack-row ${owned ? "is-owned" : ""}" data-pack-index="${index}" data-player-name="${esc(player.n)}">${cardHTML(player, "pack-player-card")}${tag ? `<span class="keeper-pack-owned-tag">${tag}</span>` : ""}</div>` }).join("")}</div>
         <button class="btn ${freePackChances > 0 && available.length ? "" : "g"} w mt" id="buy-star-keeper-pack" ${freePackChances > 0 && available.length ? "" : "disabled"}>${!available.length ? "تم جمع كل لاعبي الحزمة" : freePackChances > 0 ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح"}</button>`;
-      $("bk").onclick = screenPacks;
+      $("bk").onclick = () => navBack(screenPacks);
       if ($("manage-pending-keeper")) $("manage-pending-keeper").onclick = () => {
         if (!guestProgress.club) return screenClubFormations();
         const status = addWonKeeperToClub(pending);
@@ -571,7 +571,7 @@
 
     function screenPackDetails(packId) {
       const pack = currentPack(packId);
-      if (!pack) { toast("الحزمة غير متاحة"); return screenPacks() }
+      if (!pack) { toast("الحزمة غير متاحة"); return navRedirect(screenPacks) }
       _origPush(() => screenPackDetails(packId), "pack-" + packId);
       indexPackCards();
       processPendingPackPlayers();
@@ -590,7 +590,7 @@
           return `<div class="keeper-pack-row ${owned ? "is-owned" : ""}" data-pack-index="${index}" data-player-name="${esc(player.n)}">${cardHTML(player, "pack-player-card")}${tag ? `<span class="keeper-pack-owned-tag">${tag}</span>` : ""}</div>`;
         }).join("")}</div>
         <button class="btn ${freePackChances > 0 && available.length ? "" : "g"} w mt" id="open-pack" ${freePackChances > 0 && available.length ? "" : "disabled"}>${!available.length ? "تم جمع كل لاعبي الحزمة" : freePackChances > 0 ? `فتح الحزمة مجانًا · ${freePackChances} فرصة` : "لا توجد فرص فتح"}</button>`;
-      $("bk").onclick = screenPacks;
+      $("bk").onclick = () => navBack(screenPacks);
       if ($("manage-pending-pack")) $("manage-pending-pack").onclick = () => {
         if (!guestProgress.club) return screenClubFormations();
         const status = addPackPlayerToClub(pending);

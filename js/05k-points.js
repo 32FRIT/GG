@@ -274,7 +274,7 @@
   </div>
   ${active === "topup" ? topupTab : offersTab}`;
 
-    document.getElementById("bk").onclick = screenMarket;
+    document.getElementById("bk").onclick = () => navBack(screenMarket);
     app.querySelectorAll("[data-gp-tab]").forEach(btn => btn.onclick = () => screenGGPoints(btn.dataset.gpTab));
     app.querySelectorAll("[data-gp-topup]").forEach(btn => btn.onclick = () => {
       const pack = TOPUP_PACKS.find(p => p.id === btn.dataset.gpTopup);

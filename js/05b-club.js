@@ -16,7 +16,7 @@
       ${formationThumbHTML(formation)}<b>${formation.id}</b>
     </button>`).join("")}
   </div>`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       app.querySelectorAll("[data-club-formation]").forEach(button => {
         button.onclick = () => {
           if (guestProgress.club) return screenMyTeam();
@@ -176,7 +176,7 @@
     function screenOwnedClubFormations() {
       _origPush(screenOwnedClubFormations);
       const club = guestProgress.club;
-      if (!club) return screenClubFormations();
+      if (!club) return navRedirect(screenClubFormations);
       const draft = !club.confirmed;
       const freeFormationId = draft
         ? club.ownedFormations.find(id => club.assetCosts.formations[id] === 0)
@@ -202,7 +202,7 @@
           }).join("")}
   </div>
   <button class="btn w" id="buy-formation">شراء تشكيلة من السوق · ${formatCoins(FORMATION_PRICE)} 🪙</button>`;
-      $("bk").onclick = screenMyTeam;
+      $("bk").onclick = () => navBack(screenMyTeam);
       $("buy-formation").onclick = () => openMarket("FORMATION", null, "team");
       app.querySelectorAll("[data-switch-club-formation]").forEach(button => {
         button.onclick = () => switchClubFormation(button.dataset.switchClubFormation);
@@ -729,7 +729,7 @@
     <button class="btn w" id="squad-create" type="button">سمّي فريقك وابدأ</button>
   </div>
   </div>`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       $("squad-create").onclick = () => screenClubFormations();
     }
 
@@ -800,7 +800,7 @@
   </div>` : ""}
   </div>
   `;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       if ($("start-rematch-edit")) $("start-rematch-edit").onclick = () => {
         if (rematchContext.online) {
           rematchPending = "ready";
@@ -1107,7 +1107,7 @@
     function screenClubCoaches() {
       _origPush(screenClubCoaches);
       const club = guestProgress.club;
-      if (!club) return screenMyTeam();
+      if (!club) return navRedirect(screenMyTeam);
       const coaches = club.coaches
         .map(name => COACHES.find(coach => coach.n === name))
         .filter(Boolean);
@@ -1134,7 +1134,7 @@
       }).join("")}</div>` : `<p class="note">لسه ماعندكش مدربين. أضف مدربًا من السوق.</p>`}
   <button class="btn g w mt" id="swap-club-coach" ${club.coach ? "" : "disabled"}>تبديل المدرب الحالي</button>
   <button class="btn w mt" id="add-club-coach">إضافة مدربين من السوق</button>`;
-      $("bk").onclick = screenMyTeam;
+      $("bk").onclick = () => navBack(screenMyTeam);
       $("add-club-coach").onclick = () => openMarket("COACH", { kind: "coach" }, "coaches");
       $("swap-club-coach").onclick = openClubCoachSwap;
       app.querySelectorAll("[data-select-coach]").forEach(button => {

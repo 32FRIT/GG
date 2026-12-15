@@ -207,7 +207,7 @@
     </div>
     <div class="ggq-note">بتشكيلتك وخطتك · مش بيتحسب في الديفيجن</div>
   </main>`;
-    $("bk").onclick = screenModes;
+    $("bk").onclick = () => navBack(screenModes);
     $("qOff").onclick = () => { if (getClubMatchSetup()) screenQuickDifficulty(); };
     $("qOn").onclick = () => {
       if (!getClubMatchSetup()) return;
@@ -236,7 +236,7 @@
     </div>
     <div class="ggq-note">نفس تشكيلتك في كل المستويات</div>
   </main>`;
-    $("bk").onclick = screenQuickMatch;
+    $("bk").onclick = () => navBack(screenQuickMatch);
     app.querySelectorAll("[data-ggq-level]").forEach(button => {
       button.onclick = () => startClubMatch("ai", button.dataset.ggqLevel);
     });

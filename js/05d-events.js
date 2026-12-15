@@ -513,6 +513,6 @@
   <button class="ggbrk-cta" id="ggbrk-play" type="button">${tournamentResult ? "إعادة" : "مشاهدة مباشر"} · ${esc(TOURNAMENT_ROUND_LABELS[round - 1])}</button>
   <div class="ggbrk-hint">بتتفرج بس · التشكيلة والاحتياطي بيتجهزوا قبل الجولة</div>
 </div>`;
-      $("ggbrk-bk").onclick = screenEvents;
+      $("ggbrk-bk").onclick = () => navBack(screenEvents);
       $("ggbrk-play").onclick = startTournamentMatch;
     }

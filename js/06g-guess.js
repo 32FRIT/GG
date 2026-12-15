@@ -392,12 +392,15 @@ body.ggq-modal-open{overflow:hidden}
 
   function stopTimer() { if (G.timer) { clearInterval(G.timer); G.timer = null; } }
   function go(fn) { injectCSS(); stopTimer(); if (typeof _origPush === "function") _origPush(fn); fn(); }
-  function back() { stopTimer(); if (typeof screenModes === "function") screenModes(); }
+  /* الرجوع في المود ده بيرجع لآخر شاشة اتفتحت فعلًا، زي باقي اللعبة */
+  function backTo(fn) { injectCSS(); stopTimer(); if (typeof navBack === "function") return navBack(fn); fn(); }
+  function back() { stopTimer(); if (typeof navBack === "function") return navBack(screenModes); if (typeof screenModes === "function") screenModes(); }
 
   /* ================= «معلومات»: قايمة مودات المعلومات ================= */
   function screenInfo() {
     injectCSS();
     stopTimer();
+    if (typeof _origPush === "function") _origPush(screenInfo, "guess-info");
     app.innerHTML = `
   <main class="ggq spread">
     <div class="ggq-head"><h1>تحديات</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
@@ -471,7 +474,7 @@ body.ggq-modal-open{overflow:hidden}
     if (!G.myCard) { needCard(); return; }
     if (G.playMode === "online") {
       const pick = G.onlinePick || "random";
-      go(() => (pick === "code" ? screenOnline(pick) : screenRandom()));
+      if (pick === "code") screenOnline(pick); else screenRandom();
     } else startLocal(G.level);
   }
   /* مفيش كارت مختار = مفيش بداية، واللعبة مش بتختار عنه */
@@ -606,7 +609,7 @@ body.ggq-modal-open{overflow:hidden}
     </div>
     <div class="ggq-cta"><button class="btn${G.myCard ? "" : " ggq-off"}" type="button" id="ggq-start">ابدأ اللعب</button><button class="btn g ggq-help" type="button" id="ggq-how" aria-label="طريقة اللعب" title="طريقة اللعب"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.4c-.8.35-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/></svg></button></div>
   </main>`;
-    $("ggq-bk").onclick = () => go(screenInfo);
+    $("ggq-bk").onclick = () => backTo(screenInfo);
     bindModeCard();
     bindPick();
     $("ggq-how").onclick = openHow;
@@ -899,6 +902,10 @@ body.ggq-modal-open{overflow:hidden}
   }
   function screenPlay() {
     if (G.over) return;
+    /* لو اللاعب ساب المود (التاب بار أو أي شاشة تانية)، مؤقت الدور ما يرسمش شاشة
+       اللعب فوق الشاشة اللي هو واقف عليها دلوقتي */
+    if (!document.querySelector("main.ggq")) return;
+    if (typeof _origPush === "function") _origPush(screenPlay);
     G.answerFlash = null;
     const myTurn = G.turn === "me" && !G.pendingAns && !G.pendingAsk;
     const waiting = !!G.pendingAsk;
@@ -1162,6 +1169,7 @@ body.ggq-modal-open{overflow:hidden}
   /* شبكة كروت بصفحات: الصفوف بتتحسب من ارتفاع الشاشة الفعلي فالصفحة مالية الشاشة بالظبط،
      ومفيش سكرول لا في الصفحة ولا جوه الشبكة. التنقّل بأسهم، والبحث بيرجّع لأول صفحة. */
   function screenGuessList() {
+    if (typeof _origPush === "function") _origPush(screenGuessList);
     stopTimer();
     const left = poolLeft();
     const finder = window.GGSearch;
@@ -1240,7 +1248,7 @@ body.ggq-modal-open{overflow:hidden}
       <button class="btn g sm ggq-pkbtn" type="button" id="ggq-pk-next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     </div>
   </main>`;
-    $("ggq-bk").onclick = () => go(screenPlay);
+    $("ggq-bk").onclick = () => backTo(screenPlay);
     $("ggq-search").oninput = ev => { query = ev.target.value; page = 0; paint(); };
     $("ggq-pk-prev").onclick = () => { if (page > 0) { page--; paint(); } };
     $("ggq-pk-next").onclick = () => { if (!$("ggq-pk-next").disabled) { page++; paint(); } };
@@ -1489,6 +1497,7 @@ body.ggq-modal-open{overflow:hidden}
   function clockPing() { send({ t: "ping", c: netMono() }); }
 
   function screenOnline(pick) {
+    if (typeof _origPush === "function") _origPush(screenOnline);
     stopTimer();
     const code = newCode();
     G.mode = "online";
@@ -1502,7 +1511,7 @@ body.ggq-modal-open{overflow:hidden}
     <div class="ggq-spacer"></div>
     <div class="ggq-actions"><button class="btn g w" type="button" id="ggq-join">عندي كود — ادخل غرفة</button></div>
   </main>`;
-    $("ggq-bk").onclick = () => { closeNet(); go(screenHome); };
+    $("ggq-bk").onclick = () => { closeNet(); backTo(screenHome); };
     $("ggq-join").onclick = () => screenJoin();
     hostRoom(String(code).toLowerCase());
   }
@@ -1516,6 +1525,7 @@ body.ggq-modal-open{overflow:hidden}
   let lobbyTimer = null;
 
   function screenRandom() {
+    if (typeof _origPush === "function") _origPush(screenRandom);
     stopTimer();
     G.mode = "online"; G.host = false; G.code = null; G.guestCard = null; G.hostDealt = false;
     app.innerHTML = `
@@ -1623,9 +1633,9 @@ body.ggq-modal-open{overflow:hidden}
     <div class="ggq-spacer"></div>
     <div class="ggq-actions"><button class="btn w" type="button" id="ggq-again">جرّب تاني</button><button class="btn g w" type="button" id="ggq-code">افتح غرفة بكود</button></div>
   </main>`;
-    $("ggq-bk").onclick = () => { closeNet(); go(screenHome); };
+    $("ggq-bk").onclick = () => { closeNet(); backTo(screenHome); };
     $("ggq-again").onclick = () => go(screenRandom);
-    $("ggq-code").onclick = () => { closeNet(); go(() => screenOnline("code")); };
+    $("ggq-code").onclick = () => { closeNet(); screenOnline("code"); };
   }
 
   /* حالة الدخول بتتكتب تحت الزرار: مفيش سكوت، وأي فشل بيقول سببه */
@@ -1636,6 +1646,7 @@ body.ggq-modal-open{overflow:hidden}
     if (rt) rt.hidden = !showRetry;
   }
   function screenJoin() {
+    if (typeof _origPush === "function") _origPush(screenJoin);
     app.innerHTML = `
   <main class="ggq">
     <div class="ggq-head"><h1>ادخل غرفة</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>
@@ -1646,7 +1657,7 @@ body.ggq-modal-open{overflow:hidden}
     <div class="ggq-joinstatus" id="ggq-join-state"></div>
     <button class="btn g w" type="button" id="ggq-join-retry" hidden>جرّب تاني</button>
   </main>`;
-    $("ggq-bk").onclick = () => { closeNet(); go(screenHome); };
+    $("ggq-bk").onclick = () => { closeNet(); backTo(screenHome); };
     const submit = () => {
       const code = ($("ggq-code-in").value || "").trim().toLowerCase();
       if (code.length < 4) { setJoinState("اكتب الكود كامل (٤ حروف على الأقل)"); return; }
@@ -1774,6 +1785,7 @@ body.ggq-modal-open{overflow:hidden}
 
   /* ===== تحدي من قايمة الأصدقاء: نفس الغرفة، من غير كود على الشاشة ===== */
   function screenChallengeWait(joining) {
+    if (typeof _origPush === "function") _origPush(screenChallengeWait);
     app.innerHTML = `
   <main class="ggq">
     <div class="ggq-head"><h1>مين اللاعب؟</h1><button class="btn g sm" id="ggq-bk">رجوع</button></div>

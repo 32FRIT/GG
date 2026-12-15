@@ -165,7 +165,8 @@ function screenTeamIdentity(returnTo, options) {
   };
   preview();
 
-  $("ti-back").onclick = firstRun ? screenHome : back;
+  /* الرجوع بيرجع للصفحة اللي فتحت الشاشة دي، وأول مرة (مفيش صفحة قبلها) للرئيسية */
+  $("ti-back").onclick = function () { return navBack(firstRun ? screenHome : back); };
   if ($("ti-skip")) $("ti-skip").onclick = back;
   $("ti-name").addEventListener("input", event => {
     draft.name = event.target.value;

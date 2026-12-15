@@ -552,7 +552,7 @@
   </div>`;
         }).join("")}</div>
   ${s.prevPoints ? `<p class="note">${curU()} الموسم اللي فات: <bdi dir="ltr">${s.prevPoints}</bdi></p>` : ""}`;
-        $("bk").onclick = screenHome;
+        $("bk").onclick = () => navBack(screenHome);
         const passChip = $("pass-points-chip");
         if (passChip) passChip.onclick = () => {
           if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
@@ -649,7 +649,7 @@
   <div class="gg-topup-grid">${TOPUP_PACKS.map(p => `<button type="button" class="gg-topup-pack" data-topup-pack="${esc(p.id)}">${p.badge ? `<span class="gg-topup-badge">${esc(p.badge)}</span>` : ""}<span class="gg-topup-coins">🪙</span><b>${formatCoins(p.coins)}</b><span class="gg-topup-price">${esc(p.price)}</span></button>`).join("")}</div>
   <button type="button" class="gg-topup-pass" id="topup-pass"><span class="gg-pass-hero-icon" aria-hidden="true">👑</span><div><b>⁦GG plus+⁩</b><small>جوايز أكبر في GG PASS · موسم كامل</small></div><span class="gg-topup-price">${esc(SEASON_PRO_PRICE)}</span></button>
   <p class="note">الشحن يدوي: بتحوّل على المحفظة وتبعت طلبك واتساب، وبعد ما نتأكد من التحويل بنضيف الرصيد لحسابك. الشحن بالأكواد اتقفل مؤقتًا لحد ما ننقله على السيرفر.</p>`;
-        $("bk").onclick = screenHome;
+        $("bk").onclick = () => navBack(screenHome);
         $("topup-copy-id").onclick = () => copyText(id, "كود حسابك اتنسخ ✓");
         app.querySelectorAll("[data-topup-pack]").forEach(b => b.onclick = () => {
           const pack = TOPUP_PACKS.find(p => p.id === b.dataset.topupPack);

@@ -134,6 +134,7 @@
 
   /* ---------- اختيار الدوري ---------- */
   function screenSeasonPick() {
+    if (typeof _origPush === "function") _origPush(screenSeasonPick, "season-pick");
     const list = EN.leagues();
     const items = list.map(l =>
       '<button class="ss-pick" type="button" data-lg="' + esc2(l.id) + '">' +
@@ -145,14 +146,15 @@
       '<p class="ss-lead">اختار دوري، وخد نادي، والعبه موسم كامل.</p>' +
       '<div class="ss-list">' + (items || '<p class="ss-empty">مفيش دوري جاهز</p>') + '</div></main>',
       () => {
-        el("ssBack").onclick = () => { if (typeof screenModes === "function") screenModes(); };
+        el("ssBack").onclick = () => navBack(screenModes);
         root().querySelectorAll("[data-lg]").forEach(b => { b.onclick = () => screenSeasonClubs(b.dataset.lg); });
       });
   }
 
   function screenSeasonClubs(leagueId) {
+    if (typeof _origPush === "function") _origPush(() => screenSeasonClubs(leagueId), "season-clubs-" + leagueId);
     const league = EN.leagueById(leagueId);
-    if (!league) return screenSeasonPick();
+    if (!league) return navRedirect(screenSeasonPick);
     const items = league.clubs.slice().sort((a, b) => b.rating - a.rating).map(c =>
       '<button class="ss-club" type="button" data-club="' + esc2(c.club) + '">' + crest(c.club, 38) +
       '<span class="ss-club-txt"><b>' + esc2(c.club) + '</b><small>' + c.depth + ' كارت</small></span>' +
@@ -162,7 +164,7 @@
       '<p class="ss-lead">اختار النادي اللي هتدربه. تشكيلته هي تشكيلة النادي الحقيقية من الكروت.</p>' +
       '<div class="ss-list">' + items + '</div></main>',
       () => {
-        el("ssBack").onclick = screenSeasonPick;
+        el("ssBack").onclick = () => navBack(screenSeasonPick);
         /* مفيش موسم من غير لوبي: اختيار النادي هنا بيوديك على لوبي الدوري نفسه
            (join)، ومفيش بداية موسم من بره اللوبي. */
         root().querySelectorAll("[data-club]").forEach(b => {
@@ -453,10 +455,10 @@
         PICK_LOADING = 1;
         return loadPickLobby(HUB_NO_CLUB, function () { PICK_LOADING = 0; screenSeasonHub(); });
       }
-      return paintPickHub();
+      return navRedirect(paintPickHub);
     }
     /* مفيش موسم محلي ومفيش instance: بنسأل السيرفر الأول (ممكن عنده مواسم) */
-    if (!S && !ACTIVE_INSTANCE && !serverReady()) return screenSeasonPick();
+    if (!S && !ACTIVE_INSTANCE && !serverReady()) return navRedirect(screenSeasonPick);
     /* السيرفر بيبعت phase='done' لما الموسم يخلص — بنعامله زي done المحلي. */
     if (S && !S.done && String(S.phase || "") === "done") S.done = true;
     const readyKey = hubReadyKey();
@@ -497,13 +499,13 @@
         screenSeasonHub();
       }, function () {
         /* السيرفر مش متاح: بنكمل بالمحلي لو موجود */
-        if (!S) return screenSeasonPick();
+        if (!S) return navRedirect(screenSeasonPick);
         screenSeasonHub();
       });
       return;
     }
     /* مفيش موسم محلي والسيرفر متاح: مكان الموسم هو شاشة الليجات، مش بداية سولو. */
-    if (!S) return serverReady() ? screenSeasonLeagues() : screenSeasonPick();
+    if (!S) return navRedirect(serverReady() ? screenSeasonLeagues : screenSeasonPick);
     const me = EN.myClub(S);
     const row = EN.myRow(S);
     const match = EN.myMatch(S);
@@ -540,7 +542,7 @@
       '<button type="button" class="ss-act-danger" id="ssWithdrawBottom">انسحاب</button>' +
       '</nav></main>',
       () => {
-        el("ssBack").onclick = function () { return screenSeasonLeagues(); };
+        el("ssBack").onclick = function () { return navBack(screenSeasonLeagues); };
         el("ssBell").onclick = screenSeasonNews;
         const withdrawBtn = el("ssWithdrawBottom");
         if (withdrawBtn) withdrawBtn.onclick = confirmWithdrawSeason;
@@ -841,7 +843,7 @@
           '<span class="ss-tc">' + crest(r.club, 22) + '<span class="ss-tc-txt"><b>' + esc2(r.club) + '</b></span></span>' +
           '<span class="ss-td">' + r.p + '</span><span class="ss-td">' + r.gd + '</span><span class="ss-tn">' + r.pts + '</span></div>').join("") +
         '</div></div></main>',
-        () => { el("ssBack").onclick = screenSeasonHub; });
+        () => { el("ssBack").onclick = () => navBack(screenSeasonHub); });
       return;
     }
     S = EN.load() || S;
@@ -874,7 +876,7 @@
     paint('<main class="ss ss-table-screen"><header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الجدول</h1><span class="ss-top-sp"></span></header>' +
       '<div class="ss-box ss-box-flat ss-tablebox"><div class="ss-table ss-table-full"><div class="ss-th"><span class="ss-tp">#</span><span class="ss-tc">النادي</span><span class="ss-td">لعب</span><span class="ss-td">فارق</span><span class="ss-tn">ن</span></div>' + body + '</div></div></main>',
       () => {
-        el("ssBack").onclick = screenSeasonHub;
+        el("ssBack").onclick = () => navBack(screenSeasonHub);
         root().querySelectorAll("[data-club]").forEach(function (b) {
           b.onclick = function () { openTableClub(b.dataset.club, screenSeasonTable); };
         });
@@ -1000,7 +1002,7 @@
     paint('<div class="squad-screen ss-season-squad' + (open ? ' has-squad-sheet' : ' ss-bench-off') + '">' + pitch + '</div>', function () {
       /* الجاهزية تحت كل لاعب — بتتحقن بعد الرسم لأن الكروت جاية من مكوّن اللعبة نفسه. */
       paintCondBars(shown);
-      el("ssBack").onclick = screenSeasonHub;
+      el("ssBack").onclick = () => navBack(screenSeasonHub);
       const f = el("ssFormation");
       if (f) f.onclick = function () { openSeasonFormationSheet(screenSeasonSquad); };
       const trainBtn = el("ssTrain2");
@@ -1685,7 +1687,8 @@
   /* تقرير فريق: نفس البوكس اللي بيطلع من «ضد» — عرض بس. بيقبل أي فريق من الجدول
      (اسم أو id)، ولو مفيش فريق بيبقى خصم الجولة. */
   function screenSeasonReport(clubRef, opts) {
-    if (typeof _origPush === "function") _origPush(screenSeasonReport);
+    if (typeof _origPush === "function") _origPush(() => screenSeasonReport(clubRef, opts),
+      "season-report-" + (typeof clubRef === "string" ? clubRef : "") + "-" + ((opts && opts.back && opts.back.name) || ""));
     /* نفس الموسم المعروض في الهب. EN.load() من غير instance بيرجّع آخر موسم اتفتح
        على الجهاز، فكان ممكن يعرض تشكيلة فريق من موسم تاني بدل الخصم المكتوب. */
     S = EN.load(ACTIVE_INSTANCE) || S;
@@ -1698,7 +1701,7 @@
       : null;
     const match = EN.myMatch(S);
     const opp = picked || (match ? match.opp : null);
-    if (!opp) return screenSeasonHub();
+    if (!opp) return navRedirect(screenSeasonHub);
     const goBack = (opts && typeof opts.back === "function") ? opts.back : screenSeasonHub;
     const style = EN.styleOf(opp);
     const keys = EN.keyPlayers(S, opp);
@@ -1729,7 +1732,7 @@
       '</div>' +
       '<div class="ss-sticky">' + matchButtonHTML(watchOpen()) + '</div></main>',
       function () {
-        el("ssBack").onclick = goBack;
+        el("ssBack").onclick = function () { return navBack(goBack); };
         el("ssBench").onclick = function () { openOppBenchSheet(opp); };
         const b = el("ssPlay"); if (b && !b.disabled) b.onclick = playSeasonMatch;
         /* الجولة مقفولة: العدّاد بيتحرك على الزرار لحد ما تفتح. */
@@ -1780,7 +1783,7 @@
           '<button type="button" class="ss-mini' + (on ? '' : ' off') + '" data-t="' + esc2(p.n) + '"' + (on ? '' : ' disabled') + '>+1</button></div>';
       }).join("") + '</div></main>',
       () => {
-        el("ssBack").onclick = screenSeasonHub;
+        el("ssBack").onclick = () => navBack(screenSeasonHub);
         root().querySelectorAll("[data-t]").forEach(b => {
           b.onclick = () => {
             const res = EN.train(S, b.dataset.t);
@@ -1931,7 +1934,7 @@
     if (typeof _origPush === "function") _origPush(screenSeasonMarket);
     S = EN.load() || S;
     const me = EN.myClub(S);
-    if (!me) return screenSeasonHub();
+    if (!me) return navRedirect(screenSeasonHub);
     /* التبويبة المفتوحة عدّادها بيتقفل، والباقي بيفضل ظاهر */
     if (marketTab === "mine" && MARKET.offers) markOffersSeen(offersBuckets()[mineTab] || []);
     const bucketsAll = offersBuckets();
@@ -1948,7 +1951,7 @@
       '<span class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></span></header>' +
       tabs + body + '</main>',
       function () {
-        el("ssBack").onclick = screenSeasonHub;
+        el("ssBack").onclick = () => navBack(screenSeasonHub);
         root().querySelectorAll("[data-tab]").forEach(b => {
           b.onclick = function () { marketTab = b.dataset.tab; screenSeasonMarket(); };
         });
@@ -2438,6 +2441,7 @@
 
   /* ---------- الأخبار ---------- */
   function screenSeasonNews() {
+    if (typeof _origPush === "function") _origPush(screenSeasonNews, "season-news");
     S = EN.load() || S;
     const items = (S.news || []).slice().reverse();
     const offersIn = num(S.offersPending), offersOut = num(S.offersNews);
@@ -2451,7 +2455,7 @@
         '<small>' + new Date(num(n.t)).toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + '</small></div></div>'
       ).join("") : '<p class="ss-empty">مفيش أخبار لسه</p>') + '</div></main>',
       () => {
-        el("ssBack").onclick = screenSeasonHub;
+        el("ssBack").onclick = () => navBack(screenSeasonHub);
         const notice = el("ssOffersNotice");
         if (notice) notice.onclick = () => { marketTab = "mine"; screenSeasonMarket(); };
       });
@@ -2459,8 +2463,9 @@
 
   /* ---------- نهاية الموسم ---------- */
   function screenSeasonEnd() {
+    if (typeof _origPush === "function") _origPush(screenSeasonEnd, "season-end");
     S = EN.load() || S;
-    if (!S || !S.done) return screenSeasonHub();
+    if (!S || !S.done) return navRedirect(screenSeasonHub);
     const rw = S.rewards || EN.rewardsFor(S);
     const rows = EN.table(S);
     const claim = () => {
@@ -2496,7 +2501,7 @@
         '<span class="ss-tn">' + r.pts + '</span></div>').join("") + '</div></div>' +
       '<div class="ss-sticky"><button type="button" class="ss-btn" id="ssNew">موسم جديد</button></div></main>',
       () => {
-        el("ssBack").onclick = screenSeasonHub;
+        el("ssBack").onclick = () => navBack(screenSeasonHub);
         claim();
         el("ssNew").onclick = () => { EN.clear(); S = null; if (serverReady()) return screenSeasonLeagues(); return screenSeasonPick(); };
       });
@@ -3401,7 +3406,7 @@
     if (typeof _origPush === "function") _origPush(screenSeasonLeagues);
     if (!serverReady()) {
       toast("لوبي الموسم للسجّلة بس — سجّل دخول وجرّب تاني");
-      return screenSeasonPick();
+      return navRedirect(screenSeasonPick);
     }
     /* صفحة عادية بتسكرول مع الصفحة: هيدر اللعبة القياسي (نفس زرار «رجوع» بتاع باقي الشاشات)،
        وتحته سطر واحد، وتحتهم البوكسات التلاتة. مفيش سكرول جوه الشاشة. */
@@ -3414,7 +3419,7 @@
       '<div class="ss-lg-code-row"><button type="button" class="ss-btn ghost" id="ssHaveCode">عندك كود دوري؟</button></div>' +
       '<div class="ss-lg-wrap" id="ssLeaguesBody"><p class="ss-empty">بنجيب الليجات…</p></div></main>',
       () => {
-        el("bk").onclick = () => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); };
+        el("bk").onclick = () => navBack(() => { if (typeof screenModes === "function") screenModes(); else screenSeasonPick(); });
         const haveCode = el("ssHaveCode");
         if (haveCode) haveCode.onclick = openJoinByCodeSheet;
         root().querySelectorAll("#ssTabs [data-lgtab]").forEach(function (b) {
@@ -4086,7 +4091,7 @@
       '<button type="button" class="ss-round-pick" id="ssRoundPick" aria-haspopup="listbox">الجولة ' + shownRound() + ' <i>▾</i></button>' +
       '</div><div class="ss-fixlist">' + fixturesHTML(shownRound()) + '</div></section></div></main>',
       function () {
-        el("ssBack").onclick = function () { HUB_NO_CLUB = null; return screenSeasonLeagues(); };
+        el("ssBack").onclick = function () { HUB_NO_CLUB = null; return navBack(screenSeasonLeagues); };
         const tableBtn = el("ssTableBtn");
         if (tableBtn) tableBtn.onclick = screenSeasonTable;
         const roundPick = el("ssRoundPick");
@@ -4220,7 +4225,8 @@
   }
 
   function screenSeasonClubPreview(leagueId, clubName, opts) {
-    if (typeof _origPush === "function") _origPush(screenSeasonClubPreview);
+    if (typeof _origPush === "function") _origPush(() => screenSeasonClubPreview(leagueId, clubName, opts),
+      "season-preview-" + leagueId + "-" + clubName);
     const league = EN.leagueById(leagueId) || { ar: leagueId, name: leagueId, clubs: [] };
     const seat = seatOf(clubName);
     /* كرسي الـCPU بيتعرض باسم نادي حقيقي (نفس اللي في صف اللوبي)، والتشكيلة
@@ -4312,8 +4318,10 @@
       pitch + benchHTML + footHTML +
       '</div>', function () {
       el("bk").onclick = function () {
-        if (opts && typeof opts.back === "function") return opts.back();
-        openPickHub(leagueId);
+        return navBack(function () {
+          if (opts && typeof opts.back === "function") return opts.back();
+          openPickHub(leagueId);
+        });
       };
       /* كروت اللاعبين قابلة للضغط في فرق غير فريقي: بوكس «قدم سعر». */
       try { wirePreviewCards(root().querySelector(".ss-pv-screen"), !isMyClub, shownClub); } catch (e) { }

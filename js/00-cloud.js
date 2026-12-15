@@ -1672,7 +1672,7 @@
 
   function bindGuestScreen() {
     var back = document.getElementById("ggc-back");
-    if (back) back.onclick = function () { try { history.back(); } catch (e) { } };
+    if (back) back.onclick = function () { return navBack(screenHome); };
     var errBox = document.getElementById("ggc-err");
     var signupBtn = document.getElementById("ggc-signup");
     var loginBtn = document.getElementById("ggc-login");
@@ -1718,7 +1718,7 @@
 
   function bindUserScreen() {
     var back = document.getElementById("ggc-back");
-    if (back) back.onclick = function () { try { history.back(); } catch (e) { } };
+    if (back) back.onclick = function () { return navBack(screenHome); };
 
     var installBtn = document.getElementById("ggc-install");
     if (installBtn) installBtn.onclick = function () { openInstallGuide(true); };

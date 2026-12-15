@@ -1071,7 +1071,7 @@
     var back = document.getElementById("ggf-back");
     if (back) back.onclick = function () {
       stopChatPolling();
-      if (typeof screenHome === "function") screenHome();
+      return navBack(screenHome);
     };
     var pOn = document.getElementById("ggf-push-on");
     if (pOn) pOn.onclick = pushEnable;
@@ -1168,7 +1168,7 @@
     stopChatPolling();
     state.chat = null;
     state.team = friend;
-    if (typeof _origPush === "function") _origPush(openTeam, "ggf-team-" + friend.user_id);
+    if (typeof _origPush === "function") _origPush(() => openTeam(friend), "ggf-team-" + friend.user_id);
     renderTeam();
   }
 
@@ -1233,7 +1233,7 @@
 
   function bindTeam(friend) {
     var back = document.getElementById("ggf-team-back");
-    if (back) back.onclick = function () { state.team = null; screenFriends(); };
+    if (back) back.onclick = function () { state.team = null; return navBack(screenFriends); };
     var chat = document.getElementById("ggf-team-chat");
     if (chat) chat.onclick = function () { state.chatFrom = "team"; openChat(friend); };
     var chal = document.getElementById("ggf-team-chal");
@@ -1327,7 +1327,7 @@
     state.chat = friend;
     state.messages = [];
     state.lastId = 0;
-    if (typeof _origPush === "function") _origPush(openChat, "ggf-chat-" + friend.user_id);
+    if (typeof _origPush === "function") _origPush(() => openChat(friend), "ggf-chat-" + friend.user_id);
     renderChat();
     refreshChat(true);
     state.chatTimer = setInterval(function () {
@@ -1366,9 +1366,10 @@
       state.chat = null;
       document.documentElement.classList.remove("ggf-chat-open");
       document.body.classList.remove("ggf-chat-open");
-      if (state.chatFrom === "team" && state.team) { state.chatFrom = ""; renderTeam(); return; }
+      /* الرجوع بيرجع للصفحة اللي فتحت الشات: فريق صاحبك أو قايمة الأصدقاء */
+      const fromTeam = state.chatFrom === "team" && state.team;
       state.chatFrom = "";
-      screenFriends();
+      navBack(fromTeam ? renderTeam : screenFriends);
       loadUnread().then(function () { if (!state.chat && !state.team) renderFriends(); });
     };
     document.getElementById("ggf-chal").onclick = function () { chooseChallenge(friend); };

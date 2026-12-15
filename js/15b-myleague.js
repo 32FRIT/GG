@@ -310,7 +310,7 @@
       '<div class="ml-head"><h1>الدوري الخاص بي</h1><button class="ml-back" id="ml-back" type="button">رجوع</button></div>' +
       '<div class="ml-scroll"><div class="ml-pick">' + cards + '</div>' +
       '<div class="ml-note">كل دوري بعدد جولاته الحقيقي · الخصوم أندية الدوري نفسها · أوفلاين</div></div></div>';
-    $id("ml-back").onclick = function () { if (typeof screenModes === "function") screenModes(); else screenHome(); };
+    $id("ml-back").onclick = function () { return navBack(screenModes); };
     app.querySelectorAll("[data-lg]").forEach(function (btn) {
       btn.onclick = function () {
         const id = btn.getAttribute("data-lg");
@@ -326,7 +326,7 @@
     detachLeagueSetup();
     if (typeof _origPush === "function") _origPush(screenMyLeague);
     const st = load();
-    if (!st.current || !st.seasons[st.current]) return screenMyLeaguePick();
+    if (!st.current || !st.seasons[st.current]) return navRedirect(screenMyLeaguePick);
     const league = EN.leagueById(st.current);
     const season = st.seasons[st.current];
     const rounds = (season.fixtures || []).length;
@@ -359,7 +359,7 @@
       '<div class="ml-note">' + (ready === 11 ? "فريقك جاهز للجولة · تشكيلة الدوري منفصلة عن تشكيلتك الرئيسية" : "لسه ناقصك " + (11 - ready) + " لاعب في تشكيلة الدوري") + '</div>' +
       '</div>';
 
-    $id("ml-back").onclick = function () { if (typeof screenModes === "function") screenModes(); else screenHome(); };
+    $id("ml-back").onclick = function () { return navBack(screenModes); };
     $id("ml-play").onclick = function () { season.done ? screenMyLeagueEnd() : playRound(); };
     $id("ml-rounds").onclick = screenMyLeagueRounds;
     $id("ml-team").onclick = screenMyLeagueSquad;
@@ -389,7 +389,7 @@
     if (typeof _origPush === "function") _origPush(screenMyLeagueTable);
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
+    if (!season) return navRedirect(screenMyLeaguePick);
     const league = EN.leagueById(st.current);
     const rows = EN.standings(season);
     const list = rows.map(function (row) {
@@ -411,7 +411,7 @@
       '<div class="ml-box" style="flex:1"><div class="ml-box-b ml-scroll" style="padding:0">' +
       '<div class="ml-thead"><span class="ml-tpos"></span><span class="ml-tteam">الفريق</span><span class="ml-tnum">لعب</span><span class="ml-tnum">ف ت خ</span><span class="ml-tpts">نقاط</span></div>' +
       list + '</div></div></div>';
-    $id("ml-back").onclick = screenMyLeague;
+    $id("ml-back").onclick = () => navBack(screenMyLeague);
     app.querySelectorAll("[data-tab]").forEach(function (btn) {
       btn.onclick = function () {
         const tab = btn.dataset.tab;
@@ -428,7 +428,7 @@
     if (typeof _origPush === "function") _origPush(screenMyLeagueRounds);
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
+    if (!season) return navRedirect(screenMyLeaguePick);
     const league = EN.leagueById(st.current);
     const total = (season.fixtures || []).length;
     const round = clamp(viewRound == null ? Math.min(season.round, total - 1) : viewRound, 0, total - 1);
@@ -463,7 +463,7 @@
       '<div class="ml-box" style="flex:1"><div class="ml-box-h"><b>ماتشات الجولة</b><small>' + (history ? "النتايج خلصت" : "قادمة") + '</small>' +
       '<span><button class="ml-back" id="ml-prev" type="button" style="padding:3px 8px">‹</button> <button class="ml-back" id="ml-next" type="button" style="padding:3px 8px">›</button></span></div>' +
       '<div class="ml-box-b ml-scroll">' + fx + '</div></div></div>';
-    $id("ml-back").onclick = screenMyLeague;
+    $id("ml-back").onclick = () => navBack(screenMyLeague);
     $id("ml-prev").onclick = function () { viewRound = Math.max(0, round - 1); screenMyLeagueRounds(); };
     $id("ml-next").onclick = function () { viewRound = Math.min(total - 1, round + 1); screenMyLeagueRounds(); };
     app.querySelectorAll("[data-tab]").forEach(function (btn) {
@@ -482,7 +482,7 @@
     if (typeof _origPush === "function") _origPush(screenMyLeaguePlayers);
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
+    if (!season) return navRedirect(screenMyLeaguePick);
     const league = EN.leagueById(st.current);
     const goals = EN.leaders(season, "g", 30);
     const assists = EN.leaders(season, "a", 30);
@@ -504,7 +504,7 @@
       '<div class="ml-box-b' + (goals.length ? " ml-scroll" : "") + '">' + rowsHTML(goals) + '</div></div>' +
       '<div class="ml-box' + (assists.length ? " ml-grow" : "") + '"><div class="ml-box-h"><b>الأكثر صناعة</b><small>أسيست</small><span>TOP 20</span></div>' +
       '<div class="ml-box-b' + (assists.length ? " ml-scroll" : "") + '">' + rowsHTML(assists) + '</div></div></div>';
-    $id("ml-back").onclick = screenMyLeague;
+    $id("ml-back").onclick = () => navBack(screenMyLeague);
     app.querySelectorAll("[data-tab]").forEach(function (btn) {
       btn.onclick = function () {
         const tab = btn.dataset.tab;
@@ -559,7 +559,7 @@
     if (typeof _origPush === "function") _origPush(screenMyLeagueSquad);
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
+    if (!season) return navRedirect(screenMyLeaguePick);
     const league = EN.leagueById(st.current);
     const my = myOf(season);
     const roles = (typeof formationRoleSlots === "function") ? formationRoleSlots(my.formation) : new Array(11).fill("");
@@ -608,7 +608,7 @@
       '<div class="ml-note">' + (ready === 11 ? "التشكيلة كاملة · دي تشكيلة الدوري بس ومش بتأثر على تشكيلتك الرئيسية" : "دوس على أي مكان فاضي واختار لاعب من مخزنك") + '</div>' +
       '</div>';
 
-    $id("ml-back").onclick = screenMyLeague;
+    $id("ml-back").onclick = () => navBack(screenMyLeague);
     $id("ml-market").onclick = screenMyLeagueMarket;
     $id("ml-auto").onclick = function () {
       autoFill(my);
@@ -756,7 +756,7 @@
     if (typeof _origPush === "function") _origPush(screenMyLeagueMarket);
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
+    if (!season) return navRedirect(screenMyLeaguePick);
     const league = EN.leagueById(st.current);
     const my = myOf(season);
     const pool = EN.leaguePool(st.current);
@@ -784,7 +784,7 @@
       '<div class="ml-box ml-grow"><div class="ml-box-h"><b>لاعيبة الدوري</b><small>الأعلى تقييم الأول</small><span>' + my.store.length + ' في مخزنك</span></div>' +
       '<div class="ml-box-b ml-scroll">' + rows + '</div></div></div>';
 
-    $id("ml-back").onclick = screenMyLeagueSquad;
+    $id("ml-back").onclick = () => navBack(screenMyLeagueSquad);
     app.querySelectorAll("[data-buy]").forEach(function (btn) {
       btn.onclick = function () { buyLeaguePlayer(btn.getAttribute("data-buy")); };
     });
@@ -866,7 +866,7 @@
   function playRound() {
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
+    if (!season) return navRedirect(screenMyLeaguePick);
     if (season.done) return restartSeason();
     if (!window.ggCoach || typeof window.ggCoach.start !== "function") return toast("وضع المدرب مش جاهز");
     const my = myOf(season);
@@ -1034,8 +1034,8 @@
     if (typeof _origPush === "function") _origPush(screenMyLeagueEnd);
     const st = load();
     const season = seasonOf(st);
-    if (!season) return screenMyLeaguePick();
-    if (!season.done) return screenMyLeague();
+    if (!season) return navRedirect(screenMyLeaguePick);
+    if (!season.done) return navRedirect(screenMyLeague);
     const league = EN.leagueById(st.current);
     const rows = EN.standings(season);
     const me = rows.find(function (r) { return r.isMe; }) || { pos: 0, pts: 0, w: 0, d: 0, l: 0 };
@@ -1080,7 +1080,7 @@
       '<button class="btn g" id="ml-final" type="button">الترتيب النهائي</button>' +
       '</div>';
 
-    $id("ml-back").onclick = screenMyLeague;
+    $id("ml-back").onclick = () => navBack(screenMyLeague);
     $id("ml-new").onclick = restartSeason;
     $id("ml-final").onclick = screenMyLeagueTable;
   }

@@ -200,7 +200,7 @@ body:has(.play-menu.pm){background:#000}
       <span class="pm-txt"><b>الأحداث والبطولات</b><small>جوائز ومنافسات خاصة</small></span>
     </button>
   </main>`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       $("mClub").onclick = () => { if (window.ggLeague) window.ggLeague.open("off"); else screenModes(); };
       /* «مباراة سريعة»: ماتش واحد بتشكيلتك — الشاشة نفسها في js/05i-quick.js */
       $("mQuick").onclick = () => {

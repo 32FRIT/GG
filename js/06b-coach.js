@@ -2427,7 +2427,7 @@
     <div class="tx"><b>الكمبيوتر</b></div>
     <div class="arw">‹</div>
   </button>`;
-    el("ggm-bk").onclick = screenHome;
+    el("ggm-bk").onclick = () => navBack(screenModes);
     el("ggm-cpu").onclick = screenCoachLevels;
     el("ggm-online").onclick = onlineQuick;
     el("ggm-friend").onclick = () => screenRoom("coach");
@@ -2444,7 +2444,7 @@
   <div class="formation-grid">
     ${COMPUTER_DIFFICULTIES.map(level => `<button class="formation-option" data-ggm-level="${level.id}" type="button"><b>${level.name}</b></button>`).join("")}
   </div>`;
-    el("ggm-bk").onclick = screenCoachHome;
+    el("ggm-bk").onclick = () => navBack(screenCoachHome);
     app.querySelectorAll("[data-ggm-level]").forEach(button => {
       button.onclick = () => screenCoachTactics(button.dataset.ggmLevel);
     });
@@ -2579,7 +2579,7 @@
       <button class="btn w" id="ggm-tactic-start" type="button">${CG.online ? "جاهز" : "ابدأ المباراة"}</button>
     </div>
   </div>`;
-    el("ggm-t-bk").onclick = () => { if (CG.online) onlineLeave(true); else screenCoachHome(); };
+    el("ggm-t-bk").onclick = () => { if (CG.online) onlineLeave(true); else navBack(screenCoachHome); };
     el("ggt-tactics-btn").onclick = () => {
       _origPush(renderTacticsEditor);
       renderTacticsEditor();
@@ -2635,7 +2635,7 @@
       <button class="btn w" id="ggm-tactic-start" type="button">${CG.online ? "جاهز" : "ابدأ المباراة"}</button>
     </div>
   </div>`;
-    el("ggm-t-bk").onclick = renderTactics;
+    el("ggm-t-bk").onclick = () => navBack(renderTactics);
     app.querySelectorAll("[data-sec]").forEach(head => {
       head.onclick = () => {
         const id = head.dataset.sec;

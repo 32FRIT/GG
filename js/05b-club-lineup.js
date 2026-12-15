@@ -522,7 +522,7 @@
 
     /* شاشة المناسبين للمكان: عمود واحد بيسكرول، الأقوى أول، والعدد في الهيدر */
     function screenReserveChoices(target) {
-      _origPush(screenReserveChoices);
+      _origPush(() => screenReserveChoices(target), "reserve-choices");
       ensureSuitableStyle();
       ensureSwapCardStyle();
       const rows = suitablePlayersForSlot(target);
@@ -540,7 +540,7 @@
   <button class="btn g sm" id="bk">رجوع</button></div>
   ${rows.length ? `<div class="sp-list">${rows.map((item, i) => suitableCardHTML(item, i, "add")).join("")}</div>` : `<p class="note">مفيش لاعب مناسب للمكان ده في الأساسي أو الاحتياطي أو أضافي.</p>`}
   <button class="btn g w mt" id="reserve-market">شراء لاعب من السوق</button>`;
-      $("bk").onclick = screenMyTeam;
+      $("bk").onclick = () => navBack(screenMyTeam);
       $("reserve-market").onclick = openSlotMarket;
       app.querySelectorAll("[data-suit-pick]").forEach(button => {
         button.onclick = () => {

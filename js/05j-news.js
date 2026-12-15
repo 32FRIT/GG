@@ -290,7 +290,7 @@
     if (!app) return;
     app.innerHTML = feedHTML();
     var back = document.getElementById("bk");
-    if (back) back.onclick = function () { if (typeof screenHome === "function") screenHome(); };
+    if (back) back.onclick = function () { return navBack(screenHome); };
     var more = document.getElementById("ggn-more");
     if (more) more.onclick = function () { more.disabled = true; more.textContent = "بنجيب…"; loadFeed(true); };
     app.querySelectorAll("[data-like]").forEach(function (b) {

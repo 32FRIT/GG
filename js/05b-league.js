@@ -413,7 +413,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     <div class="lg-tabs"><button type="button" data-lg-tab="off" class="${tab === "off" ? "on" : ""}">AI</button><button type="button" data-lg-tab="on" class="${tab === "on" ? "on" : ""}">أونلاين</button></div>
     ${offlineBody(st, side, pi)}
   </div>`;
-    document.getElementById("bk").onclick = screenHome;
+    document.getElementById("bk").onclick = () => navBack(screenModes);
     app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
     const play = document.getElementById("lg-play");
     if (play) play.onclick = playOffline;
@@ -547,7 +547,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     ${pinned}
   </div>`;
       const back = document.getElementById("bk");
-      if (back) back.onclick = () => screenLeague(null, "off");
+      if (back) back.onclick = () => navBack(() => screenLeague(null, "off"));
       const claimBtn = document.getElementById("dv-claim");
       if (claimBtn) claimBtn.onclick = function () {
         claimBtn.disabled = true;
@@ -1010,7 +1010,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     <button class="btn w" id="lg-search" type="button">العب</button>
     <button class="btn g" id="lg-board" type="button">الترتيب</button>
   </div>`;
-    document.getElementById("bk").onclick = screenHome;
+    document.getElementById("bk").onclick = () => navBack(screenModes);
     app.querySelectorAll("[data-lg-tab]").forEach(b => { b.onclick = () => { tab = b.dataset.lgTab; screenLeague(); }; });
     document.getElementById("lg-search").onclick = searchOnline;
     document.getElementById("lg-board").onclick = screenTable;
@@ -1030,10 +1030,11 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 
   function screenBoard() {
     injectStyle();
+    if (typeof _origPush === "function") _origPush(screenBoard, "league-board");
     app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">ترتيب الموسم</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap"><div id="lg-board-slot" class="lg-card lg-soon"><b>…</b></div></div>`;
-    document.getElementById("bk").onclick = () => screenLeague(null, "on");
+    document.getElementById("bk").onclick = () => navBack(() => screenLeague(null, "on"));
     RPC("league_leaderboard", { p_limit: 50 }).then(rows => {
       const slot = document.getElementById("lg-board-slot");
       if (!slot) return;

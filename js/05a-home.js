@@ -539,7 +539,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
     <div class="row"><span class="n">التقييم</span><span class="v">${lastTeam.rating}</span></div>
   </div>` : `<div class="rows rows-text"><div class="row"><span class="n">لسه مفيش مباريات أونلاين محفوظة على الجهاز.</span></div></div>`}
   <button class="btn w mt" id="play">العب</button>`;
-      $("bk").onclick = screenHome;
+      $("bk").onclick = () => navBack(screenHome);
       $("play").onclick = screenModes;
     }
 
