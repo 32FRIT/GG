@@ -198,7 +198,6 @@
       [/^listed$|\blisted\b/i, "الكارت معروض في تريد — الغي العرض الأول وبعدين اتخلى عنه"],
       [/no_price/i, "سعر التخلي غير متاح للكارت ده"],
       [/unknown_card/i, "الكارت مش في كتالوج السيرفر"],
-      [/pack_only/i, "الكارت ده بيتفتح من الباكس بس ومش بيتباع في السوق"],
       [/bad_card/i, "الكارت غير معروف"],
       [/permission denied/i, "خدمة المدربين محتاجة تفعيل على السيرفر — المدرب فضل معاك"],
       [/PGRST202|could not find|does not exist|not found|404/i, "خدمة البيع محتاجة تحديث على السيرفر — الكارت فضل معاك"],
@@ -269,54 +268,6 @@
         return true;
       });
     }
-    /* ================= شراء الكارت: السيرفر هو اللي بيدفع ويسجّل ================= */
-    /* السوق كان بيخصم الكوينز محليًا وبيحط الكارت على الجهاز بس، فمفيش صف
-       في gg_inventory، والتخلي بعدها بيرجع not_owned. دلوقتي الشراء بيتم
-       على السيرفر (خصم + كتابة المخزون في نفس الترانزاكشن). */
-    function ggCardBuyRemote(ref, localPrice) {
-      const card = String(ref || "");
-      const price = Number(localPrice) || 0;
-      if (!card) return Promise.resolve({ ok: false, message: "الكارت غير معروف" });
-      if (!ggWalletSignedIn() || !window.ggCloud || typeof window.ggCloud.rpc !== "function") {
-        return Promise.resolve({ ok: true, local: true, balance: null, price: price });
-      }
-      if (ggReleaseBusy) return Promise.resolve({ ok: false, message: "في عملية شغالة على الكروت، استنى ثانية" });
-      ggReleaseBusy = true;
-      return window.ggCloud.rpc("gg_card_buy", { p_card: card })
-        .then(res => {
-          const status = res && res.status != null ? String(res.status) : "ok";
-          if (status !== "ok") {
-            const bal = Number(res && res.balance);
-            if (Number.isFinite(bal) && bal >= 0) ggWalletAdoptServer(bal);
-            return { ok: false, message: ggCoinErrorText(status) };
-          }
-          const balance = Number(res && res.balance);
-          if (!Number.isFinite(balance) || balance < 0) {
-            return { ok: false, message: "رد السيرفر ناقص — الكارت مااتسجلش" };
-          }
-          ggWalletAdoptServer(balance);
-          return { ok: true, balance: balance, price: Number(res && res.coins) || price };
-        })
-        .catch(error => ({ ok: false, message: ggCoinErrorText(error && (error.message || error)) }))
-        .then(out => { ggReleaseBusy = false; return out; });
-    }
-    /* مسار الشراء: السيرفر الأول، وبعدين apply(balance) اللي بيحفظ الكارت محليًا. */
-    function ggBuyThen(ref, localPrice, apply) {
-      return ggCardBuyRemote(ref, localPrice).then(result => {
-        if (!result || !result.ok) {
-          try { toast((result && result.message) || "تعذر الشراء — الكارت مااتسجلش"); } catch (_) { }
-          return false;
-        }
-        try { return apply(result.local ? null : Number(result.balance)); }
-        catch (error) {
-          console.error("GG buy apply:", error);
-          try { toast("الكارت اتسجل على السيرفر — اعمل reload عشان يظهر"); } catch (_) { }
-          return false;
-        }
-      });
-    }
-    window.ggCardBuyRemote = ggCardBuyRemote;
-    window.ggBuyThen = ggBuyThen;
     window.ggCoinErrorText = ggCoinErrorText;
     window.ggCardReleaseRemote = ggCardReleaseRemote;
     window.ggReleaseThen = ggReleaseThen;
