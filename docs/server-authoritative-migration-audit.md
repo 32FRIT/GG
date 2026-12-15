@@ -121,3 +121,11 @@ A safe full migration cannot be completed by merely deploying the current `gg-ma
 - Committed the reproducible SQL as `sql/gg-live-division-replay-table.sql` in GitHub (commit `2ab01a15f29f2084c62b3f48fa58f69cb9c1278d`).
 
 This repairs the missing-table dependency for the existing **replay-at-finish** adapter only. It does not convert division into a live server-authoritative match. No Edge Function was redeployed, no feature flag was enabled, and no match mode or UI was switched.
+
+
+## Test automation added (2026-12-15)
+
+- Added `.github/workflows/gg-match-tests.yml` to run the existing Deno division-engine test suite on pushes and pull requests touching the server match function or the workflow.
+- Workflow commit: `1798513fc99b5c48ca97cdc33e943a289663ea21`.
+- The local execution environment has Node.js but no Deno; GitHub Actions currently returns no run associated with this commit when queried. Therefore the suite is **not yet verified as passing**. Do not treat CI as green until a run appears and its job result is inspected.
+- No production deployment or feature flag change was made.
