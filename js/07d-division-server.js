@@ -173,6 +173,7 @@
       liveMatch.minute = Number(r.minute) || 0;
       liveMatch.status = r.phase === "finished" ? "finished" : "active";
       liveMatch.snapshot = r.snapshot || null;
+      liveMatch.snapshotVersion = r.snapshotVersion || null;
       persistLiveMatch();
       return r;
     });
