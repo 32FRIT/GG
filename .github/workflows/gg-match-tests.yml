@@ -31,7 +31,7 @@ jobs:
         run: node --check js/07d-division-server.js && node --check js/06b-coach.js
       - name: Test division browser adapter and retry recovery
         run: node --test supabase/functions/gg-match/tests/division-server-adapter.test.cjs
-      - name: Test whole-game script manifest and JavaScript integrity
+      - name: Test whole-game script manifest and JavaScript integrity (all loaded scripts)
         run: node --test supabase/functions/gg-match/tests/game-integrity.test.cjs
       - name: Run division engine tests
         run: deno test --allow-net supabase/functions/gg-match/tests/division.test.mjs supabase/functions/gg-match/tests/service.test.mjs
