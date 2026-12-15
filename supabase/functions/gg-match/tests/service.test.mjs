@@ -149,6 +149,7 @@ Deno.test("division accepts a legal tactic only after server replay validation",
   assertEquals(result.seq,1);
   assertEquals(state.appended.p_command,{k:"tac",g:"press",v:"high"});
   assertEquals(result.snapshot.clock.minute,20);
+  assertEquals(result.snapshotVersion,1);
 });
 
 Deno.test("division rejects stale command sequence before appending", async () => {
@@ -234,4 +235,15 @@ Deno.test("division service surfaces an atomic stale-clock rejection from the da
   });
   assertEquals(result.error,"stale_clock");
   assertEquals(result.minute,13);
+});
+
+Deno.test("division clock response pins the snapshot schema version", async () => {
+  const {db} = fakeDb({minute:20,phase:"first_half"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_clock",matchKey:key
+  });
+  assertEquals(result.ok,true);
+  assertEquals(result.snapshotVersion,1);
+  assertEquals(result.snapshot.clock.minute,20);
 });
