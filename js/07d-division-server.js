@@ -65,9 +65,111 @@
   function takeLog() { var out = log.slice(); log = []; return out; }
   function clearLog() { log = []; }
 
+  /* ================= live authoritative match API =================
+     The match engine, clock, commands and final result live in gg-match.
+     These methods are additive; standings/claim APIs above remain on gg-season.
+  */
+  var MATCH_URL = "https://mprpjjfqmhfxrpgrsqai.supabase.co/functions/v1/gg-match";
+  var liveMatch = null;
+
+  function callMatch(body) {
+    var s = session();
+    if (!s) return Promise.reject(new Error("not_signed_in"));
+    return fetch(MATCH_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": KEY, "Authorization": "Bearer " + s.access_token },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || (j && j.ok === false)) {
+          lastError = (j && j.error) || ("http_" + r.status);
+          var err = new Error(lastError);
+          err.code = lastError;
+          err.status = r.status;
+          throw err;
+        }
+        lastError = "";
+        return j;
+      });
+    }, function (e) { lastError = "network"; throw e; });
+  }
+
+  function createMatch(squad, tactics) {
+    if (!squad || !Array.isArray(squad.lineup) || !Array.isArray(squad.bench)) {
+      return Promise.reject(new Error("bad_setup"));
+    }
+    var matchKey = (typeof crypto !== "undefined" && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (ch) {
+          var r = Math.random() * 16 | 0;
+          return (ch === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+    return callMatch({
+      action:"div_create", matchKey:matchKey,
+      setup:{mode:"division",squad:{
+        lineup:squad.lineup.slice(),bench:squad.bench.slice(),
+        formation:squad.formation,coach:squad.coach
+      },tactics:tactics || null}
+    }).then(function (r) {
+      liveMatch = {matchKey:r.matchKey,seed:r.seed,engineVersion:r.engineVersion,seq:0,minute:0,status:"active",opponent:r.opp || null};
+      return r;
+    });
+  }
+
+  function liveClock() {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    return callMatch({action:"div_clock",matchKey:liveMatch.matchKey}).then(function (r) {
+      liveMatch.seq = Number(r.seq) || liveMatch.seq;
+      liveMatch.minute = Number(r.minute) || 0;
+      liveMatch.status = r.phase === "finished" ? "finished" : "active";
+      return r;
+    });
+  }
+
+  function liveCommand(command) {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    var commandId = (typeof crypto !== "undefined" && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (ch) {
+          var r = Math.random() * 16 | 0;
+          return (ch === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+    return callMatch({action:"div_command",matchKey:liveMatch.matchKey,
+      expectedSeq:liveMatch.seq,commandId:commandId,command:command}).then(function (r) {
+        liveMatch.seq = Number(r.seq) || liveMatch.seq;
+        liveMatch.minute = Number(r.minute) || liveMatch.minute;
+        return r;
+      }, function (err) {
+        if (err && err.code === "stale_seq") {
+          return liveClock().then(function () { throw err; });
+        }
+        throw err;
+      });
+  }
+
+  function livePause() {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    return callMatch({action:"div_pause",matchKey:liveMatch.matchKey});
+  }
+  function liveResume() {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    return callMatch({action:"div_resume",matchKey:liveMatch.matchKey});
+  }
+  function liveFinish() {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    return callMatch({action:"div_finish",matchKey:liveMatch.matchKey}).then(function (r) {
+      liveMatch.status = "finished";
+      return r;
+    });
+  }
+  function clearLiveMatch() { liveMatch = null; }
+
   window.ggDivisionServer = {
     ready: ready, boot: boot, global: global, play: play, finish: finish, claim: claim,
+    createMatch:createMatch, clock:liveClock, command:liveCommand,
+    pause:livePause, resume:liveResume, finishLive:liveFinish, clearLiveMatch:clearLiveMatch,
+    matchState:function(){return liveMatch ? Object.assign({},liveMatch) : null;},
     logChange: logChange, takeLog: takeLog, clearLog: clearLog,
-    state: function () { return { last: last, error: lastError, logLength: log.length, online: ready() }; }
+    state: function () { return { last: last, error: lastError, logLength: log.length, online: ready(), match: liveMatch ? Object.assign({},liveMatch) : null }; }
   };
 })();
