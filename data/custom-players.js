@@ -8444,12 +8444,12 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Frank Rijkaard", "ar": "فرانك ريجكارد", "p": "M", "role": "CDM", "alt": ["CB", "CM"], "nat": "Netherlands", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-frank-rijkaard-br2hprg", "noTop": true, "stats": {"atk": 68, "mid": 86, "def": 86, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Ajax","from":1980,"to":1987},{"c":"Sporting CP","from":1987,"to":1988},{"c":"Real Zaragoza","from":1987,"to":1988},{"c":"AC Milan","from":1988,"to":1993},{"c":"Ajax","from":1993,"to":1995}]},
   {"n": "Xabi Alonso", "ar": "تشابي ألونسو", "p": "M", "role": "CDM", "alt": ["CM"], "nat": "Spain", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-xabi-alonso-qhfr9s7", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Real Sociedad","from":1999,"to":2004},{"c":"Eibar","from":2000,"to":2001},{"c":"Liverpool","from":2004,"to":2009},{"c":"Real Madrid","from":2009,"to":2014},{"c":"Bayern Munich","from":2014,"to":2017}]},
   {"n": "Yaya Touré", "ar": "يايا توريه", "p": "M", "role": "CDM", "alt": ["CM", "CAM"], "nat": "Ivory Coast", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-yaya-toure-6doj23b", "noTop": true, "stats": {"atk": 69, "mid": 87, "def": 85, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Beveren","from":2001,"to":2003},{"c":"Metalurh Donetsk","from":2003,"to":2005},{"c":"Olympiacos","from":2005,"to":2006},{"c":"Monaco","from":2006,"to":2007},{"c":"Barcelona","from":2007,"to":2010},{"c":"Manchester City","from":2010,"to":2018},{"c":"Olympiacos","from":2018,"to":2018},{"c":"Qingdao Huanghai","from":2019,"to":2019}]},
-  {"n": "Nemanja Vidić", "ar": "نيمانجا فيديك", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-nemanja-vidic-0w6cylw.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Zemun","from":2007,"to":2010},{"c":"FC HIT","from":2010,"to":2011},{"c":"Javor Ivanjica","from":2011,"to":2014},{"c":"Radnički Kragujevac","from":2014,"to":2015},{"c":"Rad","from":2015,"to":2016},{"c":"Novi Pazar","from":2016,"to":2016},{"c":"Kyzylzhar","from":2016,"to":2017},{"c":"Negeri Sembilan","from":2017,"to":2017},{"c":"Budućnost Dobanovci","from":2018,"to":2018},{"c":"Inđija","from":2019,"to":2020},{"c":"Sichuan Jiuniu","from":2020,"to":2021},{"c":"Nanjing City","from":2022,"to":2022},{"c":"Heilongjiang Ice City","from":2023,"to":2023},{"c":"Inđija","from":2024,"to":2024},{"c":"Voždovac","from":2024,"to":2025},{"c":"Grafičar","from":2025,"to":null}]},
-  {"n": "Sol Campbell", "ar": "سول كامبيل", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-sol-campbell-cn5iyp8.webp", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Tottenham Hotspur","from":1992,"to":2001},{"c":"Arsenal","from":2001,"to":2006},{"c":"Portsmouth","from":2006,"to":2009},{"c":"Notts County","from":2009,"to":2009},{"c":"Arsenal","from":2010,"to":2010},{"c":"Newcastle United","from":2010,"to":2011}]},
-  {"n": "Gianluca Zambrotta", "ar": "جيانلوكا زامبروتا", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-gianluca-zambrotta-avh6cgo.webp", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Como","from":1994,"to":1997},{"c":"Bari","from":1997,"to":1999},{"c":"Juventus","from":1999,"to":2006},{"c":"Barcelona","from":2006,"to":2008},{"c":"AC Milan","from":2008,"to":2012},{"c":"Chiasso","from":2013,"to":2014}]},
-  {"n": "John Barnes", "ar": "جون بارنيس", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-john-barnes-a29mmwt.webp", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Sudbury Court","from":1980,"to":1981},{"c":"Watford","from":1981,"to":1987},{"c":"Liverpool","from":1987,"to":1997},{"c":"Newcastle United","from":1997,"to":1999},{"c":"Charlton Athletic","from":1999,"to":1999}]},
-  {"n": "Hernán Crespo", "ar": "هيرنان كريسبو", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-hernan-crespo-8jzchxt.webp", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"River Plate","from":1993,"to":1996},{"c":"Parma","from":1996,"to":2000},{"c":"Lazio","from":2000,"to":2002},{"c":"Inter Milan","from":2002,"to":2003},{"c":"Chelsea","from":2003,"to":2008},{"c":"AC Milan","from":2004,"to":2005},{"c":"Inter Milan","from":2006,"to":2008},{"c":"Inter Milan","from":2008,"to":2009},{"c":"Genoa","from":2009,"to":2010},{"c":"Parma","from":2010,"to":2012}]},
-  {"n": "Ian Wright", "ar": "إيان رايت", "p": "F", "role": "ST", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "art": "./assets/custom-cards/custom-ian-wright-zkl3h4g.webp", "noTop": true, "stats": {"atk": 90, "mid": 75, "def": 39, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Stoke City","from":1990,"to":1993},{"c":"Corby Town","from":1992,"to":1992},{"c":"Bristol Rovers","from":1993,"to":1996},{"c":"Hull City","from":1996,"to":1998},{"c":"Hereford United","from":1998,"to":2003},{"c":"Burton Albion","from":2003,"to":2004},{"c":"Hednesford Town","from":2005,"to":2006},{"c":"Chasetown","from":2006,"to":2007}]},
+  {"n": "Nemanja Vidić", "ar": "نيمانجا فيديك", "p": "D", "role": "CB", "alt": [], "nat": "Serbia", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-nemanja-vidic-0w6cylw", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 91, "gk": 12}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Zemun","from":2007,"to":2010},{"c":"FC HIT","from":2010,"to":2011},{"c":"Javor Ivanjica","from":2011,"to":2014},{"c":"Radnički Kragujevac","from":2014,"to":2015},{"c":"Rad","from":2015,"to":2016},{"c":"Novi Pazar","from":2016,"to":2016},{"c":"Kyzylzhar","from":2016,"to":2017},{"c":"Negeri Sembilan","from":2017,"to":2017},{"c":"Budućnost Dobanovci","from":2018,"to":2018},{"c":"Inđija","from":2019,"to":2020},{"c":"Sichuan Jiuniu","from":2020,"to":2021},{"c":"Nanjing City","from":2022,"to":2022},{"c":"Heilongjiang Ice City","from":2023,"to":2023},{"c":"Inđija","from":2024,"to":2024},{"c":"Voždovac","from":2024,"to":2025},{"c":"Grafičar","from":2025,"to":null}]},
+  {"n": "Sol Campbell", "ar": "سول كامبيل", "p": "D", "role": "CB", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-sol-campbell-cn5iyp8", "noTop": true, "stats": {"atk": 48, "mid": 63, "def": 90, "gk": 7}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Tottenham Hotspur","from":1992,"to":2001},{"c":"Arsenal","from":2001,"to":2006},{"c":"Portsmouth","from":2006,"to":2009},{"c":"Notts County","from":2009,"to":2009},{"c":"Arsenal","from":2010,"to":2010},{"c":"Newcastle United","from":2010,"to":2011}]},
+  {"n": "Gianluca Zambrotta", "ar": "جيانلوكا زامبروتا", "p": "D", "role": "RB", "alt": ["LB"], "nat": "Italy", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-gianluca-zambrotta-avh6cgo", "noTop": true, "stats": {"atk": 78, "mid": 80, "def": 89, "gk": 9}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Como","from":1994,"to":1997},{"c":"Bari","from":1997,"to":1999},{"c":"Juventus","from":1999,"to":2006},{"c":"Barcelona","from":2006,"to":2008},{"c":"AC Milan","from":2008,"to":2012},{"c":"Chiasso","from":2013,"to":2014}]},
+  {"n": "John Barnes", "ar": "جون بارنيس", "p": "F", "role": "LW", "alt": ["LM", "CAM"], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-john-barnes-a29mmwt", "noTop": true, "stats": {"atk": 89, "mid": 84, "def": 42, "gk": 8}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Sudbury Court","from":1980,"to":1981},{"c":"Watford","from":1981,"to":1987},{"c":"Liverpool","from":1987,"to":1997},{"c":"Newcastle United","from":1997,"to":1999},{"c":"Charlton Athletic","from":1999,"to":1999}]},
+  {"n": "Hernán Crespo", "ar": "هيرنان كريسبو", "p": "F", "role": "ST", "alt": [], "nat": "Argentina", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-hernan-crespo-8jzchxt", "noTop": true, "stats": {"atk": 90, "mid": 76, "def": 39, "gk": 11}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"River Plate","from":1993,"to":1996},{"c":"Parma","from":1996,"to":2000},{"c":"Lazio","from":2000,"to":2002},{"c":"Inter Milan","from":2002,"to":2003},{"c":"Chelsea","from":2003,"to":2008},{"c":"AC Milan","from":2004,"to":2005},{"c":"Inter Milan","from":2006,"to":2008},{"c":"Inter Milan","from":2008,"to":2009},{"c":"Genoa","from":2009,"to":2010},{"c":"Parma","from":2010,"to":2012}]},
+  {"n": "Ian Wright", "ar": "إيان رايت", "p": "F", "role": "ST", "alt": [], "nat": "England", "era": "L", "r": 88, "price": 3480000, "suggestedPrice": null, "rarity": "icon", "isIcon": true, "id":"custom-ian-wright-zkl3h4g", "noTop": true, "stats": {"atk": 90, "mid": 75, "def": 39, "gk": 10}, "isCustom": true, "frame": {"zoom": 120, "x": 50, "y": 0.0},"history":[{"c":"Stoke City","from":1990,"to":1993},{"c":"Corby Town","from":1992,"to":1992},{"c":"Bristol Rovers","from":1993,"to":1996},{"c":"Hull City","from":1996,"to":1998},{"c":"Hereford United","from":1998,"to":2003},{"c":"Burton Albion","from":2003,"to":2004},{"c":"Hednesford Town","from":2005,"to":2006},{"c":"Chasetown","from":2006,"to":2007}]},
   {
     "n": "Dominik Livaković", "ar": "دومينيك ليفاكوفيك",
     "p": "G",
@@ -10057,7 +10057,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-cesc-fabregas.webp",
+    "id":"custom-cesc-fabregas",
     "noTop": true,
     "stats": {
       "atk": 81,
@@ -10088,7 +10088,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-arjen-robben.webp",
+    "id":"custom-arjen-robben",
     "noTop": true,
     "stats": {
       "atk": 92,
@@ -10116,7 +10116,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-davor-suker.webp",
+    "id":"custom-davor-suker",
     "noTop": true,
     "stats": {
       "atk": 89,
@@ -10147,7 +10147,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-ahmed-hassan.webp",
+    "id":"custom-ahmed-hassan",
     "noTop": true,
     "stats": {
       "atk": 80,
@@ -10208,7 +10208,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-david-silva.webp",
+    "id":"custom-david-silva",
     "noTop": true,
     "stats": {
       "atk": 81,
@@ -10236,7 +10236,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-gerard-pique.webp",
+    "id":"custom-gerard-pique",
     "noTop": true,
     "stats": {
       "atk": 50,
