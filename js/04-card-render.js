@@ -763,6 +763,18 @@
       "Pedro Rodríguez": "assets/custom-cards/photo/pedro-rodriguez.webp",
       "Wesley Sneijder": "assets/custom-cards/photo/wesley-sneijder.webp",
       "Mohamed Aboutrika": "assets/custom-cards/photo/mohamed-aboutrika.webp",
+      "Michel Platini": "assets/custom-cards/photo/michel-platini.webp",
+      "Mesut Özil": "assets/custom-cards/photo/mesut-ozil.webp",
+      "Jay-Jay Okocha": "assets/custom-cards/photo/jay-jay-okocha.webp",
+      "Javier Mascherano": "assets/custom-cards/photo/javier-mascherano.webp",
+      "Ivan Rakitić": "assets/custom-cards/photo/ivan-rakitic.webp",
+      "Essam El Hadary": "assets/custom-cards/photo/essam-el-hadary.webp",
+      "Dani Alves": "assets/custom-cards/photo/dani-alves.webp",
+      "David Villa": "assets/custom-cards/photo/david-villa.webp",
+      "Mohamed Elneny": "assets/custom-cards/photo/mohamed-elneny.webp",
+      "Karim Benzema": "assets/custom-cards/photo/karim-benzema.webp",
+      "Eden Hazard": "assets/custom-cards/photo/eden-hazard.webp",
+      "John Terry": "assets/custom-cards/photo/john-terry.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
