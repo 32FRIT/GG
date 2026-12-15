@@ -727,6 +727,18 @@
       "Petr Čech": "assets/custom-cards/photo/petr-cech.webp",
       "Raphaël Varane": "assets/custom-cards/photo/raphael-varane.webp",
       "Robin van Persie": "assets/custom-cards/photo/robin-van-persie.webp",
+      "Steven Gerrard": "assets/custom-cards/photo/steven-gerrard.webp",
+      "Claude Makélélé": "assets/custom-cards/photo/claude-madelele.webp",
+      "Fernando Torres": "assets/custom-cards/photo/fernando-torres.webp",
+      "Ian Rush": "assets/custom-cards/photo/ian-rush.webp",
+      "Robert Pirès": "assets/custom-cards/photo/robert-pires.webp",
+      "Gennaro Gattuso": "assets/custom-cards/photo/gennaro-gattuso.webp",
+      "Michaël Essien": "assets/custom-cards/photo/michael-essien.webp",
+      "Dunga": "assets/custom-cards/photo/dunga.webp",
+      "Emmanuel Petit": "assets/custom-cards/photo/emmanuel-petit.webp",
+      "Frank Rijkaard": "assets/custom-cards/photo/frank-rijkaard.webp",
+      "Xabi Alonso": "assets/custom-cards/photo/xabi-alonso.webp",
+      "Yaya Touré": "assets/custom-cards/photo/yaya-toure.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
