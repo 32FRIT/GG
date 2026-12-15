@@ -217,3 +217,21 @@ Deno.test("division cannot be abandoned after full time to evade finalization", 
   assertEquals(result.error,"match_finished_requires_finish");
   assertEquals(state.updates.length,0);
 });
+
+Deno.test("division service surfaces an atomic stale-clock rejection from the database", async () => {
+  const {db} = fakeDb({minute:12,phase:"first_half"});
+  const baseRpc = db.rpc.bind(db);
+  db.rpc = async (name,args) => {
+    if (name === "gg_division_append_command")
+      return {data:{ok:false,error:"stale_clock",seq:0,minute:13},error:null};
+    return baseRpc(name,args);
+  };
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_command",matchKey:key,expectedSeq:0,
+    commandId:"77777777-7777-4777-8777-777777777777",
+    command:{k:"tac",g:"press",v:"high"}
+  });
+  assertEquals(result.error,"stale_clock");
+  assertEquals(result.minute,13);
+});
