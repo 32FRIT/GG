@@ -355,6 +355,36 @@
     }
     return true;
   }
+  /* الخطة معروفة ولا لأ: نفس مفاتيح FORMATION_ROLE_LINES اللي في js/01-data.js */
+  function formationKnown(id) {
+    var key = String(id || "");
+    if (!key) return false;
+    try {
+      if (typeof FORMATION_ROLE_LINES === "object" && FORMATION_ROLE_LINES && FORMATION_ROLE_LINES[key]) return true;
+    } catch (e) { }
+    return false;
+  }
+  /* سبب رفض التشكيلة برسالة مفهومة للاعب — بدل المنع الصامت */
+  function xiProblem(club) {
+    var xi = (club && club.xi) || [];
+    var squad = (club && club.squad) || [];
+    var names = Object.create(null);
+    for (var i = 0; i < squad.length; i++) {
+      var p = squad[i];
+      if (p && p.n) names[String(p.n)] = 1;
+    }
+    var distinct = 0;
+    var seen = Object.create(null);
+    for (var j = 0; j < xi.length; j++) {
+      var nm = String(xi[j] || "");
+      if (!nm || seen[nm]) continue;
+      seen[nm] = 1;
+      if (names[nm]) distinct++;
+    }
+    if (distinct >= 11 && xiShape(xi)) return "";
+    return "التشكيلة مش هتتحفظ: محتاج ١١ لاعب مختلف من قائمتك (عندك " + distinct + ")";
+  }
+  var lastXiNote = "";
   function validXI(st, xi) {
     if (!xiShape(xi)) return false;
     var me = myClubOf(st);
@@ -394,8 +424,12 @@
     var formation = "";
     try {
       var lm = myClubOf(loadLocal());
-      if (lm && lm.formation) formation = String(lm.formation);
-    } catch (e) { }
+      var wanted = lm && lm.formation ? String(lm.formation) : "";
+      /* الخطة تتبعت بس لو معروفة: خطة فاضية أو مش معروفة بتخلي السيرفر يرفض الطلب كله
+         (bad_formation)، ووقتها التشكيلة نفسها مش بتتحفظ. لو مش معروفة بنسيب السيرفر
+         على الخطة المحفوظة عنده، والتشكيلة بتتحفظ عادي. */
+      if (wanted && formationKnown(wanted)) formation = wanted;
+    } catch (e) { formation = ""; }
     /* النداء بيخص موسم واحد: بنبعت instance الموسم اللي الرفع ده بتاعه، عشان
        التعديل ما يطلعش على موسم تاني مفتوح في نفس الوقت. */
     var inst = "";
@@ -565,10 +599,16 @@
       try {
         var me = myClubOf(st);
         if (me && xiShape(me.xi) && online()) {
+          lastXiNote = "";
           var meta = readSync();
           var key = sigOfClub(me);
           var justFailed = meta.failedAt && (Date.now() - meta.failedAt) < 15000;
           if (!justFailed && (meta.seed !== String(st.seed) || meta.sigKey !== key)) pushXI(me.xi);
+        } else if (me && online() && !xiShape(me.xi)) {
+          /* قائمة أقل من ١١ لاعب مختلف: الرفع بيتوقف، واللاعب لازم يعرف السبب بدل ما
+             التعديل يضيع بصمت. الرسالة بتظهر مرة واحدة لكل سبب. */
+          var why = xiProblem(me);
+          if (why && why !== lastXiNote) { lastXiNote = why; note(why); }
         }
       } catch (x) { }
       return out;

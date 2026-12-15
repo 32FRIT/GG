@@ -1013,7 +1013,14 @@
       if (extraBtn) extraBtn.onclick = function () { openSeasonExtraSheet(extra); };
       const best = el("ssBestXI");
       if (best) best.onclick = function () {
-        me.xi = EN.pickXI(me.squad, me.formation, S);
+        const picked = EN.pickXI(me.squad, me.formation, S);
+        /* قائمة مش مكفية: بنقول للاعب بدل ما نحط تشكيلة ناقصة تترفض على السيرفر بصمت */
+        if (!Array.isArray(picked) || picked.length < 11) {
+          const have = (me.squad || []).length;
+          toast("قائمتك فيها " + have + " لاعب — محتاج ١١ لاعب مختلف على الأقل عشان أفضل تشكيلة تتظبط");
+          return;
+        }
+        me.xi = picked;
         EN.save(S);
         screenSeasonSquad();
         /* الرفع للسيرفر بيمشي من مسار واحد بس: wrapper الحفظ في js/07c-season-server.js */
@@ -1672,7 +1679,13 @@
     sheet.querySelectorAll("[data-f]").forEach(function (b) {
       b.onclick = function () {
         me.formation = b.dataset.f;
-        me.xi = EN.pickXI(me.squad, me.formation, S);
+        const picked = EN.pickXI(me.squad, me.formation, S);
+        /* نفس حماية زر «أفضل تشكيلة»: قائمة مش مكفية ما تحطش تشكيلة ناقصة بصمت */
+        if (!Array.isArray(picked) || picked.length < 11) {
+          toast("الخطة اتغيرت، بس قائمتك فيها " + (me.squad || []).length + " لاعب — محتاج ١١ لاعب مختلف عشان التشكيلة تتظبط");
+        } else {
+          me.xi = picked;
+        }
         EN.save(S);
         /* الرفع للسيرفر بيمشي من مسار واحد بس: wrapper الحفظ في js/07c-season-server.js */
         sheet.remove();
