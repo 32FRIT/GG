@@ -138,26 +138,15 @@
     }
 
     /* ================= مخزون المدربين على السيرفر ================= */
-    /* gg_coach_sync بياخد object {اسم المدرب: العدد} وبيستبدل مخزون المدربين كله.
-       من غير الرفع ده، gg_coach_sell بيرجع not_owned (مفيش صف للمدرب على السيرفر)،
-       فالتخلي عن المدرب كان بيتم محليًا والكوينز ترجع بعد شوية. */
+    /* مزامنة المدربين القديمة أصبحت قراءة فقط: الملكية لا تتحدد من بيانات الجهاز.
+       الشراء والبيع فقط هما اللي يغيّروا المخزون من خلال gg_coach_buy / gg_coach_sell. */
     const tradeCoachState = { busy: false, dirty: false, at: 0 };
-    function coachInventoryCounts() {
-      const counts = Object.create(null);
-      let names = [];
-      try { names = (guestProgress.club && Array.isArray(guestProgress.club.coaches)) ? guestProgress.club.coaches : []; } catch (_) { }
-      names.forEach(name => {
-        if (typeof name !== "string" || !name) return;
-        counts[name] = (counts[name] || 0) + 1;
-      });
-      return counts;
-    }
     function tradeCoachSync(force) {
       if (!tradeSession()) return Promise.resolve(false);
       if (tradeCoachState.busy) { tradeCoachState.dirty = true; return Promise.resolve(false); }
       if (!force && tradeCoachState.at && Date.now() - tradeCoachState.at < 5000) return Promise.resolve(false);
       tradeCoachState.busy = true;
-      return tradeRpc("gg_coach_sync", { p_items: coachInventoryCounts() }).then(res => {
+      return tradeRpc("gg_coach_sync", { p_items: {} }).then(res => {
         tradeCoachState.busy = false;
         tradeCoachState.at = Date.now();
         if (tradeCoachState.dirty) {
