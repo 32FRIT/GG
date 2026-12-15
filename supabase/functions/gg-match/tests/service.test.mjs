@@ -162,3 +162,19 @@ Deno.test("division rejects stale command sequence before appending", async () =
   assertEquals(result.error,"stale_seq");
   assertEquals(state.appended,undefined);
 });
+
+Deno.test("division command retries reuse the original server receipt", async () => {
+  const {db,state} = fakeDb({minute:20,phase:"first_half",log:[{k:"tac",g:"press",v:"high",m:20,seq:1}]});
+  const requestId="55555555-5555-4555-8555-555555555555";
+  const row = state.row;
+  row.seq=1;
+  row.request_receipts = {[requestId]:{intent:{k:"tac",g:"press",v:"high"},response:{ok:true,seq:1,minute:20}}};
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_command",matchKey:key,expectedSeq:0,commandId:requestId,
+    command:{k:"tac",g:"press",v:"high"}
+  });
+  assertEquals(result.ok,true);
+  assertEquals(result.seq,1);
+  assertEquals(state.appended.p_request_id,requestId);
+});
