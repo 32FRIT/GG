@@ -962,10 +962,10 @@
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
 .fc.shield-card.r-legendary .shf-rating{
-  left:19.6%;top:24.3%;font-size:13.6cqw;
+  left:21%;top:24.3%;font-size:13.6cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
   filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
-.fc.shield-card.r-legendary .shf-pos{left:19.6%;top:35.3%;font-size:6.6cqw;color:#ffeeb8;
+.fc.shield-card.r-legendary .shf-pos{left:28.3%;top:35.3%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:6.6cqw;color:#ffeeb8;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
