@@ -3153,7 +3153,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-giorgio-chiellini-ou08g.webp", "noTop": true,
+    "id":"custom-giorgio-chiellini-ou08g", "noTop": true,
     "stats": {
       "atk": 79,
       "mid": 82,
@@ -3235,7 +3235,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-juan-rom-n-riquelme-1545cru.webp", "noTop": true,
+    "id":"custom-juan-rom-n-riquelme-1545cru", "noTop": true,
     "frame": {"zoom": 120, "x": 50, "y": 0.0},
     "stats": {
       "atk": 79,
@@ -3261,7 +3261,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-laurent-blanc-1nqvcu0.webp", "noTop": true,
+    "id":"custom-laurent-blanc-1nqvcu0", "noTop": true,
     "stats": {
       "atk": 53,
       "mid": 65,
@@ -3314,7 +3314,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-maicon-c7y7ey.webp", "noTop": true,
+    "id":"custom-maicon-c7y7ey", "noTop": true,
     "stats": {
       "atk": 78,
       "mid": 80,
@@ -3339,7 +3339,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-mario-kempes-1qzwmqw.webp", "noTop": true,
+    "id":"custom-mario-kempes-1qzwmqw", "noTop": true,
     "stats": {
       "atk": 88,
       "mid": 77,
@@ -3364,7 +3364,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-michael-laudrup-kuvpsv.webp", "noTop": true,
+    "id":"custom-michael-laudrup-kuvpsv", "noTop": true,
     "stats": {
       "atk": 86,
       "mid": 90,
@@ -3386,7 +3386,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-michael-owen-14z846v.webp", "noTop": true,
+    "id":"custom-michael-owen-14z846v", "noTop": true,
     "stats": {
       "atk": 92,
       "mid": 75,
@@ -3408,7 +3408,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-miroslav-klose-ly4fis.webp", "noTop": true,
+    "id":"custom-miroslav-klose-ly4fis", "noTop": true,
     "stats": {
       "atk": 90,
       "mid": 77,
@@ -3432,7 +3432,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-patrick-vieira-1r54vop.webp", "noTop": true,
+    "id":"custom-patrick-vieira-1r54vop", "noTop": true,
     "stats": {
       "atk": 69,
       "mid": 94,
@@ -3454,7 +3454,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-petr-ech-1tr53lt.webp", "noTop": true,
+    "id":"custom-petr-ech-1tr53lt", "noTop": true,
     "stats": {
       "atk": 11,
       "mid": 35,
@@ -3476,7 +3476,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-rapha-l-varane-12axnlp.webp", "noTop": true,
+    "id":"custom-rapha-l-varane-12axnlp", "noTop": true,
     "stats": {
       "atk": 49,
       "mid": 69,
@@ -3524,7 +3524,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-robin-van-persie-12ap1eg.webp", "noTop": true,
+    "id":"custom-robin-van-persie-12ap1eg", "noTop": true,
     "stats": {
       "atk": 89,
       "mid": 78,
