@@ -73,6 +73,7 @@ export function makeMatchService(db, {now = Date.now, seed = seeds} = {}) {
    man of the match are stored once, in gg_live_division_match. No division rating, no rewards,
    no gg-season calls. */
 const DIVISION_LOG_LIMIT = 40;
+const DIVISION_SNAPSHOT_VERSION = 1;
 const stableJson = value => JSON.stringify(value && typeof value === 'object'
   ? Array.isArray(value) ? value.map(item => JSON.parse(stableJson(item)))
     : Object.fromEntries(Object.keys(value).sort().map(key => [key, JSON.parse(stableJson(value[key]))]))
@@ -102,7 +103,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         );
         const played = replayDivision(game, row.change_log || [], clock.minute);
         if (!played.ok || played.problems.length) return fail('server_replay_rejected');
-        return {ok:true, matchKey:row.match_key, seq:row.seq, minute:clock.minute,
+        return {ok:true, snapshotVersion:DIVISION_SNAPSHOT_VERSION, matchKey:row.match_key, seq:row.seq, minute:clock.minute,
           phase:clock.phase, paused:clock.paused, snapshot:played.snapshot};
       }
       const {data, error} = await db.rpc('gg_division_clock_transition', {
@@ -153,7 +154,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         );
         const current = replayDivision(game,row.change_log || [],clock.minute);
         if (!current.ok || current.problems.length) return fail('server_replay_rejected');
-        return {ok:true,matchKey:row.match_key,seq:replayed.data.seq,minute:replayed.data.minute,
+        return {ok:true,snapshotVersion:DIVISION_SNAPSHOT_VERSION,matchKey:row.match_key,seq:replayed.data.seq,minute:replayed.data.minute,
           phase:clock.phase,paused:clock.paused,snapshot:current.snapshot};
       }
       if (row.status !== 'active') return fail('session_closed');
@@ -184,7 +185,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       });
       if (appendError) throw appendError;
       if (!accepted?.ok) return accepted || fail('command_rejected');
-      return {ok:true,matchKey:row.match_key,seq:accepted.seq,minute:accepted.minute,
+      return {ok:true,snapshotVersion:DIVISION_SNAPSHOT_VERSION,matchKey:row.match_key,seq:accepted.seq,minute:accepted.minute,
         phase:clock.phase,paused:clock.paused,snapshot:preview.snapshot};
     }
 
