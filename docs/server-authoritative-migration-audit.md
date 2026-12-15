@@ -263,3 +263,14 @@ Inspected the current `js/06b-coach.js` default-branch source:
 ### Integration decision
 
 No gameplay source was changed in this continuation. Do not wire the live Division adapter by a superficial call from `startMatch()`: the server ticket/setup contract, selected opponent identity and squad, server snapshot hydration, event/stat rendering, all command controls, halftime/penalty/substitution pause semantics, and authoritative final-result settlement must be integrated as one coherent path. Keep the feature gate closed until that work and real authenticated browser acceptance tests pass.
+
+
+## Match State Contract milestone (2026-12-15)
+
+- Added `docs/division-live-match-state-contract.md`, documenting the actual current replay snapshot shape, session envelope, currently accepted command payloads, server clock/lifecycle calls, idempotency/retry expectations, reconnect target, and explicit missing fields/capabilities.
+- Added `supabase/functions/gg-match/tests/contract.test.mjs` to assert the real snapshot's exact top-level and nested key sets, player-view shape, squad slot counts, and JSON serializability.
+- This contract deliberately documents current reality rather than promising an already-complete live runtime. In particular, the current snapshot is rebuilt from the server-owned journal; it is not yet a persistent serialized engine checkpoint, and the current division create path still chooses its opponent fixture on the server.
+- No browser UI, match rules, production flags, or live mode behavior were changed.
+- Contract doc commit: `3b8823312f35c10e4bdde4f15b7072b6e6ee220a`.
+- Contract test commit: `6905cc1e106c78a80aab1ae7e03c1fa2e595dced`.
+- Pending: run CI against the contract test; then implement a gated render-only integration only after the opponent/setup and complete control-surface gaps are resolved.
