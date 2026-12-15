@@ -855,7 +855,7 @@
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
       "Lionel Messi": { left: "-29.9%", top: "-3.5%", width: "160.1%" },
-      "Neymar": { left: "3.2%", top: "-0.3%", width: "93.9%" },
+      "Neymar": { left: "15%", top: "1%", width: "72%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -1062,14 +1062,15 @@
   background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
   border:.24cqw solid rgba(232,238,255,.85);color:#fff;
   box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
-.fc.shield-card.r-legendary .shf-name{color:#ffeeb8;
+.fc.shield-card.r-legendary .shf-name{top:64.6%;color:#ffeeb8;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   /* على الوش البنفسجي الغامق: ظل أقوى على الحروف نفسها بدل أي طبقة على الكارت */
   filter:drop-shadow(0 .1cqw .12cqw rgba(24,10,0,.98)) drop-shadow(0 .34cqw .55cqw rgba(10,4,0,.92)) drop-shadow(0 0 .55cqw rgba(0,0,0,.72))}
+.fc.shield-card.r-legendary .shf-stats .st{top:72.6%}
 .fc.shield-card.r-legendary .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
-.fc.shield-card.r-legendary .shf-stats .sep{
+.fc.shield-card.r-legendary .shf-stats .sep{top:73.2%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
 /* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
    وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
@@ -1088,10 +1089,15 @@
 .fc.shield-card.r-icon .shf-stats .st b{font-size:5.1cqw}
 .fc.shield-card.r-icon .shf-stats .st i{font-size:1.9cqw;margin-top:.5cqw}
 .fc.shield-card.r-icon .shf-stats .sep{top:75.1%;height:4.4%}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
-.fc.shield-card.r-legendary .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
-  border:0;border-radius:0;box-shadow:none;background:none}
-.fc.shield-card.r-legendary .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
+/* الأيقونة: الموضع تحت التقييم لازم يبقى على مساحة فاضية، والصورة تبدأ بعده */
+.fc.shield-card.r-icon .shf-photo{top:38.6%;height:28.8%}
+.fc.shield-card.r-icon .shf-photo img{transform:scale(1.1);transform-origin:50% 6%}
+.fc.shield-card.r-icon .shf-pos{top:34.6%}
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:78.8%;justify-content:center;gap:.9cqw;align-items:center}
+.fc.shield-card.r-legendary .shf-logos img{height:4.0cqw;width:4.4cqw;object-fit:contain;
+  background:#eef2f7;border:.16cqw solid #c8a95f;border-radius:.9cqw;padding:.35cqw;
+  box-shadow:0 .1cqw .3cqw rgba(0,0,0,.45)}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:4.0cqw;width:4.4cqw;object-fit:cover;border-radius:.9cqw;padding:0}
 /* ===== كارت الجولد الجديد (تصميم طارق، 15 ديسمبر 2026) =====
    وش الدرع الدهبي: إطار بزوايا مدببة وشرايط لمعان قطرية، كريست GG فوق في النص،
    استاد بعرض الكارت، وصورة اللاعب في النص بتغطي جزء من الاستاد. شريط الاسم
@@ -1161,14 +1167,14 @@
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
   white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
-.fc.shield-card.r-gold .shf-name{top:73.0%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+.fc.shield-card.r-gold .shf-name{top:72.3%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
   text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
 .fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
 .fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
-.fc.shield-card.r-gold .shf-stats .st{top:79.5%}
+.fc.shield-card.r-gold .shf-stats .st{top:80.1%}
 .fc.shield-card.r-gold .shf-stats .st b{font-size:4.85cqw;color:#fff9c9}
 .fc.shield-card.r-gold .shf-stats .st i{font-size:2.05cqw;color:#fff4ac;margin-top:.5cqw;letter-spacing:.05em}
-.fc.shield-card.r-gold .shf-stats .sep{top:79.2%;height:5.66%;
+.fc.shield-card.r-gold .shf-stats .sep{top:79.8%;height:5.66%;
   background:linear-gradient(180deg,rgba(255,247,205,.25),rgba(255,247,205,.9),rgba(255,247,205,.25))}
 .fc.shield-card.r-gold .shf-logos{left:0;right:0;top:87.0%;justify-content:center;gap:2.4cqw}
 .fc.shield-card.r-gold .shf-logos img{height:5cqw;width:auto;object-fit:contain;
@@ -1260,6 +1266,8 @@
       /* كارت اللجندري بيعرض 3 بادجات دايماً زي كارت نيمار المعتمد: لو البدائل أقل من 3
          بندخل المركز الأساسي معاهم عشان العمود يبقى كامل. */
       const altsRaw = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
+      /* البادج فوق يمين = أول مركز بديل (زي شيت طارق: مبابي ST تحت التقييم و LW في البادج)،
+         والنص تحت التقييم = المركز الأساسي. الاتنين مقصودين يختلفوا، مش باج. */
       const altList = altsRaw.slice(0, 3);
       /* وش الكارت: اللجندري وشه البنفسجي/الذهبي، والجولد وشه الدهبي الجديد (تصميم طارق،
          15 ديسمبر 2026: زوايا مدببة وشرايط لمعان واستاد بعرض الكارت)، والباقي وش الهيرو. */
