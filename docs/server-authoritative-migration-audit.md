@@ -222,3 +222,10 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 - The current adapter has not been browser-tested against a real authenticated tester account. The available connected tools can deploy/read the function but cannot create or reveal the required tester allowlist/secrets or perform a real two-browser session from this environment.
 - The current Division service's server-created opponent fixture is complete (including bench), but the live match UI still needs to adopt that server-owned opponent state without changing the selected matchup/presentation. This must be reconciled before activation.
 - Server snapshots currently provide match state and ratings/events, but the coach UI's statistics, penalty selection timing, halftime/pause budget, rematch, and league-result flows still need a full authoritative adapter pass and before/after parity verification.
+
+
+### Atomic clock/command consistency guard
+
+- Added and applied migration gg_live_division_atomic_clock_guard. The command RPC now recomputes the active minute from started_at/paused_at/paused_total_ms while holding the match row lock and rejects stale client/service timestamps with stale_clock. It also rejects new commands at minute 90, while preserving idempotent receipts before clock checks.
+- Live SQL smoke test passed: a deliberately stale minute was rejected, the current minute was accepted at seq 1, and retrying the same request returned the original receipt without a duplicate command.
+- The browser adapter refreshes its server cursor after stale_clock or stale_seq responses. This closes the delayed-request/backdating race between reading the server clock and appending the command.
