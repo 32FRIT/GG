@@ -1016,8 +1016,8 @@
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
 .fc.shield-card.r-gold .shf-alts{display:none}
-.fc.shield-card.r-gold .shf-photo{left:15.41%;width:74.19%;top:17.16%;height:52.35%;overflow:hidden}
-.fc.shield-card.r-gold .shf-photo img{width:108%;height:auto;object-fit:none;left:-4%;top:0}
+.fc.shield-card.r-gold .shf-photo{left:15.41%;width:74.19%;top:17.16%;height:52.84%;overflow:hidden}
+.fc.shield-card.r-gold .shf-photo img{width:115%;height:auto;object-fit:none;left:-7.5%;top:0}
 .fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
