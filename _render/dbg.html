@@ -1,0 +1,179 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#fff}#wrap{position:relative;width:700px;height:945px;overflow:hidden;background:#fff}
+.fc{position:relative;width:700px;height:945px;container-type:size}
+
+/* ===== كارت الدرع الجديد: نفس مرجع طارق بالحرف =====
+   الأصل الوحيد من صورة هو وش الكارت (أجنحة + تاج + كريست + رخام + استاد + شريط الاسم + النجمة).
+   التقييم والمركز والمراكز البديلة والاسم والأرقام والعلم بيتحرّكوا من الداتا فوق الوش. */
+.fc.shield-card{background:transparent;border:0;box-shadow:none;padding:0;overflow:hidden;
+  clip-path:none;border-radius:0;container-type:inline-size;position:relative}
+.fc.shield-card::after{display:none}
+.fc.shield-card .shf-face{position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:fill;pointer-events:none;z-index:0}
+/* اللاعب طالع من الاستاد من صدره لفوق، وبيتقطع عند أول شريط الاسم */
+.fc.shield-card .shf-photo{position:absolute;left:25%;width:50%;top:28.6%;height:38.8%;z-index:2;
+  overflow:hidden}
+.fc.shield-card .shf-photo img{position:absolute;width:100%;height:auto;left:0;top:0;display:block}
+.fc.shield-card .shf-photo.is-bw img{filter:grayscale(1) contrast(1.05)}
+.fc.shield-card .shf-rating{position:absolute;left:20.4%;top:25.6%;z-index:3;margin:0;
+  font-family:inherit;font-size:10.6cqw;font-weight:900;line-height:1;letter-spacing:-.02em;
+  direction:ltr;unicode-bidi:isolate;
+  background:linear-gradient(180deg,#c19a45 0%,#a67f2c 45%,#6f5115 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.fc.shield-card .shf-pos{position:absolute;left:22%;top:35.4%;z-index:3;
+  font-family:inherit;font-size:4.4cqw;font-weight:800;line-height:1;direction:ltr;
+  color:#8a6a2a;letter-spacing:.01em}
+/* شارة المركز البديل: كبسولة دهبي غامق زي المرجع */
+.fc.shield-card .shf-alts{position:absolute;right:12.2%;top:26.6%;z-index:3;display:flex;
+  flex-direction:column;align-items:flex-end;gap:1.1cqw;direction:ltr}
+.fc.shield-card .shf-alts span{display:flex;align-items:center;justify-content:center;
+  width:12.1cqw;height:5.3cqw;border-radius:2.65cqw;
+  background:linear-gradient(180deg,#4c3818 0%,#33240c 55%,#241905 100%);
+  border:.28cqw solid #c3a35c;color:#efdcae;font-family:inherit;font-size:2.9cqw;font-weight:800;
+  line-height:1;letter-spacing:.04em;
+  box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.18)}
+.fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:70.8%;z-index:3;text-align:center;
+  font-family:inherit;font-size:7cqw;font-weight:800;line-height:1.06;direction:ltr;
+  color:#5d4114;letter-spacing:0;
+  /* مفيش طبقة ورا الاسم خلاص: النص بيقف على وش الكارت لوحده، فبنفصله بهالة فاتحة خفيفة على الحروف */
+  text-shadow:0 .1cqw .16cqw rgba(255,255,255,.95),0 .3cqw .55cqw rgba(255,252,240,.75);
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.fc.shield-card .shf-name.len-2{font-size:6cqw}
+.fc.shield-card .shf-name.len-3{font-size:5cqw}
+.fc.shield-card .shf-stats{position:absolute;inset:0;z-index:3;font-family:inherit;direction:ltr}
+.fc.shield-card .shf-stats .st{position:absolute;top:73.6%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;line-height:1}
+.fc.shield-card .shf-stats .st b{font-family:inherit;font-size:5.3cqw;font-weight:900;line-height:1;color:#573f14}
+.fc.shield-card .shf-stats .st i{font-style:normal;font-family:inherit;font-size:1.95cqw;font-weight:700;
+  line-height:1;color:#56431c;margin-top:.55cqw;letter-spacing:.06em}
+.fc.shield-card .shf-stats .sep{position:absolute;top:74.2%;height:4.1%;width:1px;
+  background:linear-gradient(180deg,rgba(176,138,58,.25),rgba(176,138,58,.85),rgba(176,138,58,.25))}
+/* العلم: بادج صغير بحدود دهبي جنب النجمة اللي في الوش */
+.fc.shield-card .shf-logos{position:absolute;left:44.3%;top:79.4%;z-index:3;display:flex;align-items:center;gap:1.2cqw}
+.fc.shield-card .shf-logos img{height:4.6cqw;width:5cqw;object-fit:cover;border-radius:.9cqw;
+  border:.22cqw solid #c8a95f;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+/* ===== كارت اللجندري =====
+   نفس وش كارت نيمار المعتمد: إطار بنفسجي/ذهبي، استاد وألعاب نارية، صورة ملونة،
+   شعار النادي + العلم، ونفس أماكن التقييم والمراكز والاسم والأرقام. */
+.fc.shield-card.r-legendary .shf-photo{left:18.9%;width:62%;top:27%;height:47.4%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-legendary .shf-rating{
+  left:21%;top:24.3%;font-size:13.6cqw;
+  background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
+  filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
+.fc.shield-card.r-legendary .shf-pos{left:28.3%;top:35.3%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:6.6cqw;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
+/* بادج المركز البديل على كارت اللجندري: مستطيل كحلي غامق ونص أبيض عريض زي كارت نيمار */
+.fc.shield-card.r-legendary .shf-alts span{
+  background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
+  border:.24cqw solid rgba(232,238,255,.85);color:#fff;
+  box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-legendary .shf-name{color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  /* على الوش البنفسجي الغامق: ظل أقوى على الحروف نفسها بدل أي طبقة على الكارت */
+  filter:drop-shadow(0 .1cqw .12cqw rgba(24,10,0,.98)) drop-shadow(0 .34cqw .55cqw rgba(10,4,0,.92)) drop-shadow(0 0 .55cqw rgba(0,0,0,.72))}
+.fc.shield-card.r-legendary .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
+.fc.shield-card.r-legendary .shf-stats .sep{
+  background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
+/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
+   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
+   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
+/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
+   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
+   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
+.fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
+.fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
+.fc.shield-card.r-legendary .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
+/* ===== كارت الجولد الجديد (تصميم طارق، 15 ديسمبر 2026) =====
+   وش الدرع الدهبي: إطار بزوايا مدببة وشرايط لمعان قطرية، كريست GG فوق في النص،
+   استاد بعرض الكارت، وصورة اللاعب في النص بتغطي جزء من الاستاد. شريط الاسم
+   والأرقام والبادجات كلهم من الداتا فوق الوش — مفيش صورة لاعب جوّا الوش. */
+/* كارت الدرع نسبة 3/4.05 (0.7407) والكارت المطبوخ 700/854 (0.8197)، فبنفس العرض كارت
+   الدرع بيطلع أطول من اللي جنبه في الصف. 90.36% من العرض بتخلي ارتفاعه يساويه بالظبط. */
+.fut-pitch .pitch-player.has-player-card > .fc.shield-card{width:calc(var(--card-w) * .9036)}
+.match-pitch .pitch-player.has-player-card > .fc.shield-card{width:calc(var(--card-w) * .9036)}
+.bench-slot .fc.shield-card{width:81.3%}
+.choice-card .fc.shield-card{width:90.4%}
+.fcwrap > .fc.shield-card{width:90.4%}
+/* ===== كارت السبيشال =====
+   نفس قواعد اللجندري على وش الدرع التركواز/الذهبي: نفس مقاس الراس
+   (30.7% من ارتفاع الكارت)، الرقم والمركز بعيدين عن الإطار والمركز في النص
+   تحت الرقم، والصف اللي تحت علم | دوري | نادي من غير أي بلاطة أو بوردر.
+   ده تصميم الصبح المعتمد (فرع icon-cards-two، كوميت 2054fbb). */
+.fc.shield-card .shf-band{display:none}
+.fc.shield-card.r-special .shf-band{display:block;position:absolute;left:6%;right:6%;top:61%;height:14%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,16,0) 0%,rgba(6,8,16,.52) 34%,rgba(6,8,16,.62) 72%,rgba(6,8,16,0) 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-special .shf-photo{left:5%;width:90%;top:20.5%;height:58%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 90%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-special .shf-rating{left:18.6%;top:21.7%;font-size:13.6cqw;
+  background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
+  filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
+.fc.shield-card.r-special .shf-pos{left:25.9%;top:32.7%;transform:translateX(-50%);text-align:center;white-space:nowrap;
+  font-size:6.6cqw;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
+.fc.shield-card.r-special .shf-alts{right:14.5%;top:22.5%}
+.fc.shield-card.r-special .shf-alts span{
+  background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
+  border:.24cqw solid rgba(232,238,255,.85);color:#fff;
+  box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-special .shf-name{top:65.7%;color:#ffeeb8;text-shadow:none;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
+.fc.shield-card.r-special .shf-stats .st{top:71.8%}
+.fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
+.fc.shield-card.r-special .shf-stats .sep{top:72.4%;
+  background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:0.7cqw}
+.fc.shield-card.r-special .shf-logos img{height:5.98cqw;width:auto;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-special .shf-logos .shf-flag{height:5.98cqw;width:auto;object-fit:contain;border-radius:.25cqw}
+.fc.shield-card.r-gold .shf-band{display:none}
+/* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
+.fc.shield-card.r-gold .shf-alts{display:flex;right:auto;left:20%;top:34.2%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:1.2cqw}
+.fc.shield-card.r-gold .shf-alts span{width:auto;height:auto;border:0;border-radius:0;background:none;color:#2c1b00;font-size:4.1cqw;font-weight:900;opacity:.62;padding:0}
+.fc.shield-card.r-gold .shf-photo{left:8%;width:84%;top:17.16%;height:54.59%;overflow:hidden}
+.fc.shield-card.r-gold .shf-photo img{width:108.7%;height:auto;left:-4.35%;top:0}
+/* وش من كارت الصورة لما مفيش صورة مقطوعة: نفس شباك الصورة، مقصوصة على الوش،
+   وحواف ناعمة عشان خلفية الكارت ما تبانش كمستطيل جوّا الدرع. */
+.fc.shield-card .shf-photo.is-art{overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 44%,#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(ellipse 78% 82% at 50% 44%,#000 58%,rgba(0,0,0,0) 100%)}
+.fc.shield-card .shf-photo.is-art img{position:absolute;width:320%;height:auto;left:-110%;top:-45%}
+.fc.shield-card.r-gold .shf-photo.is-art img{width:180%;left:-40%;top:-18%}
+.fc.shield-card.r-legendary .shf-photo.is-art img{width:200%;left:-60%;top:-28%}
+.fc.shield-card.r-special .shf-photo.is-art img{width:200%;left:-60%;top:-28%}
+.fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
+  background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
+.fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
+  white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
+.fc.shield-card.r-gold .shf-name{top:73.0%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+  text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
+.fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
+.fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
+.fc.shield-card.r-gold .shf-stats .st{top:79.5%}
+.fc.shield-card.r-gold .shf-stats .st b{font-size:4.85cqw;color:#fff9c9}
+.fc.shield-card.r-gold .shf-stats .st i{font-size:2.05cqw;color:#fff4ac;margin-top:.5cqw;letter-spacing:.05em}
+.fc.shield-card.r-gold .shf-stats .sep{top:79.2%;height:5.66%;
+  background:linear-gradient(180deg,rgba(255,247,205,.25),rgba(255,247,205,.9),rgba(255,247,205,.25))}
+.fc.shield-card.r-gold .shf-logos{left:0;right:0;top:87.0%;justify-content:center;gap:2.4cqw}
+.fc.shield-card.r-gold .shf-logos img{height:5cqw;width:auto;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-gold .shf-logos .shf-flag{height:5cqw;width:auto;object-fit:contain;border-radius:.3cqw}
+</style></head><body><div id="wrap"><div class="fc shield-card r-special">
+<div class="shf-photo"><img src="photos/lamine-yamal.png" style="left:35.1%;top:9.8%;width:58.1%"></div>
+</div></div></body></html>
