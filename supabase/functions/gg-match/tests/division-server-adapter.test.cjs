@@ -22,6 +22,7 @@ global.fetch = async (url, options) => {
   calls.push({url, options, body});
   let result;
   if (body.action === "div_create") {
+    if (failCreateAttempts > 0) { failCreateAttempts--; throw new TypeError("simulated_create_response_loss"); }
     result = {ok:true,matchKey:body.matchKey,seed:123456,engineVersion:"v-test",
       opp:{lineup:["a"],bench:["b"],formation:"4-3-3",coach:"Coach"}};
   } else if (body.action === "div_clock") {
