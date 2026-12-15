@@ -810,24 +810,30 @@
        زي كارت السوق وكارت الباك)، وبعدين بالاسم كاحتياطي. */
     function shieldPhotoOf(x) {
       if (!x) return "";
-      return SHIELD_PHOTO[x.id] || SHIELD_PHOTO[x.n] || "";
+      const direct = SHIELD_PHOTO[x.id] || SHIELD_PHOTO[x.n];
+      if (direct) return direct;
+      /* أي صورة جديدة بتتسمى باسم اللاعب (slug) وبتتسجل في manifest.json، فمش محتاجة
+         سطر في الخريطة فوق. المانيفست هو اللي بيأكد إن الملف موجود فعلًا. */
+      const slug = shieldSlug(x.n);
+      return slug ? ("assets/custom-cards/photo/" + slug + ".webp") : "";
+    }
+    /* المانيفست بيتطلب بدري مع تحميل الملف، عشان كروت التشكيلة تلحق تترندر بالوش
+       الجديد من أول رسمة مش بعد ما الشاشة تتعرض. */
+    function ensureShieldPhotoManifest() {
+      if (shieldPhotoManifestProbe || typeof fetch !== "function") return;
+      shieldPhotoManifestProbe = fetch(SHIELD_PHOTO_MANIFEST, { cache: "no-cache" })
+        .then(res => res && res.ok ? res.json() : null)
+        .then(list => { (Array.isArray(list) ? list : []).forEach(f => { SHIELD_PHOTO_OK[String(f).split("/").pop()] = true; }); })
+        .catch(() => { })
+        .then(() => {
+          shieldPhotoManifestLoaded = true;
+          try { window.dispatchEvent(new Event("gg-shield-photos-ready")); } catch (e) { }
+        });
     }
     function shieldPhotoAvailable(x) {
       const photo = shieldPhotoOf(x);
       if (!photo) return false;
-      if (!shieldPhotoManifestLoaded) {
-        if (!shieldPhotoManifestProbe && typeof fetch === "function") {
-          shieldPhotoManifestProbe = fetch(SHIELD_PHOTO_MANIFEST, { cache: "no-cache" })
-            .then(res => res && res.ok ? res.json() : null)
-            .then(list => { (Array.isArray(list) ? list : []).forEach(f => { SHIELD_PHOTO_OK[String(f).split("/").pop()] = true; }); })
-            .catch(() => { })
-            .then(() => {
-              shieldPhotoManifestLoaded = true;
-              try { window.dispatchEvent(new Event("gg-shield-photos-ready")); } catch (e) { }
-            });
-        }
-        return false;
-      }
+      if (!shieldPhotoManifestLoaded) { ensureShieldPhotoManifest(); return false; }
       return SHIELD_PHOTO_OK[photo.split("/").pop()] === true;
     }
     /* أول رسم لأي شاشة بيحصل قبل ما قائمة صور الكروت توصل، فكانت كروت الأيقون
@@ -848,7 +854,13 @@
       try {
         shieldRepaintCurrent();
       } catch (e) { }
+      /* التشكيلة بترندر قبل ما المانيفست يوصل، فبنعيد رسمها بعد ما يوصل
+         عشان كروت الجولد اللي ليها صورة تتحوّل للوش الجديد. */
+      try {
+        if (typeof window.screenMyTeam === "function" && document.querySelector(".squad-screen")) window.screenMyTeam();
+      } catch (e) { }
     });
+    try { ensureShieldPhotoManifest(); } catch (e) { }
     /* أسماء دوريات مكتوبة بشكل مختصر في الداتا ومش طالعة نفس اسم ملف الشعار */
     const LEAGUE_ALIAS = { seriea: "serie-a", ligue1: "ligue-1", saudi: "saudi-pro-league" };
     /* كل منتخب ليه ملف علم في assets/flags — اللي مالوش ملف بيتساب من غير علم
@@ -1013,12 +1025,19 @@
    وش الدرع الدهبي: إطار بزوايا مدببة وشرايط لمعان قطرية، كريست GG فوق في النص،
    استاد بعرض الكارت، وصورة اللاعب في النص بتغطي جزء من الاستاد. شريط الاسم
    والأرقام والبادجات كلهم من الداتا فوق الوش — مفيش صورة لاعب جوّا الوش. */
+/* كارت الدرع نسبة 3/4.05 (0.7407) والكارت المطبوخ 700/854 (0.8197)، فبنفس العرض كارت
+   الدرع بيطلع أطول من اللي جنبه في الصف. 90.36% من العرض بتخلي ارتفاعه يساويه بالظبط. */
+.fut-pitch .pitch-player.has-player-card > .fc.shield-card{width:calc(var(--card-w) * .9036)}
+.match-pitch .pitch-player.has-player-card > .fc.shield-card{width:calc(var(--card-w) * .9036)}
+.bench-slot .fc.shield-card{width:81.3%}
+.choice-card .fc.shield-card{width:90.4%}
+.fcwrap > .fc.shield-card{width:90.4%}
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
 .fc.shield-card.r-gold .shf-alts{display:flex;right:auto;left:20%;top:34.2%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:1.2cqw}
 .fc.shield-card.r-gold .shf-alts span{width:auto;height:auto;border:0;border-radius:0;background:none;color:#2c1b00;font-size:4.1cqw;font-weight:900;opacity:.62;padding:0}
 .fc.shield-card.r-gold .shf-photo{left:8%;width:84%;top:17.16%;height:54.59%;overflow:hidden}
-.fc.shield-card.r-gold .shf-photo img{width:108.7%;height:auto;object-fit:none;left:-4.35%;top:0}
+.fc.shield-card.r-gold .shf-photo img{width:108.7%;height:auto;left:-4.35%;top:0}
 .fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
@@ -1037,6 +1056,14 @@
   border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-gold .shf-logos .shf-flag{height:5cqw;width:auto;object-fit:contain;border-radius:.3cqw}`;
       document.head.appendChild(st);
+    }
+    /* كارت الجولد: ريريتي جولد صريحة، أو الكارت القديم اللي مالوش ريريتي وتقييمه 85–89.
+       الأيقون واللجندري ليهم وشهم الخاص، فمش داخلين هنا. */
+    function isGoldFaceCard(x) {
+      if (!x) return false;
+      const bw = x.rarity === "icon" || x.isIcon;
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      return !legend && !bw && (x.rarity === "gold" || (!x.rarity && x.r >= 85 && x.r < 90));
     }
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
@@ -1062,10 +1089,13 @@
       /* وش الكارت: اللجندري وشه البنفسجي/الذهبي، والجولد وشه الدهبي الجديد (تصميم طارق،
          15 ديسمبر 2026: زوايا مدببة وشرايط لمعان واستاد بعرض الكارت)، والباقي وش الهيرو. */
       const legend = x.rarity === "legendary" && !x.isIcon;
-      const goldFace = !legend && !bw && (x.rarity === "gold" || (!x.rarity && x.r >= 85 && x.r < 90));
-      const faceSrc = legend ? SHIELD_FACE.legendary : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
-      /* مقاس وش الجولد بس هو اللي 700x945 (نفس مقاس كارت الدرع)، الباقي زي ما كان */
-      const faceH = goldFace ? 945 : 854;
+      const special = x.rarity === "special" && !x.isIcon;
+      const goldFace = isGoldFaceCard(x);
+      /* الترتيب: لجندري → سبيشال → جولد → الهيرو العادي */
+      const faceSrc = legend ? SHIELD_FACE.legendary : special ? SHIELD_FACE.special
+        : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
+      /* وشوف الجولد والسبيشال 700x945 (نفس نسبة كارت الدرع)، والهيرو 700x854 زي ما كان */
+      const faceH = (goldFace || special) ? 945 : 854;
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
       const st = cardStatsOf(x);
       const stLabels = ["ATK", "MID", "DEF", "GK"];
@@ -1103,7 +1133,11 @@
          بتطلع درع فاضي في التشكيلة والبنش وأضافي وفي البنش جوه الماتش.
          دلوقتي: السوق/الباك زي ما هما + أي كارت من غير صورة أصلية وله صورة شفافة. */
       const marketOrPack = !!(cls && /market-player-card|pack-player-card/.test(cls));
-      const shieldFace = (marketOrPack || !cardArt) && shieldPhotoAvailable(x);
+      /* كارت الجولد الجديد (تصميم طارق) بياخد مكان الكارت المطبوخ في كل اللعبة:
+         التشكيلة، البنش، أضافي، الماتش، السوق، الباكسات، الدرافت، المشاهدة.
+         اللي لسه من غير صورة مقصوصة بيفضل على الكارت القديم لحد ما القص يخلص. */
+      const goldFaceCard = isGoldFaceCard(x);
+      const shieldFace = (marketOrPack || !cardArt || goldFaceCard) && shieldPhotoAvailable(x);
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
