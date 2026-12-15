@@ -180,6 +180,25 @@ Deno.test("division command retries reuse the original server receipt", async ()
   assertEquals(state.appended.p_request_id,requestId);
 });
 
+Deno.test("division command retry returns its receipt even after the final whistle", async () => {
+  const serverLog = [{k:"tac",m:20,g:"press",v:"high"}];
+  const {db,state} = fakeDb({minute:90,phase:"finished",log:serverLog});
+  const requestId="88888888-8888-4888-8888-888888888888";
+  state.row.seq=1;
+  state.row.request_receipts = {[requestId]:{
+    intent:{k:"tac",g:"press",v:"high"},
+    response:{ok:true,seq:1,minute:20}
+  }};
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_command",matchKey:key,expectedSeq:0,commandId:requestId,
+    command:{k:"tac",g:"press",v:"high"}
+  });
+  assertEquals(result.ok,true);
+  assertEquals(result.seq,1);
+  assertEquals(state.appended.p_request_id,requestId);
+});
+
 Deno.test("division abandonment is server-owned and rejects a client-supplied result", async () => {
   const {db,state} = fakeDb({minute:24,phase:"first_half"});
   const serve = makeDivisionService(db);
