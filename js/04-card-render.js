@@ -1016,22 +1016,22 @@
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
 .fc.shield-card.r-gold .shf-alts{display:none}
-.fc.shield-card.r-gold .shf-photo{left:15.41%;width:74.19%;top:17.16%;height:52.84%;overflow:hidden}
-.fc.shield-card.r-gold .shf-photo img{width:115%;height:auto;object-fit:none;left:-7.5%;top:0}
+.fc.shield-card.r-gold .shf-photo{left:8%;width:84%;top:17.16%;height:54.59%;overflow:hidden}
+.fc.shield-card.r-gold .shf-photo img{width:108.7%;height:auto;object-fit:none;left:-4.35%;top:0}
 .fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
   white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
-.fc.shield-card.r-gold .shf-name{top:70.6%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+.fc.shield-card.r-gold .shf-name{top:73.0%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
   text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
 .fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
 .fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
-.fc.shield-card.r-gold .shf-stats .st{top:77.04%}
+.fc.shield-card.r-gold .shf-stats .st{top:83.0%}
 .fc.shield-card.r-gold .shf-stats .st b{font-size:4.85cqw;color:#fff9c9}
 .fc.shield-card.r-gold .shf-stats .st i{font-size:2.05cqw;color:#fff4ac;margin-top:.5cqw;letter-spacing:.05em}
-.fc.shield-card.r-gold .shf-stats .sep{top:76.77%;height:5.66%;
+.fc.shield-card.r-gold .shf-stats .sep{top:82.7%;height:5.66%;
   background:linear-gradient(180deg,rgba(255,247,205,.25),rgba(255,247,205,.9),rgba(255,247,205,.25))}
-.fc.shield-card.r-gold .shf-logos{left:0;right:0;top:85.3%;justify-content:center;gap:2.4cqw}
+.fc.shield-card.r-gold .shf-logos{left:0;right:0;top:89.4%;justify-content:center;gap:2.4cqw}
 .fc.shield-card.r-gold .shf-logos img{height:5cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-gold .shf-logos .shf-flag{height:5cqw;width:auto;object-fit:contain;border-radius:.3cqw}`;
