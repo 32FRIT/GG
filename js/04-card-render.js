@@ -791,8 +791,8 @@
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
-      "Cristiano Ronaldo": { left: "-24%", top: "5%", width: "148%" },
-      "Lionel Messi": { left: "-46%", top: "7%", width: "188%" },
+      "Cristiano Ronaldo": { left: "-32%", top: "5%", width: "164%" },
+      "Lionel Messi": { left: "-56%", top: "7%", width: "212%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -963,8 +963,10 @@
   left:19%;font-size:11cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
   filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
-.fc.shield-card.r-legendary .shf-pos{left:21%;top:35.6%;color:#f7dc92;font-size:5.6cqw;
-  filter:drop-shadow(0 0 .07cqw rgba(40,20,0,.95)) drop-shadow(0 .22cqw .3cqw rgba(15,8,0,.6))}
+.fc.shield-card.r-legendary .shf-pos{left:21%;top:35.6%;font-size:5.6cqw;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
 /* بادج المركز البديل على كارت اللجندري: مستطيل كحلي غامق ونص أبيض عريض زي كارت نيمار */
 .fc.shield-card.r-legendary .shf-alts span{
   background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
@@ -983,7 +985,7 @@
    فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.6%;justify-content:center;gap:1.75cqw}
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:79.2%;justify-content:center;gap:1.75cqw}
 .fc.shield-card.r-legendary .shf-logos img{height:4.9cqw;width:6.2cqw;border-radius:.95cqw}`;
       document.head.appendChild(st);
     }
