@@ -21,6 +21,7 @@ Current live division responses expose:
 - `minute: integer 0..90` — server clock minute.
 - `phase: first_half | halftime | second_half | finished` — clock RPC phase.
 - `paused: boolean`
+- `snapshotVersion: 1` — explicit version of the rendered snapshot schema, present on clock/command responses.
 - `snapshot: DivisionSnapshot` for clock/command responses.
 - `engineVersion: string` and `seed: uint32` are supplied by create ticket; clients must treat both as opaque and immutable.
 
