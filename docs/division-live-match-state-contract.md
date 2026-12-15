@@ -96,7 +96,7 @@ Errors include `bad_request`, `bad_command`, `stale_seq`, `stale_clock`, `comman
 1. Reauthenticate and request `div_clock` for the existing matchKey.
 2. Replace the entire rendered state with the returned snapshot; do not merge untrusted local match state.
 3. Set local cursor to the returned seq/minute/phase and continue rendering server updates.
-4. For an ambiguous command timeout, retry the exact same commandId and payload. If the response is stale, fetch clock/snapshot and reconcile before accepting another player action.
+4. For an ambiguous command timeout, the browser adapter persists the exact command body and commandId before sending, retries once automatically with the same body, and retains it across reload if the retry also fails. The UI must call `retryPendingCommand()` before allowing a different command; never mint a new ID for the same intent. If the response is stale, fetch clock/snapshot and reconcile before accepting another player action.
 5. If engineVersion differs from the client's compatible renderer contract, stop the match UI and require a compatible client; never silently reinterpret fields.
 
 Current implementation can recover the single-owner cursor from localStorage and fetch a replayed snapshot, but does not yet implement the complete participant reconnect protocol above.
