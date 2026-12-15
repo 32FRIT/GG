@@ -88,3 +88,25 @@ Deno.test("division partial replay rejects an invalid server target minute", () 
   const bad = replayDivision(createDivision(setup, squad, 7), [], 91);
   assertEquals(bad, {ok:false,error:"bad_minute"});
 });
+
+Deno.test("server replay accepts every existing live tactic and set-piece selector", () => {
+  const squad = makeSquad();
+  const setup = {mode:"division",squad,tactics:null};
+  const {CG,ENG} = createDivision(setup,squad,0xabcdef01);
+  const groups = ENG.__shared.TAC_LIVE;
+  for (const group of groups) {
+    const options = ENG.__shared.inMatchOpts(group);
+    if (!options || !options.length) throw new Error("missing_live_tactic_options:" + group);
+    const result = replayDivision(createDivision(setup,squad,0xabcdef01),[
+      {k:"tac",m:1,g:group,v:options[0][0]}
+    ],1);
+    assertEquals(result.problems,[], "live tactic rejected: " + group);
+  }
+  const player = CG.players[0].n;
+  for (const key of ENG.__shared.SP_KEYS) {
+    const result = replayDivision(createDivision(setup,squad,0xabcdef01),[
+      {k:"tac",m:1,g:key,v:player}
+    ],1);
+    assertEquals(result.problems,[], "set-piece selector rejected: " + key);
+  }
+});
