@@ -79,6 +79,79 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
     if (!owner) return fail('not_signed_in');
     const action = body?.action;
 
+    if (['div_clock', 'div_pause', 'div_resume'].includes(action)) {
+      if (!exact(body, ['action', 'matchKey']) || !uuid(body.matchKey)) return fail('bad_request');
+      if (action === 'div_clock') {
+        const {data: row, error} = await db.from('gg_live_division_match')
+          .select('match_key, seed, engine_version, home, away, change_log, seq, status')
+          .eq('owner_id', owner).eq('match_key', body.matchKey).maybeSingle();
+        if (error) throw error;
+        if (!row) return fail('match_not_found');
+        if (row.engine_version !== engineVersion) return fail('engine_changed');
+        const {data: clock, error: clockError} = await db.rpc('gg_division_clock_read',
+          {p_owner: owner, p_match_key: body.matchKey});
+        if (clockError) throw clockError;
+        if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
+        const game = createDivision(
+          {mode: 'division', squad: row.home, tactics: row.home.tactics ?? null},
+          row.away, Number(row.seed)
+        );
+        const played = replayDivision(game, row.change_log || [], clock.minute);
+        if (!played.ok || played.problems.length) return fail('server_replay_rejected');
+        return {ok:true, matchKey:row.match_key, seq:row.seq, minute:clock.minute,
+          phase:clock.phase, paused:clock.paused, snapshot:played.snapshot};
+      }
+      const {data, error} = await db.rpc('gg_division_clock_transition', {
+        p_owner: owner, p_match_key: body.matchKey, p_pause: action === 'div_pause'
+      });
+      if (error) throw error;
+      return data?.ok ? data : fail(data?.error || 'clock_transition_failed');
+    }
+
+    if (action === 'div_command') {
+      if (!exact(body, ['action', 'matchKey', 'expectedSeq', 'commandId', 'command']) ||
+          !uuid(body.matchKey) || !nonnegative(body.expectedSeq) || !uuid(body.commandId) ||
+          !body.command || typeof body.command !== 'object') return fail('bad_request');
+      const command = body.command;
+      let entry;
+      if (command.k === 'tac' && exact(command, ['k','g','v'])) entry = {k:'tac',g:command.g,v:command.v};
+      else if (command.k === 'sub' && exact(command, ['k','out','inn']) &&
+          typeof command.out === 'string' && typeof command.inn === 'string') entry = {k:'sub',out:command.out,inn:command.inn};
+      else if (command.k === 'swap' && exact(command, ['k','a','b']) &&
+          typeof command.a === 'string' && typeof command.b === 'string') entry = {k:'swap',a:command.a,b:command.b};
+      else return fail('bad_command');
+
+      const {data: row, error} = await db.from('gg_live_division_match')
+        .select('match_key, seed, engine_version, home, away, change_log, seq, status')
+        .eq('owner_id', owner).eq('match_key', body.matchKey).maybeSingle();
+      if (error) throw error;
+      if (!row) return fail('match_not_found');
+      if (row.engine_version !== engineVersion) return fail('engine_changed');
+      if (row.status !== 'active') return fail('session_closed');
+      const {data: clock, error: clockError} = await db.rpc('gg_division_clock_read',
+        {p_owner: owner, p_match_key: body.matchKey});
+      if (clockError) throw clockError;
+      if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
+      if (row.seq !== body.expectedSeq) return {...fail('stale_seq'),seq:row.seq};
+      const log = normalizeLog(row.change_log || []);
+      if (!log || log.length >= DIVISION_LOG_LIMIT) return fail('command_limit');
+      const candidate = {...entry,m:clock.minute};
+      const game = createDivision(
+        {mode:'division',squad:row.home,tactics:row.home.tactics ?? null},
+        row.away,Number(row.seed)
+      );
+      const preview = replayDivision(game,[...log,candidate],clock.minute);
+      if (!preview.ok || preview.problems.length) return fail('illegal_command');
+      const {data: accepted, error: appendError} = await db.rpc('gg_division_append_command', {
+        p_owner:owner, p_match_key:body.matchKey, p_expected_seq:body.expectedSeq,
+        p_request_id:body.commandId, p_command:entry, p_minute:clock.minute
+      });
+      if (appendError) throw appendError;
+      if (!accepted?.ok) return accepted || fail('command_rejected');
+      return {ok:true,matchKey:row.match_key,seq:accepted.seq,minute:accepted.minute,
+        phase:clock.phase,paused:clock.paused,snapshot:preview.snapshot};
+    }
+
     if (action === 'div_create') {
       if (!exact(body, ['action', 'matchKey', 'setup']) || !uuid(body.matchKey)) return fail('bad_request');
       const badSetup = validateDivisionSetup(body.setup);
