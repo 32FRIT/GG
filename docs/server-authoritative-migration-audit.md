@@ -157,3 +157,21 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 - The current client action log includes manual substitutions, position swaps, tactical changes, and penalty-taker choices. Existing engine AI also queues automatic substitutions and tactical changes. The server implementation must preserve their exact ordering and minute semantics.
 - No production Edge Function was redeployed, no browser code changed, no feature flag was enabled, and no match mode was switched to the partial snapshot path.
 - Acceptance tests, two-account browser tests, reconnect tests, abuse tests, and pre/post gameplay parity remain outstanding. Division is not yet server-authoritative.
+
+
+## Division authoritative clock and command API groundwork (2026-12-15 continuation)
+
+- Added server-side pause accounting columns `paused_at` and `paused_total_ms`.
+- Added `gg_division_clock_transition` to pause/resume the server clock under a row lock and `gg_division_clock_read` to return a read-only clock snapshot. The time mapping mirrors the current coach match clock: 30 seconds per 45-minute half, with the existing 3-second halftime interval; pauses do not consume match time.
+- Both RPCs are invoker-rights and executable by `service_role` only. Live SQL verification confirmed RLS remains enabled, both RPCs reject anon/authenticated execution, and service_role can execute them.
+- Isolated SQL smoke test passed: clock read, pause, paused-state read, resume. The temporary row was deleted.
+- Added `div_clock`, `div_pause`, `div_resume`, and `div_command` service actions in `supabase/functions/gg-match/service.mjs`. The command endpoint does not accept a client-supplied minute: it reads the server clock, validates/replays the candidate command against the server-owned seed/setup/log, then appends it through the atomic sequence/idempotency RPC. Retry receipts are checked before stale-sequence rejection.
+- Commits: server clock SQL `2ddc04f853191ae9291e72311a49dfffadfe94b5`; read-only clock SQL `0404e175ed97ca9b7fd6cc32ab333ecea84c30b2`; service API `08115b7e4a219d3d4b53b4961839c617e892c268`; idempotent retry correction `20f9e387eb63829e6fdc48d9ed1642e7f18480ab`.
+
+### Still not activated / remaining blockers
+
+- The updated Edge Function source is committed to GitHub but has not been deployed. The currently deployed `gg-match` remains version 1; the staging tester gate and division feature flag remain in place.
+- The browser coach UI has not yet been changed to send these API calls or render server snapshots. Until that adapter is built, the device still runs the existing local engine and this work is not authoritative runtime.
+- The clock RPC smoke tests do not establish browser parity, reconnect behavior, two-account behavior, or match-action parity. Deno tests still need an actual successful run; a GitHub Actions run found for the earlier commit was the unrelated `build-manifest` workflow, not the Deno division suite.
+- `div_finish` still contains the earlier replay-at-finish pathway. It must be changed to finalize only from the server-owned command journal and only after the server clock reaches 90; client-supplied final logs must not remain authoritative.
+- Before enabling Division: run Deno tests, add service-level tests for command legality/idempotency/races, wire the browser renderer/controls without local simulation, verify pause/halftime/penalty/substitution semantics, then run pre/post parity and abuse tests. No match mode should be enabled until all pass.
