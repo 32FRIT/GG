@@ -368,8 +368,11 @@ function applyQueued(CG, ENG, change, minute) {
 }
 
 // Replays minutes 1..90 and returns the official result exactly as the device saw it.
-export function replayDivision(game, log = []) {
+export function replayDivision(game, log = [], untilMinute = LAST_MINUTE) {
   const {CG, ENG} = game;
+  if (!Number.isInteger(untilMinute) || untilMinute < 0 || untilMinute > LAST_MINUTE) {
+    return {ok: false, error: 'bad_minute'};
+  }
   const entries = normalizeLog(log);
   if (!entries) return {ok: false, error: 'bad_log'};
   const ctx = {penalties: new Map()};
@@ -386,8 +389,10 @@ export function replayDivision(game, log = []) {
     while (CG.future.length && CG.future[0].m <= minute) applyEvent(CG, ENG, CG.future.shift(), ctx);
   };
   const problems = [];
-  for (let minute = 1; minute <= LAST_MINUTE; minute++) {
+  for (let minute = 1; minute <= untilMinute; minute++) {
     if (minute === HALF_MINUTES + 1) { CG.half = 2; CG.elapsed = 0; CG.halftime = false; }
+    CG.minute = minute;
+    CG.elapsed = minute <= HALF_MINUTES ? minute : minute - HALF_MINUTES;
     ENG.aiCoachTick(minute);
     for (;;) {
       const next = CG.pending && CG.pending[0];
@@ -406,14 +411,14 @@ export function replayDivision(game, log = []) {
       if (error) problems.push({m: minute, k: entry.k, error});
     }
   }
-  advanceEvents(LAST_MINUTE);
+  advanceEvents(untilMinute);
   const table = ENG.finalTable();
   const all = [...table.mine, ...table.opp].sort((a, b) => b.rating - a.rating || b.goals - a.goals);
   const mvp = all[0] || null;
   return {
     ok: true,
     score: {me: CG.scoreMe, opp: CG.scoreOpp},
-    minute: LAST_MINUTE,
+    minute: untilMinute,
     events: CG.feed.map(event => Object.assign({}, event)),
     ratings: {mine: table.mine, opp: table.opp},
     motm: mvp ? {name: mvp.name, side: mvp.side, rating: mvp.rating, goals: mvp.goals} : null,
@@ -422,6 +427,28 @@ export function replayDivision(game, log = []) {
       opp: CG.feed.filter(event => event.type === 'sub' && !event.mine).length,
       left: CG.subsLeft
     },
-    problems
+    problems,
+    snapshot: {
+      clock: {minute: untilMinute, half: untilMinute > HALF_MINUTES ? 2 : 1,
+        elapsed: untilMinute > HALF_MINUTES ? untilMinute - HALF_MINUTES : untilMinute,
+        status: untilMinute >= LAST_MINUTE ? 'finished' : 'active'},
+      score: {me: CG.scoreMe, opp: CG.scoreOpp},
+      home: {
+        players: CG.players.map(player => player && ({id: player.id, n: player.n, p: player.p,
+          role: player.role, r: player.r, stats: player.stats})),
+        bench: CG.benchSlots.map(player => player && ({id: player.id, n: player.n, p: player.p,
+          role: player.role, r: player.r, stats: player.stats})),
+        formation: CG.formation, tactics: CG.tactics, subsLeft: CG.subsLeft,
+        used: CG.used.slice(), sentOff: CG.sentOff.slice(), ratings: table.mine
+      },
+      away: {
+        players: CG.opp.players.map(player => player && ({id: player.id, n: player.n, p: player.p,
+          role: player.role, r: player.r, stats: player.stats})),
+        bench: (CG.opp.bench || []).map(player => player && ({id: player.id, n: player.n, p: player.p,
+          role: player.role, r: player.r, stats: player.stats})),
+        formation: CG.opp.formation, tactics: CG.oppTactics, ratings: table.opp
+      },
+      events: CG.feed.map(event => Object.assign({}, event))
+    }
   };
 }
