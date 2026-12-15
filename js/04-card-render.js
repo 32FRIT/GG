@@ -827,11 +827,11 @@
       "Kylian Mbappé": { left: "4.23%", top: "9.55%", width: "83.99%" },
       "Erling Haaland": { left: "-35.11%", top: "9.55%", width: "161.85%" },
       "Enzo Fernández": { left: "-6.72%", top: "9.55%", width: "104.25%" },
-      "Lamine Yamal": { left: "18.43%", top: "9.55%", width: "96.28%" },
+      "Lamine Yamal": { left: "26.3%", top: "11%", width: "58.1%" },
       "Jude Bellingham": { left: "16.68%", top: "9.55%", width: "82.75%" },
       "Michael Olise": { left: "-17.51%", top: "9.55%", width: "131.39%" },
       "Mohamed Salah": { left: "13.78%", top: "9.55%", width: "72.37%" },
-      "Ousmane Dembélé": { left: "2.24%", top: "9.55%", width: "94.45%" },
+      "Ousmane Dembélé": { left: "13.1%", top: "12.1%", width: "70.4%" },
       "Pau Cubarsí": { left: "0.33%", top: "6.00%", width: "101.51%" },
       "Pedri": { left: "10.04%", top: "9.55%", width: "79.76%" },
       "Rodri": { left: "-9.88%", top: "7.27%", width: "136.62%" },
@@ -842,7 +842,7 @@
       "Luka Modrić": { left: "-11.04%", top: "9.55%", width: "93.04%" },
       "Vitinha": { left: "-27.97%", top: "8.09%", width: "141.68%" },
       "Virgil Van Dijk": { left: "5.48%", top: "9.55%", width: "102.34%" },
-      "Achraf Hakimi": { left: "3.57%", top: "9.55%", width: "95.53%" },
+      "Achraf Hakimi": { left: "15.4%", top: "12.1%", width: "67.8%" },
       "Gianluigi Donnarumma": { left: "11.87%", top: "9.55%", width: "107.32%" },
       "Federico Valverde": { left: "-11.29%", top: "9.55%", width: "137.11%" },
       "Florian Wirtz": { left: "-14.61%", top: "9.55%", width: "117.44%" },
@@ -850,8 +850,8 @@
       "Khvicha Kvaratskhelia": { left: "2.49%", top: "9.55%", width: "97.94%" },
       "Joshua Kimmich": { left: "6.64%", top: "9.55%", width: "82.25%" },
       "Nuno Mendes": { left: "-2.90%", top: "9.55%", width: "100.84%" },
-      "Alisson": { left: "8.63%", top: "9.55%", width: "91.13%" },
-      "Vini Jr": { left: "20.50%", top: "9.55%", width: "64.49%" },
+      "Alisson": { left: "21.2%", top: "11.4%", width: "56.9%" },
+      "Vini Jr": { left: "12.6%", top: "11.7%", width: "68.5%" },
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
       "Lionel Messi": { left: "-29.9%", top: "-3.5%", width: "160.1%" },
@@ -1104,13 +1104,13 @@
   background:linear-gradient(180deg,rgba(6,8,16,0) 0%,rgba(6,8,16,.52) 34%,rgba(6,8,16,.62) 72%,rgba(6,8,16,0) 100%);
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
-.fc.shield-card.r-special .shf-photo{left:12.7%;width:74.7%;top:22%;height:52%;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 100%)}
-.fc.shield-card.r-special .shf-rating{left:16%;top:21.7%;font-size:13.6cqw;
+.fc.shield-card.r-special .shf-photo{left:5%;width:90%;top:20.5%;height:58%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 98%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 98%)}
+.fc.shield-card.r-special .shf-rating{left:18.6%;top:21.7%;font-size:13.6cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
   filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
-.fc.shield-card.r-special .shf-pos{left:23.3%;top:32.7%;transform:translateX(-50%);text-align:center;white-space:nowrap;
+.fc.shield-card.r-special .shf-pos{left:25.9%;top:32.7%;transform:translateX(-50%);text-align:center;white-space:nowrap;
   font-size:6.6cqw;color:#ffeeb8;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
@@ -1120,19 +1120,19 @@
   background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
   border:.24cqw solid rgba(232,238,255,.85);color:#fff;
   box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
-.fc.shield-card.r-special .shf-name{top:66%;color:#ffeeb8;
+.fc.shield-card.r-special .shf-name{top:65.7%;color:#ffeeb8;text-shadow:none;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
-.fc.shield-card.r-special .shf-stats .st{top:73.2%}
+.fc.shield-card.r-special .shf-stats .st{top:71.8%}
 .fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
-.fc.shield-card.r-special .shf-stats .sep{top:73.8%;
+.fc.shield-card.r-special .shf-stats .sep{top:72.4%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
-.fc.shield-card.r-special .shf-logos{left:0;right:0;top:81.4%;justify-content:center;gap:0.7cqw}
-.fc.shield-card.r-special .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.2cqw;align-items:center}
+.fc.shield-card.r-special .shf-logos img{height:4.6cqw;width:5cqw;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
-.fc.shield-card.r-special .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
+.fc.shield-card.r-special .shf-logos .shf-flag{height:4.6cqw;width:5cqw;object-fit:cover;border-radius:.9cqw}
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
 .fc.shield-card.r-gold .shf-alts{display:flex;right:auto;left:20%;top:34.2%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:1.2cqw}
@@ -1273,7 +1273,7 @@
       /* شعار الدوري من حقل league، بترتيب كارت نيمار المعتمد: علم | دوري | نادي (لجندري وجولد) */
       const lgName = x.league || rec.league || "";
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
-      const leagueFile = (!bw && (legend || goldFace) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
+      const leagueFile = (!bw && (legend || goldFace || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" onerror="this.parentNode.remove()"></div>` : ""}
