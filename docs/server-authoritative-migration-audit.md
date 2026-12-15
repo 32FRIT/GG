@@ -206,3 +206,19 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 ## Current activation decision
 
 **Not ready to activate.** The service and adapter foundations are progressing, but the browser match still uses the client-side engine and the deployed function is not verified as the new runtime. Keep all live modes on their existing paths until each mode independently passes the acceptance criteria above.
+
+
+### Follow-up hardening after the prior progress note
+
+- Added server-owned abandonment (`div_abandon`): the client cannot submit a score/result when leaving; the server atomically closes the active session as abandoned. Idempotent repeat abandon is supported.
+- Fixed an engine parity defect found by comparing the coach controls with the server replay validator: the server previously accepted only press/line/build, while the existing coach UI exposes 15 live tactic groups plus captain/penalty/free-kick/corner selectors. Server replay now accepts the same live tactic groups and set-piece selectors, with values normalized by the shared engine. A regression test exercises every existing live tactic group and all four set-piece selectors.
+- Added browser adapter persistence of the live match key, sequence cursor, latest snapshot, and final state so a page reload can recover the server session cursor. The adapter test simulates a reload and verifies create/clock/command/pause/resume/finish/abandon requests.
+- The current GitHub Actions run (run 49631228264) passed: Deno type-check, browser JS syntax checks, 17 Deno tests, and the Node browser-adapter test step.
+- Deployed gg-match to Supabase as version 3 with verify_jwt=true. This deployment retains the project allowlist, tester allowlist, and division feature gate. It is a test-gated backend deployment only; it does not activate any match mode in the game.
+
+### Remaining critical integration work
+
+- The coach screen still has a client-side match engine and client-side clock. The new adapter is additive and not yet connected to the actual match lifecycle, so no claim of server-only gameplay is valid yet.
+- The current adapter has not been browser-tested against a real authenticated tester account. The available connected tools can deploy/read the function but cannot create or reveal the required tester allowlist/secrets or perform a real two-browser session from this environment.
+- The current Division service's server-created opponent fixture is complete (including bench), but the live match UI still needs to adopt that server-owned opponent state without changing the selected matchup/presentation. This must be reconciled before activation.
+- Server snapshots currently provide match state and ratings/events, but the coach UI's statistics, penalty selection timing, halftime/pause budget, rematch, and league-result flows still need a full authoritative adapter pass and before/after parity verification.
