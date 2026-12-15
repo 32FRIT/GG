@@ -296,3 +296,15 @@ No gameplay source was changed in this continuation. Do not wire the live Divisi
 - The current adapter's `liveCommand` generates a fresh command ID per call and refreshes the clock on stale sequence/clock. A future integrated client must retain the same command ID and payload across ambiguous network retries; adapter retry semantics need to be strengthened before live activation.
 - The Coach UI currently has local pause/resume, halftime confirmation, stats/lineup sheets, and exit/abandon flow. These are not yet all mapped to server clock/session operations. In particular, local halftime countdown and local event/clock loop must be replaced as a single coordinated render-only lifecycle, not patched piecemeal.
 - No match runtime, UI, rules, or production feature gates were changed in this follow-up.
+
+
+## Idempotent browser command recovery milestone (2026-12-15)
+
+- Updated `js/07d-division-server.js`: a player command now gets a UUID and exact request body persisted in the local match cursor before the first network send.
+- On an ambiguous network/server failure, the adapter retries once with the exact same UUID and payload. If that also fails, it retains the pending request across reload and exposes `retryPendingCommand()`; a different command is blocked until the pending intent is resolved.
+- Definitive server rejections clear the pending intent. Stale sequence/clock errors refresh the authoritative snapshot before returning the error.
+- Added Node adapter tests for response-loss retry using identical idempotency key/body, persistence after repeated network failure, reload recovery, and blocking a different command while unresolved.
+- No match UI or production feature gate was changed. This improves transport recovery only; it does not claim complete gameplay reconnect or authoritative rendering.
+- Adapter commit: `2fc4e17d3ad4cd18cbe43f69e034813e4db7476d`.
+- Test commit: `13e3f7319b8393293bdc6244256fb411d9b1f240`.
+- Contract doc commit: `01d4cc82376b267854e9c7ec9d86489f6c8f42e1`.
