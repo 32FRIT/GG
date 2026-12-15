@@ -204,47 +204,60 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
     }
 
     if (action === 'div_finish') {
-      if (!exact(body, ['action', 'matchKey', 'log']) || !uuid(body.matchKey)) return fail('bad_request');
-      const log = normalizeLog(body.log);
-      if (!log || log.length > DIVISION_LOG_LIMIT) return fail('bad_log');
+      // Finalization is server-owned: clients cannot submit or replace the match log.
+      if (!exact(body, ['action', 'matchKey']) || !uuid(body.matchKey)) return fail('bad_request');
       const {data: row, error} = await db.from('gg_live_division_match')
-        .select('match_key, seed, engine_version, home, away, result')
+        .select('match_key, seed, engine_version, home, away, change_log, result, seq, status')
         .eq('owner_id', owner).eq('match_key', body.matchKey).maybeSingle();
       if (error) throw error;
       if (!row) return fail('match_not_found');
       if (row.engine_version !== engineVersion) return fail('engine_changed');
-      if (row.result) return {ok: true, ...row.result, stored: true};
+      if (row.result) return {ok:true, ...row.result, stored:true};
+      if (row.status !== 'active') return fail('session_closed');
+
+      const {data: clock, error: clockError} = await db.rpc('gg_division_clock_read',
+        {p_owner:owner, p_match_key:body.matchKey});
+      if (clockError) throw clockError;
+      if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
+      if (clock.minute < 90 || clock.phase !== 'finished') return fail('match_in_progress');
+
+      const log = normalizeLog(row.change_log || []);
+      if (!log) return fail('server_journal_invalid');
       const game = createDivision(
-        {mode: 'division', squad: row.home, tactics: row.home.tactics ?? null},
+        {mode:'division', squad:row.home, tactics:row.home.tactics ?? null},
         row.away, Number(row.seed)
       );
-      const played = replayDivision(game, log);
-      if (!played.ok) return fail(played.error);
+      const played = replayDivision(game, log, 90);
+      if (!played.ok || played.problems.length) return fail('server_replay_rejected');
       const result = {
-        matchKey: row.match_key,
+        matchKey:row.match_key,
         engineVersion,
-        seed: Number(row.seed),
-        score: played.score,
-        minute: played.minute,
-        events: played.events,
-        ratings: played.ratings,
-        motm: played.motm,
-        subs: played.subs,
-        problems: played.problems
+        seed:Number(row.seed),
+        score:played.score,
+        minute:played.minute,
+        events:played.events,
+        ratings:played.ratings,
+        motm:played.motm,
+        subs:played.subs,
+        problems:[]
       };
-      const {data: updated, error: updateError} = await db.from('gg_live_division_match')
-        .update({change_log: log, result, finished_at: new Date().toISOString()})
-        .eq('owner_id', owner).eq('match_key', body.matchKey).is('result', null)
+      // The sequence predicate makes finalization race-safe against a concurrent command.
+      const {data: updated, error:updateError} = await db.from('gg_live_division_match')
+        .update({result, status:'finished', minute:90, finished_at:new Date().toISOString(), updated_at:new Date().toISOString()})
+        .eq('owner_id',owner).eq('match_key',body.matchKey).eq('seq',row.seq)
+        .eq('status','active').is('result',null)
         .select('result')
         .maybeSingle();
       if (updateError) throw updateError;
       if (!updated) {
-        const again = await db.from('gg_live_division_match').select('result')
-          .eq('owner_id', owner).eq('match_key', body.matchKey).single();
+        const again = await db.from('gg_live_division_match')
+          .select('result, seq, status')
+          .eq('owner_id',owner).eq('match_key',body.matchKey).single();
         if (again.error) throw again.error;
-        return {ok: true, ...again.data.result, stored: true};
+        if (again.data.result) return {ok:true, ...again.data.result, stored:true};
+        return {...fail('stale_seq'),seq:again.data.seq,status:again.data.status};
       }
-      return {ok: true, ...result};
+      return {ok:true, ...result};
     }
 
     return fail('bad_request');
