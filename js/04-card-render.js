@@ -1124,12 +1124,12 @@
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
-.fc.shield-card.r-special .shf-stats .st{top:71.5%}
+.fc.shield-card.r-special .shf-stats .st{top:73.2%}
 .fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
-.fc.shield-card.r-special .shf-stats .sep{top:72.1%;
+.fc.shield-card.r-special .shf-stats .sep{top:73.8%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
-.fc.shield-card.r-special .shf-logos{left:0;right:0;top:79.6%;justify-content:center;gap:0.7cqw}
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:81.4%;justify-content:center;gap:0.7cqw}
 .fc.shield-card.r-special .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-special .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
