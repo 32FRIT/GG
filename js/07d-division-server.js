@@ -160,7 +160,7 @@
         persistLiveMatch();
         return r;
       }, function (err) {
-        if (err && err.code === "stale_seq") {
+        if (err && (err.code === "stale_seq" || err.code === "stale_clock")) {
           return liveClock().then(function () { throw err; });
         }
         throw err;
