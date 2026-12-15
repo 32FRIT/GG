@@ -240,12 +240,6 @@
           if (status !== "ok") {
             const bal = Number(res && res.balance);
             if (Number.isFinite(bal) && bal >= 0) ggWalletAdoptServer(bal);
-            /* كارت السوق مش في كتالوج السيرفر (408 كارت بس): بنكمّل بالشراء
-               المحلي زي الأول بدل ما نمنع الشراء. ملكيته على السيرفر لسه مش
-               متسجلة، فالتخلي عنه هيرجع not_owned لحد ما الكتالوج يتوسّع. */
-            if (status === "unknown_card" || status === "bad_card") {
-              return { ok: true, local: true, balance: null, price: fallback, uncatalogued: true };
-            }
             return { ok: false, message: ggCoinErrorText(status) };
           }
           const coins = Number(res && res.coins);
@@ -256,14 +250,11 @@
           ggWalletAdoptServer(balance);
           return { ok: true, coins: balance, price: Number.isFinite(coins) && coins > 0 ? coins : fallback };
         })
-        .catch(error => {
-          const msg = String((error && (error.message || error)) || "");
-          /* الدالة بترمي استثناء لـunknown_card (مش status)، فبنكمّل محلي */
-          if (/unknown_card|bad_card/i.test(msg)) {
-            return { ok: true, local: true, balance: null, price: fallback, uncatalogued: true };
-          }
-          return { ok: false, message: ggCoinErrorText(msg) };
-        })
+        /* كارت مش في كتالوج السيرفر: السيرفر بيرمي unknown_card. مينفعش نكمّل
+           التخلي محليًا — إضافة الكوينز من الكلاينت مرفوضة على السيرفر
+           (client_earn_forbidden)، فالكارت كان بيتشال والكوينز ترجع. بنسيب
+           الكارت مكانه ونقول للاعب. */
+        .catch(error => ({ ok: false, message: ggCoinErrorText(error && (error.message || error)) }))
         .then(out => { ggReleaseBusy = false; return out; });
     }
     /* مسار واحد لكل تخلي: السيرفر الأول، وبعدين apply(السعر, محلي؟) اللي بيشيل الكارت. */
