@@ -30,6 +30,8 @@ global.fetch = async (url, options) => {
     result = {ok:true,paused:body.action === "div_pause"};
   } else if (body.action === "div_finish") {
     result = {ok:true,minute:90,score:{me:1,opp:0}};
+  } else if (body.action === "div_abandon") {
+    result = {ok:true,status:"abandoned"};
   } else {
     result = {ok:false,error:"unexpected_action"};
   }
@@ -70,8 +72,18 @@ test("Division browser adapter calls the live server API for the whole session",
   assert.equal(result.score.me,1);
   assert.equal(reloadedApi.matchState().status,"finished");
 
+  await reloadedApi.createMatch({
+    lineup:Array.from({length:11},(_,i)=>"q"+i),
+    bench:["qb1","qb2","qb3","qb4"],
+    formation:"4-3-3",
+    coach:"Coach"
+  },null);
+  const abandoned = await reloadedApi.abandon();
+  assert.equal(abandoned.status,"abandoned");
+  assert.equal(reloadedApi.matchState().status,"abandoned");
+
   assert.deepEqual(calls.map(call=>call.body.action),[
-    "div_create","div_clock","div_command","div_pause","div_resume","div_finish"
+    "div_create","div_clock","div_command","div_pause","div_resume","div_finish","div_create","div_abandon"
   ]);
   assert.ok(calls.every(call=>call.url.endsWith("/functions/v1/gg-match")));
   assert.ok(calls.every(call=>call.options.headers.Authorization === "Bearer test-access-token"));
