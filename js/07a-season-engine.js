@@ -385,7 +385,7 @@
     /* أندية الكتالوج الناقصة بتتكمّل من لاعيبة حقيقية عشان المحرك يقبل تشكيلتها */
     try { fillThinSquads(season); } catch (e) { }
     newsPush(season, "start", "بدأ الموسم مع " + mine.club + " في " + (league.ar || league.name));
-    newsPush(season, "round", "الجولة ١ بتتلعب ٩ بالليل. جهّز تشكيلتك والخطة قبلها.");
+    newsPush(season, "round", roundKickoffText(season, 1), 1);
     return season;
   }
 
@@ -445,8 +445,10 @@
   }
 
   /* ---------- الأخبار ---------- */
-  function newsPush(season, icon, text) {
-    season.news = (season.news || []).concat([{ t: now(), icon: icon || "•", text: text }]).slice(-40);
+  function newsPush(season, icon, text, round) {
+    const item = { t: now(), icon: icon || "•", text: text };
+    if (Number(round) > 0) item.round = Number(round);
+    season.news = (season.news || []).concat([item]).slice(-40);
     season.unread = Math.min(99, (Number(season.unread) || 0) + 1);
   }
   function markNewsRead(season) { season.unread = 0; }
@@ -587,7 +589,7 @@
       newsPush(season, "cup", "خلص الموسم. مركزك " + myRow(season).pos + " — مكافآتك جاهزة.");
     } else {
       season.openAt = nextOpenAt(now());
-      newsPush(season, "next", "الجولة " + (season.round + 1) + " بتتلعب " + timeLabel(season.openAt) + ".");
+      newsPush(season, "next", roundKickoffText(season, season.round + 1), season.round + 1);
     }
     return season;
   }
@@ -845,6 +847,19 @@
     const hh = String(d.getHours()).padStart(2, "0"), mm = String(d.getMinutes()).padStart(2, "0");
     return hh + ":" + mm;
   }
+  function dateLabel(ts) {
+    const d = new Date(Number(ts) || 0);
+    return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  /* نص خبر الجولة بيتحسب من openAt نفسه. قبل كده كان نص ثابت "٩ بالليل"
+     وده كان بيتناقض مع العدّاد اللي بيقرا الموعد الحقيقي من السيرفر. */
+  function roundKickoffText(season, round, at) {
+    const r = Number(round) || ((Number(season && season.round) || 0) + 1);
+    const when = Number(season && season.openAt) || 0;
+    if (!when) return "الجولة " + r + ": جهّز تشكيلتك والخطة قبلها.";
+    if (when <= (at || now())) return "الجولة " + r + " مفتوحة دلوقتي. جهّز تشكيلتك والخطة.";
+    return "الجولة " + r + " بتتلعب " + timeLabel(when) + " يوم " + dateLabel(when) + ".";
+  }
   function countdown(ms) {
     const total = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
     const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
@@ -940,7 +955,7 @@
     SCOUT_FEE, SCOUT_ROLLS, SCOUT_CARDS, SQUAD_MAX, LIST_BAND_MIN, LIST_BAND_MAX,
     scoutRollsLeft, scoutRollOf, scoutPool, scoutRoll, scoutSign,
     listBand, listPriceAllowed, addPlayer, takeFromSquad, listPlayer, cancelListing, buyListing,
-    rewardsFor, newsPush, markNewsRead, timeLabel, countdown, styleOf, keyPlayers, myClub, applyPostMatch,
+    rewardsFor, newsPush, markNewsRead, timeLabel, dateLabel, roundKickoffText, countdown, styleOf, keyPlayers, myClub, applyPostMatch,
     groupOf, GROUP_AR, pickXI, attackOf, seasonCardOf, cardTierOf, personKeyOf,
     leagueSeats, leagueClubs, lobbyTable, lobbyCounts, lobbyMine, lobbyStatus, lobbyPrepLeft, lobbyFreeClubs,
     seasonEligible, cardRankOf

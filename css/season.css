@@ -920,3 +920,8 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 .ss-hub-scroll.multi > .ss-hero,
 .ss-hub-scroll.multi > .ss-box{flex:0 0 auto}
 .ss-hub-scroll.multi > .ss-fixbox .ss-fixlist{overflow:visible}
+
+/* ميزانية الموسم: رقم مختلف عن رصيد الكوينز، فلازم يبان اسمه جنبه. */
+.ss-coins-lbl{font-size:9px;font-weight:800;color:var(--mu);letter-spacing:0;white-space:nowrap}
+.ss-coins{gap:6px}
+.ss-budget .ss-coins-lbl{font-size:9px}

@@ -521,7 +521,7 @@
       /* الشريط العلوي: الإشعارات يمين، الكوينز في النص، والانسحاب والرجوع على الشمال. */
       '<header class="ss-top ss-top-hub">' +
       '<button class="ss-bell" id="ssBell" type="button" aria-label="الإشعارات" title="الإشعارات">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
-      '<div class="ss-coins">' + icon("coin") + '<b>' + num(S.budget) + '</b></div>' +
+      '<div class="ss-coins" title="ميزانية الموسم — غير رصيد الكوينز">' + icon("coin") + '<b>' + num(S.budget) + '</b><small class="ss-coins-lbl">ميزانية الموسم</small></div>' +
       '<button class="btn g sm" id="ssBack" type="button">رجوع</button>' +
       '</header>' +
       /* شريط المواسم اتشال بقرار طارق: التبديل بين المواسم من شاشة «دورياتي»
@@ -1948,7 +1948,7 @@
     else body = marketMineHTML();
     paint('<main class="ss ss-market">' +
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>سوق الموسم</h1>' +
-      '<span class="ss-budget">' + icon("coin") + '<b>' + num(S.budget) + '</b></span></header>' +
+      '<span class="ss-budget" title="ميزانية الموسم — غير رصيد الكوينز">' + icon("coin") + '<b>' + num(S.budget) + '</b><small class="ss-coins-lbl">ميزانية</small></span></header>' +
       tabs + body + '</main>',
       function () {
         el("ssBack").onclick = () => navBack(screenSeasonHub);
@@ -2440,6 +2440,16 @@
   }
 
   /* ---------- الأخبار ---------- */
+  /* نص خبر الجولة الحالية بيتحسب من openAt وقت العرض: العدّاد والخبر مايتناقضوش أبدًا. */
+  function newsItemText(items, index) {
+    const n = items[index];
+    if (!n) return "";
+    if (Number(n.round) > 0 && typeof EN.roundKickoffText === "function") {
+      const isLatestRoundNews = !items.slice(0, index).some(prev => Number(prev && prev.round) > 0);
+      if (isLatestRoundNews) return EN.roundKickoffText(S, n.round);
+    }
+    return n.text || "";
+  }
   function screenSeasonNews() {
     if (typeof _origPush === "function") _origPush(screenSeasonNews, "season-news");
     S = EN.load() || S;
@@ -2450,8 +2460,8 @@
       '<header class="ss-top"><button class="ss-back" id="ssBack" type="button">رجوع</button><h1>الأخبار</h1><span class="ss-top-sp"></span></header>' +
       ((offersIn || offersOut) ? '<button type="button" class="ss-offer-notice" id="ssOffersNotice">' + icon("tag") +
         '<span><b>عروض على لاعيبتك: ' + offersIn + '</b><small>تحديثات على عروضك: ' + offersOut + '</small></span><em>›</em></button>' : '') +
-      '<div class="ss-list">' + (items.length ? items.map(n =>
-        '<div class="ss-nitem"><span class="ss-nicon">' + icon(NEWS_ICON[n.icon] || "news") + '</span><div><p>' + esc2(n.text) + '</p>' +
+      '<div class="ss-list">' + (items.length ? items.map((n, i) =>
+        '<div class="ss-nitem"><span class="ss-nicon">' + icon(NEWS_ICON[n.icon] || "news") + '</span><div><p>' + esc2(newsItemText(items, i)) + '</p>' +
         '<small>' + new Date(num(n.t)).toLocaleString("ar-EG", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) + '</small></div></div>'
       ).join("") : '<p class="ss-empty">مفيش أخبار لسه</p>') + '</div></main>',
       () => {

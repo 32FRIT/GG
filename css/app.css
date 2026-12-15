@@ -2694,12 +2694,16 @@
       font-variant-numeric: tabular-nums
     }
 
-    .star-keeper-cover { display:flex;align-items:center;justify-content:center;min-height:126px;direction:ltr;overflow:hidden }
+    .star-keeper-cover { display:flex;align-items:center;justify-content:center;min-height:126px;direction:ltr;overflow:hidden;
+      background:radial-gradient(ellipse at 50% 45%,rgba(46,224,138,.14),rgba(46,224,138,0) 72%) }
     .star-keeper-cover-card { position:relative;flex:0 1 46px;width:46px;max-width:34%;box-shadow:0 6px 15px rgba(0,0,0,.45) }
     .star-keeper-cover-card:first-child { transform:translateX(5px) rotate(-5deg) scale(.88) }
     .star-keeper-cover-card:nth-child(2) { z-index:1;transform:translateY(-5px) }
     .star-keeper-cover-card:last-child { transform:translateX(-5px) rotate(5deg) scale(.88) }
-    .star-keeper-cover-card.is-owned,.keeper-pack-row.is-owned { filter:grayscale(1);opacity:.42 }
+    /* الكارت اللي معاك بيتحدد بدرجة باهتة بس مش بيختفي: قبل كده كان grayscale + 42٪
+       فكان بيبان زي بقعة سودة على خلفية الحزمة الضلمة. */
+    .star-keeper-cover-card.is-owned,.keeper-pack-row.is-owned { filter:grayscale(.8);opacity:.58 }
+    .star-keeper-cover-card .fc { filter:brightness(1.1) saturate(1.05) }
     .star-keeper-pack-tile { width:100%;min-height:148px;display:grid;grid-template-columns:minmax(0,1fr) 145px;align-items:center;gap:8px;margin-top:14px;padding:12px;border:1px solid rgba(46,224,138,.4);border-radius:18px;background:linear-gradient(145deg,#123a26,#0d2418);text-align:right;cursor:pointer }
     .star-keeper-pack-tile-copy { display:grid;gap:6px }
     .star-keeper-pack-tile-copy b { font-size:17px }

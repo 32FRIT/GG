@@ -1055,9 +1055,13 @@
       let cardArt = x.art, swapAttr = "";
       /* كروت السوق بتاخد المصغرة؛ التشكيلة وفتح الكارت بيفضلوا على الصورة الأصلية. */
       const marketThumb = !!(cls && /market-player-card/.test(cls));
-      /* كروت السوق اللي ليها صورة لاعب شفافة بترندر بكارت الدرع (إطار/اسم/تقييم/لوجوهات من الداتا). */
-      const shieldFace = !!(cls && /market-player-card|pack-player-card/.test(cls));
-      if (shieldFace && shieldPhotoAvailable(x)) return shieldCardHTML(x, cls, extra);
+      /* كروت الدرع: إطار/اسم/تقييم/لوجوهات من الداتا + صورة اللاعب الشفافة.
+         قبل كده كان السوق والباك بس، فكروت الأيقونات (اللي مالهاش صورة كارت) كانت
+         بتطلع درع فاضي في التشكيلة والبنش وأضافي وفي البنش جوه الماتش.
+         دلوقتي: السوق/الباك زي ما هما + أي كارت من غير صورة أصلية وله صورة شفافة. */
+      const marketOrPack = !!(cls && /market-player-card|pack-player-card/.test(cls));
+      const shieldFace = (marketOrPack || !cardArt) && shieldPhotoAvailable(x);
+      if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);

@@ -780,6 +780,7 @@
       
 <button class="btn g sm" id="best-xi" type="button">أفضل تشكيلة</button>
       <button class="btn g sm" id="change-club-formation">الخطة · <span dir="ltr">${formationById(club.formation).id}</span></button>
+      <button class="btn g sm" id="squad-store" type="button" aria-label="أضافي اللاعبين">أضافي · <span dir="ltr">${loadClubStore().length}</span></button>
     </div>
     <div class="squad-pitch-actions">
       <button class="btn g sm" id="bench-toggle" aria-expanded="${showBench}"><svg class="sq-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 4L3 7l2 4.5 2.5-1V20h9V10.5l2.5 1L21 7l-5.5-3c-.6 1.3-1.8 2-3.5 2s-2.9-.7-3.5-2z"/></svg><span>${showBench ? "إخفاء الاحتياطي" : "الاحتياطي · 12"}</span></button>
@@ -813,6 +814,8 @@
         }
       };
       $("bench-toggle").onclick = () => { showBench = !showBench; screenMyTeam() };
+      /* أضافي بقى ليه زرار ثابت فوق، مش مستني حد يسحب شريط الاحتياطي لآخره. */
+      if ($("squad-store")) $("squad-store").onclick = () => screenClubStore();
       if ($("best-xi")) $("best-xi").onclick = openBestXIPreview;
       if ($("best-xi-apply")) $("best-xi-apply").onclick = function () {
         const preview = bestXIPreview;
