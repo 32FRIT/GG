@@ -38,7 +38,7 @@ begin
     on conflict (user_id, card_ref) do update
       set qty = public.gg_inventory.qty + 1, updated_at = now();
     delete from public.gg_card_tombstone where user_id = u and card_ref = p_card;
-    v_bal := public.gg_wallet_write(u, -v_price, 'market_buy', 'card_buy:' || p_card, u, 'player', null);
+    v_bal := public.gg_wallet_write(u, -v_price, 'market_purchase', 'card_buy:' || p_card, u, 'player', null);
   exception when others then
     if sqlerrm = 'insufficient' then
       return jsonb_build_object('status','insufficient','balance',(select coins from public.gg_wallets where user_id = u),'price',v_price);
@@ -78,7 +78,7 @@ begin
     on conflict (user_id, coach_ref) do update
       set qty = public.gg_coach_inventory.qty + 1, updated_at = now();
     delete from public.gg_coach_tombstone where user_id = u and coach_ref = c.name;
-    v_bal := public.gg_wallet_write(u, -v_price, 'market_buy', 'coach_buy:' || c.name, u, 'player', null);
+    v_bal := public.gg_wallet_write(u, -v_price, 'market_purchase', 'coach_buy:' || c.name, u, 'player', null);
   exception when others then
     if sqlerrm = 'insufficient' then
       return jsonb_build_object('status','insufficient','balance',(select coins from public.gg_wallets where user_id = u),'price',v_price);
