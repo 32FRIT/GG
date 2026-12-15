@@ -109,27 +109,61 @@
     }, function (e) { lastError = "network"; throw e; });
   }
 
+  function createMatchBody(squad, tactics, matchKey) {
+    return {action:"div_create",matchKey:matchKey,setup:{mode:"division",squad:{
+      lineup:squad.lineup.slice(),bench:squad.bench.slice(),
+      formation:squad.formation,coach:squad.coach
+    },tactics:tactics || null}};
+  }
+
+  function applyCreateTicket(r) {
+    liveMatch = {
+      matchKey:r.matchKey,seed:r.seed,engineVersion:r.engineVersion,
+      seq:0,minute:0,status:"active",opponent:r.opp || null,
+      snapshot:null,snapshotVersion:null,pendingCreate:null,pendingCommand:null
+    };
+    persistLiveMatch();
+    return r;
+  }
+
+  function sendPendingCreate() {
+    if (!liveMatch || !liveMatch.pendingCreate) return Promise.reject(new Error("no_pending_create"));
+    var pending = liveMatch.pendingCreate;
+    return callMatch(pending.body).then(function (r) {
+      return applyCreateTicket(r);
+    }, function (err) {
+      // Only definitive client/setup rejections discard the pending create.
+      if (err && ["bad_request","bad_setup","request_id_reused","not_signed_in"].indexOf(err.code) >= 0) {
+        liveMatch = null;
+        persistLiveMatch();
+      }
+      throw err;
+    });
+  }
+
   function createMatch(squad, tactics) {
     if (!squad || !Array.isArray(squad.lineup) || !Array.isArray(squad.bench)) {
       return Promise.reject(new Error("bad_setup"));
     }
-    var matchKey = (typeof crypto !== "undefined" && crypto.randomUUID)
-      ? crypto.randomUUID()
-      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (ch) {
-          var r = Math.random() * 16 | 0;
-          return (ch === "x" ? r : (r & 3 | 8)).toString(16);
-        });
-    return callMatch({
-      action:"div_create", matchKey:matchKey,
-      setup:{mode:"division",squad:{
-        lineup:squad.lineup.slice(),bench:squad.bench.slice(),
-        formation:squad.formation,coach:squad.coach
-      },tactics:tactics || null}
-    }).then(function (r) {
-      liveMatch = {matchKey:r.matchKey,seed:r.seed,engineVersion:r.engineVersion,seq:0,minute:0,status:"active",opponent:r.opp || null};
-      persistLiveMatch();
-      return r;
+    if (liveMatch && liveMatch.pendingCreate) return Promise.reject(new Error("pending_create_unresolved"));
+    if (liveMatch && liveMatch.status === "active") return Promise.reject(new Error("live_match_exists"));
+    var matchKey = newCommandId();
+    liveMatch = {
+      matchKey:matchKey,status:"creating",seq:0,minute:0,
+      pendingCreate:{body:createMatchBody(squad,tactics,matchKey)}
+    };
+    persistLiveMatch();
+    return sendPendingCreate().catch(function (err) {
+      if (err && (err.code === "network" || err.status >= 500 || !err.code)) {
+        return sendPendingCreate();
+      }
+      throw err;
     });
+  }
+
+  function retryPendingCreate() {
+    if (!liveMatch || !liveMatch.pendingCreate) return Promise.reject(new Error("no_pending_create"));
+    return sendPendingCreate();
   }
 
   function liveClock() {
@@ -231,7 +265,7 @@
 
   window.ggDivisionServer = {
     ready: ready, boot: boot, global: global, play: play, finish: finish, claim: claim,
-    createMatch:createMatch, clock:liveClock, command:liveCommand, retryPendingCommand:retryPendingCommand,
+    createMatch:createMatch, retryPendingCreate:retryPendingCreate, clock:liveClock, command:liveCommand, retryPendingCommand:retryPendingCommand,
     pause:livePause, resume:liveResume, finishLive:liveFinish, abandon:liveAbandon, clearLiveMatch:clearLiveMatch,
     matchState:function(){return liveMatch ? Object.assign({},liveMatch) : null;},
     logChange: logChange, takeLog: takeLog, clearLog: clearLog,
