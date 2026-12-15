@@ -119,6 +119,9 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
           typeof command.out === 'string' && typeof command.inn === 'string') entry = {k:'sub',out:command.out,inn:command.inn};
       else if (command.k === 'swap' && exact(command, ['k','a','b']) &&
           typeof command.a === 'string' && typeof command.b === 'string') entry = {k:'swap',a:command.a,b:command.b};
+      else if (command.k === 'pen' && exact(command, ['k','who']) &&
+          typeof command.who === 'string' && command.who.length > 0 && command.who.length <= 80)
+        entry = {k:'pen',who:command.who};
       else return fail('bad_command');
 
       const {data: row, error} = await db.from('gg_live_division_match')
@@ -157,6 +160,17 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         {mode:'division',squad:row.home,tactics:row.home.tactics ?? null},
         row.away,Number(row.seed)
       );
+      if (entry.k === 'pen') {
+        const current = replayDivision(createDivision(
+          {mode:'division',squad:row.home,tactics:row.home.tactics ?? null},
+          row.away,Number(row.seed)
+        ),log,clock.minute);
+        const penaltyForHome = current.ok && current.snapshot.events.some(event =>
+          event.type === 'pen' && event.m === clock.minute && event.mine === true);
+        const takerOnPitch = current.ok && current.snapshot.home.players.some(player =>
+          player && player.n === entry.who);
+        if (!penaltyForHome || !takerOnPitch) return fail('penalty_choice_unavailable');
+      }
       const preview = replayDivision(game,[...log,candidate],clock.minute);
       if (!preview.ok || preview.problems.length) return fail('illegal_command');
       const {data: accepted, error: appendError} = await db.rpc('gg_division_append_command', {
@@ -184,6 +198,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       };
       const awaySetup = {
         lineup: away.players.map(card => card.id),
+        bench: away.benchPlayers.map(card => card.id),
         formation: away.formation,
         coach: away.coach.n
       };
@@ -271,6 +286,6 @@ function divisionTicket(row) {
     matchKey: row.match_key,
     seed: Number(row.seed),
     engineVersion,
-    opp: {lineup: away.lineup, formation: away.formation, coach: away.coach}
+    opp: {lineup: away.lineup, bench: away.bench, formation: away.formation, coach: away.coach}
   };
 }
