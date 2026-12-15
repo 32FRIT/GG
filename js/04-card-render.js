@@ -1148,7 +1148,10 @@
     }
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
-      const photo = shieldPhotoOf(x);
+      /* shieldPhotoOf بيرجع مسار لكل لاعب، واللي بيأكد إن الصورة المقطوعة موجودة فعلًا
+         هو المانيفست (shieldPhotoAvailable). مش موجودة؟ بنستخدم كارت الصورة نفسه. */
+      const cutPhoto = shieldPhotoAvailable(x);
+      const photo = cutPhoto ? shieldPhotoOf(x) : "";
       /* مفيش صورة مقطوعة للاعب؟ بناخد كارت الصورة نفسه كطبقة وش جوّا الدرع،
          بدل ما الدرع يطلع بشريط الاستاد من غير وش. */
       const artPhoto = (!photo && x && x.art) ? x.art : "";
