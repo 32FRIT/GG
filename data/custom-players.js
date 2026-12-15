@@ -10647,7 +10647,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-michel-platini.webp",
+    "id":"custom-michel-platini",
     "noTop": true,
     "stats": {
       "atk": 85,
@@ -10678,7 +10678,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-mesut-ozil.webp",
+    "id":"custom-mesut-ozil",
     "noTop": true,
     "stats": {
       "atk": 80,
@@ -10710,7 +10710,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-jay-jay-okocha.webp",
+    "id":"custom-jay-jay-okocha",
     "noTop": true,
     "stats": {
       "atk": 81,
@@ -10740,7 +10740,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-javier-mascherano.webp",
+    "id":"custom-javier-mascherano",
     "noTop": true,
     "stats": {
       "atk": 50,
@@ -10771,7 +10771,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-ivan-rakitic.webp",
+    "id":"custom-ivan-rakitic",
     "noTop": true,
     "stats": {
       "atk": 79,
@@ -10799,7 +10799,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-essam-el-hadary.webp",
+    "id":"custom-essam-el-hadary",
     "noTop": true,
     "stats": {
       "atk": 11,
@@ -10829,7 +10829,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-dani-alves.webp",
+    "id":"custom-dani-alves",
     "noTop": true,
     "stats": {
       "atk": 50,
@@ -10892,7 +10892,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-david-villa.webp",
+    "id":"custom-david-villa",
     "noTop": true,
     "stats": {
       "atk": 89,
@@ -11156,7 +11156,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-mohamed-elneny.webp",
+    "id":"custom-mohamed-elneny",
     "noTop": true,
     "stats": {
       "atk": 67,
@@ -11219,7 +11219,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-karim-benzema.webp",
+    "id":"custom-karim-benzema",
     "noTop": true,
     "stats": {
       "atk": 92,
@@ -11250,7 +11250,7 @@ window.GG_CUSTOM_PLAYERS = [
     "suggestedPrice": null,
     "rarity": "icon",
     "isIcon": true,
-    "art": "./assets/custom-cards/custom-eden-hazard.webp",
+    "id":"custom-eden-hazard",
     "noTop": true,
     "stats": {
       "atk": 82,
@@ -47529,7 +47529,7 @@ window.GG_CUSTOM_PLAYERS = [
   {"n": "Zakaria El Ouahdi", "ar": "زكريا الواحدي","p": "D","role": "RB","alt": [],"nat": "Morocco","era": "C","r": 78,"ea_fc27": 78,"price": 950000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 40,"mid": 57,"def": 78,"gk": 3},"art": "./assets/custom-cards/custom-zakaria-el-ouahdi-hsv.webp","noTop": true,"isCustom": true,"club": "Hamburger SV","league": "Bundesliga","age":24,"history":[{"c":"Rupel Boom","from":2020,"to":2021},{"c":"RWDM Brussels","from":2021,"to":2023},{"c":"Genk","from":2023,"to":2026},{"c":"Hamburger SV","from":2026,"to":null}]},
   {"n": "David Møller Wolfe", "ar": "دافيد مولر فولف","p": "D","role": "LB","alt": [],"nat": "Norway","era": "C","r": 73,"ea_fc27": 73,"price": 220000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 35,"mid": 52,"def": 73,"gk": 1},"art": "./assets/custom-cards/custom-david-m-ller-wolfe-hsv.webp","noTop": true,"isCustom": true,"club": "Hamburger SV","league": "Bundesliga","age":24,"history":[{"c":"Bergen Nord","from":2017,"to":2019},{"c":"Åsane","from":2020,"to":2020},{"c":"Brann","from":2020,"to":2023},{"c":"AZ","from":2023,"to":2025},{"c":"Wolverhampton Wanderers","from":2025,"to":2026},{"c":"Hamburger SV","from":2026,"to":null}]},
   {"n": "Pierre-Emerick Aubameyang", "ar": "بيير إيميريك أوباميانج","p": "F","role": "ST","alt": [],"nat": "Gabon","era": "C","r": 79,"ea_fc27": 79,"price": 1560000,"suggestedPrice": null,"rarity": "silver","isIcon": false,"stats": {"atk": 81,"mid": 70,"def": 34,"gk": 2},"art": "./assets/custom-cards/custom-pierre-emerick-aubameyang-dep.webp","noTop": true,"isCustom": true,"club": "Deportivo La Coruña","league": "LaLiga 2","age":37,"history":[{"c":"Dijon","from":2008,"to":2009},{"c":"AC Milan","from":2008,"to":2011},{"c":"Lille","from":2009,"to":2010},{"c":"Monaco","from":2010,"to":2011},{"c":"Saint-Étienne","from":2011,"to":2013},{"c":"Borussia Dortmund","from":2013,"to":2018},{"c":"Arsenal","from":2018,"to":2022},{"c":"Barcelona","from":2022,"to":2022},{"c":"Chelsea","from":2022,"to":2023},{"c":"Marseille","from":2023,"to":2024},{"c":"Al-Qadsiah","from":2024,"to":2025},{"c":"Marseille","from":2025,"to":2026},{"c":"Deportivo A Coruña","from":2026,"to":null}]},
-  {"n": "John Terry", "ar": "جون تيري","p": "D","role": "CB","alt": [],"nat": "England","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 50,"mid": 67,"def": 88,"gk": 13},"art": "./assets/custom-cards/custom-john-terry-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null,"history":[{"c":"Chelsea","from":1998,"to":2017},{"c":"Nottingham Forest","from":2000,"to":2000},{"c":"Aston Villa","from":2017,"to":2018}]},
+  {"n": "John Terry", "ar": "جون تيري","p": "D","role": "CB","alt": [],"nat": "England","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 50,"mid": 67,"def": 88,"gk": 13},"id":"custom-john-terry-icon","noTop": true,"isCustom": true,"club": null,"league": null,"history":[{"c":"Chelsea","from":1998,"to":2017},{"c":"Nottingham Forest","from":2000,"to":2000},{"c":"Aston Villa","from":2017,"to":2018}]},
   {"n": "Gonzalo Higuaín", "ar": "جونزالو هيغواين","p": "F","role": "ST","alt": [],"nat": "Argentina","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-gonzalo-higuain-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null,"history":[{"c":"River Plate","from":2005,"to":2007},{"c":"Real Madrid","from":2007,"to":2013},{"c":"Napoli","from":2013,"to":2016},{"c":"Juventus","from":2016,"to":2020},{"c":"AC Milan","from":2018,"to":2019},{"c":"Chelsea","from":2019,"to":2019},{"c":"Inter Miami","from":2020,"to":2022}]},
   {"n": "Michael Ballack", "ar": "مايكل بالاك","p": "M","role": "CM","alt": ["CAM","CDM"],"nat": "Germany","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 81,"mid": 89,"def": 66,"gk": 13},"art": "./assets/custom-cards/custom-michael-ballack-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null,"history":[{"c":"Chemnitzer FC","from":1995,"to":1997},{"c":"1. FC Kaiserslautern","from":1997,"to":1999},{"c":"Bayer Leverkusen","from":1999,"to":2002},{"c":"Bayern Munich","from":2002,"to":2006},{"c":"Chelsea","from":2006,"to":2010},{"c":"Bayer Leverkusen","from":2010,"to":2012}]},
   {"n": "Jürgen Klinsmann", "ar": "يورجن كلينسمان","p": "F","role": "ST","alt": [],"nat": "Germany","era": "L","r": 88,"ea_fc27": 88,"price": 3480000,"suggestedPrice": null,"rarity": "icon","isIcon": true,"stats": {"atk": 90,"mid": 79,"def": 43,"gk": 11},"art": "./assets/custom-cards/custom-jurgen-klinsmann-icon.webp","noTop": true,"isCustom": true,"club": null,"league": null,"history":[{"c":"Stuttgarter Kickers","from":1981,"to":1984},{"c":"VfB Stuttgart","from":1984,"to":1989},{"c":"Inter Milan","from":1989,"to":1992},{"c":"Monaco","from":1992,"to":1994},{"c":"Tottenham Hotspur","from":1994,"to":1995},{"c":"Bayern Munich","from":1995,"to":1997},{"c":"Sampdoria","from":1997,"to":1998},{"c":"Tottenham Hotspur","from":1997,"to":1998},{"c":"Orange County Blue Star","from":2003,"to":2003}]},
