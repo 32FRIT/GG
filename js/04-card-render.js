@@ -1032,6 +1032,32 @@
 .bench-slot .fc.shield-card{width:81.3%}
 .choice-card .fc.shield-card{width:90.4%}
 .fcwrap > .fc.shield-card{width:90.4%}
+/* ===== كارت السبيشال (وش التركواز) =====
+   نفس منطق الجولد: الوش التركواز للكروت اللي ليها صورة مقصوصة بس، واللي من غير
+   صورة بيفضل على الكارت الأحمر المطبوخ. النصوص كلها فاتحة على خلفية غامقة. */
+.fc.shield-card.r-special .shf-band{display:none}
+.fc.shield-card.r-special .shf-photo{left:12%;width:76%;top:18.5%;height:57%;overflow:hidden}
+.fc.shield-card.r-special .shf-photo img{width:100%;height:auto;left:0;top:0}
+.fc.shield-card.r-special .shf-rating{left:16%;top:21.5%;font-size:12.5cqw;letter-spacing:.01em;
+  background:none;-webkit-text-fill-color:#f2fffd;color:#f2fffd;text-shadow:0 .22cqw .55cqw rgba(0,24,22,.9)}
+.fc.shield-card.r-special .shf-pos{left:24%;top:33.5%;transform:translateX(-50%);text-align:center;
+  white-space:nowrap;font-size:4.6cqw;font-weight:900;color:#d9fff8;letter-spacing:.01em;
+  text-shadow:0 .16cqw .4cqw rgba(0,24,22,.95)}
+.fc.shield-card.r-special .shf-alts{right:13.5%;left:auto;top:21.5%;transform:none;flex-direction:column;gap:1cqw}
+.fc.shield-card.r-special .shf-alts span{width:auto;height:auto;border:.22cqw solid #6ff0d8;border-radius:2cqw;
+  background:rgba(0,42,38,.78);color:#eafffb;font-size:2.5cqw;font-weight:900;padding:.55cqw 1.2cqw}
+.fc.shield-card.r-special .shf-name{top:77.2%;font-size:6.2cqw;font-weight:900;color:#f4fffd;
+  text-shadow:0 .25cqw .55cqw rgba(0,22,20,.95),0 0 .3cqw rgba(0,0,0,.85)}
+.fc.shield-card.r-special .shf-name.len-2{font-size:5.9cqw}
+.fc.shield-card.r-special .shf-name.len-3{font-size:5cqw}
+.fc.shield-card.r-special .shf-stats .st{top:84.2%}
+.fc.shield-card.r-special .shf-stats .st b{font-size:4.6cqw;color:#f4fffd;text-shadow:0 .18cqw .4cqw rgba(0,22,20,.9)}
+.fc.shield-card.r-special .shf-stats .st i{font-size:1.95cqw;color:#bff3ea;margin-top:.45cqw;letter-spacing:.05em}
+.fc.shield-card.r-special .shf-stats .sep{top:83.8%;height:5.4%;
+  background:linear-gradient(180deg,rgba(150,255,235,.15),rgba(150,255,235,.8),rgba(150,255,235,.15))}
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:91%;justify-content:center;gap:2.2cqw}
+.fc.shield-card.r-special .shf-logos img{height:4.6cqw;width:auto;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
 .fc.shield-card.r-gold .shf-alts{display:flex;right:auto;left:20%;top:34.2%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:1.2cqw}
@@ -1108,7 +1134,7 @@
       const lgName = x.league || rec.league || "";
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
       const leagueFile = (!bw && (legend || goldFace) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
-      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}">
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
