@@ -3,7 +3,7 @@
    الكود (shell) بيتبدّل مع كل نسخة. الصور في كاش منفصل عمره طويل ومبيتمسحش. */
 /* إشعارات الدفع: ملف منفصل عشان سكربت البناء مايلمسوش. لو فشل تحميله اللعبة بتشتغل عادي. */
 try { importScripts("./push-sw.js"); } catch (e) { }
-const SHELL_VERSION = "f92f95d3";
+const SHELL_VERSION = "9414b5c5";
 const CACHE = "gg-shell-" + SHELL_VERSION;
 const IMAGE_CACHE = "gg-images-v1";
 const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من assetManager وبعدين يتمسح */
@@ -77,6 +77,7 @@ const SHELL = [
   "./js/14-tabbar.js",
   "./js/15a-myleague-engine.js",
   "./js/15b-myleague.js",
+  "./js/98-market-design.js",
   "./assets/icons/icon-180.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
