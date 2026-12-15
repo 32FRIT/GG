@@ -993,14 +993,70 @@
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
 .fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
-.fc.shield-card.r-legendary .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}`;
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}
+/* ===== كارت السبشيال =====
+   نفس قواعد اللجندري بالحرف على وش الدرع الأخضر/الذهبي: نفس مقاس الراس
+   (30.7% من ارتفاع الكارت)، الرقم والمركز بعيدين عن الإطار والمركز في النص
+   تحت الرقم، والصف اللي تحت علم | دوري | نادي من غير أي بلاطة أو بوردر. */
+.fc.shield-card.r-special .shf-photo{left:12.7%;width:74.7%;top:22%;height:52%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 88%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 88%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-special .shf-band{top:61%;height:14%}
+.fc.shield-card.r-special .shf-rating{left:16%;top:21.7%;font-size:13.6cqw;
+  background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
+  filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
+.fc.shield-card.r-special .shf-pos{left:23.3%;top:32.7%;transform:translateX(-50%);text-align:center;white-space:nowrap;
+  font-size:6.6cqw;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
+.fc.shield-card.r-special .shf-alts{right:14.5%;top:22.5%}
+.fc.shield-card.r-special .shf-alts span{
+  background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
+  border:.24cqw solid rgba(232,238,255,.85);color:#fff;
+  box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-special .shf-name{top:66%;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
+.fc.shield-card.r-special .shf-stats .st{top:71.5%}
+.fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
+.fc.shield-card.r-special .shf-stats .sep{top:72.1%;
+  background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:77.5%;justify-content:center;gap:1.6cqw}
+.fc.shield-card.r-special .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-special .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}`;
       document.head.appendChild(st);
+    }
+    /* نفس مقاس الراس بالظبط في كل الفئات (30.7% من ارتفاع الكارت = 290px):
+       شباك صورة اللجندري عرضه 434 وشباك السبشيال 522.9، فبنحوّل نِسب الصورة من
+       شباك لشباك بدل ما نعمل مقاس تاني لكل كارت. الراس على وش السبشيال بتنزل
+       37 بكسل عشان تبقى جوّه الإطار. */
+    const SHIELD_WIN = {
+      legendary: { x: 132.3, y: 255.1, w: 434, h: 447.9 },
+      special: { x: 88.9, y: 207.9, w: 522.9, h: 491.4 }
+    };
+    const SPECIAL_HEAD_SHIFT = 37;
+    function shieldFitCSS(fit, special) {
+      const A = SHIELD_WIN.legendary;
+      const B = special ? SHIELD_WIN.special : A;
+      const w = parseFloat(fit.width) / 100 * A.w;
+      const x = A.x + parseFloat(fit.left) / 100 * A.w;
+      const y = A.y + parseFloat(fit.top) / 100 * A.h - (special ? SPECIAL_HEAD_SHIFT : 0);
+      return "left:" + ((x - B.x) / B.w * 100).toFixed(2) + "%;top:" + ((y - B.y) / B.h * 100).toFixed(2) +
+        "%;width:" + (w / B.w * 100).toFixed(2) + "%";
     }
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
       const photo = shieldPhotoOf(x);
       const fit = SHIELD_PHOTO_FIT[x.n];
-      const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
+      /* كارت اللجندري: وش الدرع البنفسجي/الذهبي · كارت السبشيال: وش الدرع الأخضر/الذهبي.
+         الاتنين بنفس القواعد، والفرق بس مكان شباك الصورة على الوش. */
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      const special = x.rarity === "special" && !x.isIcon;
+      const fitCSS = fit ? shieldFitCSS(fit, special) : "";
       /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
       const bw = x.rarity === "icon" || x.isIcon;
       /* كروت السوق بتبعت جزء من الداتا بس، فبنكمّل باقي الحقول من سجل اللاعب الأصلي
@@ -1026,13 +1082,12 @@
         `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
         seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
       /* كارت اللجندري: وش الدرع البنفسجي/الذهبي (نفس وش كارت نيمار المعتمد) مش وش الهيرو */
-      const legend = x.rarity === "legendary" && !x.isIcon;
-      const faceSrc = legend ? SHIELD_FACE.legendary : SHIELD_FACE.hero;
+      const faceSrc = legend ? SHIELD_FACE.legendary : (special ? SHIELD_FACE.special : SHIELD_FACE.hero);
       /* شعار الدوري (كارت اللجندري بس) من حقل league، بترتيب كارت نيمار المعتمد: علم | دوري | نادي */
       const lgName = x.league || rec.league || "";
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
-      const leagueFile = (!bw && legend && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
-      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${cls || ""} ${extra || ""}">
+      const leagueFile = (!bw && (legend || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${cls || ""} ${extra || ""}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="854">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
