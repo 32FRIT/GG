@@ -256,7 +256,14 @@
           ggWalletAdoptServer(balance);
           return { ok: true, coins: balance, price: Number.isFinite(coins) && coins > 0 ? coins : fallback };
         })
-        .catch(error => ({ ok: false, message: ggCoinErrorText(error && (error.message || error)) }))
+        .catch(error => {
+          const msg = String((error && (error.message || error)) || "");
+          /* الدالة بترمي استثناء لـunknown_card (مش status)، فبنكمّل محلي */
+          if (/unknown_card|bad_card/i.test(msg)) {
+            return { ok: true, local: true, balance: null, price: price, uncatalogued: true };
+          }
+          return { ok: false, message: ggCoinErrorText(msg) };
+        })
         .then(out => { ggReleaseBusy = false; return out; });
     }
     /* مسار واحد لكل تخلي: السيرفر الأول، وبعدين apply(السعر, محلي؟) اللي بيشيل الكارت. */
