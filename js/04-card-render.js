@@ -1131,7 +1131,9 @@
           const holder = document.createElement("div");
           holder.innerHTML = cardHTML(rec, "formation-player-card", "", host ? host.getAttribute("data-role") : null);
           const fresh = holder.firstElementChild;
-          if (fresh) el.replaceWith(fresh);
+          /* بنستبدل بس لو الرسم الجديد طلع كارت درع فعلًا. كارت صورة (المسي/رونالدو)
+             بيفضل كارت صورة زي ما هو، فمش بنعيد إنشاءه ونخلي صورته تعيد التحميل. */
+          if (fresh && fresh.classList.contains("shield-card")) el.replaceWith(fresh);
         });
       } catch (e) { }
     }

@@ -8,7 +8,7 @@
     /* --- الإعدادات: عدّل الأرقام من هنا بس --- */
     /* حدود الفئات بالتقييم: منخفضة 80-83 · متوسطة 84-86 · عالية 87-90 · أسطورية 91 وأكتر (الرقم الحدودي بيروح للفئة الأعلى) */
     const SP_TIERS = {
-      low:    { name: "منخفضة", min: 0,  max: 84,  cls: "sp-low" },
+      low:    { name: "منخفضة", min: 80, max: 84,  cls: "sp-low" },
       mid:    { name: "متوسطة", min: 84, max: 87,  cls: "sp-mid" },
       high:   { name: "عالية",  min: 87, max: 91,  cls: "sp-high" },
       legend: { name: "أسطورية", min: 91, max: 100, cls: "sp-legend" }
