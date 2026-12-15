@@ -130,7 +130,6 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       if (error) throw error;
       if (!row) return fail('match_not_found');
       if (row.engine_version !== engineVersion) return fail('engine_changed');
-      if (row.status !== 'active') return fail('session_closed');
       const {data: clock, error: clockError} = await db.rpc('gg_division_clock_read',
         {p_owner: owner, p_match_key: body.matchKey});
       if (clockError) throw clockError;
@@ -152,6 +151,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         return {ok:true,matchKey:row.match_key,seq:replayed.data.seq,minute:replayed.data.minute,
           phase:clock.phase,paused:clock.paused,snapshot:current.snapshot};
       }
+      if (row.status !== 'active') return fail('session_closed');
       if (row.seq !== body.expectedSeq) return {...fail('stale_seq'),seq:row.seq};
       const log = normalizeLog(row.change_log || []);
       if (!log || log.length >= DIVISION_LOG_LIMIT) return fail('command_limit');
