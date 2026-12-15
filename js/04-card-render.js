@@ -1230,7 +1230,11 @@
       const artPhoto = (!photo && x && x.art) ? x.art : "";
       /* كروت الملعب بتتحمّل فورًا مش كسول: الملعب بيتفتح مرة واحدة والكارت لازم يكون جاهز. */
       const eager = /formation-player-card|pitch/.test(String(cls || ""));
-      const fit = SHIELD_PHOTO_FIT[x.n];
+      /* القصّة بتاعت الصورة بتتطبّق على اللجندري والسبيشال بس: كل واحد له شباك صورة
+         مختلف، والجولد له قواعد صورته في الـCSS. */
+      const faceLegend = x.rarity === "legendary" && !x.isIcon;
+      const faceSpecial = x.rarity === "special" && !x.isIcon;
+      const fit = (faceLegend || faceSpecial) ? SHIELD_PHOTO_FIT[x.n] : null;
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
       const bw = x.rarity === "icon" || x.isIcon;
