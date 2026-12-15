@@ -316,3 +316,13 @@ No gameplay source was changed in this continuation. Do not wire the live Divisi
 - Updated the mock to throw a simulated network error for the requested number of `div_command` attempts. The production adapter implementation was not weakened to make tests pass.
 - Corrected test fixture commit: `d8cc293b5cc79e14bcdee4d56ff95fb76b93a934`.
 - Re-run verification is pending; do not treat the retry tests as passed until the workflow completes successfully.
+
+
+## Final-whistle idempotency edge case (2026-12-15)
+
+- Found and fixed an ordering edge case in `div_command`: it previously rejected a retry at the final whistle before checking whether that exact commandId already had a durable receipt.
+- The service now resolves an existing idempotency receipt first; only a genuinely new command is rejected once the server clock is finished.
+- Added a service test that simulates an accepted command whose response is retried after minute 90 and verifies the original receipt is returned without a duplicate append.
+- Service fix: `6bf4b2b999e0ab6b0cf21b567a6642806524ec49`.
+- Service test: `e5927010c9f56affe41f8359feff39839a0511a7`.
+- Adapter retry test mock was corrected in `d8cc293b5cc79e14bcdee4d56ff95fb76b93a934`. The initial workflow attempt exposed the mock omission; the corrected test run has not yet been observed as successful.
