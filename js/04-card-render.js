@@ -1079,6 +1079,15 @@
    فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
+/* كارت الأيقون: لوحة الاسم المحروقة في الوش من 67.4% لـ81.5%، وفاصلها عند 72.7%.
+   الاسم في الجزء العلوي من اللوحة والأرقام في الجزء السفلي، بمسافة واضحة بينهم. */
+.fc.shield-card.r-icon .shf-name{top:67.6%;left:15%;right:15%;font-size:5.8cqw}
+.fc.shield-card.r-icon .shf-name.len-2{font-size:5.0cqw}
+.fc.shield-card.r-icon .shf-name.len-3{font-size:3.9cqw}
+.fc.shield-card.r-icon .shf-stats .st{top:74.6%}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:5.1cqw}
+.fc.shield-card.r-icon .shf-stats .st i{font-size:1.9cqw;margin-top:.5cqw}
+.fc.shield-card.r-icon .shf-stats .sep{top:75.1%;height:4.4%}
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
 .fc.shield-card.r-legendary .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
@@ -1120,14 +1129,14 @@
   background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
   border:.24cqw solid rgba(232,238,255,.85);color:#fff;
   box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
-.fc.shield-card.r-special .shf-name{top:65.7%;color:#ffeeb8;text-shadow:none;
+.fc.shield-card.r-special .shf-name{top:64.4%;color:#ffeeb8;text-shadow:none;
   background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
-.fc.shield-card.r-special .shf-stats .st{top:71.8%}
+.fc.shield-card.r-special .shf-stats .st{top:72.6%}
 .fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
-.fc.shield-card.r-special .shf-stats .sep{top:72.4%;
+.fc.shield-card.r-special .shf-stats .sep{top:73.2%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
 .fc.shield-card.r-special .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.2cqw;align-items:center}
 .fc.shield-card.r-special .shf-logos img{height:4.6cqw;width:5cqw;object-fit:contain;
