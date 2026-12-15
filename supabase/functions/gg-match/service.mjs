@@ -122,7 +122,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       else return fail('bad_command');
 
       const {data: row, error} = await db.from('gg_live_division_match')
-        .select('match_key, seed, engine_version, home, away, change_log, seq, status')
+        .select('match_key, seed, engine_version, home, away, change_log, seq, status, request_receipts')
         .eq('owner_id', owner).eq('match_key', body.matchKey).maybeSingle();
       if (error) throw error;
       if (!row) return fail('match_not_found');
@@ -132,6 +132,23 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         {p_owner: owner, p_match_key: body.matchKey});
       if (clockError) throw clockError;
       if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
+      const prior = row.request_receipts?.[body.commandId];
+      if (prior) {
+        const replayed = await db.rpc('gg_division_append_command', {
+          p_owner:owner, p_match_key:body.matchKey, p_expected_seq:body.expectedSeq,
+          p_request_id:body.commandId, p_command:entry, p_minute:clock.minute
+        });
+        if (replayed.error) throw replayed.error;
+        if (!replayed.data?.ok) return replayed.data || fail('command_rejected');
+        const game = createDivision(
+          {mode:'division',squad:row.home,tactics:row.home.tactics ?? null},
+          row.away,Number(row.seed)
+        );
+        const current = replayDivision(game,row.change_log || [],clock.minute);
+        if (!current.ok || current.problems.length) return fail('server_replay_rejected');
+        return {ok:true,matchKey:row.match_key,seq:replayed.data.seq,minute:replayed.data.minute,
+          phase:clock.phase,paused:clock.paused,snapshot:current.snapshot};
+      }
       if (row.seq !== body.expectedSeq) return {...fail('stale_seq'),seq:row.seq};
       const log = normalizeLog(row.change_log || []);
       if (!log || log.length >= DIVISION_LOG_LIMIT) return fail('command_limit');
