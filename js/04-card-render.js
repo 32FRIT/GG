@@ -620,8 +620,6 @@
     const SHIELD_PHOTO = {
       "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "custom-leo-messi-119h7h0": "assets/custom-cards/photo/messi.webp",
-      "custom-neymar-1e8cthh": "assets/custom-cards/photo/neymar.webp",
-      "Neymar": "assets/custom-cards/photo/neymar.webp",
       "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
       "Garrincha": "assets/custom-cards/photo/garrincha.webp",
       "Johan Cruyff": "assets/custom-cards/photo/johan-cruyff.webp",
@@ -793,10 +791,8 @@
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
-      "custom-cristiano-ronaldo-1falv0e": { left: "-5%", top: "0%", width: "110%" },
-      "custom-leo-messi-119h7h0": { left: "-5%", top: "0%", width: "110%" },
-      "custom-neymar-1e8cthh": { left: "-5%", top: "0%", width: "90%" },
-      "Neymar": { left: "-5%", top: "0%", width: "90%" },
+      "Cristiano Ronaldo": { left: "-18%", top: "0%", width: "136%" },
+      "Lionel Messi": { left: "-23%", top: "0%", width: "148%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -955,7 +951,9 @@
 /* ===== كارت اللجندري =====
    نفس وش كارت نيمار المعتمد: إطار بنفسجي/ذهبي، استاد وألعاب نارية، صورة ملونة،
    شعار النادي + العلم، ونفس أماكن التقييم والمراكز والاسم والأرقام. */
-.fc.shield-card.r-legendary .shf-photo{left:12%;width:78%;top:17%;height:49.6%}
+.fc.shield-card.r-legendary .shf-photo{left:18.9%;width:62%;top:27%;height:47.4%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%)}
 .fc.shield-card.r-legendary .shf-rating{
   left:19%;font-size:11cqw;
   background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
@@ -967,6 +965,9 @@
   background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
   border:.24cqw solid rgba(232,238,255,.85);color:#fff;
   box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-legendary .shf-name::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-1%;right:-1%;top:-22%;height:215%;border-radius:1.4cqw;
+  background:linear-gradient(180deg,rgba(6,8,16,.10) 0%,rgba(6,8,16,.62) 10%,rgba(6,8,16,.80) 42%,rgba(6,8,16,.84) 80%,rgba(6,8,16,.30) 100%)}
 .fc.shield-card.r-legendary .shf-name{color:#f7d97a;
   background-image:linear-gradient(180deg,#fff3c4 0%,#f7d97a 55%,#dfae4c 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
@@ -1002,8 +1003,11 @@
       /* شعار النادي جنب العلم (كروت الأيقون: علم بس) */
       const clubName = x.club || rec.club || "";
       const clubFile = (!bw && clubName && clubLogoAvailable(clubName)) ? `assets/clubs/${shieldSlug(clubName)}.webp` : "";
-      const altList = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : [])).slice(0, 3);
       const mainPos = x.role || rec.role || x.p || "";
+      /* كارت اللجندري بيعرض 3 بادجات دايماً زي كارت نيمار المعتمد: لو البدائل أقل من 3
+         بندخل المركز الأساسي معاهم عشان العمود يبقى كامل. */
+      const altsRaw = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
+      const altList = (altsRaw.length >= 3 ? altsRaw : [mainPos].concat(altsRaw)).slice(0, 3);
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
       const st = cardStatsOf(x);
       const stLabels = ["ATK", "MID", "DEF", "GK"];

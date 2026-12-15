@@ -102,7 +102,8 @@ window.GG_CUSTOM_PLAYERS = [
     "p": "F",
     "role": "ST",
     "alt": [
-      "LW"
+      "LW",
+      "RW"
     ],
     "nat": "Portugal",
     "era": "C",
@@ -1916,7 +1917,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [
       "RB"
     ],
-    "nat": "Brazil",
+    "nat": "Spain",
     "era": "L",
     "r": 92,
     "price": 5880000,
