@@ -1644,7 +1644,9 @@
     const base = (typeof findPlayer === "function") ? findPlayer(name) : null;
     const p = base ? Object.assign({}, base) : { n: name, r: 72, role: "", p: "M", nat: "", club: clubName || "", era: "C", art: null };
     if (Number.isFinite(rating)) p.r = rating;
-    return cardHTML(p, "squad-player-card", "", "");
+    /* ss-force-shield: كروت الملعب كلها بشكل الدرع حتى اللي ملهاش صورة لاعب،
+       بدل ما تطلع مستطيل غامق واسمها يتقص. */
+    return cardHTML(p, "squad-player-card ss-force-shield", "", "");
   }
 
   /* ملعب بكروت بنفس شكل ملعب «فريقي» (نفس الكلاسات والـCSS، عشان الخلفية والخانات تبقى واحدة) */

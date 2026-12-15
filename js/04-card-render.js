@@ -1213,7 +1213,7 @@
       const goldFaceCard = isGoldFaceCard(x);
       /* صف «أخطر ٣ لاعبين» في تقرير الخصم: كل الكروت بنفس شكل الدرع حتى اللي
          ملهاش صورة لاعب، عشان ما يبقاش كارت أطول من التاني ويتقص اسمه. */
-      const keysRowCard = /ss-keys-card/.test(String(cls || ""));
+      const keysRowCard = /ss-keys-card|ss-force-shield/.test(String(cls || ""));
       const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard) && shieldPhotoAvailable(x));
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
