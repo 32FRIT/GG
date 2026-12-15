@@ -949,7 +949,7 @@
   border:.28cqw solid #c3a35c;color:#efdcae;font-family:inherit;font-size:2.9cqw;font-weight:800;
   line-height:1;letter-spacing:.04em;
   box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.18)}
-.fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:69.4%;z-index:3;text-align:center;
+.fc.shield-card .shf-name{position:absolute;left:8%;right:8%;top:70.8%;z-index:3;text-align:center;
   font-family:inherit;font-size:7cqw;font-weight:800;line-height:1.06;direction:ltr;
   color:#5d4114;letter-spacing:0;
   /* مفيش طبقة ورا الاسم خلاص: النص بيقف على وش الكارت لوحده، فبنفصله بهالة فاتحة خفيفة على الحروف */
@@ -1022,7 +1022,7 @@
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
   white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
-.fc.shield-card.r-gold .shf-name{top:68.85%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+.fc.shield-card.r-gold .shf-name{top:70.6%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
   text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
 .fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
 .fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
