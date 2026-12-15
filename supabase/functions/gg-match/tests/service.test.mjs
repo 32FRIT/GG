@@ -195,3 +195,25 @@ Deno.test("division abandonment is server-owned and rejects a client-supplied re
   assertEquals(abandoned.status,"abandoned");
   assertEquals(state.updates[0].status,"abandoned");
 });
+
+Deno.test("division rejects commands after the authoritative final whistle", async () => {
+  const {db,state} = fakeDb({minute:90,phase:"finished"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_command",matchKey:key,expectedSeq:0,
+    commandId:"66666666-6666-4666-8666-666666666666",
+    command:{k:"tac",g:"press",v:"high"}
+  });
+  assertEquals(result.error,"match_finished");
+  assertEquals(state.appended,undefined);
+});
+
+Deno.test("division cannot be abandoned after full time to evade finalization", async () => {
+  const {db,state} = fakeDb({minute:90,phase:"finished"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_abandon",matchKey:key
+  });
+  assertEquals(result.error,"match_finished_requires_finish");
+  assertEquals(state.updates.length,0);
+});
