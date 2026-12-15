@@ -821,6 +821,51 @@
        القديم بالكامل، ومفيش أي طلب لصورة ناقصة يعني مفيش 404 في الكونسول. */
     /* مش كل الصور نص-جسم: بعضها لقطة كاملة، فكل صورة ليها قصّة (إزاحة وتكبير) عشان الراس
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
+    /* قصّة كروت الأيقونة: الراس تبدأ على 355px من أول كارت 700x854 (تحت المركز اللي على
+       الملعب)، وعرضها 110px، فبتطلع بنفس الحجم في كل الكروت. بتتحسب من صندوق الراس
+       في الصورة بقناة الشفافية (أداة _render/iconfit.py)، واللي صندوقه غلط بيتظبط بإيد. */
+    const SHIELD_PHOTO_FIT_ICON = {
+      "Diego Armando Maradona": { left: "12.80%", top: "33.43%", width: "76.97%" },
+      "Pelé": { left: "-31%", top: "-28%", width: "149%" },
+      "Ronaldo": { left: "-1.94%", top: "33.43%", width: "104.76%" },
+      "Zinedine Zidane": { left: "-47.78%", top: "33.43%", width: "139.68%" },
+      "Ronaldinho": { left: "-45%", top: "24%", width: "200%" },
+      "Franz Beckenbauer": { left: "11.32%", top: "33.43%", width: "96.70%" },
+      "Garrincha": { left: "15.17%", top: "19.97%", width: "101.93%" },
+      "Johan Cruyff": { left: "-5.67%", top: "20.15%", width: "107.76%" },
+      "Paolo Maldini": { left: "5.48%", top: "22.36%", width: "89.80%" },
+      "Ashley Cole": { left: "2.47%", top: "22.90%", width: "91.99%" },
+      "Bobby Charlton": { left: "13.74%", top: "21.51%", width: "96.70%" },
+      "Ferenc Puskás": { left: "25.34%", top: "23.74%", width: "52.38%" },
+      "Gerd Müller": { left: "-0.04%", top: "22.07%", width: "99.25%" },
+      "Gianluigi Buffon": { left: "-22.40%", top: "16.83%", width: "134.69%" },
+      "Iniesta": { left: "-18.30%", top: "16.83%", width: "145.05%" },
+      "Cafu": { left: "1.68%", top: "20.98%", width: "94.29%" },
+      "Carlos Alberto": { left: "-7.77%", top: "19.76%", width: "110.92%" },
+      "Franco Baresi": { left: "0.79%", top: "22.07%", width: "99.25%" },
+      "Marco van Basten": { left: "-4.29%", top: "19.34%", width: "114.29%" },
+      "Alessandro Nesta": { left: "-6.85%", top: "33.43%", width: "110.92%" },
+      "Oliver Kahn": { left: "-6.19%", top: "21.35%", width: "114.29%" },
+      "Sergio Busquets": { left: "-21.01%", top: "17.44%", width: "139.68%" },
+      "Sergio Ramos": { left: "-6.77%", top: "19.50%", width: "121.66%" },
+      "Roberto Baggio": { left: "6.79%", top: "22.86%", width: "85.71%" },
+      "Cha Bum Kun": { left: "-10.69%", top: "19.69%", width: "130.05%" },
+      "Pepe": { left: "8.79%", top: "22.36%", width: "83.81%" },
+      "Roberto Carlos": { left: "2.44%", top: "21.19%", width: "99.25%" },
+      "Ruud Gullit": { left: "-9.19%", top: "19.04%", width: "125.71%" },
+      "Xavi Hernández": { left: "-23.86%", top: "17.93%", width: "125.71%" },
+      "Zico": { left: "7.18%", top: "21.81%", width: "94.29%" },
+      "Zlatan Ibrahimović": { left: "-7.14%", top: "19.34%", width: "114.29%" },
+      "Alessandro Del Piero": { left: "11.04%", top: "23.05%", width: "78.57%" },
+      "Andrea Pirlo": { left: "-3.88%", top: "20.15%", width: "107.76%" },
+      "Bobby Moore": { left: "5.48%", top: "21.57%", width: "89.80%" },
+      "Iker Casillas": { left: "-0.38%", top: "20.73%", width: "110.92%" },
+      "Dennis Bergkamp": { left: "13.64%", top: "24.96%", width: "73.95%" },
+      "George Best": { left: "12.83%", top: "24.49%", width: "72.53%" },
+      "Ricardo Kaká": { left: "-7.77%", top: "21.71%", width: "110.92%" },
+      "Kenny Dalglish": { left: "-48%", top: "16%", width: "155%" },
+      "Karl-Heinz Rummenigge": { left: "9.49%", top: "22.36%", width: "83.81%" },
+    };
     const SHIELD_PHOTO_FIT = {
       /* كروت السبيشال: نفس قاعدة اللجندري (الراس 30.7% من ارتفاع الكارت)،
          محوّلة لشباك صورة السبيشال على وشه. */
@@ -1090,8 +1135,6 @@
 .fc.shield-card.r-icon .shf-stats .st i{font-size:1.9cqw;margin-top:.5cqw}
 .fc.shield-card.r-icon .shf-stats .sep{top:75.1%;height:4.4%}
 /* الأيقونة: الموضع تحت التقييم لازم يبقى على مساحة فاضية، والصورة تبدأ بعده */
-.fc.shield-card.r-icon .shf-photo{top:38.6%;height:28.8%}
-.fc.shield-card.r-icon .shf-photo img{transform:scale(1.1);transform-origin:50% 6%}
 .fc.shield-card.r-icon .shf-pos{top:34.6%}
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:78.8%;justify-content:center;gap:.9cqw;align-items:center}
 .fc.shield-card.r-legendary .shf-logos img{height:4.0cqw;width:4.4cqw;object-fit:contain;
@@ -1249,7 +1292,11 @@
          مختلف، والجولد له قواعد صورته في الـCSS. */
       const faceLegend = x.rarity === "legendary" && !x.isIcon;
       const faceSpecial = x.rarity === "special" && !x.isIcon;
-      const fit = (faceLegend || faceSpecial) ? SHIELD_PHOTO_FIT[x.n] : null;
+      /* كروت الأيقونة ليها خريطة قصّة منفصلة: شباكها أوسع والراس لازم تبدأ تحت المركز
+         وتطلع بنفس الحجم في كل الكروت. لو اللاعب مش في الخريطة بنرجع للخريطة العامة. */
+      const fit = (x.rarity === "icon" || x.isIcon)
+        ? (SHIELD_PHOTO_FIT_ICON[x.n] || SHIELD_PHOTO_FIT[x.n] || null)
+        : (faceLegend || faceSpecial) ? SHIELD_PHOTO_FIT[x.n] : null;
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
       const bw = x.rarity === "icon" || x.isIcon;
