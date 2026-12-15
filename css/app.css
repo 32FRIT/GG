@@ -1887,6 +1887,9 @@
     }
     .fc:has(.fc-card-art.is-loaded) .fc-art-ph { animation: none; }
     .fc.has-card-art .fc-card-art { background: transparent; animation: none; z-index: 1; }
+    /* كارت محروق كامل (زي كارت نيمار المعتمد): مفيش بليسيهولدر تحت الصورة،
+       عشان الشفافية حوالين الإطار متطلعش مستطيل غامق */
+    .fc.baked-card .fc-art-ph { display: none; }
     .fc-card-art.is-broken { display: none; }
     @media (prefers-reduced-motion: reduce) { .fc-art-ph { animation: none; } }
 

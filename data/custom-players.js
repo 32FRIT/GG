@@ -1,5 +1,5 @@
 window.GG_CUSTOM_PLAYERS = [
-  {
+  {"id": "custom-leo-messi-119h7h0",
     "n": "Lionel Messi", "ar": "ليونيل ميسي",
     "p": "M",
     "role": "CAM",
@@ -117,6 +117,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 50,
       "gk": 10
     },
+    "id": "custom-cristiano-ronaldo-1falv0e",
     "art": "./assets/custom-cards/custom-cristiano-ronaldo-1falv0e.webp", "noTop": true,
     "isCustom": true,
     "club": "Al Nassr",
@@ -126,6 +127,7 @@ window.GG_CUSTOM_PLAYERS = [
   },
   {
     "n": "Neymar", "ar": "نيمار",
+    "id": "custom-neymar-1e8cthh",
     "p": "F",
     "role": "LW",
     "alt": [
@@ -146,7 +148,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 40,
       "gk": 9
     },
-    "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp",
     "isCustom": true,
     "club": "Santos",
     "league": "Brasileirão Série A",
@@ -1915,7 +1917,7 @@ window.GG_CUSTOM_PLAYERS = [
     "alt": [
       "RB"
     ],
-    "nat": "Brazil",
+    "nat": "Spain",
     "era": "L",
     "r": 92,
     "price": 5880000,
