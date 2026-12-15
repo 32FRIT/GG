@@ -760,7 +760,7 @@
     const PACK_STADIUM_ART = { r80:"assets/pack-stadium/stadium-plain.webp", r82:"assets/pack-stadium/stadium-plain.webp", r85:"assets/pack-stadium/stadium-plain.webp",
       r90:"assets/pack-stadium/stadium-neon.webp", r92:"assets/pack-stadium/stadium-neon.webp",
       g90:"assets/pack-stadium/stadium-plain.webp", g91:"assets/pack-stadium/stadium-plain.webp", g93:"assets/pack-stadium/stadium-neon.webp" };
-    const PACK_STADIUM_TIER = { r80:"pkb-tier-bronze", r82:"pkb-tier-silver", r85:"pkb-tier-gold",
+    const PACK_STADIUM_TIER = { r80:"pkb-tier-silver", r82:"pkb-tier-silver", r85:"pkb-tier-gold",
       r90:"pkb-tier-special", r92:"pkb-tier-legendary",
       g90:"pkb-tier-special", g91:"pkb-tier-legendary", g93:"pkb-tier-icon" };
     function packArtVariant() {
