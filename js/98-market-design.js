@@ -1,6 +1,5 @@
-/* ================= MARKET DESIGN · 98-market-design.js =================
-   شكل السوق الافتراضي بقى شكل الكيت (4). التصميمات 1 و 2 و 3 اتلغت، وبتفضل
-   متاحة للمقارنة بس لو حد فتح الصفحة بـ ?mkd=1|2|3.
+/* ================= MARKET DESIGN LAB · 98-market-design.js =================
+   محلي بس — مش مرفوع ولا بيتحمّل من غير ?mkd=1|2|3
    بياخد نفس شاشة السوق الحقيقية (نفس الداتا ونفس الكروت) وبيعيد ترتيب
    الهيدر والفلاتر بس، من غير أي لمسة على وش الكارت. */
 (function () {
@@ -165,59 +164,116 @@ html[data-mkd="3"] .player-market-card .market-price.owned{color:var(--ac);borde
     /* ============ 4 · كيت طارق ============ */
     "4": `
 html[data-mkd="4"] #app{padding-left:14px;padding-right:14px}
-html[data-mkd="4"] body,html[data-mkd="4"]{background:#050d14}
-html[data-mkd="4"] .market-sticky{padding-top:calc(12px + var(--sat));margin:calc(-14px - var(--sat)) 0 0;padding-bottom:6px;background:linear-gradient(180deg,#071320,#050d14 92%);border-bottom:1px solid rgba(120,180,200,.12)}
-html[data-mkd="4"] .kit-top{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+html[data-mkd="4"],html[data-mkd="4"] body{background:#04101a url(assets/market-kit/stadium.png) center top/cover no-repeat;background-attachment:fixed}
+html[data-mkd="4"] body::before{display:none}
+html[data-mkd="4"] .market-sticky{padding-top:calc(12px + var(--sat));margin:calc(-14px - var(--sat)) 0 0;padding-bottom:6px;background:transparent;border-bottom:0}
+html[data-mkd="4"] .kit-top{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 html[data-mkd="4"] .kit-title{display:flex;justify-content:flex-start}
 html[data-mkd="4"] .kit-title .l{display:block;min-width:0}
-html[data-mkd="4"] .kit-title .pos{font-size:31px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.4px;text-shadow:0 3px 10px rgba(0,0,0,.65)}
-html[data-mkd="4"] .kit-pills{display:flex;gap:8px;justify-content:flex-end}
-html[data-mkd="4"] .kit-pill{direction:rtl;display:inline-flex;align-items:center;gap:7px;height:35px;padding:0 5px 0 12px;border-radius:999px;
+html[data-mkd="4"] .kit-title .pos{font-size:29px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.4px;text-shadow:0 3px 10px rgba(0,0,0,.65)}
+html[data-mkd="4"] .kit-pills{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+html[data-mkd="4"] .kit-pill{direction:rtl;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;width:143px;height:33px;padding:0 4px 0 9px;border-radius:999px;
   background:linear-gradient(180deg,#2f4049,#16232d 62%,#0e1922);border:1.5px solid #c9a94e;color:#f0c463;
   font-size:14px;font-weight:900;line-height:1;box-shadow:0 0 11px rgba(201,169,78,.35),inset 0 1px 0 rgba(255,255,255,.16)}
 html[data-mkd="4"] .kit-pill b{font-variant-numeric:tabular-nums}
-html[data-mkd="4"] .kit-pill .coin{width:21px;height:21px;flex:none;background-size:contain;background-repeat:no-repeat;background-position:center}
-html[data-mkd="4"] .kit-pill .coin-gg{background-image:url(assets/market-kit/coin_gg.png)}
-html[data-mkd="4"] .kit-pill .coin-eur{background-image:url(assets/market-kit/coin_eur.png)}
-html[data-mkd="4"] .kit-pill .plus{width:21px;height:21px;flex:none;margin-inline-start:1px;background:url(assets/market-kit/plus.png) center/contain no-repeat}
-html[data-mkd="4"] .kit-switch{height:60px;margin:0 0 12px;background:url(assets/market-kit/switch.png) center/100% 100% no-repeat}
+html[data-mkd="4"] .kit-pill .kit-ggcoin{width:20px;height:20px;flex:none;background:url(assets/home/gg-coin-36.png) center/contain no-repeat;border-radius:50%;
+  border:1px solid rgba(255,226,150,.9);box-shadow:0 0 5px rgba(245,196,81,.45),0 1px 2px rgba(0,0,0,.55)}
+html[data-mkd="4"] .kit-pill .kit-eu,html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-eu,
+html[data-mkd="4"] .trade-grid .market-item-price .kit-eu{display:grid;place-items:center;flex:none;border-radius:50%;
+  font:900 11px/1 Cairo,sans-serif;color:#ffe9a8;background:radial-gradient(circle at 35% 30%,#14321f,#06120c);
+  border:1.5px solid #f5c451;box-shadow:0 0 6px rgba(245,196,81,.55),inset 0 0 5px rgba(245,196,81,.4)}
+html[data-mkd="4"] .kit-pill .kit-eu{width:20px;height:20px}
+html[data-mkd="4"] .kit-pill .kit-eu::before,html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-eu::before,
+html[data-mkd="4"] .trade-grid .market-item-price .kit-eu::before{content:"€";display:block;line-height:1;transform:translate(.5px,.7px)}
+html[data-mkd="4"] .kit-pill .plus{width:20px;height:20px;flex:none;margin-inline-start:1px;background:url(assets/market-kit/plus.png) center/contain no-repeat}
+html[data-mkd="4"] .kit-switch{height:52px;margin:0 0 12px;padding:4px;border-radius:999px;
+  background:linear-gradient(180deg,#16252f,#0a141c 70%);border:1.5px solid rgba(120,175,195,.5);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.3)}
 html[data-mkd="4"] .kit-switch .market-section-tabs{display:flex;height:100%;gap:0;margin:0}
-html[data-mkd="4"] .kit-switch .market-main-tab{flex:1;min-height:0;border:0;background:transparent;color:transparent;font-size:0;box-shadow:none;padding:0}
+html[data-mkd="4"] .kit-switch .market-main-tab{flex:1;min-height:0;border:0;border-radius:999px;background:transparent;color:#9fb6c2;font-size:14px;font-weight:900;box-shadow:none;padding:0}
+html[data-mkd="4"] .kit-switch .market-main-tab.active{color:#04150d;background:linear-gradient(180deg,#4ff0a6,#16a866 78%);
+  box-shadow:0 0 16px rgba(46,224,138,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-mkd="4"] .trade-subtabs{display:flex;gap:0;height:52px;margin:0 0 12px;padding:4px;border-radius:999px;
+  background:linear-gradient(180deg,#16252f,#0a141c 70%);border:1.5px solid rgba(120,175,195,.5);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.3)}
+html[data-mkd="4"] .trade-subtabs .market-main-tab{flex:1;min-height:0;height:100%;border:0;border-radius:999px;background:transparent;
+  color:#9fb6c2;font-size:14px;font-weight:900;box-shadow:none;padding:0;display:flex;align-items:center;justify-content:center;gap:5px}
+html[data-mkd="4"] .trade-subtabs .market-main-tab.active{color:#04150d;background:linear-gradient(180deg,#4ff0a6,#16a866 78%);
+  box-shadow:0 0 16px rgba(46,224,138,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-mkd="4"] .trade-subtabs .trade-count{background:rgba(4,21,13,.18);color:inherit;font-size:11px;line-height:16px}
 html[data-mkd="4"] .kit-cats{display:flex;gap:7px;margin:0 0 13px}
-html[data-mkd="4"] .kit-cats .market-main-tab{flex:1 1 0;min-width:0;height:90px;min-height:90px;padding:0;border:0;border-radius:16px;
-  background-repeat:no-repeat;background-size:100% 100%;color:transparent;font-size:0;box-shadow:none}
-html[data-mkd="4"] .kit-cats .kit-cat-0{background-image:url(assets/market-kit/sq_players.png)}
-html[data-mkd="4"] .kit-cats .kit-cat-1{background-image:url(assets/market-kit/sq_coach.png)}
-html[data-mkd="4"] .kit-cats .kit-cat-2{background-image:url(assets/market-kit/sq_formation.png)}
-html[data-mkd="4"] .kit-cats .kit-cat-3{background-image:url(assets/market-kit/sq_bags.png)}
-html[data-mkd="4"] .kit-cats .kit-cat-1.active,html[data-mkd="4"] .kit-cats .kit-cat-2.active,html[data-mkd="4"] .kit-cats .kit-cat-3.active{
-  box-shadow:0 0 16px rgba(46,224,138,.85),inset 0 0 0 2px #35e08a;border-radius:16px}
+html[data-mkd="4"] .kit-cats .market-main-tab{flex:1 1 0;min-width:0;height:90px;min-height:90px;padding:8px 2px 7px;border-radius:15px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e6f6ee;font-size:11.5px;font-weight:800;
+  background:linear-gradient(180deg,#1a2b38,#0c1a24 70%);border:1.5px solid rgba(120,175,195,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 16px rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.35)}
+html[data-mkd="4"] .kit-cats .market-main-tab::before{content:"";width:26px;height:26px;background-repeat:no-repeat;background-size:contain;background-position:center;opacity:.95}
+html[data-mkd="4"] .kit-cats .kit-cat-0::before{background-image:url(assets/market-kit/ic_players.png)}
+html[data-mkd="4"] .kit-cats .kit-cat-1::before{background-image:url(assets/market-kit/ic_coach.png)}
+html[data-mkd="4"] .kit-cats .kit-cat-2::before{background-image:url(assets/market-kit/ic_formation.png)}
+html[data-mkd="4"] .kit-cats .kit-cat-3::before{background-image:url(assets/market-kit/ic_bags.png)}
+html[data-mkd="4"] .kit-cats .market-main-tab.active{color:#eafff5;border-color:#35e08a;
+  background:linear-gradient(180deg,#1d4433,#0d2a1e 72%);
+  box-shadow:0 0 18px rgba(46,224,138,.75),inset 0 0 16px rgba(46,224,138,.28),inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 rgba(0,0,0,.35)}
 html[data-mkd="4"] .kit-search{display:flex;gap:8px;align-items:center;margin:0}
 html[data-mkd="4"] .kit-search .market-search-box{flex:1;min-width:0;margin:0;display:block}
-html[data-mkd="4"] .market-search{height:52px;border-radius:26px;font-size:13.5px;color:#d8eef4;padding:0 18px 0 48px;
+html[data-mkd="4"] .market-search{height:52px;border-radius:26px;font-size:13.5px;color:#d8eef4;padding:0 18px 0 46px;
   background-color:rgba(8,24,40,.9);border:1.5px solid rgba(70,190,185,.55);
-  background-image:url(assets/market-kit/magnifier.png);background-repeat:no-repeat;background-size:21px 21px;background-position:left 15px center;
+  background-image:url(assets/market-kit/magnifier_clean.png);background-repeat:no-repeat;background-size:20px 20px;background-position:left 16px center;
   box-shadow:0 0 20px rgba(40,210,190,.16),inset 0 0 14px rgba(0,0,0,.55)}
 html[data-mkd="4"] .market-search::placeholder{color:#9fb8c2}
-html[data-mkd="4"] #market-filter-toggle{flex:0 0 47px;width:47px;height:55px;min-height:0;padding:0;border:0;border-radius:14px;
-  background:url(assets/market-kit/filter.png) center/100% 100% no-repeat}
+html[data-mkd="4"] #market-filter-toggle{flex:0 0 52px;width:52px;height:52px;min-height:0;padding:0;border:0;border-radius:15px;
+  background:url(assets/market-kit/filter_clean.png) center/100% 100% no-repeat}
 html[data-mkd="4"] #market-filter-toggle span{display:none}
 html[data-mkd="4"] .market-filter-wrap{margin:0}
 html[data-mkd="4"] .market-filter-wrap>.market-actions,html[data-mkd="4"] .market-filter-wrap>.market-main-tabs{display:none}
-html[data-mkd="4"] .market-list.player-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 8px;margin-top:10px;
-  padding:12px 9px 14px;border-radius:18px;background:url(assets/market-kit/stadium.png) center top/cover no-repeat;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.45)}
-html[data-mkd="4"] .player-market-card .market-item-price{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;min-height:28px;flex:0 0 auto;line-height:1;padding:0 9px 0 11px;
+html[data-mkd="4"] .market-list.player-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-top:12px;padding:0;border-radius:0;background:none;box-shadow:none}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price,
+html[data-mkd="4"] .trade-grid .market-item-price{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;height:26px;min-height:26px;flex:0 0 auto;line-height:1;padding:0 11px 0 1.5px;
   border-radius:999px;background:linear-gradient(180deg,#2f4049,#16232d 62%,#0e1922);border:1.5px solid #c9a94e;color:#f0c463;font-size:12px;font-weight:900;
   box-shadow:0 0 10px rgba(201,169,78,.32),inset 0 1px 0 rgba(255,255,255,.16)}
-html[data-mkd="4"] .player-market-card .market-item-price b{font-variant-numeric:tabular-nums}
-html[data-mkd="4"] .player-market-card .market-item-price .coin{width:16px;height:16px;flex:none;background:url(assets/market-kit/coin_eur.png) center/contain no-repeat}
-html[data-mkd="4"] .player-market-card .market-price{position:relative;height:46px;min-height:46px;padding:0;border:0;border-radius:10px;color:#fff;
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price b,
+html[data-mkd="4"] .trade-grid .market-item-price b{font-variant-numeric:tabular-nums}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-eu,
+html[data-mkd="4"] .trade-grid .market-item-price .kit-eu{width:23px;height:23px;font-size:11.5px;border-width:1.5px}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price,
+html[data-mkd="4"] .trade-grid .market-item-price{height:26px;min-height:26px;font-size:12.5px}
+html[data-mkd="4"] .trade-grid .market-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+html[data-mkd="4"] .trade-grid .market-item .market-price{width:100%}
+html[data-mkd="4"] .trade-grid .kit-timer{display:block;font-size:10px;font-weight:800;color:#9fb8c2;text-align:center;margin:0}
+html[data-mkd="4"] .trade-grid .trade-market-price{font-size:9.5px;color:#9fb8c2;margin:0}
+html[data-mkd="4"] .trade-grid .trade-stale{font-size:9.5px;margin:0}
+/* === Tarik design 672px -> 390px (scale 0.5804) === */
+html[data-mkd="4"] .kit-pills{gap:10px}
+html[data-mkd="4"] .kit-pill{width:122px;height:23px;padding:0 3px 0 7px;gap:5px;font-size:11px}
+html[data-mkd="4"] .kit-pill .kit-ggcoin{width:13px;height:13px;border-width:1px}
+html[data-mkd="4"] .kit-pill .kit-eu{width:13px;height:13px;font-size:8px;border-width:1px}
+html[data-mkd="4"] .kit-pill .plus{width:18px;height:18px}
+html[data-mkd="4"] .kit-cats{gap:17px;margin:0 0 14px}
+html[data-mkd="4"] .kit-cats .market-main-tab{height:77px;min-height:77px;border-radius:13px;font-size:10.5px;gap:4px}
+html[data-mkd="4"] .kit-cats .market-main-tab::before{width:22px;height:22px}
+html[data-mkd="4"] .market-search{height:56px;padding:0 48px 0 18px;
+  background-position:right 16px center}
+html[data-mkd="4"] #market-filter-toggle{flex:0 0 45px;width:45px;height:45px;border-radius:13px}
+html[data-mkd="4"] .market-list.player-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;padding-inline:0;margin-inline:-10px}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price,
+html[data-mkd="4"] .trade-grid .market-item-price{height:34px;min-height:34px;font-size:15px;font-weight:900;color:#2b1c02;
+  padding:0 12px 0 4px;gap:8px;justify-content:flex-start;border:1.5px solid #c9a24a;text-shadow:none;
+  background:linear-gradient(180deg,#f9e4aa,#e3c073 62%,#d9b163);box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-eu,
+html[data-mkd="4"] .trade-grid .market-item-price .kit-eu{width:18px;height:18px;font-size:9.5px;border-width:1px;color:#ffe9a8}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price,
+html[data-mkd="4"] .trade-grid .market-price{height:44px;min-height:44px;font-size:14px}
+
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price,
+html[data-mkd="4"] .trade-grid .market-price{position:relative;height:46px;min-height:46px;padding:0;border:0;border-radius:10px;color:#fff;
   font-size:13.5px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.55);letter-spacing:.2px;
   background:url(assets/market-kit/buy_clean.png) center/100% 100% no-repeat;box-shadow:none}
-html[data-mkd="4"] .player-market-card .market-price::before,
-html[data-mkd="4"] .player-market-card .market-price::after{content:none}
-html[data-mkd="4"] .player-market-card .market-price.owned{filter:grayscale(.4) brightness(.85)}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price::before,
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price::after,
+html[data-mkd="4"] .trade-grid .market-price::before,
+html[data-mkd="4"] .trade-grid .market-price::after{content:none}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price.owned,
+html[data-mkd="4"] .trade-grid .market-price.owned{filter:grayscale(.4) brightness(.85)}
 `
   };
 
@@ -253,17 +309,16 @@ html[data-mkd="4"] .player-market-card .market-price.owned{filter:grayscale(.4) 
 
     var sectionTabs = sticky.querySelector(".market-section-tabs");
     var wrap = sticky.querySelector(".market-filter-wrap");
-    if (!wrap) return;
-    var actions = wrap.querySelector(".market-actions");
-    var mainTabs = wrap.querySelector(".market-main-tabs");
-    var searchBox = wrap.querySelector(".market-search-box");
-    var panel = wrap.querySelector(".market-filter-panel");
-    var filterBtn = wrap.querySelector("#market-filter-toggle");
-    var searchToggle = wrap.querySelector("#market-search-toggle");
+    var actions = wrap && wrap.querySelector(".market-actions");
+    var mainTabs = wrap && wrap.querySelector(".market-main-tabs");
+    var searchBox = wrap && wrap.querySelector(".market-search-box");
+    var panel = wrap && wrap.querySelector(".market-filter-panel");
+    var filterBtn = wrap && wrap.querySelector("#market-filter-toggle");
+    var searchToggle = wrap && wrap.querySelector("#market-search-toggle");
     if (searchToggle) searchToggle.remove();
     if (actions) actions.remove();
 
-    sticky.querySelectorAll("[data-market-category]").forEach(function (b) {
+    if (wrap) sticky.querySelectorAll("[data-market-category]").forEach(function (b) {
       var label = (b.textContent || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
       if (label && label !== b.textContent.trim()) b.textContent = label;
     });
@@ -277,20 +332,30 @@ html[data-mkd="4"] .player-market-card .market-price.owned{filter:grayscale(.4) 
       var pills = el("div", "kit-pills");
       var pointsBtn = mainTabs && mainTabs.querySelector("#market-points");
       var walletBtn = hdr.querySelector("#market-wallet");
+      if (!pointsBtn && walletBtn) {
+        /* وضع تريد مش بيرسم تاب الأقسام، فبنعمل بار GG بنفسه بالرصيد الحقيقي */
+        var ggBal = (window.GGPoints && typeof window.GGPoints.balance === "function")
+          ? formatCoins(window.GGPoints.balance()) : "0";
+        pointsBtn = el("button", "kit-pill");
+        pointsBtn.id = "market-points";
+        pointsBtn.type = "button";
+        pointsBtn.innerHTML = '<span class="plus"></span><b>' + ggBal + '</b><i class="kit-ggcoin"></i>';
+        pointsBtn.onclick = function () { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); };
+      }
       if (pointsBtn) {
         var balEl = pointsBtn.querySelector("small");
         var balTxt = balEl ? balEl.textContent.trim() : "0";
         pointsBtn.className = "kit-pill";
-        pointsBtn.innerHTML = '<i class="coin coin-gg"></i><b>' + balTxt + '</b><span class="plus"></span>';
+        pointsBtn.innerHTML = '<span class="plus"></span><b>' + balTxt + '</b><i class="kit-ggcoin"></i>';
       }
+      if (pointsBtn) pills.appendChild(pointsBtn);
       if (walletBtn) {
         var coinsEl = walletBtn.querySelector("b");
         var coinsTxt = coinsEl ? coinsEl.textContent.trim() : "0";
         walletBtn.className = "kit-pill";
-        walletBtn.innerHTML = '<i class="coin coin-eur"></i><b>' + coinsTxt + '</b><span class="plus"></span>';
+        walletBtn.innerHTML = '<span class="plus"></span><b>' + coinsTxt + '</b><i class="kit-eu"></i>';
         pills.appendChild(walletBtn);
       }
-      if (pointsBtn) pills.appendChild(pointsBtn);
       kitTop.appendChild(pills);
       sticky.insertBefore(kitTop, hdr);
       var bk4 = hdr.querySelector("#bk"); if (bk4) bk4.remove();
@@ -300,23 +365,34 @@ html[data-mkd="4"] .player-market-card .market-price.owned{filter:grayscale(.4) 
         sticky.insertBefore(sw, wrap);
         sw.appendChild(sectionTabs);
       }
-      var cats = el("div", "kit-cats");
-      sticky.insertBefore(cats, wrap);
-      if (mainTabs) mainTabs.querySelectorAll("[data-market-category]").forEach(function (b, i) {
-        cats.appendChild(b);
-        b.classList.add("kit-cat", "kit-cat-" + i);
-      });
-      if (mainTabs) mainTabs.remove();
-      var srow = el("div", "kit-search");
-      if (searchBox) srow.appendChild(searchBox);
-      if (filterBtn) srow.appendChild(filterBtn);
-      sticky.insertBefore(srow, wrap);
-      sticky.parentNode.querySelectorAll(".market-list .player-market-card").forEach(function (card) {
+      if (wrap) {
+        var cats = el("div", "kit-cats");
+        sticky.insertBefore(cats, wrap);
+        if (mainTabs) mainTabs.querySelectorAll("[data-market-category]").forEach(function (b, i) {
+          cats.appendChild(b);
+          b.classList.add("kit-cat", "kit-cat-" + i);
+        });
+        if (mainTabs) mainTabs.remove();
+        var srow = el("div", "kit-search");
+        if (searchBox) srow.appendChild(searchBox);
+        if (filterBtn) srow.appendChild(filterBtn);
+        sticky.insertBefore(srow, wrap);
+      }
+      document.querySelectorAll("#market-list.player-grid .player-market-card, .trade-grid .market-item").forEach(function (card) {
         var price = card.querySelector(".market-item-price");
         if (!price || price.getAttribute("data-kit-price")) return;
         price.setAttribute("data-kit-price", "1");
-        var txt = price.textContent.replace(/السعر/g, "").replace(/🪙/g, "").replace(/\s+/g, " ").trim();
-        price.innerHTML = '<i class="coin"></i><b>' + txt + '</b>';
+        var raw = price.textContent.replace(/السعر/g, "").trim();
+        var timer = "";
+        var hit = raw.match(/⏱\s*\S+/);
+        if (hit) { timer = hit[0]; raw = raw.replace(hit[0], ""); }
+        var txt = raw.replace(/🪙/g, "").replace(/\s+/g, " ").trim();
+        price.innerHTML = '<b>' + txt + '</b><i class="kit-eu"></i>';
+        if (timer && !card.querySelector(".kit-timer")) {
+          var chip = el("small", "kit-timer");
+          chip.textContent = timer;
+          price.parentNode.insertBefore(chip, price.nextSibling);
+        }
       });
     }
 
@@ -376,7 +452,7 @@ html[data-mkd="4"] .player-market-card .market-price.owned{filter:grayscale(.4) 
       if (panel) panel.querySelectorAll("[data-market-sort-rating],[data-market-sort-price]").forEach(function (b) { sortRail3.appendChild(b); });
       sticky.insertBefore(sortRail3, wrap);
       // rows: thumbnail + name/rating/pos text
-      sticky.parentNode.querySelectorAll(".market-list .player-market-card").forEach(function (card) {
+      sticky.parentNode.querySelectorAll("#market-list.player-grid .player-market-card").forEach(function (card) {
         if (card.getAttribute("data-mkd-row")) return;
         card.setAttribute("data-mkd-row", "1");
         var fc = card.querySelector(".fc");
