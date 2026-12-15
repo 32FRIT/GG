@@ -70,7 +70,22 @@
      These methods are additive; standings/claim APIs above remain on gg-season.
   */
   var MATCH_URL = "https://mprpjjfqmhfxrpgrsqai.supabase.co/functions/v1/gg-match";
+  var LIVE_MATCH_KEY = "gg_live_division_match_v1";
   var liveMatch = null;
+
+  function persistLiveMatch() {
+    try {
+      if (liveMatch) localStorage.setItem(LIVE_MATCH_KEY, JSON.stringify(liveMatch));
+      else localStorage.removeItem(LIVE_MATCH_KEY);
+    } catch (e) { }
+  }
+  function restoreLiveMatch() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(LIVE_MATCH_KEY) || "null");
+      if (saved && typeof saved.matchKey === "string" && /^[0-9a-f-]{36}$/i.test(saved.matchKey)) liveMatch = saved;
+    } catch (e) { liveMatch = null; }
+  }
+  restoreLiveMatch();
 
   function callMatch(body) {
     var s = session();
@@ -112,6 +127,7 @@
       },tactics:tactics || null}
     }).then(function (r) {
       liveMatch = {matchKey:r.matchKey,seed:r.seed,engineVersion:r.engineVersion,seq:0,minute:0,status:"active",opponent:r.opp || null};
+      persistLiveMatch();
       return r;
     });
   }
@@ -122,6 +138,8 @@
       liveMatch.seq = Number(r.seq) || liveMatch.seq;
       liveMatch.minute = Number(r.minute) || 0;
       liveMatch.status = r.phase === "finished" ? "finished" : "active";
+      liveMatch.snapshot = r.snapshot || null;
+      persistLiveMatch();
       return r;
     });
   }
@@ -138,6 +156,8 @@
       expectedSeq:liveMatch.seq,commandId:commandId,command:command}).then(function (r) {
         liveMatch.seq = Number(r.seq) || liveMatch.seq;
         liveMatch.minute = Number(r.minute) || liveMatch.minute;
+        liveMatch.snapshot = r.snapshot || null;
+        persistLiveMatch();
         return r;
       }, function (err) {
         if (err && err.code === "stale_seq") {
@@ -159,10 +179,12 @@
     if (!liveMatch) return Promise.reject(new Error("match_not_created"));
     return callMatch({action:"div_finish",matchKey:liveMatch.matchKey}).then(function (r) {
       liveMatch.status = "finished";
+      liveMatch.result = r;
+      persistLiveMatch();
       return r;
     });
   }
-  function clearLiveMatch() { liveMatch = null; }
+  function clearLiveMatch() { liveMatch = null; persistLiveMatch(); }
 
   window.ggDivisionServer = {
     ready: ready, boot: boot, global: global, play: play, finish: finish, claim: claim,
