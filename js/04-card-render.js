@@ -792,9 +792,9 @@
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
-      "Cristiano Ronaldo": { left: "-41%", top: "2%", width: "182%" },
-      "Lionel Messi": { left: "-42.5%", top: "-4.9%", width: "185%" },
-      "Neymar": { left: "-11%", top: "-4.5%", width: "122%" },
+      "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
+      "Lionel Messi": { left: "-29.9%", top: "-3.5%", width: "160.1%" },
+      "Neymar": { left: "3.2%", top: "-0.3%", width: "93.9%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
