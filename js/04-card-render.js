@@ -751,6 +751,18 @@
       "Ahmed Hassan": "assets/custom-cards/photo/ahmed-hassan.webp",
       "David Silva": "assets/custom-cards/photo/david-silva.webp",
       "Gerard Piqué": "assets/custom-cards/photo/gerard-pique.webp",
+      "Eusébio": "assets/custom-cards/photo/eusebio.webp",
+      "Jordi Alba": "assets/custom-cards/photo/jordi-alba.webp",
+      "George Weah": "assets/custom-cards/photo/george-weah.webp",
+      "Hossam Hassan": "assets/custom-cards/photo/hossam-hassan.webp",
+      "Lev Yashin": "assets/custom-cards/photo/lev-yashin.webp",
+      "Mohamed Barakat": "assets/custom-cards/photo/mohamed-barakat.webp",
+      "Romário": "assets/custom-cards/photo/romario.webp",
+      "Víctor Valdés": "assets/custom-cards/photo/victor-valdes.webp",
+      "Patrick Kluivert": "assets/custom-cards/photo/patrick-kluivert.webp",
+      "Pedro Rodríguez": "assets/custom-cards/photo/pedro-rodriguez.webp",
+      "Wesley Sneijder": "assets/custom-cards/photo/wesley-sneijder.webp",
+      "Mohamed Aboutrika": "assets/custom-cards/photo/mohamed-aboutrika.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
