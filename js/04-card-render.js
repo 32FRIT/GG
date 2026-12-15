@@ -810,7 +810,12 @@
        زي كارت السوق وكارت الباك)، وبعدين بالاسم كاحتياطي. */
     function shieldPhotoOf(x) {
       if (!x) return "";
-      return SHIELD_PHOTO[x.id] || SHIELD_PHOTO[x.n] || "";
+      const mapped = SHIELD_PHOTO[x.id] || SHIELD_PHOTO[x.n];
+      if (mapped) return mapped;
+      /* كل صورة مقصوصة بتتحفظ باسم اللاعب (زي card-maker)، فأي كارت ليه صورة
+         في المانيفست بيرندر بكارت الدرع من غير سطر في الخريطة. */
+      const slug = shieldSlug(x.n);
+      return slug ? `assets/custom-cards/photo/${slug}.webp` : "";
     }
     function shieldPhotoAvailable(x) {
       const photo = shieldPhotoOf(x);
