@@ -273,7 +273,7 @@
     /* السوق كان بيخصم الكوينز محليًا وبيحط الكارت على الجهاز بس، فمفيش صف
        في gg_inventory، والتخلي بعدها بيرجع not_owned. دلوقتي الشراء بيتم
        على السيرفر (خصم + كتابة المخزون في نفس الترانزاكشن). */
-    function ggCardBuyRemote(ref, localPrice) {
+    function ggCardBuyRemote(ref, localPrice, kind) {
       const card = String(ref || "");
       const price = Number(localPrice) || 0;
       if (!card) return Promise.resolve({ ok: false, message: "الكارت غير معروف" });
@@ -282,7 +282,9 @@
       }
       if (ggReleaseBusy) return Promise.resolve({ ok: false, message: "في عملية شغالة على الكروت، استنى ثانية" });
       ggReleaseBusy = true;
-      return window.ggCloud.rpc("gg_card_buy", { p_card: card })
+      const rpc = kind === "coach" ? "gg_coach_buy" : "gg_card_buy";
+      const params = kind === "coach" ? { p_coach: card } : { p_card: card };
+      return window.ggCloud.rpc(rpc, params)
         .then(res => {
           const status = res && res.status != null ? String(res.status) : "ok";
           if (status !== "ok") {
@@ -301,8 +303,8 @@
         .then(out => { ggReleaseBusy = false; return out; });
     }
     /* مسار الشراء: السيرفر الأول، وبعدين apply(balance) اللي بيحفظ الكارت محليًا. */
-    function ggBuyThen(ref, localPrice, apply) {
-      return ggCardBuyRemote(ref, localPrice).then(result => {
+    function ggBuyThen(ref, localPrice, apply, kind) {
+      return ggCardBuyRemote(ref, localPrice, kind).then(result => {
         if (!result || !result.ok) {
           try { toast((result && result.message) || "تعذر الشراء — الكارت مااتسجلش"); } catch (_) { }
           return false;
