@@ -838,7 +838,9 @@
     });
     /* أسماء دوريات مكتوبة بشكل مختصر في الداتا ومش طالعة نفس اسم ملف الشعار */
     const LEAGUE_ALIAS = { seriea: "serie-a", ligue1: "ligue-1", saudi: "saudi-pro-league" };
-    const SHIELD_FLAG = { Argentina: "ar", Portugal: "pt", Brazil: "br", France: "fr", Italy: "it", Germany: "de", England: "eng", Spain: "es", Netherlands: "nl", Croatia: "hr", Belgium: "be", Uruguay: "uy" };
+    /* كل منتخب ليه ملف علم في assets/flags — اللي مالوش ملف بيتساب من غير علم
+       (مفيش علم مخترع). */
+    const SHIELD_FLAG = { "Algeria": "dz", "Argentina": "ar", "Armenia": "am", "Austria": "at", "Belgium": "be", "Brazil": "br", "Bulgaria": "bg", "Burkina Faso": "bf", "Cameroon": "cm", "Canada": "ca", "Chile": "cl", "Colombia": "co", "Congo DR": "cd", "Croatia": "hr", "Czech Republic": "cz", "Czechia": "cz", "Côte d'Ivoire": "ci", "DR Congo": "cd", "Denmark": "dk", "Ecuador": "ec", "Egypt": "eg", "England": "eng", "France": "fr", "Georgia": "ge", "Germany": "de", "Ghana": "gh", "Greece": "gr", "Guinea": "gn", "Holland": "nl", "Hungary": "hu", "Ireland": "ie", "Israel": "il", "Italy": "it", "Ivory Coast": "ci", "Jamaica": "jm", "Japan": "jp", "Korea Republic": "kr", "Kosovo": "xk", "Liberia": "lr", "Mexico": "mx", "Morocco": "ma", "Mozambique": "mz", "Netherlands": "nl", "New Zealand": "nz", "Nigeria": "ng", "Norway": "no", "Poland": "pl", "Portugal": "pt", "Republic of Ireland": "ie", "Romania": "ro", "Russia": "ru", "Scotland": "sco", "Senegal": "sn", "Serbia": "rs", "Slovakia": "sk", "Slovenia": "si", "South Africa": "za", "Spain": "es", "Suriname": "sr", "Sweden": "se", "Switzerland": "ch", "Thailand": "th", "The Netherlands": "nl", "Turkey": "tr", "Türkiye": "tr", "Ukraine": "ua", "United States": "us", "Uruguay": "uy", "Venezuela": "ve", "Wales": "wls" };
     const SHIELD_TIERS = [
       { min: 93, c1: "#fff3c9", c2: "#a9741a", line: "#ffeeb0", ink: "#f7d97a" },
       { min: 91, c1: "#d6b4ff", c2: "#4a1f7a", line: "#c79bff", ink: "#f7d97a" },
@@ -973,8 +975,14 @@
 .fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
 .fc.shield-card.r-legendary .shf-stats .sep{
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:84.3%;justify-content:center;gap:2.9cqw}
+/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
+   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
+   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
+.fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
+.fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:84.3%;justify-content:center;gap:3.4cqw}
 .fc.shield-card.r-legendary .shf-logos .shf-flag{width:6.4cqw;height:4.15cqw;border-radius:.9cqw}
+.fc.shield-card.r-legendary .shf-logos .shf-league{width:4cqw;height:4.3cqw;border-radius:.9cqw}
 .fc.shield-card.r-legendary .shf-logos .shf-club{width:5.15cqw;height:4.57cqw;border-radius:1.1cqw}`;
       document.head.appendChild(st);
     }
@@ -1007,7 +1015,11 @@
       /* كارت اللجندري: وش الدرع البنفسجي/الذهبي (نفس وش كارت نيمار المعتمد) مش وش الهيرو */
       const legend = x.rarity === "legendary" && !x.isIcon;
       const faceSrc = legend ? SHIELD_FACE.legendary : SHIELD_FACE.hero;
-      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${cls || ""} ${extra || ""}">
+      /* شعار الدوري (كارت اللجندري بس) من حقل league، بترتيب كارت نيمار المعتمد: علم | دوري | نادي */
+      const lgName = x.league || rec.league || "";
+      const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
+      const leagueFile = (!bw && legend && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${cls || ""} ${extra || ""}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="854">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="lazy" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
@@ -1015,7 +1027,7 @@
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
-  <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+  <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
 </div>`;
     }
 
