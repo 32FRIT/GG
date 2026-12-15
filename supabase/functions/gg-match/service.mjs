@@ -139,7 +139,6 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         {p_owner: owner, p_match_key: body.matchKey});
       if (clockError) throw clockError;
       if (!clock?.ok) return fail(clock?.error || 'clock_unavailable');
-      if (clock.phase === 'finished') return fail('match_finished');
       const prior = row.request_receipts?.[body.commandId];
       if (prior) {
         const replayed = await db.rpc('gg_division_append_command', {
@@ -157,6 +156,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
         return {ok:true,snapshotVersion:DIVISION_SNAPSHOT_VERSION,matchKey:row.match_key,seq:replayed.data.seq,minute:replayed.data.minute,
           phase:clock.phase,paused:clock.paused,snapshot:current.snapshot};
       }
+      if (clock.phase === 'finished') return fail('match_finished');
       if (row.status !== 'active') return fail('session_closed');
       if (row.seq !== body.expectedSeq) return {...fail('stale_seq'),seq:row.seq};
       const log = normalizeLog(row.change_log || []);
