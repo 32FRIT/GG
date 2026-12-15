@@ -8856,7 +8856,9 @@ window.GG_CUSTOM_PLAYERS = [
     "n": "Lamine Yamal", "ar": "لامين يامال",
     "p": "F",
     "role": "RW",
-    "alt": [],
+    "alt": [
+      "RM"
+    ],
     "nat": "Spain",
     "era": "C",
     "r": 89,

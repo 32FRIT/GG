@@ -1015,7 +1015,8 @@
    والأرقام والبادجات كلهم من الداتا فوق الوش — مفيش صورة لاعب جوّا الوش. */
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
-.fc.shield-card.r-gold .shf-alts{display:none}
+.fc.shield-card.r-gold .shf-alts{display:flex;right:auto;left:20%;top:34.2%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:1.2cqw}
+.fc.shield-card.r-gold .shf-alts span{width:auto;height:auto;border:0;border-radius:0;background:none;color:#2c1b00;font-size:4.1cqw;font-weight:900;opacity:.62;padding:0}
 .fc.shield-card.r-gold .shf-photo{left:8%;width:84%;top:17.16%;height:54.59%;overflow:hidden}
 .fc.shield-card.r-gold .shf-photo img{width:108.7%;height:auto;object-fit:none;left:-4.35%;top:0}
 .fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
