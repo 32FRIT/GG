@@ -1066,6 +1066,15 @@
 .fc.shield-card.r-gold .shf-alts span{width:auto;height:auto;border:0;border-radius:0;background:none;color:#2c1b00;font-size:4.1cqw;font-weight:900;opacity:.62;padding:0}
 .fc.shield-card.r-gold .shf-photo{left:8%;width:84%;top:17.16%;height:54.59%;overflow:hidden}
 .fc.shield-card.r-gold .shf-photo img{width:108.7%;height:auto;left:-4.35%;top:0}
+/* وش من كارت الصورة لما مفيش صورة مقطوعة: نفس شباك الصورة، مقصوصة على الوش،
+   وحواف ناعمة عشان خلفية الكارت ما تبانش كمستطيل جوّا الدرع. */
+.fc.shield-card .shf-photo.is-art{overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 44%,#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(ellipse 78% 82% at 50% 44%,#000 58%,rgba(0,0,0,0) 100%)}
+.fc.shield-card .shf-photo.is-art img{position:absolute;width:320%;height:auto;left:-110%;top:-45%}
+.fc.shield-card.r-gold .shf-photo.is-art img{width:180%;left:-40%;top:-18%}
+.fc.shield-card.r-legendary .shf-photo.is-art img{width:200%;left:-60%;top:-28%}
+.fc.shield-card.r-special .shf-photo.is-art img{width:200%;left:-60%;top:-28%}
 .fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
@@ -1140,6 +1149,9 @@
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
       const photo = shieldPhotoOf(x);
+      /* مفيش صورة مقطوعة للاعب؟ بناخد كارت الصورة نفسه كطبقة وش جوّا الدرع،
+         بدل ما الدرع يطلع بشريط الاستاد من غير وش. */
+      const artPhoto = (!photo && x && x.art) ? x.art : "";
       /* كروت الملعب بتتحمّل فورًا مش كسول: الملعب بيتفتح مرة واحدة والكارت لازم يكون جاهز. */
       const eager = /formation-player-card|pitch/.test(String(cls || ""));
       const fit = SHIELD_PHOTO_FIT[x.n];
@@ -1184,7 +1196,7 @@
       const leagueFile = (!bw && (legend || goldFace) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" width="700" height="${faceH}">
-  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
+  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
