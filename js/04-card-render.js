@@ -990,8 +990,10 @@
    فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.4cqw}
-.fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:6.1cqw;border-radius:.9cqw}`;
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
+.fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
