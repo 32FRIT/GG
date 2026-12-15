@@ -144,27 +144,62 @@
     });
   }
 
-  function liveCommand(command) {
-    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
-    var commandId = (typeof crypto !== "undefined" && crypto.randomUUID)
+  function newCommandId() {
+    return (typeof crypto !== "undefined" && crypto.randomUUID)
       ? crypto.randomUUID()
       : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (ch) {
           var r = Math.random() * 16 | 0;
           return (ch === "x" ? r : (r & 3 | 8)).toString(16);
         });
-    return callMatch({action:"div_command",matchKey:liveMatch.matchKey,
-      expectedSeq:liveMatch.seq,commandId:commandId,command:command}).then(function (r) {
-        liveMatch.seq = Number(r.seq) || liveMatch.seq;
-        liveMatch.minute = Number(r.minute) || liveMatch.minute;
-        liveMatch.snapshot = r.snapshot || null;
+  }
+
+  function sendPendingCommand() {
+    if (!liveMatch || !liveMatch.pendingCommand) return Promise.reject(new Error("no_pending_command"));
+    var pending = liveMatch.pendingCommand;
+    return callMatch(pending.body).then(function (r) {
+      liveMatch.seq = Number(r.seq) || liveMatch.seq;
+      liveMatch.minute = Number(r.minute) || liveMatch.minute;
+      liveMatch.status = r.phase === "finished" ? "finished" : "active";
+      liveMatch.snapshot = r.snapshot || null;
+      liveMatch.snapshotVersion = r.snapshotVersion || null;
+      liveMatch.pendingCommand = null;
+      persistLiveMatch();
+      return r;
+    }, function (err) {
+      if (err && ["stale_seq","stale_clock","bad_command","illegal_command",
+        "penalty_choice_unavailable","match_finished","session_closed","command_limit"].indexOf(err.code) >= 0) {
+        liveMatch.pendingCommand = null;
         persistLiveMatch();
-        return r;
-      }, function (err) {
-        if (err && (err.code === "stale_seq" || err.code === "stale_clock")) {
+        if (err.code === "stale_seq" || err.code === "stale_clock") {
           return liveClock().then(function () { throw err; });
         }
-        throw err;
-      });
+      }
+      // Ambiguous network/server failure: retain exact payload and command UUID.
+      throw err;
+    });
+  }
+
+  function liveCommand(command) {
+    if (!liveMatch) return Promise.reject(new Error("match_not_created"));
+    if (!command || typeof command !== "object") return Promise.reject(new Error("bad_command"));
+    if (liveMatch.pendingCommand) return Promise.reject(new Error("pending_command_unresolved"));
+    var commandId = newCommandId();
+    liveMatch.pendingCommand = {commandId:commandId,body:{
+      action:"div_command",matchKey:liveMatch.matchKey,expectedSeq:liveMatch.seq,
+      commandId:commandId,command:command
+    }};
+    persistLiveMatch();
+    return sendPendingCommand().catch(function (err) {
+      if (err && (err.code === "network" || err.status >= 500 || !err.code)) {
+        return sendPendingCommand();
+      }
+      throw err;
+    });
+  }
+
+  function retryPendingCommand() {
+    if (!liveMatch || !liveMatch.pendingCommand) return Promise.reject(new Error("no_pending_command"));
+    return sendPendingCommand();
   }
 
   function livePause() {
@@ -196,7 +231,7 @@
 
   window.ggDivisionServer = {
     ready: ready, boot: boot, global: global, play: play, finish: finish, claim: claim,
-    createMatch:createMatch, clock:liveClock, command:liveCommand,
+    createMatch:createMatch, clock:liveClock, command:liveCommand, retryPendingCommand:retryPendingCommand,
     pause:livePause, resume:liveResume, finishLive:liveFinish, abandon:liveAbandon, clearLiveMatch:clearLiveMatch,
     matchState:function(){return liveMatch ? Object.assign({},liveMatch) : null;},
     logChange: logChange, takeLog: takeLog, clearLog: clearLog,
