@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "supabase/functions/gg-match/**"
+      - "js/06b-coach.js"
+      - "js/07d-division-server.js"
       - ".github/workflows/gg-match-tests.yml"
   pull_request:
     paths:
@@ -25,5 +27,7 @@ jobs:
           deno-version: v2.x
       - name: Type-check division service module
         run: deno check supabase/functions/gg-match/service.mjs
+      - name: Syntax-check browser match integration
+        run: node --check js/07d-division-server.js && node --check js/06b-coach.js
       - name: Run division engine tests
         run: deno test --allow-net supabase/functions/gg-match/tests
