@@ -326,3 +326,33 @@ No gameplay source was changed in this continuation. Do not wire the live Divisi
 - Service fix: `6bf4b2b999e0ab6b0cf21b567a6642806524ec49`.
 - Service test: `e5927010c9f56affe41f8359feff39839a0511a7`.
 - Adapter retry test mock was corrected in `d8cc293b5cc79e14bcdee4d56ff95fb76b93a934`. The initial workflow attempt exposed the mock omission; the corrected test run has not yet been observed as successful.
+
+
+## Division six-stage migration continuation (2026-12-15)
+
+The user requested implementation of all six Division migration stages together. Work continued on the safe session-recovery foundation; the six-stage integration is not yet complete and no production gate was opened.
+
+### Implemented in this continuation
+
+- `div_create` already uses a caller-generated `matchKey` and the database unique key `(owner_id, match_key)` to return the existing ticket on an identical retry. The browser adapter now takes advantage of this: it persists the exact create body and matchKey before sending, retries an ambiguous response once with the same body, and retains the pending create across reload if both attempts fail.
+- Added `retryPendingCreate()` so the saved creation intent can be retried after reload. A different create is blocked while an unresolved create exists; a second active live session is not silently started from the same adapter state.
+- The adapter persists `snapshotVersion` on clock reads as well as command acknowledgements.
+- Added Node adapter test cases for same-key/same-setup create retry, and pending-create persistence/recovery across reload. Existing command retry tests remain in the suite.
+
+### Commits
+
+- Adapter create-recovery: `907083398c741464089aaebcb771ca868b98596c`
+- Create recovery tests: `54674b8185011d94cb453b26d90268391d893917`
+- Test isolation correction: `b3c98bd4f67e277638afdebba33a4e1a35ebc261`, `871c180172a533ad9953dd0c1f70543f2909c7b7`
+- Snapshot version persistence: `9d8459a728541385975a5ba05266a6f8d1b000e1`
+
+### Remaining work across the six stages
+
+1. Complete session recovery needs authoritative session-status lookup and a safe resume path for finished/abandoned/expired sessions, plus authenticated browser validation. The current local cursor alone is not sufficient evidence of a live server session.
+2. Team parity is unresolved: `div_create` currently builds a fresh server opponent fixture via `buildFixture('wide', seed, true)`; it does not yet accept and reconcile the exact pre-match opponent selected/rendered by Coach mode. Do not connect it to `startMatch()` until this contract is fixed.
+3. Server-only rendering still requires replacing the local `CG` engine, local timer, local event generation, and local replay as sources of truth with a server snapshot renderer. No such switch has been made.
+4. Full control parity still needs a command/state contract for all current player controls and lifecycle semantics (halftime confirmation, pause budget, lineup/stats sheets, substitutions, swaps, set pieces, penalties, exit).
+5. Final settlement still needs the authoritative result integrated with division standings/rewards/rematch and existing end-screen presentation without client-derived values.
+6. Acceptance is not complete: the adapter tests are committed, but no successful CI run has yet been observed for the newest create-recovery commits; no authenticated browser test, two-account test, before/after gameplay parity, reconnect E2E, or production performance acceptance has been run.
+
+No changes were made to gameplay rules, UI, match engine authority, other game modes, or feature gates. Do not deploy/activate this integration until the remaining stages and tests pass.
