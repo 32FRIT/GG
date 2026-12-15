@@ -143,6 +143,7 @@ test("pending command survives repeated network failure and can be retried after
 
 test("ambiguous match creation retries the same match key and exact setup", async () => {
   const api = global.ggDivisionServer;
+  api.clearLiveMatch();
   const squad = {lineup:Array.from({length:11},(_,i)=>"create"+i),
     bench:["cb1","cb2","cb3","cb4"],formation:"4-3-3",coach:"Coach"};
   failCreateAttempts = 1;
@@ -159,6 +160,7 @@ test("ambiguous match creation retries the same match key and exact setup", asyn
 
 test("pending match creation survives reload and can be retried with same match key", async () => {
   const api = global.ggDivisionServer;
+  api.clearLiveMatch();
   const squad = {lineup:Array.from({length:11},(_,i)=>"recover"+i),
     bench:["db1","db2","db3","db4"],formation:"4-3-3",coach:"Coach"};
   failCreateAttempts = 2;
