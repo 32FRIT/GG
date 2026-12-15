@@ -205,6 +205,7 @@ window.GG_CUSTOM_PLAYERS = [
     "history": [{"c": "Grêmio", "from": 1998, "to": 2001}, {"c": "Paris Saint-Germain", "from": 2001, "to": 2003}, {"c": "Barcelona", "from": 2003, "to": 2008}, {"c": "AC Milan", "from": 2008, "to": 2011}, {"c": "Flamengo", "from": 2011, "to": 2012}, {"c": "Atlético Mineiro", "from": 2012, "to": 2014}, {"c": "Querétaro", "from": 2014, "to": 2015}, {"c": "Fluminense", "from": 2015, "to": 2015}, {"c": "Ravenna", "from": 2026, "to": null}]
   },
   {
+    "id": "custom-kylian-mbapp-1li4fde",
     "n": "Kylian Mbappé", "ar": "كيليان إمبابي",
     "p": "F",
     "role": "ST",
@@ -213,7 +214,7 @@ window.GG_CUSTOM_PLAYERS = [
     ],
     "nat": "France",
     "era": "C",
-    "r": 90,
+    "r": 91,
     "price": 5250000,
     "suggestedPrice": null,
     "rarity": "special",
@@ -510,33 +511,6 @@ window.GG_CUSTOM_PLAYERS = [
     "id":"custom-cafu-1achh5k", "noTop": true,
     "isCustom": true,
     "history": [{"c": "São Paulo", "from": 1989, "to": 1994}, {"c": "Zaragoza", "from": 1995, "to": 1995}, {"c": "Juventude", "from": 1995, "to": 1995}, {"c": "Palmeiras", "from": 1995, "to": 1997}, {"c": "Roma", "from": 1997, "to": 2003}, {"c": "AC Milan", "from": 2003, "to": 2008}]
-  },
-  {
-    "n": "Kylian Mbappé", "ar": "كيليان إمبابي",
-    "p": "F",
-    "role": "ST",
-    "alt": [
-      "LW"
-    ],
-    "nat": "France",
-    "era": "C",
-    "r": 92,
-    "price": 7350000,
-    "suggestedPrice": null,
-    "rarity": "special",
-    "isIcon": false,
-    "stats": {
-      "atk": 95,
-      "mid": 80,
-      "def": 45,
-      "gk": 14
-    },
-    "noTop": true,
-    "isCustom": true,
-    "club": "Real Madrid",
-    "league": "LaLiga",
-    "age": 27,
-    "history": [{"c": "Monaco", "from": 2015, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2017, "to": 2018}, {"c": "Paris Saint-Germain", "from": 2018, "to": 2024}, {"c": "Real Madrid", "from": 2024, "to": null}]
   },
   {
     "n": "Carlos Alberto", "ar": "كارلوس ألبرتو",

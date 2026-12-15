@@ -618,6 +618,36 @@
        كلهم من الكود والداتا. الأصل الوحيد من صورة هو صورة اللاعب الشفافة.
        كارت الأيقون: صورة اللاعب بس أبيض وأسود، والباقي بألوانه. */
     const SHIELD_PHOTO = {
+      /* كروت السبيشال الـ28: الصور المقطوعة اللي على وش السبيشال (نفس ملفات
+         تصميم الصبح، 15 ديسمبر 2026) — الاسم هنا احتياطي لأي كارت مالوش id */
+      "Kylian Mbappé": "assets/custom-cards/photo/kylian-mbappe.webp",
+      "Erling Haaland": "assets/custom-cards/photo/erling-haaland.webp",
+      "Enzo Fernández": "assets/custom-cards/photo/enzo-fernandez.webp",
+      "Lamine Yamal": "assets/custom-cards/photo/lamine-yamal.webp",
+      "Jude Bellingham": "assets/custom-cards/photo/jude-bellingham.webp",
+      "Michael Olise": "assets/custom-cards/photo/michael-olise.webp",
+      "Mohamed Salah": "assets/custom-cards/photo/mohamed-salah.webp",
+      "Ousmane Dembélé": "assets/custom-cards/photo/ousmane-dembele.webp",
+      "Pau Cubarsí": "assets/custom-cards/photo/pau-cubarsi.webp",
+      "Pedri": "assets/custom-cards/photo/pedri.webp",
+      "Rodri": "assets/custom-cards/photo/rodri.webp",
+      "Thibaut Courtois": "assets/custom-cards/photo/thibaut-courtois.webp",
+      "Manuel Neuer": "assets/custom-cards/photo/manuel-neuer.webp",
+      "Harry Kane": "assets/custom-cards/photo/harry-kane.webp",
+      "Joan García": "assets/custom-cards/photo/joan-garcia.webp",
+      "Luka Modrić": "assets/custom-cards/photo/luka-modric.webp",
+      "Vitinha": "assets/custom-cards/photo/vitinha.webp",
+      "Virgil Van Dijk": "assets/custom-cards/photo/virgil-van-dijk.webp",
+      "Achraf Hakimi": "assets/custom-cards/photo/achraf-hakimi.webp",
+      "Gianluigi Donnarumma": "assets/custom-cards/photo/gianluigi-donnarumma.webp",
+      "Federico Valverde": "assets/custom-cards/photo/federico-valverde.webp",
+      "Florian Wirtz": "assets/custom-cards/photo/florian-wirtz.webp",
+      "Raphinha": "assets/custom-cards/photo/raphinha.webp",
+      "Khvicha Kvaratskhelia": "assets/custom-cards/photo/khvicha-kvaratskhelia.webp",
+      "Joshua Kimmich": "assets/custom-cards/photo/joshua-kimmich.webp",
+      "Nuno Mendes": "assets/custom-cards/photo/nuno-mendes.webp",
+      "Alisson": "assets/custom-cards/photo/alisson-becker.webp",
+      "Vini Jr": "assets/custom-cards/photo/vinicius-junior.webp",
       "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "custom-leo-messi-119h7h0": "assets/custom-cards/photo/messi.webp",
       "custom-neymar-1e8cthh": "assets/custom-cards/photo/neymar.webp",
@@ -792,6 +822,36 @@
     /* مش كل الصور نص-جسم: بعضها لقطة كاملة، فكل صورة ليها قصّة (إزاحة وتكبير) عشان الراس
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
+      /* كروت السبيشال: نفس قاعدة اللجندري (الراس 30.7% من ارتفاع الكارت)،
+         محوّلة لشباك صورة السبيشال على وشه. */
+      "Kylian Mbappé": { left: "4.23%", top: "9.55%", width: "83.99%" },
+      "Erling Haaland": { left: "-35.11%", top: "9.55%", width: "161.85%" },
+      "Enzo Fernández": { left: "-6.72%", top: "9.55%", width: "104.25%" },
+      "Lamine Yamal": { left: "18.43%", top: "9.55%", width: "96.28%" },
+      "Jude Bellingham": { left: "16.68%", top: "9.55%", width: "82.75%" },
+      "Michael Olise": { left: "-17.51%", top: "9.55%", width: "131.39%" },
+      "Mohamed Salah": { left: "13.78%", top: "9.55%", width: "72.37%" },
+      "Ousmane Dembélé": { left: "2.24%", top: "9.55%", width: "94.45%" },
+      "Pau Cubarsí": { left: "0.33%", top: "6.00%", width: "101.51%" },
+      "Pedri": { left: "10.04%", top: "9.55%", width: "79.76%" },
+      "Rodri": { left: "-9.88%", top: "7.27%", width: "136.62%" },
+      "Thibaut Courtois": { left: "-26.39%", top: "9.55%", width: "119.60%" },
+      "Manuel Neuer": { left: "10.54%", top: "9.55%", width: "79.18%" },
+      "Harry Kane": { left: "-11.20%", top: "9.55%", width: "90.72%" },
+      "Joan García": { left: "18.51%", top: "9.55%", width: "98.52%" },
+      "Luka Modrić": { left: "-11.04%", top: "9.55%", width: "93.04%" },
+      "Vitinha": { left: "-27.97%", top: "8.09%", width: "141.68%" },
+      "Virgil Van Dijk": { left: "5.48%", top: "9.55%", width: "102.34%" },
+      "Achraf Hakimi": { left: "3.57%", top: "9.55%", width: "95.53%" },
+      "Gianluigi Donnarumma": { left: "11.87%", top: "9.55%", width: "107.32%" },
+      "Federico Valverde": { left: "-11.29%", top: "9.55%", width: "137.11%" },
+      "Florian Wirtz": { left: "-14.61%", top: "9.55%", width: "117.44%" },
+      "Raphinha": { left: "6.81%", top: "9.55%", width: "83.08%" },
+      "Khvicha Kvaratskhelia": { left: "2.49%", top: "9.55%", width: "97.94%" },
+      "Joshua Kimmich": { left: "6.64%", top: "9.55%", width: "82.25%" },
+      "Nuno Mendes": { left: "-2.90%", top: "9.55%", width: "100.84%" },
+      "Alisson": { left: "8.63%", top: "9.55%", width: "91.13%" },
+      "Vini Jr": { left: "20.50%", top: "9.55%", width: "64.49%" },
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
       "Lionel Messi": { left: "-29.9%", top: "-3.5%", width: "160.1%" },
@@ -1034,32 +1094,45 @@
 .bench-slot .fc.shield-card{width:81.3%}
 .choice-card .fc.shield-card{width:90.4%}
 .fcwrap > .fc.shield-card{width:90.4%}
-/* ===== كارت السبيشال (وش التركواز) =====
-   نفس منطق الجولد: الوش التركواز للكروت اللي ليها صورة مقصوصة بس، واللي من غير
-   صورة بيفضل على الكارت الأحمر المطبوخ. النصوص كلها فاتحة على خلفية غامقة. */
-.fc.shield-card.r-special .shf-band{display:none}
-.fc.shield-card.r-special .shf-photo{left:12%;width:76%;top:18.5%;height:57%;overflow:hidden}
-.fc.shield-card.r-special .shf-photo img{width:100%;height:auto;left:0;top:0}
-.fc.shield-card.r-special .shf-rating{left:16%;top:21.5%;font-size:12.5cqw;letter-spacing:.01em;
-  background:none;-webkit-text-fill-color:#f2fffd;color:#f2fffd;text-shadow:0 .22cqw .55cqw rgba(0,24,22,.9)}
-.fc.shield-card.r-special .shf-pos{left:24%;top:33.5%;transform:translateX(-50%);text-align:center;
-  white-space:nowrap;font-size:4.6cqw;font-weight:900;color:#d9fff8;letter-spacing:.01em;
-  text-shadow:0 .16cqw .4cqw rgba(0,24,22,.95)}
-.fc.shield-card.r-special .shf-alts{right:13.5%;left:auto;top:21.5%;transform:none;flex-direction:column;gap:1cqw}
-.fc.shield-card.r-special .shf-alts span{width:auto;height:auto;border:.22cqw solid #6ff0d8;border-radius:2cqw;
-  background:rgba(0,42,38,.78);color:#eafffb;font-size:2.5cqw;font-weight:900;padding:.55cqw 1.2cqw}
-.fc.shield-card.r-special .shf-name{top:77.2%;font-size:6.2cqw;font-weight:900;color:#f4fffd;
-  text-shadow:0 .25cqw .55cqw rgba(0,22,20,.95),0 0 .3cqw rgba(0,0,0,.85)}
-.fc.shield-card.r-special .shf-name.len-2{font-size:5.9cqw}
-.fc.shield-card.r-special .shf-name.len-3{font-size:5cqw}
-.fc.shield-card.r-special .shf-stats .st{top:84.2%}
-.fc.shield-card.r-special .shf-stats .st b{font-size:4.6cqw;color:#f4fffd;text-shadow:0 .18cqw .4cqw rgba(0,22,20,.9)}
-.fc.shield-card.r-special .shf-stats .st i{font-size:1.95cqw;color:#bff3ea;margin-top:.45cqw;letter-spacing:.05em}
-.fc.shield-card.r-special .shf-stats .sep{top:83.8%;height:5.4%;
-  background:linear-gradient(180deg,rgba(150,255,235,.15),rgba(150,255,235,.8),rgba(150,255,235,.15))}
-.fc.shield-card.r-special .shf-logos{left:0;right:0;top:91%;justify-content:center;gap:2.2cqw}
-.fc.shield-card.r-special .shf-logos img{height:4.6cqw;width:auto;object-fit:contain;
+/* ===== كارت السبيشال =====
+   نفس قواعد اللجندري على وش الدرع التركواز/الذهبي: نفس مقاس الراس
+   (30.7% من ارتفاع الكارت)، الرقم والمركز بعيدين عن الإطار والمركز في النص
+   تحت الرقم، والصف اللي تحت علم | دوري | نادي من غير أي بلاطة أو بوردر.
+   ده تصميم الصبح المعتمد (فرع icon-cards-two، كوميت 2054fbb). */
+.fc.shield-card .shf-band{display:none}
+.fc.shield-card.r-special .shf-band{display:block;position:absolute;left:6%;right:6%;top:61%;height:14%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,16,0) 0%,rgba(6,8,16,.52) 34%,rgba(6,8,16,.62) 72%,rgba(6,8,16,0) 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-special .shf-photo{left:12.7%;width:74.7%;top:22%;height:52%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 74%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-special .shf-rating{left:16%;top:21.7%;font-size:13.6cqw;
+  background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
+  filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
+.fc.shield-card.r-special .shf-pos{left:23.3%;top:32.7%;transform:translateX(-50%);text-align:center;white-space:nowrap;
+  font-size:6.6cqw;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
+.fc.shield-card.r-special .shf-alts{right:14.5%;top:22.5%}
+.fc.shield-card.r-special .shf-alts span{
+  background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
+  border:.24cqw solid rgba(232,238,255,.85);color:#fff;
+  box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-special .shf-name{top:66%;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
+.fc.shield-card.r-special .shf-stats .st{top:71.5%}
+.fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
+.fc.shield-card.r-special .shf-stats .sep{top:72.1%;
+  background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:79.6%;justify-content:center;gap:0.7cqw}
+.fc.shield-card.r-special .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-special .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
 .fc.shield-card.r-gold .shf-band{display:none}
 /* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
 .fc.shield-card.r-gold .shf-alts{display:flex;right:auto;left:20%;top:34.2%;transform:translateX(-50%);flex-direction:row;justify-content:center;gap:1.2cqw}
@@ -1203,6 +1276,7 @@
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
+  <div class="shf-band"></div>
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
   <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp"${legend ? ` style="${logoH(`assets/flags/${flag}.webp`)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" style="${logoH(leagueFile)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}"${legend ? ` style="${logoH(clubFile)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
