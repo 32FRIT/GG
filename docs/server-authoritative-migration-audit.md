@@ -72,3 +72,41 @@ Other modes (league, quick/casual, draft, season, tournament, division) need sep
 - [ ] Adversarial security tests pass.
 - [ ] UI is connected to server snapshots/events without local match simulation.
 - [ ] Any mode enabled in production.
+
+
+## Live environment re-check (2026-12-15, before further rollout)
+
+The following checks were performed against the connected Supabase project, not inferred from repository files:
+
+- Active Edge Functions: `gg-season` version 83, `gg-match` version 1, and `send-push` version 23. The deployed `gg-match` function is JWT-protected.
+- Public tables currently include `gg_live_match_sessions`, `gg_live_match_events`, and `gg_live_match_receipts`; the project table listing does **not** include `gg_live_division_match`.
+- The deployed/repository `gg-match` division service attempts to read and write `public.gg_live_division_match`. Since that table is absent in the live schema, the division replay route cannot be considered operational. Its feature flag must remain off until schema, authorization, and tests are completed.
+- The existing session foundation tables currently contain zero rows. This is consistent with no production mode having been migrated to them.
+- The standard fixture path remains tester-gated and its command handler explicitly rejects player commands. It is not a playable authoritative match runtime.
+- The existing division adapter reconstructs a match from a server-issued seed and client-submitted change log at finish. It is replay validation, not server-live simulation; it does not meet the requirement that the client only render server-owned match state.
+- The currently deployed function list and schema were read successfully. No production function, game UI, or gameplay mode was changed during this re-check.
+
+### Immediate blocker
+
+A safe full migration cannot be completed by merely deploying the current `gg-match` function. The division route references a missing table, and the actual match engine still executes in the browser. In addition, the engine state contains runtime objects/closures and the current adapter does not define a serialized, resumable live state contract. Shipping a guessed serializer or flipping feature flags would risk corrupting live matches and changing gameplay.
+
+### Work performed in this continuation
+
+- Re-verified the live function inventory and schema.
+- Confirmed the division table dependency is absent.
+- Confirmed the existing client-side engine and replay-at-finish limitations remain.
+- Kept all match-mode flags and existing player-facing game paths unchanged.
+
+### Updated release status
+
+- [x] Re-checked live Supabase function inventory.
+- [x] Re-checked live public table inventory and required division-table dependency.
+- [x] Confirmed no mode was enabled or changed.
+- [ ] Build a serializable, server-owned live match state machine (including hydration across requests).
+- [ ] Implement and validate the complete existing player command surface.
+- [ ] Add and test the correct participant/ownership model for two-player online matches.
+- [ ] Resolve the division table/schema mismatch through a reviewed migration.
+- [ ] Run executable baseline/parity tests in a Deno-compatible environment.
+- [ ] Run two-account browser, reconnect, abuse, and performance tests.
+- [ ] Replace client match simulation with render-only snapshots/events.
+- [ ] Enable any mode only after all of its acceptance tests pass.
