@@ -229,3 +229,12 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 - Added and applied migration gg_live_division_atomic_clock_guard. The command RPC now recomputes the active minute from started_at/paused_at/paused_total_ms while holding the match row lock and rejects stale client/service timestamps with stale_clock. It also rejects new commands at minute 90, while preserving idempotent receipts before clock checks.
 - Live SQL smoke test passed: a deliberately stale minute was rejected, the current minute was accepted at seq 1, and retrying the same request returned the original receipt without a duplicate command.
 - The browser adapter refreshes its server cursor after stale_clock or stale_seq responses. This closes the delayed-request/backdating race between reading the server clock and appending the command.
+
+
+### Latest server deployment and regression check
+
+- Applied migration gg_live_division_atomic_clock_guard to Supabase and committed its reproducible SQL as sql/gg-live-division-atomic-clock-guard.sql. The live SQL smoke test passed stale-clock rejection, accepted current-minute append, and idempotent retry.
+- Added post-whistle guards: new commands are rejected at minute 90, and a player cannot abandon after full time to evade official finalization.
+- Latest GitHub Actions run 49632023996 passed the service type-check, browser adapter syntax/test step, and all 20 Deno tests (0 failures).
+- Deployed the updated gg-match Edge Function to Supabase as version 5 with verify_jwt=true. Retrieved the deployed source and verified it contains the post-whistle guard, abandonment endpoint, and complete live tactic/set-piece validator.
+- This is still a backend/test-gate milestone only. The actual coach UI has not yet been switched to server snapshots and still runs the client-side engine. No production mode was activated.
