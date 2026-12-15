@@ -15,7 +15,8 @@ global.localStorage = {
 };
 
 const calls = [];
-let failCommandAttempts = 0;\nlet failCreateAttempts = 0;
+let failCommandAttempts = 0;
+let failCreateAttempts = 0;
 global.fetch = async (url, options) => {
   const body = JSON.parse(options.body);
   calls.push({url, options, body});
