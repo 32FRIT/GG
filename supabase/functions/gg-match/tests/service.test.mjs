@@ -101,3 +101,33 @@ Deno.test("division rejects penalty taker commands without a live home penalty",
   assertEquals(result.error,"penalty_choice_unavailable");
   assertEquals(state.updates.length,0);
 });
+
+Deno.test("division create persists the complete server-generated opponent squad", async () => {
+  const setupSquad = squad();
+  const state = {};
+  const db = {
+    from() {
+      let inserted = null;
+      const q = {
+        insert(value) { inserted = value; state.inserted = value; return q; },
+        select() { return q; },
+        single() {
+          return Promise.resolve({data:{
+            match_key:inserted.match_key,seed:inserted.seed,home:inserted.home,away:inserted.away
+          },error:null});
+        }
+      };
+      return q;
+    }
+  };
+  const serve = makeDivisionService(db,{seed:()=>123456});
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_create",
+    matchKey:key,
+    setup:{mode:"division",squad:setupSquad,tactics:null}
+  });
+  assertEquals(result.ok,true);
+  assertEquals(Array.isArray(state.inserted.away.bench),true);
+  assertEquals(state.inserted.away.bench.length > 0,true);
+  assertEquals(result.opp.bench.length,state.inserted.away.bench.length);
+});
