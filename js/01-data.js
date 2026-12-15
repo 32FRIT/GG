@@ -194,8 +194,14 @@
     }
     const cardRef = card => (card && card.id) || null;
     /* مرجع محفوظ (اسم قديم أو id) → id كارت، أو "" لو مش معروف */
+    /* كارت اتشال من الكاتالوج وبدلناه بكارت واحد: المرجع القديم بيتحوّل للكارت
+       الباقي عشان ملكية اللاعب ما تضيعش. */
+    const CARD_ID_ALIASES = {
+      "custom-kylian-mbappe-n3jwym": "custom-kylian-mbapp-1li4fde"
+    };
     function cardIdOfRef(ref) {
       if (typeof ref !== "string" || !ref) return "";
+      if (CARD_ID_ALIASES[ref]) return CARD_ID_ALIASES[ref];
       if (CARD_BY_ID.has(ref)) return ref;
       const card = cardOf(ref);
       return card ? card.id : "";
