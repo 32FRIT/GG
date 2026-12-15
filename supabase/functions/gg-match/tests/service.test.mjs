@@ -87,3 +87,17 @@ Deno.test("division finish derives result from persisted server journal and clos
   assertEquals(state.updates[0].minute,90);
   assertEquals(state.updates[0].result.score,result.score);
 });
+
+Deno.test("division rejects penalty taker commands without a live home penalty", async () => {
+  const {db,state} = fakeDb({minute:1,phase:"first_half"});
+  const serve = makeDivisionService(db);
+  const result = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", {
+    action:"div_command",
+    matchKey:key,
+    expectedSeq:0,
+    commandId:"22222222-2222-4222-8222-222222222222",
+    command:{k:"pen",who:"LEO MESSI"}
+  });
+  assertEquals(result.error,"penalty_choice_unavailable");
+  assertEquals(state.updates.length,0);
+});
