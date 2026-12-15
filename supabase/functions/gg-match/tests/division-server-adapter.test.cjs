@@ -15,7 +15,7 @@ global.localStorage = {
 };
 
 const calls = [];
-let failCommandAttempts = 0;
+let failCommandAttempts = 0;\nlet failCreateAttempts = 0;
 global.fetch = async (url, options) => {
   const body = JSON.parse(options.body);
   calls.push({url, options, body});
@@ -133,4 +133,46 @@ test("pending command survives repeated network failure and can be retried after
   assert.equal(attempts.length,1);
   assert.deepEqual(attempts[0].body,pending.body);
   assert.equal(recovered.matchState().pendingCommand,null);
+});
+
+
+test("ambiguous match creation retries the same match key and exact setup", async () => {
+  const api = global.ggDivisionServer;
+  const squad = {lineup:Array.from({length:11},(_,i)=>"create"+i),
+    bench:["cb1","cb2","cb3","cb4"],formation:"4-3-3",coach:"Coach"};
+  failCreateAttempts = 1;
+  const before = calls.length;
+  const result = await api.createMatch(squad,{press:"high"});
+  const attempts = calls.slice(before).filter(call => call.body.action === "div_create");
+  assert.equal(result.ok,true);
+  assert.equal(attempts.length,2);
+  assert.equal(attempts[0].body.matchKey,attempts[1].body.matchKey);
+  assert.deepEqual(attempts[0].body,attempts[1].body);
+  assert.equal(api.matchState().status,"active");
+  assert.equal(api.matchState().pendingCreate,null);
+});
+
+test("pending match creation survives reload and can be retried with same match key", async () => {
+  const api = global.ggDivisionServer;
+  const squad = {lineup:Array.from({length:11},(_,i)=>"recover"+i),
+    bench:["db1","db2","db3","db4"],formation:"4-3-3",coach:"Coach"};
+  failCreateAttempts = 2;
+  await assert.rejects(api.createMatch(squad,null));
+  const pending = api.matchState().pendingCreate;
+  assert.ok(pending);
+  assert.equal(api.matchState().status,"creating");
+  await assert.rejects(api.createMatch(squad,null),/pending_create_unresolved/);
+
+  delete require.cache[require.resolve("../../../../js/07d-division-server.js")];
+  require("../../../../js/07d-division-server.js");
+  const recovered = global.ggDivisionServer;
+  const matchKey = recovered.matchState().matchKey;
+  assert.equal(matchKey,pending.body.matchKey);
+  const before = calls.length;
+  const result = await recovered.retryPendingCreate();
+  const attempts = calls.slice(before).filter(call => call.body.action === "div_create");
+  assert.equal(result.ok,true);
+  assert.equal(attempts.length,1);
+  assert.deepEqual(attempts[0].body,pending.body);
+  assert.equal(recovered.matchState().pendingCreate,null);
 });
