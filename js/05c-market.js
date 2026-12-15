@@ -10,7 +10,20 @@
 
 
 
+    /* الشراء من السوق: السيرفر هو اللي بيخصم ويسجّل الكارت في gg_inventory،
+       والكارت بيتحفظ على الجهاز بس بعد ما السيرفر يوافق (نفس منطق التخلي). */
     function buyMarketPlayer(player) {
+      if (!Number.isSafeInteger(player.price) || player.price <= 0) return toast("سعر اللاعب محتاج تحديد");
+      if (typeof ggBuyThen === "function") {
+        return ggBuyThen(cardRef(player), player.price, balance => {
+          if (Number.isFinite(balance)) guestProgress.coins = balance;
+          return buyMarketPlayerLocal(player, true);
+        });
+      }
+      return buyMarketPlayerLocal(player, false);
+    }
+
+    function buyMarketPlayerLocal(player, serverPaid) {
       const club = guestProgress.club;
       if (!Number.isSafeInteger(player.price) || player.price <= 0) return toast("سعر اللاعب محتاج تحديد");
       const target = marketContext.target;
@@ -26,11 +39,13 @@
            التجهيز اللي بيتخصم عند التأكيد (اللاعب اللي في التشكيلة بس هو اللي
            ليه سعر معلّق). قبل كده كان بيخصم الإجمالي المعلّق كمان، فالكوينز
            كانت بتنقص مرتين والفلوس ماترجعتش. */
-        if (!Number.isSafeInteger(guestProgress.coins) || guestProgress.coins < player.price) return toast("رصيد الكوينز غير كافٍ لشراء اللاعب");
+        if (!serverPaid && (!Number.isSafeInteger(guestProgress.coins) || guestProgress.coins < player.price)) return toast("رصيد الكوينز غير كافٍ لشراء اللاعب");
         const previous = snapshotClubProgress();
         const storeBefore = loadClubStore();
-        ggCoinTag("spend", "market_player");
-        guestProgress.coins -= player.price;
+        if (!serverPaid) {
+          ggCoinTag("spend", "market_player");
+          guestProgress.coins -= player.price;
+        }
         if (!addToClubStore(player)) { restoreClubProgress(previous); saveClubStore(storeBefore); return; }
         if (!commitClubProgress(previous)) { saveClubStore(storeBefore); return; }
         ggBell(`شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`);
@@ -50,15 +65,15 @@
       const available = club.confirmed
         ? guestProgress.coins + (oldCost || 0)
         : guestProgress.coins - (pendingCosts - (oldCost || 0));
-      if (!Number.isSafeInteger(available) || available < player.price) {
+      if (!serverPaid && (!Number.isSafeInteger(available) || available < player.price)) {
         return toast(oldName ? "رصيد الكوينز غير كافٍ لتبديل اللاعب" : "رصيد الكوينز غير كافٍ لشراء اللاعب");
       }
       const previous = snapshotClubProgress();
       let swapDifference = null;
       if (club.confirmed) {
-        const nextCoins = available - player.price;
+        const nextCoins = serverPaid ? available : available - player.price;
         if (!Number.isSafeInteger(nextCoins)) return toast("رصيد الكوينز غير صالح");
-        ggCoinTag(nextCoins >= guestProgress.coins ? "refund" : "spend", "market_player_swap");
+        if (!serverPaid) ggCoinTag(nextCoins >= guestProgress.coins ? "refund" : "spend", "market_player_swap");
         guestProgress.coins = nextCoins;
       }
       if (oldName) swapDifference = player.price - oldCost;
