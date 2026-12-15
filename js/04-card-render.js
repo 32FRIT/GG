@@ -784,6 +784,7 @@
       "Clarence Seedorf": "assets/custom-cards/photo/clarence-seedorf.webp",
       "Deco": "assets/custom-cards/photo/deco.webp",
       "Carlos Tévez": "assets/custom-cards/photo/carlos-tevez.webp",
+      "custom-lamine-yamal-fcb27": "assets/custom-cards/photo/lamine-yamal.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
@@ -1007,7 +1008,33 @@
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
 .fc.shield-card.r-legendary .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
-.fc.shield-card.r-legendary .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}`;
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
+/* ===== كارت الجولد الجديد (تصميم طارق، 15 ديسمبر 2026) =====
+   وش الدرع الدهبي: إطار بزوايا مدببة وشرايط لمعان قطرية، كريست GG فوق في النص،
+   استاد بعرض الكارت، وصورة اللاعب في النص بتغطي جزء من الاستاد. شريط الاسم
+   والأرقام والبادجات كلهم من الداتا فوق الوش — مفيش صورة لاعب جوّا الوش. */
+.fc.shield-card.r-gold .shf-band{display:none}
+/* تصميم الجولد مفيهوش مكان لشارات المراكز البديلة (مش موجودة في مرجع طارق) */
+.fc.shield-card.r-gold .shf-alts{display:none}
+.fc.shield-card.r-gold .shf-photo{left:15.41%;width:74.19%;top:17.16%;height:52.35%;overflow:hidden}
+.fc.shield-card.r-gold .shf-photo img{width:108%;height:auto;object-fit:none;left:-4%;top:0}
+.fc.shield-card.r-gold .shf-rating{left:13.45%;top:16.35%;font-size:14.35cqw;letter-spacing:.01em;
+  background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
+.fc.shield-card.r-gold .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
+  white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
+.fc.shield-card.r-gold .shf-name{top:68.85%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+  text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
+.fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
+.fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
+.fc.shield-card.r-gold .shf-stats .st{top:77.04%}
+.fc.shield-card.r-gold .shf-stats .st b{font-size:4.85cqw;color:#fff9c9}
+.fc.shield-card.r-gold .shf-stats .st i{font-size:2.05cqw;color:#fff4ac;margin-top:.5cqw;letter-spacing:.05em}
+.fc.shield-card.r-gold .shf-stats .sep{top:76.77%;height:5.66%;
+  background:linear-gradient(180deg,rgba(255,247,205,.25),rgba(255,247,205,.9),rgba(255,247,205,.25))}
+.fc.shield-card.r-gold .shf-logos{left:0;right:0;top:85.3%;justify-content:center;gap:2.4cqw}
+.fc.shield-card.r-gold .shf-logos img{height:5cqw;width:auto;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-gold .shf-logos .shf-flag{height:5cqw;width:auto;object-fit:contain;border-radius:.3cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
@@ -1031,23 +1058,27 @@
          بندخل المركز الأساسي معاهم عشان العمود يبقى كامل. */
       const altsRaw = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
       const altList = altsRaw.slice(0, 3);
+      /* وش الكارت: اللجندري وشه البنفسجي/الذهبي، والجولد وشه الدهبي الجديد (تصميم طارق،
+         15 ديسمبر 2026: زوايا مدببة وشرايط لمعان واستاد بعرض الكارت)، والباقي وش الهيرو. */
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      const goldFace = !legend && !bw && (x.rarity === "gold" || (!x.rarity && x.r >= 85 && x.r < 90));
+      const faceSrc = legend ? SHIELD_FACE.legendary : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
+      /* مقاس وش الجولد بس هو اللي 700x945 (نفس مقاس كارت الدرع)، الباقي زي ما كان */
+      const faceH = goldFace ? 945 : 854;
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
       const st = cardStatsOf(x);
       const stLabels = ["ATK", "MID", "DEF", "GK"];
-      const stLeft = ["33%", "44.5%", "55.8%", "67%"];
-      const seps = ["38.7%", "50.1%", "61.5%"];
+      const stLeft = goldFace ? ["29.6%", "44.1%", "58.4%", "73.1%"] : ["33%", "44.5%", "55.8%", "67%"];
+      const seps = goldFace ? ["36.76%", "51.22%", "65.68%"] : ["38.7%", "50.1%", "61.5%"];
       const statsHTML = st ? `<div class="shf-stats">${st.map((v, i) =>
         `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
         seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
-      /* كارت اللجندري: وش الدرع البنفسجي/الذهبي (نفس وش كارت نيمار المعتمد) مش وش الهيرو */
-      const legend = x.rarity === "legendary" && !x.isIcon;
-      const faceSrc = legend ? SHIELD_FACE.legendary : SHIELD_FACE.hero;
-      /* شعار الدوري (كارت اللجندري بس) من حقل league، بترتيب كارت نيمار المعتمد: علم | دوري | نادي */
+      /* شعار الدوري من حقل league، بترتيب كارت نيمار المعتمد: علم | دوري | نادي (لجندري وجولد) */
       const lgName = x.league || rec.league || "";
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
-      const leagueFile = (!bw && legend && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
-      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${cls || ""} ${extra || ""}">
-  <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="854">
+      const leagueFile = (!bw && (legend || goldFace) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}">
+  <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
