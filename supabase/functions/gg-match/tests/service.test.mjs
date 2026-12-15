@@ -40,7 +40,7 @@ function fakeDb({minute = 90, phase = "finished", log = []} = {}) {
         select() { return q; },
         eq() { return q; },
         is() { return q; },
-        maybeSingle() { return Promise.resolve({data:update ? {result:update.result} : row,error:null}); },
+        maybeSingle() { return Promise.resolve({data:update ? {...row,...update} : row,error:null}); },
         single() { return Promise.resolve({data:row,error:null}); },
         update(values) { update = values; state.updates.push(values); return q; }
       };
@@ -177,4 +177,21 @@ Deno.test("division command retries reuse the original server receipt", async ()
   assertEquals(result.ok,true);
   assertEquals(result.seq,1);
   assertEquals(state.appended.p_request_id,requestId);
+});
+
+Deno.test("division abandonment is server-owned and rejects a client-supplied result", async () => {
+  const {db,state} = fakeDb({minute:24,phase:"first_half"});
+  const serve = makeDivisionService(db);
+  const forged = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_abandon",matchKey:key,score:{me:99,opp:0}
+  });
+  assertEquals(forged.error,"bad_request");
+  assertEquals(state.updates.length,0);
+
+  const abandoned = await serve("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",{
+    action:"div_abandon",matchKey:key
+  });
+  assertEquals(abandoned.ok,true);
+  assertEquals(abandoned.status,"abandoned");
+  assertEquals(state.updates[0].status,"abandoned");
 });
