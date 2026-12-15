@@ -110,3 +110,14 @@ A safe full migration cannot be completed by merely deploying the current `gg-ma
 - [ ] Run two-account browser, reconnect, abuse, and performance tests.
 - [ ] Replace client match simulation with render-only snapshots/events.
 - [ ] Enable any mode only after all of its acceptance tests pass.
+
+
+## Follow-up: division replay storage dependency repaired (2026-12-15)
+
+- Added migration `gg_live_division_replay_table` to create `public.gg_live_division_match`, matching the fields consumed by the existing `makeDivisionService` adapter.
+- Enabled RLS and explicitly revoked all table privileges from `anon` and `authenticated`; granted the required CRUD privileges to `service_role` only.
+- Added a unique owner/match key constraint, bounded unsigned-32-bit seed, JSON object/array shape checks, and owner/created index.
+- Verified in the live database that the table now exists and RLS is enabled. The grants query showed no `anon` or `authenticated` table grants; `service_role` has the required access.
+- Committed the reproducible SQL as `sql/gg-live-division-replay-table.sql` in GitHub (commit `2ab01a15f29f2084c62b3f48fa58f69cb9c1278d`).
+
+This repairs the missing-table dependency for the existing **replay-at-finish** adapter only. It does not convert division into a live server-authoritative match. No Edge Function was redeployed, no feature flag was enabled, and no match mode or UI was switched.
