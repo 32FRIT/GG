@@ -618,7 +618,9 @@
        كلهم من الكود والداتا. الأصل الوحيد من صورة هو صورة اللاعب الشفافة.
        كارت الأيقون: صورة اللاعب بس أبيض وأسود، والباقي بألوانه. */
     const SHIELD_PHOTO = {
-      "Cristiano Ronaldo": "assets/custom-cards/photo/cristiano-ronaldo.webp",
+      "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
+      "custom-leo-messi-119h7h0": "assets/custom-cards/photo/messi.webp",
+      "custom-neymar-1e8cthh": "assets/custom-cards/photo/neymar.webp",
       "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
       "Garrincha": "assets/custom-cards/photo/garrincha.webp",
       "Johan Cruyff": "assets/custom-cards/photo/johan-cruyff.webp",
@@ -630,7 +632,6 @@
       "Alfredo Di Stéfano": "assets/custom-cards/photo/alfredo-di-stefano.webp",
       "Ferenc Puskás": "assets/custom-cards/photo/ferenc-puskas.webp",
       "Rivaldo": "assets/custom-cards/photo/rivaldo.webp",
-      "Neymar": "assets/custom-cards/photo/neymar.webp",
       "Pelé": "assets/custom-cards/photo/pele.webp",
       "Ronaldinho": "assets/custom-cards/photo/ronaldinho.webp",
       "Ronaldo": "assets/custom-cards/photo/ronaldo.webp",
@@ -790,6 +791,10 @@
     /* مش كل الصور نص-جسم: بعضها لقطة كاملة، فكل صورة ليها قصّة (إزاحة وتكبير) عشان الراس
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
+      /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
+      "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
+      "Lionel Messi": { left: "-29.9%", top: "-3.5%", width: "160.1%" },
+      "Neymar": { left: "3.2%", top: "-0.3%", width: "93.9%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -831,7 +836,9 @@
     });
     /* أسماء دوريات مكتوبة بشكل مختصر في الداتا ومش طالعة نفس اسم ملف الشعار */
     const LEAGUE_ALIAS = { seriea: "serie-a", ligue1: "ligue-1", saudi: "saudi-pro-league" };
-    const SHIELD_FLAG = { Argentina: "ar", Portugal: "pt", Brazil: "br", France: "fr", Italy: "it", Germany: "de", England: "eng", Spain: "es", Netherlands: "nl", Croatia: "hr", Belgium: "be", Uruguay: "uy" };
+    /* كل منتخب ليه ملف علم في assets/flags — اللي مالوش ملف بيتساب من غير علم
+       (مفيش علم مخترع). */
+    const SHIELD_FLAG = { "Algeria": "dz", "Argentina": "ar", "Armenia": "am", "Austria": "at", "Belgium": "be", "Brazil": "br", "Bulgaria": "bg", "Burkina Faso": "bf", "Cameroon": "cm", "Canada": "ca", "Chile": "cl", "Colombia": "co", "Congo DR": "cd", "Croatia": "hr", "Czech Republic": "cz", "Czechia": "cz", "Côte d'Ivoire": "ci", "DR Congo": "cd", "Denmark": "dk", "Ecuador": "ec", "Egypt": "eg", "England": "eng", "France": "fr", "Georgia": "ge", "Germany": "de", "Ghana": "gh", "Greece": "gr", "Guinea": "gn", "Holland": "nl", "Hungary": "hu", "Ireland": "ie", "Israel": "il", "Italy": "it", "Ivory Coast": "ci", "Jamaica": "jm", "Japan": "jp", "Korea Republic": "kr", "Kosovo": "xk", "Liberia": "lr", "Mexico": "mx", "Morocco": "ma", "Mozambique": "mz", "Netherlands": "nl", "New Zealand": "nz", "Nigeria": "ng", "Norway": "no", "Poland": "pl", "Portugal": "pt", "Republic of Ireland": "ie", "Romania": "ro", "Russia": "ru", "Scotland": "sco", "Senegal": "sn", "Serbia": "rs", "Slovakia": "sk", "Slovenia": "si", "South Africa": "za", "Spain": "es", "Suriname": "sr", "Sweden": "se", "Switzerland": "ch", "Thailand": "th", "The Netherlands": "nl", "Turkey": "tr", "Türkiye": "tr", "Ukraine": "ua", "United States": "us", "Uruguay": "uy", "Venezuela": "ve", "Wales": "wls" };
     const SHIELD_TIERS = [
       { min: 93, c1: "#fff3c9", c2: "#a9741a", line: "#ffeeb0", ink: "#f7d97a" },
       { min: 91, c1: "#d6b4ff", c2: "#4a1f7a", line: "#c79bff", ink: "#f7d97a" },
@@ -942,7 +949,51 @@
 /* العلم: بادج صغير بحدود دهبي جنب النجمة اللي في الوش */
 .fc.shield-card .shf-logos{position:absolute;left:44.3%;top:79.4%;z-index:3;display:flex;align-items:center;gap:1.2cqw}
 .fc.shield-card .shf-logos img{height:4.6cqw;width:5cqw;object-fit:cover;border-radius:.9cqw;
-  border:.22cqw solid #c8a95f;box-shadow:0 1px 3px rgba(0,0,0,.35)}`;
+  border:.22cqw solid #c8a95f;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+/* ===== كارت اللجندري =====
+   نفس وش كارت نيمار المعتمد: إطار بنفسجي/ذهبي، استاد وألعاب نارية، صورة ملونة،
+   شعار النادي + العلم، ونفس أماكن التقييم والمراكز والاسم والأرقام. */
+.fc.shield-card.r-legendary .shf-photo{left:18.9%;width:62%;top:27%;height:47.4%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,0) 100%)}
+/* تدرج ناعم ورا الاسم بدل البار */
+.fc.shield-card .shf-band{position:absolute;left:6%;right:6%;top:63.5%;height:13.5%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,16,0) 0%,rgba(6,8,16,.52) 34%,rgba(6,8,16,.62) 72%,rgba(6,8,16,0) 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 10%,#000 90%,rgba(0,0,0,0) 100%)}
+.fc.shield-card.r-legendary .shf-rating{
+  left:21%;top:24.3%;font-size:13.6cqw;
+  background-image:linear-gradient(180deg,#fffbe6 0%,#ffeeb2 36%,#ecca6d 70%,#b8912f 100%);
+  filter:drop-shadow(0 0 .08cqw rgba(40,20,0,.95)) drop-shadow(0 .35cqw .4cqw rgba(15,8,0,.65))}
+.fc.shield-card.r-legendary .shf-pos{left:28.3%;top:35.3%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:6.6cqw;color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 40%,#f2d183 74%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .08cqw .1cqw rgba(28,14,0,.95)) drop-shadow(0 .26cqw .42cqw rgba(12,6,0,.8))}
+/* بادج المركز البديل على كارت اللجندري: مستطيل كحلي غامق ونص أبيض عريض زي كارت نيمار */
+.fc.shield-card.r-legendary .shf-alts span{
+  background:linear-gradient(180deg,#1a2338 0%,#111827 60%,#0b1020 100%);
+  border:.24cqw solid rgba(232,238,255,.85);color:#fff;
+  box-shadow:0 .2cqw .5cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-legendary .shf-name{color:#ffeeb8;
+  background-image:linear-gradient(180deg,#fffdf0 0%,#ffefb6 38%,#f2d183 72%,#dfae4c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .1cqw .12cqw rgba(28,14,0,.95)) drop-shadow(0 .34cqw .55cqw rgba(12,6,0,.85))}
+.fc.shield-card.r-legendary .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
+.fc.shield-card.r-legendary .shf-stats .sep{
+  background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
+/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
+   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
+   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
+/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
+   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
+   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
+.fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
+.fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
+.fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
+  border:0;border-radius:0;box-shadow:none;background:none}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
@@ -950,15 +1001,22 @@
       const photo = shieldPhotoOf(x);
       const fit = SHIELD_PHOTO_FIT[x.n];
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
-      const bw = x.rarity === "icon" || x.era === "L" || x.isIcon;
+      /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
+      const bw = x.rarity === "icon" || x.isIcon;
       /* كروت السوق بتبعت جزء من الداتا بس، فبنكمّل باقي الحقول من سجل اللاعب الأصلي
          (الدوري مش موجود في سجل اللعبة، فبناخده من ملف الكستوم بلايرز) */
       const rec = Object.assign({}, customPlayerRecord(x.n),
         (typeof PLAYER_BY_NAME !== "undefined" && PLAYER_BY_NAME.get(x.n)) || {});
       const natName = x.nat || rec.nat || "";
       const flag = SHIELD_FLAG[natName] || "";
-      const altList = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : [])).slice(0, 3);
+      /* شعار النادي جنب العلم (كروت الأيقون: علم بس) */
+      const clubName = x.club || rec.club || "";
+      const clubFile = (!bw && clubName && clubLogoAvailable(clubName)) ? `assets/clubs/${shieldSlug(clubName)}.webp` : "";
       const mainPos = x.role || rec.role || x.p || "";
+      /* كارت اللجندري بيعرض 3 بادجات دايماً زي كارت نيمار المعتمد: لو البدائل أقل من 3
+         بندخل المركز الأساسي معاهم عشان العمود يبقى كامل. */
+      const altsRaw = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
+      const altList = altsRaw.slice(0, 3);
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
       const st = cardStatsOf(x);
       const stLabels = ["ATK", "MID", "DEF", "GK"];
@@ -967,15 +1025,23 @@
       const statsHTML = st ? `<div class="shf-stats">${st.map((v, i) =>
         `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
         seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
-      return `<div class="fc shield-card t-elite ${cls || ""} ${extra || ""}">
-  <img class="shf-face" src="${SHIELD_FACE.hero}" alt="" loading="lazy" decoding="async" width="700" height="854">
-  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="lazy" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
+      /* كارت اللجندري: وش الدرع البنفسجي/الذهبي (نفس وش كارت نيمار المعتمد) مش وش الهيرو */
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      const faceSrc = legend ? SHIELD_FACE.legendary : SHIELD_FACE.hero;
+      /* شعار الدوري (كارت اللجندري بس) من حقل league، بترتيب كارت نيمار المعتمد: علم | دوري | نادي */
+      const lgName = x.league || rec.league || "";
+      const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
+      const leagueFile = (!bw && legend && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${bw ? "r-icon" : ""} ${cls || ""} ${extra || ""}">
+  <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="854">
+  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
+  <div class="shf-band"></div>
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
-  <div class="shf-logos">${flag ? `<img src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+  <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
 </div>`;
     }
 
@@ -1022,8 +1088,8 @@
     <div class="fc-name">${esc(x.n)}</div>
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
-      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
-    ${cardContent}${cardArt && x.isCustom ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
+      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
+    ${cardContent}${cardArt && x.isCustom && !x.baked ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
   </div>`;
     }
     /* ===== إحصائيات الكارت (ATK/MID/DEF/GK): بتترسم فوق صورة الكارت من بيانات custom-players.js =====
