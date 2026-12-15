@@ -821,37 +821,37 @@
     /* مش كل الصور نص-جسم: بعضها لقطة كاملة، فكل صورة ليها قصّة (إزاحة وتكبير) عشان الراس
        تطلع بنفس الحجم في كل الكروت. القيم بنسبة من مربع الصورة. */
     const SHIELD_PHOTO_FIT = {
-      "custom-kylian-mbapp-1li4fde": { left: "-6.0%", top: "8.2%", width: "102.9%" },
+      "custom-kylian-mbapp-1li4fde": { left: "11.8%", top: "8.2%", width: "69.4%" },
       "custom-erling-haaland-17n4ar9": { left: "-53.7%", top: "8.2%", width: "197.2%" },
-      "custom-enzo-fern-ndez-4g8ru8": { left: "-20.2%", top: "8.2%", width: "129.2%" },
-      "custom-lamine-yamal-38yvah": { left: "11.1%", top: "8.2%", width: "118.7%" },
-      "custom-jude-bellingham-1fz4iu": { left: "10.7%", top: "8.2%", width: "98.0%" },
-      "custom-michael-olise-1jdfahc": { left: "-33.1%", top: "8.2%", width: "162.9%" },
-      "custom-mohamed-salah-bp4rnd": { left: "-13.2%", top: "8.2%", width: "129.3%" },
-      "custom-ousmane-demb-l-1lffxmd": { left: "-6.4%", top: "8.2%", width: "113.2%" },
+      "custom-enzo-fern-ndez-4g8ru8": { left: "-17.9%", top: "8.2%", width: "125.0%" },
+      "custom-lamine-yamal-38yvah": { left: "10.0%", top: "8.2%", width: "120.0%" },
+      "custom-jude-bellingham-1fz4iu": { left: "10.6%", top: "8.2%", width: "98.6%" },
+      "custom-michael-olise-1jdfahc": { left: "-34.5%", top: "8.2%", width: "164.8%" },
+      "custom-mohamed-salah-bp4rnd": { left: "6.4%", top: "8.2%", width: "88.2%" },
+      "custom-ousmane-demb-l-1lffxmd": { left: "-7.3%", top: "8.2%", width: "113.8%" },
       "custom-pau-cubars-1lv3g94": { left: "-9.6%", top: "4.3%", width: "122.3%" },
-      "custom-pedri-19qgh6v": { left: "1.2%", top: "8.2%", width: "98.3%" },
+      "custom-pedri-19qgh6v": { left: "4.4%", top: "8.2%", width: "91.6%" },
       "custom-rodri-1tzajbr": { left: "-21.9%", top: "5.7%", width: "164.6%" },
-      "custom-thibaut-courtois-cpgdbc": { left: "-41.2%", top: "8.2%", width: "143.3%" },
-      "custom-manuel-neuer-1qz0jrc": { left: "2.9%", top: "8.2%", width: "95.4%" },
-      "custom-harry-kane-1nvohj6": { left: "-23.7%", top: "8.2%", width: "109.3%" },
-      "custom-joan-garc-a-y908ou": { left: "12.0%", top: "8.2%", width: "119.4%" },
-      "custom-luka-modri-q8xou0": { left: "-24.4%", top: "8.2%", width: "113.4%" },
+      "custom-thibaut-courtois-cpgdbc": { left: "-39.8%", top: "8.2%", width: "140.9%" },
+      "custom-manuel-neuer-1qz0jrc": { left: "2.5%", top: "8.2%", width: "95.9%" },
+      "custom-harry-kane-1nvohj6": { left: "-23.4%", top: "8.2%", width: "108.7%" },
+      "custom-joan-garc-a-y908ou": { left: "12.3%", top: "8.2%", width: "118.7%" },
+      "custom-luka-modri-q8xou0": { left: "-23.3%", top: "8.2%", width: "111.5%" },
       "custom-vitinha-1sfixcw": { left: "-43.7%", top: "6.6%", width: "170.7%" },
-      "custom-virgil-van-dijk-bk11yx": { left: "-4.2%", top: "8.2%", width: "124.7%" },
-      "custom-achraf-hakimi-vc2ea5": { left: "-5.7%", top: "8.2%", width: "115.7%" },
-      "custom-gianluigi-donnarumma-oqnd7u": { left: "4.2%", top: "8.2%", width: "130.0%" },
+      "custom-virgil-van-dijk-bk11yx": { left: "-4.0%", top: "8.2%", width: "124.7%" },
+      "custom-achraf-hakimi-vc2ea5": { left: "-5.7%", top: "8.2%", width: "115.1%" },
+      "custom-gianluigi-donnarumma-oqnd7u": { left: "3.8%", top: "8.2%", width: "130.7%" },
       "custom-federico-valverde-17tbvc7": { left: "-23.6%", top: "8.2%", width: "165.2%" },
-      "custom-florian-wirtz-11kpkl6": { left: "-27.8%", top: "8.2%", width: "141.5%" },
-      "custom-raphinha-189auc8": { left: "5.4%", top: "8.2%", width: "86.6%" },
-      "custom-khvicha-kvaratskhelia-s6fjdb": { left: "-6.6%", top: "8.2%", width: "117.3%" },
-      "custom-joshua-kimmich-1mb2ubd": { left: "-1.8%", top: "8.2%", width: "98.5%" },
-      "custom-nuno-mendes-5qelpx": { left: "-10.3%", top: "8.2%", width: "116.3%" },
+      "custom-florian-wirtz-11kpkl6": { left: "-27.6%", top: "8.2%", width: "141.5%" },
+      "custom-raphinha-189auc8": { left: "4.5%", top: "8.2%", width: "86.6%" },
+      "custom-khvicha-kvaratskhelia-s6fjdb": { left: "-6.4%", top: "8.2%", width: "116.6%" },
+      "custom-joshua-kimmich-1mb2ubd": { left: "-1.7%", top: "8.2%", width: "99.1%" },
+      "custom-nuno-mendes-5qelpx": { left: "-12.9%", top: "8.2%", width: "121.1%" },
       /* كروت السبشيال: الصور من footylogos بنفس معالجة صور الأيقونات،
          والمقاس محسوب عشان الراس تطلع 30.7% من ارتفاع الكارت زي الليجنديري */
       "custom-alisson-s4eaks": { left: "0.2%", top: "8.2%", width: "109.8%" },
-      "custom-vini-jr-dof6xj": { left: "30.4%", top: "8.2%", width: "46.4%" },
-      "custom-kylian-mbapp-1li4fde": { left: "-6.0%", top: "8.2%", width: "102.9%" },
+      "custom-vini-jr-dof6xj": { left: "14.0%", top: "8.2%", width: "79.4%" },
+      "custom-kylian-mbapp-1li4fde": { left: "11.8%", top: "8.2%", width: "69.4%" },
       "custom-kylian-mbappe-n3jwym": { left: "-26.2%", top: "0%", width: "150.3%" },
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "Cristiano Ronaldo": { left: "-19.9%", top: "-0.4%", width: "140.1%" },
@@ -1055,7 +1055,7 @@
    فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.6cqw}
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:81.6%;justify-content:center;gap:0.8cqw}
 .fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-legendary .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}
@@ -1089,7 +1089,7 @@
 .fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
 .fc.shield-card.r-special .shf-stats .sep{top:72.1%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
-.fc.shield-card.r-special .shf-logos{left:0;right:0;top:77.5%;justify-content:center;gap:1.6cqw}
+.fc.shield-card.r-special .shf-logos{left:0;right:0;top:79.6%;justify-content:center;gap:0.7cqw}
 .fc.shield-card.r-special .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-special .shf-logos .shf-flag{height:4cqw;width:5.7cqw;object-fit:cover;border-radius:.25cqw}`;
