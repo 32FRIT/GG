@@ -238,3 +238,28 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 - Latest GitHub Actions run 49632023996 passed the service type-check, browser adapter syntax/test step, and all 20 Deno tests (0 failures).
 - Deployed the updated gg-match Edge Function to Supabase as version 5 with verify_jwt=true. Retrieved the deployed source and verified it contains the post-whistle guard, abandonment endpoint, and complete live tactic/set-piece validator.
 - This is still a backend/test-gate milestone only. The actual coach UI has not yet been switched to server snapshots and still runs the client-side engine. No production mode was activated.
+
+
+
+## Continuation verification and coach lifecycle inspection (2026-12-15)
+
+### CI repair verified
+
+- Commit `1963f2ef6d8c9ccf6750dbefa1649b0e5017ab5c` corrected Deno test discovery so the Node-only browser-adapter test is not picked up by Deno.
+- GitHub Actions run `49633527590` (`GG match engine tests`) completed successfully. Its `division-engine` job passed Deno setup, service type-check, browser integration syntax check, and division engine tests.
+- Build-manifest run `49633527471` also completed successfully.
+- This verifies the CI command correction. It does not constitute browser E2E, two-account, reconnect, or gameplay parity testing.
+
+### Coach lifecycle source inspection
+
+Inspected the current `js/06b-coach.js` default-branch source:
+
+- `startMatch()` still constructs the local opponent from `aiClubTeam()` (or the PeerJS online opponent), selects local players/bench/formation, and derives the local seed.
+- It calls `recompute(0)`, marks the match live, calls `renderMatch()`, and starts `setInterval(loop, TICK_MS)`. Therefore the browser still owns the running match clock and simulation lifecycle.
+- `serverMatchMode()` and `serverLog()` still describe the legacy replay-at-finish integration. Player changes are logged for later replay; they are not submitted as authoritative live commands.
+- The new `ggDivisionServer.createMatch/clock/command/pause/resume/finishLive/abandon` methods are not invoked by `startMatch()` in the inspected lifecycle.
+- The current coach renderer and final-statistics path read mutable local `CG` state. Replacing only the timer or calling the server API alongside the local engine would create two authorities and is explicitly unsafe.
+
+### Integration decision
+
+No gameplay source was changed in this continuation. Do not wire the live Division adapter by a superficial call from `startMatch()`: the server ticket/setup contract, selected opponent identity and squad, server snapshot hydration, event/stat rendering, all command controls, halftime/penalty/substitution pause semantics, and authoritative final-result settlement must be integrated as one coherent path. Keep the feature gate closed until that work and real authenticated browser acceptance tests pass.
