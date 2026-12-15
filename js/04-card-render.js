@@ -1056,9 +1056,9 @@
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:81.6%;justify-content:center;gap:0.8cqw}
-.fc.shield-card.r-legendary .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
+.fc.shield-card.r-legendary .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
-.fc.shield-card.r-legendary .shf-logos .shf-flag{height:5.5cqw;width:5.7cqw;object-fit:contain;border-radius:.25cqw}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}
 /* ===== كارت السبشيال =====
    نفس قواعد اللجندري بالحرف على وش الدرع الأخضر/الذهبي: نفس مقاس الراس
    (30.7% من ارتفاع الكارت)، الرقم والمركز بعيدين عن الإطار والمركز في النص
@@ -1090,9 +1090,9 @@
 .fc.shield-card.r-special .shf-stats .sep{top:72.1%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
 .fc.shield-card.r-special .shf-logos{left:0;right:0;top:79.6%;justify-content:center;gap:0.7cqw}
-.fc.shield-card.r-special .shf-logos img{height:5.5cqw;width:5.5cqw;object-fit:contain;
+.fc.shield-card.r-special .shf-logos img{height:5.86cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
-.fc.shield-card.r-special .shf-logos .shf-flag{height:5.5cqw;width:5.7cqw;object-fit:contain;border-radius:.25cqw}`;
+.fc.shield-card.r-special .shf-logos .shf-flag{height:5.86cqw;width:auto;object-fit:contain;border-radius:.25cqw}`;
       document.head.appendChild(st);
     }
     /* نفس مقاس الراس بالظبط في كل الفئات (30.7% من ارتفاع الكارت = 290px):
