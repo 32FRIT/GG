@@ -117,6 +117,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 50,
       "gk": 10
     },
+    "id": "custom-cristiano-ronaldo-1falv0e",
     "art": "./assets/custom-cards/custom-cristiano-ronaldo-1falv0e.webp", "noTop": true,
     "isCustom": true,
     "club": "Al Nassr",
@@ -146,7 +147,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 40,
       "gk": 9
     },
-    "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp", "noTop": true,
+    "art": "./assets/custom-cards/custom-neymar-1e8cthh.webp", "baked": true,
     "isCustom": true,
     "club": "Santos",
     "league": "Brasileirão Série A",

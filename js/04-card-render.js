@@ -618,7 +618,7 @@
        كلهم من الكود والداتا. الأصل الوحيد من صورة هو صورة اللاعب الشفافة.
        كارت الأيقون: صورة اللاعب بس أبيض وأسود، والباقي بألوانه. */
     const SHIELD_PHOTO = {
-      "Cristiano Ronaldo": "assets/custom-cards/photo/cristiano-ronaldo.webp",
+      "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
       "Garrincha": "assets/custom-cards/photo/garrincha.webp",
       "Johan Cruyff": "assets/custom-cards/photo/johan-cruyff.webp",
@@ -630,7 +630,6 @@
       "Alfredo Di Stéfano": "assets/custom-cards/photo/alfredo-di-stefano.webp",
       "Ferenc Puskás": "assets/custom-cards/photo/ferenc-puskas.webp",
       "Rivaldo": "assets/custom-cards/photo/rivaldo.webp",
-      "Neymar": "assets/custom-cards/photo/neymar.webp",
       "Pelé": "assets/custom-cards/photo/pele.webp",
       "Ronaldinho": "assets/custom-cards/photo/ronaldinho.webp",
       "Ronaldo": "assets/custom-cards/photo/ronaldo.webp",
@@ -942,7 +941,22 @@
 /* العلم: بادج صغير بحدود دهبي جنب النجمة اللي في الوش */
 .fc.shield-card .shf-logos{position:absolute;left:44.3%;top:79.4%;z-index:3;display:flex;align-items:center;gap:1.2cqw}
 .fc.shield-card .shf-logos img{height:4.6cqw;width:5cqw;object-fit:cover;border-radius:.9cqw;
-  border:.22cqw solid #c8a95f;box-shadow:0 1px 3px rgba(0,0,0,.35)}`;
+  border:.22cqw solid #c8a95f;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+/* ===== كارت اللجندري =====
+   نفس وش كارت نيمار المعتمد: إطار بنفسجي/ذهبي، استاد وألعاب نارية، صورة ملونة،
+   شعار النادي + العلم، ونفس أماكن التقييم والمراكز والاسم والأرقام. */
+.fc.shield-card.r-legendary .shf-photo{left:12%;width:78%;top:17.5%;height:49.5%}
+.fc.shield-card.r-legendary .shf-rating{
+  left:19%;font-size:11cqw;
+  background-image:linear-gradient(180deg,#fff5cd 0%,#f3d783 34%,#cfa43f 68%,#8a6420 100%)}
+.fc.shield-card.r-legendary .shf-pos{left:21%;top:35.6%;color:#f2da9c;font-size:5.6cqw}
+.fc.shield-card.r-legendary .shf-name{color:#f7d97a;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fc.shield-card.r-legendary .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
+.fc.shield-card.r-legendary .shf-stats .sep{
+  background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
+.fc.shield-card.r-legendary .shf-logos{left:36%;top:80.8%}
+.fc.shield-card.r-legendary .shf-logos img{height:5cqw;width:5.5cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
@@ -950,13 +964,17 @@
       const photo = shieldPhotoOf(x);
       const fit = SHIELD_PHOTO_FIT[x.n];
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
-      const bw = x.rarity === "icon" || x.era === "L" || x.isIcon;
+      /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
+      const bw = x.rarity === "icon" || x.isIcon;
       /* كروت السوق بتبعت جزء من الداتا بس، فبنكمّل باقي الحقول من سجل اللاعب الأصلي
          (الدوري مش موجود في سجل اللعبة، فبناخده من ملف الكستوم بلايرز) */
       const rec = Object.assign({}, customPlayerRecord(x.n),
         (typeof PLAYER_BY_NAME !== "undefined" && PLAYER_BY_NAME.get(x.n)) || {});
       const natName = x.nat || rec.nat || "";
       const flag = SHIELD_FLAG[natName] || "";
+      /* شعار النادي جنب العلم (كروت الأيقون: علم بس) */
+      const clubName = x.club || rec.club || "";
+      const clubFile = (!bw && clubName && clubLogoAvailable(clubName)) ? `assets/clubs/${shieldSlug(clubName)}.webp` : "";
       const altList = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : [])).slice(0, 3);
       const mainPos = x.role || rec.role || x.p || "";
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
@@ -967,15 +985,18 @@
       const statsHTML = st ? `<div class="shf-stats">${st.map((v, i) =>
         `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
         seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
-      return `<div class="fc shield-card t-elite ${cls || ""} ${extra || ""}">
-  <img class="shf-face" src="${SHIELD_FACE.hero}" alt="" loading="lazy" decoding="async" width="700" height="854">
+      /* كارت اللجندري: وش الدرع البنفسجي/الذهبي (نفس وش كارت نيمار المعتمد) مش وش الهيرو */
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      const faceSrc = legend ? SHIELD_FACE.legendary : SHIELD_FACE.hero;
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${cls || ""} ${extra || ""}">
+  <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="854">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="lazy" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
-  <div class="shf-logos">${flag ? `<img src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+  <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
 </div>`;
     }
 
@@ -1022,8 +1043,8 @@
     <div class="fc-name">${esc(x.n)}</div>
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
-      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
-    ${cardContent}${cardArt && x.isCustom ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
+      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
+    ${cardContent}${cardArt && x.isCustom && !x.baked ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
   </div>`;
     }
     /* ===== إحصائيات الكارت (ATK/MID/DEF/GK): بتترسم فوق صورة الكارت من بيانات custom-players.js =====
