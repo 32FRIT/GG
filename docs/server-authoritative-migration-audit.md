@@ -274,3 +274,14 @@ No gameplay source was changed in this continuation. Do not wire the live Divisi
 - Contract doc commit: `3b8823312f35c10e4bdde4f15b7072b6e6ee220a`.
 - Contract test commit: `6905cc1e106c78a80aab1ae7e03c1fa2e595dced`.
 - Pending: run CI against the contract test; then implement a gated render-only integration only after the opponent/setup and complete control-surface gaps are resolved.
+
+
+## Snapshot schema version milestone (2026-12-15)
+
+- Division live `div_clock` and `div_command` responses now include additive `snapshotVersion: 1`, including idempotent command retries. This lets a future render-only client reject unknown schemas instead of silently misreading state.
+- Added service tests for the clock schema version and command acknowledgment version.
+- Updated the contract document to include the version field.
+- No match simulation, gameplay rules, browser UI, or feature gates changed. The Edge Function deployment has not been changed by these GitHub source commits.
+- Service commit: `390514ce9a7cb47906d1c6710788e23dd3e386ad`.
+- Test commit: `4e103fc4f1d7d38573957d4aa0d7ddc6dc8252df`.
+- Contract commit: `424d2e35b4106e05b3dd8aa9bde7db475a134efc`.
