@@ -1231,7 +1231,10 @@
       const keysRowCard = /ss-keys-card|ss-force-shield/.test(String(cls || ""));
       /* اللجندري كمان بياخد وشه (البنفسجي) في كل الشاشات، مش السوق والباك بس. */
       const legendFaceCard = x.rarity === "legendary" && !x.isIcon;
-      const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard || legendFaceCard) && shieldPhotoAvailable(x));
+      /* والسبيشال كمان: كارت الصورة المطبوخ بتاعه اتشال من assets/custom-cards،
+         فلازم ياخد وش السبيشال في التشكيلة والبنش والماتش زي السوق بالظبط. */
+      const specialFaceCard = x.rarity === "special" && !x.isIcon;
+      const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard) && shieldPhotoAvailable(x));
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
