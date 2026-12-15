@@ -792,7 +792,7 @@
     const SHIELD_PHOTO_FIT = {
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "Cristiano Ronaldo": { left: "-32%", top: "5%", width: "164%" },
-      "Lionel Messi": { left: "-56%", top: "7%", width: "212%" },
+      "Lionel Messi": { left: "-26%", top: "6%", width: "152%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -985,8 +985,8 @@
    فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
 .fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
-.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:79.2%;justify-content:center;gap:1.75cqw}
-.fc.shield-card.r-legendary .shf-logos img{height:4.9cqw;width:6.2cqw;border-radius:.95cqw}`;
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:80.5%;justify-content:center;gap:1.5cqw}
+.fc.shield-card.r-legendary .shf-logos img{height:5cqw;width:5.7cqw;border-radius:.9cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
