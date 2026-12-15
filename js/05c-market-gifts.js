@@ -793,13 +793,13 @@
 
     /* كارت الباك: صورة الأصل الحقيقي من طارق (شفافة) + الرقم مطبوع عليها */
     /* دروع طارق الستة (14 ديسمبر 2026): برونز ← سيلفر ← جولد ← سبيشال ← ليجنداري ← أيقون.
-       الباكات بتاخد الدرع حسب فئتها: 80+ برونز · 82+ سيلفر · 85+ جولد · 90/90+ سبيشال ·
-       91+/92+ ليجنداري · 93+ أيقون. الملفات القديمة سايبها مكانها زي ما هي. */
-    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-shield-bronze.webp", r82:"assets/pack-art/pack-shield-silver.webp",
+       الباكات بتاخد الدرع حسب فئتها: 80+ و 82+ سيلفر · 85+ جولد · 90/90+ سبيشال ·
+       91+/92+ ليجنداري · 93+ أيقون. البرونز لسه موجود كملف لكن مش مستخدم في الباكات. */
+    const PACK_ART_ASSET = { r80:"assets/pack-art/pack-shield-silver.webp", r82:"assets/pack-art/pack-shield-silver.webp",
       r85:"assets/pack-art/pack-shield-gold.webp", r90:"assets/pack-art/pack-shield-special.webp", r92:"assets/pack-art/pack-shield-legendary.webp",
       g90:"assets/pack-art/pack-shield-special.webp", g91:"assets/pack-art/pack-shield-legendary.webp", g93:"assets/pack-art/pack-shield-icon.webp" };
     function packCard(p) {
-      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-shield-bronze.webp";
+      const src = PACK_ART_ASSET[p.id] || "assets/pack-art/pack-shield-silver.webp";
       const label = PACK_ART_LABEL[p.id] || p.label;
       const tier = (PACK_STADIUM_TIER[p.id] || "pkb-tier-bronze").replace("pkb-tier-", "");
       return `<div class="pkc" aria-hidden="true">
