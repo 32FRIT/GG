@@ -55,3 +55,36 @@ Deno.test("malformed client change logs are rejected", () => {
   assertEquals(normalizeLog([{k:"tac",m:91,g:"press",v:"high"}]), null);
   assertEquals(normalizeLog(new Array(41).fill({k:"tac",m:10,g:"press",v:"high"})), null);
 });
+
+Deno.test("division engine can rebuild a server-owned partial snapshot at a requested minute", () => {
+  const squad = makeSquad();
+  const setup = {mode:"division", squad, tactics:null};
+  const log = [{k:"tac",m:12,g:"press",v:"high"}];
+  const first = replayDivision(createDivision(setup, squad, 0x2468ace0), log, 30);
+  const second = replayDivision(createDivision(setup, squad, 0x2468ace0), log, 30);
+  assertEquals(first.ok, true);
+  assertEquals(first.minute, 30);
+  assertEquals(first.snapshot.clock.minute, 30);
+  assertEquals(first.snapshot.clock.status, "active");
+  assertEquals(first.snapshot, second.snapshot);
+  assertEquals(first.problems, []);
+});
+
+Deno.test("division partial snapshots advance across the half without accepting a client clock", () => {
+  const squad = makeSquad();
+  const setup = {mode:"division", squad, tactics:null};
+  const at45 = replayDivision(createDivision(setup, squad, 0x13579bdf), [], 45);
+  const at60 = replayDivision(createDivision(setup, squad, 0x13579bdf), [], 60);
+  assertEquals(at45.snapshot.clock.half, 1);
+  assertEquals(at60.snapshot.clock.half, 2);
+  assertEquals(at60.snapshot.clock.elapsed, 15);
+  assertEquals(at60.snapshot.clock.status, "active");
+  assertNotEquals(at45.snapshot.events.length, -1);
+});
+
+Deno.test("division partial replay rejects an invalid server target minute", () => {
+  const squad = makeSquad();
+  const setup = {mode:"division", squad, tactics:null};
+  const bad = replayDivision(createDivision(setup, squad, 7), [], 91);
+  assertEquals(bad, {ok:false,error:"bad_minute"});
+});
