@@ -102,8 +102,7 @@ window.GG_CUSTOM_PLAYERS = [
     "p": "F",
     "role": "ST",
     "alt": [
-      "LW",
-      "RW"
+      "LW"
     ],
     "nat": "Portugal",
     "era": "C",
