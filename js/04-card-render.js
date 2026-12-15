@@ -679,6 +679,18 @@
       "Alan Shearer": "assets/custom-cards/photo/alan-shearer.webp",
       "Andriy Shevchenko": "assets/custom-cards/photo/andriy-shevchenko.webp",
       "Fabio Cannavaro": "assets/custom-cards/photo/fabio-cannavaro.webp",
+      "Carles Puyol": "assets/custom-cards/photo/carles-puyol.webp",
+      "Didier Drogba": "assets/custom-cards/photo/didier-drogba.webp",
+      "Emilio Butragueño": "assets/custom-cards/photo/emilio-butragueno.webp",
+      "Eric Cantona": "assets/custom-cards/photo/eric-cantona.webp",
+      "Francesco Totti": "assets/custom-cards/photo/francesco-totti.webp",
+      "Frank Lampard": "assets/custom-cards/photo/frank-lampard.webp",
+      "Gabriel Batistuta": "assets/custom-cards/photo/gabriel-batistuta.webp",
+      "Hristo Stoichkov": "assets/custom-cards/photo/hristo-stoichkov.webp",
+      "Hugo Sánchez": "assets/custom-cards/photo/hugo-sanchez.webp",
+      "Jairzinho": "assets/custom-cards/photo/jairzinho.webp",
+      "Javier Zanetti": "assets/custom-cards/photo/javier-zanetti.webp",
+      "Jean-Pierre Papin": "assets/custom-cards/photo/jean-pierre-papin.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
