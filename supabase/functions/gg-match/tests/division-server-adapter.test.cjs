@@ -15,6 +15,7 @@ global.localStorage = {
 };
 
 const calls = [];
+let failCommandAttempts = 0;
 global.fetch = async (url, options) => {
   const body = JSON.parse(options.body);
   calls.push({url, options, body});
@@ -87,4 +88,48 @@ test("Division browser adapter calls the live server API for the whole session",
   ]);
   assert.ok(calls.every(call=>call.url.endsWith("/functions/v1/gg-match")));
   assert.ok(calls.every(call=>call.options.headers.Authorization === "Bearer test-access-token"));
+});
+
+
+test("ambiguous command response retries the exact same idempotency key and payload", async () => {
+  const api = global.ggDivisionServer;
+  await api.createMatch({
+    lineup:Array.from({length:11},(_,i)=>"r"+i),bench:["rb1","rb2","rb3","rb4"],
+    formation:"4-3-3",coach:"Coach"
+  },null);
+  failCommandAttempts = 1;
+  const before = calls.length;
+  const result = await api.command({k:"tac",g:"press",v:"high"});
+  const attempts = calls.slice(before).filter(call => call.body.action === "div_command");
+  assert.equal(result.ok,true);
+  assert.equal(attempts.length,2);
+  assert.equal(attempts[0].body.commandId,attempts[1].body.commandId);
+  assert.deepEqual(attempts[0].body,attempts[1].body);
+  assert.equal(api.matchState().pendingCommand,null);
+});
+
+test("pending command survives repeated network failure and can be retried after reload", async () => {
+  const api = global.ggDivisionServer;
+  await api.createMatch({
+    lineup:Array.from({length:11},(_,i)=>"s"+i),bench:["sb1","sb2","sb3","sb4"],
+    formation:"4-3-3",coach:"Coach"
+  },null);
+  failCommandAttempts = 2;
+  await assert.rejects(api.command({k:"tac",g:"press",v:"low"}));
+  const pending = api.matchState().pendingCommand;
+  assert.ok(pending && pending.commandId);
+  assert.equal(api.matchState().seq,0);
+  await assert.rejects(api.command({k:"swap",a:"x",b:"y"}),/pending_command_unresolved/);
+
+  delete require.cache[require.resolve("../../../../js/07d-division-server.js")];
+  require("../../../../js/07d-division-server.js");
+  const recovered = global.ggDivisionServer;
+  assert.equal(recovered.matchState().pendingCommand.commandId,pending.commandId);
+  const before = calls.length;
+  const result = await recovered.retryPendingCommand();
+  const attempts = calls.slice(before).filter(call => call.body.action === "div_command");
+  assert.equal(result.ok,true);
+  assert.equal(attempts.length,1);
+  assert.deepEqual(attempts[0].body,pending.body);
+  assert.equal(recovered.matchState().pendingCommand,null);
 });
