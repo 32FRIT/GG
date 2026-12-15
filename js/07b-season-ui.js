@@ -2441,12 +2441,28 @@
 
   /* ---------- الأخبار ---------- */
   /* نص خبر الجولة الحالية بيتحسب من openAt وقت العرض: العدّاد والخبر مايتناقضوش أبدًا. */
+  /* رقم الجولة لخبر ميعاد الجولة: من الحقل لو موجود، وإلا من نص الخبر القديم
+     اللي كان متحفظ بكلمة "٩ بالليل" الثابتة (مواسم اتعملت قبل الإصلاح). */
+  const AR_DIGIT = { "٠": 0, "١": 1, "٢": 2, "٣": 3, "٤": 4, "٥": 5, "٦": 6, "٧": 7, "٨": 8, "٩": 9 };
+  function newsRoundOf(n) {
+    if (!n) return 0;
+    const stored = Number(n.round);
+    if (stored > 0) return stored;
+    const text = String(n.text || "");
+    if (text.indexOf("بتتلعب") < 0) return 0;
+    const m = /^الجولة\s+([0-9٠-٩]+)/.exec(text);
+    if (!m) return 0;
+    return Number(m[1].replace(/[٠-٩]/g, d => String(AR_DIGIT[d])));
+  }
   function newsItemText(items, index) {
     const n = items[index];
     if (!n) return "";
-    if (Number(n.round) > 0 && typeof EN.roundKickoffText === "function") {
-      const isLatestRoundNews = !items.slice(0, index).some(prev => Number(prev && prev.round) > 0);
-      if (isLatestRoundNews) return EN.roundKickoffText(S, n.round);
+    const round = newsRoundOf(n);
+    /* بنعيد حساب ميعاد الجولة الجاية من openAt الحقيقي، وأي جولة اتلعبت بتفضل
+       بنصها المحفوظ زي ما هو (تاريخ). */
+    if (round > (Number(S && S.round) || 0) && typeof EN.roundKickoffText === "function") {
+      const isLatestRoundNews = !items.slice(0, index).some(prev => newsRoundOf(prev) > 0);
+      if (isLatestRoundNews) return EN.roundKickoffText(S, round);
     }
     return n.text || "";
   }
