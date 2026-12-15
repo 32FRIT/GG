@@ -1,5 +1,6 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { GENERATED_ENGINE, engineVersion } from "../engine.generated.mjs";
+import { GENERATED_ENGINE } from "../division.mjs";
+import { engineVersion } from "../engine.generated.mjs";
 import { makeDivisionService } from "../service.mjs";
 
 function squad() {
