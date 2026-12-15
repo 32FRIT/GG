@@ -775,6 +775,14 @@
       "Karim Benzema": "assets/custom-cards/photo/karim-benzema.webp",
       "Eden Hazard": "assets/custom-cards/photo/eden-hazard.webp",
       "John Terry": "assets/custom-cards/photo/john-terry.webp",
+      "Gonzalo Higuaín": "assets/custom-cards/photo/gonzalo-higuain.webp",
+      "Michael Ballack": "assets/custom-cards/photo/michael-ballack.webp",
+      "Jürgen Klinsmann": "assets/custom-cards/photo/jurgen-klinsmann.webp",
+      "Adriano": "assets/custom-cards/photo/adriano.webp",
+      "Edgar Davids": "assets/custom-cards/photo/edgar-davids.webp",
+      "Clarence Seedorf": "assets/custom-cards/photo/clarence-seedorf.webp",
+      "Deco": "assets/custom-cards/photo/deco.webp",
+      "Carlos Tévez": "assets/custom-cards/photo/carlos-tevez.webp",
     };
     /* صور اللاعبين مش مرفوعة مع الريبو، فمبنطلبش ملف صورة إلا لو اسمه موجود في
        assets/custom-cards/photo/manifest.json. المانيفست فاضي = كل الكروت بترجع لشكلها
