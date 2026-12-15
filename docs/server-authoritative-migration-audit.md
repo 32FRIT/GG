@@ -175,3 +175,9 @@ This repairs the missing-table dependency for the existing **replay-at-finish** 
 - The clock RPC smoke tests do not establish browser parity, reconnect behavior, two-account behavior, or match-action parity. Deno tests still need an actual successful run; a GitHub Actions run found for the earlier commit was the unrelated `build-manifest` workflow, not the Deno division suite.
 - `div_finish` still contains the earlier replay-at-finish pathway. It must be changed to finalize only from the server-owned command journal and only after the server clock reaches 90; client-supplied final logs must not remain authoritative.
 - Before enabling Division: run Deno tests, add service-level tests for command legality/idempotency/races, wire the browser renderer/controls without local simulation, verify pause/halftime/penalty/substitution semantics, then run pre/post parity and abuse tests. No match mode should be enabled until all pass.
+
+
+### CI verification update
+
+- GitHub Actions run `49627252121` for commit `20f9e387eb63829e6fdc48d9ed1642e7f18480ab` completed successfully. The `division-engine` job passed setup, checkout, Deno setup, and `deno test --allow-net supabase/functions/gg-match/tests`.
+- Updated `.github/workflows/gg-match-tests.yml` to also run `deno check supabase/functions/gg-match/service.mjs` before tests (commit `e28b2f914a31b632d790efd3a1d64309b65fccc2`). No run for this workflow edit had appeared at the time of this audit update, so the new type-check step is pending verification.
