@@ -854,6 +854,8 @@
       try {
         shieldRepaintCurrent();
       } catch (e) { }
+      /* أي كارت في أي شاشة اتـرندر قبل ما الصور توصل بيتصلح في مكانه */
+      shieldRepaintPendingCards();
       /* التشكيلة بترندر قبل ما المانيفست يوصل، فبنعيد رسمها بعد ما يوصل
          عشان كروت الجولد اللي ليها صورة تتحوّل للوش الجديد. */
       try {
@@ -1091,9 +1093,53 @@
       const legend = x.rarity === "legendary" && !x.isIcon;
       return !legend && !bw && (x.rarity === "gold" || (!x.rarity && x.r >= 85 && x.r < 90));
     }
+    /* وش الكارت من نفس الداتا اللي الرسم بيستخدمها، عشان التحميل المسبق يطلب نفس الملف اللي الكارت هيرسمه. */
+    function shieldFaceSrcOf(x) {
+      if (!x) return SHIELD_FACE.hero;
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      const special = x.rarity === "special" && !x.isIcon;
+      return legend ? SHIELD_FACE.legendary : special ? SHIELD_FACE.special
+        : isGoldFaceCard(x) ? SHIELD_FACE.gold : SHIELD_FACE.hero;
+    }
+    /* تحميل مسبق لكروت الملعب: وش الكارت وصورة اللاعب بيبدأوا التحميل بدري، فالماتش ما يفتحش بكروت لسه بتجيب صورها. */
+    function preloadCardFaces(players) {
+      if (typeof Image !== "function") return;
+      const seen = {};
+      (Array.isArray(players) ? players : []).forEach(x => {
+        if (!x) return;
+        [shieldFaceSrcOf(x), shieldPhotoOf(x)].forEach(src => {
+          if (!src || seen[src]) return;
+          seen[src] = 1;
+          try { const img = new Image(); img.decoding = "async"; img.src = src; } catch (e) { }
+        });
+      });
+    }
+    window.ggPreloadCards = preloadCardFaces;
+    /* كروت اتـرندرت قبل ما قائمة الصور توصل (أول تحميل بارد) بتفضل على الشكل القديم.
+       بنستبدل الكارت القديم بكارت الدرع الصح في مكانه، بدل إعادة رسم الشاشة كلها. */
+    function shieldRepaintPendingCards() {
+      try {
+        Array.from(document.querySelectorAll(".fc[data-gg-card]")).forEach(el => {
+          if (el.classList.contains("shield-card")) return;
+          /* كروت الملاعب بس (التشكيلة وأضافي والماتش والمشاهدة): هي اللي كانت بتطلع سيليوت،
+             وباقي الأنواع ليها كلاسات مقاسات مختلفة مش صح نرسمها بكلاس الملعب. */
+          if (!el.classList.contains("formation-player-card")) return;
+          const name = el.getAttribute("data-gg-card");
+          const rec = name ? customPlayerRecord(name) : null;
+          if (!rec || !rec.n || !shieldPhotoAvailable(rec)) return;
+          const host = el.closest("[data-role]");
+          const holder = document.createElement("div");
+          holder.innerHTML = cardHTML(rec, "formation-player-card", "", host ? host.getAttribute("data-role") : null);
+          const fresh = holder.firstElementChild;
+          if (fresh) el.replaceWith(fresh);
+        });
+      } catch (e) { }
+    }
     function shieldCardHTML(x, cls, extra) {
       shieldCSS();
       const photo = shieldPhotoOf(x);
+      /* كروت الملعب بتتحمّل فورًا مش كسول: الملعب بيتفتح مرة واحدة والكارت لازم يكون جاهز. */
+      const eager = /formation-player-card|pitch/.test(String(cls || ""));
       const fit = SHIELD_PHOTO_FIT[x.n];
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
@@ -1134,8 +1180,8 @@
       const lgName = x.league || rec.league || "";
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
       const leagueFile = (!bw && (legend || goldFace) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
-      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}">
-  <img class="shf-face" src="${faceSrc}" alt="" loading="lazy" decoding="async" width="700" height="${faceH}">
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
+  <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
@@ -1197,7 +1243,7 @@
     <div class="fc-name">${esc(x.n)}</div>
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
-      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""}" ${extra || ""}>
+      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""}" data-gg-card="${escAttr(x.n)}" ${extra || ""}>
     ${cardContent}${cardArt && x.isCustom && !x.baked ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
   </div>`;
     }

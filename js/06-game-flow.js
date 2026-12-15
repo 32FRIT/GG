@@ -150,6 +150,10 @@
     }
 
     function matchFormationHTML(myTeam, myFormation, myRatings, myMvp, opponentTeam, opponentFormation, opponentRatings, opponentMvp) {
+      /* وشوش الكروت وصور اللاعبين بيبدأوا التحميل قبل رسم الملعب، عشان الماتش ما يفتحش بكروت فاضية */
+      if (typeof window.ggPreloadCards === "function") {
+        try { window.ggPreloadCards(myTeam); window.ggPreloadCards(opponentTeam); } catch (e) { }
+      }
       const mine = formationById(myFormation), theirs = formationById(opponentFormation);
       const pitchHeight = Math.max(mine.lines.length, theirs.lines.length) * 150;
       const pitchIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><circle cx="12" cy="12" r="3.2"/></svg>`;
