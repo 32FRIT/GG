@@ -444,6 +444,7 @@
       if (saveGuestProgress()) {
         /* الملكية بقت على السيرفر: أي تغيير في التشكيلة بيتبعت صورة جديدة للنادي */
         try { if (typeof tradeInvSync === "function") tradeInvSync(); } catch (_) { }
+        try { if (typeof tradeCoachSync === "function") tradeCoachSync(); } catch (_) { }
         return true;
       }
       restoreClubProgress(snapshot);

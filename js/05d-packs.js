@@ -182,16 +182,17 @@
     /* البيع: نفس رقم الرسالة بالظبط (cardSalePrice = 30٪)، ومفيش أي مسار تاني للسعر */
     function packWinSell(player) {
       const price = cardSalePrice(player);
-      if (!price) { toast("سعر التخلي غير متاح"); return null }
-      /* الدفع بقى من السيرفر: gg_pack_sell بيتأكد إن الفوز مسجّل ومش اتباع قبل كده */
-      ggPackSellRemote(packIdOfCard(player), cardRef(player)).then(res => {
+      if (!price) { toast("سعر التخلي غير متاح"); return Promise.resolve(false) }
+      /* الدفع بقى من السيرفر: gg_pack_sell بيتأكد إن الفوز مسجّل ومش اتباع قبل كده.
+         لو رفض، الفوز بيفضل مسجّل واللاعب ياخده بعدين بدل ما يضيع. */
+      return ggPackSellRemote(packIdOfCard(player), cardRef(player)).then(res => {
         if (!res || res.status !== "ok") {
-          toast(res && res.status === "already_sold" ? "الكارت ده اتباع قبل كده" : "السيرفر مش لاقي الفوز ده");
-          return;
+          toast(res && res.status === "already_sold" ? "الكارت ده اتباع قبل كده" : "السيرفر رفض التخلي — الكارت لسه معاك");
+          return false;
         }
-        toast(`تم التخلي عن ${player.n} · +${formatCoins(Number(res.coins))} 🪙`);
-      }).catch(() => toast("تعذر تنفيذ التخلي — جرّب تاني"));
-      return price;
+        toast(`تم التخلي عن ${player.n} · +${formatCoins(Number(res.coins || res.price || price))} 🪙`);
+        return true;
+      }).catch(() => { toast("مفيش نت — الكارت لسه معاك، جرّب تاني"); return false; });
     }
 
     /* الاستبدال: الجديد بيدخل مكان القديم، والقديم بيتخلى عنه بـ 30٪ */
@@ -203,21 +204,27 @@
       const ref = cardRef(player);
       if (!club || !oldPlayer || !canPlayerUseSlot(ref, { area: slot.area, index: slot.index })) {
         toast("اختار مكانًا مناسبًا");
-        return null;
+        return Promise.resolve(null);
       }
       const price = cardSalePrice(oldPlayer);
-      if (!price) { toast("سعر التخلي عن اللاعب المحدد غير متاح"); return null }
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return null }
-      const previous = snapshotClubProgress();
-      ggCoinTag("release", "pack_swap");
-      guestProgress.coins += price;
-      delete club.assetCosts.players[oldName];
-      club[key][slot.index] = ref;
-      club.assetCosts.players[ref] = 0;
-      if (!commitClubProgress(previous)) return null;
-      if (typeof ggMarkOwned === "function") ggMarkOwned(ref);
-      toast(`اتضاف ${player.n} واتخلى عن ${oldPlayer.n} · +${formatCoins(price)} 🪙`);
-      return price;
+      if (!price) { toast("سعر التخلي عن اللاعب المحدد غير متاح"); return Promise.resolve(null) }
+      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) { toast("رصيدك وصل للحد الأقصى للكوينز"); return Promise.resolve(null) }
+      /* القديم بيتخلى عنه: السيرفر بيدفع الأول، ولو رفض مفيش استبدال والقديم بيفضل مكانه. */
+      return ggReleaseThen(oldName, "club_player", price, (paid, local) => {
+        const nowClub = guestProgress.club;
+        if (!nowClub || nowClub[key][slot.index] !== oldName) {
+          toast("اللاعب مش في مكانه — اعمل reload");
+          return;
+        }
+        const previous = snapshotClubProgress();
+        if (local) { ggCoinTag("release", "pack_swap"); guestProgress.coins += paid; }
+        delete nowClub.assetCosts.players[oldName];
+        nowClub[key][slot.index] = ref;
+        nowClub.assetCosts.players[ref] = 0;
+        if (!commitClubProgress(previous)) return;
+        if (typeof ggMarkOwned === "function") ggMarkOwned(ref);
+        toast(`اتضاف ${player.n} واتخلى عن ${oldPlayer.n} · +${formatCoins(paid)} 🪙`);
+      }).then(ok => (ok ? price : null));
     }
 
     /* الفلو الوحيد: اختيار → استبدال أو تخلي، والرقم ظاهر قبل التأكيد */
@@ -250,7 +257,7 @@
         </div>`;
         if (!overlay.isConnected) document.body.appendChild(overlay);
         overlay.querySelector("#pack-win-replace").onclick = showReplaceList;
-        overlay.querySelector("#pack-win-sell").onclick = () => { if (packWinSell(player) !== null) finish() };
+        overlay.querySelector("#pack-win-sell").onclick = () => { packWinSell(player).then(ok => { if (ok) finish() }) };
         const storeButton = overlay.querySelector("#pack-win-store");
         if (storeButton) storeButton.onclick = () => {
           if (!storePackWin(player)) return toast("تعذر حفظ اللاعب في أضافي");
@@ -287,7 +294,7 @@
           <p class="note">هتاخد ${formatCoins(price)} 🪙 · ${SALE_PRICE_PERCENT}٪ من سعر ${esc(slot.player.n)}.</p>
           <button class="btn" type="button" id="pack-win-confirm">تأكيد · +${formatCoins(price)} 🪙</button>
           <button class="btn g w mt-s" type="button" id="pack-win-cancel">رجوع</button></div>`;
-        overlay.querySelector("#pack-win-confirm").onclick = () => { if (packWinSwap(player, slot) !== null) finish() };
+        overlay.querySelector("#pack-win-confirm").onclick = () => { packWinSwap(player, slot).then(price => { if (price !== null) finish() }) };
         overlay.querySelector("#pack-win-cancel").onclick = showReplaceList;
       };
 

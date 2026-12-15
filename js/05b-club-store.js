@@ -588,7 +588,7 @@
       renderList();
     }
 
-    function storeSwapPlayer(entry, slot, overlay, mode, closeDialog) {
+    function storeSwapPlayer(entry, slot, overlay, mode, closeDialog, paid) {
       const club = guestProgress.club;
       const player = entry && entry.player;
       if (!club || !player || !slot) return toast("اختار مكانًا مناسبًا");
@@ -604,6 +604,12 @@
       if (mode !== "sell" && mode !== "store") mode = salePrice ? "sell" : "store";
       if (mode === "sell" && !salePrice) mode = "store";
       if (mode === "sell" && guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) return toast("رصيدك وصل للحد الأقصى للكوينز");
+      /* البيع في الاستبدال: السيرفر بيدفع الأول. لو رفض، مفيش لاعب بيتحط ومفيش كارت بيتشال. */
+      if (mode === "sell" && !paid) {
+        return ggReleaseThen(oldRef, "club_store", salePrice, (price, local) =>
+          storeSwapPlayer(entry, slot, overlay, "sell", closeDialog, { price, local }));
+      }
+      const salePriceFinal = paid && Number.isFinite(paid.price) && paid.price > 0 ? paid.price : salePrice;
       const previousStore = loadClubStore();
       const previous = snapshotClubProgress();
       if (entry.place === "store" && !previousStore.includes(id)) {
@@ -613,8 +619,7 @@
         ? removeOneClubStoreCopy(previousStore, id)
         : previousStore.slice();
       if (mode === "sell") {
-        ggCoinTag("release", "club_store");
-        guestProgress.coins += salePrice;
+        if (!paid || paid.local) { ggCoinTag("release", "club_store"); guestProgress.coins += salePriceFinal; }
         delete club.assetCosts.players[oldRef];
       } else {
         /* اللاعب الخارج بيتحفظ في أضافي بدل البيع */
@@ -634,26 +639,30 @@
       if (typeof closeDialog === "function") closeDialog();
       else overlay.remove();
       toast(mode === "sell"
-        ? `اتضاف ${player.n} واتباع ${oldPlayer.n} · +${formatCoins(salePrice)} 🪙`
+        ? `اتضاف ${player.n} واتباع ${oldPlayer.n} · +${formatCoins(salePriceFinal)} 🪙`
         : `اتضاف ${player.n} و${oldPlayer.n} اتحفظ في أضافي`);
       screenClubStore();
     }
 
-    function storeSellPlayer(entry, salePrice) {
+    function storeSellPlayer(entry, salePrice, paid) {
       if (!entry) return;
       const player = entry.player;
-      const price = Number.isSafeInteger(salePrice) && salePrice > 0 ? salePrice : cardSalePrice(player);
-      if (!price) return toast("سعر التخلي غير متاح");
-      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) return toast("رصيدك وصل للحد الأقصى للكوينز");
+      const price0 = Number.isSafeInteger(salePrice) && salePrice > 0 ? salePrice : cardSalePrice(player);
+      if (!price0) return toast("سعر التخلي غير متاح");
+      if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price0) return toast("رصيدك وصل للحد الأقصى للكوينز");
       const club = guestProgress.club;
       const previousStore = loadClubStore();
-      const previous = snapshotClubProgress();
       const id = cardRef(player);
       if (entry.place !== "bench" && !previousStore.includes(id)) {
         return toast("النسخة لم تعد موجودة في أضافي اللاعبين");
       }
-      ggCoinTag("release", "club_store");
-      guestProgress.coins += price;
+      /* السيرفر الأول: لو رفض إضافة الكوينز، الكارت بيفضل في أضافي زي ما هو. */
+      if (!paid) {
+        return ggReleaseThen(id, "club_store", price0, (price, local) => storeSellPlayer(entry, price, { price, local }));
+      }
+      const price = paid && Number.isFinite(paid.price) && paid.price > 0 ? paid.price : price0;
+      const previous = snapshotClubProgress();
+      if (!paid || paid.local) { ggCoinTag("release", "club_store"); guestProgress.coins += price; }
       if (entry.place === "bench" && club) {
         const benchIndex = club.bench.indexOf(id);
         if (benchIndex !== -1) club.bench[benchIndex] = null;

@@ -119,6 +119,10 @@
           if (ggWalletConfirmed !== null) ggWalletAdoptCoins(ggWalletConfirmed);
           if (/insufficient/.test(msg)) { try { toast("الرصيد مش كفاية"); } catch (_) { } }
           else if (/daily_cap|too_big/.test(msg)) { try { toast("وصلت الحد اليومي للكوينز"); } catch (_) { } }
+          else if (/no_session|jwt/.test(msg)) { try { toast("محتاج تسجّل دخول تاني عشان الكوينز تتحدّث"); } catch (_) { } }
+          /* أي رفض تاني (زي client_earn_forbidden) كان بيعدي في صمت، واللاعب
+             يشوف الرصيد رجع من غير ما يعرف ليه. دلوقتي بيقول له إيه اللي حصل. */
+          else { try { toast("السيرفر رفض الحركة — الرصيد رجع زي ما كان"); } catch (_) { } }
         } else {
           item.tries = (item.tries || 0) + 1;        /* مشكلة نت: بنجرب تاني بعد شوية */
           if (item.tries > 6) ggWalletQueue.shift();
@@ -181,3 +185,89 @@
       setTimeout(tick, 1200);
     })();
     window.addEventListener("online", () => { setTimeout(ggWalletPull, 2500); });
+
+    /* ================= بيع الكارت: السيرفر هو اللي بيدفع ================= */
+    /* كل مسارات التخلي (تشكيلة / أضافي / مدرب / تبديل باك / باك) بتمر من هنا:
+       1) بنطلب من السيرفر يقفل الكارت ويزود الرصيد (gg_card_release).
+       2) لو السيرفر وافق: بنشيل الكارت من الجهاز ونعتمد رصيده.
+       3) لو رفض أو مفيش نت: مفيش أي تغيير محلي، والكارت بيفضل مع اللاعب.
+       قبل كده الكارت كان بيتشال الأول والكوينز بتتحط محليًا، والسيرفر يرفض
+       الإضافة (client_earn_forbidden) فالكارت يضيع والفلوس ماتوصلش. */
+    const GG_COIN_ERROR_TEXT = [
+      [/not_owned|card_not_owned|no_card|card_missing/i, "الكارت مش موجود في حسابك على السيرفر — اعمل reload وجرّب تاني"],
+      [/^listed$|\blisted\b/i, "الكارت معروض في تريد — الغي العرض الأول وبعدين اتخلى عنه"],
+      [/no_price/i, "سعر التخلي غير متاح للكارت ده"],
+      [/unknown_card/i, "الكارت مش في كتالوج السيرفر"],
+      [/bad_card/i, "الكارت غير معروف"],
+      [/permission denied/i, "خدمة المدربين محتاجة تفعيل على السيرفر — المدرب فضل معاك"],
+      [/PGRST202|could not find|does not exist|not found|404/i, "خدمة البيع محتاجة تحديث على السيرفر — الكارت فضل معاك"],
+      [/no_session|jwt expired|token/i, "محتاج تسجّل دخول تاني عشان تبيع"],
+      [/not_owned|card_not_owned|no_card|card_missing/i, "الكارت مش موجود في حسابك على السيرفر — الكارت فضل معاك"],
+      [/insufficient/i, "الرصيد مش كفاية"],
+      [/daily_cap|too_big/i, "الحركة فوق الحد المسموح"],
+      [/client_earn_forbidden|source_not_allowed|source_server_only|bad_source|bad_delta/i, "السيرفر رفض إضافة الكوينز — الكارت فضل معاك"],
+      [/no_cloud|network|fetch|timeout|offline/i, "مفيش نت — الكارت فضل معاك، جرّب تاني"]
+    ];
+    function ggCoinErrorText(code, fallback) {
+      const raw = String(code || "");
+      for (const [re, text] of GG_COIN_ERROR_TEXT) if (re.test(raw)) return text;
+      return fallback || "تعذر تنفيذ العملية — الكارت فضل معاك، جرّب تاني";
+    }
+    let ggReleaseBusy = false;
+    /* بترجع {ok:true, price, coins, local} أو {ok:false, message}. */
+    function ggCardReleaseRemote(ref, kind, localPrice) {
+      const card = String(ref || "");
+      const fallback = Number(localPrice) || 0;
+      if (!card) return Promise.resolve({ ok: false, message: "الكارت غير معروف" });
+      if (!ggWalletSignedIn() || !window.ggCloud || typeof window.ggCloud.rpc !== "function") {
+        /* ضيف: مفيش سيرفر، الرصيد محلي زي الأول */
+        return Promise.resolve({ ok: true, local: true, price: fallback, coins: null });
+      }
+      if (ggReleaseBusy) return Promise.resolve({ ok: false, message: "في عملية بيع شغالة، استنى ثانية" });
+      ggReleaseBusy = true;
+      /* البيع عند السيرفر: gg_card_sell للاعبين و gg_coach_sell للمدربين.
+         السيرفر بيشيّك الملكية في المخزون، بيحسب ٣٠٪ من سعر الكتالوج، وبيشيل الكارت،
+         وبيرجّع {status:'ok', coins: المبلغ, balance: الرصيد الجديد}. */
+      /* المدربين لازم مخزونهم يطلع للسيرفر الأول، وإلا gg_coach_sell يرجّع not_owned. */
+      const call = kind === "club_coach"
+        ? (typeof tradeCoachSync === "function" ? tradeCoachSync(true).catch(() => false) : Promise.resolve(false))
+          .then(() => window.ggCloud.rpc("gg_coach_sell", { p_coach: card }))
+        : window.ggCloud.rpc("gg_card_sell", { p_card: card });
+      return call
+        .then(res => {
+          const status = res && res.status != null ? String(res.status) : "ok";
+          if (status !== "ok") {
+            const bal = Number(res && res.balance);
+            if (Number.isFinite(bal) && bal >= 0) ggWalletAdoptServer(bal);
+            return { ok: false, message: ggCoinErrorText(status) };
+          }
+          const coins = Number(res && res.coins);
+          const balance = Number(res && (res.balance != null ? res.balance : res.coins));
+          if (!Number.isFinite(balance) || balance < 0) {
+            return { ok: false, message: "رد السيرفر ناقص — الكارت فضل معاك، جرّب تاني" };
+          }
+          ggWalletAdoptServer(balance);
+          return { ok: true, coins: balance, price: Number.isFinite(coins) && coins > 0 ? coins : fallback };
+        })
+        .catch(error => ({ ok: false, message: ggCoinErrorText(error && (error.message || error)) }))
+        .then(out => { ggReleaseBusy = false; return out; });
+    }
+    /* مسار واحد لكل تخلي: السيرفر الأول، وبعدين apply(السعر, محلي؟) اللي بيشيل الكارت. */
+    function ggReleaseThen(ref, kind, localPrice, apply) {
+      return ggCardReleaseRemote(ref, kind, localPrice).then(result => {
+        if (!result || !result.ok) {
+          try { toast((result && result.message) || "تعذر التخلي — الكارت فضل معاك"); } catch (_) { }
+          return false;
+        }
+        try { apply(Number(result.price) || localPrice, !!result.local); }
+        catch (error) {
+          console.error("GG release apply:", error);
+          try { toast("الكوينز وصلت بس التشكيلة محتاجة تحديث — اعمل reload"); } catch (_) { }
+          return false;
+        }
+        return true;
+      });
+    }
+    window.ggCoinErrorText = ggCoinErrorText;
+    window.ggCardReleaseRemote = ggCardReleaseRemote;
+    window.ggReleaseThen = ggReleaseThen;

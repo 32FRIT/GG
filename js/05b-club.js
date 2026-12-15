@@ -1019,20 +1019,21 @@
         ? { area: "starter", index: starterIndex }
         : benchIndex >= 0 ? { area: "bench", index: benchIndex } : null;
       if (!slot) return toast("اللاعب غير موجود في تشكيلتك");
-      openCardSaleDialog(player, salePrice => {
+      /* السيرفر الأول: لو رفض إضافة الكوينز، مفيش أي تغيير محلي والكارت بيفضل مكانه. */
+      openCardSaleDialog(player, salePrice => ggReleaseThen(ref, "club_player", salePrice, (price, local) => {
         const currentClub = guestProgress.club;
         const key = slot.area === "starter" ? "starters" : "bench";
         if (!currentClub || !currentClub.confirmed || currentClub[key][slot.index] !== ref) {
-          return toast("اللاعب لم يعد في هذا المكان");
+          if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
+          return toast("تم التخلي عن الكارت · اتحدّثت التشكيلة");
         }
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) {
           return toast("رصيدك وصل للحد الأقصى للكوينز");
         }
         const previous = snapshotClubProgress();
         currentClub[key][slot.index] = null;
         delete currentClub.assetCosts.players[ref];
-        ggCoinTag("release", "club_player");
-        guestProgress.coins += salePrice;
+        if (local) { ggCoinTag("release", "club_player"); guestProgress.coins += price; }
         selectedSquadSlot = null;
         showBench = slot.area === "bench";
         if (!commitClubProgress(previous)) return screenMyTeam();
@@ -1040,9 +1041,9 @@
            ولو الرفع اتأخر واللاعب عمل reload السيرفر يرجّع الكارت في tradeInvMerge. */
         if (typeof tradeSoldMark === "function") { try { tradeSoldMark(ref); } catch (_) { } }
         if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
-        toast(`تم التخلي عن ${player.n} · +${formatCoins(salePrice)} 🪙`);
+        toast(`تم التخلي عن ${player.n} · +${formatCoins(price)} 🪙`);
         screenMyTeam();
-      });
+      }));
     }
 
     function sellClubCoach(coachIndex) {
@@ -1051,26 +1052,27 @@
       if (!club || !coach || !club.coaches.includes(coach.n)) {
         return toast("المدرب غير موجود في مجموعتك");
       }
-      openCardSaleDialog(coach, salePrice => {
+      /* نفس معالجة اللاعب: السيرفر الأول، ولو رفض المدرب بيفضل في مجموعتك. */
+      /* gg_coach_sell بيستقبل اسم المدرب نفسه (مش الـref) */
+      openCardSaleDialog(coach, salePrice => ggReleaseThen(coach.n, "club_coach", salePrice, (price, local) => {
         const currentClub = guestProgress.club;
         if (!currentClub || !currentClub.coaches.includes(coach.n)) {
           return toast("المدرب لم يعد في مجموعتك");
         }
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - salePrice) {
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - price) {
           return toast("رصيدك وصل للحد الأقصى للكوينز");
         }
         const previous = snapshotClubProgress();
         currentClub.coaches = currentClub.coaches.filter(name => name !== coach.n);
         delete currentClub.assetCosts.coaches[coach.n];
         if (currentClub.coach === coach.n) currentClub.coach = currentClub.coaches[0] || null;
-        ggCoinTag("release", "club_coach");
-        guestProgress.coins += salePrice;
+        if (local) { ggCoinTag("release", "club_coach"); guestProgress.coins += price; }
         if (!commitClubProgress(previous)) return screenClubCoaches();
         if (typeof tradeSoldMark === "function") { try { tradeSoldMark(cardRef(coach)); } catch (_) { } }
         if (typeof tradeInvSync === "function") { try { tradeInvSync(true); } catch (_) { } }
-        toast(`تم التخلي عن ${coach.n} · +${formatCoins(salePrice)} 🪙`);
+        toast(`تم التخلي عن ${coach.n} · +${formatCoins(price)} 🪙`);
         screenClubCoaches();
-      });
+      }));
     }
 
     function selectClubCoach(coach) {

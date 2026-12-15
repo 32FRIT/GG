@@ -137,6 +137,38 @@
       }, () => { tradeInvState.busy = false; tradeInvState.dirty = true; scheduleTradeInvRetry(2500); return false; });
     }
 
+    /* ================= مخزون المدربين على السيرفر ================= */
+    /* gg_coach_sync بياخد object {اسم المدرب: العدد} وبيستبدل مخزون المدربين كله.
+       من غير الرفع ده، gg_coach_sell بيرجع not_owned (مفيش صف للمدرب على السيرفر)،
+       فالتخلي عن المدرب كان بيتم محليًا والكوينز ترجع بعد شوية. */
+    const tradeCoachState = { busy: false, dirty: false, at: 0 };
+    function coachInventoryCounts() {
+      const counts = Object.create(null);
+      let names = [];
+      try { names = (guestProgress.club && Array.isArray(guestProgress.club.coaches)) ? guestProgress.club.coaches : []; } catch (_) { }
+      names.forEach(name => {
+        if (typeof name !== "string" || !name) return;
+        counts[name] = (counts[name] || 0) + 1;
+      });
+      return counts;
+    }
+    function tradeCoachSync(force) {
+      if (!tradeSession()) return Promise.resolve(false);
+      if (tradeCoachState.busy) { tradeCoachState.dirty = true; return Promise.resolve(false); }
+      if (!force && tradeCoachState.at && Date.now() - tradeCoachState.at < 5000) return Promise.resolve(false);
+      tradeCoachState.busy = true;
+      return tradeRpc("gg_coach_sync", { p_items: coachInventoryCounts() }).then(res => {
+        tradeCoachState.busy = false;
+        tradeCoachState.at = Date.now();
+        if (tradeCoachState.dirty) {
+          tradeCoachState.dirty = false;
+          setTimeout(() => { try { tradeCoachSync(true); } catch (_) { } }, 1200);
+        }
+        return res;
+      }, () => { tradeCoachState.busy = false; tradeCoachState.dirty = true; return false; });
+    }
+    window.tradeCoachSync = tradeCoachSync;
+
     /* العكس: بناخد من السيرفر أي كارت بقى معانا (شراء من جهاز تاني مثلًا) ونحطه في
        الأضافي. الكارت المعروض عندنا محسوب في العدّاد، فبنحسبه "معانا" هنا عشان
        مايتضافش تاني كنسخة زيادة. */
@@ -641,7 +673,7 @@
       const tick = () => {
         tries++;
         if (!tradeSession()) { if (tries < 40) setTimeout(tick, 3000); return; }
-        tradeInvMerge().then(() => tradeInvSync(true)).catch(() => { });
+        tradeInvMerge().then(() => tradeInvSync(true)).then(() => tradeCoachSync(true)).catch(() => { });
       };
       setTimeout(tick, 8000);
     })();
