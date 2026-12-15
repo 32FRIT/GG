@@ -26,6 +26,7 @@ global.fetch = async (url, options) => {
   } else if (body.action === "div_clock") {
     result = {ok:true,seq:0,minute:1,phase:"first_half",paused:false,snapshot:{}};
   } else if (body.action === "div_command") {
+    if (failCommandAttempts > 0) { failCommandAttempts--; throw new TypeError("simulated_network_drop"); }
     result = {ok:true,seq:1,minute:2,phase:"first_half",paused:false,snapshot:{}};
   } else if (body.action === "div_pause" || body.action === "div_resume") {
     result = {ok:true,paused:body.action === "div_pause"};
