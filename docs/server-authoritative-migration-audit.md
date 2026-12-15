@@ -356,3 +356,18 @@ The user requested implementation of all six Division migration stages together.
 6. Acceptance is not complete: the adapter tests are committed, but no successful CI run has yet been observed for the newest create-recovery commits; no authenticated browser test, two-account test, before/after gameplay parity, reconnect E2E, or production performance acceptance has been run.
 
 No changes were made to gameplay rules, UI, match engine authority, other game modes, or feature gates. Do not deploy/activate this integration until the remaining stages and tests pass.
+
+
+## Whole-game script integrity CI milestone (2026-12-15)
+
+- Added `supabase/functions/gg-match/tests/game-integrity.test.cjs`.
+- The test reads the actual ordered local-script manifest embedded in `index.html`, verifies all 62 referenced local JS files exist, checks that there are no duplicate entries, and asserts the required shared-engine/Coach/Division adapter load order.
+- It runs Node's JavaScript parser check against every local script in that manifest. This is a syntax and load-manifest regression check; it is not a browser runtime, visual, or gameplay test.
+- The first CI attempt exposed an incorrect repository-root path in the new test. The test path was corrected; the production game scripts were not modified to hide or bypass the failure.
+- Final verification passed on commit `e1cbc43f9f58c2a0b94321ae551fa8d98e53442c`:
+  - Adapter tests: 5 passed, 0 failed.
+  - Whole-game manifest/syntax checks: 2 passed, 0 failed; all 62 loaded scripts parsed.
+  - Deno division/service tests: 22 passed, 0 failed (8 division + 14 service).
+  - Total automated assertions/tests across these suites: 29 passed, 0 failed.
+  - GitHub Actions: [GG match engine tests run 49642605434](https://github.com/32FRIT/GG/actions/runs/49642605434) and [build-manifest run 49642605401](https://github.com/32FRIT/GG/actions/runs/49642605401) both completed successfully.
+- No browser was launched, no real account/gameplay session was exercised, no production Edge Function was deployed, and no match mode or feature gate was switched. Server-authoritative migration remains incomplete.
