@@ -218,14 +218,15 @@
         refreshBadges();
       }
       let dailyBusy = false;
-      function claimDailyServer(c, after) {
-        if (dailyBusy) return;
+      /* onFailure: بننده عشان أي تسلسل (زي «استلام الكل») يكمّل اللي بعده بدل ما يقف */
+      function claimDailyServer(c, after, onFailure) {
+        if (dailyBusy) return onFailure?.();
         dailyBusy = true;
         const user = dailyUser();
         c.rpc("gg_claim_daily", {}).then(r => {
           dailyBusy = false;
           if (dailyUser() !== user) return;
-          if (!r) return srvDown();
+          if (!r) { srvDown(); return onFailure?.(); }
           if (!r.ok) {
             if (r.reason === "already") {
               writeJSON(DAILY_KEY, { last: String(r.last || ""), streak: safeInt(r.streak) });
@@ -233,7 +234,7 @@
               if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
               toast("استلمت هدية النهاردة، تعالى بكرة"); refreshBadges(); refreshDaily(null, true);
             }
-            return;
+            return onFailure?.();
           }
           /* الكوينز بقت من السيرفر: بناخد رصيده هو، مش بنزوّد على الموبايل */
           if (Number.isFinite(Number(r.coins)) && typeof ggWalletAdoptServer === "function") ggWalletAdoptServer(Number(r.coins));
@@ -245,18 +246,21 @@
           if (safeInt(r.streak) === 7) ggBell("خلصت الأسبوع · باكة الأسبوع المميزة فتحت 🏅");
           refreshDaily(null, true);
           (typeof after === "function" ? after : screenHome)();
-        }).catch(() => { dailyBusy = false; srvDown(); });
+        }, () => { dailyBusy = false; srvDown(); onFailure?.(); });
       }
-      function claimDaily(after) {
+      function claimDaily(after, onFailure) {
         const info = dailyInfo();
-        if (!info.canClaim) return toast("استلمت هدية النهاردة، تعالى بكرة");
+        if (!info.canClaim) { toast("استلمت هدية النهاردة، تعالى بكرة"); return onFailure?.(); }
         const c = srv();
-        if (c) return claimDailyServer(c, after);
-        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - info.reward) return toast("رصيدك وصل للحد الأقصى للكوينز");
+        if (c) return claimDailyServer(c, after, onFailure);
+        if (guestProgress.coins > Number.MAX_SAFE_INTEGER - info.reward) {
+          toast("رصيدك وصل للحد الأقصى للكوينز");
+          return onFailure?.();
+        }
         const before = guestProgress.coins;
         ggCoinTag("earn", "daily_gift_local");
         guestProgress.coins += info.reward;
-        if (!saveGuestProgress()) { guestProgress.coins = before; return; }
+        if (!saveGuestProgress()) { guestProgress.coins = before; return onFailure?.(); }
         writeJSON(DAILY_KEY, { last: today(), streak: info.nextStreak });
         toast(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);
         ggBell(`هدية اليوم ${info.nextStreak}: +${formatCoins(info.reward)} 🪙`);

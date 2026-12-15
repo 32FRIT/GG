@@ -168,8 +168,12 @@
 .sp-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
 .sp-box{width:100%;max-width:420px;max-height:96vh;overflow:auto;background:#10161f;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;text-align:center}
 .sp-title{font-weight:800;font-size:17px;margin-bottom:10px}
-.sp-back{width:96px;height:132px;margin:8px auto;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;background:linear-gradient(135deg,#243247,#0d1522);border:2px solid #f5c542;animation:sp-flip .9s ease-in-out infinite alternate}
-@keyframes sp-flip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.sp-flip{width:118px;margin:12px auto;perspective:760px}
+.sp-flip .fc.back{width:100%;cursor:default;animation:sp-turn .9s ease-in both}
+@keyframes sp-turn{from{transform:rotateY(0)}to{transform:rotateY(88deg)}}
+.sp-in{animation:sp-in .3s ease-out both}
+@keyframes sp-in{from{transform:perspective(760px) rotateY(-88deg);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sp-flip .fc.back,.sp-in{animation:none}}
 .sp-cards{display:grid;gap:8px;justify-items:center;margin:8px 0}.sp-cards>*{width:100%;max-width:150px}.sp-cards.n1>*{max-width:200px}
 .bag-list{display:flex;flex-direction:column;gap:22px;margin-top:6px}
 .bag-card{position:relative;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;min-height:122px;padding:14px 14px 34px;border-radius:18px;border:1px solid rgba(46,224,138,.4);background:linear-gradient(135deg,#6a2bff 0%,#1d0f4d 55%,#0a0716 100%)}
@@ -312,7 +316,6 @@
 .rp-r82{border-color:#4aa3ff}.rp-r85{border-color:#b56bff}
 .rp-r90{border-color:#ffc83d;box-shadow:0 0 14px rgba(255,200,61,.45)}
 .rp-r92{border-color:#ff7a1e;background:linear-gradient(160deg,#4a2a14,#150d08);box-shadow:0 0 18px rgba(255,120,30,.6)}
-.sp-back{padding:0 4px;text-align:center}
 .sp-tier-big{font-size:26px;font-weight:900;padding:18px;border-radius:14px;border:2px solid;margin:8px 0}
 `;
       document.head.appendChild(style);
@@ -328,13 +331,18 @@
       return el;
     }
 
+    /* مستطيل الكشف: ظهر كارت اللعبة نفسه (زي كروت الباكات في السوق والدريفت) بيتقلب
+       ويبان اللي تحته. قبل كده كان مستطيل فاضي فيه «؟». */
+    function revealCardHTML(face) {
+      return `<div class="sp-flip"><div class="fc back" aria-hidden="true"><span dir="ltr">${face || "GG"}</span></div></div>`;
+    }
     /* كشف الفئة (هدية البداية): كارت بيتقلب ويظهر الفئة */
     function showTierReveal(group, tierId, done, btnLabel) {
       const tier = SP_TIERS[tierId];
-      const el = overlay(`<div class="sp-title">${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}</div><div class="sp-back">؟</div>`);
+      const el = overlay(`<div class="sp-title">${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}</div>${revealCardHTML()}`);
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${SP_GROUPS[group].icon} حزمة ${SP_GROUPS[group].name}</div>
-          <div class="sp-tier-big ${tier.cls}">${tier.name}</div>
+          <div class="sp-in"><div class="sp-tier-big ${tier.cls}">${tier.name}</div></div>
           <button class="btn w" id="sp-ok">${btnLabel || "تمام"}</button>`;
         $("sp-ok").onclick = () => { el.remove(); done(); };
       }, 900);
@@ -343,10 +351,10 @@
     /* كشف اللاعبين */
     function showPlayersReveal(title, tierId, players, note, done, backLabel) {
       const tier = SP_TIERS[tierId];
-      const el = overlay(`<div class="sp-title">${title}</div><div class="sp-back" dir="ltr">${backLabel || "؟"}</div>`);
+      const el = overlay(`<div class="sp-title">${title}</div>${revealCardHTML(backLabel)}`);
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${title} · <span class="${tier.cls}" style="padding:2px 8px;border-radius:8px;border:1px solid">${tier.name}</span></div>
-          <div class="sp-cards n${players.length}" style="grid-template-columns:repeat(${players.length === 1 ? 1 : players.length <= 4 ? 2 : 3},1fr)">${players.map(p => cardHTML(p, "pack-player-card")).join("")}</div>
+          <div class="sp-in"><div class="sp-cards n${players.length}" style="grid-template-columns:repeat(${players.length === 1 ? 1 : players.length <= 4 ? 2 : 3},1fr)">${players.map(p => cardHTML(p, "pack-player-card")).join("")}</div></div>
           <p class="sp-note">${note}</p><button class="btn w" id="sp-ok">تم</button>`;
         $("sp-ok").onclick = () => { el.remove(); done(); };
       }, 900);
@@ -442,10 +450,18 @@
       if (!guestProgress.club && !ensureGiftClub()) return;
       const { empty, roles: giftRoles, benchMissing } = giftSlotCounts(group);
       const wanted = empty + benchMissing;
-      if (!wanted) return toast("خانات المركز ده كلها ممتلئة");
+      /* الخانات كلها ممتلئة: الحزمة تفضل في الصندوق بفئتها المكشوفة لحد ما اللاعب يفضّي خانة،
+         والتسلسل («استلام الكل») يكمّل اللي بعده بدل ما يقف هنا. */
+      if (!wanted) {
+        toast("خانات المركز ده كلها ممتلئة · الحزمة مستنياك في الصندوق");
+        return done();
+      }
       const tierId = state[group].tier;
       const players = drawFromTier(group, tierId, wanted, giftRoles);
-      if (!players.length) return toast("مفيش لاعبين متاحين في الحزمة دي");
+      if (!players.length) {
+        toast("مفيش لاعبين متاحين في الحزمة دي");
+        return done();
+      }
       const previous = snapshotClubProgress();
       const previousStore = loadClubStore();
       const statuses = addPlayersToClub(players, group);
@@ -487,10 +503,10 @@
 
     /* شاشة تسليم هدية واحدة: بتتعرض لوحدها، ووقت "استلام الكل" بتتعرض بالترتيب ورا بعضها */
     function showDelivery(opts, done) {
-      const el = overlay(`<div class="sp-title">${opts.icon} ${opts.title}</div><div class="sp-back">؟</div>`);
+      const el = overlay(`<div class="sp-title">${opts.icon} ${opts.title}</div>${revealCardHTML()}`);
       setTimeout(() => {
         el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${opts.icon} ${opts.title}</div>
-          <div class="sp-tier-big">${opts.big}</div>
+          <div class="sp-in"><div class="sp-tier-big">${opts.big}</div></div>
           ${opts.note ? `<p class="sp-note">${opts.note}</p>` : ""}
           <button class="btn w" id="sp-ok">${opts.btn || "تمام"}</button>`;
         $("sp-ok").onclick = () => { el.remove(); if (typeof done === "function") done(); };
