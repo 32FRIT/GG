@@ -1229,7 +1229,9 @@
       /* صف «أخطر ٣ لاعبين» في تقرير الخصم: كل الكروت بنفس شكل الدرع حتى اللي
          ملهاش صورة لاعب، عشان ما يبقاش كارت أطول من التاني ويتقص اسمه. */
       const keysRowCard = /ss-keys-card|ss-force-shield/.test(String(cls || ""));
-      const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard) && shieldPhotoAvailable(x));
+      /* اللجندري كمان بياخد وشه (البنفسجي) في كل الشاشات، مش السوق والباك بس. */
+      const legendFaceCard = x.rarity === "legendary" && !x.isIcon;
+      const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard || legendFaceCard) && shieldPhotoAvailable(x));
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
