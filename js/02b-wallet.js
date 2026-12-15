@@ -244,7 +244,7 @@
                المحلي زي الأول بدل ما نمنع الشراء. ملكيته على السيرفر لسه مش
                متسجلة، فالتخلي عنه هيرجع not_owned لحد ما الكتالوج يتوسّع. */
             if (status === "unknown_card" || status === "bad_card") {
-              return { ok: true, local: true, balance: null, price: price, uncatalogued: true };
+              return { ok: true, local: true, balance: null, price: fallback, uncatalogued: true };
             }
             return { ok: false, message: ggCoinErrorText(status) };
           }
@@ -260,7 +260,7 @@
           const msg = String((error && (error.message || error)) || "");
           /* الدالة بترمي استثناء لـunknown_card (مش status)، فبنكمّل محلي */
           if (/unknown_card|bad_card/i.test(msg)) {
-            return { ok: true, local: true, balance: null, price: price, uncatalogued: true };
+            return { ok: true, local: true, balance: null, price: fallback, uncatalogued: true };
           }
           return { ok: false, message: ggCoinErrorText(msg) };
         })
@@ -303,6 +303,10 @@
           if (status !== "ok") {
             const bal = Number(res && res.balance);
             if (Number.isFinite(bal) && bal >= 0) ggWalletAdoptServer(bal);
+            /* كارت السوق مش في كتالوج السيرفر (408 كارت بس): بنكمّل بالشراء المحلي */
+            if (/unknown_card|bad_card/i.test(status)) {
+              return { ok: true, local: true, balance: null, price: price, uncatalogued: true };
+            }
             return { ok: false, message: ggCoinErrorText(status) };
           }
           const balance = Number(res && res.balance);
@@ -312,7 +316,14 @@
           ggWalletAdoptServer(balance);
           return { ok: true, balance: balance, price: Number(res && res.coins) || price };
         })
-        .catch(error => ({ ok: false, message: ggCoinErrorText(error && (error.message || error)) }))
+        .catch(error => {
+          const msg = String((error && (error.message || error)) || "");
+          /* الدالة بترمي استثناء لـunknown_card (مش status)، فبنكمّل بالشراء المحلي */
+          if (/unknown_card|bad_card/i.test(msg)) {
+            return { ok: true, local: true, balance: null, price: price, uncatalogued: true };
+          }
+          return { ok: false, message: ggCoinErrorText(msg) };
+        })
         .then(out => { ggReleaseBusy = false; return out; });
     }
     /* مسار الشراء: السيرفر الأول، وبعدين apply(balance) اللي بيحفظ الكارت محليًا. */
