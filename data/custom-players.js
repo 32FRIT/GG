@@ -1,5 +1,5 @@
 window.GG_CUSTOM_PLAYERS = [
-  {
+  {"id": "custom-leo-messi-119h7h0",
     "n": "Lionel Messi", "ar": "ليونيل ميسي",
     "p": "M",
     "role": "CAM",
