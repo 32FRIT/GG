@@ -620,6 +620,8 @@
     const SHIELD_PHOTO = {
       "custom-cristiano-ronaldo-1falv0e": "assets/custom-cards/photo/cristiano-ronaldo.webp",
       "custom-leo-messi-119h7h0": "assets/custom-cards/photo/messi.webp",
+      "custom-neymar-1e8cthh": "assets/custom-cards/photo/neymar.webp",
+      "Neymar": "assets/custom-cards/photo/neymar.webp",
       "Diego Armando Maradona": "assets/custom-cards/photo/diego-armando-maradona.webp",
       "Garrincha": "assets/custom-cards/photo/garrincha.webp",
       "Johan Cruyff": "assets/custom-cards/photo/johan-cruyff.webp",
@@ -793,6 +795,8 @@
       /* كارت اللجندري: الصورة بتتوسّع شوية عن شباك الصورة عشان الجسم يلمس الحدين */
       "custom-cristiano-ronaldo-1falv0e": { left: "-5%", top: "0%", width: "110%" },
       "custom-leo-messi-119h7h0": { left: "-5%", top: "0%", width: "110%" },
+      "custom-neymar-1e8cthh": { left: "-5%", top: "0%", width: "90%" },
+      "Neymar": { left: "-5%", top: "0%", width: "90%" },
       "Diego Armando Maradona": { left: "8%", top: "3%", width: "84%" },
       "Pelé": { left: "-41%", top: "-70%", width: "176%" },
       "Ferenc Puskás": { left: "17.5%", top: "2%", width: "65%" },
@@ -969,8 +973,9 @@
 .fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
 .fc.shield-card.r-legendary .shf-stats .sep{
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
-.fc.shield-card.r-legendary .shf-logos{left:36%;top:80.8%}
-.fc.shield-card.r-legendary .shf-logos img{height:5cqw;width:5.5cqw}`;
+.fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:84.3%;justify-content:center;gap:2.9cqw}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{width:6.4cqw;height:4.15cqw;border-radius:.9cqw}
+.fc.shield-card.r-legendary .shf-logos .shf-club{width:5.15cqw;height:4.57cqw;border-radius:1.1cqw}`;
       document.head.appendChild(st);
     }
     function shieldCardHTML(x, cls, extra) {
