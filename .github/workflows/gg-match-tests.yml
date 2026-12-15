@@ -1,0 +1,27 @@
+name: GG match engine tests
+
+on:
+  push:
+    paths:
+      - "supabase/functions/gg-match/**"
+      - ".github/workflows/gg-match-tests.yml"
+  pull_request:
+    paths:
+      - "supabase/functions/gg-match/**"
+      - ".github/workflows/gg-match-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  division-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Run division engine tests
+        run: deno test --allow-net supabase/functions/gg-match/tests
