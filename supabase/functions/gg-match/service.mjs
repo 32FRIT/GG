@@ -188,7 +188,7 @@ export function makeDivisionService(db, {seed = seeds} = {}) {
       const badSetup = validateDivisionSetup(body.setup);
       if (badSetup) return fail(badSetup);
       const startSeed = seed() >>> 0;
-      const away = buildFixture('wide', startSeed)[1];
+      const away = buildFixture('wide', startSeed, true)[1];
       const home = {
         lineup: body.setup.squad.lineup.slice(),
         bench: body.setup.squad.bench.slice(),
