@@ -3937,15 +3937,22 @@
       }
       const row = hits.find(function (r) { return r.status === "wait"; }) || hits[0];
       const counts = EN.lobbyCounts(row);
-      if (counts.free <= 0) return fail(row.status === "wait" ? "الليج اتملى — الأماكن كلها اتاخدت" : "الليج بدأ وامتلا — مفيش مكان فاضي");
       LOBBY_LEAGUE = row.league;
       window.ggSeasonServer.lobbyState(row.id).then(function (st) {
-        LOBBY = st;
-        /* قاعد فيه خلاص؟ على موسمه على طول — شاشة اللوبي للاختيار بس. */
+        /* قاعد فيه خلاص؟ على موسمه على طول — شاشة اللوبي للاختيار بس.
+           ده بيتشيك قبل «الليج امتلا»، لأن اللاعب اللي في الدوري أصلاً كان
+           بياخد رسالة «الليج بدأ وامتلا» بدل ما يتفتحله موسمه. */
         if (EN.lobbyMine(st)) {
+          LOBBY = st;
+          toast("انت في الدوري ده أصلاً — فتحتلك موسمك فيه");
           done();
           return openMySeasonInLeague(row.league, function (opened) { if (!opened) screenSeasonLeagues(); });
         }
+        if (counts.free <= 0) {
+          fail(row.status === "wait" ? "الليج اتملى — الأماكن كلها اتاخدت" : "الليج بدأ وامتلا — مفيش مكان فاضي");
+          return;
+        }
+        LOBBY = st;
         done();
         openPickHub(row.league);
       }, function (err) { fail(lobbyErr(err)); });
