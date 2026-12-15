@@ -1738,7 +1738,8 @@
       '<span class="ss-style ' + style.key + '">' + style.label + '</span></section>' +
       '<p class="ss-hint">' + esc2(style.hint) + '</p>' +
       '<div class="ss-keys"><b>أخطر ٣ لاعبين</b><div class="ss-keys-row">' +
-      keys.map(function (p) { return '<span class="ss-key">' + cardFor(p.n, opp.club, p.r) + '<em>' + p.r + '</em></span>'; }).join("") + '</div></div>' +
+      /* التقييم مكتوب جوه الكارت، فمفيش شارة تقييم تانية تحت الكارت تكرره وتغطي الأرقام. */
+      keys.map(function (p) { return '<span class="ss-key">' + cardFor(p.n, opp.club, p.r, "ss-keys-card") + '</span>'; }).join("") + '</div></div>' +
       '<section class="ss-rep-block"><div class="ss-rep-bar"><b>تشكيلة ' + esc2(opp.club) + '</b>' +
       '<span class="ss-rep-form" dir="ltr">' + esc2(opp.formation) + '</span></div>' +
       seasonPitch(xi, opp.formation, oppRating, opp.club) + '</section>' +

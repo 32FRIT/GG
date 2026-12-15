@@ -1211,7 +1211,10 @@
          التشكيلة، البنش، أضافي، الماتش، السوق، الباكسات، الدرافت، المشاهدة.
          اللي لسه من غير صورة مقصوصة بيفضل على الكارت القديم لحد ما القص يخلص. */
       const goldFaceCard = isGoldFaceCard(x);
-      const shieldFace = (marketOrPack || !cardArt || goldFaceCard) && shieldPhotoAvailable(x);
+      /* صف «أخطر ٣ لاعبين» في تقرير الخصم: كل الكروت بنفس شكل الدرع حتى اللي
+         ملهاش صورة لاعب، عشان ما يبقاش كارت أطول من التاني ويتقص اسمه. */
+      const keysRowCard = /ss-keys-card/.test(String(cls || ""));
+      const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard) && shieldPhotoAvailable(x));
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
