@@ -1026,12 +1026,12 @@
   text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
 .fc.shield-card.r-gold .shf-name.len-2{font-size:6.2cqw}
 .fc.shield-card.r-gold .shf-name.len-3{font-size:5.2cqw}
-.fc.shield-card.r-gold .shf-stats .st{top:83.0%}
+.fc.shield-card.r-gold .shf-stats .st{top:79.5%}
 .fc.shield-card.r-gold .shf-stats .st b{font-size:4.85cqw;color:#fff9c9}
 .fc.shield-card.r-gold .shf-stats .st i{font-size:2.05cqw;color:#fff4ac;margin-top:.5cqw;letter-spacing:.05em}
-.fc.shield-card.r-gold .shf-stats .sep{top:82.7%;height:5.66%;
+.fc.shield-card.r-gold .shf-stats .sep{top:79.2%;height:5.66%;
   background:linear-gradient(180deg,rgba(255,247,205,.25),rgba(255,247,205,.9),rgba(255,247,205,.25))}
-.fc.shield-card.r-gold .shf-logos{left:0;right:0;top:89.4%;justify-content:center;gap:2.4cqw}
+.fc.shield-card.r-gold .shf-logos{left:0;right:0;top:87.0%;justify-content:center;gap:2.4cqw}
 .fc.shield-card.r-gold .shf-logos img{height:5cqw;width:auto;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;background:none}
 .fc.shield-card.r-gold .shf-logos .shf-flag{height:5cqw;width:auto;object-fit:contain;border-radius:.3cqw}`;
