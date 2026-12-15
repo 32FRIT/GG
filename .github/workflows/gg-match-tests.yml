@@ -28,6 +28,6 @@ jobs:
       - name: Type-check division service module
         run: deno check supabase/functions/gg-match/service.mjs
       - name: Syntax-check browser match integration
-        run: node --check js/07d-division-server.js && node --check js/06b-coach.js
+        run: node --check js/07d-division-server.js && node --check js/06b-coach.js && node --test supabase/functions/gg-match/tests/division-server-adapter.test.cjs
       - name: Run division engine tests
         run: deno test --allow-net supabase/functions/gg-match/tests
