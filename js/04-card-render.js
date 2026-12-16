@@ -1483,7 +1483,7 @@
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
       const leagueFile = (!bw && (legend || goldPath || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
-  <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${marketOrPack ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
+  <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${/market-player-card|pack-player-card/.test(String(cls || "")) ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
