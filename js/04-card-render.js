@@ -1520,7 +1520,11 @@
       /* والسبيشال كمان: كارت الصورة المطبوخ بتاعه اتشال من assets/custom-cards،
          فلازم ياخد وش السبيشال في التشكيلة والبنش والماتش زي السوق بالظبط. */
       const specialFaceCard = x.rarity === "special" && !x.isIcon;
-      const shieldFace = keysRowCard || ((marketOrPack || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard) && shieldPhotoAvailable(x));
+      /* السيلفر مش وش صورة: مفيش له layout صورة في وش الدرع (الراس بتتقص والاسم
+         بيركب على الأرقام)، فبيفضل على الآرت بتاعه في كل شاشة زي التشكيلة بالظبط.
+         لو مفيش آرت أصلًا، بيرجع لوش الصورة زي أي كارت تاني. */
+      const silverArtCard = x.rarity === "silver" && !x.isIcon && !!cardArt;
+      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard) && shieldPhotoAvailable(x));
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
