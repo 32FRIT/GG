@@ -122,6 +122,7 @@
 .eu-own[hidden]{display:none!important}
 .eu-row.has-badge{margin-top:12px}
 .eu-own{display:block;width:100%;margin:10px 0 0;padding:10px;border-radius:14px;border:1px dashed rgba(214,196,128,.5);background:rgba(10,34,24,.7);color:#ffe9a8;font:inherit;font-size:12px;font-weight:800}
+.eu-own-n{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:linear-gradient(180deg,#ffd76a,#c8892a);color:#2a1a04;font-size:11px;font-weight:900;vertical-align:middle}
 `;
     document.head.appendChild(st);
   }
@@ -129,6 +130,9 @@
   /* أفضل باقة في كل مجموعة = أعلى يورو مقابل السعر (بتتحسب لوحدها لما الأسعار تتغيّر) */
   function bestValueId(pay) {
     let best = "", bestV = 0;
+    /* الكروت اللي بكوينز GG كلها بنفس السعر للوحدة، فمفيش «أفضل قيمة» فيها.
+       البادج للفلوس بس، حيث 2,000,000 € فعلاً أرخص لليورو من 1,000,000 €. */
+    if (pay !== "money") return "";
     EURO_CFG.packs.filter((p) => p.pay === pay).forEach((p) => {
       const cost = priceOf(p);
       if (!cost || !p.euro) return;
@@ -222,7 +226,15 @@
       rpc("gg_is_owner", {}).then((ok) => {
         if (ok === true) {
           const b = $("eu-owner");
-          if (b) { b.hidden = false; b.onclick = () => screenEuroRequests(); }
+          if (b) {
+            b.hidden = false;
+            b.onclick = () => screenEuroRequests();
+            /* المالك مش بيوصله إشعار، فالعدّاد على الزرار هو الإشارة إن فيه طلبات مستنية */
+            rpc("gg_euro_owner_list", { p_status: "pending" }).then((rows) => {
+              const n = Array.isArray(rows) ? rows.length : 0;
+              b.innerHTML = `طلبات شحن اليورو (مالك)${n ? ` <span class="eu-own-n">${n} مستنية</span>` : ""}`;
+            }).catch(() => { });
+          }
         }
       }).catch(() => { });
     }
