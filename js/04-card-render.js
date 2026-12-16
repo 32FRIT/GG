@@ -1203,6 +1203,9 @@
 .fc.shield-card.r-icon .shf-photo.pe-soft{-webkit-mask-image:linear-gradient(to right,transparent 0 5%,#000 14% 86%,transparent 95% 100%),linear-gradient(to bottom,transparent 0 3%,#000 11% 94%,transparent 100%);
   mask-image:linear-gradient(to right,transparent 0 5%,#000 14% 86%,transparent 95% 100%),linear-gradient(to bottom,transparent 0 3%,#000 11% 94%,transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
+/* صور اللاعبين أبيض وأسود — على كارت الأيقون بس (طارق، ١٧ ديسمبر ٢٠٢٦).
+   الجولد واللجندري والسبيشال سايبين ألوانهم ووشوشهم زي ما هم. */
+.fc.shield-card.r-icon .shf-photo img{filter:grayscale(1) contrast(1.04)}
 /* اللاعبين اللي قميصهم فاتح: تظليل ناعم على الصدر عشان ما يطلعش لوح أبيض */
 .fc.shield-card.r-icon .shf-photo.pe-dim::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;
   background:linear-gradient(to bottom,transparent 45%,rgba(10,14,12,.8) 100%)}
