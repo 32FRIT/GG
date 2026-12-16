@@ -1282,9 +1282,9 @@
    نفس لغة الكارت: خلفية غامقة وحد فضي رفيع ونص أبيض، ومش بتلمس التقييم ولا الصورة */
 /* المراكز البديلة (لحد ٣): عمود على اليمين — كل مركز في بوكس أسود والنص في نص البوكس،
    وحد البوكسات على خط الإطار الفضي (94.1% من عرض الكارت).
-   نازل لتحت على أول كيرف من كيرفات البرواز فوق شريط الاسم: آخر بوكس بيخلص عند 76.5%،
-   وخط الشريط نفسه عند 80.2% — وقفنا فوقه عشان شارة العلم (بتبدأ 77%) ما تتغطاش. */
-.fc.shield-card.r-icon .shf-alts{left:auto;right:6.3%;top:63.7%;flex-direction:column;align-items:flex-end;
+   أول بوكس من فوق واقف على آخر كيرف من كيرفات زخرفة الركن اليمين فوق: الكيرفات التلاتة
+   بتخلص عند 22.8% (قبلها الشعار بيخلص 14.8%)، فالعمود كله بيبدأ من هناك. */
+.fc.shield-card.r-icon .shf-alts{left:auto;right:6.3%;top:22.8%;flex-direction:column;align-items:flex-end;
   gap:.9cqw;direction:ltr;white-space:nowrap}
 .fc.shield-card.r-icon .shf-alts span{width:13.2cqw;height:5.8cqw;min-width:0;padding:0;border-radius:1cqw;
   background:rgba(5,7,10,.88);border:.2cqw solid rgba(219,225,236,.6);box-shadow:0 .18cqw .5cqw rgba(0,0,0,.55);
@@ -1292,10 +1292,10 @@
   display:flex;align-items:center;justify-content:center;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.6)}
 /* مفيش شرطة بين المراكز على كارت الأيقون: كل واحد في بوكسه */
 .fc.shield-card.r-icon .shf-alts span+span::before{content:none;display:none}
-.fc.shield-card.r-icon .shf-rating{left:5.4%;top:16.9%;font-size:17cqw;
+.fc.shield-card.r-icon .shf-rating{left:7.8%;top:16.9%;font-size:17cqw;
   background:none;color:#fff;-webkit-text-fill-color:#fff;
   text-shadow:0 .1cqw .18cqw rgba(0,0,0,.55),0 .45cqw .9cqw rgba(0,0,0,.5)}
-.fc.shield-card.r-icon .shf-pos{left:8.2%;top:28.6%;font-size:5.9cqw;color:#fff;
+.fc.shield-card.r-icon .shf-pos{left:16.85%;top:28.6%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:5.9cqw;color:#fff;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
 .fc.shield-card .shf-tab{display:none}
 /* تاب النوتش: كلمة «أيقون» والشرطتين مقصوصين من مرجع طارق نفسه (PNG شفاف) — مش نص بخطنا،
