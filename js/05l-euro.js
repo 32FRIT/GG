@@ -77,18 +77,18 @@
 .eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
 .eu-grp em{font-style:normal;font-size:11px;color:#9fc7b4;font-weight:700;margin-inline-start:auto}
 .eu-deck{position:relative;height:342px;margin:10px 0 0}
-.eu-card{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.99),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .3s ease;will-change:transform;opacity:0;pointer-events:none}
-.eu-card[data-off="0"]{z-index:9;opacity:1;pointer-events:auto;transform:none}
-.eu-card[data-off="1"]{z-index:8;opacity:.95;transform:translateX(-20px) scale(.95)}
-.eu-card[data-off="2"]{z-index:7;opacity:.9;transform:translateX(-36px) scale(.905)}
-.eu-card[data-off="3"]{z-index:6;opacity:.82;transform:translateX(-50px) scale(.86)}
-.eu-card[data-off="4"]{z-index:5;opacity:.7;transform:translateX(-62px) scale(.82)}
-.eu-card[data-off="-1"]{z-index:8;opacity:.95;transform:translateX(20px) scale(.95)}
-.eu-card[data-off="-2"]{z-index:7;opacity:.9;transform:translateX(36px) scale(.905)}
-.eu-card[data-off="-3"]{z-index:6;opacity:.82;transform:translateX(50px) scale(.86)}
-.eu-card[data-off="-4"]{z-index:5;opacity:.7;transform:translateX(62px) scale(.82)}
+.eu-card{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.99),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .3s ease;will-change:transform;opacity:0;pointer-events:none;background-clip:padding-box}
+.eu-card[data-off="0"]{left:44px;right:44px;z-index:9;opacity:1;pointer-events:auto}
+.eu-card[data-off="1"]{left:26px;right:44px;z-index:8;opacity:.97}
+.eu-card[data-off="2"]{left:10px;right:44px;z-index:7;opacity:.93}
+.eu-card[data-off="3"]{left:0;right:44px;z-index:6;opacity:.88}
+.eu-card[data-off="4"]{left:0;right:44px;z-index:5;opacity:.8}
+.eu-card[data-off="-1"]{left:44px;right:26px;z-index:8;opacity:.97}
+.eu-card[data-off="-2"]{left:44px;right:10px;z-index:7;opacity:.93}
+.eu-card[data-off="-3"]{left:44px;right:0;z-index:6;opacity:.88}
+.eu-card[data-off="-4"]{left:44px;right:0;z-index:5;opacity:.8}
 .eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
-.eu-card-back{position:absolute;top:12px;inset-inline-start:12px;padding:6px 14px;border-radius:12px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-size:12px;font-weight:800}
+.eu-card:not([data-off="0"]){border-color:rgba(214,196,128,.6);box-shadow:0 14px 30px -16px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12)}
 .eu-card-grp{position:absolute;top:14px;inset-inline-end:16px;font-size:11px;font-weight:800;color:#9fc7b4}
 .eu-card-amt{font-size:31px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .eu-card-sub{font-size:13px;color:#bfe3d0;font-weight:800}
@@ -147,7 +147,6 @@
         ? `<span class="eu-art coins" aria-hidden="true"><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""></span>`
         : `<span class="eu-art money" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19h38" stroke="currentColor" stroke-width="2.4"/><path d="M11 30h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>`;
       return `<div class="eu-card${off === 0 ? " on" : ""}" data-eu-card="${i}" data-off="${off}" data-eu-pack="${esc(p.id)}">
-        <button type="button" class="eu-card-back" data-eu-back="1">رجوع</button>
         ${isBest ? `<span class="eu-badge">أفضل قيمة</span>` : ""}
         <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل بالفلوس"}</span>
         ${art}
@@ -163,7 +162,7 @@
   <div class="eu-bal"><b dir="ltr">${nf(guestProgress.coins)} €</b><span>رصيدك الحالي</span></div>
   <div class="eu-grp"><span id="eu-grp-lb">${active.pay === "coins" ? "باقات بـ GG Coins" : "باقات بالفلوس (تحويل)"}</span><em id="eu-count">${euCard + 1} من ${packs.length}</em></div>
   <div class="eu-deck" id="eu-deck">${packs.map(card).join("")}</div>
-  <div class="eu-dots" id="eu-dots">${packs.map((_, i) => `<i class="${i === euCard ? "on" : ""}"></i>`).join("")}</div>
+  <div class="eu-dots" id="eu-dots" dir="ltr">${packs.map((_, i) => `<i class="${i === euCard ? "on" : ""}"></i>`).join("")}</div>
   <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
   <button type="button" class="eu-own" id="eu-owner" hidden>طلبات شحن اليورو (مالك)</button>`;
     $("eu-back").onclick = () => (typeof navBack === "function" ? navBack(typeof screenHome === "function" ? screenHome : null) : history.back());
@@ -173,7 +172,6 @@
       euCard = n;
       screenEuroTopup();
     };
-    app.querySelectorAll("[data-eu-back]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); $("eu-back").click(); }; });
     app.querySelectorAll("[data-eu-card]").forEach((el) => {
       const pack = packs.find((p) => p.id === el.dataset.euPack);
       if (!pack) return;
