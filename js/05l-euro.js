@@ -86,13 +86,13 @@
 .eu-card::before{content:"";position:absolute;inset:0;border-radius:23px;background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.4px),radial-gradient(rgba(255,236,178,.5) 1px,transparent 1.6px);background-size:15px 15px,29px 29px;background-position:0 0,7px 9px;opacity:.10;pointer-events:none}
 .eu-card::after{content:"";position:absolute;inset:0;border-radius:23px;background:radial-gradient(72% 42% at 50% -6%,rgba(150,255,210,.22),transparent 72%),radial-gradient(60% 50% at 50% 108%,rgba(0,0,0,.45),transparent 70%);pointer-events:none}
 .eu-card[data-off="0"]{z-index:9;opacity:1;pointer-events:auto;transform:none}
-.eu-card[data-off="1"]{z-index:8;opacity:.97;filter:brightness(.95);transform:translate(16px,0) rotate(8deg)}
-.eu-card[data-off="2"]{z-index:7;opacity:.95;filter:brightness(.86);transform:translate(24px,2px) rotate(11deg)}
-.eu-card[data-off="3"]{z-index:6;opacity:.93;filter:brightness(.76);transform:translate(27px,4px) rotate(14deg)}
+.eu-card[data-off="1"]{z-index:8;opacity:.97;filter:brightness(.95);transform:translate(0,0) rotate(8deg)}
+.eu-card[data-off="2"]{z-index:7;opacity:.95;filter:brightness(.86);transform:translate(0,2px) rotate(11deg)}
+.eu-card[data-off="3"]{z-index:6;opacity:.93;filter:brightness(.76);transform:translate(0,4px) rotate(14deg)}
 .eu-card[data-off="4"]{z-index:5;opacity:0}
-.eu-card[data-off="-1"]{z-index:8;opacity:.97;filter:brightness(.95);transform:translate(-16px,0) rotate(-8deg)}
-.eu-card[data-off="-2"]{z-index:7;opacity:.95;filter:brightness(.86);transform:translate(-24px,2px) rotate(-11deg)}
-.eu-card[data-off="-3"]{z-index:6;opacity:.93;filter:brightness(.76);transform:translate(-27px,4px) rotate(-14deg)}
+.eu-card[data-off="-1"]{z-index:8;opacity:.97;filter:brightness(.95);transform:translate(0,0) rotate(-8deg)}
+.eu-card[data-off="-2"]{z-index:7;opacity:.95;filter:brightness(.86);transform:translate(0,2px) rotate(-11deg)}
+.eu-card[data-off="-3"]{z-index:6;opacity:.93;filter:brightness(.76);transform:translate(0,4px) rotate(-14deg)}
 .eu-card[data-off="-4"]{z-index:5;opacity:0}
 .eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
 .eu-card:not([data-off="0"]) > .eu-art{opacity:1}
