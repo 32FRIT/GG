@@ -426,7 +426,6 @@
         return `<div class="trade-row">
         <span class="trade-main"><b>${esc(row.player)}</b><small>كارت مش في الداتا</small></span>
         <span class="trade-price">${formatCoins(price)} 🪙</span>
-        ${mine ? "" : `<button class="btn g sm" type="button" data-trade-buy="${id}">اشتري</button>`}
       </div>`;
       }
       /* الحالة القصيرة بس، عشان سطر السعر مايلفش في خانة ضيقة */
@@ -451,10 +450,10 @@
           : ""
         : stale
           ? `<button class="btn g sm market-price" type="button" disabled>سعر قديم</button>`
-          : `<button class="btn g sm market-price" type="button" data-trade-buy="${id}">اشتري</button>`;
+          : `<button class="btn g sm market-price trade-price-btn" type="button" data-trade-buy="${id}"><i class="kit-ggcoin"></i><b>${formatCoins(price)}</b></button>`;
       return `<div class="market-item player-market-card" data-market-search-item>
         ${cardHTML(player, "market-player-card")}
-        <small class="market-item-price">${formatCoins(price)} 🪙${timer ? ` ${timer}` : ""}</small>
+        ${mine || stale ? `<small class="market-item-price">${formatCoins(price)} 🪙${timer ? ` ${timer}` : ""}</small>` : timer ? `<small class="kit-timer">${timer}</small>` : ""}
         ${priceNote}
         ${status ? `<small class="trade-status">${status}</small>` : ""}
         ${action}
