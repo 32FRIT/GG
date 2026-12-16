@@ -62,9 +62,13 @@
 .eu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
 .eu-title{font-size:23px;font-weight:900;margin:0;background:linear-gradient(180deg,#fff6d4,#f6c74c 52%,#c98f18);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .eu-back{padding:8px 16px;border-radius:14px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-weight:800;font-size:13px}
-.eu-bal{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:18px;margin:0 0 10px;border:1px solid rgba(214,196,128,.34);background:linear-gradient(180deg,rgba(20,58,42,.9),rgba(6,28,20,.92))}
-.eu-bal b{font-size:26px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;direction:ltr}
-.eu-bal span{font-size:11px;color:#9fc7b4}
+.eu-back-ic{flex:none;width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:15px;border:1px solid rgba(214,196,128,.55);background:linear-gradient(180deg,rgba(30,68,50,.96),rgba(8,30,21,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px -10px rgba(0,0,0,.9);color:#f6d98a}
+.eu-back-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.eu-bal{position:relative;display:flex;align-items:center;padding:12px 16px 12px 74px;border-radius:20px;margin:0 0 10px;border:1px solid rgba(214,196,128,.4);background:linear-gradient(120deg,rgba(16,66,46,.95),rgba(6,32,22,.96) 55%,rgba(10,44,30,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -16px rgba(0,0,0,.9)}
+.eu-bal-col{display:flex;flex-direction:column;gap:1px;min-width:0}
+.eu-bal-col small{font-size:11px;font-weight:800;color:#9fc7b4}
+.eu-bal b{font-size:27px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;direction:ltr;line-height:1.15}
+.eu-coin{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;color:#6b4a06;background:radial-gradient(120% 120% at 32% 22%,#fff6cf,#f2cd63 42%,#d09a1c 72%,#a9760f);box-shadow:0 0 0 2px rgba(255,240,190,.35),0 0 16px rgba(240,193,74,.5),inset 0 -2px 4px rgba(120,80,0,.45)}
 .eu-grp{display:flex;align-items:center;gap:8px;margin:10px 0 7px;font-size:12.5px;font-weight:900;color:#cfe9db}
 .eu-grp::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,#ffe9a8,#d99a12)}
 .eu-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;margin:0 0 8px;border-radius:16px;border:1px solid rgba(214,196,128,.4);background:linear-gradient(160deg,rgba(24,66,48,.94),rgba(7,30,22,.96));color:var(--tx);font:inherit;text-align:right;position:relative}
@@ -73,26 +77,29 @@
 .eu-row-amt small{font-size:10.5px;color:#9fc7b4}
 .eu-row-go{flex:none;min-width:74px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.6);box-shadow:0 2px 7px rgba(0,0,0,.4)}
 .eu-row-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
-.eu-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
-.eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
+.eu-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:4px 18px;font-size:10.5px;font-weight:900;color:#3a2a00;white-space:nowrap;background:linear-gradient(180deg,#fff3c9,#f0c14a 55%,#d89b00);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);box-shadow:0 5px 14px rgba(0,0,0,.55)}
+.eu-badge i{font-style:normal;font-size:9px;opacity:.85}
+.eu-note{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
 .eu-grp em{font-style:normal;font-size:11px;color:#9fc7b4;font-weight:700;margin-inline-start:auto}
-.eu-deck{position:relative;height:342px;margin:10px 0 0}
-.eu-card{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.99),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .3s ease;will-change:transform;opacity:0;pointer-events:none;background-clip:padding-box}
-.eu-card[data-off="0"]{left:44px;right:44px;z-index:9;opacity:1;pointer-events:auto}
-.eu-card[data-off="1"]{left:44px;right:26px;z-index:8;opacity:.97}
-.eu-card[data-off="2"]{left:44px;right:10px;z-index:7;opacity:.93}
-.eu-card[data-off="3"]{left:44px;right:0;z-index:6;opacity:.88}
-.eu-card[data-off="4"]{left:44px;right:0;z-index:5;opacity:.8}
-.eu-card[data-off="-1"]{left:26px;right:44px;z-index:8;opacity:.97}
-.eu-card[data-off="-2"]{left:10px;right:44px;z-index:7;opacity:.93}
-.eu-card[data-off="-3"]{left:0;right:44px;z-index:6;opacity:.88}
-.eu-card[data-off="-4"]{left:0;right:44px;z-index:5;opacity:.8}
+.eu-deck{position:relative;height:360px;margin:14px 0 0;perspective:1000px}
+.eu-card{position:absolute;left:40px;right:40px;top:0;bottom:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border-radius:26px;border:1.5px solid transparent;background:linear-gradient(168deg,#10513a,#062b1e 58%,#0a3c2a) padding-box,linear-gradient(150deg,#f9e6a6,#c9962c 30%,#6f4f0d 52%,#f0cf76 74%,#b9861f) border-box;box-shadow:0 26px 50px -24px rgba(0,0,0,.95),0 0 30px rgba(240,193,74,.14),inset 0 1px 0 rgba(255,255,255,.08);transform-origin:50% 96%;transition:transform .34s cubic-bezier(.22,.9,.3,1),opacity .3s ease;will-change:transform;opacity:0;pointer-events:none}
+.eu-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px);background-size:15px 15px;opacity:.07;pointer-events:none}
+.eu-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 40% at 50% 0%,rgba(120,255,200,.16),transparent 70%);pointer-events:none}
+.eu-card[data-off="0"]{z-index:9;opacity:1;pointer-events:auto;transform:translateX(0) rotate(0) scale(1)}
+.eu-card[data-off="1"]{z-index:8;opacity:.97;transform:translate(28px,9px) rotate(6deg) scale(.94)}
+.eu-card[data-off="2"]{z-index:7;opacity:.93;transform:translate(47px,18px) rotate(11deg) scale(.90)}
+.eu-card[data-off="3"]{z-index:6;opacity:.88;transform:translate(64px,27px) rotate(15deg) scale(.865)}
+.eu-card[data-off="4"]{z-index:5;opacity:.82;transform:translate(80px,36px) rotate(19deg) scale(.835)}
+.eu-card[data-off="-1"]{z-index:8;opacity:.97;transform:translate(-28px,9px) rotate(-6deg) scale(.94)}
+.eu-card[data-off="-2"]{z-index:7;opacity:.93;transform:translate(-47px,18px) rotate(-11deg) scale(.90)}
+.eu-card[data-off="-3"]{z-index:6;opacity:.88;transform:translate(-64px,27px) rotate(-15deg) scale(.865)}
+.eu-card[data-off="-4"]{z-index:5;opacity:.82;transform:translate(-80px,36px) rotate(-19deg) scale(.835)}
 .eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
-.eu-card:not([data-off="0"]){border-color:rgba(214,196,128,.6);box-shadow:0 14px 30px -16px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12)}
+.eu-card:not([data-off="0"]){background:linear-gradient(168deg,#125a41,#083324 58%,#0c4630) padding-box,linear-gradient(150deg,#f9e6a6,#d8a63a 30%,#7a5810 52%,#f7da86 74%,#c08d22) border-box;box-shadow:0 20px 38px -20px rgba(0,0,0,.95),0 0 26px rgba(240,193,74,.22)}
 .eu-card-grp{position:absolute;top:14px;inset-inline-end:16px;font-size:11px;font-weight:800;color:#9fc7b4}
 .eu-card-amt{font-size:31px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .eu-card-sub{font-size:13px;color:#bfe3d0;font-weight:800}
-.eu-card-go{margin-top:10px;padding:9px 26px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.eu-card-go{position:relative;z-index:2;margin-top:10px;padding:9px 34px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;font-size:15px;font-weight:900;color:#04281a;background:radial-gradient(120% 130% at 50% 0%,#49df9b,#23a469 52%,#0e7147);border:1.5px solid #f4dc94;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 8px 20px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45),0 0 20px rgba(240,193,74,.22)}
 .eu-card-go b{font-size:15px;font-weight:900}
 .eu-card-go small{font-size:11.5px;font-weight:800;opacity:.9;direction:ltr}
 .eu-card-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
@@ -103,7 +110,7 @@
 .eu-art.coins img:nth-child(3){transform:translate(0,-6px);z-index:2}
 .eu-art.money{color:#ffe09a}
 .eu-art.money svg{width:62px;height:62px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
-.eu-dots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
+.eu-dots{display:flex;gap:6px;justify-content:center;margin:12px 0 2px}
 .eu-dots i{width:7px;height:7px;border-radius:50%;background:rgba(214,196,128,.3)}
 .eu-dots i.on{background:#f0c14a;box-shadow:0 0 8px rgba(240,193,74,.8)}
 .eu-code-box{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid rgba(214,196,128,.45);background:rgba(4,20,14,.85);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
@@ -162,8 +169,8 @@
         ? `<span class="eu-art coins" aria-hidden="true"><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""></span>`
         : `<span class="eu-art money" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19h38" stroke="currentColor" stroke-width="2.4"/><path d="M11 30h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>`;
       return `<div class="eu-card${off === 0 ? " on" : ""}" data-eu-card="${i}" data-off="${off}" data-eu-pack="${esc(p.id)}">
-        ${isBest ? `<span class="eu-badge">أفضل قيمة</span>` : ""}
-        <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل بالفلوس"}</span>
+        ${isBest ? `<span class="eu-badge"><i>★</i>أفضل قيمة<i>★</i></span>` : ""}
+        <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل"}</span>
         ${art}
         <b class="eu-card-amt" dir="ltr">${money(p.euro)}</b>
         <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"><b>${go}</b><small>${esc(priceLb)}</small></span>
@@ -172,9 +179,9 @@
     const active = packs[euCard];
     app.innerHTML = `
   <div class="eu-bg" aria-hidden="true"></div>
-  <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="eu-back" id="eu-back" type="button">رجوع</button></div>
-  <div class="eu-bal"><b dir="ltr">${nf(guestProgress.coins)} €</b><span>رصيدك الحالي</span></div>
-  <div class="eu-grp"><span id="eu-grp-lb">${active.pay === "coins" ? "باقات بـ GG Coins" : "باقات بالفلوس (تحويل)"}</span><em id="eu-count">${euCard + 1} من ${packs.length}</em></div>
+  <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="eu-back-ic" id="eu-back" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <div class="eu-bal"><span class="eu-bal-col"><small>رصيدك الحالي</small><b dir="ltr">${nf(guestProgress.coins)} €</b></span><span class="eu-coin" aria-hidden="true">€</span></div>
+  <div class="eu-grp"><span id="eu-grp-lb">باقة</span><em id="eu-count">${euCard + 1} من ${packs.length}</em></div>
   <div class="eu-deck" id="eu-deck">${packs.map(card).join("")}</div>
   <div class="eu-dots" id="eu-dots" dir="ltr">${packs.map((_, i) => `<i class="${i === euCard ? "on" : ""}"></i>`).join("")}</div>
   <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
