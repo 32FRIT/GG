@@ -1,5 +1,5 @@
 /* ================= شحن اليورو · js/05l-euro.js ================= */
-/* شاشة شحن اليورو: باقات بالكوينز GG وباقات بالفلوس (تحويل محفظة + صورة).
+/* شاشة شحن اليورو: باقات بـ GG Coins وباقات بالفلوس (تحويل محفظة + صورة).
    الأسعار كلها في EURO_CFG.packs تحت — مكان واحد بس.
    الطلبات بتتحفظ على السيرفر (gg_euro_requests) والصورة في مخزن gg-euro-shots،
    والمالك بيراجعها من شاشة «طلبات شحن اليورو» جوه اللعبة. */
@@ -33,7 +33,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const nf = (n) => Number(n || 0).toLocaleString("en-US");
   const money = (n) => nf(n) + " €";
-  const gg = (n) => nf(n) + " GG";
+  const gg = (n) => nf(n) + " GG Coins";
   const toastSafe = (m) => { try { if (typeof toast === "function") toast(m); } catch (_) { } };
   const session = () => { try { return (window.ggCloud && window.ggCloud.session && window.ggCloud.session()) || null; } catch (_) { return null; } };
   const token = () => { const s = session(); return (s && s.access_token) || ""; };
@@ -62,6 +62,11 @@
 .eu-row-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
 .eu-badge{position:absolute;top:-9px;right:14px;padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
 .eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
+.eu-file{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1px dashed rgba(214,196,128,.55);background:rgba(4,20,14,.6);cursor:pointer}
+.eu-file.picked{border-color:rgba(120,240,180,.7);background:rgba(10,44,30,.75)}
+.eu-file-btn{flex:none;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.55)}
+.eu-file-name{flex:1;min-width:0;font-size:11.5px;color:#9fc7b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eu-file-name.has{color:#bff5d6;font-weight:800}
 .eu-own[hidden]{display:none!important}
 .eu-row.has-badge{margin-top:12px}
 .eu-own{display:block;width:100%;margin:10px 0 0;padding:10px;border-radius:14px;border:1px dashed rgba(214,196,128,.5);background:rgba(10,34,24,.7);color:#ffe9a8;font:inherit;font-size:12px;font-weight:800}
@@ -88,7 +93,7 @@
   <div class="eu-bg" aria-hidden="true"></div>
   <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="eu-back" id="eu-back" type="button">رجوع</button></div>
   <div class="eu-bal"><b dir="ltr">${nf(guestProgress.coins)} €</b><span>رصيدك الحالي</span></div>
-  <div class="eu-grp">باقات بالكوينز GG</div>
+  <div class="eu-grp">باقات بـ GG Coins</div>
   ${rows("coins")}
   <div class="eu-grp">باقات بالفلوس (تحويل)</div>
   ${rows("money")}
@@ -224,8 +229,11 @@
       <input id="eu-code" class="form-control" dir="ltr" inputmode="text" autocomplete="off"
         style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(214,196,128,.45);background:rgba(4,20,14,.85);color:#eafff3;font:inherit;font-weight:800" value="${esc(code)}">
       <label class="eu-grp" style="margin:12px 0 6px">صورة التحويل</label>
-      <input id="eu-shot" type="file" accept="image/jpeg,image/png,image/webp"
-        style="width:100%;padding:10px;border-radius:12px;border:1px dashed rgba(214,196,128,.5);background:rgba(4,20,14,.6);color:#cfe9db;font:inherit;font-size:12px">
+      <label class="eu-file" id="eu-file-box">
+        <input id="eu-shot" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <span class="eu-file-btn">اختار صورة التحويل</span>
+        <span class="eu-file-name" id="eu-file-name">مفيش صورة مختارة</span>
+      </label>
       <div id="eu-shot-note" class="eu-note" style="margin-top:6px">JPG أو PNG · أقصى حجم 6 ميجا</div>
       <div class="pick-actions" style="margin-top:12px">
         <button class="btn w" id="eu-send" type="button">إرسال الطلب</button>
@@ -235,6 +243,12 @@
     </div>`;
     overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
     document.body.appendChild(overlay);
+    $("eu-shot").addEventListener("change", () => {
+      const f = ($("eu-shot").files || [])[0];
+      const nameEl = $("eu-file-name");
+      if (nameEl) { nameEl.textContent = f ? f.name : "مفيش صورة مختارة"; nameEl.classList.toggle("has", !!f); }
+      $("eu-file-box").classList.toggle("picked", !!f);
+    });
     $("eu-cancel").onclick = () => overlay.remove();
     $("eu-copy-wallet").onclick = () => {
       if (typeof copyText === "function") copyText(EURO_CFG.wallet, "رقم المحفظة اتنسخ ✓");
@@ -282,11 +296,13 @@
     app.innerHTML = `
   <div class="eu-bg" aria-hidden="true"></div>
   <div class="eu-head"><h1 class="eu-title">طلبات شحن اليورو</h1><button class="eu-back" id="eu-r-back" type="button">رجوع</button></div>
-  <div class="eu-grp">${st === "pending" ? "مستنية المراجعة" : (st === "approved" ? "تمت الموافقة" : "مرفوضة")} · ${list.length}</div>
+  <div class="eu-grp">${st === "pending" ? "مستنية المراجعة" : st === "approved" ? "تمت الموافقة" : st === "rejected" ? "مرفوضة" : "كل الطلبات"} · ${list.length}</div>
   ${list.length ? list.map((r) => `<div class="eu-row" style="flex-direction:column;align-items:stretch;gap:6px" data-eu-req="${esc(r.id)}">
       <div style="display:flex;align-items:center;gap:8px">
         <span class="eu-row-amt"><b>${money(r.euro)}</b><small>${esc(r.username || "—")} · ${esc(r.player_id || "")} · ${esc(r.price_label || "")}</small></span>
         <span class="eu-row-go" style="min-width:auto">${esc(statusLabel(r.status))}</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${r.note ? `<span class="eu-badge" style="position:static">${esc(r.note)}</span>` : ""}
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <button type="button" class="eu-back" data-eu-shot="${esc(r.shot_path || "")}" style="padding:6px 10px;font-size:11px">صورة التحويل</button>
