@@ -172,8 +172,6 @@
     { id: "pack_91x3", cards: true, chip: "باك", label: "3 باك 91+", sub: "3 فتحات · شرا مرة واحدة", cost: 800 },
     { id: "pack_90x1", cards: true, chip: "باك", label: "باك 90+", sub: "فتحة واحدة كل يوم", cost: 50 }
   ];
-  /* اسم العملة في الشغل بقى Coins مش Points (كلام طارق 6:07 م) */
-  const CARD_PACK_UNIT = "GG Coins";
   const coinPacks = () => {
     const list = Array.isArray(window.GG_TOPUP_PACKS) ? window.GG_TOPUP_PACKS.slice() : [];
     CARD_PACKS.forEach((c) => list.push(c));
@@ -200,7 +198,7 @@
       const isCards = isCoin && !!p.cards;
       const low = !isCoin && p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < priceOf(p);
       const go = isCards ? "افتح" : isCoin ? "شحن" : p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
-      const priceLb = isCards ? `${nf(p.cost)} ${CARD_PACK_UNIT}` : isCoin ? String(p.price || "") : p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
+      const priceLb = isCards ? nf(p.cost) : isCoin ? String(p.price || "") : p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
       const amt = isCoin ? (isPlus ? "" : nf(p.coins)) : money(p.euro);
       const off = i - idx;
       const isBest = isCoin ? !!p.badge : p.id === bestValueId(p.pay);
@@ -215,7 +213,7 @@
         <span class="eu-card-grp">${isPlus ? "\u2066GG plus+\u2069" : isCoin || p.pay === "coins" ? "GG Coins" : "تحويل"}</span>
         ${art}
         ${isCards ? `<b class="eu-card-amt" style="font-size:27px">${esc(p.label)}</b><span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : isPlus ? `<span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : `<b class="eu-card-amt" dir="ltr">${amt}</b>`}
-        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1">${isCards ? `<small style="font-size:13.5px;font-weight:900">${esc(priceLb)}</small>` : `<b>${go}</b><small>${esc(priceLb)}</small>`}</span>
+        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"${isCards ? ` style="flex-direction:row;align-items:center;gap:7px;padding:8px 20px"` : ""}>${isCards ? `<small style="font-size:15px;font-weight:900">${esc(priceLb)}</small><img src="assets/home/gg-coin-96.png" alt="" style="width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">` : `<b>${go}</b><small>${esc(priceLb)}</small>`}</span>
       </div>`;
     };
     const ggBal = () => { try { return (window.GGPoints && window.GGPoints.balance()) || 0; } catch (_) { return 0; } };
