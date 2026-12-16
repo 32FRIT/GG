@@ -60,23 +60,30 @@
 .eu-row-amt small{font-size:10.5px;color:#9fc7b4}
 .eu-row-go{flex:none;min-width:74px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.6);box-shadow:0 2px 7px rgba(0,0,0,.4)}
 .eu-row-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
-.eu-badge{position:absolute;top:-9px;right:14px;padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
+.eu-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
 .eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
 .eu-grp em{font-style:normal;font-size:11px;color:#9fc7b4;font-weight:700;margin-inline-start:auto}
-.eu-deck{position:relative;height:308px;margin:2px 0 0;touch-action:pan-y}
-.eu-card{position:absolute;left:0;right:0;top:16px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.98),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .28s cubic-bezier(.22,.9,.3,1),opacity .28s ease;will-change:transform;opacity:0;pointer-events:none}
+.eu-deck{position:relative;height:330px;margin:2px 0 0;touch-action:pan-y}
+.eu-card{position:absolute;left:0;right:0;top:62px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.98),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .28s cubic-bezier(.22,.9,.3,1),opacity .28s ease;will-change:transform;opacity:0;pointer-events:none}
 .eu-card[data-off="0"]{opacity:1;pointer-events:auto;z-index:3;transform:none}
 .eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
 .eu-card:not([data-off="0"]){background:linear-gradient(165deg,rgba(22,64,46,.98),rgba(6,28,20,.99))}
-.eu-card[data-off="-1"]{z-index:2;opacity:.85;transform:translateY(-10px) scale(.955)}
-.eu-card[data-off="1"]{z-index:2;opacity:.85;transform:translateY(-20px) scale(.91)}
-.eu-card[data-off="2"]{z-index:1;opacity:.5;transform:translateY(-28px) scale(.87)}
+.eu-card[data-off="-1"]{z-index:2;opacity:.92;transform:translateY(-20px) scale(.945)}
+.eu-card[data-off="1"]{z-index:2;opacity:.88;transform:translateY(-40px) scale(.89)}
+.eu-card[data-off="2"]{z-index:1;opacity:.75;transform:translateY(-58px) scale(.835)}
 .eu-card-back{position:absolute;top:12px;inset-inline-start:12px;padding:6px 14px;border-radius:12px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-size:12px;font-weight:800}
 .eu-card-grp{position:absolute;top:14px;inset-inline-end:16px;font-size:11px;font-weight:800;color:#9fc7b4}
-.eu-card-amt{font-size:34px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.eu-card-amt{font-size:31px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .eu-card-sub{font-size:13px;color:#bfe3d0;font-weight:800}
-.eu-card-go{margin-top:6px;padding:12px 30px;border-radius:999px;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.eu-card-go{margin-top:8px;padding:11px 30px;border-radius:999px;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .eu-card-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
+.eu-art{position:relative;display:flex;align-items:center;justify-content:center;height:74px;width:100%;margin:2px 0 2px}
+.eu-art.coins img{position:absolute;width:46px;height:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.eu-art.coins img:nth-child(1){transform:translate(-22px,6px) scale(.86);opacity:.9}
+.eu-art.coins img:nth-child(2){transform:translate(22px,6px) scale(.86);opacity:.9}
+.eu-art.coins img:nth-child(3){transform:translate(0,-6px);z-index:2}
+.eu-art.money{color:#ffe09a}
+.eu-art.money svg{width:62px;height:62px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
 .eu-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(214,196,128,.55);background:rgba(6,28,20,.92);color:#ffe9a8;font-size:22px;font-weight:900;line-height:1;z-index:5;display:flex;align-items:center;justify-content:center;padding-bottom:3px}
 .eu-arrow.l{inset-inline-start:-6px}
 .eu-arrow.r{inset-inline-end:-6px}
@@ -110,10 +117,14 @@
       const go = p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
       const sub = p.pay === "coins" ? gg(p.coins) : (p.pricePending ? nf(p.price) + " ج.م · سعر مؤقت" : nf(p.price) + " ج.م");
       const off = i - euCard;
+      const art = p.pay === "coins"
+        ? `<span class="eu-art coins" aria-hidden="true"><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""></span>`
+        : `<span class="eu-art money" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19h38" stroke="currentColor" stroke-width="2.4"/><path d="M11 30h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>`;
       return `<div class="eu-card${off === 0 ? " on" : ""}" data-eu-card="${i}" data-off="${off}" data-eu-pack="${esc(p.id)}">
         <button type="button" class="eu-card-back" data-eu-back="1">رجوع</button>
         ${p.badge ? `<span class="eu-badge">${esc(p.badge)}</span>` : ""}
         <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل بالفلوس"}</span>
+        ${art}
         <b class="eu-card-amt" dir="ltr">${money(p.euro)}</b>
         <small class="eu-card-sub">${esc(sub)}</small>
         <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1">${go}</span>
