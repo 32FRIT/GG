@@ -37,6 +37,7 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
 #app .hp4-stack { display: flex; flex-direction: column; gap: 2px; align-items: stretch; flex: none }
 #app .hp4-gem { display: flex; align-items: center; justify-content: flex-start; gap: 3px; width: 100%; padding: 1px 2px 1px 4px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(9,20,14,.96), rgba(4,10,8,.98)) padding-box, linear-gradient(180deg, #ffe9a8 0%, #f5c451 40%, #a9760d 76%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.6), 0 0 8px rgba(245,196,81,.22), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
 #app .hp4-gem-ic { width: 18px; height: 18px; flex: none; display: block; border-radius: 50%; border: 1px solid rgba(255,226,150,.9); box-shadow: 0 0 5px rgba(245,196,81,.45), 0 1px 2px rgba(0,0,0,.55); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)) }
+#app .hp4-gem .hp4-plus { flex: none; margin-inline-end: 1px }
 #app .hp4-gem b { flex: 1; min-width: 0; font: 900 11px/1 Cairo, sans-serif; color: #eaf7ff; letter-spacing: .2px; text-align: center; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.8) }
 #app .hp4-cur { display: flex; align-items: center; justify-content: space-between; gap: 3px; flex: none; padding: 2px 2px 2px 4px; border-radius: 999px; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(10,16,8,.96), rgba(4,10,6,.98)) padding-box, linear-gradient(180deg, #fff3c4 0%, #f5c451 34%, #a9760d 70%, #ffe9a8 100%) border-box; box-shadow: 0 3px 12px rgba(0,0,0,.65), 0 0 10px rgba(245,196,81,.3), inset 0 1px 0 rgba(255,255,255,.1); direction: ltr }
 #app .hp4-eu { width: 17px; height: 17px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 900 10px/1 Cairo, sans-serif; color: #ffe9a8; background: radial-gradient(circle at 35% 30%, #14321f, #06120c); border: 1.5px solid #f5c451; box-shadow: 0 0 6px rgba(245,196,81,.55), inset 0 0 5px rgba(245,196,81,.4) }
@@ -342,9 +343,10 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
         <div class="hp4-side">
           <div class="hp4-stack">
             <div class="hp4-cur"><span class="hp4-eu" aria-hidden="true">${GG_MONEY.symbol}</span><b class="hp4-cur-v">${formatMoney(guestProgress.coins, { bare: true })}</b><button type="button" class="hp4-plus" id="home-topup" aria-label="زود الرصيد">+</button></div>
-            <button type="button" class="hp4-gem" id="home-gems" aria-label="جواهر GG — زود الجواهر">
+            <button type="button" class="hp4-gem" id="home-gems" aria-label="GG Coins — شحن الكوينز">
               <img class="hp4-gem-ic" src="assets/home/gg-coin-36.png" srcset="assets/home/gg-coin-18.png 1x, assets/home/gg-coin-36.png 2x, assets/home/gg-coin-54.png 3x" width="18" height="18" alt="" aria-hidden="true">
               <b>${formatCoins(ggGemsBalance())}</b>
+              <span class="hp4-plus hp4-plus-coin" aria-hidden="true">+</span>
             </button>
           </div>
           <button type="button" class="hp4-ico" id="home-gifts" aria-label="الهدايا">${HP_ICONS.gift}<span class="start-icon-badge" hidden></span></button>
@@ -401,7 +403,11 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       hpOn("home-account", () => { if (window.ggCloud && typeof window.ggCloud.open === "function") window.ggCloud.open(); });
       hpOn("home-topup", (e) => { e.stopPropagation(); if (typeof window.screenTopup === "function") window.screenTopup(); });
       /* جواهر GG: لسه مفيش متجر جواهر — الشريحة نفسها بتفتح شحن الرصيد لحد ما يبقى ليها متجر */
-      hpOn("home-gems", (e) => { e.stopPropagation(); if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); else if (typeof window.screenTopup === "function") window.screenTopup(); });
+      hpOn("home-gems", (e) => {
+        e.stopPropagation();
+        if (typeof window.screenCoinTopup === "function") window.screenCoinTopup();
+        else if (typeof window.screenTopup === "function") window.screenTopup();
+      });
       hpOn("home-notifs", () => { if (typeof window.ggOpenNotifications === "function") window.ggOpenNotifications(); });
       hpOn("home-gifts", () => { if (typeof window.ggOpenGifts === "function") window.ggOpenGifts(); });
       hpOn("hp-daily", () => {

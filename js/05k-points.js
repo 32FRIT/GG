@@ -1,8 +1,7 @@
-/* ================= GG POINTS · js/05k-points.js ================= */
-/* عملة النقاط: الحاجة الوحيدة اللي بتتشرى بفلوس.
-   الشاشة محفظة وشحن بس: شحن (تحويل محفظة + تأكيد واتساب)، محفظة (الرصيد والحركة)،
-   ومكان محجوز للتاب التالت لسه بيتحدد.
-   الباكات اللي بتتشرى بالنقاط مكانها تاب الباكات في السوق (js/05c-market-gifts.js).
+/* ================= GG Coins · js/05k-points.js ================= */
+/* عملة GG Coins: الرصيد والعروض اللي بتتشرى بالكوينز.
+   الشحن نفسه بقى على رصة الكوينز الجديدة في js/05l-euro.js (screenCoinTopup) — مفيش صفحة شحن هنا.
+   الباكات اللي بتتشرى بالكوينز مكانها تاب الباكات في السوق (js/05c-market-gifts.js).
    الرصيد هنا محلي على الجهاز زي باقي الحاجات؛ لازم يتحول لجدول على السيرفر قبل أي فلوس حقيقية. */
 (function () {
   /* ===== اسم العملة في مكان واحد بس =====
@@ -14,20 +13,8 @@
   const cur = () => window.GG_CURRENCY || CURRENCY;
   const curName = () => cur().name;
   const curUnit = () => cur().unit;
-  const curPlural = () => cur().plural;
 
   const POINTS_KEY = "gg_points_v1";
-  const REQUESTS_KEY = "gg_points_requests_v1";
-  const PENDING_LIMIT = 3;                 /* أقصى عدد طلبات شحن معلقة (مفيش سقف شراء) */
-
-  /* باقات شحن النقاط بالجنيه. الأرقام والأسعار كلها مثبتة من طارق (14 ديسمبر 2026):
-     100 = 20 · 300 = 45 · 500 = 65 · 1,200 = 100. */
-  const TOPUP_PACKS = [
-    { id: "p100", points: 100, price: "20 ج.م" },
-    { id: "p300", points: 300, price: "45 ج.م", badge: "الأكثر طلبًا" },
-    { id: "p500", points: 500, price: "65 ج.م" },
-    { id: "p1200", points: 1200, price: "100 ج.م", badge: "أفضل قيمة" }
-  ];
 
   /* الباكات اللي بتتشرى بالنقاط. أقل من 90 بيفضل باليورو في السوق.
      desc = وصف اختياري لباك معيّن. وهو فاضي، الباك بياخد الوصف المشترك
@@ -68,17 +55,6 @@
       writeJSON(POINTS_KEY, next);
       return true;
     },
-    pending() {
-      const list = readJSON(REQUESTS_KEY, []);
-      return Array.isArray(list) ? list : [];
-    },
-    addRequest(pack) {
-      const list = this.pending();
-      if (list.length >= PENDING_LIMIT) return false;
-      list.push({ id: "req-" + Date.now(), pack: pack.id, points: pack.points, price: pack.price, ts: Date.now(), status: "pending" });
-      writeJSON(REQUESTS_KEY, list);
-      return true;
-    }
   };
   window.GGPoints = store;
   /* الرئيسية بتقرا الرصيد من هنا (شريط العملة جنب اليورو) */
@@ -106,15 +82,6 @@
 .gp-tab.active{background:var(--ac);color:#04150d;border-color:transparent;box-shadow:0 6px 16px rgba(46,224,138,.2)}
 .gp-tab.is-placeholder{border-style:dashed;color:var(--mu)}
 .gp-tab.is-placeholder.active{background:var(--card2);color:var(--tx);border-color:rgba(245,197,66,.45);box-shadow:none}
-.gp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 12px}
-.gp-pack{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 10px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--card2),var(--card));color:var(--tx);font:inherit;cursor:pointer;transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease}
-.gp-pack:active{transform:scale(.97)}
-.gp-pack:hover{border-color:rgba(46,224,138,.45);box-shadow:0 8px 20px rgba(46,224,138,.12)}
-.gp-pack-ic{width:26px;height:26px;border-radius:50%;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-.gp-pack b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
-.gp-pack small{font-size:10.5px;color:var(--mu)}
-.gp-pack-price{margin-top:2px;padding:3px 12px;border-radius:999px;background:rgba(46,224,138,.1);color:var(--ac);font-size:12px;font-weight:900}
-.gp-badge{position:absolute;top:-8px;inset-inline-start:8px;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#ffe08a,#f0b72e);color:#3a2a00;font-size:9.5px;font-weight:900}
 .gp-spend{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
 .gp-card{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card))}
 .gp-card.hot{border-color:rgba(245,197,66,.42);box-shadow:0 8px 20px rgba(245,197,66,.1)}
@@ -226,21 +193,16 @@
 
   /* ---------- شاشة العملة: تابين، الشحن والعروض ---------- */
   function screenGGPoints(tab) {
-    if (typeof _origPush === "function") _origPush(screenGGPoints, "points:" + (tab || "topup"));
+    /* الشحن خلاص على رصة الكوينز الجديدة (js/05l-euro.js) — الصفحة القديمة اتشالت.
+       أي مدخل في اللعبة كان بيفتح صفحة الشحن القديمة بقى بيفتح الرصة الجديدة. */
+    if (tab !== "offers") {
+      if (typeof window.screenCoinTopup === "function") return window.screenCoinTopup();
+      return undefined;
+    }
+    if (typeof _origPush === "function") _origPush(screenGGPoints, "points:offers");
     ensureStyle();
-    const active = tab === "offers" ? "offers" : "topup";
     const balance = store.balance();
     const app = document.getElementById("app");
-
-    const topupTab = `
-      <div class="sec-title">باقات ${curName()}</div>
-      <div class="gp-grid">${TOPUP_PACKS.map(p => `<button type="button" class="gp-pack" data-gp-topup="${p.id}">
-        ${p.badge ? `<span class="gp-badge">${p.badge}</span>` : ""}
-        <img class="gp-pack-ic" src="assets/home/gg-coin-96.png" alt="" aria-hidden="true">
-        <b>${fmt(p.points)}</b><small>${curUnit()}</small>
-        <span class="gp-pack-price">${p.price}</span>
-      </button>`).join("")}</div>
-`;
 
     const offersTab = `<div class="gp-offers">${OFFERS.map(offer => {
       const state = offerState(offer);
@@ -268,18 +230,10 @@
     ${coinIcon(44)}
     <div class="gp-hero-tx"><small>رصيدك</small><b>${fmt(balance)}</b><span>${curUnit()}</span></div>
   </div>
-  <div class="gp-tabs" role="tablist">
-    <button type="button" role="tab" aria-selected="${active === "topup"}" class="gp-tab ${active === "topup" ? "active" : ""}" data-gp-tab="topup">الشحن</button>
-    <button type="button" role="tab" aria-selected="${active === "offers"}" class="gp-tab ${active === "offers" ? "active" : ""}" data-gp-tab="offers">العروض</button>
-  </div>
-  ${active === "topup" ? topupTab : offersTab}`;
+  ${offersTab}`;
 
     document.getElementById("bk").onclick = () => navBack(screenMarket);
     app.querySelectorAll("[data-gp-tab]").forEach(btn => btn.onclick = () => screenGGPoints(btn.dataset.gpTab));
-    app.querySelectorAll("[data-gp-topup]").forEach(btn => btn.onclick = () => {
-      const pack = TOPUP_PACKS.find(p => p.id === btn.dataset.gpTopup);
-      if (pack) topupDialog(pack);
-    });
     app.querySelectorAll("[data-gp-buy]").forEach(btn => btn.onclick = () => {
       const pack = POINTS_PACKS.find(p => p.id === btn.dataset.gpBuy);
       if (!pack) return;
@@ -312,36 +266,6 @@
     });
   }
   window.screenGGPoints = screenGGPoints;
-
-  /* ---------- نافذة الشحن: تحويل محفظة + طلب واتساب + كود ---------- */
-  function topupDialog(pack) {
-    ensureStyle();
-    const overlay = document.createElement("div");
-    overlay.id = "gp-topup-overlay";
-    overlay.className = "pick-overlay sale-overlay";
-    const code = typeof window.ggPlayerId === "function" ? window.ggPlayerId() : "";
-    overlay.innerHTML = `<div class="pick-dialog gg-topup-dialog" role="dialog" aria-modal="true">
-      <h2 class="gg-topup-title">شحن <bdi dir="ltr">${fmt(pack.points)} ${curUnit()}</bdi></h2>
-      <div class="gg-topup-steps">
-        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${pack.price}</b> على رقم المحفظة اللي في شاشة الشحن.</p></div>
-        <div class="gg-topup-step"><span>2</span><p>ابعت طلبك على واتساب مع صورة التحويل${code ? ` · كود حسابك <b dir="ltr">${code}</b>` : ""}.</p></div>
-        <div class="gg-topup-step"><span>3</span><p>بعد تأكيد التحويل ${curPlural()} بتتضاف لحسابك بكود العملية.</p></div>
-      </div>
-      <div class="pick-actions">
-        <button class="btn w" id="gp-topup-ok" type="button">بعتها، سجّل الطلب</button>
-        <button class="btn g w" id="gp-topup-close" type="button">إغلاق</button>
-      </div>
-    </div>`;
-    overlay.addEventListener("click", e => { if (e.target === overlay) overlay.remove(); });
-    document.body.appendChild(overlay);
-    overlay.querySelector("#gp-topup-close").onclick = () => overlay.remove();
-    overlay.querySelector("#gp-topup-ok").onclick = () => {
-      if (!store.addRequest(pack)) { toast("وصلت للحد الأقصى للطلبات المعلقة"); return; }
-      overlay.remove();
-      toast("الطلب اتسجل · هيتراجع ويتفعّل بكود");
-      screenGGPoints("topup");
-    };
-  }
 
   /* الستايل بيتحقن مع تحميل الملف، مش أول ما الشاشة تفتح:
      زرار الدخول من السوق بيستخدم نفس الكلاسات. */

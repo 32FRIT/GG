@@ -252,7 +252,8 @@
         if (el.dataset.off !== "0") { goTo(Number(el.dataset.euCard)); return; }
         if (isCoin) {
           if (pack.cards) { if (typeof window.screenGGPoints === "function") window.screenGGPoints("offers"); return; }
-          if (pack.plus) { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); return; }
+          /* GG plus+ بيتفتح من شاشة الموسم (GG Pass) — الشحن القديم اتشال */
+          if (pack.plus) { if (typeof window.screenSeason === "function") window.screenSeason(); return; }
           /* نفس مسار طلب شحن الكوينز الموجود بالحرف — نفس الباقة ونفس السعر */
           if (typeof window.openCoinRequest === "function") window.openCoinRequest(pack);
           return;
