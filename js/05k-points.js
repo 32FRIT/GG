@@ -6,10 +6,10 @@
    الرصيد هنا محلي على الجهاز زي باقي الحاجات؛ لازم يتحول لجدول على السيرفر قبل أي فلوس حقيقية. */
 (function () {
   /* ===== اسم العملة في مكان واحد بس =====
-     طارق رفض "GG Points". المرشحين: جواهر GG / نجوم GG / كوينز GG.
+     اسم العملة بقى GG Coins (كلام طارق 6:07 م 16 ديسمبر 2026: أي مكان مكتوب فيه GG Points يتغير لـ Coins).
      التغيير هنا في سطر واحد، وكل الشاشات بتقرأ منه: name = الاسم،
      unit = بعد الرقم الواحد (1 ...)، plural = بعد الأرقام (300 ...). */
-  const CURRENCY = { name: "GG Points", unit: "GG Points", plural: "GG Points" };
+  const CURRENCY = { name: "GG Coins", unit: "GG Coins", plural: "GG Coins" };
   window.GG_CURRENCY = CURRENCY;
   const cur = () => window.GG_CURRENCY || CURRENCY;
   const curName = () => cur().name;

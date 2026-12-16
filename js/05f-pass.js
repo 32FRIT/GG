@@ -37,8 +37,8 @@
       const PASS_POINTS_EVERY = 5;     /* نقاط البلص كل 5 مستويات */
       const PASS_POINTS_STEP = 200;    /* اللي البلص بياخده في كل مرة */
       /* اسم العملة من مكان واحد بس (js/05k-points.js → window.GG_CURRENCY). */
-      const curU = () => (window.GG_CURRENCY || {}).unit || "GG Points";
-      const curP = () => (window.GG_CURRENCY || {}).plural || "GG Points";
+      const curU = () => (window.GG_CURRENCY || {}).unit || "GG Coins";
+      const curP = () => (window.GG_CURRENCY || {}).plural || "GG Coins";
       /* ================================================================== */
 
       /* GG: 30 مستوى (قرار طارق)، كل مستوى 8 نقط (فوز 3 · تعادل 1 · خسارة 0)، والموسم 30 يوم وبيتجدد لوحده.

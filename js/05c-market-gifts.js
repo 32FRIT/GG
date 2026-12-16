@@ -614,7 +614,7 @@
         (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
       const title = free
         ? `🎁 باكة <bdi dir="ltr">${pack.label}</bdi> · جايزة`
-        : `🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Points"}`;
+        : `🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Coins"}`;
       showPlayersReveal(title, tierOf(player.r), [player],
         status === "added" ? addedNote
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
@@ -812,8 +812,8 @@
       const src = window.GGPointsPacks;
       if (!src || !Array.isArray(src.list) || !src.list.length) return "";
       const money = window.GG_CURRENCY || {};
-      const unit = money.unit || "GG Points";
-      const curName = money.name || "GG Points";
+      const unit = money.unit || "GG Coins";
+      const curName = money.name || "GG Coins";
       const bal = window.GGPoints ? window.GGPoints.balance() : 0;
       return `<div class="sp-sec"><div class="sec-title">💎 باكات ${curName}</div>
         <div class="bag-list">${src.list.map(p => {

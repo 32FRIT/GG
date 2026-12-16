@@ -248,9 +248,9 @@
         document.head.appendChild(hdrStyle);
       }
       const activeTab = position === "ALL" ? "PLAYERS" : position;
-      /* أول صف بقى زرارين: اللاعبون على اليمين و GG Points على الشمال (RTL: الأول يمين).
+      /* أول صف بقى زرارين: اللاعبون على اليمين و GG Coins على الشمال (RTL: الأول يمين).
          باقي الأقسام في صف تحته. */
-      const currencyName = (window.GG_CURRENCY || {}).name || "GG Points";
+      const currencyName = (window.GG_CURRENCY || {}).name || "GG Coins";
       const pointsBalance = typeof window.GGPoints === "object" ? formatCoins(window.GGPoints.balance()) : "0";
       const marketTabs = `<div class="market-main-tabs" role="tablist">
         <div class="market-split-row" role="tablist">
