@@ -550,12 +550,10 @@
     if (plus && plus.parentNode) plus.parentNode.insertBefore(btn, plus);
     else grid.parentNode.appendChild(btn);
   }
-  const origTopup = window.screenTopup;
-  if (typeof origTopup === "function") {
-    window.screenTopup = function () {
-      const r = origTopup.apply(this, arguments);
-      try { injectEntry(); } catch (_) { }
-      return r;
-    };
+  /* شاشة شحن الكوينز بقت هي الرصة الجديدة (نفس فكرة شاشة اليورو) بدل الصفحة القديمة.
+     الصفحة القديمة لسه موجودة في 05f باسم screenTopup لو احتجنا نرجعها بسطر واحد. */
+  if (typeof window.screenTopup === "function") {
+    window.screenTopupLegacy = window.screenTopup;
+    window.screenTopup = function () { return screenCoinTopup(); };
   }
 })();
