@@ -1280,24 +1280,24 @@
    الاسم تحته، و٤ أرقام تحت بفواصل رأسية — بنفس أماكن مرجع طارق بالمليمتر. */
 /* المراكز البديلة (لحد ٣): شيبس صغيرة جنب بعض تحت المركز على الشمال —
    نفس لغة الكارت: خلفية غامقة وحد فضي رفيع ونص أبيض، ومش بتلمس التقييم ولا الصورة */
-.fc.shield-card.r-icon .shf-alts{left:8.2%;right:auto;top:34.2%;flex-direction:row;align-items:center;gap:1.4cqw}
-.fc.shield-card.r-icon .shf-alts span{width:auto;height:auto;min-width:0;padding:.75cqw 1.8cqw;border-radius:1.1cqw;
-  background:linear-gradient(180deg,rgba(20,24,30,.92) 0%,rgba(8,10,14,.92) 100%);
-  border:.22cqw solid rgba(226,231,240,.85);color:#fff;font-size:3.4cqw;font-weight:800;line-height:1.05;
-  letter-spacing:.04em;box-shadow:0 .18cqw .45cqw rgba(0,0,0,.5)}
+.fc.shield-card.r-icon .shf-alts{left:8.2%;right:auto;top:34.2%;flex-direction:row;align-items:baseline;
+  gap:0;direction:ltr;white-space:nowrap}
+/* المراكز البديلة: نص أبيض عريض من غير أي مستطيل أسود، بنفس ظل المركز الأساسي، وبينهم شرطة فضية رفيعة */
+.fc.shield-card.r-icon .shf-alts span{width:auto;height:auto;min-width:0;padding:0;border:0;border-radius:0;
+  background:none;box-shadow:none;color:#fff;font-size:5.4cqw;font-weight:800;line-height:1;
+  letter-spacing:.02em;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
+.fc.shield-card.r-icon .shf-alts span+span::before{content:"";display:inline-block;width:1.7cqw;height:.3cqw;
+  margin:0 1.5cqw;vertical-align:.9cqw;border-radius:1px;background:rgba(232,236,244,.8)}
 .fc.shield-card.r-icon .shf-rating{left:5.4%;top:16.9%;font-size:17cqw;
   background:none;color:#fff;-webkit-text-fill-color:#fff;
   text-shadow:0 .1cqw .18cqw rgba(0,0,0,.55),0 .45cqw .9cqw rgba(0,0,0,.5)}
 .fc.shield-card.r-icon .shf-pos{left:8.2%;top:28.6%;font-size:5.9cqw;color:#fff;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
 .fc.shield-card .shf-tab{display:none}
-.fc.shield-card.r-icon .shf-tab{display:flex;align-items:center;justify-content:center;gap:2.4cqw;
-  position:absolute;left:27.3%;width:44.2%;top:80.5%;height:3.9%;z-index:3;direction:rtl}
-.fc.shield-card.r-icon .shf-tab i{flex:1 1 0;height:.34cqw;border-radius:1px;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
-.fc.shield-card.r-icon .shf-tab i:last-child{background:linear-gradient(270deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
-.fc.shield-card.r-icon .shf-tab b{font-size:5.4cqw;font-weight:900;line-height:1;color:#fff;letter-spacing:.02em;
-  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5),0 .3cqw .6cqw rgba(0,0,0,.45)}
+/* تاب النوتش: كلمة «أيقون» والشرطتين مقصوصين من مرجع طارق نفسه (PNG شفاف) — مش نص بخطنا،
+   وبنفس مكانهم ومقاسهم اللي اتقاسوا في مرجعه. */
+.fc.shield-card.r-icon .shf-tab{display:block;position:absolute;left:25.96%;top:81.09%;width:47.48%;height:3.37%;z-index:3}
+.fc.shield-card.r-icon .shf-tab img{display:block;width:100%;height:100%}
 .fc.shield-card.r-icon .shf-name{top:86.0%;left:13%;right:13%;font-size:6.6cqw;font-weight:900;color:#fff;
   text-shadow:0 .12cqw .2cqw rgba(0,0,0,.6),0 .4cqw .85cqw rgba(0,0,0,.55)}
 .fc.shield-card.r-icon .shf-name.len-2{font-size:6.0cqw}
@@ -1555,7 +1555,7 @@
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-band"></div>
-  ${iconFace ? `<div class="shf-tab"><i></i><b>أيقون</b><i></i></div>` : ""}
+  ${iconFace ? `<div class="shf-tab"><img src="assets/card-faces/notch-word.png" alt=""></div>` : ""}
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
   <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp"${legend ? ` style="${logoH(`assets/flags/${flag}.webp`)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" style="${logoH(leagueFile)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}"${legend ? ` style="${logoH(clubFile)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
