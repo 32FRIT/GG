@@ -13,9 +13,9 @@
   /* ⚠️ الأسعار دي مؤقتة (placeholders) لحد ما طارق يبعت أرقام المعادلة.
      سعر كل باقة كوينز = سطر واحد هنا. لو عايز تغيّر سعر باقة، غيّر الرقم ده وبس. */
   const COIN_PRICES = {
-    eu_100k: 12000,
-    eu_250k: 28000,
-    eu_500k: 52000
+    eu_c2m: 200,
+    eu_c5m: 500,
+    eu_c10m: 1000
   };
   /* سعر كل باقة بالفلوس (جنيه مصري) — سطر واحد لكل باقة برضه. */
   const MONEY_PRICES = {
@@ -30,9 +30,9 @@
     pricePending: true,
     /* الباقات: المبلغ باليورو وطريقة الدفع بس — السعر بييجي من COIN_PRICES / MONEY_PRICES فوق */
     packs: [
-      { id: "eu_100k", euro: 100000, pay: "coins" },
-      { id: "eu_250k", euro: 250000, pay: "coins" },
-      { id: "eu_500k", euro: 500000, pay: "coins" },
+      { id: "eu_c2m", euro: 2000000, pay: "coins" },
+      { id: "eu_c5m", euro: 5000000, pay: "coins" },
+      { id: "eu_c10m", euro: 10000000, pay: "coins" },
       { id: "eu_1m", euro: 1000000, pay: "money" },
       { id: "eu_2m", euro: 2000000, pay: "money" }
     ],
@@ -79,20 +79,22 @@
 .eu-deck{position:relative;height:342px;margin:10px 0 0}
 .eu-card{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.99),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .3s ease;will-change:transform;opacity:0;pointer-events:none;background-clip:padding-box}
 .eu-card[data-off="0"]{left:44px;right:44px;z-index:9;opacity:1;pointer-events:auto}
-.eu-card[data-off="1"]{left:26px;right:44px;z-index:8;opacity:.97}
-.eu-card[data-off="2"]{left:10px;right:44px;z-index:7;opacity:.93}
-.eu-card[data-off="3"]{left:0;right:44px;z-index:6;opacity:.88}
-.eu-card[data-off="4"]{left:0;right:44px;z-index:5;opacity:.8}
-.eu-card[data-off="-1"]{left:44px;right:26px;z-index:8;opacity:.97}
-.eu-card[data-off="-2"]{left:44px;right:10px;z-index:7;opacity:.93}
-.eu-card[data-off="-3"]{left:44px;right:0;z-index:6;opacity:.88}
-.eu-card[data-off="-4"]{left:44px;right:0;z-index:5;opacity:.8}
+.eu-card[data-off="1"]{left:44px;right:26px;z-index:8;opacity:.97}
+.eu-card[data-off="2"]{left:44px;right:10px;z-index:7;opacity:.93}
+.eu-card[data-off="3"]{left:44px;right:0;z-index:6;opacity:.88}
+.eu-card[data-off="4"]{left:44px;right:0;z-index:5;opacity:.8}
+.eu-card[data-off="-1"]{left:26px;right:44px;z-index:8;opacity:.97}
+.eu-card[data-off="-2"]{left:10px;right:44px;z-index:7;opacity:.93}
+.eu-card[data-off="-3"]{left:0;right:44px;z-index:6;opacity:.88}
+.eu-card[data-off="-4"]{left:0;right:44px;z-index:5;opacity:.8}
 .eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
 .eu-card:not([data-off="0"]){border-color:rgba(214,196,128,.6);box-shadow:0 14px 30px -16px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12)}
 .eu-card-grp{position:absolute;top:14px;inset-inline-end:16px;font-size:11px;font-weight:800;color:#9fc7b4}
 .eu-card-amt{font-size:31px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .eu-card-sub{font-size:13px;color:#bfe3d0;font-weight:800}
-.eu-card-go{margin-top:8px;padding:11px 30px;border-radius:999px;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.eu-card-go{margin-top:10px;padding:9px 26px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.eu-card-go b{font-size:15px;font-weight:900}
+.eu-card-go small{font-size:11.5px;font-weight:800;opacity:.9;direction:ltr}
 .eu-card-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
 .eu-art{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:74px;width:100%;margin:2px 0}
 .eu-art.coins img{position:absolute;width:46px;height:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
@@ -104,6 +106,14 @@
 .eu-dots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
 .eu-dots i{width:7px;height:7px;border-radius:50%;background:rgba(214,196,128,.3)}
 .eu-dots i.on{background:#f0c14a;box-shadow:0 0 8px rgba(240,193,74,.8)}
+.eu-code-box{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid rgba(214,196,128,.45);background:rgba(4,20,14,.85);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
+.eu-code-val{flex:1;min-width:0;font-size:15px;font-weight:800;color:#eafff3;letter-spacing:.4px;user-select:none;-webkit-user-select:none}
+.eu-code-copy{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(214,196,128,.45);background:rgba(20,52,38,.9);display:flex;align-items:center;justify-content:center;color:#cfe9db}
+.eu-code-copy svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eu-code-copy.done{color:#8ef0b6;border-color:rgba(120,240,180,.75);background:rgba(12,60,38,.95)}
+.eu-code-copy .ic-check{display:none}
+.eu-code-copy.done .ic-copy{display:none}
+.eu-code-copy.done .ic-check{display:block}
 .eu-file{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1px dashed rgba(214,196,128,.55);background:rgba(4,20,14,.6);cursor:pointer}
 .eu-file.picked{border-color:rgba(120,240,180,.7);background:rgba(10,44,30,.75)}
 .eu-file-btn{flex:none;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.55)}
@@ -123,7 +133,8 @@
       const cost = priceOf(p);
       if (!cost || !p.euro) return;
       const v = p.euro / cost;
-      if (v > bestV) { bestV = v; best = p.id; }
+      /* لو أكتر من باقة بنفس السعر للوحدة، الأكبر هي «أفضل قيمة» */
+      if (v > bestV || (v === bestV && p.euro > (EURO_CFG.packs.find((q) => q.id === best) || {}).euro)) { bestV = v; best = p.id; }
     });
     return best;
   }
@@ -140,7 +151,7 @@
     const card = (p, i) => {
       const low = p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < priceOf(p);
       const go = p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
-      const sub = p.pay === "coins" ? gg(priceOf(p)) : (EURO_CFG.pricePending ? nf(priceOf(p)) + " ج.م · سعر مؤقت" : nf(priceOf(p)) + " ج.م");
+      const priceLb = p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
       const off = i - euCard;
       const isBest = p.id === bestValueId(p.pay);
       const art = p.pay === "coins"
@@ -151,8 +162,7 @@
         <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل بالفلوس"}</span>
         ${art}
         <b class="eu-card-amt" dir="ltr">${money(p.euro)}</b>
-        <small class="eu-card-sub">${esc(sub)}</small>
-        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1">${go}</span>
+        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"><b>${go}</b><small>${esc(priceLb)}</small></span>
       </div>`;
     };
     const active = packs[euCard];
@@ -314,7 +324,7 @@
     ensureStyle();
     document.getElementById("gg-euro-sheet")?.remove();
     const signed = !!token();
-    const code = (typeof playerId === "function" ? playerId() : "") || "";
+    const code = (typeof window.playerId === "function" ? window.playerId() : (() => { try { return localStorage.getItem("gg_player_id") || ""; } catch (_) { return ""; } })()) || "";
     const overlay = document.createElement("div");
     overlay.id = "gg-euro-sheet";
     overlay.className = "pick-overlay sale-overlay";
@@ -326,8 +336,13 @@
           <button type="button" class="eu-back" id="eu-copy-wallet" style="margin-inline-start:8px;padding:4px 12px;font-size:11px">نسخ</button></p></div>
       </div>
       <label class="eu-grp" style="margin:10px 0 6px">كود حسابك</label>
-      <input id="eu-code" class="form-control" dir="ltr" inputmode="text" autocomplete="off"
-        style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(214,196,128,.45);background:rgba(4,20,14,.85);color:#eafff3;font:inherit;font-weight:800" value="${esc(code)}">
+      <div class="eu-code-box" id="eu-code-box">
+        <button type="button" class="eu-code-copy" id="eu-copy-code" aria-label="نسخ كود حسابك">
+          <svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
+          <svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </button>
+        <b class="eu-code-val" dir="ltr">${esc(code || "—")}</b>
+      </div>
       <label class="eu-grp" style="margin:12px 0 6px">صورة التحويل</label>
       <label class="eu-file" id="eu-file-box">
         <input id="eu-shot" type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -349,6 +364,14 @@
       if (nameEl) { nameEl.textContent = f ? f.name : "مفيش صورة مختارة"; nameEl.classList.toggle("has", !!f); }
       $("eu-file-box").classList.toggle("picked", !!f);
     });
+    const copyBtn = $("eu-copy-code");
+    if (copyBtn) copyBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (typeof copyText === "function") copyText(code, "كود حسابك اتنسخ ✓");
+      else { try { navigator.clipboard.writeText(code); } catch (_) { } toastSafe("كود حسابك اتنسخ ✓"); }
+      copyBtn.classList.add("done");
+      setTimeout(() => copyBtn.classList.remove("done"), 1400);
+    };
     $("eu-cancel").onclick = () => overlay.remove();
     $("eu-copy-wallet").onclick = () => {
       if (typeof copyText === "function") copyText(EURO_CFG.wallet, "رقم المحفظة اتنسخ ✓");
@@ -356,10 +379,10 @@
     };
     $("eu-send").onclick = async () => {
       const btn = $("eu-send");
-      const codeVal = ($("eu-code").value || "").trim();
+      const codeVal = String(code || "").trim();
       const file = ($("eu-shot").files || [])[0];
       if (!signed) { toastSafe("سجّل دخولك الأول"); return; }
-      if (!codeVal) { toastSafe("اكتب كود حسابك"); $("eu-code").focus(); return; }
+      if (!codeVal) { toastSafe("مفيش كود حساب — سجّل دخولك الأول"); return; }
       if (!file) { toastSafe("ارفع صورة التحويل"); return; }
       if (!EURO_CFG.shot.types.includes(file.type)) { toastSafe("الصورة لازم JPG أو PNG"); return; }
       if (file.size > EURO_CFG.shot.maxBytes) { toastSafe("الصورة كبيرة (أقصى 6 ميجا)"); return; }
@@ -399,7 +422,7 @@
   <div class="eu-grp">${st === "pending" ? "مستنية المراجعة" : st === "approved" ? "تمت الموافقة" : st === "rejected" ? "مرفوضة" : "كل الطلبات"} · ${list.length}</div>
   ${list.length ? list.map((r) => `<div class="eu-row" style="flex-direction:column;align-items:stretch;gap:6px" data-eu-req="${esc(r.id)}">
       <div style="display:flex;align-items:center;gap:8px">
-        <span class="eu-row-amt"><b>${money(r.euro)}</b><small>${esc(r.username || "—")} · ${esc(r.player_id || "")} · ${esc(r.price_label || "")}</small></span>
+        <span class="eu-row-amt"><b>${money(r.euro)}</b><small><b style="color:#eafff3">${esc(r.username || "لاعب")}</b> · ${esc(r.player_id || "")}</small><small>${r.method === "money" ? "تحويل بالفلوس" : "GG Coins"} · ${esc(r.price_label || "")}</small></span>
         <span class="eu-row-go" style="min-width:auto">${esc(statusLabel(r.status))}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${r.note ? `<span class="eu-badge" style="position:static">${esc(r.note)}</span>` : ""}

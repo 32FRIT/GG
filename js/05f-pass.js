@@ -481,6 +481,9 @@
         try { localStorage.setItem(PLAYER_ID_KEY, id); } catch (_) { }
         return id;
       }
+      /* 05l (شحن اليورو) بيقرا كود اللاعب من هنا */
+      window.playerId = playerId;
+
       /* ---------- شاشة GG ---------- */
       function screenSeason(noPush) {
         if (noPush !== true) _origPush(screenSeason);
