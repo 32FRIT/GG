@@ -1446,7 +1446,7 @@
       const fit = (x.rarity === "icon" || x.isIcon)
         ? (SHIELD_PHOTO_FIT_ICON[x.n] || SHIELD_PHOTO_FIT[x.n] || null)
         : (faceLegend || faceSpecial) ? SHIELD_PHOTO_FIT[x.n]
-        : (goldFace || silverFace) ? SHIELD_GOLD_FIT[x.n] : null;
+        : (isGoldFaceCard(x) || isSilverFaceCard(x)) ? SHIELD_GOLD_FIT[x.n] : null;
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
       const bw = x.rarity === "icon" || x.isIcon;
