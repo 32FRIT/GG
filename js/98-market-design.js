@@ -9,6 +9,10 @@
 
   var MAG = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238aa79a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='6.5'/><path d='m16 16 4.5 4.5'/></svg>\")";
 
+  /* العملة الدهبي (يورو) بالكامل SVG مضمّن — مفيش ملف صورة */
+  var EURO_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><radialGradient id='r' cx='32%' cy='24%' r='82%'><stop offset='0' stop-color='#fff6cf'/><stop offset='.42' stop-color='#f2cd6b'/><stop offset='.75' stop-color='#d9a53a'/><stop offset='1' stop-color='#96660f'/></radialGradient><radialGradient id='f' cx='38%' cy='28%' r='76%'><stop offset='0' stop-color='#ffeeb5'/><stop offset='.5' stop-color='#efc464'/><stop offset='1' stop-color='#c6932f'/></radialGradient><linearGradient id='e' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8a5c12'/><stop offset='.55' stop-color='#6b4607'/><stop offset='1' stop-color='#4a2f03'/></linearGradient></defs><circle cx='20' cy='20' r='19.2' fill='url(#r)'/><circle cx='20' cy='20' r='15.3' fill='url(#f)'/><circle cx='20' cy='20' r='15.3' fill='none' stroke='#b07f26' stroke-opacity='.5' stroke-width='.7'/><g fill='none' stroke-linecap='round'><path d='M26.9 12.6a9.9 9.9 0 1 0 0 14.8' stroke='#fff3c4' stroke-opacity='.5' stroke-width='3.1' transform='translate(.5,.6)'/><path d='M26.9 12.6a9.9 9.9 0 1 0 0 14.8' stroke='url(#e)' stroke-width='2.7'/><path d='M10.4 17h9.4M10.4 21.7h9.4' stroke='#fff3c4' stroke-opacity='.45' stroke-width='2.7' transform='translate(.5,.6)'/><path d='M10.4 17h9.4M10.4 21.7h9.4' stroke='url(#e)' stroke-width='2.2'/></g></svg>";
+  var EURO_URL = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(EURO_SVG) + '")';
+
   var CSS = {
     /* ============ 1 · FC — سوق كثيف بروفيشنال ============ */
     "1": `
@@ -164,9 +168,16 @@ html[data-mkd="3"] .player-market-card .market-price.owned{color:var(--ac);borde
     /* ============ 4 · كيت طارق ============ */
     "4": `
 html[data-mkd="4"] #app{padding-left:14px;padding-right:14px}
-html[data-mkd="4"],html[data-mkd="4"] body{background:#04101a url(assets/market-kit/stadium.png) center top/cover no-repeat;background-attachment:fixed}
-html[data-mkd="4"] body::before{display:none}
-html[data-mkd="4"] .market-sticky{padding-top:calc(12px + var(--sat));margin:calc(-14px - var(--sat)) 0 0;padding-bottom:6px;background:transparent;border-bottom:0}
+/* خلفية الاستاد: على body::before نفسه (position:fixed من app.css) وبس على شاشة السوق.
+   مفيش background-attachment:fixed خالص — iOS Safari مش بيرسمه. */
+html.mkd-market{background:#04101a}
+/* body ليه خلفية معتمة في app.css، فلازم تتشال عشان طبقة ::before تبان */
+html.mkd-market body{background:transparent}
+html.mkd-market body::before{background:#04101a url(assets/market-kit/stadium.png) center top/cover no-repeat}
+html[data-mkd="4"] .market-sticky{padding-top:calc(12px + var(--sat));margin:calc(-14px - var(--sat)) 0 0;padding-bottom:6px;
+  background:linear-gradient(180deg,rgba(4,16,26,.97) 0%,rgba(4,16,26,.94) 72%,rgba(4,16,26,.88) 100%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(120,180,200,.14);z-index:15;
+  margin-inline:-14px;padding-inline:14px}
 html[data-mkd="4"] .kit-top{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 html[data-mkd="4"] .kit-title{display:flex;justify-content:flex-start}
 html[data-mkd="4"] .kit-title .l{display:block;min-width:0}
@@ -179,12 +190,12 @@ html[data-mkd="4"] .kit-pill b{font-variant-numeric:tabular-nums}
 html[data-mkd="4"] .kit-pill .kit-ggcoin{width:20px;height:20px;flex:none;background:url(assets/home/gg-coin-36.png) center/contain no-repeat;border-radius:50%;
   border:1px solid rgba(255,226,150,.9);box-shadow:0 0 5px rgba(245,196,81,.45),0 1px 2px rgba(0,0,0,.55)}
 html[data-mkd="4"] .kit-pill .kit-eu,html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-eu,
-html[data-mkd="4"] .trade-grid .market-item-price .kit-eu{display:grid;place-items:center;flex:none;border-radius:50%;
-  font:900 11px/1 Cairo,sans-serif;color:#ffe9a8;background:radial-gradient(circle at 35% 30%,#14321f,#06120c);
-  border:1.5px solid #f5c451;box-shadow:0 0 6px rgba(245,196,81,.55),inset 0 0 5px rgba(245,196,81,.4)}
+html[data-mkd="4"] .trade-grid .market-item-price .kit-eu{display:block;flex:none;border-radius:50%;
+  background:${EURO_URL} center/contain no-repeat;
+  border:0;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 html[data-mkd="4"] .kit-pill .kit-eu{width:20px;height:20px}
 html[data-mkd="4"] .kit-pill .kit-eu::before,html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-eu::before,
-html[data-mkd="4"] .trade-grid .market-item-price .kit-eu::before{content:"€";display:block;line-height:1;transform:translate(.5px,.7px)}
+html[data-mkd="4"] .trade-grid .market-item-price .kit-eu::before{content:none}
 html[data-mkd="4"] .kit-pill .plus{width:20px;height:20px;flex:none;margin-inline-start:1px;background:url(assets/market-kit/plus.png) center/contain no-repeat}
 html[data-mkd="4"] .kit-switch{height:52px;margin:0 0 12px;padding:4px;border-radius:999px;
   background:linear-gradient(180deg,#16252f,#0a141c 70%);border:1.5px solid rgba(120,175,195,.5);
@@ -274,6 +285,28 @@ html[data-mkd="4"] .trade-grid .market-price::before,
 html[data-mkd="4"] .trade-grid .market-price::after{content:none}
 html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price.owned,
 html[data-mkd="4"] .trade-grid .market-price.owned{filter:grayscale(.4) brightness(.85)}
+
+/* === زرار السعر الدهبي: هو نفسه زرار الشراء (كليك = شراء فوري) === */
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-price{display:none!important}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;height:36px;min-height:36px;margin:0;padding:0 6px 0 25px;
+  border:0;border-radius:0;box-shadow:none;text-shadow:none;
+  background:url(assets/market-kit/price_gold.png) center/100% 100% no-repeat;
+  color:#0c0c0c;font-size:14px;font-weight:900;line-height:1;letter-spacing:-.2px;
+  -webkit-tap-highlight-color:transparent;cursor:pointer}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price b{color:#0c0c0c;font:inherit}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price .kit-goldcoin{
+  position:absolute;left:5px;top:50%;width:20px;height:20px;margin-top:-10px;flex:none;
+  background:${EURO_URL} center/contain no-repeat;border:0;box-shadow:0 1px 3px rgba(0,0,0,.45);border-radius:50%}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price:active{transform:scale(.97)}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price[data-kit-topup]{
+  padding:0 4px;font-size:12.5px;letter-spacing:0}
+html[data-mkd="4"] #market-list.player-grid .player-market-card .market-item-price[data-kit-inert]{cursor:default}
+html[data-mkd="4"] #market-list .market-item:not(.player-market-card) .market-price{
+  width:132px;height:36px;min-height:36px;border:0;border-radius:0;box-shadow:none;text-shadow:none;
+  background:url(assets/market-kit/price_gold.png) center/100% 100% no-repeat;
+  color:#0c0c0c;font-size:12.5px;font-weight:900;padding:0 6px}
 `
   };
 
@@ -293,6 +326,81 @@ html[data-mkd="4"] .trade-grid .market-price.owned{filter:grayscale(.4) brightne
   }
 
   var BACK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+  /* زرار السعر الدهبي = زرار الشراء نفسه. الحالة بتيجي من data-buy-state
+     اللي السوق بيحطها على الكارت (ok / poor / owned / noprice / noclub). */
+  function applyKitPrices(scope) {
+    var root = scope || document;
+    root.querySelectorAll("#market-list .player-market-card").forEach(function (card) {
+      var price = card.querySelector(".market-item-price");
+      if (!price) return;
+      var btn = card.querySelector(".market-price");
+      var state = card.getAttribute("data-buy-state") || "ok";
+      if (price.getAttribute("data-kit-price") === state) return;
+      price.setAttribute("data-kit-price", state);
+      var raw = price.textContent.replace(/السعر/g, "").replace(/🪙/g, "").replace(/\s+/g, " ").trim();
+      price.classList.remove("kit-topup");
+      price.removeAttribute("data-kit-topup");
+      price.removeAttribute("data-kit-inert");
+      ["data-buy-player", "data-buy-coach", "data-buy-formation"].forEach(function (a) { price.removeAttribute(a); });
+      if (state === "poor") {
+        price.innerHTML = "<b>اشحن رصيد</b>";
+        price.classList.add("kit-topup");
+        price.setAttribute("data-kit-topup", "1");
+        price.setAttribute("role", "button");
+        return;
+      }
+      if (state === "noprice") {
+        var num = raw.match(/([\d,]+)\s*$/);
+        if (num) raw = num[1];
+      }
+      price.innerHTML = '<i class="kit-goldcoin"></i><b>' + raw + "</b>";
+      if (btn && (state === "ok" || state === "noclub")) {
+        if (btn.dataset.buyPlayer !== undefined) price.setAttribute("data-buy-player", btn.dataset.buyPlayer);
+        if (btn.dataset.buyCoach !== undefined) price.setAttribute("data-buy-coach", btn.dataset.buyCoach);
+        if (btn.dataset.buyFormation !== undefined) price.setAttribute("data-buy-formation", btn.dataset.buyFormation);
+        price.setAttribute("role", "button");
+      } else {
+        price.setAttribute("data-kit-inert", "1");
+        price.removeAttribute("role");
+      }
+    });
+    root.querySelectorAll(".trade-grid .market-item").forEach(function (card) {
+      var price = card.querySelector(".market-item-price");
+      if (!price || price.getAttribute("data-kit-price")) return;
+      price.setAttribute("data-kit-price", "1");
+      var raw = price.textContent.replace(/السعر/g, "").trim();
+      var timer = "";
+      var hit = raw.match(/⏱\s*\S+/);
+      if (hit) { timer = hit[0]; raw = raw.replace(hit[0], ""); }
+      var txt = raw.replace(/🪙/g, "").replace(/\s+/g, " ").trim();
+      price.innerHTML = '<b>' + txt + '</b><i class="kit-eu"></i>';
+      if (timer && !card.querySelector(".kit-timer")) {
+        var chip = el("small", "kit-timer");
+        chip.textContent = timer;
+        price.parentNode.insertBefore(chip, price.nextSibling);
+      }
+    });
+  }
+
+  /* «اشحن رصيد» بينقل لشاشة شحن الرصيد على طول، من غير أي رسالة. */
+  function bindTopup() {
+    var list = document.getElementById("market-list");
+    if (!list || list.getAttribute("data-kit-topup-bound")) return;
+    list.setAttribute("data-kit-topup-bound", "1");
+    list.addEventListener("click", function (event) {
+      var target = event.target && event.target.closest ? event.target.closest("[data-kit-topup]") : null;
+      if (!target) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
+    }, true);
+    /* الكروت بتتضاف مع السكرول، فبنعيد التنسيق على اللي جديد. */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { try { applyKitPrices(list); } catch (e) { } })
+        .observe(list, { childList: true, subtree: true });
+    }
+  }
 
   function restructure() {
     var sticky = document.querySelector(".market-sticky");
@@ -378,22 +486,8 @@ html[data-mkd="4"] .trade-grid .market-price.owned{filter:grayscale(.4) brightne
         if (filterBtn) srow.appendChild(filterBtn);
         sticky.insertBefore(srow, wrap);
       }
-      document.querySelectorAll("#market-list.player-grid .player-market-card, .trade-grid .market-item").forEach(function (card) {
-        var price = card.querySelector(".market-item-price");
-        if (!price || price.getAttribute("data-kit-price")) return;
-        price.setAttribute("data-kit-price", "1");
-        var raw = price.textContent.replace(/السعر/g, "").trim();
-        var timer = "";
-        var hit = raw.match(/⏱\s*\S+/);
-        if (hit) { timer = hit[0]; raw = raw.replace(hit[0], ""); }
-        var txt = raw.replace(/🪙/g, "").replace(/\s+/g, " ").trim();
-        price.innerHTML = '<b>' + txt + '</b><i class="kit-eu"></i>';
-        if (timer && !card.querySelector(".kit-timer")) {
-          var chip = el("small", "kit-timer");
-          chip.textContent = timer;
-          price.parentNode.insertBefore(chip, price.nextSibling);
-        }
-      });
+      applyKitPrices(document);
+      bindTopup();
     }
 
     if (variant === "1") {
@@ -477,6 +571,12 @@ html[data-mkd="4"] .trade-grid .market-price.owned{filter:grayscale(.4) brightne
     }
   }
 
+  /* كلاس على html بيتحط وإحنا في السوق وبينشال أول ما نخرج منه، عشان خلفية الاستاد
+     متسيبش أثرها على شاشة زي «حسابي». */
+  function syncMarketClass() {
+    document.documentElement.classList.toggle("mkd-market", !!document.querySelector(".market-sticky"));
+  }
+
   var original = window.screenMarket;
   if (typeof original !== "function") return;
   var searchInit = false;
@@ -487,9 +587,24 @@ html[data-mkd="4"] .trade-grid .market-price.owned{filter:grayscale(.4) brightne
     } catch (e) { }
     var out = original.apply(this, arguments);
     try { restructure(); } catch (e) { console.error("mkd:", e); }
+    try { syncMarketClass(); } catch (e) { }
     return out;
   };
+  /* أي شاشة تانية بترسم في #app بتشيل الكلاس على طول. بيتسجل على طول مش جوه
+     DOMContentLoaded لأن السكريبت بيتحمّل بعد ما الحدث ده بيحصل أصلًا. */
+  function watchScreens() {
+    var appRoot = document.getElementById("app");
+    if (!appRoot || appRoot.getAttribute("data-mkd-watch")) return;
+    appRoot.setAttribute("data-mkd-watch", "1");
+    if (window.MutationObserver) {
+      new MutationObserver(function () { try { syncMarketClass(); } catch (e) { } })
+        .observe(appRoot, { childList: true });
+    }
+    syncMarketClass();
+  }
+  watchScreens();
   document.addEventListener("DOMContentLoaded", function () {
     try { injectCSS(); restructure(); } catch (e) { }
+    watchScreens();
   });
 })();

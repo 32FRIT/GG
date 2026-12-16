@@ -59,7 +59,7 @@
         if (!addToClubStore(player)) { restoreClubProgress(previous); saveClubStore(storeBefore); return; }
         if (!commitClubProgress(previous)) { saveClubStore(storeBefore); return; }
         ggBell(`شراء من السوق: ${player.n} · ${formatCoins(player.price)} 🪙`);
-        toast(`${forceToStore ? "اشتريت نسخة إضافية" : "اتحفظ"} ${player.n} في أضافي اللاعبين · ${formatCoins(player.price)} 🪙`);
+        toast("اشتريته");
         if (target) screenMyTeam();
         else screenMarket();
         return;
@@ -93,14 +93,7 @@
       club.assetCosts.players[newRef] = player.price;
       if (slot.key === "bench") showBench = true;
       if (!commitClubProgress(previous)) return screenMarket();
-      toast(oldName
-        ? !club.confirmed ? "تم تبديل اللاعب مجانًا قبل التأكيد"
-          : swapDifference < 0
-            ? `تم تبديل اللاعب · استرداد ${formatCoins(-swapDifference)} 🪙`
-            : `تم تبديل اللاعب · خصم ${formatCoins(swapDifference)} 🪙`
-        : club.confirmed
-          ? `تم شراء ${player.n} · ${formatCoins(player.price)} 🪙`
-          : `تمت إضافة ${player.n} · السعر عند التأكيد ${formatCoins(player.price)} 🪙`);
+      toast("اشتريته");
       /* الإشعار بيتكتب بنفس اللي حصل فعلًا: قبل التأكيد مفيش كوينز اتخصمت،
          فمينفعش يقول «شراء» (كان بيوصل قبل الخصم ويوهم إن الفلوس اتدفعت). */
       ggBell(oldName
@@ -157,14 +150,7 @@
       club.assetCosts.coaches[coach.n] = price;
       if (oldName || !club.coach) club.coach = coach.n;
       if (!commitClubProgress(previous)) return screenMarket();
-      toast(oldName
-        ? !club.confirmed ? "تم تبديل المدرب مجانًا قبل التأكيد"
-          : swapDifference < 0
-            ? `تم تبديل المدرب · استرداد ${formatCoins(-swapDifference)} 🪙`
-            : `تم تبديل المدرب · خصم ${formatCoins(swapDifference)} 🪙`
-        : club.confirmed
-          ? `تم شراء ${coach.n} · ${formatCoins(price)} 🪙`
-          : `تمت إضافة ${coach.n} · السعر عند التأكيد ${formatCoins(price)} 🪙`);
+      toast("اشتريته");
       ggBell(oldName
         ? `تبديل مدرب: ${coach.n} بدل ${oldName}`
         : club.confirmed
@@ -187,9 +173,7 @@
       club.ownedFormations.push(formation.id);
       club.assetCosts.formations[formation.id] = FORMATION_PRICE;
       if (!commitClubProgress(previous)) return screenMarket();
-      toast(club.confirmed
-        ? `تم شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`
-        : `تمت إضافة تشكيلة ${formation.id} · السعر عند التأكيد ${formatCoins(FORMATION_PRICE)} 🪙`);
+      toast("اشتريته");
       ggBell(club.confirmed
         ? `شراء تشكيلة ${formation.id} · ${formatCoins(FORMATION_PRICE)} 🪙`
         : `إضافة تشكيلة ${formation.id} للتجهيز · ${formatCoins(FORMATION_PRICE)} هيتخصم عند التأكيد`);
@@ -299,7 +283,7 @@
           const priceText = hasPrice
             ? `السعر ${formatCoins(price)}${replacing ? ` · ${difference < 0 ? `استرداد ${formatCoins(-difference)}` : `فرق ${formatCoins(difference)}`}` : ""}`
             : `بدون سعر حاليًا · المقترح ${formatCoins(coach.suggestedPrice)}`;
-          return `<div class="market-item player-market-card coach-market-card" data-market-search-item data-vlist-item>
+          return `<div class="market-item player-market-card coach-market-card" data-market-search-item data-vlist-item data-buy-state="${!guestProgress.club ? "noclub" : owned ? "owned" : !hasPrice ? "noprice" : !canAfford ? "poor" : "ok"}">
             ${coachCardHTML(coach, "market-coach-card")}
             <small class="market-item-price">${priceText}</small>
             <button class="btn g sm market-price ${owned ? "owned" : ""}" data-buy-coach="${COACHES.indexOf(coach)}" ${guestProgress.club && (owned || !hasPrice || !canAfford) ? "disabled" : ""}>${label}</button>
@@ -312,7 +296,7 @@
             const label = active ? "الخطة الحالية" : owned ? "مملوكة" :
               !guestProgress.club ? "اختار تشكيلتك" : !canAfford ? "رصيد غير كافٍ" :
                 `${guestProgress.club.confirmed ? "شراء" : "إضافة"} · ${formatCoins(FORMATION_PRICE)} 🪙`;
-            return `<div class="market-item" data-market-search-item data-vlist-item>
+            return `<div class="market-item" data-market-search-item data-vlist-item data-buy-state="${!guestProgress.club ? "noclub" : owned ? "owned" : !canAfford ? "poor" : "ok"}">
               <div class="market-item-info">${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b><small>السعر ${formatCoins(FORMATION_PRICE)} 🪙</small></div>
               <button class="btn g sm market-price ${owned ? "owned" : ""}" data-buy-formation="${FORMATIONS.indexOf(formation)}"
                 ${guestProgress.club && (active || owned || !canAfford) ? "disabled" : ""}>${label}</button>
@@ -343,7 +327,7 @@
                       `${replacing ? "تبديل" : guestProgress.club.confirmed ? "شراء" : "اختيار"}`;
             const actionAttribute = `data-buy-player="${PLAYER_INDEX.get(player)}"`;
             const disabled = guestProgress.club && (!hasPrice || !canAfford) ? "disabled" : "";
-            return `<div class="market-item player-market-card" data-market-search-item data-vlist-item data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}">
+            return `<div class="market-item player-market-card" data-market-search-item data-vlist-item data-market-player data-market-rating="${player.r}" data-market-price="${hasPrice ? player.price : ""}" data-buy-state="${!guestProgress.club ? "noclub" : !hasPrice ? "noprice" : !canAfford ? "poor" : "ok"}">
             ${cardHTML(player, "market-player-card")}
             <small class="market-item-price">${hasPrice
                 ? `السعر ${formatCoins(player.price)} 🪙${replacing ? ` · ${difference < 0 ? `استرداد ${formatCoins(-difference)}` : `الفرق ${formatCoins(difference)}`}` : ""}`
