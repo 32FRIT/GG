@@ -74,11 +74,6 @@
 .eu-bal b{font-size:20px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;direction:ltr;line-height:1.12;white-space:nowrap;max-width:100%}
 .eu-coin{position:relative;z-index:1;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:900;color:#6b4a06;background:radial-gradient(120% 120% at 32% 22%,#fff6cf,#f2cd63 42%,#d09a1c 72%,#a9760f);box-shadow:0 0 0 2px rgba(255,240,190,.35),0 0 16px rgba(240,193,74,.5),inset 0 -2px 4px rgba(120,80,0,.45)}
 .eu-coin.gg{font-size:13px;letter-spacing:-.4px;text-shadow:0 1px 0 rgba(255,255,255,.35)}
-.eu-plus{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:9px 12px;border-radius:14px;border:1px solid rgba(214,196,128,.5);background:linear-gradient(135deg,rgba(90,66,10,.85),rgba(20,40,30,.9));color:var(--tx);font:inherit;text-align:right;cursor:pointer}
-.eu-plus>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.eu-plus b{font-size:13px;font-weight:900;color:#ffe9a8}
-.eu-plus small{font-size:10.5px;color:#cfe9db}
-.eu-plus em{flex:none;font-style:normal;font-size:12.5px;font-weight:900;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e0a72c);color:#2a1a04}
 .eu-grp{display:flex;align-items:center;gap:8px;margin:10px 0 7px;font-size:12.5px;font-weight:900;color:#cfe9db}
 .eu-grp::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,#ffe9a8,#d99a12)}
 .eu-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;margin:0 0 8px;border-radius:16px;border:1px solid rgba(214,196,128,.4);background:linear-gradient(160deg,rgba(24,66,48,.94),rgba(7,30,22,.96));color:var(--tx);font:inherit;text-align:right;position:relative}
@@ -171,7 +166,12 @@
 
   /* ---------- شاشة شحن اليورو: كروت متراكبة (سحب يمين/شمال زي إشعارات iMessage) ---------- */
   /* ---------- باقات شحن الكوينز: نفس باقات صفحة الشحن القديمة (05f) — نفس الأرقام والأسعار، مفيش حاجة جديدة ---------- */
-  const coinPacks = () => (Array.isArray(window.GG_TOPUP_PACKS) ? window.GG_TOPUP_PACKS : []);
+  const coinPacks = () => {
+    const list = Array.isArray(window.GG_TOPUP_PACKS) ? window.GG_TOPUP_PACKS.slice() : [];
+    /* GG plus+ كارت خامس في نفس الرصة (كان صف تحت الرصة) */
+    list.push({ id: "season_pro", plus: true, price: String(window.GG_SEASON_PRO_PRICE || ""), sub: "جوايز أكتر في GG PASS · موسم كامل" });
+    return list;
+  };
   let coCard = 0;          /* كارت الكوينز المفتوح */
   let euCard = 0;          /* الكارت المفتوح — بيفضل زي ما هو لما نرجع من الشيت */
   let euBusy = false;      /* بنحرك كارت دلوقتي */
@@ -187,21 +187,23 @@
     idx = Math.max(0, Math.min(packs.length - 1, idx));
     if (isCoin) coCard = idx; else euCard = idx;
     const card = (p, i) => {
+      const isPlus = isCoin && !!p.plus;
       const low = !isCoin && p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < priceOf(p);
       const go = isCoin ? "شحن" : p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
       const priceLb = isCoin ? String(p.price || "") : p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
-      const amt = isCoin ? nf(p.coins) : money(p.euro);
+      const amt = isCoin ? (isPlus ? "" : nf(p.coins)) : money(p.euro);
       const off = i - idx;
       const isBest = isCoin ? !!p.badge : p.id === bestValueId(p.pay);
       const badgeTxt = isCoin ? String(p.badge || "") : "أفضل قيمة";
-      const art = isCoin || p.pay === "coins"
+      const crown = `<span class="eu-art money" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="euCrownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".55" stop-color="#f0c14a"/><stop offset="1" stop-color="#a9761a"/></linearGradient></defs><path d="M3.2 8.4 7.6 11.6 12 4.6l4.4 7 4.4-3.2-1.5 9.1H4.7z" fill="url(#euCrownG)" stroke="rgba(90,60,10,.55)" stroke-width=".7" stroke-linejoin="round"/><circle cx="3.2" cy="7.4" r="1.5" fill="url(#euCrownG)"/><circle cx="12" cy="3.6" r="1.5" fill="url(#euCrownG)"/><circle cx="20.8" cy="7.4" r="1.5" fill="url(#euCrownG)"/><path d="M4.7 15.4h14.6v1.9H4.7z" fill="url(#euCrownG)"/></svg></span>`;
+      const art = isPlus ? crown : isCoin || p.pay === "coins"
         ? `<span class="eu-art coins" aria-hidden="true"><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""></span>`
         : `<span class="eu-art money" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="euGoldGrad" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fffbe4"/><stop offset=".35" stop-color="#f6d878"/><stop offset=".72" stop-color="#dfae3c"/><stop offset="1" stop-color="#b07c11"/></linearGradient></defs><rect x="2.5" y="11" width="43" height="27" rx="5.5" fill="url(#euGoldGrad)"/><path d="M2.5 16.6h43v4.2h-43z" fill="#5f3f06" opacity=".9"/><rect x="7.5" y="23.4" width="7.4" height="5.6" rx="1.3" fill="none" stroke="#6d4a08" stroke-width="1.15" opacity=".75"/><path d="M11.2 23.4v5.6M7.5 26.2h7.4" stroke="#6d4a08" stroke-width=".9" opacity=".6"/><rect x="7.5" y="31.6" width="9.4" height="2.3" rx="1.15" fill="#6d4a08" opacity=".6"/><rect x="18.4" y="31.6" width="5.6" height="2.3" rx="1.15" fill="#6d4a08" opacity=".42"/><path d="M38.4 24.6a5.1 5.1 0 1 0 0 7.2" fill="none" stroke="#6d4a08" stroke-width="1.7" stroke-linecap="round"/><path d="M31.4 26.9h6.6M31.4 29.5h6.6" stroke="#6d4a08" stroke-width="1.5" stroke-linecap="round"/><path d="M2.5 16.6c0-3 2.4-5.6 5.6-5.6h31.8c1.9 0 3.4 1.5 3.4 3.4" fill="none" stroke="rgba(255,253,236,.85)" stroke-width="1.3" stroke-linecap="round"/><path d="M41.5 2.4l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5z" fill="#fffbe4"/><path d="M4.2 36.4l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#fff8d8" opacity=".95"/></svg></span>`;
       return `<div class="eu-card${off === 0 ? " on" : ""}" data-eu-card="${i}" data-off="${off}" data-eu-pack="${esc(p.id)}">
         ${isBest ? `<span class="eu-badge"><i>★</i>${esc(badgeTxt)}<i>★</i></span>` : ""}
-        <span class="eu-card-grp">${isCoin || p.pay === "coins" ? "GG Coins" : "تحويل"}</span>
+        <span class="eu-card-grp">${isPlus ? "\u2066GG plus+\u2069" : isCoin || p.pay === "coins" ? "GG Coins" : "تحويل"}</span>
         ${art}
-        <b class="eu-card-amt" dir="ltr">${amt}</b>
+        ${isPlus ? `<span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : `<b class="eu-card-amt" dir="ltr">${amt}</b>`}
         <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"><b>${go}</b><small>${esc(priceLb)}</small></span>
       </div>`;
     };
@@ -218,13 +220,8 @@
   <div class="eu-deck" id="eu-deck">${packs.map(card).join("")}</div>
   <div class="eu-dots" id="eu-dots" dir="ltr"${isCoin ? ` style="margin:8px 0 0"` : ""}>${packs.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("")}</div>
   <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
-  ${isCoin ? `<button type="button" class="eu-plus" id="eu-plus" style="margin-top:6px;padding:7px 12px"><span><b>⁦GG plus+⁩</b><small>جوايز أكتر في GG PASS · موسم كامل</small></span><em>${esc(String(window.GG_SEASON_PRO_PRICE || ""))}</em></button>` : ""}
   ${isCoin ? "" : `<button type="button" class="eu-own" id="eu-owner" hidden>طلبات شحن اليورو (مالك)</button>`}`;
     $("eu-back").onclick = () => (typeof navBack === "function" ? navBack(typeof screenHome === "function" ? screenHome : null) : history.back());
-    if (isCoin) {
-      const pb = $("eu-plus");
-      if (pb) pb.onclick = () => { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); };
-    }
     /* كروت الرصيد زراير: كارت الكوينز يفتح شحن الكوينز، وكارت اليورو يفتح شحن اليورو */
     app.querySelectorAll("[data-eu-bal]").forEach((b) => {
       b.onclick = () => {
@@ -245,6 +242,7 @@
         e.stopPropagation();
         if (el.dataset.off !== "0") { goTo(Number(el.dataset.euCard)); return; }
         if (isCoin) {
+          if (pack.plus) { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); return; }
           /* نفس مسار طلب شحن الكوينز الموجود بالحرف — نفس الباقة ونفس السعر */
           if (typeof window.openCoinRequest === "function") window.openCoinRequest(pack);
           return;
