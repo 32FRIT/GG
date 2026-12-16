@@ -545,25 +545,8 @@
   }
   window.screenEuroRequests = screenEuroRequests;
 
-  /* ---------- مدخل الشاشة: زرار في شاشة شحن الكوينز ---------- */
-  function injectEntry() {
-    const grid = document.querySelector(".tp-grid");
-    if (!grid || document.getElementById("eu-entry")) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "eu-entry";
-    btn.className = "eu-row";
-    btn.style.marginTop = "10px";
-    btn.innerHTML = `<span class="eu-row-amt"><b>شحن اليورو</b><small>بكوينز GG أو تحويل على المحفظة</small></span><span class="eu-row-go">افتح</span>`;
-    btn.onclick = () => screenEuroTopup();
-    const plus = document.getElementById("topup-pass");
-    if (plus && plus.parentNode) plus.parentNode.insertBefore(btn, plus);
-    else grid.parentNode.appendChild(btn);
-  }
-  /* شاشة شحن الكوينز بقت هي الرصة الجديدة (نفس فكرة شاشة اليورو) بدل الصفحة القديمة.
-     الصفحة القديمة لسه موجودة في 05f باسم screenTopup لو احتجنا نرجعها بسطر واحد. */
-  if (typeof window.screenTopup === "function") {
-    window.screenTopupLegacy = window.screenTopup;
-    window.screenTopup = function () { return screenCoinTopup(); };
-  }
+  /* ---------- مدخل شحن الكوينز: الرصة الجديدة هي الصفحة الرسمية ---------- */
+  /* الصفحة القديمة (screenTopup في 05f) اتشالت خلاص — كل الأزرار بتنده window.screenTopup */
+  function screenTopup() { return screenCoinTopup(); }
+  window.screenTopup = screenTopup;
 })();

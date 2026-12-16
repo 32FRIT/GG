@@ -16,7 +16,6 @@
       const PLAYER_ID_KEY = "gg_player_id";
 
       /* ================= إعدادات الشحن (عدّل من هنا بس) ================= */
-      const TOPUP_WALLET = "01122841726";          /* رقم المحفظة اللي اللاعب بيحوّل عليها الفلوس */
       const SEASON_PRO_PRICE = "75 ج.م";           /* سعر ⁦GG plus+⁩ للموسم */
       const TOPUP_PACKS = [                        /* باقات الكوينز: عدّل الأرقام والأسعار براحتك */
         { id: "coins_100k", coins: 100000, price: "25 ج.م" },
@@ -27,7 +26,6 @@
       /* 05l (شاشة شحن الكوينز الجديدة) بتقرا نفس الباقات من هنا — مصدر واحد، مفيش أرقام جديدة */
       window.GG_TOPUP_PACKS = TOPUP_PACKS;
       window.GG_SEASON_PRO_PRICE = SEASON_PRO_PRICE;
-      const PRO_PACK = { id: "season_pro", name: "⁦GG plus+⁩", price: SEASON_PRO_PRICE };
       /* المسار الذهبي (GG Pass Plus) بيتفتح بعملة النقاط، ومش بيتباع بفلوس.
          نقاط البلص بتتستلم جوه كارت المستوى نفسه مع الكوينز وفرص الفتح (مفيش شريط محطات منفصل):
          كل 5 مستويات (5·10·15·20·25·30) بيرجّع 200 نقطة → 6 × 200 = 1,200 = تمن البلص
@@ -614,171 +612,8 @@
         }
       }
 
-      /* ---------- كومة الكوينز: نفس عملة اللعبة مركّبة فوق بعض (مفيش صورة جديدة) ---------- */
-      const COIN_SRC = "assets/home/gg-coin-512.png";
-      /* كومة الكوينز: رصّة بعمق ومنظور زي المرجع — طبقات ورا/وسط/قدام، تراكب، وظل وهايلايت */
-      const PILE_TIERS = { coins_100k: 1, coins_300k: 2, coins_750k: 3, coins_2m: 4 };
-      /* كومة بمنظور: طبقات كوينز بيضاوية (شكلها من فوق) — الطبقة اللي قدام أكبر وأوضح، واللي ورا أعلى وأغمق */
-      const PILE_SHAPE = {
-        /* w = عرض العملة % من عرض الكارت | layers: عدد الكوينز في كل طبقة من تحت لفوق */
-        1: { w: 17, layers: [3, 2] },
-        2: { w: 17.5, layers: [4, 3, 2] },
-        3: { w: 18, layers: [5, 4, 3] },
-        4: { w: 18.5, layers: [6, 5, 4, 3] }
-      };
-      const PILE_BOX_H = 62;   /* ارتفاع صندوق الكومة بالبكسل — واحد في الأربع كروت */
-      const PILE_CARD_W = 164; /* عرض داخل الكارت التقريبي على 390 — لتحويل المقاسات */
-      const PILE_COIN_RATIO = .8; /* ارتفاع العملة = عرضها × النسبة (منظور من فوق) */
-      const PILE_GAP = .7;   /* المسافة بين كوينز الطبقة = عرضها × النسبة (أقل من 1 = تراكب) */
-      const PILE_STEP = .62; /* ارتفاع الطبقة عن اللي تحتها = ارتفاع العملة × النسبة */
-      function pileHTML(tier) {
-        const S = PILE_SHAPE[tier] || PILE_SHAPE[2];
-        const cw = S.w;
-        const ch = (cw / 100 * PILE_CARD_W * PILE_COIN_RATIO) / PILE_BOX_H * 100;
-        const step = ch * PILE_STEP, sp = cw * PILE_GAP;
-        const L = S.layers.length, out = [];
-        for (let i = L - 1; i >= 0; i--) {              /* من الطبقة العليا (ورا) للُّلي تحت (قدام) */
-          const n = S.layers[i], total = (n - 1) * sp + cw, x0 = 50 - total / 2;
-          const top = 96 - ch - i * step;
-          const cls = i === 0 ? "l2" : (i === 1 ? "l3" : "l1");
-          for (let k = 0; k < n; k++) {
-            out.push(`<i class="${cls}" style="left:${(x0 + k * sp).toFixed(2)}%;top:${top.toFixed(2)}%;width:${cw}%"></i>`);
-          }
-        }
-        const bars = tier === 4 ? `<span class="tp-bar b1"></span><span class="tp-bar b2"></span>` : "";
-        return out.join("") + bars;
-      }
 
-      /* السعر "60 ج.م" → رقم كبير + العملة أصغر جنبه (زي التصميم) */
-      function priceHTML(price) {
-        const parts = String(price).trim().split(/\s+/);
-        if (parts.length < 2) return esc(price);
-        return `<i>${esc(parts.slice(1).join(" "))}</i>${esc(parts[0])}`;
-      }
 
-      function ensureTopupStyle() {
-        if (document.getElementById("gg-topup-style")) return;
-        const st = document.createElement("style");
-        st.id = "gg-topup-style";
-        st.textContent = `
-/* ===== شحن الكوينز · تصميم طارق المرجعي (16 ديسمبر 2026) ===== */
-.tp-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/market-kit/stadium.png) center 44%/cover no-repeat;filter:brightness(.86) saturate(1.08)}
-.tp-bg::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(62% 26% at 50% 12%,rgba(46,224,138,.2),transparent 72%),
-  radial-gradient(60% 30% at 6% 0%,rgba(255,206,110,.16),transparent 70%),
-  radial-gradient(60% 30% at 94% 0%,rgba(255,206,110,.14),transparent 70%),
-  linear-gradient(180deg,rgba(2,16,12,.74) 0%,rgba(2,20,14,.34) 34%,rgba(3,26,17,.5) 62%,rgba(4,34,22,.88) 100%)}
-.tp-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px}
-.tp-title{margin:0;font-size:26px;font-weight:900;line-height:1.25;letter-spacing:-.4px;background:linear-gradient(180deg,#fffdf0 0%,#ffe9a8 34%,#f0b72e 70%,#ffe2a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(255,196,70,.35))}
-.tp-back{flex:none;min-width:64px;height:46px;padding:0 15px;border-radius:15px;border:1.5px solid rgba(255,238,196,.5);background:linear-gradient(180deg,rgba(40,70,58,.92),rgba(10,26,20,.95));color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:transform .15s ease;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22),0 0 16px rgba(245,196,81,.16)}
-.tp-back:active{transform:scale(.97)}
-.tp-balance{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 21px;min-height:54px}
-.tp-balance img{width:44px;height:44px;flex:none;filter:sepia(.35) saturate(1.55) hue-rotate(-8deg) brightness(1.08) drop-shadow(0 5px 12px rgba(255,170,40,.5))}
-.tp-balance b{font-size:31px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1.1;background:linear-gradient(180deg,#fffdf0 0%,#ffe9a8 40%,#f2b62f 76%,#ffe7a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 7px rgba(0,0,0,.6))}
-.tp-spark{position:absolute;width:13px;height:13px;pointer-events:none;background:radial-gradient(circle,#fffbe8 0%,#ffe08a 60%,rgba(255,200,80,0) 100%);clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%);filter:drop-shadow(0 0 5px rgba(255,225,140,.95))}
-.tp-spark.s1{top:2px;left:calc(50% + 42px);transform:scale(.9)}
-.tp-spark.s2{bottom:4px;left:calc(50% + 78px);transform:scale(.65)}
-.tp-code{position:relative;display:flex;align-items:center;gap:8px;padding:9px 11px;margin:0 0 8px;border-radius:18px;border:1.5px solid rgba(64,232,178,.8);background:linear-gradient(180deg,rgba(11,46,38,.93),rgba(5,24,20,.97));box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 20px rgba(40,220,170,.28),inset 0 0 22px rgba(20,180,140,.15),inset 0 1px 0 rgba(255,255,255,.12)}
-.tp-code::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:3px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(130,255,220,.95),transparent);filter:blur(.6px)}
-.tp-code-lb{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:rgba(228,255,244,.82);text-align:right}
-.tp-code-val{flex:none;padding:6px 12px;border-radius:11px;border:1px solid rgba(160,255,220,.32);background:rgba(4,26,22,.85);font-size:15px;font-weight:900;letter-spacing:1px;color:#eafff6;direction:ltr;font-variant-numeric:tabular-nums}
-.tp-copy{flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,238,196,.38);background:linear-gradient(180deg,rgba(48,80,66,.95),rgba(14,34,26,.97));color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .15s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 8px rgba(0,0,0,.4)}
-.tp-copy:active{transform:scale(.96)}
-.tp-copy svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tp-gl{position:absolute;width:32px;height:9px;border-radius:2px;background:linear-gradient(180deg,#fff6d8,#e8b13a 58%,#a9761a);box-shadow:0 0 10px rgba(255,205,90,.6);pointer-events:none}
-.tp-gl.tl{top:-4px;left:14px;transform:skewX(-38deg)}
-.tp-gl.tr{top:-4px;right:14px;transform:skewX(38deg)}
-.tp-gl.bl{bottom:-4px;left:14px;transform:skewX(38deg)}
-.tp-gl.br{bottom:-4px;right:14px;transform:skewX(-38deg)}
-.tp-sec{display:flex;align-items:center;gap:8px;margin:28px 2px 17px}
-.tp-sec::before{content:"";width:4px;height:19px;border-radius:3px;background:linear-gradient(180deg,#fff2c6,#e0a52a);box-shadow:0 0 10px rgba(255,200,90,.65)}
-.tp-sec b{font-size:17px;font-weight:900;color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.65)}
-.tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;margin:0 0 24px}
-.tp-pack{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 0 8px;border-radius:20px;border:1.5px solid rgba(214,168,74,.62);background:transparent;color:var(--tx);font:inherit;cursor:pointer;isolation:isolate;transition:transform .15s ease;box-shadow:0 10px 20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,225,160,.1)}
-.tp-pack:active{transform:scale(.975)}
-.tp-pack::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;background:url(assets/pack-stadium/stadium-neon.webp) center top/120% auto no-repeat;filter:grayscale(1) brightness(1.34) contrast(1.06);-webkit-mask-image:linear-gradient(180deg,#000 54%,rgba(0,0,0,.6) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 54%,rgba(0,0,0,.6) 80%,transparent 100%)}
-.tp-pack::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:
-  radial-gradient(52% 30% at 50% 12%,rgba(255,212,120,.55),rgba(255,200,90,0) 74%),
-  radial-gradient(40% 24% at 3% -2%,rgba(255,232,170,.85),rgba(255,220,140,0) 72%),
-  radial-gradient(40% 24% at 97% -2%,rgba(255,232,170,.8),rgba(255,220,140,0) 72%),
-  radial-gradient(80% 30% at 50% 42%,rgba(2,20,13,.58),rgba(2,20,13,0) 78%),
-  radial-gradient(70% 40% at 50% 106%,rgba(46,220,145,.4),rgba(40,210,140,0) 74%),
-  linear-gradient(180deg,rgba(6,72,46,.58),rgba(7,86,54,.38) 42%,rgba(4,54,32,.5) 72%,rgba(6,78,46,.88))}
-.tp-pile{position:relative;z-index:1;width:100%;height:62px;margin:12px 0 0}
-.tp-pile .tp-bar{position:absolute;z-index:1;width:14%;height:15%;background:linear-gradient(180deg,#cfa03c 0%,#ac7c22 38%,#7d5813 74%,#452c07 100%);clip-path:polygon(14% 0%,86% 0%,100% 100%,0% 100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(90,55,5,.6))}
-.tp-pile .tp-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,#ffe39a,#d0a44c);clip-path:polygon(14% 0%,86% 0%,89% 100%,11% 100%)}
-.tp-pile .tp-bar.b1{left:-1%;bottom:0%}
-.tp-pile .tp-bar.b2{right:-1%;bottom:-1%}
-.tp-pile::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-4%;height:70%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0) 78%);filter:blur(5px);z-index:0}
-.tp-pile::after{content:"";position:absolute;left:6%;right:6%;top:-2%;height:46%;background:radial-gradient(closest-side,rgba(255,236,176,.3),rgba(255,225,150,0) 74%);filter:blur(6px);z-index:0}
-.tp-pile i{position:absolute;aspect-ratio:1/0.8;border-radius:50%;background:url(assets/home/gg-coin-512.png) center/100% 100% no-repeat;box-shadow:0 2px 0 0 rgba(96,62,8,.9),0 4px 6px rgba(0,0,0,.55)}
-.tp-pile i.l1{filter:grayscale(1) sepia(1) saturate(2.5) hue-rotate(-8deg) brightness(.74) contrast(1.18);box-shadow:0 2px 0 0 rgba(70,45,6,.85),0 3px 5px rgba(0,0,0,.5)}
-.tp-pile i.l2{filter:grayscale(1) sepia(1) saturate(2.6) hue-rotate(-6deg) brightness(1.02) contrast(1.22)}
-.tp-pile i.l3{filter:grayscale(1) sepia(1) saturate(2.45) hue-rotate(-6deg) brightness(.88) contrast(1.2)}
-.tp-pile i.tp-big{z-index:4;filter:grayscale(1) sepia(1) saturate(2.2) hue-rotate(-5deg) brightness(.95) contrast(1.2);box-shadow:0 3px 0 0 #a8741a,0 6px 9px rgba(0,0,0,.6)}
-.tp-amt{position:relative;z-index:1;font-size:20.5px;font-weight:900;line-height:1.25;margin:4px 0 9px;letter-spacing:-.3px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff8dd,#ffd97a 45%,#e2a428 78%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(255,196,70,.6))}
-.tp-buy{position:relative;z-index:1;margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:82px;padding:7px 15px;border-radius:999px;border:1px solid rgba(214,196,128,.72);background:linear-gradient(180deg,#2fa96c,#127a4a 58%,#0a5f3a);color:#f7fffb;font-size:13.5px;font-weight:900;line-height:1.15;box-shadow:0 3px 9px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}
-.tp-buy i{font-style:normal;font-size:11px;opacity:.95}
-.tp-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:3;padding:3px 11px;border-radius:999px;font-size:10px;font-weight:900;color:#3a2a00;white-space:nowrap;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7)}
-.tp-plus{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:16px 14px;margin:4px 0 6px;border-radius:18px;border:1.5px solid rgba(255,232,164,.8);color:var(--tx);font:inherit;text-align:right;cursor:pointer;overflow:hidden;transition:transform .15s ease;background:linear-gradient(180deg,#e6c257 0%,#c39b31 34%,#8a681c 68%,#5a4410 100%);box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,248,214,.55),0 0 22px rgba(240,180,40,.18)}
-.tp-plus:active{transform:scale(.985)}
-.tp-plus::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,240,190,.16) 46%,transparent 60%);animation:gg-shine 3.4s ease-in-out infinite}
-.tp-plus-crown{flex:none;width:26px;height:26px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-.tp-plus-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.tp-plus-txt b{font-size:15px;font-weight:900;color:#fffdf4;text-shadow:0 1px 4px rgba(60,38,0,.7);direction:ltr;text-align:right;line-height:1.3}
-.tp-plus-txt small{font-size:11px;color:rgba(255,250,232,.94);line-height:1.5;text-shadow:0 1px 3px rgba(60,38,0,.75)}
-.tp-plus-price{flex:none;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:900;color:#4a3406;background:linear-gradient(180deg,#fdf0c2,#eccd7c 52%,#d3ab55);border:1px solid rgba(255,246,214,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 8px rgba(0,0,0,.3);white-space:nowrap}
-`;
-        document.head.appendChild(st);
-      }
-
-      function screenTopup() {
-        _origPush(screenTopup);
-        ensureStyle();
-        ensureTopupStyle();
-        const id = playerId();
-        app.innerHTML = `
-  <div class="tp-bg" aria-hidden="true"></div>
-  <div class="tp-head">
-    <h1 class="tp-title">شحن الكوينز</h1>
-    <button class="tp-back" id="bk" type="button">رجوع</button>
-  </div>
-  <div class="tp-balance">
-    <b dir="ltr">${formatCoins(guestProgress.coins)}</b>
-    <img src="${COIN_SRC}" alt="" aria-hidden="true">
-    <i class="tp-spark s1" aria-hidden="true"></i>
-    <i class="tp-spark s2" aria-hidden="true"></i>
-  </div>
-  <div class="tp-code">
-    <i class="tp-gl tl" aria-hidden="true"></i><i class="tp-gl tr" aria-hidden="true"></i>
-    <i class="tp-gl bl" aria-hidden="true"></i><i class="tp-gl br" aria-hidden="true"></i>
-    <span class="tp-code-lb">كود حسابك</span>
-    <b class="tp-code-val" dir="ltr">${id}</b>
-    <button class="tp-copy" id="topup-copy-id" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>نسخ</button>
-  </div>
-  <div class="tp-sec"><b>باقات الكوينز</b></div>
-  <div class="tp-grid">${TOPUP_PACKS.map(p => `<button type="button" class="tp-pack" data-topup-pack="${esc(p.id)}">
-    ${p.badge ? `<span class="tp-badge">${esc(p.badge)}</span>` : ""}
-    <span class="tp-pile t${PILE_TIERS[p.id] || 2}" aria-hidden="true">${pileHTML(PILE_TIERS[p.id] || 2)}</span>
-    <b class="tp-amt">${formatCoins(p.coins)}</b>
-    <span class="tp-buy">${priceHTML(p.price)}</span>
-  </button>`).join("")}</div>
-  <button type="button" class="tp-plus" id="topup-pass">
-    <svg class="tp-plus-crown" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tp-crown-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".55" stop-color="#f0c14a"/><stop offset="1" stop-color="#a9761a"/></linearGradient></defs><path d="M3.2 8.4 7.6 11.6 12 4.6l4.4 7 4.4-3.2-1.5 9.1H4.7z" fill="url(#tp-crown-g)" stroke="rgba(90,60,10,.55)" stroke-width=".7" stroke-linejoin="round"/><circle cx="3.2" cy="7.4" r="1.5" fill="url(#tp-crown-g)"/><circle cx="12" cy="3.6" r="1.5" fill="url(#tp-crown-g)"/><circle cx="20.8" cy="7.4" r="1.5" fill="url(#tp-crown-g)"/><path d="M4.7 15.4h14.6v1.9H4.7z" fill="url(#tp-crown-g)"/></svg>
-    <span class="tp-plus-txt"><b>⁦GG plus+⁩</b><small>جوايز أكتر في GG PASS · موسم كامل</small></span>
-    <span class="tp-plus-price">${esc(SEASON_PRO_PRICE)}</span>
-  </button>`;
-        $("bk").onclick = () => navBack(screenHome);
-        $("topup-copy-id").onclick = () => copyText(id, "كود حسابك اتنسخ ✓");
-        app.querySelectorAll("[data-topup-pack]").forEach(b => b.onclick = () => {
-          const pack = TOPUP_PACKS.find(p => p.id === b.dataset.topupPack);
-          if (!pack) return;
-          /* الطلب بقى جوه اللعبة: شيت زي شيت اليورو (محفظة + كود + صورة تحويل) */
-          if (typeof window.openCoinRequest === "function") window.openCoinRequest(pack);
-        });
-        $("topup-pass").onclick = () => { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); };
-      }
-      window.screenTopup = screenTopup;
 
       /* ---------- ستايل GG والشحن ---------- */
       function ensureStyle() {
@@ -936,7 +771,7 @@
               wallet.classList.add("gg-wallet-topup");
               wallet.setAttribute("role", "button");
               wallet.title = "شحن الكوينز";
-              wallet.onclick = () => screenTopup();
+              wallet.onclick = () => { if (typeof window.screenTopup === "function") window.screenTopup(); };
             }
           } catch (error) { console.error("GG season home:", error); }
         };
