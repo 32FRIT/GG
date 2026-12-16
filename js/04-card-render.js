@@ -1425,7 +1425,7 @@
          بدل ما الدرع يطلع بشريط الاستاد من غير وش. */
       const artPhoto = (!photo && x && x.art) ? x.art : "";
       /* كروت الملعب بتتحمّل فورًا مش كسول: الملعب بيتفتح مرة واحدة والكارت لازم يكون جاهز. */
-      const eager = /formation-player-card|pitch/.test(String(cls || ""));
+      const eager = /formation-player-card|pitch|market-player-card|pack-player-card/.test(String(cls || ""));
       /* الجولد والفضي: قصّة الصورة من الخريطة (راس تحت الحد بـ30px ومتمركزة) بدل قصّة CSS الموحّدة */
       const _af = SHIELD_ART_FIT[x.n];
       const artFitCSS = (_af && (x.rarity === "gold" || x.rarity === "silver")) ? `left:${_af.left};top:${_af.top};width:${_af.width}` : "";
@@ -1483,7 +1483,7 @@
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
       const leagueFile = (!bw && (legend || goldPath || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
-  <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" width="700" height="${faceH}">
+  <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${marketOrPack ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
@@ -1549,7 +1549,7 @@
          ولو الصورة فشلت بيفضلوا هما. */
       const artPlaceholder = `<span class="fc-art-ph" aria-hidden="true"><span class="fc-player-silhouette"></span><b class="fc-ph-name">${esc(x.n)}</b></span>`;
       const cardContent = cardArt
-        ? artPlaceholder + `<img class="fc-card-art" ${swapAttr} src="${escAttr(thumbSrc)}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="lazy" decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
+        ? artPlaceholder + `<img class="fc-card-art" ${swapAttr} src="${escAttr(thumbSrc)}"${thumbFallback} alt="كارت ${esc(x.n)}" loading="${marketThumb ? "eager" : "lazy"}"${marketThumb ? ` fetchpriority="high"` : ""} decoding="async" width="560" height="683"><span class="sr">${esc(x.n)}</span>`
         : `
     <div class="fc-top"><b>${slotRating === null ? x.r : slotRating}</b><i>${POS_SHORT[role || x.role] || POS_SHORT[x.p] || ""}</i></div>
     <div class="fc-era">${x.era === "L" ? "ICON" : esc(x.era)}</div>
