@@ -1,0 +1,341 @@
+/* ================= شحن اليورو · js/05l-euro.js ================= */
+/* شاشة شحن اليورو: باقات بالكوينز GG وباقات بالفلوس (تحويل محفظة + صورة).
+   الأسعار كلها في EURO_CFG.packs تحت — مكان واحد بس.
+   الطلبات بتتحفظ على السيرفر (gg_euro_requests) والصورة في مخزن gg-euro-shots،
+   والمالك بيراجعها من شاشة «طلبات شحن اليورو» جوه اللعبة. */
+(function () {
+  "use strict";
+
+  /* ---------- إعدادات المشروع (نفس 00-cloud.js — مش أسرار) ---------- */
+  const CLOUD = { url: "https://mprpjjfqmhfxrpgrsqai.supabase.co", key: "sb_publishable_5p3wbH0gcfU8qXVwETOlDw_AHzqhegH", bucket: "gg-euro-shots" };
+
+  /* ================= الأسعار: مكان واحد بس ================= */
+  const EURO_CFG = {
+    /* رقم المحفظة اللي اللاعب بيحوّل عليه */
+    wallet: "01122841726",
+    walletNote: "فودافون كاش · إنستاباي",
+    /* ⚠️ الأسعار دي مؤقتة (placeholders) لحد ما طارق يبعت أرقام المعادلة.
+       coins = السعر بكوينز GG · price = السعر بالجنيه المصري */
+    pricePending: true,
+    packs: [
+      { id: "eu_100k", euro: 100000, pay: "coins", coins: 12000 },
+      { id: "eu_250k", euro: 250000, pay: "coins", coins: 28000 },
+      { id: "eu_500k", euro: 500000, pay: "coins", coins: 52000, badge: "أفضل قيمة" },
+      { id: "eu_1m", euro: 1000000, pay: "money", price: 150 },
+      { id: "eu_2m", euro: 2000000, pay: "money", price: 280, badge: "أفضل قيمة" }
+    ],
+    maxPending: 3,
+    shot: { maxBytes: 6 * 1024 * 1024, maxSide: 1400, types: ["image/jpeg", "image/png", "image/webp"] }
+  };
+  window.EURO_CFG = EURO_CFG;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nf = (n) => Number(n || 0).toLocaleString("en-US");
+  const money = (n) => nf(n) + " €";
+  const gg = (n) => nf(n) + " GG";
+  const toastSafe = (m) => { try { if (typeof toast === "function") toast(m); } catch (_) { } };
+  const session = () => { try { return (window.ggCloud && window.ggCloud.session && window.ggCloud.session()) || null; } catch (_) { return null; } };
+  const token = () => { const s = session(); return (s && s.access_token) || ""; };
+  const uid = () => { const s = session(); return (s && s.user_id) || ""; };
+
+  /* ---------- الستايل ---------- */
+  function ensureStyle() {
+    if ($("gg-euro-style")) return;
+    const st = document.createElement("style");
+    st.id = "gg-euro-style";
+    st.textContent = `
+.eu-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 0%,#0d3a2a 0%,#07231a 45%,#04120d 100%)}
+.eu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.eu-title{font-size:23px;font-weight:900;margin:0;background:linear-gradient(180deg,#fff6d4,#f6c74c 52%,#c98f18);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.eu-back{padding:8px 16px;border-radius:14px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-weight:800;font-size:13px}
+.eu-bal{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:18px;margin:0 0 10px;border:1px solid rgba(214,196,128,.34);background:linear-gradient(180deg,rgba(20,58,42,.9),rgba(6,28,20,.92))}
+.eu-bal b{font-size:26px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;direction:ltr}
+.eu-bal span{font-size:11px;color:#9fc7b4}
+.eu-grp{display:flex;align-items:center;gap:8px;margin:10px 0 7px;font-size:12.5px;font-weight:900;color:#cfe9db}
+.eu-grp::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,#ffe9a8,#d99a12)}
+.eu-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;margin:0 0 8px;border-radius:16px;border:1px solid rgba(214,196,128,.4);background:linear-gradient(160deg,rgba(24,66,48,.94),rgba(7,30,22,.96));color:var(--tx);font:inherit;text-align:right;position:relative}
+.eu-row-amt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.eu-row-amt b{font-size:17px;font-weight:900;color:#fff3c9;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.eu-row-amt small{font-size:10.5px;color:#9fc7b4}
+.eu-row-go{flex:none;min-width:74px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.6);box-shadow:0 2px 7px rgba(0,0,0,.4)}
+.eu-row-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
+.eu-badge{position:absolute;top:-9px;right:14px;padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
+.eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
+.eu-own[hidden]{display:none!important}
+.eu-row.has-badge{margin-top:12px}
+.eu-own{display:block;width:100%;margin:10px 0 0;padding:10px;border-radius:14px;border:1px dashed rgba(214,196,128,.5);background:rgba(10,34,24,.7);color:#ffe9a8;font:inherit;font-size:12px;font-weight:800}
+`;
+    document.head.appendChild(st);
+  }
+
+  /* ---------- شاشة شحن اليورو ---------- */
+  function screenEuroTopup() {
+    if (typeof _origPush === "function") _origPush(screenEuroTopup);
+    ensureStyle();
+    const signed = !!token();
+    const rows = (pay) => EURO_CFG.packs.filter((p) => p.pay === pay).map((p) => {
+      const low = p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < p.coins;
+      const go = p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
+      const sub = p.pay === "coins" ? gg(p.coins) : (p.pricePending ? nf(p.price) + " ج.م · سعر مؤقت" : nf(p.price) + " ج.م");
+      return `<button type="button" class="eu-row${p.badge ? " has-badge" : ""}" data-eu-pack="${esc(p.id)}">
+        ${p.badge ? `<span class="eu-badge">${esc(p.badge)}</span>` : ""}
+        <span class="eu-row-amt"><b>${money(p.euro)}</b><small>${esc(sub)}</small></span>
+        <span class="eu-row-go${low ? " low" : ""}">${go}</span>
+      </button>`;
+    }).join("");
+    app.innerHTML = `
+  <div class="eu-bg" aria-hidden="true"></div>
+  <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="eu-back" id="eu-back" type="button">رجوع</button></div>
+  <div class="eu-bal"><b dir="ltr">${nf(guestProgress.coins)} €</b><span>رصيدك الحالي</span></div>
+  <div class="eu-grp">باقات بالكوينز GG</div>
+  ${rows("coins")}
+  <div class="eu-grp">باقات بالفلوس (تحويل)</div>
+  ${rows("money")}
+  <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
+  <button type="button" class="eu-own" id="eu-owner" hidden>طلبات شحن اليورو (مالك)</button>`;
+    $("eu-back").onclick = () => (typeof navBack === "function" ? navBack(typeof screenHome === "function" ? screenHome : null) : history.back());
+    app.querySelectorAll("[data-eu-pack]").forEach((btn) => {
+      btn.onclick = () => {
+        const pack = EURO_CFG.packs.find((p) => p.id === btn.dataset.euPack);
+        if (!pack) return;
+        if (pack.pay === "coins") buyWithCoins(pack);
+        else openTransferSheet(pack);
+      };
+    });
+    /* زر المالك بيظهر بس لو السيرفر قال إن الحساب مالك */
+    if (token()) {
+      rpc("gg_is_owner", {}).then((ok) => {
+        if (ok === true) {
+          const b = $("eu-owner");
+          if (b) { b.hidden = false; b.onclick = () => screenEuroRequests(); }
+        }
+      }).catch(() => { });
+    }
+  }
+  window.screenEuroTopup = screenEuroTopup;
+
+  /* ---------- الشراء بالكوينز GG ---------- */
+  function buyWithCoins(pack) {
+    const have = window.GGPoints ? window.GGPoints.balance() : 0;
+    if (have < pack.coins) {
+      toastSafe(`معندكش كوينز كفاية (محتاج ${gg(pack.coins)})`);
+      if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
+      return;
+    }
+    const ok = window.confirm(`تأكيد: تخصم ${gg(pack.coins)} وتضيف ${money(pack.euro)} لرصيدك؟`);
+    if (!ok) return;
+    if (!window.GGPoints.spend(pack.coins, "euro:" + pack.id)) { toastSafe("الكوينز مش كفاية"); return; }
+    const before = guestProgress.coins;
+    if (typeof ggCoinTag === "function") ggCoinTag("earn", "euro_buy:" + pack.id);
+    guestProgress.coins += pack.euro;
+    if (typeof saveGuestProgress === "function" && !saveGuestProgress()) {
+      guestProgress.coins = before;
+      window.GGPoints.add(pack.coins, "euro_refund:" + pack.id);
+      toastSafe("مش قادر أحفظ الرصيد، جرب تاني");
+      return;
+    }
+    if (typeof ggRefreshCoinsUI === "function") ggRefreshCoinsUI();
+    toastSafe(`تم: +${money(pack.euro)} · -${gg(pack.coins)}`);
+    screenEuroTopup();
+  }
+
+  /* ---------- RPC ---------- */
+  function rpc(name, body) {
+    if (typeof window.ggCloud === "object" && window.ggCloud && typeof window.ggCloud.rpc === "function") {
+      return window.ggCloud.rpc(name, body || {});
+    }
+    return fetch(CLOUD.url + "/rest/v1/rpc/" + encodeURIComponent(name), {
+      method: "POST",
+      headers: { apikey: CLOUD.key, Authorization: "Bearer " + (token() || CLOUD.key), "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then((r) => r.text().then((t) => {
+      const j = t ? JSON.parse(t) : null;
+      if (!r.ok) throw new Error((j && (j.message || j.error)) || ("HTTP " + r.status));
+      return j;
+    }));
+  }
+
+  /* ---------- ضغط صورة التحويل ---------- */
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("read_failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("bad_image"));
+        img.onload = () => {
+          const side = Math.max(img.width, img.height);
+          const k = side > EURO_CFG.shot.maxSide ? EURO_CFG.shot.maxSide / side : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob((b) => (b ? resolve(b) : reject(new Error("encode_failed"))), "image/jpeg", 0.82);
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadShot(file) {
+    const blob = await compressImage(file);
+    if (blob.size > 5 * 1024 * 1024) throw new Error("too_large");
+    const path = `${uid()}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+    const res = await fetch(`${CLOUD.url}/storage/v1/object/${CLOUD.bucket}/${encodeURI(path)}`, {
+      method: "POST",
+      headers: { apikey: CLOUD.key, Authorization: "Bearer " + token(), "Content-Type": "image/jpeg", "x-upsert": "false" },
+      body: blob
+    });
+    if (!res.ok) throw new Error("upload_" + res.status);
+    return path;
+  }
+
+  async function signedShotUrl(path) {
+    const res = await fetch(`${CLOUD.url}/storage/v1/object/sign/${CLOUD.bucket}/${encodeURI(path)}`, {
+      method: "POST",
+      headers: { apikey: CLOUD.key, Authorization: "Bearer " + token(), "Content-Type": "application/json" },
+      body: JSON.stringify({ expiresIn: 3600 })
+    });
+    const j = await res.json().catch(() => null);
+    if (!res.ok || !j || !j.signedURL) return "";
+    return CLOUD.url + "/storage/v1" + j.signedURL;
+  }
+
+  /* ---------- شيت التحويل: رقم المحفظة + كود الحساب + صورة التحويل ---------- */
+  function openTransferSheet(pack) {
+    ensureStyle();
+    document.getElementById("gg-euro-sheet")?.remove();
+    const signed = !!token();
+    const code = (typeof playerId === "function" ? playerId() : "") || "";
+    const overlay = document.createElement("div");
+    overlay.id = "gg-euro-sheet";
+    overlay.className = "pick-overlay sale-overlay";
+    overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" style="max-width:360px">
+      <h2 class="gg-topup-title">تحويل لـ ${money(pack.euro)}</h2>
+      <div class="gg-topup-steps" style="gap:10px">
+        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${nf(pack.price)} ج.م</b> على رقم المحفظة<br>
+          <b dir="ltr" style="display:inline-block;margin-top:5px;font-size:15px">${esc(EURO_CFG.wallet)}</b>
+          <button type="button" class="eu-back" id="eu-copy-wallet" style="margin-inline-start:8px;padding:4px 12px;font-size:11px">نسخ</button></p></div>
+      </div>
+      <label class="eu-grp" style="margin:10px 0 6px">كود حسابك</label>
+      <input id="eu-code" class="form-control" dir="ltr" inputmode="text" autocomplete="off"
+        style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(214,196,128,.45);background:rgba(4,20,14,.85);color:#eafff3;font:inherit;font-weight:800" value="${esc(code)}">
+      <label class="eu-grp" style="margin:12px 0 6px">صورة التحويل</label>
+      <input id="eu-shot" type="file" accept="image/jpeg,image/png,image/webp"
+        style="width:100%;padding:10px;border-radius:12px;border:1px dashed rgba(214,196,128,.5);background:rgba(4,20,14,.6);color:#cfe9db;font:inherit;font-size:12px">
+      <div id="eu-shot-note" class="eu-note" style="margin-top:6px">JPG أو PNG · أقصى حجم 6 ميجا</div>
+      <div class="pick-actions" style="margin-top:12px">
+        <button class="btn w" id="eu-send" type="button">إرسال الطلب</button>
+        <button class="btn g w" id="eu-cancel" type="button">إلغاء</button>
+      </div>
+      ${signed ? "" : `<p class="eu-note" style="color:#ffcf8a">لازم تسجّل دخولك الأول عشان نقدر نربط الطلب بحسابك.</p>`}
+    </div>`;
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
+    document.body.appendChild(overlay);
+    $("eu-cancel").onclick = () => overlay.remove();
+    $("eu-copy-wallet").onclick = () => {
+      if (typeof copyText === "function") copyText(EURO_CFG.wallet, "رقم المحفظة اتنسخ ✓");
+      else { navigator.clipboard?.writeText(EURO_CFG.wallet); toastSafe("رقم المحفظة اتنسخ ✓"); }
+    };
+    $("eu-send").onclick = async () => {
+      const btn = $("eu-send");
+      const codeVal = ($("eu-code").value || "").trim();
+      const file = ($("eu-shot").files || [])[0];
+      if (!signed) { toastSafe("سجّل دخولك الأول"); return; }
+      if (!codeVal) { toastSafe("اكتب كود حسابك"); $("eu-code").focus(); return; }
+      if (!file) { toastSafe("ارفع صورة التحويل"); return; }
+      if (!EURO_CFG.shot.types.includes(file.type)) { toastSafe("الصورة لازم JPG أو PNG"); return; }
+      if (file.size > EURO_CFG.shot.maxBytes) { toastSafe("الصورة كبيرة (أقصى 6 ميجا)"); return; }
+      btn.disabled = true; btn.textContent = "بنرفع الصورة…";
+      try {
+        const path = await uploadShot(file);
+        btn.textContent = "بنسجّل الطلب…";
+        await rpc("gg_euro_request", {
+          p_pack: pack.id, p_euro: pack.euro, p_method: "money",
+          p_price: nf(pack.price) + " ج.م", p_code: codeVal, p_shot: path
+        });
+        overlay.remove();
+        toastSafe("تم استلام طلبك ✓ هنراجعه ونضيف الرصيد");
+        screenEuroTopup();
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "إرسال الطلب";
+        const msg = String((err && err.message) || "");
+        toastSafe(msg.includes("too_many_pending") ? "عندك ٣ طلبات معلقة، استنى لحد ما نراجعهم" : "مش قادر أبعت الطلب، جرب تاني");
+      }
+    };
+  }
+
+  const statusLabel = (st) => (st === "approved" ? "تمت" : st === "rejected" ? "مرفوض" : "مستني");
+
+  /* ---------- شاشة المالك: طلبات شحن اليورو ---------- */
+  async function screenEuroRequests(status) {
+    if (typeof _origPush === "function") _origPush(screenEuroRequests);
+    ensureStyle();
+    const st = status || "pending";
+    let rows = [];
+    try { rows = await rpc("gg_euro_owner_list", { p_status: st }); }
+    catch (err) { toastSafe("مش قادر أجيب الطلبات"); return; }
+    const list = Array.isArray(rows) ? rows : [];
+    app.innerHTML = `
+  <div class="eu-bg" aria-hidden="true"></div>
+  <div class="eu-head"><h1 class="eu-title">طلبات شحن اليورو</h1><button class="eu-back" id="eu-r-back" type="button">رجوع</button></div>
+  <div class="eu-grp">${st === "pending" ? "مستنية المراجعة" : (st === "approved" ? "تمت الموافقة" : "مرفوضة")} · ${list.length}</div>
+  ${list.length ? list.map((r) => `<div class="eu-row" style="flex-direction:column;align-items:stretch;gap:6px" data-eu-req="${esc(r.id)}">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="eu-row-amt"><b>${money(r.euro)}</b><small>${esc(r.username || "—")} · ${esc(r.player_id || "")} · ${esc(r.price_label || "")}</small></span>
+        <span class="eu-row-go" style="min-width:auto">${esc(statusLabel(r.status))}</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="eu-back" data-eu-shot="${esc(r.shot_path || "")}" style="padding:6px 10px;font-size:11px">صورة التحويل</button>
+        ${r.status === "pending" ? `<button type="button" class="eu-row-go" data-eu-ok="${esc(r.id)}">موافقة</button>
+        <button type="button" class="eu-row-go low" data-eu-no="${esc(r.id)}">رفض</button>` : ""}
+      </div>
+    </div>`).join("") : `<p class="eu-note">مفيش طلبات هنا.</p>`}`;
+    $("eu-r-back").onclick = () => screenEuroTopup();
+    app.querySelectorAll("[data-eu-shot]").forEach((b) => {
+      b.onclick = async () => {
+        const p = b.dataset.euShot;
+        if (!p) { toastSafe("مفيش صورة"); return; }
+        const url = await signedShotUrl(p);
+        if (url) window.open(url, "_blank"); else toastSafe("مش قادر أفتح الصورة");
+      };
+    });
+    const decide = async (id, next) => {
+      try {
+        await rpc("gg_euro_owner_decide", { p_id: id, p_status: next, p_note: "" });
+        toastSafe(next === "approved" ? "اتضاف الرصيد ✓" : "اترفض");
+        screenEuroRequests(st);
+      } catch (_) { toastSafe("مش قادر أنفّذ القرار"); }
+    };
+    app.querySelectorAll("[data-eu-ok]").forEach((b) => { b.onclick = () => decide(b.dataset.euOk, "approved"); });
+    app.querySelectorAll("[data-eu-no]").forEach((b) => { b.onclick = () => decide(b.dataset.euNo, "rejected"); });
+  }
+  window.screenEuroRequests = screenEuroRequests;
+
+  /* ---------- مدخل الشاشة: زرار في شاشة شحن الكوينز ---------- */
+  function injectEntry() {
+    const grid = document.querySelector(".tp-grid");
+    if (!grid || document.getElementById("eu-entry")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "eu-entry";
+    btn.className = "eu-row";
+    btn.style.marginTop = "10px";
+    btn.innerHTML = `<span class="eu-row-amt"><b>شحن اليورو</b><small>بكوينز GG أو تحويل على المحفظة</small></span><span class="eu-row-go">افتح</span>`;
+    btn.onclick = () => screenEuroTopup();
+    const plus = document.getElementById("topup-pass");
+    if (plus && plus.parentNode) plus.parentNode.insertBefore(btn, plus);
+    else grid.parentNode.appendChild(btn);
+  }
+  const origTopup = window.screenTopup;
+  if (typeof origTopup === "function") {
+    window.screenTopup = function () {
+      const r = origTopup.apply(this, arguments);
+      try { injectEntry(); } catch (_) { }
+      return r;
+    };
+  }
+})();

@@ -54,6 +54,7 @@ const SHELL = [
   "./js/05i-quick.js",
   "./js/05j-news.js",
   "./js/05k-points.js",
+  "./js/05l-euro.js",
   "./js/06-game-flow.js",
   "./js/06a-choice-draft.js",
   "./js/06b-coach.js",
