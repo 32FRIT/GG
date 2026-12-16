@@ -17,7 +17,6 @@
 
       /* ================= إعدادات الشحن (عدّل من هنا بس) ================= */
       const TOPUP_WALLET = "01122841726";          /* رقم المحفظة اللي اللاعب بيحوّل عليها الفلوس */
-      const TOPUP_WHATSAPP = "201122841726";       /* رقم الواتساب اللي بتوصله طلبات الشحن (بكود الدولة من غير +) */
       const SEASON_PRO_PRICE = "75 ج.م";           /* سعر ⁦GG plus+⁩ للموسم */
       const TOPUP_PACKS = [                        /* باقات الكوينز: عدّل الأرقام والأسعار براحتك */
         { id: "coins_100k", coins: 100000, price: "25 ج.م" },
@@ -612,37 +611,6 @@
         }
       }
 
-      /* نافذة خطوات الشحن لأي باقة: تحويل على المحفظة، إرسال الطلب واتساب، واستلام كود التفعيل */
-      function showTopupDialog(item) {
-        ensureStyle();
-        document.getElementById("gg-topup-overlay")?.remove();
-        const id = playerId();
-        const name = item.name || `${formatCoins(item.coins)} 🪙`;
-        const requestText = `طلب شحن في لعبة GG\nالباقة: ${name}\nالسعر: ${item.price}\nكود حسابي: ${id}\nرقم عملية التحويل: `;
-        const waUrl = `https://wa.me/${TOPUP_WHATSAPP}?text=${encodeURIComponent(requestText)}`;
-        const overlay = document.createElement("div");
-        overlay.id = "gg-topup-overlay";
-        overlay.className = "pick-overlay sale-overlay";
-        overlay.innerHTML = `<div class="pick-dialog gg-topup-dialog" role="dialog" aria-modal="true">
-      <h2 class="gg-topup-title">شحن ${esc(name)}</h2>
-      <div class="gg-topup-steps">
-        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${esc(item.price)}</b> على رقم المحفظة <b dir="ltr">${esc(TOPUP_WALLET)}</b></p></div>
-        <div class="gg-topup-step"><span>2</span><p>ابعت طلبك على واتساب مع صورة التحويل. كود حسابك: <b dir="ltr">${id}</b></p></div>
-        <div class="gg-topup-step"><span>3</span><p>بعد ما نتأكد من التحويل بنضيف الرصيد لحسابك وهيوصلك إشعار</p></div>
-      </div>
-      <div class="pick-actions">
-        <button class="btn w" id="gg-topup-wa" type="button">إرسال الطلب واتساب 💬</button>
-        <button class="btn g w" id="gg-topup-copy" type="button">نسخ كود حسابي</button>
-        <button class="btn g w" id="gg-topup-close" type="button">إغلاق</button>
-      </div>
-    </div>`;
-        overlay.addEventListener("click", e => { if (e.target === overlay) overlay.remove(); });
-        document.body.appendChild(overlay);
-        overlay.querySelector("#gg-topup-close").onclick = () => overlay.remove();
-        overlay.querySelector("#gg-topup-copy").onclick = () => copyText(id, "كود حسابك اتنسخ ✓");
-        overlay.querySelector("#gg-topup-wa").onclick = () => window.open(waUrl, "_blank");
-      }
-
       /* ---------- كومة الكوينز: نفس عملة اللعبة مركّبة فوق بعض (مفيش صورة جديدة) ---------- */
       const COIN_SRC = "assets/home/gg-coin-512.png";
       /* كومة الكوينز: رصّة بعمق ومنظور زي المرجع — طبقات ورا/وسط/قدام، تراكب، وظل وهايلايت */
@@ -801,7 +769,9 @@
         $("topup-copy-id").onclick = () => copyText(id, "كود حسابك اتنسخ ✓");
         app.querySelectorAll("[data-topup-pack]").forEach(b => b.onclick = () => {
           const pack = TOPUP_PACKS.find(p => p.id === b.dataset.topupPack);
-          if (pack) showTopupDialog(pack);
+          if (!pack) return;
+          /* الطلب بقى جوه اللعبة: شيت زي شيت اليورو (محفظة + كود + صورة تحويل) */
+          if (typeof window.openCoinRequest === "function") window.openCoinRequest(pack);
         });
         $("topup-pass").onclick = () => { if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup"); };
       }

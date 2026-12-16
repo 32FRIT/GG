@@ -192,7 +192,7 @@
       el.querySelector("[data-eu-go]").onclick = (e) => {
         e.stopPropagation();
         if (el.dataset.off !== "0") { goTo(Number(el.dataset.euCard)); return; }
-        if (pack.pay === "coins") buyWithCoins(pack); else openTransferSheet(pack);
+        if (pack.pay === "coins") buyWithCoins(pack); else openTransferSheet({ id: pack.id, kind: "euro", euro: pack.euro, priceLabel: nf(priceOf(pack)) + " ج.م" });
       };
     });
     /* ---------- سحب بالصباع: كارت قدام والباقي بيبين من الجناب ---------- */
@@ -332,18 +332,22 @@
   }
 
   /* ---------- شيت التحويل: رقم المحفظة + كود الحساب + صورة التحويل ---------- */
-  function openTransferSheet(pack) {
+  /* شيت الطلب: بيخدم طلبات اليورو (بالفلوس) وطلبات شحن الكوينز.
+     spec = { id, kind:'euro'|'coins', euro, coins, priceLabel, title } */
+  function openTransferSheet(spec) {
     ensureStyle();
     document.getElementById("gg-euro-sheet")?.remove();
     const signed = !!token();
     const code = (typeof window.playerId === "function" ? window.playerId() : (() => { try { return localStorage.getItem("gg_player_id") || ""; } catch (_) { return ""; } })()) || "";
+    const isCoins = spec.kind === "coins";
+    const title = spec.title || (isCoins ? `شحن ${nf(spec.coins)} GG Coins` : `تحويل لـ ${money(spec.euro)}`);
     const overlay = document.createElement("div");
     overlay.id = "gg-euro-sheet";
     overlay.className = "pick-overlay sale-overlay";
     overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" style="max-width:360px">
-      <h2 class="gg-topup-title">تحويل لـ ${money(pack.euro)}</h2>
+      <h2 class="gg-topup-title">${esc(title)}</h2>
       <div class="gg-topup-steps" style="gap:10px">
-        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${nf(priceOf(pack))} ج.م</b> على رقم المحفظة<br>
+        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${esc(spec.priceLabel)}</b> على رقم المحفظة<br>
           <b dir="ltr" style="display:inline-block;margin-top:5px;font-size:15px">${esc(EURO_CFG.wallet)}</b>
           <button type="button" class="eu-back" id="eu-copy-wallet" style="margin-inline-start:8px;padding:4px 12px;font-size:11px">نسخ</button></p></div>
       </div>
@@ -403,12 +407,13 @@
         const path = await uploadShot(file);
         btn.textContent = "بنسجّل الطلب…";
         await rpc("gg_euro_request", {
-          p_pack: pack.id, p_euro: pack.euro, p_method: "money",
-          p_price: nf(priceOf(pack)) + " ج.م", p_code: codeVal, p_shot: path
+          p_pack: spec.id, p_euro: isCoins ? 0 : spec.euro, p_method: "money",
+          p_price: spec.priceLabel, p_code: codeVal, p_shot: path,
+          p_kind: isCoins ? "coins" : "euro", p_coins: isCoins ? spec.coins : 0
         });
         overlay.remove();
         toastSafe("تم استلام طلبك ✓ هنراجعه ونضيف الرصيد");
-        screenEuroTopup();
+        if (isCoins && typeof screenTopup === "function") screenTopup(); else screenEuroTopup();
       } catch (err) {
         btn.disabled = false; btn.textContent = "إرسال الطلب";
         const msg = String((err && err.message) || "");
@@ -416,6 +421,12 @@
       }
     };
   }
+
+  /* باقات شحن الكوينز (من 05f) بتفتح نفس الشيت بنوع coins */
+  window.openCoinRequest = function (pack) {
+    if (!pack || !pack.coins) return;
+    openTransferSheet({ id: pack.id, kind: "coins", coins: pack.coins, priceLabel: pack.price || "", title: `شحن ${nf(pack.coins)} GG Coins` });
+  };
 
   const statusLabel = (st) => (st === "approved" ? "تمت" : st === "rejected" ? "مرفوض" : "مستني");
 
@@ -434,7 +445,7 @@
   <div class="eu-grp">${st === "pending" ? "مستنية المراجعة" : st === "approved" ? "تمت الموافقة" : st === "rejected" ? "مرفوضة" : "كل الطلبات"} · ${list.length}</div>
   ${list.length ? list.map((r) => `<div class="eu-row" style="flex-direction:column;align-items:stretch;gap:6px" data-eu-req="${esc(r.id)}">
       <div style="display:flex;align-items:center;gap:8px">
-        <span class="eu-row-amt"><b>${money(r.euro)}</b><small><b style="color:#eafff3">${esc(r.username || "لاعب")}</b> · ${esc(r.player_id || "")}</small><small>${r.method === "money" ? "تحويل بالفلوس" : "GG Coins"} · ${esc(r.price_label || "")}</small></span>
+        <span class="eu-row-amt"><b>${r.kind === "coins" ? nf(r.coins) + " GG Coins" : money(r.euro)}</b><small><b style="color:#eafff3">${esc(r.username || "لاعب")}</b> · ${esc(r.player_id || "")}</small><small>${r.kind === "coins" ? "شحن كوينز" : "تحويل يورو"} · ${esc(r.price_label || "")}</small></span>
         <span class="eu-row-go" style="min-width:auto">${esc(statusLabel(r.status))}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${r.note ? `<span class="eu-badge" style="position:static">${esc(r.note)}</span>` : ""}
