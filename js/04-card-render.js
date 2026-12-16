@@ -1278,7 +1278,13 @@
    الوش نفسه فيه الإطار الفضي المزدوج وزخرفة الأركان والنافذة بشواطها المنحنية وشعار GG
    والنوتش. الكود بيرسم: التقييم والمركز فوق شمال جوه الإطار، تاب «أيقون» في النوتش،
    الاسم تحته، و٤ أرقام تحت بفواصل رأسية — بنفس أماكن مرجع طارق بالمليمتر. */
-.fc.shield-card.r-icon .shf-alts{display:none}
+/* المراكز البديلة (لحد ٣): شيبس صغيرة جنب بعض تحت المركز على الشمال —
+   نفس لغة الكارت: خلفية غامقة وحد فضي رفيع ونص أبيض، ومش بتلمس التقييم ولا الصورة */
+.fc.shield-card.r-icon .shf-alts{left:8.2%;right:auto;top:34.2%;flex-direction:row;align-items:center;gap:1.4cqw}
+.fc.shield-card.r-icon .shf-alts span{width:auto;height:auto;min-width:0;padding:.75cqw 1.8cqw;border-radius:1.1cqw;
+  background:linear-gradient(180deg,rgba(20,24,30,.92) 0%,rgba(8,10,14,.92) 100%);
+  border:.22cqw solid rgba(226,231,240,.85);color:#fff;font-size:3.4cqw;font-weight:800;line-height:1.05;
+  letter-spacing:.04em;box-shadow:0 .18cqw .45cqw rgba(0,0,0,.5)}
 .fc.shield-card.r-icon .shf-rating{left:5.4%;top:16.9%;font-size:17cqw;
   background:none;color:#fff;-webkit-text-fill-color:#fff;
   text-shadow:0 .1cqw .18cqw rgba(0,0,0,.55),0 .45cqw .9cqw rgba(0,0,0,.5)}
@@ -1286,22 +1292,22 @@
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
 .fc.shield-card .shf-tab{display:none}
 .fc.shield-card.r-icon .shf-tab{display:flex;align-items:center;justify-content:center;gap:2.4cqw;
-  position:absolute;left:27.3%;width:44.2%;top:80.6%;height:3.8%;z-index:3;direction:rtl}
+  position:absolute;left:27.3%;width:44.2%;top:80.5%;height:3.9%;z-index:3;direction:rtl}
 .fc.shield-card.r-icon .shf-tab i{flex:1 1 0;height:.34cqw;border-radius:1px;
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
 .fc.shield-card.r-icon .shf-tab i:last-child{background:linear-gradient(270deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
-.fc.shield-card.r-icon .shf-tab b{font-size:5.5cqw;font-weight:900;line-height:1;color:#fff;letter-spacing:.02em;
+.fc.shield-card.r-icon .shf-tab b{font-size:5.4cqw;font-weight:900;line-height:1;color:#fff;letter-spacing:.02em;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5),0 .3cqw .6cqw rgba(0,0,0,.45)}
-.fc.shield-card.r-icon .shf-name{top:84.4%;left:14%;right:14%;font-size:7.9cqw;font-weight:900;color:#fff;
+.fc.shield-card.r-icon .shf-name{top:86.0%;left:13%;right:13%;font-size:6.6cqw;font-weight:900;color:#fff;
   text-shadow:0 .12cqw .2cqw rgba(0,0,0,.6),0 .4cqw .85cqw rgba(0,0,0,.55)}
-.fc.shield-card.r-icon .shf-name.len-2{font-size:6.9cqw}
-.fc.shield-card.r-icon .shf-name.len-3{font-size:5.6cqw}
+.fc.shield-card.r-icon .shf-name.len-2{font-size:6.0cqw}
+.fc.shield-card.r-icon .shf-name.len-3{font-size:5.0cqw}
 /* الأرقام في مرجع طارق على سطر واحد: التسمية قبل الرقم (DEF 45) مش فوقه */
-.fc.shield-card.r-icon .shf-stats .st{top:91.2%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
-.fc.shield-card.r-icon .shf-stats .st b{font-size:5.2cqw;color:#fff;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55)}
-.fc.shield-card.r-icon .shf-stats .st i{font-size:4.6cqw;color:#efefea;margin-top:0;letter-spacing:.01em;
+.fc.shield-card.r-icon .shf-stats .st{top:92.2%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:4.6cqw;color:#fff;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-icon .shf-stats .st i{font-size:4.1cqw;color:#efefea;margin-top:0;letter-spacing:.01em;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5)}
-.fc.shield-card.r-icon .shf-stats .sep{top:91.6%;height:3.4%;
+.fc.shield-card.r-icon .shf-stats .sep{top:92.4%;height:3.0%;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.85),rgba(255,255,255,.2))}
 .fc.shield-card.r-icon .shf-logos{left:84.4%;top:77%;gap:0}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:10.6cqw;height:6.6cqw;border-radius:.7cqw;
