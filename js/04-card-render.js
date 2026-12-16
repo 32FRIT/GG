@@ -832,161 +832,171 @@
     const SHIELD_PHOTO_EDGE = new Set(["Garrincha", "Ashley Cole", "Alessandro Nesta", "Bobby Moore", "George Best", "Alan Shearer", "Didier Drogba", "Emilio Butragueño", "Gabriel Batistuta", "Marcel Desailly", "Franck Ribéry", "Juan Román Riquelme", "Maicon", "Emmanuel Petit", "Sol Campbell", "George Weah", "Wesley Sneijder", "Jay-Jay Okocha", "Jürgen Klinsmann"]);
     /* صور فيها حاجة زيادة على الحافة (قميص/جوانتي) بنقطعها ببيضاوي ناعم في الكورنر */
     const SHIELD_PHOTO_SOFT = new Set(["Kenny Dalglish"]);
+    /* ===== خريطة قصّ صورة كارت الأيقونة — قالب طارق (16 ديسمبر 2026) =====
+       شباك الصورة في القالب بقى بعرض الكارت تقريبًا (6.35% لـ93.85% أفقيًا،
+       4.2% لـ83.8% رأسيًا)، فكل القيم دي محسوبة من ملفات الصور نفسها على الشباك الجديد:
+       أعلى نقطة في صورة كل لاعب بتقع على 5.5% من ارتفاع الكارت — يعني مفيش راس بتتقص
+       من فوق ومفيش لاعب راسه طالعة واطية أو نازلة — والعرض = نسبة الكادر القديمة ×2.15
+       عشان أحجام الرؤوس تفضل زي ما هي متساوية بين كل الـ158 أيقونة. */
     const SHIELD_PHOTO_FIT_ICON = {
-      "Ronaldinho": { left: "-113.71%", top: "21.45%", width: "253.62%" },
-      "Zinedine Zidane": { left: "-110.24%", top: "14.00%", width: "228.41%" },
-      "Steven Gerrard": { left: "-58.52%", top: "-7.28%", width: "228.21%" },
-      "Gianluigi Buffon": { left: "-51.69%", top: "-5.05%", width: "186.23%" },
-      "Jay-Jay Okocha": { left: "-26.04%", top: "-4.77%", width: "185.18%" },
-      "Sergio Busquets": { left: "-40.24%", top: "-3.34%", width: "176.99%" },
-      "Adriano": { left: "-37.32%", top: "-3.90%", width: "172.57%" },
-      "Pelé": { left: "-41.06%", top: "-41.93%", width: "164.46%" },
-      "Marco van Basten": { left: "-26.09%", top: "-1.68%", width: "157.81%" },
-      "Sergio Ramos": { left: "-17.77%", top: "-0.22%", width: "153.13%" },
-      "Wayne Rooney": { left: "-23.95%", top: "-0.17%", width: "152.42%" },
-      "Sol Campbell": { left: "-5.80%", top: "10.00%", width: "150.00%" },
-      "Luís Figo": { left: "-23.32%", top: "-0.38%", width: "149.69%" },
-      "Iniesta": { left: "-20.66%", top: "0.03%", width: "148.01%" },
-      "Mesut Özil": { left: "-8.38%", top: "-1.38%", width: "144.98%" },
-      "Garrincha": { left: "1.02%", top: "-1.65%", width: "141.23%" },
-      "Raúl": { left: "-23.15%", top: "1.62%", width: "138.39%" },
-      "Ricardo Kaká": { left: "-23.85%", top: "1.41%", width: "138.05%" },
-      "Jordi Alba": { left: "-10.51%", top: "-0.56%", width: "137.32%" },
-      "Xavi Hernández": { left: "-28.10%", top: "-0.48%", width: "137.30%" },
-      "Gonzalo Higuaín": { left: "-18.41%", top: "-0.42%", width: "134.66%" },
-      "Thierry Henry": { left: "-29.69%", top: "-0.01%", width: "133.38%" },
-      "Emmanuel Petit": { left: "-16.90%", top: "-0.21%", width: "131.44%" },
-      "Wesley Sneijder": { left: "-14.65%", top: "0.42%", width: "130.87%" },
-      "Gareth Bale": { left: "-15.04%", top: "0.13%", width: "130.44%" },
-      "Andriy Shevchenko": { left: "-24.18%", top: "1.36%", width: "130.00%" },
-      "Carlos Alberto": { left: "-16.43%", top: "0.24%", width: "129.72%" },
-      "Arjen Robben": { left: "-21.20%", top: "0.60%", width: "129.14%" },
-      "Javier Mascherano": { left: "-14.49%", top: "0.78%", width: "127.45%" },
-      "Toni Kroos": { left: "-16.19%", top: "1.36%", width: "127.45%" },
-      "Ashley Cole": { left: "-17.30%", top: "2.21%", width: "126.67%" },
-      "Alessandro Nesta": { left: "-15.09%", top: "14.00%", width: "126.58%" },
-      "Karim Benzema": { left: "-12.15%", top: "0.95%", width: "125.97%" },
-      "Zlatan Ibrahimović": { left: "-13.37%", top: "0.99%", width: "125.57%" },
-      "Maicon": { left: "-12.25%", top: "1.03%", width: "125.00%" },
-      "George Weah": { left: "-15.29%", top: "1.07%", width: "124.60%" },
-      "Javier Zanetti": { left: "-6.82%", top: "1.07%", width: "124.60%" },
-      "Cha Bum Kun": { left: "-10.18%", top: "2.53%", width: "124.37%" },
-      "Hristo Stoichkov": { left: "-10.09%", top: "0.87%", width: "123.81%" },
-      "Frank Lampard": { left: "-11.96%", top: "0.91%", width: "123.42%" },
-      "Emilio Butragueño": { left: "-10.20%", top: "1.24%", width: "123.03%" },
-      "Miroslav Klose": { left: "-10.53%", top: "0.81%", width: "123.03%" },
-      "Franco Baresi": { left: "-10.02%", top: "2.42%", width: "122.99%" },
-      "Franck Ribéry": { left: "-10.97%", top: "1.03%", width: "122.26%" },
-      "Hossam Hassan": { left: "-10.28%", top: "2.36%", width: "121.95%" },
-      "Hernán Crespo": { left: "-11.18%", top: "1.21%", width: "121.88%" },
-      "Raphaël Varane": { left: "-10.37%", top: "1.21%", width: "121.88%" },
-      "Alfredo Di Stéfano": { left: "-15.97%", top: "0.94%", width: "121.57%" },
-      "David Beckham": { left: "-11.56%", top: "1.25%", width: "121.50%" },
-      "Bobby Moore": { left: "-10.22%", top: "0.57%", width: "120.79%" },
-      "Peter Schmeichel": { left: "-8.02%", top: "1.37%", width: "120.37%" },
-      "Cafu": { left: "-11.80%", top: "0.98%", width: "120.11%" },
-      "Oliver Kahn": { left: "-9.06%", top: "3.29%", width: "119.99%" },
-      "Rivellino": { left: "3.00%", top: "2.25%", width: "119.77%" },
-      "Dani Alves": { left: "-12.34%", top: "1.49%", width: "119.27%" },
-      "Carlos Tévez": { left: "-11.27%", top: "1.39%", width: "118.90%" },
-      "Geoff Hurst": { left: "-9.91%", top: "1.34%", width: "118.64%" },
-      "Rio Ferdinand": { left: "-9.90%", top: "1.43%", width: "118.54%" },
-      "Marcel Desailly": { left: "-7.59%", top: "1.87%", width: "118.18%" },
-      "Andrea Pirlo": { left: "-7.81%", top: "2.32%", width: "117.98%" },
-      "John Barnes": { left: "-9.07%", top: "1.64%", width: "117.82%" },
-      "Michael Ballack": { left: "-10.01%", top: "1.64%", width: "117.82%" },
-      "Francesco Totti": { left: "-8.81%", top: "1.68%", width: "117.47%" },
-      "Alan Shearer": { left: "-4.27%", top: "1.54%", width: "117.31%" },
-      "Fabio Cannavaro": { left: "-8.25%", top: "1.58%", width: "116.96%" },
-      "Lúcio": { left: "-11.94%", top: "3.66%", width: "115.68%" },
-      "Ahmed Hassan": { left: "-8.23%", top: "1.76%", width: "115.38%" },
-      "Clarence Seedorf": { left: "-6.38%", top: "2.03%", width: "115.38%" },
-      "Fernando Torres": { left: "-14.65%", top: "1.86%", width: "115.11%" },
-      "David Villa": { left: "-10.64%", top: "1.70%", width: "114.71%" },
-      "Essam El Hadary": { left: "-7.49%", top: "2.00%", width: "114.52%" },
-      "Gerard Piqué": { left: "13.86%", top: "1.87%", width: "114.37%" },
-      "Mohamed Aboutrika": { left: "2.88%", top: "2.00%", width: "114.37%" },
-      "Eusébio": { left: "-5.57%", top: "2.17%", width: "114.04%" },
-      "Mohamed Elneny": { left: "-5.88%", top: "2.04%", width: "114.04%" },
-      "Lilian Thuram": { left: "2.73%", top: "1.51%", width: "113.95%" },
-      "Schweinsteiger": { left: "-6.85%", top: "2.07%", width: "113.70%" },
-      "Yaya Touré": { left: "-6.09%", top: "2.07%", width: "113.70%" },
-      "Eric Cantona": { left: "-6.31%", top: "2.63%", width: "113.37%" },
-      "Gheorghe Hagi": { left: "-6.16%", top: "2.11%", width: "113.37%" },
-      "Michael Owen": { left: "-7.06%", top: "1.84%", width: "113.37%" },
-      "Johan Cruyff": { left: "-9.14%", top: "1.93%", width: "112.83%" },
-      "Xabi Alonso": { left: "-6.58%", top: "2.30%", width: "112.72%" },
-      "Edgar Davids": { left: "-6.20%", top: "2.08%", width: "112.39%" },
-      "Patrick Kluivert": { left: "-6.50%", top: "1.95%", width: "112.39%" },
-      "Michel Platini": { left: "-5.06%", top: "1.86%", width: "112.07%" },
-      "Juan Román Riquelme": { left: "-7.59%", top: "3.22%", width: "112.02%" },
-      "Dunga": { left: "-6.17%", top: "2.15%", width: "111.75%" },
-      "Gianluca Zambrotta": { left: "-6.02%", top: "2.15%", width: "111.75%" },
-      "Jürgen Klinsmann": { left: "-0.96%", top: "2.34%", width: "111.11%" },
-      "Ronaldo": { left: "-5.82%", top: "14.00%", width: "111.09%" },
-      "Bobby Charlton": { left: "9.61%", top: "2.79%", width: "110.33%" },
-      "Romário": { left: "-5.01%", top: "2.57%", width: "110.17%" },
-      "Nemanja Vidić": { left: "-4.28%", top: "2.32%", width: "110.02%" },
-      "Ian Wright": { left: "-3.27%", top: "3.52%", width: "109.78%" },
-      "David Silva": { left: "-2.51%", top: "2.25%", width: "109.55%" },
-      "John Terry": { left: "-4.99%", top: "2.38%", width: "109.40%" },
-      "Eden Hazard": { left: "-4.62%", top: "2.54%", width: "109.24%" },
-      "Roy Keane": { left: "-4.62%", top: "2.54%", width: "109.24%" },
-      "Ivan Rakitić": { left: "-24.44%", top: "2.57%", width: "108.94%" },
-      "Paul Scholes": { left: "-5.12%", top: "2.57%", width: "108.94%" },
-      "Didier Drogba": { left: "-4.68%", top: "3.52%", width: "108.79%" },
-      "Michaël Essien": { left: "-3.30%", top: "2.60%", width: "108.64%" },
-      "Petr Čech": { left: "-4.61%", top: "2.60%", width: "108.64%" },
-      "Roberto Carlos": { left: "-2.00%", top: "2.86%", width: "108.50%" },
-      "Robin van Persie": { left: "-4.88%", top: "2.79%", width: "108.03%" },
-      "Edwin van der Sar": { left: "-2.65%", top: "-20.53%", width: "107.88%" },
-      "Sergio Agüero": { left: "-2.00%", top: "2.11%", width: "107.44%" },
-      "Fernando Hierro": { left: "-4.37%", top: "2.25%", width: "107.16%" },
-      "Ronald Koeman": { left: "-1.50%", top: "2.76%", width: "107.14%" },
-      "Lev Yashin": { left: "-0.18%", top: "1.01%", width: "106.81%" },
-      "Cesc Fàbregas": { left: "-2.21%", top: "2.82%", width: "106.56%" },
-      "Laurent Blanc": { left: "-2.94%", top: "2.39%", width: "106.19%" },
-      "Ruud Gullit": { left: "-2.79%", top: "4.15%", width: "105.70%" },
-      "Pedro Rodríguez": { left: "-2.85%", top: "2.91%", width: "105.69%" },
-      "Jean-Pierre Papin": { left: "-17.25%", top: "2.94%", width: "105.41%" },
-      "Robert Pirès": { left: "1.36%", top: "2.89%", width: "104.75%" },
-      "Iker Casillas": { left: "2.77%", top: "4.29%", width: "104.65%" },
-      "Paolo Maldini": { left: "-1.72%", top: "3.41%", width: "103.72%" },
-      "Patrick Vieira": { left: "1.27%", top: "2.83%", width: "102.78%" },
-      "Carles Puyol": { left: "5.84%", top: "4.37%", width: "102.73%" },
-      "Deco": { left: "0.44%", top: "3.02%", width: "102.23%" },
-      "Rivaldo": { left: "2.94%", top: "3.93%", width: "101.70%" },
-      "Ruud van Nistelrooy": { left: "-1.86%", top: "3.10%", width: "101.10%" },
-      "Víctor Valdés": { left: "21.33%", top: "2.00%", width: "100.80%" },
-      "Jairzinho": { left: "1.35%", top: "4.01%", width: "100.59%" },
-      "Davor Šuker": { left: "1.41%", top: "3.07%", width: "100.51%" },
-      "Gerd Müller": { left: "-0.57%", top: "4.36%", width: "100.37%" },
-      "Sócrates": { left: "2.22%", top: "4.50%", width: "100.17%" },
-      "Frank Rijkaard": { left: "1.27%", top: "3.32%", width: "98.92%" },
-      "Philipp Lahm": { left: "4.61%", top: "2.82%", width: "98.19%" },
-      "Hugo Sánchez": { left: "0.13%", top: "4.97%", width: "97.44%" },
-      "Pavel Nedvěd": { left: "4.27%", top: "3.16%", width: "97.30%" },
-      "Dennis Bergkamp": { left: "5.15%", top: "5.11%", width: "94.31%" },
-      "Franz Beckenbauer": { left: "7.48%", top: "13.89%", width: "93.92%" },
-      "Diego Armando Maradona": { left: "3.35%", top: "14.00%", width: "93.71%" },
-      "Giorgio Chiellini": { left: "2.85%", top: "4.26%", width: "93.26%" },
-      "Karl-Heinz Rummenigge": { left: "4.72%", top: "3.80%", width: "92.75%" },
-      "Ian Rush": { left: "2.45%", top: "3.25%", width: "92.70%" },
-      "George Best": { left: "1.57%", top: "4.33%", width: "91.65%" },
-      "Zico": { left: "5.56%", top: "4.90%", width: "91.06%" },
-      "Mario Kempes": { left: "2.33%", top: "4.09%", width: "90.67%" },
-      "Michael Laudrup": { left: "4.28%", top: "5.35%", width: "90.51%" },
-      "Roberto Baggio": { left: "4.91%", top: "4.99%", width: "89.58%" },
-      "Gabriel Batistuta": { left: "2.06%", top: "5.05%", width: "89.29%" },
-      "Alessandro Del Piero": { left: "8.76%", top: "4.19%", width: "88.69%" },
-      "Lothar Matthäus": { left: "2.45%", top: "4.26%", width: "88.68%" },
-      "Marcelo": { left: "12.76%", top: "5.05%", width: "88.05%" },
-      "Samuel Eto'o": { left: "3.91%", top: "4.22%", width: "87.49%" },
-      "Mohamed Barakat": { left: "9.45%", top: "4.72%", width: "85.24%" },
-      "Gennaro Gattuso": { left: "-4.90%", top: "3.49%", width: "84.50%" },
-      "Pepe": { left: "6.77%", top: "4.75%", width: "83.72%" },
-      "Kenny Dalglish": { left: "-8.00%", top: "-12.00%", width: "110.60%" },
-      "Ferenc Puskás": { left: "20.44%", top: "4.71%", width: "59.50%" }
+      "Diego Armando Maradona": { left: "-2.17%", top: "1.63%", width: "104.42%" },
+      "Pelé": { left: "-46.72%", top: "-51.19%", width: "183.26%" },
+      "Ronaldo": { left: "-12.13%", top: "1.63%", width: "123.79%" },
+      "Zinedine Zidane": { left: "-103.57%", top: "1.63%", width: "254.51%" },
+      "Ronaldinho": { left: "-112.41%", top: "1.63%", width: "282.61%" },
+      "Franz Beckenbauer": { left: "0.13%", top: "1.63%", width: "104.65%" },
+      "Garrincha": { left: "-16.61%", top: "-12.97%", width: "157.37%" },
+      "Johan Cruyff": { left: "-14.49%", top: "-9.64%", width: "125.72%" },
+      "Paolo Maldini": { left: "-7.78%", top: "-8.26%", width: "115.57%" },
+      "Ashley Cole": { left: "-22.91%", top: "-9.5%", width: "141.15%" },
+      "Bobby Charlton": { left: "-3.1%", top: "-8.83%", width: "122.94%" },
+      "Ferenc Puskás": { left: "16.84%", top: "-7.04%", width: "66.3%" },
+      "Gerd Müller": { left: "-6.22%", top: "-7.47%", width: "111.84%" },
+      "Gianluigi Buffon": { left: "-58.84%", top: "-16.36%", width: "207.51%" },
+      "Iniesta": { left: "-30.62%", top: "-11.41%", width: "164.93%" },
+      "Iniesta": { left: "-30.62%", top: "-11.41%", width: "164.93%" },
+      "Cafu": { left: "-17.98%", top: "-10.52%", width: "133.84%" },
+      "Carlos Alberto": { left: "-23.23%", top: "-11.21%", width: "144.55%" },
+      "Franco Baresi": { left: "-17.75%", top: "-9.3%", width: "137.05%" },
+      "Marco van Basten": { left: "-36.37%", top: "-12.52%", width: "175.85%" },
+      "Alessandro Nesta": { left: "-21.62%", top: "1.63%", width: "141.05%" },
+      "Oliver Kahn": { left: "-16.39%", top: "-8.48%", width: "133.7%" },
+      "Sergio Busquets": { left: "-49.66%", top: "-14.55%", width: "197.22%" },
+      "Sergio Busquets": { left: "-49.66%", top: "-14.55%", width: "197.22%" },
+      "Sergio Ramos": { left: "-30.35%", top: "-11.64%", width: "170.63%" },
+      "Roberto Baggio": { left: "-0.16%", top: "-6.88%", width: "99.82%" },
+      "Cha Bum Kun": { left: "-18.22%", top: "-9.2%", width: "138.58%" },
+      "Pepe": { left: "2.46%", top: "-7%", width: "93.29%" },
+      "Roberto Carlos": { left: "-9.24%", top: "-8.89%", width: "120.9%" },
+      "Ruud Gullit": { left: "-8.93%", top: "-7.56%", width: "117.78%" },
+      "Xavi Hernández": { left: "-31.96%", top: "-11.88%", width: "152.99%" },
+      "Xavi Hernández": { left: "-31.96%", top: "-11.88%", width: "152.99%" },
+      "Zico": { left: "-0.19%", top: "-6.86%", width: "101.47%" },
+      "Zlatan Ibrahimović": { left: "-19.68%", top: "-10.52%", width: "139.92%" },
+      "Alessandro Del Piero": { left: "2.28%", top: "-7.53%", width: "98.83%" },
+      "Andrea Pirlo": { left: "-15.13%", top: "-9.4%", width: "131.46%" },
+      "Bobby Moore": { left: "-17.31%", top: "-11.05%", width: "134.59%" },
+      "Iker Casillas": { left: "-5.51%", top: "-7.43%", width: "116.61%" },
+      "Dennis Bergkamp": { left: "-1.31%", top: "-6.67%", width: "105.09%" },
+      "George Best": { left: "-2.63%", top: "-7.39%", width: "102.12%" },
+      "Ricardo Kaká": { left: "-29.74%", top: "-10.26%", width: "153.83%" },
+      "Kenny Dalglish": { left: "-13.24%", top: "1.63%", width: "123.24%" },
+      "Karl-Heinz Rummenigge": { left: "-1.13%", top: "-7.89%", width: "103.35%" },
+      "Lothar Matthäus": { left: "-1.32%", top: "-7.57%", width: "98.81%" },
+      "Luís Figo": { left: "-32.59%", top: "-11.79%", width: "166.8%" },
+      "Raúl": { left: "-29.43%", top: "-9.92%", width: "154.21%" },
+      "Rivaldo": { left: "-4.57%", top: "-7.88%", width: "113.32%" },
+      "Rivellino": { left: "-9.44%", top: "-9.33%", width: "133.46%" },
+      "Toni Kroos": { left: "-22.53%", top: "-10.3%", width: "142.02%" },
+      "Wayne Rooney": { left: "-33.69%", top: "-11.6%", width: "169.84%" },
+      "Alan Shearer": { left: "-12.92%", top: "-10.01%", width: "130.72%" },
+      "Andriy Shevchenko": { left: "-27.56%", top: "-10.16%", width: "144.86%" },
+      "Fabio Cannavaro": { left: "-15.1%", top: "-9.97%", width: "130.33%" },
+      "Carles Puyol": { left: "-3.3%", top: "-7.35%", width: "114.47%" },
+      "Didier Drogba": { left: "-10.85%", top: "-8.26%", width: "121.22%" },
+      "Emilio Butragueño": { left: "-17.86%", top: "-10.42%", width: "137.09%" },
+      "Eric Cantona": { left: "-13.02%", top: "-9.11%", width: "126.33%" },
+      "Francesco Totti": { left: "-15.56%", top: "-10.01%", width: "130.9%" },
+      "Frank Lampard": { left: "-18.98%", top: "-10.6%", width: "137.53%" },
+      "Gabriel Batistuta": { left: "-1.71%", top: "-6.63%", width: "99.49%" },
+      "Hristo Stoichkov": { left: "-18.01%", top: "-10.5%", width: "137.96%" },
+      "Hugo Sánchez": { left: "-5.03%", top: "-6.9%", width: "108.58%" },
+      "Jairzinho": { left: "-5.18%", top: "-7.59%", width: "112.09%" },
+      "Javier Zanetti": { left: "-16.36%", top: "-10.58%", width: "138.84%" },
+      "Jean-Pierre Papin": { left: "-16.35%", top: "-8.7%", width: "117.46%" },
+      "Lilian Thuram": { left: "-8.36%", top: "-10.16%", width: "126.97%" },
+      "Lúcio": { left: "-16.87%", top: "-8.13%", width: "128.9%" },
+      "Marcelo": { left: "4.61%", top: "-6.72%", width: "98.11%" },
+      "Marcel Desailly": { left: "-15.06%", top: "-9.69%", width: "131.69%" },
+      "Peter Schmeichel": { left: "-16.07%", top: "-10.16%", width: "134.13%" },
+      "Paul Scholes": { left: "-11.14%", top: "-9.04%", width: "121.39%" },
+      "Pavel Nedvěd": { left: "-2.62%", top: "-8.37%", width: "108.42%" },
+      "Philipp Lahm": { left: "-2.7%", top: "-8.69%", width: "109.41%" },
+      "Ruud van Nistelrooy": { left: "-7.15%", top: "-8.54%", width: "112.65%" },
+      "Samuel Eto'o": { left: "-0.16%", top: "-7.5%", width: "97.49%" },
+      "Sergio Agüero": { left: "-8.95%", top: "-9.01%", width: "119.72%" },
+      "Sócrates": { left: "-4.57%", top: "-7.34%", width: "111.62%" },
+      "Rio Ferdinand": { left: "-16.48%", top: "-10.11%", width: "132.09%" },
+      "Schweinsteiger": { left: "-13.42%", top: "-9.51%", width: "126.69%" },
+      "Ronald Koeman": { left: "-9.13%", top: "-8.87%", width: "119.38%" },
+      "Roy Keane": { left: "-10.94%", top: "-9.07%", width: "121.72%" },
+      "David Beckham": { left: "-18.23%", top: "-10.27%", width: "135.39%" },
+      "Edwin van der Sar": { left: "-2.35%", top: "-30.86%", width: "120.21%" },
+      "Fernando Hierro": { left: "-10.23%", top: "-9.47%", width: "119.41%" },
+      "Franck Ribéry": { left: "-18.09%", top: "-10.48%", width: "136.23%" },
+      "Gareth Bale": { left: "-22.64%", top: "-11.32%", width: "145.35%" },
+      "Geoff Hurst": { left: "-16.51%", top: "-10.18%", width: "132.2%" },
+      "Gheorghe Hagi": { left: "-12.94%", top: "-9.6%", width: "126.33%" },
+      "Thierry Henry": { left: "-31.81%", top: "-11.45%", width: "148.62%" },
+      "Giorgio Chiellini": { left: "-2.34%", top: "-7.57%", width: "103.92%" },
+      "Juan Román Riquelme": { left: "-13.39%", top: "-8.54%", width: "124.82%" },
+      "Laurent Blanc": { left: "-9.15%", top: "-9.21%", width: "118.33%" },
+      "Maicon": { left: "-19.57%", top: "-10.62%", width: "139.29%" },
+      "Mario Kempes": { left: "-1.93%", top: "-7.62%", width: "101.03%" },
+      "Michael Laudrup": { left: "-0.78%", top: "-6.44%", width: "100.85%" },
+      "Michael Owen": { left: "-12.88%", top: "-9.6%", width: "126.33%" },
+      "Miroslav Klose": { left: "-18.05%", top: "-10.56%", width: "137.09%" },
+      "Patrick Vieira": { left: "-5.82%", top: "-8.92%", width: "114.53%" },
+      "Petr Čech": { left: "-10.77%", top: "-9.01%", width: "121.06%" },
+      "Raphaël Varane": { left: "-17.65%", top: "-10.31%", width: "135.81%" },
+      "Robin van Persie": { left: "-10.76%", top: "-8.84%", width: "120.38%" },
+      "Steven Gerrard": { left: "-73.99%", top: "-18.48%", width: "254.29%" },
+      "Claude Makélélé": { left: "-13.52%", top: "-9.53%", width: "126.97%" },
+      "Fernando Torres": { left: "-18.09%", top: "-9.71%", width: "128.27%" },
+      "Ian Rush": { left: "-2.41%", top: "-8.29%", width: "103.29%" },
+      "Robert Pirès": { left: "-6.3%", top: "-8.86%", width: "116.72%" },
+      "Gennaro Gattuso": { left: "-4.23%", top: "-8.17%", width: "94.16%" },
+      "Michaël Essien": { left: "-10.02%", top: "-9.01%", width: "121.06%" },
+      "Dunga": { left: "-12.5%", top: "-9.44%", width: "124.52%" },
+      "Emmanuel Petit": { left: "-23.97%", top: "-11.64%", width: "146.46%" },
+      "Frank Rijkaard": { left: "-4.77%", top: "-8.45%", width: "110.23%" },
+      "Xabi Alonso": { left: "-13%", top: "-9.41%", width: "125.6%" },
+      "Yaya Touré": { left: "-12.99%", top: "-9.63%", width: "126.69%" },
+      "Nemanja Vidić": { left: "-10.95%", top: "-9.28%", width: "122.59%" },
+      "Sol Campbell": { left: "-22.66%", top: "-12.41%", width: "167.14%" },
+      "Gianluca Zambrotta": { left: "-12.42%", top: "-9.44%", width: "124.52%" },
+      "John Barnes": { left: "-15.81%", top: "-9.91%", width: "131.29%" },
+      "Hernán Crespo": { left: "-18.11%", top: "-10.31%", width: "135.81%" },
+      "Ian Wright": { left: "-10.31%", top: "-8.26%", width: "122.33%" },
+      "Cesc Fàbregas": { left: "-8.83%", top: "-8.81%", width: "118.74%" },
+      "Arjen Robben": { left: "-25.53%", top: "-11.02%", width: "143.9%" },
+      "Davor Šuker": { left: "-5.12%", top: "-8.69%", width: "112%" },
+      "Ahmed Hassan": { left: "-14.66%", top: "-9.8%", width: "128.57%" },
+      "Alfredo Di Stéfano": { left: "-20.67%", top: "-10.56%", width: "135.46%" },
+      "David Silva": { left: "-9.82%", top: "-9.22%", width: "122.07%" },
+      "Gerard Piqué": { left: "-0.82%", top: "-9.7%", width: "127.44%" },
+      "Eusébio": { left: "-12.95%", top: "-9.54%", width: "127.07%" },
+      "Jordi Alba": { left: "-22.16%", top: "-11.97%", width: "153.01%" },
+      "George Weah": { left: "-21.2%", top: "-10.58%", width: "138.84%" },
+      "Hossam Hassan": { left: "-17.62%", top: "-9.36%", width: "135.89%" },
+      "Lev Yashin": { left: "-7.74%", top: "-10.5%", width: "119.02%" },
+      "Mohamed Barakat": { left: "3.51%", top: "-7.03%", width: "94.98%" },
+      "Romário": { left: "-11.41%", top: "-9.16%", width: "122.76%" },
+      "Víctor Valdés": { left: "6.81%", top: "-9.57%", width: "112.32%" },
+      "Patrick Kluivert": { left: "-11.69%", top: "-9.5%", width: "125.23%" },
+      "Pedro Rodríguez": { left: "-8.96%", top: "-8.72%", width: "117.77%" },
+      "Wesley Sneijder": { left: "-22.53%", top: "-11.19%", width: "145.83%" },
+      "Mohamed Aboutrika": { left: "-8.04%", top: "-9.57%", width: "127.44%" },
+      "Michel Platini": { left: "-11.96%", top: "-9.35%", width: "124.88%" },
+      "Mesut Özil": { left: "-23.77%", top: "-12.73%", width: "161.55%" },
+      "Jay-Jay Okocha": { left: "-44.03%", top: "-16.11%", width: "206.34%" },
+      "Javier Mascherano": { left: "-21.47%", top: "-10.86%", width: "142.02%" },
+      "Ivan Rakitić": { left: "-22.54%", top: "-9.04%", width: "121.39%" },
+      "Essam El Hadary": { left: "-14.01%", top: "-9.57%", width: "127.61%" },
+      "Dani Alves": { left: "-18.07%", top: "-10.05%", width: "132.9%" },
+      "David Villa": { left: "-14.99%", top: "-9.73%", width: "127.82%" },
+      "Mohamed Elneny": { left: "-12.96%", top: "-9.54%", width: "127.07%" },
+      "Karim Benzema": { left: "-19.23%", top: "-10.69%", width: "140.37%" },
+      "Eden Hazard": { left: "-10.94%", top: "-9.07%", width: "121.72%" },
+      "John Terry": { left: "-11.19%", top: "-9.22%", width: "121.9%" },
+      "Gonzalo Higuaín": { left: "-25.71%", top: "-11.69%", width: "150.05%" },
+      "Michael Ballack": { left: "-16.34%", top: "-9.91%", width: "131.29%" },
+      "Jürgen Klinsmann": { left: "-9.35%", top: "-9.38%", width: "123.81%" },
+      "Adriano": { left: "-46.85%", top: "-15.28%", width: "192.29%" },
+      "Edgar Davids": { left: "-12.69%", top: "-9.5%", width: "125.23%" },
+      "Clarence Seedorf": { left: "-13.61%", top: "-9.67%", width: "128.57%" },
+      "Deco": { left: "-6.14%", top: "-8.62%", width: "113.91%" },
+      "Carlos Tévez": { left: "-17.36%", top: "-10.02%", width: "132.49%" },
     };
     const SHIELD_PHOTO_FIT = {
       /* كروت السبيشال: نفس قاعدة اللجندري (الراس 30.7% من ارتفاع الكارت)،
@@ -1182,9 +1192,10 @@
 /* اللاعب طالع من الاستاد من صدره لفوق، وبيتقطع عند أول شريط الاسم */
 .fc.shield-card .shf-photo{position:absolute;left:25%;width:50%;top:20%;height:47.4%;z-index:2;
   overflow:hidden}
-/* كروت الأيقونة: الصورة بتوصل لشريط الاسم، والتلاشي في آخر 4% بس عشان تندمج في الشريط */
-.fc.shield-card.r-icon .shf-photo{-webkit-mask-image:linear-gradient(to bottom,#000 0 96%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0 96%,transparent 100%)}
+/* كارت الأيقونة على قالب طارق (16 ديسمبر 2026): شباك الصورة بعرض الكارت تقريبًا،
+   وحوافه السفلية مقطوعة بنفس شكل شريط الاسم المحروق في القالب (وسط أعلى وأكتاف مايلة). */
+.fc.shield-card.r-icon .shf-photo{left:6.35%;width:87.5%;top:4.2%;height:79.6%;
+  clip-path:polygon(0 0,100% 0,100% 100%,83.7% 100%,80.2% 95.6%,19.2% 95.6%,15.9% 100%,0 100%)}
 /* صور من غير خلفية شفافة: تلاشي بيضاوي على الحواف بدل مستطيل باين */
 .fc.shield-card.r-icon .shf-photo.pe-edge{-webkit-mask-image:radial-gradient(ellipse 80% 94% at 50% 38%,#000 60%,transparent 100%),linear-gradient(to bottom,#000 0 96%,transparent 100%);
   mask-image:radial-gradient(ellipse 80% 94% at 50% 38%,#000 60%,transparent 100%),linear-gradient(to bottom,#000 0 96%,transparent 100%);
@@ -1263,25 +1274,38 @@
 .fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
 .fc.shield-card.r-legendary .shf-stats .sep{top:73.2%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
-/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
-   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
-   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
-/* كارت الأيقون: العلم هو العنصر الوحيد اللي بيتحط من الداتا في الصف اللي تحت،
-   وجنبه ميدالية محروقة في وش الهيرو (مركزها 357.5..395 افقيا و780.5 راسيا بمقاس 700x945).
-   فالعلم بيتحاذى معاها بالظبط: 40x28، مسافة 17.5، نفس الارتفاع. */
-.fc.shield-card.r-icon .shf-logos{left:42.9%;top:81.1%;gap:2.4cqw}
-.fc.shield-card.r-icon .shf-logos .shf-flag{width:5.7cqw;height:4cqw}
-/* كارت الأيقون: لوحة الاسم المحروقة في الوش من 67.4% لـ81.5%، وفاصلها عند 72.7%.
-   الاسم في الجزء العلوي من اللوحة والأرقام في الجزء السفلي، بمسافة واضحة بينهم. */
-.fc.shield-card.r-icon .shf-name{top:67.6%;left:15%;right:15%;font-size:5.8cqw}
-.fc.shield-card.r-icon .shf-name.len-2{font-size:5.0cqw}
-.fc.shield-card.r-icon .shf-name.len-3{font-size:3.9cqw}
-.fc.shield-card.r-icon .shf-stats .st{top:74.6%}
-.fc.shield-card.r-icon .shf-stats .st b{font-size:5.1cqw}
-.fc.shield-card.r-icon .shf-stats .st i{font-size:1.9cqw;margin-top:.5cqw}
-.fc.shield-card.r-icon .shf-stats .sep{top:75.1%;height:4.4%}
-/* الأيقونة: الموضع تحت التقييم لازم يبقى على مساحة فاضية، والصورة تبدأ بعده */
-.fc.shield-card.r-icon .shf-pos{top:34.6%}
+/* ===== كارت الأيقون على قالب طارق: كل اللي تحت بيتحط من الداتا فوق الوش المحروق =====
+   الوش نفسه فيه الإطار الفضي المزدوج وزخرفة الأركان والنافذة بشواطها المنحنية وشعار GG
+   والنوتش. الكود بيرسم: التقييم والمركز فوق شمال جوه الإطار، تاب «أيقون» في النوتش،
+   الاسم تحته، و٤ أرقام تحت بفواصل رأسية — بنفس أماكن مرجع طارق بالمليمتر. */
+.fc.shield-card.r-icon .shf-alts{display:none}
+.fc.shield-card.r-icon .shf-rating{left:5.4%;top:16.9%;font-size:17cqw;
+  background:none;color:#fff;-webkit-text-fill-color:#fff;
+  text-shadow:0 .1cqw .18cqw rgba(0,0,0,.55),0 .45cqw .9cqw rgba(0,0,0,.5)}
+.fc.shield-card.r-icon .shf-pos{left:8.2%;top:28.6%;font-size:5.9cqw;color:#fff;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
+.fc.shield-card .shf-tab{display:none}
+.fc.shield-card.r-icon .shf-tab{display:flex;align-items:center;justify-content:center;gap:2.4cqw;
+  position:absolute;left:27.3%;width:44.2%;top:80.6%;height:3.8%;z-index:3;direction:rtl}
+.fc.shield-card.r-icon .shf-tab i{flex:1 1 0;height:.34cqw;border-radius:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
+.fc.shield-card.r-icon .shf-tab i:last-child{background:linear-gradient(270deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
+.fc.shield-card.r-icon .shf-tab b{font-size:5.5cqw;font-weight:900;line-height:1;color:#fff;letter-spacing:.02em;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5),0 .3cqw .6cqw rgba(0,0,0,.45)}
+.fc.shield-card.r-icon .shf-name{top:84.4%;left:14%;right:14%;font-size:7.9cqw;font-weight:900;color:#fff;
+  text-shadow:0 .12cqw .2cqw rgba(0,0,0,.6),0 .4cqw .85cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-icon .shf-name.len-2{font-size:6.9cqw}
+.fc.shield-card.r-icon .shf-name.len-3{font-size:5.6cqw}
+/* الأرقام في مرجع طارق على سطر واحد: التسمية قبل الرقم (DEF 45) مش فوقه */
+.fc.shield-card.r-icon .shf-stats .st{top:91.2%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:5.2cqw;color:#fff;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55)}
+.fc.shield-card.r-icon .shf-stats .st i{font-size:4.6cqw;color:#efefea;margin-top:0;letter-spacing:.01em;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5)}
+.fc.shield-card.r-icon .shf-stats .sep{top:91.6%;height:3.4%;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.85),rgba(255,255,255,.2))}
+.fc.shield-card.r-icon .shf-logos{left:84.4%;top:77%;gap:0}
+.fc.shield-card.r-icon .shf-logos .shf-flag{width:10.6cqw;height:6.6cqw;border-radius:.7cqw;
+  border:.2cqw solid rgba(255,255,255,.85);box-shadow:0 .2cqw .5cqw rgba(0,0,0,.45)}
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:78.8%;justify-content:center;gap:.9cqw;align-items:center}
 .fc.shield-card.r-legendary .shf-logos img{height:4.0cqw;width:4.4cqw;object-fit:contain;
   background:#eef2f7;border:.16cqw solid #c8a95f;border-radius:.9cqw;padding:.35cqw;
@@ -1468,6 +1492,8 @@
       const fitCSS = fit ? `left:${fit.left};top:${fit.top};width:${fit.width}` : "";
       /* الأيقونات بس هي اللي أبيض وأسود — اللجندري صورة ملونة زي كارت نيمار المعتمد */
       const bw = x.rarity === "icon" || x.isIcon;
+      /* كارت الأيقون = الوش الجديد (قالب طارق). نفس علم bw بالظبط، بس باسم واضح في اللي جاي. */
+      const iconFace = bw;
       /* كروت السوق بتبعت جزء من الداتا بس، فبنكمّل باقي الحقول من سجل اللاعب الأصلي
          (الدوري مش موجود في سجل اللعبة، فبناخده من ملف الكستوم بلايرز) */
       const rec = Object.assign({}, customPlayerRecord(x.n),
@@ -1492,16 +1518,23 @@
       const silverFace = isSilverFaceCard(x);
       const goldPath = goldFace || silverFace;
       /* الترتيب: لجندري → سبيشال → فضي → جولد → الهيرو العادي */
-      const faceSrc = legend ? SHIELD_FACE.legendary : special ? SHIELD_FACE.special
+      const faceSrc = iconFace ? SHIELD_FACE.icon
+        : legend ? SHIELD_FACE.legendary : special ? SHIELD_FACE.special
         : silverFace ? SHIELD_FACE.silver
         : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
-      /* وشوف الجولد والسبيشال 700x945 (نفس نسبة كارت الدرع)، والهيرو 700x854 زي ما كان */
-      const faceH = (goldPath || special) ? 945 : 854;
+      /* وشوف الجولد والسبيشال 700x945 (نفس نسبة كارت الدرع)، والهيرو 700x854 زي ما كان،
+         ووش الأيقونة (قالب طارق) 700x1050 بنسبة 2:3 زي كارت اللاعب. */
+      const faceH = iconFace ? 1050 : (goldPath || special) ? 945 : 854;
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
-      const st = cardStatsOf(x);
-      const stLabels = ["ATK", "MID", "DEF", "GK"];
-      const stLeft = goldPath ? ["29.6%", "44.1%", "58.4%", "73.1%"] : ["33%", "44.5%", "55.8%", "67%"];
-      const seps = goldPath ? ["36.76%", "51.22%", "65.68%"] : ["38.7%", "50.1%", "61.5%"];
+      const st0 = cardStatsOf(x);
+      /* كارت الأيقونة (قالب طارق، 16 ديسمبر 2026): الأرقام الأربعة بترتيب DEF · MID · ATK · GK
+         زي مرجعه بالحرف، وأعمدة متساوية البُعد تحت شريط الاسم. باقي الكروت زي ما هي. */
+      const st = st0 ? (iconFace ? [st0[2], st0[1], st0[0], st0[3]] : st0) : null;
+      const stLabels = iconFace ? ["DEF", "MID", "ATK", "GK"] : ["ATK", "MID", "DEF", "GK"];
+      const stLeft = iconFace ? ["18.4%", "40.8%", "62.1%", "83.4%"]
+        : goldPath ? ["29.6%", "44.1%", "58.4%", "73.1%"] : ["33%", "44.5%", "55.8%", "67%"];
+      const seps = iconFace ? ["29.6%", "51%", "74%"]
+        : goldPath ? ["36.76%", "51.22%", "65.68%"] : ["38.7%", "50.1%", "61.5%"];
       const statsHTML = st ? `<div class="shf-stats">${st.map((v, i) =>
         `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
         seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
@@ -1511,11 +1544,12 @@
       const leagueFile = (!bw && (legend || goldPath || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${/market-player-card|pack-player-card/.test(String(cls || "")) ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
-  ${photo ? `<div class="shf-photo${bw ? " is-bw" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
+  ${photo ? `<div class="shf-photo${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   <b class="shf-rating">${x.r}</b>
   <div class="shf-pos">${esc(mainPos)}</div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-band"></div>
+  ${iconFace ? `<div class="shf-tab"><i></i><b>أيقون</b><i></i></div>` : ""}
   <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
   ${statsHTML}
   <div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp"${legend ? ` style="${logoH(`assets/flags/${flag}.webp`)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" style="${logoH(leagueFile)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}"${legend ? ` style="${logoH(clubFile)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
