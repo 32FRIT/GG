@@ -393,7 +393,9 @@ html[data-mkd="4"] #market-list .market-item:not(.player-market-card) .market-pr
       if (!target) return;
       event.preventDefault();
       event.stopPropagation();
-      if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
+      /* شحن رصيد الكوينز (اليورو) مش GG Points */
+      if (typeof window.screenTopup === "function") window.screenTopup();
+      else if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
     }, true);
     /* الكروت بتتضاف مع السكرول، فبنعيد التنسيق على اللي جديد. */
     if (window.MutationObserver) {
