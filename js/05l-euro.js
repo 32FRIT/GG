@@ -45,7 +45,8 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const nf = (n) => Number(n || 0).toLocaleString("en-US");
-  const money = (n) => nf(n) + " €";
+  /* اليورو على الشمال: عزل LTR عشان الرمز يفضل قبل الرقم جوه نص عربي */
+  const money = (n) => "\u2066€ " + nf(n) + "\u2069";
   const gg = (n) => nf(n) + " GG Coins";
   const toastSafe = (m) => { try { if (typeof toast === "function") toast(m); } catch (_) { } };
   const session = () => { try { return (window.ggCloud && window.ggCloud.session && window.ggCloud.session()) || null; } catch (_) { return null; } };
@@ -64,8 +65,7 @@
 .eu-back{padding:8px 16px;border-radius:14px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-weight:800;font-size:13px}
 .eu-bk-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .eu-bals{display:flex;gap:9px;margin:0 0 10px}
-.eu-bal{position:relative;flex:1 1 0;min-width:0;height:82px;display:flex;align-items:center;gap:8px;padding:12px;border-radius:20px;overflow:hidden;border:2px solid transparent;background:linear-gradient(148deg,#12523a 0%,#0b3a29 40%,#062018 100%) padding-box,linear-gradient(180deg,#fff2c4 0%,#f3cd63 14%,#c9922a 34%,#8a5f12 56%,#e0b24a 76%,#fbe7a6 92%,#a9761a 100%) border-box;box-shadow:0 0 0 1px rgba(255,236,178,.18),0 12px 26px -16px rgba(0,0,0,.95),0 0 22px rgba(240,193,74,.2),inset 0 1px 0 rgba(255,255,255,.18)}
-.eu-bal.rev{flex-direction:row-reverse}
+.eu-bal{position:relative;flex:1 1 0;min-width:0;height:82px;display:flex;flex-direction:row;direction:rtl;align-items:center;gap:8px;padding:12px;border-radius:20px;overflow:hidden;border:2px solid transparent;background:linear-gradient(148deg,#12523a 0%,#0b3a29 40%,#062018 100%) padding-box,linear-gradient(180deg,#fff2c4 0%,#f3cd63 14%,#c9922a 34%,#8a5f12 56%,#e0b24a 76%,#fbe7a6 92%,#a9761a 100%) border-box;box-shadow:0 0 0 1px rgba(255,236,178,.18),0 12px 26px -16px rgba(0,0,0,.95),0 0 22px rgba(240,193,74,.2),inset 0 1px 0 rgba(255,255,255,.18)}
 .eu-bal::after{content:"";position:absolute;inset:0;border-radius:18px;z-index:0;background:linear-gradient(114deg,transparent 12%,rgba(255,255,255,.14) 26%,rgba(222,255,240,.46) 40%,rgba(255,255,255,.24) 48%,rgba(180,240,215,.10) 56%,transparent 68%);pointer-events:none}
 .eu-bal-col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:1 1 auto}
 .eu-bal-col small{font-size:11px;font-weight:800;color:#9fc7b4;white-space:nowrap}
@@ -194,8 +194,8 @@
   <div class="eu-bg" aria-hidden="true"></div>
   <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="btn g sm" id="eu-back" type="button">رجوع</button></div>
   <div class="eu-bals">
-    <div class="eu-bal rev" title="رصيدك باليورو"><span class="eu-bal-col"><small>رصيدك الحالي</small><b dir="ltr">${nf(guestProgress.coins)}</b></span><span class="eu-coin" aria-hidden="true">€</span></div>
     <div class="eu-bal" title="رصيدك GG Coins"><span class="eu-bal-col"><small>رصيدك الحالي</small><b dir="ltr">${nf(ggBal())}</b></span><span class="eu-coin gg" aria-hidden="true">GG</span></div>
+    <div class="eu-bal" title="رصيدك باليورو"><span class="eu-bal-col"><small>رصيدك الحالي</small><b dir="ltr">${nf(guestProgress.coins)}</b></span><span class="eu-coin" aria-hidden="true">€</span></div>
   </div>
   <div class="eu-grp"><span id="eu-grp-lb">باقة</span><em id="eu-count">${euCard + 1} من ${packs.length}</em></div>
   <div class="eu-deck" id="eu-deck">${packs.map(card).join("")}</div>
