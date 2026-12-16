@@ -62,6 +62,28 @@
 .eu-row-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
 .eu-badge{position:absolute;top:-9px;right:14px;padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
 .eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
+.eu-grp em{font-style:normal;font-size:11px;color:#9fc7b4;font-weight:700;margin-inline-start:auto}
+.eu-deck{position:relative;height:308px;margin:2px 0 0;touch-action:pan-y}
+.eu-card{position:absolute;left:0;right:0;top:16px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.98),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .28s cubic-bezier(.22,.9,.3,1),opacity .28s ease;will-change:transform;opacity:0;pointer-events:none}
+.eu-card[data-off="0"]{opacity:1;pointer-events:auto;z-index:3;transform:none}
+.eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
+.eu-card:not([data-off="0"]){background:linear-gradient(165deg,rgba(22,64,46,.98),rgba(6,28,20,.99))}
+.eu-card[data-off="-1"]{z-index:2;opacity:.85;transform:translateY(-10px) scale(.955)}
+.eu-card[data-off="1"]{z-index:2;opacity:.85;transform:translateY(-20px) scale(.91)}
+.eu-card[data-off="2"]{z-index:1;opacity:.5;transform:translateY(-28px) scale(.87)}
+.eu-card-back{position:absolute;top:12px;inset-inline-start:12px;padding:6px 14px;border-radius:12px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-size:12px;font-weight:800}
+.eu-card-grp{position:absolute;top:14px;inset-inline-end:16px;font-size:11px;font-weight:800;color:#9fc7b4}
+.eu-card-amt{font-size:34px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.eu-card-sub{font-size:13px;color:#bfe3d0;font-weight:800}
+.eu-card-go{margin-top:6px;padding:12px 30px;border-radius:999px;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.eu-card-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
+.eu-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(214,196,128,.55);background:rgba(6,28,20,.92);color:#ffe9a8;font-size:22px;font-weight:900;line-height:1;z-index:5;display:flex;align-items:center;justify-content:center;padding-bottom:3px}
+.eu-arrow.l{inset-inline-start:-6px}
+.eu-arrow.r{inset-inline-end:-6px}
+.eu-arrow[disabled]{opacity:.3}
+.eu-dots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
+.eu-dots i{width:7px;height:7px;border-radius:50%;background:rgba(214,196,128,.3)}
+.eu-dots i.on{background:#f0c14a;box-shadow:0 0 8px rgba(240,193,74,.8)}
 .eu-file{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1px dashed rgba(214,196,128,.55);background:rgba(4,20,14,.6);cursor:pointer}
 .eu-file.picked{border-color:rgba(120,240,180,.7);background:rgba(10,44,30,.75)}
 .eu-file-btn{flex:none;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.55)}
@@ -74,40 +96,88 @@
     document.head.appendChild(st);
   }
 
-  /* ---------- شاشة شحن اليورو ---------- */
+  /* ---------- شاشة شحن اليورو: كروت متراكبة (سحب يمين/شمال زي إشعارات iMessage) ---------- */
+  let euCard = 0;          /* الكارت المفتوح — بيفضل زي ما هو لما نرجع من الشيت */
+  let euBusy = false;      /* بنحرك كارت دلوقتي */
+
   function screenEuroTopup() {
     if (typeof _origPush === "function") _origPush(screenEuroTopup);
     ensureStyle();
-    const signed = !!token();
-    const rows = (pay) => EURO_CFG.packs.filter((p) => p.pay === pay).map((p) => {
+    const packs = EURO_CFG.packs;
+    euCard = Math.max(0, Math.min(packs.length - 1, euCard));
+    const card = (p, i) => {
       const low = p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < p.coins;
       const go = p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
       const sub = p.pay === "coins" ? gg(p.coins) : (p.pricePending ? nf(p.price) + " ج.م · سعر مؤقت" : nf(p.price) + " ج.م");
-      return `<button type="button" class="eu-row${p.badge ? " has-badge" : ""}" data-eu-pack="${esc(p.id)}">
+      const off = i - euCard;
+      return `<div class="eu-card${off === 0 ? " on" : ""}" data-eu-card="${i}" data-off="${off}" data-eu-pack="${esc(p.id)}">
+        <button type="button" class="eu-card-back" data-eu-back="1">رجوع</button>
         ${p.badge ? `<span class="eu-badge">${esc(p.badge)}</span>` : ""}
-        <span class="eu-row-amt"><b>${money(p.euro)}</b><small>${esc(sub)}</small></span>
-        <span class="eu-row-go${low ? " low" : ""}">${go}</span>
-      </button>`;
-    }).join("");
+        <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل بالفلوس"}</span>
+        <b class="eu-card-amt" dir="ltr">${money(p.euro)}</b>
+        <small class="eu-card-sub">${esc(sub)}</small>
+        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1">${go}</span>
+      </div>`;
+    };
+    const active = packs[euCard];
     app.innerHTML = `
   <div class="eu-bg" aria-hidden="true"></div>
   <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="eu-back" id="eu-back" type="button">رجوع</button></div>
   <div class="eu-bal"><b dir="ltr">${nf(guestProgress.coins)} €</b><span>رصيدك الحالي</span></div>
-  <div class="eu-grp">باقات بـ GG Coins</div>
-  ${rows("coins")}
-  <div class="eu-grp">باقات بالفلوس (تحويل)</div>
-  ${rows("money")}
+  <div class="eu-grp"><span id="eu-grp-lb">${active.pay === "coins" ? "باقات بـ GG Coins" : "باقات بالفلوس (تحويل)"}</span><em id="eu-count">${euCard + 1} من ${packs.length}</em></div>
+  <div class="eu-deck" id="eu-deck">
+    ${packs.map(card).join("")}
+    <button type="button" class="eu-arrow l" id="eu-prev" aria-label="السابق">‹</button>
+    <button type="button" class="eu-arrow r" id="eu-next" aria-label="التالي">›</button>
+  </div>
+  <div class="eu-dots" id="eu-dots">${packs.map((_, i) => `<i class="${i === euCard ? "on" : ""}"></i>`).join("")}</div>
   <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
   <button type="button" class="eu-own" id="eu-owner" hidden>طلبات شحن اليورو (مالك)</button>`;
     $("eu-back").onclick = () => (typeof navBack === "function" ? navBack(typeof screenHome === "function" ? screenHome : null) : history.back());
-    app.querySelectorAll("[data-eu-pack]").forEach((btn) => {
-      btn.onclick = () => {
-        const pack = EURO_CFG.packs.find((p) => p.id === btn.dataset.euPack);
-        if (!pack) return;
-        if (pack.pay === "coins") buyWithCoins(pack);
-        else openTransferSheet(pack);
+    const goTo = (i) => {
+      const n = Math.max(0, Math.min(packs.length - 1, i));
+      if (n === euCard) return;
+      euCard = n;
+      screenEuroTopup();
+    };
+    $("eu-prev").onclick = () => goTo(euCard - 1);
+    $("eu-next").onclick = () => goTo(euCard + 1);
+    app.querySelectorAll("[data-eu-back]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); $("eu-back").click(); }; });
+    app.querySelectorAll("[data-eu-card]").forEach((el) => {
+      const pack = packs.find((p) => p.id === el.dataset.euPack);
+      if (!pack) return;
+      el.querySelector("[data-eu-go]").onclick = (e) => {
+        e.stopPropagation();
+        if (el.dataset.off !== "0") { goTo(Number(el.dataset.euCard)); return; }
+        if (pack.pay === "coins") buyWithCoins(pack); else openTransferSheet(pack);
       };
     });
+    /* ---------- السحب ---------- */
+    const deck = $("eu-deck");
+    const activeEl = deck.querySelector('.eu-card[data-off="0"]');
+    let sx = 0, sy = 0, dx = 0, dragging = false;
+    const reset = () => { if (activeEl) activeEl.style.transform = ""; };
+    deck.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".eu-arrow")) return;
+      dragging = true; euBusy = false; sx = e.clientX; sy = e.clientY; dx = 0;
+      if (activeEl) activeEl.style.transition = "none";
+    });
+    deck.addEventListener("pointermove", (e) => {
+      if (!dragging || !activeEl) return;
+      dx = e.clientX - sx;
+      if (Math.abs(e.clientX - sx) < Math.abs(e.clientY - sy) && Math.abs(dx) < 8) return;
+      activeEl.style.transform = `translateX(${dx}px) rotate(${(dx / 40).toFixed(2)}deg)`;
+    });
+    const finish = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (activeEl) { activeEl.style.transition = ""; activeEl.style.transform = ""; }
+      if (Math.abs(dx) > 55) goTo(dx < 0 ? euCard + 1 : euCard - 1);
+      dx = 0;
+    };
+    deck.addEventListener("pointerup", finish);
+    deck.addEventListener("pointercancel", finish);
+    deck.addEventListener("pointerleave", finish);
     /* زر المالك بيظهر بس لو السيرفر قال إن الحساب مالك */
     if (token()) {
       rpc("gg_is_owner", {}).then((ok) => {
