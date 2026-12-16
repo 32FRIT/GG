@@ -30,9 +30,10 @@
         new Set(alt).size === alt.length &&
         /* الكارت الجديد بيترسم من الداتا، فمسموح اللاعب يبقى من غير ملف كارت قديم
            بشرط يكون له id ثابت (هوية الملكية) */
-        (art
-          ? art.startsWith("./assets/custom-cards/") && !art.includes("..") && /\.webp$/i.test(art)
-          : typeof player.id === "string" && player.id.trim().length > 0);
+        /* الآرت بقى اختياري: الكارت بيترسم من الداتا، واللاعب اللي ملف آرته ناقص
+           بيتعرض بصورته المقطوعة (وش الدرع) بدل ما يتشال من اللعبة خالص.
+           لو فيه آرت لازم يكون مسار سليم جوه مجلد الكروت. */
+        (!art || (art.startsWith("./assets/custom-cards/") && !art.includes("..") && /\.webp$/i.test(art)));
       if (!valid) {
         console.warn("Ignoring invalid custom player record:", index + 1);
         return;
