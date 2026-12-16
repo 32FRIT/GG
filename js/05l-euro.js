@@ -10,23 +10,36 @@
   const CLOUD = { url: "https://mprpjjfqmhfxrpgrsqai.supabase.co", key: "sb_publishable_5p3wbH0gcfU8qXVwETOlDw_AHzqhegH", bucket: "gg-euro-shots" };
 
   /* ================= الأسعار: مكان واحد بس ================= */
+  /* ⚠️ الأسعار دي مؤقتة (placeholders) لحد ما طارق يبعت أرقام المعادلة.
+     سعر كل باقة كوينز = سطر واحد هنا. لو عايز تغيّر سعر باقة، غيّر الرقم ده وبس. */
+  const COIN_PRICES = {
+    eu_100k: 12000,
+    eu_250k: 28000,
+    eu_500k: 52000
+  };
+  /* سعر كل باقة بالفلوس (جنيه مصري) — سطر واحد لكل باقة برضه. */
+  const MONEY_PRICES = {
+    eu_1m: 150,
+    eu_2m: 280
+  };
+
   const EURO_CFG = {
     /* رقم المحفظة اللي اللاعب بيحوّل عليه */
     wallet: "01122841726",
     walletNote: "فودافون كاش · إنستاباي",
-    /* ⚠️ الأسعار دي مؤقتة (placeholders) لحد ما طارق يبعت أرقام المعادلة.
-       coins = السعر بكوينز GG · price = السعر بالجنيه المصري */
     pricePending: true,
+    /* الباقات: المبلغ باليورو وطريقة الدفع بس — السعر بييجي من COIN_PRICES / MONEY_PRICES فوق */
     packs: [
-      { id: "eu_100k", euro: 100000, pay: "coins", coins: 12000 },
-      { id: "eu_250k", euro: 250000, pay: "coins", coins: 28000 },
-      { id: "eu_500k", euro: 500000, pay: "coins", coins: 52000, badge: "أفضل قيمة" },
-      { id: "eu_1m", euro: 1000000, pay: "money", price: 150 },
-      { id: "eu_2m", euro: 2000000, pay: "money", price: 280, badge: "أفضل قيمة" }
+      { id: "eu_100k", euro: 100000, pay: "coins" },
+      { id: "eu_250k", euro: 250000, pay: "coins" },
+      { id: "eu_500k", euro: 500000, pay: "coins" },
+      { id: "eu_1m", euro: 1000000, pay: "money" },
+      { id: "eu_2m", euro: 2000000, pay: "money" }
     ],
     maxPending: 3,
     shot: { maxBytes: 6 * 1024 * 1024, maxSide: 1400, types: ["image/jpeg", "image/png", "image/webp"] }
   };
+  const priceOf = (p) => (p.pay === "coins" ? COIN_PRICES[p.id] : MONEY_PRICES[p.id]);
   window.EURO_CFG = EURO_CFG;
 
   const $ = (id) => document.getElementById(id);
@@ -63,31 +76,31 @@
 .eu-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:999px;font-size:9.5px;font-weight:900;color:#3a2a00;background:linear-gradient(180deg,#fff2c6,#f0c14a 55%,#d89b00)}
 .eu-note{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
 .eu-grp em{font-style:normal;font-size:11px;color:#9fc7b4;font-weight:700;margin-inline-start:auto}
-.eu-deck{position:relative;height:330px;margin:2px 0 0;touch-action:pan-y}
-.eu-card{position:absolute;left:0;right:0;top:62px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.98),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .28s cubic-bezier(.22,.9,.3,1),opacity .28s ease;will-change:transform;opacity:0;pointer-events:none}
-.eu-card[data-off="0"]{opacity:1;pointer-events:auto;z-index:3;transform:none}
+.eu-deck{position:relative;height:342px;margin:10px 0 0}
+.eu-card{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:24px;border:1px solid rgba(214,196,128,.45);background:linear-gradient(165deg,rgba(26,74,54,.99),rgba(7,32,23,.99));box-shadow:0 18px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.22,.9,.3,1),opacity .3s ease;will-change:transform;opacity:0;pointer-events:none}
+.eu-card[data-off="0"]{z-index:9;opacity:1;pointer-events:auto;transform:none}
+.eu-card[data-off="1"]{z-index:8;opacity:.95;transform:translateX(-20px) scale(.95)}
+.eu-card[data-off="2"]{z-index:7;opacity:.9;transform:translateX(-36px) scale(.905)}
+.eu-card[data-off="3"]{z-index:6;opacity:.82;transform:translateX(-50px) scale(.86)}
+.eu-card[data-off="4"]{z-index:5;opacity:.7;transform:translateX(-62px) scale(.82)}
+.eu-card[data-off="-1"]{z-index:8;opacity:.95;transform:translateX(20px) scale(.95)}
+.eu-card[data-off="-2"]{z-index:7;opacity:.9;transform:translateX(36px) scale(.905)}
+.eu-card[data-off="-3"]{z-index:6;opacity:.82;transform:translateX(50px) scale(.86)}
+.eu-card[data-off="-4"]{z-index:5;opacity:.7;transform:translateX(62px) scale(.82)}
 .eu-card:not([data-off="0"]) > *{opacity:0;pointer-events:none}
-.eu-card:not([data-off="0"]){background:linear-gradient(165deg,rgba(22,64,46,.98),rgba(6,28,20,.99))}
-.eu-card[data-off="-1"]{z-index:2;opacity:.92;transform:translateY(-20px) scale(.945)}
-.eu-card[data-off="1"]{z-index:2;opacity:.88;transform:translateY(-40px) scale(.89)}
-.eu-card[data-off="2"]{z-index:1;opacity:.75;transform:translateY(-58px) scale(.835)}
 .eu-card-back{position:absolute;top:12px;inset-inline-start:12px;padding:6px 14px;border-radius:12px;border:1px solid rgba(214,196,128,.6);background:linear-gradient(180deg,rgba(28,60,44,.95),rgba(10,34,24,.95));color:#eafff3;font:inherit;font-size:12px;font-weight:800}
 .eu-card-grp{position:absolute;top:14px;inset-inline-end:16px;font-size:11px;font-weight:800;color:#9fc7b4}
 .eu-card-amt{font-size:31px;font-weight:900;color:#fff3c9;font-variant-numeric:tabular-nums;line-height:1.1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .eu-card-sub{font-size:13px;color:#bfe3d0;font-weight:800}
 .eu-card-go{margin-top:8px;padding:11px 30px;border-radius:999px;font-size:15px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.65);box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .eu-card-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
-.eu-art{position:relative;display:flex;align-items:center;justify-content:center;height:74px;width:100%;margin:2px 0 2px}
+.eu-art{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:74px;width:100%;margin:2px 0}
 .eu-art.coins img{position:absolute;width:46px;height:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .eu-art.coins img:nth-child(1){transform:translate(-22px,6px) scale(.86);opacity:.9}
 .eu-art.coins img:nth-child(2){transform:translate(22px,6px) scale(.86);opacity:.9}
 .eu-art.coins img:nth-child(3){transform:translate(0,-6px);z-index:2}
 .eu-art.money{color:#ffe09a}
 .eu-art.money svg{width:62px;height:62px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
-.eu-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(214,196,128,.55);background:rgba(6,28,20,.92);color:#ffe9a8;font-size:22px;font-weight:900;line-height:1;z-index:5;display:flex;align-items:center;justify-content:center;padding-bottom:3px}
-.eu-arrow.l{inset-inline-start:-6px}
-.eu-arrow.r{inset-inline-end:-6px}
-.eu-arrow[disabled]{opacity:.3}
 .eu-dots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
 .eu-dots i{width:7px;height:7px;border-radius:50%;background:rgba(214,196,128,.3)}
 .eu-dots i.on{background:#f0c14a;box-shadow:0 0 8px rgba(240,193,74,.8)}
@@ -107,7 +120,7 @@
   function bestValueId(pay) {
     let best = "", bestV = 0;
     EURO_CFG.packs.filter((p) => p.pay === pay).forEach((p) => {
-      const cost = pay === "coins" ? p.coins : p.price;
+      const cost = priceOf(p);
       if (!cost || !p.euro) return;
       const v = p.euro / cost;
       if (v > bestV) { bestV = v; best = p.id; }
@@ -125,9 +138,9 @@
     const packs = EURO_CFG.packs;
     euCard = Math.max(0, Math.min(packs.length - 1, euCard));
     const card = (p, i) => {
-      const low = p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < p.coins;
+      const low = p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < priceOf(p);
       const go = p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
-      const sub = p.pay === "coins" ? gg(p.coins) : (p.pricePending ? nf(p.price) + " ج.م · سعر مؤقت" : nf(p.price) + " ج.م");
+      const sub = p.pay === "coins" ? gg(priceOf(p)) : (EURO_CFG.pricePending ? nf(priceOf(p)) + " ج.م · سعر مؤقت" : nf(priceOf(p)) + " ج.م");
       const off = i - euCard;
       const isBest = p.id === bestValueId(p.pay);
       const art = p.pay === "coins"
@@ -149,11 +162,7 @@
   <div class="eu-head"><h1 class="eu-title">شحن اليورو</h1><button class="eu-back" id="eu-back" type="button">رجوع</button></div>
   <div class="eu-bal"><b dir="ltr">${nf(guestProgress.coins)} €</b><span>رصيدك الحالي</span></div>
   <div class="eu-grp"><span id="eu-grp-lb">${active.pay === "coins" ? "باقات بـ GG Coins" : "باقات بالفلوس (تحويل)"}</span><em id="eu-count">${euCard + 1} من ${packs.length}</em></div>
-  <div class="eu-deck" id="eu-deck">
-    ${packs.map(card).join("")}
-    <button type="button" class="eu-arrow l" id="eu-prev" aria-label="السابق">‹</button>
-    <button type="button" class="eu-arrow r" id="eu-next" aria-label="التالي">›</button>
-  </div>
+  <div class="eu-deck" id="eu-deck">${packs.map(card).join("")}</div>
   <div class="eu-dots" id="eu-dots">${packs.map((_, i) => `<i class="${i === euCard ? "on" : ""}"></i>`).join("")}</div>
   <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
   <button type="button" class="eu-own" id="eu-owner" hidden>طلبات شحن اليورو (مالك)</button>`;
@@ -164,8 +173,6 @@
       euCard = n;
       screenEuroTopup();
     };
-    $("eu-prev").onclick = () => goTo(euCard - 1);
-    $("eu-next").onclick = () => goTo(euCard + 1);
     app.querySelectorAll("[data-eu-back]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); $("eu-back").click(); }; });
     app.querySelectorAll("[data-eu-card]").forEach((el) => {
       const pack = packs.find((p) => p.id === el.dataset.euPack);
@@ -176,28 +183,28 @@
         if (pack.pay === "coins") buyWithCoins(pack); else openTransferSheet(pack);
       };
     });
-    /* ---------- السحب ---------- */
+    /* ---------- سحب بالصباع: كارت قدام والباقي بيبين من الجناب ---------- */
     const deck = $("eu-deck");
     const activeEl = deck.querySelector('.eu-card[data-off="0"]');
     let sx = 0, sy = 0, dx = 0, dragging = false;
-    const reset = () => { if (activeEl) activeEl.style.transform = ""; };
     deck.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".eu-arrow")) return;
-      dragging = true; euBusy = false; sx = e.clientX; sy = e.clientY; dx = 0;
+      dragging = true; sx = e.clientX; sy = e.clientY; dx = 0;
       if (activeEl) activeEl.style.transition = "none";
     });
     deck.addEventListener("pointermove", (e) => {
       if (!dragging || !activeEl) return;
       dx = e.clientX - sx;
-      if (Math.abs(e.clientX - sx) < Math.abs(e.clientY - sy) && Math.abs(dx) < 8) return;
-      activeEl.style.transform = `translateX(${dx}px) rotate(${(dx / 40).toFixed(2)}deg)`;
+      if (Math.abs(dx) < Math.abs(e.clientY - sy) && Math.abs(dx) < 8) return;
+      activeEl.style.transform = `translateX(${dx}px)`;
     });
     const finish = () => {
       if (!dragging) return;
       dragging = false;
       if (activeEl) { activeEl.style.transition = ""; activeEl.style.transform = ""; }
-      if (Math.abs(dx) > 55) goTo(dx < 0 ? euCard + 1 : euCard - 1);
+      const step = Math.abs(dx) > 55 ? (dx < 0 ? 1 : -1) : 0;
+      const next = Math.max(0, Math.min(packs.length - 1, euCard + step));
       dx = 0;
+      if (next !== euCard) { euCard = next; screenEuroTopup(); }
     };
     deck.addEventListener("pointerup", finish);
     deck.addEventListener("pointercancel", finish);
@@ -217,25 +224,26 @@
   /* ---------- الشراء بالكوينز GG ---------- */
   function buyWithCoins(pack) {
     const have = window.GGPoints ? window.GGPoints.balance() : 0;
-    if (have < pack.coins) {
-      toastSafe(`معندكش كوينز كفاية (محتاج ${gg(pack.coins)})`);
+    const cost = priceOf(pack);
+    if (have < cost) {
+      toastSafe(`معندكش كوينز كفاية (محتاج ${gg(cost)})`);
       if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
       return;
     }
-    const ok = window.confirm(`تأكيد: تخصم ${gg(pack.coins)} وتضيف ${money(pack.euro)} لرصيدك؟`);
+    const ok = window.confirm(`تأكيد: تخصم ${gg(cost)} وتضيف ${money(pack.euro)} لرصيدك؟`);
     if (!ok) return;
-    if (!window.GGPoints.spend(pack.coins, "euro:" + pack.id)) { toastSafe("الكوينز مش كفاية"); return; }
+    if (!window.GGPoints.spend(cost, "euro:" + pack.id)) { toastSafe("الكوينز مش كفاية"); return; }
     const before = guestProgress.coins;
     if (typeof ggCoinTag === "function") ggCoinTag("earn", "euro_buy:" + pack.id);
     guestProgress.coins += pack.euro;
     if (typeof saveGuestProgress === "function" && !saveGuestProgress()) {
       guestProgress.coins = before;
-      window.GGPoints.add(pack.coins, "euro_refund:" + pack.id);
+      window.GGPoints.add(cost, "euro_refund:" + pack.id);
       toastSafe("مش قادر أحفظ الرصيد، جرب تاني");
       return;
     }
     if (typeof ggRefreshCoinsUI === "function") ggRefreshCoinsUI();
-    toastSafe(`تم: +${money(pack.euro)} · -${gg(pack.coins)}`);
+    toastSafe(`تم: +${money(pack.euro)} · -${gg(cost)}`);
     screenEuroTopup();
   }
 
@@ -315,7 +323,7 @@
     overlay.innerHTML = `<div class="pick-dialog" role="dialog" aria-modal="true" style="max-width:360px">
       <h2 class="gg-topup-title">تحويل لـ ${money(pack.euro)}</h2>
       <div class="gg-topup-steps" style="gap:10px">
-        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${nf(pack.price)} ج.م</b> على رقم المحفظة<br>
+        <div class="gg-topup-step"><span>1</span><p>حوّل <b>${nf(priceOf(pack))} ج.م</b> على رقم المحفظة<br>
           <b dir="ltr" style="display:inline-block;margin-top:5px;font-size:15px">${esc(EURO_CFG.wallet)}</b>
           <button type="button" class="eu-back" id="eu-copy-wallet" style="margin-inline-start:8px;padding:4px 12px;font-size:11px">نسخ</button></p></div>
       </div>
@@ -363,7 +371,7 @@
         btn.textContent = "بنسجّل الطلب…";
         await rpc("gg_euro_request", {
           p_pack: pack.id, p_euro: pack.euro, p_method: "money",
-          p_price: nf(pack.price) + " ج.م", p_code: codeVal, p_shot: path
+          p_price: nf(priceOf(pack)) + " ج.م", p_code: codeVal, p_shot: path
         });
         overlay.remove();
         toastSafe("تم استلام طلبك ✓ هنراجعه ونضيف الرصيد");
