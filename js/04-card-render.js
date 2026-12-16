@@ -639,6 +639,8 @@
       "Vitinha": "assets/custom-cards/photo/vitinha.webp",
       "Virgil Van Dijk": "assets/custom-cards/photo/virgil-van-dijk.webp",
       "Achraf Hakimi": "assets/custom-cards/photo/achraf-hakimi.webp",
+      "Alisson": "assets/custom-cards/photo/alisson-becker.webp",
+      "Vini Jr": "assets/custom-cards/photo/vinicius-junior.webp",
       "Gianluigi Donnarumma": "assets/custom-cards/photo/gianluigi-donnarumma.webp",
       "Federico Valverde": "assets/custom-cards/photo/federico-valverde.webp",
       "Florian Wirtz": "assets/custom-cards/photo/florian-wirtz.webp",
@@ -1524,7 +1526,8 @@
          بيركب على الأرقام)، فبيفضل على الآرت بتاعه في كل شاشة زي التشكيلة بالظبط.
          لو مفيش آرت أصلًا، بيرجع لوش الصورة زي أي كارت تاني. */
       const silverArtCard = x.rarity === "silver" && !x.isIcon && !!cardArt;
-      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard) && shieldPhotoAvailable(x));
+      /* كارت من غير ملف آرت لازم ياخد وش الدرع حتى لو مفيش صورة مقطوعة — أحسن من كارت فاضي */
+      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard) && (shieldPhotoAvailable(x) || !cardArt));
       if (shieldFace) return shieldCardHTML(x, cls, extra);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
