@@ -103,6 +103,18 @@
     document.head.appendChild(st);
   }
 
+  /* أفضل باقة في كل مجموعة = أعلى يورو مقابل السعر (بتتحسب لوحدها لما الأسعار تتغيّر) */
+  function bestValueId(pay) {
+    let best = "", bestV = 0;
+    EURO_CFG.packs.filter((p) => p.pay === pay).forEach((p) => {
+      const cost = pay === "coins" ? p.coins : p.price;
+      if (!cost || !p.euro) return;
+      const v = p.euro / cost;
+      if (v > bestV) { bestV = v; best = p.id; }
+    });
+    return best;
+  }
+
   /* ---------- شاشة شحن اليورو: كروت متراكبة (سحب يمين/شمال زي إشعارات iMessage) ---------- */
   let euCard = 0;          /* الكارت المفتوح — بيفضل زي ما هو لما نرجع من الشيت */
   let euBusy = false;      /* بنحرك كارت دلوقتي */
@@ -117,12 +129,13 @@
       const go = p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
       const sub = p.pay === "coins" ? gg(p.coins) : (p.pricePending ? nf(p.price) + " ج.م · سعر مؤقت" : nf(p.price) + " ج.م");
       const off = i - euCard;
+      const isBest = p.id === bestValueId(p.pay);
       const art = p.pay === "coins"
         ? `<span class="eu-art coins" aria-hidden="true"><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""><img src="assets/home/gg-coin-512.png" alt=""></span>`
         : `<span class="eu-art money" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19h38" stroke="currentColor" stroke-width="2.4"/><path d="M11 30h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="30" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>`;
       return `<div class="eu-card${off === 0 ? " on" : ""}" data-eu-card="${i}" data-off="${off}" data-eu-pack="${esc(p.id)}">
         <button type="button" class="eu-card-back" data-eu-back="1">رجوع</button>
-        ${p.badge ? `<span class="eu-badge">${esc(p.badge)}</span>` : ""}
+        ${isBest ? `<span class="eu-badge">أفضل قيمة</span>` : ""}
         <span class="eu-card-grp">${p.pay === "coins" ? "GG Coins" : "تحويل بالفلوس"}</span>
         ${art}
         <b class="eu-card-amt" dir="ltr">${money(p.euro)}</b>
@@ -317,7 +330,7 @@
       </label>
       <div id="eu-shot-note" class="eu-note" style="margin-top:6px">JPG أو PNG · أقصى حجم 6 ميجا</div>
       <div class="pick-actions" style="margin-top:12px">
-        <button class="btn w" id="eu-send" type="button">إرسال الطلب</button>
+        <button class="btn w" id="eu-send" type="button"${signed ? "" : " disabled"}>إرسال الطلب</button>
         <button class="btn g w" id="eu-cancel" type="button">إلغاء</button>
       </div>
       ${signed ? "" : `<p class="eu-note" style="color:#ffcf8a">لازم تسجّل دخولك الأول عشان نقدر نربط الطلب بحسابك.</p>`}
