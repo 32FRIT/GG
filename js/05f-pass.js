@@ -24,6 +24,9 @@
         { id: "coins_750k", coins: 750000, price: "120 ج.م" },
         { id: "coins_2m", coins: 2000000, price: "250 ج.م", badge: "أفضل قيمة" }
       ];
+      /* 05l (شاشة شحن الكوينز الجديدة) بتقرا نفس الباقات من هنا — مصدر واحد، مفيش أرقام جديدة */
+      window.GG_TOPUP_PACKS = TOPUP_PACKS;
+      window.GG_SEASON_PRO_PRICE = SEASON_PRO_PRICE;
       const PRO_PACK = { id: "season_pro", name: "⁦GG plus+⁩", price: SEASON_PRO_PRICE };
       /* المسار الذهبي (GG Pass Plus) بيتفتح بعملة النقاط، ومش بيتباع بفلوس.
          نقاط البلص بتتستلم جوه كارت المستوى نفسه مع الكوينز وفرص الفتح (مفيش شريط محطات منفصل):
