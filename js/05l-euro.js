@@ -214,7 +214,7 @@
         <span class="eu-card-grp">${isPlus ? "\u2066GG plus+\u2069" : isCoin || p.pay === "coins" ? "GG Coins" : "تحويل"}</span>
         ${art}
         ${isCards ? `<b class="eu-card-amt" style="font-size:27px">${esc(p.label)}</b><span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : isPlus ? `<span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : `<b class="eu-card-amt" dir="ltr">${amt}</b>`}
-        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1">${isCards ? `<small style="font-size:13.5px;font-weight:900">${esc(priceLb)}</small>` : `<b>${go}</b><small>${esc(priceLb)}</small>`}</span>
+        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"${isCards ? ` style="flex-direction:row;align-items:center;gap:7px;padding:8px 18px"` : ""}>${isCards ? `<small style="font-size:13.5px;font-weight:900">${esc(priceLb)}</small><img src="assets/home/gg-coin-96.png" alt="" style="width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">` : `<b>${go}</b><small>${esc(priceLb)}</small>`}</span>
       </div>`;
     };
     const ggBal = () => { try { return (window.GGPoints && window.GGPoints.balance()) || 0; } catch (_) { return 0; } };
