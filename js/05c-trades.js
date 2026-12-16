@@ -450,7 +450,7 @@
           : ""
         : stale
           ? `<button class="btn g sm market-price" type="button" disabled>سعر قديم</button>`
-          : `<button class="btn g sm market-price trade-price-btn" type="button" data-trade-buy="${id}"><i class="kit-ggcoin"></i><b>${formatCoins(price)}</b></button>`;
+          : `<button class="btn g sm market-price trade-price-btn" type="button" data-trade-buy="${id}"><i class="kit-eu"></i><b>${formatCoins(price)}</b></button>`;
       return `<div class="market-item player-market-card" data-market-search-item>
         ${cardHTML(player, "market-player-card")}
         ${mine || stale ? `<small class="market-item-price">${formatCoins(price)} 🪙${timer ? ` ${timer}` : ""}</small>` : timer ? `<small class="kit-timer">${timer}</small>` : ""}

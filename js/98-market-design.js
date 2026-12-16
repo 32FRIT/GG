@@ -315,9 +315,9 @@ html[data-mkd="4"] .trade-grid .trade-price-btn{position:relative;display:flex;a
   background:url(assets/market-kit/price_gold.png) center/100% 100% no-repeat;
   color:#0c0c0c;font-size:14px;font-weight:900;line-height:1;letter-spacing:-.2px}
 html[data-mkd="4"] .trade-grid .trade-price-btn b{color:#0c0c0c;font:inherit;font-variant-numeric:tabular-nums}
-html[data-mkd="4"] .trade-grid .trade-price-btn .kit-ggcoin{position:absolute;left:5px;top:50%;width:20px;height:20px;margin-top:-10px;flex:none;
-  background:url(assets/home/gg-coin-36.png) center/contain no-repeat;border-radius:50%;
-  border:1px solid rgba(255,226,150,.9);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+html[data-mkd="4"] .trade-grid .trade-price-btn .kit-eu{position:absolute;left:5px;top:50%;display:block;width:20px;height:20px;margin-top:-10px;flex:none;
+  background:${EURO_URL} center/contain no-repeat;border-radius:50%;border:0;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+html[data-mkd="4"] .trade-grid .trade-price-btn .kit-eu::before{content:none}
 html[data-mkd="4"] .trade-grid button.trade-price-btn:active{transform:scale(.97)}
 html[data-mkd="4"] .trade-grid button.trade-price-btn[disabled]{filter:grayscale(.45) brightness(.9)}
 html[data-mkd="4"] .trade-grid span.trade-price-btn{cursor:default}
