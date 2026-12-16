@@ -1316,7 +1316,7 @@
 .fc.shield-card.r-gold .shf-alts,.fc.shield-card.r-silver .shf-alts{display:flex;right:auto;left:13.45%;top:8.4%;transform:none;flex-direction:row;justify-content:flex-start;gap:1cqw}
 .fc.shield-card.r-gold .shf-alts span,.fc.shield-card.r-silver .shf-alts span{width:auto;height:auto;border:0;border-radius:1.5cqw;background:rgba(16,22,30,.66);color:#fff;font-size:3.3cqw;font-weight:900;opacity:1;padding:.5cqw 1.25cqw;line-height:1.15}
 .fc.shield-card.r-gold .shf-photo,.fc.shield-card.r-silver .shf-photo{left:8%;width:84%;top:17.16%;height:54.59%;overflow:hidden}
-.fc.shield-card.r-gold .shf-photo img,.fc.shield-card.r-silver .shf-photo img{width:108.7%;height:auto;left:-4.35%;top:5.8%}
+.fc.shield-card.r-gold .shf-photo img,.fc.shield-card.r-silver .shf-photo img{width:108.7%;height:auto;left:-4.35%;top:4%;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.85) 3.2%,#000 6%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.85) 3.2%,#000 6%)}
 /* وش من كارت الصورة لما مفيش صورة مقطوعة: نفس شباك الصورة، مقصوصة على الوش،
    وحواف ناعمة عشان خلفية الكارت ما تبانش كمستطيل جوّا الدرع. */
 .fc.shield-card .shf-photo.is-art{overflow:hidden;
@@ -1345,7 +1345,7 @@
 .fc.shield-card.r-gold .shf-logos .shf-flag,.fc.shield-card.r-silver .shf-logos .shf-flag{height:5cqw;width:auto;object-fit:contain;border-radius:.3cqw}
 /* الفضي: نفس هندسة الجولد بالحرف، بحبر فضي/أبيض بدل الدهبي */
 .fc.shield-card.r-silver .shf-rating{background:linear-gradient(180deg,#7d8a97 0%,#3b4652 42%,#10161d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.fc.shield-card.r-silver .shf-name{color:#f6faff;text-shadow:0 .16cqw .4cqw rgba(20,32,48,.55)}
+.fc.shield-card.r-silver .shf-name{color:#1b2530;text-shadow:0 .16cqw .45cqw rgba(255,255,255,.55)}
 .fc.shield-card.r-silver .shf-stats .st b{color:#f2f7fd}
 .fc.shield-card.r-silver .shf-stats .st i{color:#dde7f2}
 .fc.shield-card.r-silver .shf-pos{color:#26313d}
