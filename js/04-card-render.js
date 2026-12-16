@@ -1280,14 +1280,16 @@
    الاسم تحته، و٤ أرقام تحت بفواصل رأسية — بنفس أماكن مرجع طارق بالمليمتر. */
 /* المراكز البديلة (لحد ٣): شيبس صغيرة جنب بعض تحت المركز على الشمال —
    نفس لغة الكارت: خلفية غامقة وحد فضي رفيع ونص أبيض، ومش بتلمس التقييم ولا الصورة */
-.fc.shield-card.r-icon .shf-alts{left:8.2%;right:auto;top:34.2%;flex-direction:row;align-items:baseline;
-  gap:0;direction:ltr;white-space:nowrap}
-/* المراكز البديلة: نص أبيض عريض من غير أي مستطيل أسود، بنفس ظل المركز الأساسي، وبينهم شرطة فضية رفيعة */
-.fc.shield-card.r-icon .shf-alts span{width:auto;height:auto;min-width:0;padding:0;border:0;border-radius:0;
-  background:none;box-shadow:none;color:#fff;font-size:5.4cqw;font-weight:800;line-height:1;
-  letter-spacing:.02em;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
-.fc.shield-card.r-icon .shf-alts span+span::before{content:"";display:inline-block;width:1.7cqw;height:.3cqw;
-  margin:0 1.5cqw;vertical-align:.9cqw;border-radius:1px;background:rgba(232,236,244,.8)}
+/* المراكز البديلة (لحد ٣): عمود تحت شعار GG على اليمين — كل مركز في بوكس أسود والنص في نص البوكس،
+   وحد البوكسات على خط الإطار الفضي (94.1% من عرض الكارت) وبيبدأ تحت الشعار اللي بيخلص عند 14.8% */
+.fc.shield-card.r-icon .shf-alts{left:auto;right:6.3%;top:16.2%;flex-direction:column;align-items:flex-end;
+  gap:.9cqw;direction:ltr;white-space:nowrap}
+.fc.shield-card.r-icon .shf-alts span{width:13.2cqw;height:5.8cqw;min-width:0;padding:0;border-radius:1cqw;
+  background:rgba(5,7,10,.88);border:.2cqw solid rgba(219,225,236,.6);box-shadow:0 .18cqw .5cqw rgba(0,0,0,.55);
+  color:#fff;font-size:4.3cqw;font-weight:800;line-height:1;letter-spacing:.03em;text-align:center;
+  display:flex;align-items:center;justify-content:center;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.6)}
+/* مفيش شرطة بين المراكز على كارت الأيقون: كل واحد في بوكسه */
+.fc.shield-card.r-icon .shf-alts span+span::before{content:none;display:none}
 .fc.shield-card.r-icon .shf-rating{left:5.4%;top:16.9%;font-size:17cqw;
   background:none;color:#fff;-webkit-text-fill-color:#fff;
   text-shadow:0 .1cqw .18cqw rgba(0,0,0,.55),0 .45cqw .9cqw rgba(0,0,0,.5)}
