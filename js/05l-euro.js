@@ -436,10 +436,10 @@
       </label>
       <div id="eu-shot-note" class="eu-note" style="margin-top:6px">JPG أو PNG · أقصى حجم 6 ميجا</div>
       <div class="pick-actions" style="margin-top:12px">
-        <button class="btn w" id="eu-send" type="button"${signed ? "" : " disabled"}>إرسال الطلب</button>
+        <button class="btn w" id="eu-send" type="button">إرسال الطلب</button>
         <button class="btn g w" id="eu-cancel" type="button">إلغاء</button>
       </div>
-      ${signed ? "" : `<p class="eu-note" style="color:#ffcf8a">لازم تسجّل دخولك الأول عشان نقدر نربط الطلب بحسابك.</p>`}
+      ${signed ? "" : `<p class="eu-note" style="color:#ffcf8a">لسه مش مسجّل دخول — اضغط «إرسال الطلب» وهنفتحلك تسجيل الدخول، وبعدها نرجّعك للطلب على طول.</p>`}
     </div>`;
     overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
     document.body.appendChild(overlay);
@@ -466,7 +466,8 @@
       const btn = $("eu-send");
       const codeVal = String(code || "").trim();
       const file = ($("eu-shot").files || [])[0];
-      if (!signed) { toastSafe("سجّل دخولك الأول"); return; }
+      /* مش مسجّل دخول؟ الزرار بيفتح بوب تسجيل الدخول على طول، وبعد الدخول الشيت بيرجع زي ما هو */
+      if (!token()) { overlay.remove(); loginThenReopenSheet(spec); return; }
       if (!codeVal) { toastSafe("مفيش كود حساب — سجّل دخولك الأول"); return; }
       if (!file) { toastSafe("ارفع صورة التحويل"); return; }
       if (!EURO_CFG.shot.types.includes(file.type)) { toastSafe("الصورة لازم JPG أو PNG"); return; }
@@ -489,6 +490,24 @@
         toastSafe(msg.includes("too_many_pending") ? "عندك ٣ طلبات معلقة، استنى لحد ما نراجعهم" : "مش قادر أبعت الطلب، جرب تاني");
       }
     };
+  }
+
+  /* شيت الشحن واللاعب مش مسجّل: بوب تسجيل الدخول الأول، وأول ما الجلسة تيجي بنرجّع نفس الشيت.
+     لو اللاعب قفل البوب من غير ما يدخل، بنبطّل المراقبة وبنسيبه في حاله. */
+  function loginThenReopenSheet(spec) {
+    const openLogin = window.ggCloud && typeof window.ggCloud.login === "function" ? window.ggCloud.login : null;
+    if (!openLogin) { toastSafe("تسجيل الدخول مش متاح دلوقتي، جرّب تاني"); return; }
+    openLogin();
+    const t0 = Date.now();
+    const timer = setInterval(() => {
+      if (token()) {
+        clearInterval(timer);
+        if (!document.getElementById("gg-euro-sheet")) openTransferSheet(spec);
+        return;
+      }
+      const popupOpen = !!document.querySelector("[data-ggc-login]");
+      if (Date.now() - t0 > 180000 || !popupOpen) clearInterval(timer);
+    }, 600);
   }
 
   /* باقات شحن الكوينز (من 05f) بتفتح نفس الشيت بنوع coins */
