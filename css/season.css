@@ -822,7 +822,13 @@ body.gg-bar-on .squad-screen.ss-pv-screen{
 /* تلات خانات متساوية: الإشعارات ملزوقة على اليمين، الكوينز في نص الشاشة بالظبط،
    والرجوع ملزوق على الشمال. (في RTL بداية الخانة = يمينها) */
 .ss-top-hub{display:grid; grid-template-columns:1fr auto 1fr; gap:8px}
+.ss-hub-acts{display:flex; align-items:center; gap:6px; justify-self:start}
 .ss-top-hub .ss-bell{justify-self:start}
+.ss-news-btn{display:flex; align-items:center; gap:5px; height:40px; padding:0 12px; border-radius:14px;
+  border:2px solid #04281a; background:linear-gradient(180deg,#1d6b4a,#0b3d29); color:#eafff5;
+  font-size:12px; font-weight:900; box-shadow:0 3px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.14)}
+.ss-news-btn .ss-i{width:18px; height:18px}
+.ss-news-btn b{font-weight:900}
 .ss-top-hub .btn.sm{justify-self:end}
 .ss-coins{display:flex; align-items:center; justify-self:center; gap:5px; padding:6px 12px; border-radius:999px;
   font-size:13px; font-weight:900; color:var(--gold); background:rgba(255,216,115,.12); border:1px solid rgba(255,216,115,.4)}
