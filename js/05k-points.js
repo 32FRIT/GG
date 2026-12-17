@@ -58,8 +58,28 @@
       writeJSON(POINTS_KEY, next);
       return true;
     },
+    /* بيستخدمها مسار مزامنة السيرفر (js/05m-points-wallet.js) لما يعتمد رقم السيرفر */
+    set(points, reason) {
+      const s = this.state();
+      const v = Math.max(0, Math.round(Number(points) || 0));
+      const next = { balance: v, log: [...s.log, { ts: Date.now(), delta: v - s.balance, reason: reason || "set" }].slice(-60) };
+      writeJSON(POINTS_KEY, next);
+      return v;
+    },
   };
   window.GGPoints = store;
+  /* شريحة الكوينز ظاهرة في أكتر من شاشة (الرئيسية، الباس، شحن الكوينز) —
+     بنحدّث اللي على الشاشة من غير ما نعيد رسمها لما رصيد السيرفر يوصل. */
+  window.ggRefreshPointsUI = function () {
+    try {
+      const v = formatCoins(store.balance());
+      document.querySelectorAll(".hp4-gem b, .gp-bal-pill b, .eu-bal b").forEach(function (el, i) {
+        /* أول شريحة في .eu-bal هي الكوينز، والتانية اليورو */
+        if (el.closest(".eu-bal") && !el.closest("[data-eu-bal='coins']")) return;
+        el.textContent = v;
+      });
+    } catch (_) { }
+  };
   /* الرئيسية بتقرا الرصيد من هنا (شريط العملة جنب اليورو) */
   window.GGGems = { balance: () => store.balance() };
 
