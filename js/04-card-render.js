@@ -1155,7 +1155,7 @@
       gold: "assets/card-faces/face-gold.webp",
       special: "assets/card-faces/face-special-cut.webp",
       legendary: "assets/card-faces/face-legendary.webp",
-      icon: "assets/card-faces/face-icon.webp"
+      icon: "assets/card-faces/face-icon-v2.webp"
     };
     /* نفس تقسيم دروع الباكات: 93+ أيقون · 91+ ليجنداري · 90+ سبيشال · 85+ جولد · 82+ سيلفر · 80+ برونز */
     function shieldFaceTier(r) {
