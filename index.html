@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#07130d">
+  <meta name="description" content="GG">
+  <title>GG</title>
+  <link rel="apple-touch-icon" href="./assets/icon-512.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GG">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/coach-card.css">
+  <link rel="stylesheet" href="./css/season.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+    (function () {
+      var shown = false;
+      function showError(detail) {
+        if (shown) return;
+        shown = true;
+        console.error("GG runtime error:", detail);
+        var app = document.getElementById("app");
+        if (!app) return;
+        if (app.childElementCount) {
+          if (typeof window.toast === "function") window.toast("حصل خطأ غير متوقع، جرّب تحديث الصفحة");
+          return;
+        }
+        app.innerHTML = '<div class="rows"><div class="row"><span class="n">حصل خطأ غير متوقع. حدّث الصفحة وجرّب تاني.</span></div></div>';
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn w mt";
+        button.textContent = "تحديث الصفحة";
+        button.onclick = function () { location.reload(); };
+        app.appendChild(button);
+      }
+      window.addEventListener("error", function (event) {
+        showError(event && event.error ? event.error.message : event && event.message);
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        var reason = event && event.reason;
+        showError(reason && reason.message ? reason.message : reason);
+      });
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="app" aria-live="polite"></div>
+<script>
+  /* تحميل غير حاجب للـ parser: السكريبتات تتحمل بالتوازي وتتنفذ بنفس الترتيب. */
+  var V = "20261217z4-" + Math.floor(Date.now() / 3600000); // نسخة الرفع + الساعة (بتتغير مع كل رفع)
+  ["js/00-cloud.js", "data/custom-players.js", "data/gg-ar-names.js", "js/01d-club-history.js", "data/coaches.js", "data/coaches-ar.js", "data/coach-art.js", "packs/gg-packs.js",
+   "js/01-data.js", "js/01c-search.js", "js/01b-tournaments.js", "js/02d-pack-storage.js", "js/02e-virtual-list.js", "js/02-helpers.js", "js/02c-audit.js", "js/02b-wallet.js", "js/03-state.js", "js/04-card-render.js",
+   "js/05a-home.js", "js/05b-club.js", "js/05b-club-store.js", "js/05b-club-lineup.js", "js/05c-trades.js", "js/05c-market.js", "js/05c-market-gifts.js", "js/05c-gift-hub.js", "js/05c-owner-gifts.js", "js/05f-pass.js", "js/05k-points.js", "js/05l-euro.js", "js/05g-games.js", "js/05g-games-fit.js", "js/05h-friends.js", "js/05j-news.js", "js/05i-quick.js", "js/05d-packs.js", "js/05d-events.js", "js/05e-events.js",
+   "js/06-game-flow.js", "js/06h-coach-card.js", "js/06a-choice-draft.js", "js/07-game-end.js", "js/08-simulation.js", "js/06c-engines.js", "js/06f-guess-engine.js", "js/06g-guess.js", "js/06d-league-season.js", "js/06b-coach.js", "js/05b-league.js",
+   "js/09-ai-opponent.js", "js/10-network.js", "js/11-navigation-boot.js",
+   "js/12-assets.js",
+   "js/13-team-identity.js", "js/15a-myleague-engine.js", "js/15b-myleague.js", "js/07a-season-engine.js", "js/07c-season-server.js", "js/07d-division-server.js", "js/07e-tournament-server.js", "js/07b-season-ui.js", "js/14-tabbar.js", "js/98-market-design.js"].forEach(function (f) {
+    var script = document.createElement("script");
+    script.src = "./" + f + "?v=" + V;
+    script.async = false; // يحفظ ترتيب التنفيذ زي document.write بالظبط
+    document.body.appendChild(script);
+  });
+  /* لو سكريبت الموسم ما اتحمّلش (فشل تحميل أو كاش قديم) زرار «الموسم» بيفضل ميت
+     من غير أي رسالة. بنجرّب تحميله تاني مرة واحدة بعد ما الصفحة تخلص، وبنقول
+     للاعب إيه اللي حصل بدل ما يدوس ومايحصلش حاجة. */
+  function ggSeasonRetry() {
+    if (window.ggSeason) return;
+    var files = ["js/07a-season-engine.js", "js/07b-season-ui.js"];
+    var i = 0;
+    var next = function () {
+      if (i >= files.length) {
+        if (window.ggSeason) {
+          if (typeof window.toast === "function") window.toast("مود الموسم اتحمّل — دوس عليه تاني");
+        } else if (typeof window.toast === "function") {
+          window.toast("مود الموسم مش متحمّل — اعمل تحديث للصفحة وجرّب تاني");
+        }
+        return;
+      }
+      var file = files[i++];
+      if (file.indexOf("07a-") > 0 && window.GGSeasonEngine) return next();
+      if (file.indexOf("07b-") > 0 && window.ggSeason) return next();
+      var script = document.createElement("script");
+      script.src = "./" + file + "?v=" + V + "-retry";
+      script.async = false;
+      script.onload = next;
+      script.onerror = next;
+      document.body.appendChild(script);
+    };
+    next();
+  }
+  if (document.readyState === "complete") setTimeout(ggSeasonRetry, 500);
+  else window.addEventListener("load", function () { setTimeout(ggSeasonRetry, 500); });
+</script>
+<script>
+  /* منع الزووم: سفاري على iOS بيتجاهل user-scalable=no من iOS 10، فبنمنع حركات الـ gesture بنفسنا.
+     التمرير العادي (صباع واحد) مش بيتلمس. */
+  (function () {
+    var stop = function (e) { e.preventDefault(); };
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (n) {
+      document.addEventListener(n, stop, { passive: false });
+    });
+    document.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+  })();
+</script>
+<script>
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor && !window.cordova) {
+    window.addEventListener("load", function () {
+      var hadController = !!navigator.serviceWorker.controller;
+      /* حماية من لوب التحديث: بنسجّل وقت الدوسة وحالة الـreload الهادي في sessionStorage */
+      var UPDATE_PRESSED_KEY = "gg_update_pressed_at";
+      var UPDATE_QUIET_KEY = "gg_update_quiet";
+      var UPDATE_SKIP_KEY = "gg_update_skip";
+      var UPDATE_LOOP_MS = 30000;
+      var UPDATE_QUIET_COUNT_KEY = "gg_update_quiet_count";
+
+      /* نسخة الشل اللي الصفحة فتحت بيها. بنقارنها وقت أي controllerchange عشان
+         مانعملش reload إلا لو فيه نسخة جديدة فعلًا — الـworker ممكن يتعاد تركيبه
+         على نفس النسخة، وساعتها أي reload هو لوب مالوش آخر. */
+      var SHELL_AT_BOOT = "";
+      function shellCachesSig() {
+        try {
+          return caches.keys().then(function (keys) {
+            return keys.filter(function (key) { return key.indexOf("gg-shell-") === 0; }).sort().join(",");
+          }, function () { return ""; });
+        } catch (error) { return Promise.resolve(""); }
+      }
+      shellCachesSig().then(function (sig) { SHELL_AT_BOOT = sig; });
+      function quietReloadCount() {
+        try { return Number(sessionStorage.getItem(UPDATE_QUIET_COUNT_KEY) || 0) || 0; } catch (error) { return 0; }
+      }
+      function bumpQuietReload() {
+        try { sessionStorage.setItem(UPDATE_QUIET_COUNT_KEY, String(quietReloadCount() + 1)); } catch (error) { }
+      }
+
+      navigator.serviceWorker.register("./sw.js").then(function (reg) {
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) reg.update().catch(function () { });
+        });
+      }).catch(function (error) { console.warn("Service worker registration failed:", error); });
+
+      function readUpdateState() {
+        var state = { pressedAt: 0, quiet: 0, skip: 0 };
+        try {
+          state.pressedAt = Number(sessionStorage.getItem(UPDATE_PRESSED_KEY) || 0) || 0;
+          state.quiet = Number(sessionStorage.getItem(UPDATE_QUIET_KEY) || 0) || 0;
+          state.skip = Number(sessionStorage.getItem(UPDATE_SKIP_KEY) || 0) || 0;
+        } catch (error) { }
+        return state;
+      }
+
+      function writeUpdateState(patch) {
+        try {
+          if (patch.pressedAt !== undefined) sessionStorage.setItem(UPDATE_PRESSED_KEY, String(patch.pressedAt));
+          if (patch.quiet !== undefined) sessionStorage.setItem(UPDATE_QUIET_KEY, String(patch.quiet));
+          if (patch.skip !== undefined) sessionStorage.setItem(UPDATE_SKIP_KEY, String(patch.skip));
+        } catch (error) { }
+      }
+
+      /* بنشيل الـservice worker وكاش الشل بس (gg-shell-)، وكاش الصور gg-images-v1 بيفضل زي ما هو */
+      function clearShellCachesAndWorkers() {
+        var jobs = [];
+        try {
+          if (window.caches && caches.keys) {
+            jobs.push(caches.keys().then(function (keys) {
+              return Promise.all(keys
+                .filter(function (key) { return key.indexOf("gg-shell-") === 0; })
+                .map(function (key) { return caches.delete(key); }));
+            }).catch(function () { }));
+          }
+        } catch (error) { }
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (reg) {
+                return reg.unregister().catch(function () { return false; });
+              }));
+            }).catch(function () { }));
+          }
+        } catch (error) { }
+        return Promise.all(jobs).catch(function () { });
+      }
+
+      function showUpdateBar(offerSkip) {
+        var bar = document.createElement("div");
+        bar.id = "gg-update-bar";
+        bar.setAttribute("role", "dialog");
+        bar.setAttribute("aria-modal", "true");
+        bar.setAttribute("aria-label", "تحديث");
+        bar.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:22px;font:600 14px Cairo,sans-serif;direction:rtl";
+        /* ستايل الشاشة والزرار هنا مع بعض، عشان شاشة التحديث تشتغل من غير ما تعتمد على ملف تاني */
+        if (!document.getElementById("gg-update-bar-style")) {
+          var style = document.createElement("style");
+          style.id = "gg-update-bar-style";
+          style.textContent = [
+            "#gg-update-bar .gg-update-card{width:min(100%,360px);padding:24px 18px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#173b2a,#08170f);border:1px solid rgba(126,240,184,.35);box-shadow:0 22px 70px rgba(0,0,0,.55);color:#effff5}",
+            "#gg-update-bar .gg-update-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:rgba(46,224,138,.14);font-size:30px}",
+            "#gg-update-bar .gg-update-title{display:block;font-size:20px;margin-bottom:8px;font-weight:900}",
+            "#gg-update-bar .gg-update-note{margin:0 0 20px;color:#a9c8b7;line-height:1.8;font-weight:600}",
+            "#gg-update-bar .gg-update-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#45e99b,#18a96b);color:#04130b;border:0;border-radius:14px;padding:13px 14px;font:900 15px Cairo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 18px rgba(46,224,138,.22);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}",
+            "#gg-update-bar .gg-update-btn:hover{filter:brightness(1.06)}",
+            "#gg-update-bar .gg-update-btn:active,#gg-update-bar .gg-update-btn.is-pressed{transform:scale(.955);filter:brightness(.88);box-shadow:0 2px 8px rgba(46,224,138,.16),inset 0 3px 8px rgba(0,0,0,.32)}",
+            "#gg-update-bar .gg-update-btn:focus-visible{outline:2px solid #8df5c4;outline-offset:3px}",
+            "#gg-update-bar .gg-update-btn.is-busy,#gg-update-bar .gg-update-btn.is-busy:active,#gg-update-bar .gg-update-btn.is-busy:hover,#gg-update-bar .gg-update-btn[disabled],#gg-update-bar .gg-update-btn[disabled]:active,#gg-update-bar .gg-update-btn[disabled]:hover{cursor:default;transform:none;filter:none;opacity:.92;box-shadow:none;background:linear-gradient(135deg,#2bbf7d,#118f59)}",
+            "#gg-update-bar .gg-update-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(4,19,11,.3);border-top-color:#04130b;animation:gg-update-spin .7s linear infinite}",
+            "@keyframes gg-update-spin{to{transform:rotate(360deg)}}",
+            "@media (prefers-reduced-motion:reduce){#gg-update-bar .gg-update-spin{animation-duration:2.2s}}",
+            "#gg-update-bar .gg-update-skip{margin-top:9px;background:transparent;color:#cfe6da;border:1.5px solid rgba(255,255,255,.18);box-shadow:none;font-weight:800;font-size:13.5px;padding:11px 14px}",
+            "#gg-update-bar .gg-update-skip:hover{filter:none;background:rgba(255,255,255,.06)}",
+            "#gg-update-bar .gg-update-skip:active,#gg-update-bar .gg-update-skip.is-pressed{transform:scale(.975);filter:none;background:rgba(255,255,255,.1);box-shadow:none}"
+          ].join("\n");
+          document.head.appendChild(style);
+        }
+        var updateNoteText = "فيه نسخة جديدة من اللعبة. لازم تحدّثها قبل ما تدخل أو تكمّل اللعب.";
+        bar.innerHTML = '<div class="gg-update-card"><div class="gg-update-icon">⚽</div><b class="gg-update-title">تحديث</b><p class="gg-update-note">' + updateNoteText + '</p><button class="gg-update-btn gg-update-go" type="button">تحديث الآن</button>' + (offerSkip ? '<button class="gg-update-btn gg-update-skip" type="button">دخول على أي حال</button>' : '') + '</div>';
+        var updateBtn = bar.querySelector(".gg-update-go");
+        var skipBtn = bar.querySelector(".gg-update-skip");
+        var updateNote = bar.querySelector(".gg-update-note");
+        var updateBusy = false;
+        /* دوسة الصباع: الزرار ينزل وينطفي شوية عشان اللاعب يحس إنه داس */
+        var pressOn = function () { if (!updateBusy) updateBtn.classList.add("is-pressed"); };
+        var pressOff = function () { updateBtn.classList.remove("is-pressed"); };
+        ["pointerdown", "touchstart"].forEach(function (name) { updateBtn.addEventListener(name, pressOn, { passive: true }); });
+        ["pointerup", "pointercancel", "pointerleave", "touchend", "touchcancel", "blur"].forEach(function (name) { updateBtn.addEventListener(name, pressOff, { passive: true }); });
+        updateBtn.addEventListener("click", function () {
+          if (updateBusy) return; /* ميتدعش تاني وهو شغال */
+          updateBusy = true;
+          pressOff();
+          updateBtn.disabled = true;
+          updateBtn.classList.add("is-busy");
+          updateBtn.setAttribute("aria-busy", "true");
+          updateBtn.innerHTML = '<span class="gg-update-spin" aria-hidden="true"></span><span>بنحدّث…</span>';
+          updateNote.textContent = "استنى لحظة، الصفحة هتفتح لوحدها على النسخة الجديدة.";
+          /* بنسجّل وقت الدوسة ونصفّر عدّاد الـreload الهادي، عشان نعرف نوقف اللوب لو رجع */
+          writeUpdateState({ pressedAt: Date.now(), quiet: 0, skip: 0 });
+          var startedAt = Date.now();
+          var reloaded = false;
+          var reload = function () { if (reloaded) return; reloaded = true; location.reload(); };
+          /* بنشيل الـservice worker وكاش الشل الأول، وبعدين نعمل reload */
+          clearShellCachesAndWorkers().then(function () {
+            setTimeout(reload, Math.max(0, 550 - (Date.now() - startedAt)));
+          });
+          /* سقف: لو التنظيف اتعلق لأي سبب، منستناش أكتر من 3 ثواني */
+          setTimeout(reload, 3000);
+          /* لو إعادة التحميل ما اشتغلتش لأي سبب، الزرار يرجع يشتغل بدل ما يفضل مقفول */
+          setTimeout(function () {
+            updateBusy = false;
+            updateBtn.disabled = false;
+            updateBtn.classList.remove("is-busy");
+            updateBtn.removeAttribute("aria-busy");
+            updateBtn.textContent = "تحديث الآن";
+            updateNote.textContent = updateNoteText;
+          }, 6000);
+        });
+        if (skipBtn) {
+          /* دخول من غير تحديث: نقفل الشريط ونمنع ظهوره تاني في نفس الجلسة */
+          skipBtn.addEventListener("click", function () {
+            writeUpdateState({ skip: 1 });
+            bar.remove();
+          });
+        }
+        document.body.appendChild(bar);
+      }
+
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController) { hadController = true; return; } /* أول تثبيت: مفيش تحديث */
+        if (document.getElementById("gg-update-bar")) return;
+        var state = readUpdateState();
+        /* اللاعب اختار «دخول على أي حال»: مانعرضش الشريط تاني في نفس الجلسة */
+        if (state.skip) return;
+        var recent = !!state.pressedAt && (Date.now() - state.pressedAt < UPDATE_LOOP_MS);
+        shellCachesSig().then(function (sig) {
+          /* نفس نسخة الشل: الـcontrollerchange ده مش تحديث حقيقي (الـworker اتعاد تركيبه)،
+             وأي reload هنا بيلف على نفسه للأبد. */
+          if (sig && sig === SHELL_AT_BOOT) return;
+          /* مش قادرين نتأكد من النسخة: نعرض البوابة بس، من غير أي reload تلقائي */
+          if (!sig) { showUpdateBar(recent); return; }
+          /* تحديث حقيقي: reload هادي واحد في الجلسة (وبنفس تنظيف زرار «تحديث الآن»)، وبعدها البوابة */
+          if (recent && !state.quiet && quietReloadCount() < 1) {
+            bumpQuietReload();
+            writeUpdateState({ quiet: 1 });
+            clearShellCachesAndWorkers().then(function () { location.reload(); }, function () { location.reload(); });
+            return;
+          }
+          showUpdateBar(recent);
+        });
+      });
+    });
+  }
+</script>
+  
+</body>
+
+</html>

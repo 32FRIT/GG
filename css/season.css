@@ -1,0 +1,935 @@
+/* ================= مود الموسم · ستايل (css/season.css) ================= */
+/* كل حاجة متسكوبة على .ss: مفيش أي تعديل على ستايلات اللعبة القديمة
+   غير سطرين في «ابدأ اللعب» عشان الكارت الجديد يبان من غير سكرول. */
+
+.ss{
+  --g:#2ee08a; --g2:#14ab6d; --ink:#04130b; --gold:#ffd873; --gold2:#b57f1c;
+  --line:rgba(126,240,184,.22); --soft:#a9c8b7;
+  position:relative; box-sizing:border-box; min-height:100dvh;
+  display:flex; flex-direction:column; gap:10px; padding:10px 12px 18px;
+  background:radial-gradient(120% 40% at 50% -8%, #1c7a53 0%, #0d4a32 38%, #072a1c 66%, #04150e 100%);
+  color:#effff5; font-family:Cairo,system-ui,sans-serif; direction:rtl; text-align:right;
+}
+.ss-i{width:18px; height:18px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; display:block}
+.ss-i path,.ss-i circle,.ss-i rect{vector-effect:non-scaling-stroke}
+.ss *{box-sizing:border-box}
+.ss button{font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+
+/* ---------- الهيدر ---------- */
+.ss-top{display:flex; align-items:center; gap:10px; min-height:40px}
+.ss-top h1{margin:0; font-size:17px; font-weight:900; letter-spacing:-.2px; flex:1; text-align:center}
+.ss-top-sp{width:64px}
+.ss-back{flex:0 0 auto; min-width:64px; padding:7px 12px; border-radius:999px; border:2px solid #04281a;
+  background:linear-gradient(180deg,#a9ffd4,#2ee08a 55%,#0f9c63); color:#04281a; font-size:12px; font-weight:900;
+  box-shadow:0 3px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.55)}
+.ss-bell{position:relative; width:40px; height:40px; border-radius:14px; border:2px solid #04281a;
+  background:linear-gradient(180deg,#1d6b4a,#0b3d29); color:#eafff5; font-size:17px;
+  box-shadow:0 3px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.14)}
+.ss-bell .ss-i{width:20px; height:20px; margin:auto}
+.ss-bell i{position:absolute; top:-5px; left:-5px; min-width:18px; height:18px; padding:0 4px; border-radius:9px;
+  background:#ff5b5b; color:#fff; font-size:10px; font-style:normal; font-weight:900; display:grid; place-items:center; border:1.5px solid #3b0d0d}.ss-budget{display:flex; align-items:center; gap:4px; flex:0 0 auto; padding:6px 10px; border-radius:999px; font-size:12px;
+  background:rgba(255,216,115,.12); border:1px solid rgba(255,216,115,.4); color:var(--gold); font-weight:900}/* ---------- شعار ---------- */
+.ss-crest{position:relative; display:inline-grid; place-items:center; flex:0 0 auto; border-radius:50%;
+  background:rgba(255,255,255,.9); overflow:hidden; border:1.5px solid rgba(4,40,26,.35)}
+.ss-crest img{position:absolute; inset:8%; width:84%; height:84%; object-fit:contain}
+.ss-crest b{font-size:11px; font-weight:900; color:#04281a}
+
+/* ---------- الكارت البطل ---------- */
+.ss-hero{position:relative; border-radius:22px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;
+  background:linear-gradient(160deg,#1a6f4c 0%,#0b4630 55%,#062a1c 100%);
+  border:2px solid rgba(126,240,184,.34); box-shadow:0 10px 24px -12px rgba(0,0,0,.8), inset 0 2px 0 rgba(255,255,255,.1)}
+.ss-venue{align-self:flex-start; padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:900;
+  background:rgba(4,40,26,.55); color:#bdf7d8; border:1px solid rgba(126,240,184,.3)}
+.ss-vs{display:flex; align-items:center; gap:12px}
+.ss-vs-txt{flex:1; min-width:0}
+.ss-vs-txt b{display:block; font-size:20px; font-weight:900; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-vs-txt small{display:block; font-size:11.5px; color:var(--soft); font-weight:700; margin-top:2px}
+.ss-open{display:inline-flex; align-items:center; gap:5px; margin-top:6px; font-style:normal; font-size:11px; font-weight:900; color:#04130b;
+  background:linear-gradient(180deg,#a9ffd4,#2ee08a); padding:4px 10px; border-radius:999px}
+.ss-open .ss-i{width:13px; height:13px; stroke-width:2.4; fill:#04130b}
+.ss-clock{display:inline-block; margin-top:6px; font-style:normal; font-size:15px; font-weight:900; letter-spacing:1px;
+  color:var(--gold); direction:ltr}
+.ss-hero-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ss-btn{border:2px solid #04281a; border-radius:14px; padding:11px 10px; font-size:14px; font-weight:900; color:#04130b;
+  background:linear-gradient(180deg,#a9ffd4,#2ee08a 55%,#0f9c63); box-shadow:0 4px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.5)}
+.ss-btn.ghost{background:linear-gradient(180deg,#1f7a55,#0c4029); color:#d9ffe9; box-shadow:0 4px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.16)}
+.ss-btn.off{background:#123c2a; color:#6f9b86; box-shadow:none}
+/* زرار الماتش وقت الجولة المقفولة: العدّاد لوحده من غير أي كلمة. */
+.ss-btn.off.ss-btn-wait{padding:12px 10px; font-variant-numeric:tabular-nums}
+.ss-btn.off .ss-clock{margin-top:0; font-size:16px; color:#6f9b86}
+/* الجاهزية في «تشكيلتي» بتاعة الموسم: شريط طولي بطول الكارت كله على حرفه اليمين
+   (بيتقص على دوران الكارت)، بيمتلي من تحت لفوق بنسبة الجاهزية. نفس ألوان الجاهزية
+   القديمة (ok/mid/low/bad) ونفس قيمة state.cond. */
+.ss-season-squad .squad-slot > .fc > .ss-cond,
+.ss-season-squad .bench-slot > .fc > .ss-cond{
+  position:absolute; top:0; bottom:0; right:0; left:auto; width:4px; height:auto;
+  display:block; background:rgba(0,0,0,.45); overflow:hidden; z-index:3
+}
+.ss-season-squad .squad-slot > .fc > .ss-cond i,
+.ss-season-squad .bench-slot > .fc > .ss-cond i{
+  display:block; position:absolute; left:0; right:0; bottom:0; width:100%
+}
+.ss-btn:active{transform:translateY(1px)}
+.ss-hero-done{align-items:center; text-align:center}
+.ss-medal{display:grid; place-items:center; width:64px; height:64px; border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(255,216,115,.28),rgba(255,216,115,.04) 70%)}
+.ss-medal .ss-i{width:40px; height:40px; color:var(--gold); stroke-width:1.6}
+.ss-end-pos{font-size:22px; font-weight:900}
+.ss-rewards{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.ss-rewards span{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:900; color:var(--gold);
+  background:rgba(255,216,115,.12); border:1px solid rgba(255,216,115,.4); border-radius:999px; padding:5px 10px}
+.ss-rewards .ss-i{width:15px; height:15px}
+
+/* ---------- الجدول ---------- */
+.ss-box{border-radius:18px; background:rgba(4,26,18,.55); border:1px solid var(--line); overflow:hidden}
+.ss-box-flat{background:transparent; border:0}
+.ss-box-head{display:flex; align-items:center; justify-content:space-between; padding:8px 12px 4px}
+.ss-box-head b{font-size:12.5px; font-weight:900; color:#cfeee0}
+.ss-box-head button{border:0; background:transparent; color:var(--g); font-size:11.5px; font-weight:900}
+.ss-table{padding:0 8px 6px}
+.ss-table-full{padding:6px 8px}
+.ss-th,.ss-tr{display:grid; grid-template-columns:18px 1fr 26px 30px 26px; align-items:center; gap:6px;
+  padding:5px 4px; font-size:12px; direction:rtl}
+.ss-th{color:var(--soft); font-size:10px; font-weight:800; border-bottom:1px solid var(--line)}
+.ss-tr+.ss-tr{border-top:1px solid rgba(126,240,184,.09)}
+.ss-tr.me{background:rgba(46,224,138,.12); border-radius:10px}
+/* صف الجدول زرار: بنشيل شكل الزرار الافتراضي وبنسيبه نفس الصف */
+button.ss-tr{width:100%; font:inherit; color:inherit; background:none; border:0; text-align:start; cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+button.ss-tr:active{background:rgba(126,240,184,.08)}
+.ss-tc-txt{display:flex; flex-direction:column; min-width:0; line-height:1.15}
+/* كروت المعاينة في فرق غير فريقي بتفتح بوكس «قدم سعر» */
+.ss-pv-card-tap{cursor:pointer}
+.ss-pv-card-tap:active{filter:brightness(1.08)}
+.ss-tc-txt small{font-size:9.5px; font-weight:700; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-tp{text-align:center; color:var(--soft); font-weight:900; font-size:11px}
+.ss-tr.me .ss-tp{color:var(--g)}
+.ss-tc{display:flex; align-items:center; gap:6px; min-width:0}
+.ss-tc b{font-weight:800; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-tn{text-align:center; font-weight:900; color:#eafff5}
+.ss-td{text-align:center; color:var(--soft); font-size:11px}
+.ss-tr.me .ss-tn{color:var(--g)}
+
+/* ---------- أزرار سريعة ---------- */
+.ss-acts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.ss-acts button{border:1.5px solid var(--line); border-radius:16px; padding:9px 4px; background:rgba(6,40,26,.7);
+  color:#dff9ec; font-size:11.5px; font-weight:900; display:flex; flex-direction:column; align-items:center; gap:3px}
+.ss-acts .ss-i{width:20px; height:20px; color:#8df9bf}
+
+/* ---------- نتايج الجولة ---------- */
+.ss-fixbox{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+.ss-fixlist{overflow:auto; padding:0 10px 8px; display:flex; flex-direction:column; gap:5px}
+.ss-fix{display:grid; grid-template-columns:1fr 40px 1fr; align-items:center; gap:4px; font-size:11.5px;
+  padding:6px 2px; min-height:32px; border-top:1px solid rgba(126,240,184,.08)}
+.ss-fix:first-child{border-top:0}
+.ss-fix b{text-align:center; font-size:12px; font-weight:900; color:#eafff5; direction:rtl; unicode-bidi:isolate}
+.ss-fix b.vs{color:var(--soft); font-size:10px; font-weight:800}
+.ss-fix.me{background:rgba(46,224,138,.08); border-radius:8px}
+.ss-fix.me b{color:var(--g)}
+.ss-fh{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#dff9ec}
+.ss-fa{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#bcd8c9; text-align:left}
+/* شعار النادي جنب اسمه في صف الجولة (الأرض والضيف) */
+/* الصف كله على خط وسط واحد: الاسم + الشعار + خانة النتيجة، في النتايج وفي الماتشات الجاية */
+.ss-fix .ss-fh, .ss-fix .ss-fa{display:flex; align-items:center; gap:6px; min-width:0; line-height:1.15}
+.ss-fix .ss-fh{justify-content:flex-start}
+.ss-fix .ss-fa{justify-content:flex-end}
+.ss-fix b{align-self:center; line-height:1.15}
+
+/* ---------- الأخبار ---------- */
+.ss-news{display:flex; flex-direction:column; gap:4px; padding:0 2px}.ss-nicon{flex:0 0 auto; display:grid; place-items:center; width:30px; height:30px; border-radius:10px;
+  background:rgba(46,224,138,.12); border:1px solid var(--line); color:#8df9bf}
+.ss-nicon .ss-i{width:16px; height:16px}
+.ss-news-page .ss-nitem{display:flex; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(4,26,18,.6); border:1px solid var(--line)}
+.ss-nitem p{margin:0; font-size:12.5px; line-height:1.6}
+.ss-nitem small{color:var(--soft); font-size:10.5px}
+
+/* ---------- قوايم ---------- */
+.ss-list{display:flex; flex-direction:column; gap:8px; overflow:auto; -webkit-overflow-scrolling:touch}
+.ss-lead{margin:0 2px; font-size:12px; color:var(--soft); line-height:1.6}
+.ss-empty{color:var(--soft); font-size:12px; text-align:center; padding:20px}
+.ss-note{color:var(--soft); font-size:11.5px; text-align:center; padding:10px}
+
+/* اختيار الدوري/النادي */
+.ss-pick{display:flex; align-items:center; gap:10px; width:100%; padding:12px; border-radius:16px; text-align:right;
+  background:linear-gradient(160deg,#12543a,#072c1d); border:1.5px solid var(--line); color:#eafff5}
+.ss-pick-logo{width:34px; height:34px; object-fit:contain; flex:0 0 auto}
+.ss-pick-txt{flex:1; min-width:0}
+.ss-pick-txt b{display:block; font-size:14px; font-weight:900}
+.ss-pick-txt small{font-size:11px; color:var(--soft)}
+.ss-pick-go{font-size:20px; color:var(--g); font-weight:900}
+.ss-club{display:flex; align-items:center; gap:10px; width:100%; padding:9px 12px; border-radius:14px; text-align:right;
+  background:rgba(4,26,18,.62); border:1px solid var(--line); color:#eafff5}
+.ss-club-txt{flex:1; min-width:0}
+.ss-club-txt b{display:block; font-size:13px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-club-txt small{font-size:10.5px; color:var(--soft)}
+.ss-club-ovr{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:13px; font-weight:900;
+  color:#3a2603; background:linear-gradient(180deg,#fff6d8,#f5c451); border:1.5px solid #6b4a0e}.ss-pc{position:relative; border:0; background:transparent; padding:0; width:82px}
+.ss-pc.sm{width:64px}
+.ss-pc .fc{width:100%}
+.ss-cond{position:absolute; left:2px; right:2px; bottom:-4px; height:3px; border-radius:2px; background:rgba(0,0,0,.55); overflow:hidden}
+.ss-cond i{display:block; height:100%}
+.ss-cond.ok i{background:#2ee08a}
+.ss-cond.mid i{background:#ffd873}
+.ss-cond.low i{background:#ff9f43}
+.ss-cond.bad i{background:#ff5b5b}.ss-ban{position:absolute; top:-6px; right:-4px; z-index:3; padding:1px 5px; border-radius:8px; font-size:9.5px; font-weight:900;
+  color:#fff; background:#d33; border:1.5px solid #5c0d0d}
+.ss-bench{border-radius:16px; background:rgba(4,26,18,.6); border:1px solid var(--line); padding:6px 10px}
+.ss-bench>b{font-size:11.5px; color:#cfeee0}.ss-bench-row .ss-pc{flex:0 0 auto; width:56px}
+
+/* ---------- شيت اللاعب ---------- */
+.ss-sheet{position:fixed; inset:0; z-index:1200; background:rgba(0,0,0,.62); backdrop-filter:blur(4px);
+  display:flex; align-items:flex-end; justify-content:center; padding:12px}
+.ss-sheet-in{width:min(100%,420px); border-radius:22px; padding:14px; display:flex; flex-direction:column; gap:10px;
+  background:linear-gradient(160deg,#12543a,#072c1d); border:1.5px solid var(--line); box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.ss-sheet-head{display:flex; align-items:center; gap:10px}
+.ss-sheet-head>b{flex:1; min-width:0}
+.ss-sheet-card{flex:0 0 auto; width:46px}
+.ss-sheet-card .fc{width:100%}
+.ss-sheet-head b{font-size:15px; font-weight:900}
+.ss-sheet-head button{border:0; background:transparent; color:var(--soft); font-size:16px}
+.ss-sheet-stats{display:flex; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--soft)}
+.ss-sheet-stats b{color:#eafff5}
+.ss-sheet-stats .bad{color:#ff8b8b; font-weight:900}
+.ss-sheet-list{display:flex; flex-direction:column; gap:6px; max-height:40dvh; overflow:auto}
+.ss-sheet-list small{color:var(--soft); font-size:11px}
+.ss-sheet-list button{display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border-radius:12px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:#eafff5; font-size:12.5px; font-weight:800}
+.ss-sheet-list em{font-style:normal; color:var(--gold); font-weight:900}
+
+/* ---------- تقرير الخصم ---------- */
+.ss-rep-head{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:18px;
+  background:linear-gradient(160deg,#12543a,#072c1d); border:1.5px solid var(--line)}
+.ss-rep-head>div{flex:1; min-width:0}
+.ss-rep-head b{display:block; font-size:16px; font-weight:900}
+.ss-rep-head small{font-size:11px; color:var(--soft)}
+.ss-style{padding:5px 10px; border-radius:999px; font-size:11px; font-weight:900}
+.ss-style.attack{background:rgba(255,91,91,.16); color:#ff9f9f; border:1px solid rgba(255,91,91,.45)}
+.ss-style.defence{background:rgba(110,170,255,.16); color:#a8c9ff; border:1px solid rgba(110,170,255,.45)}
+.ss-style.balance{background:rgba(46,224,138,.16); color:#8df9bf; border:1px solid rgba(46,224,138,.45)}
+.ss-hint{margin:0; font-size:11.5px; color:var(--soft); line-height:1.6; padding:0 4px}.ss-keys{border-radius:16px; background:rgba(4,26,18,.6); border:1px solid var(--line); padding:9px 10px}.ss-keys>b{font-size:11.5px; color:#cfeee0}
+.ss-keys-row{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding-top:8px}
+/* كل كارت في الصف بنفس المقاس بالظبط: العرض 64 والطول 86 (نسبة 3/4.05)،
+   وارتفاع ثابت عشان الكارت ما يطولش عن الصف ويتقص من فوق أو تحت.
+   104px عرض × 140px طول (نسبة 3/4.05) عشان الصف يبان مليان مش فاضي. */
+.ss-key{position:relative; flex:0 0 auto; width:104px; height:140px; display:block}
+.ss-key .fc{width:100%; height:100%}
+.ss-rep-grid .fc{width:100%}
+.ss-sticky{margin-top:auto; padding-top:6px}
+.ss-sticky .ss-btn{width:100%}
+
+/* ---------- التدريب والسوق ---------- */
+.ss-trow{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line)}
+.ss-tcard{flex:0 0 auto; width:44px}
+.ss-tcard .fc{width:100%}
+.ss-ttxt{flex:1; min-width:0}
+.ss-ttxt b{display:block; font-size:12.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-ttxt small{display:block; font-size:10.5px; color:var(--soft)}
+.ss-ttxt em{font-style:normal; font-size:10px; color:var(--gold); font-weight:800}
+.ss-mini{flex:0 0 auto; min-width:52px; padding:8px 10px; border-radius:12px; border:1.5px solid #04281a; font-size:12px; font-weight:900;
+  color:#04130b; background:linear-gradient(180deg,#a9ffd4,#2ee08a); box-shadow:0 3px 0 #04281a}
+.ss-mini.off{background:#123c2a; color:#6f9b86; border-color:#0b2b1e; box-shadow:none}
+.ss-tabs{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ss-tabs button{padding:9px; border-radius:12px; border:1.5px solid var(--line); background:rgba(4,26,18,.6);
+  color:#bcd8c9; font-size:12.5px; font-weight:900}
+.ss-tabs button.on{color:#04130b; background:linear-gradient(180deg,#a9ffd4,#2ee08a); border-color:#04281a}
+
+/* ---------- نتيجة الماتش (فوق شاشة نهاية وضع المدرب) ---------- */
+.ss-rescard{margin:10px 12px; padding:12px; border-radius:16px; display:flex; flex-direction:column; gap:3px;
+  background:linear-gradient(160deg,#12543a,#072c1d); border:1.5px solid var(--line); text-align:center}
+.ss-rescard b{direction:ltr; unicode-bidi:isolate; font-size:20px; font-weight:900; color:#fff}
+.ss-rescard span{font-size:12px; color:#cfeee0}
+.ss-rescard em{font-style:normal; font-size:11px; color:var(--gold)}
+
+/* ---------- «ابدأ اللعب»: مكان كارت الموسم من غير سكرول ---------- */
+.play-menu.pm{gap:10px}
+.play-menu .pm-hero{flex:1 1 auto; min-height:170px}
+.play-menu .pm-card{min-height:150px}
+.play-menu .pm-info-card{min-height:92px}
+@media (max-height:880px){
+  .play-menu .pm-hero{min-height:150px}
+  .play-menu .pm-hero-txt b{font-size:24px}
+  .play-menu .pm-hero-art{width:150px; height:126px}
+  .play-menu .pm-card{min-height:132px}
+  .play-menu .pm-card-art svg{width:84px; height:84px}
+  .play-menu .pm-gold{min-height:80px}
+}
+
+/* ===== تقرير الخصم: التشكيلتين على ملعب حقيقي ===== */
+.ss-rep-block{margin:10px 0 4px}
+.ss-rep-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px}
+.ss-rep-bar>b{font-size:12.5px;font-weight:900;color:#eafff4}
+.ss-rep-form{font-size:11px;font-weight:900;color:#9fe9c6;direction:ltr;letter-spacing:.02em}.ss-rep-block .match-pitch{margin:0 0 6px;border-radius:14px}.ss-squad > .match-pitch{margin:0 0 10px;border-radius:14px}
+
+/* ===== ورقة تغيير الخطة ===== */
+.ss-sheet{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(2,12,8,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:12px}
+.ss-sheet-box{width:100%;max-width:520px;max-height:78vh;overflow:auto;border-radius:18px;padding:14px 12px 12px;
+  background:linear-gradient(180deg,#0d2a1f,#06170f);border:1px solid rgba(46,224,138,.3);box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.ss-sheet-box>b{display:block;font-size:13.5px;font-weight:900;color:#eafff4;margin:0 2px 10px}
+.ss-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.ss-form-grid button{appearance:none;-webkit-appearance:none;padding:10px 4px;border-radius:11px;font:inherit;font-size:12px;font-weight:900;
+  color:#d8f7e7;background:rgba(255,255,255,.05);border:1px solid rgba(46,224,138,.22);cursor:pointer;direction:ltr}
+.ss-form-grid button.on{background:linear-gradient(180deg,#3ee894,#12a866);color:#04150d;border-color:transparent}
+.ss-sheet-box > .ss-btn{position:sticky;bottom:0}
+
+/* ===== سحب اللاعبين في الموسم ===== */
+.ss-drag-ghost{position:fixed;left:0;top:0;z-index:1500;pointer-events:none;transform:scale(1.08) rotate(-2deg);
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.65));opacity:.96}
+.ss-dragging{opacity:.3}
+.ss-drag-on .pitch-player[data-p],.ss-drag-on .ss-pc{cursor:grabbing}
+.ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}
+/* كروت التشكيلة في الموسم بتتسحب بالصباع: من غير touch-action:none المتصفح بيسحب الصفحة بدل السحب.
+   كروت الاحتياطي مستثناة: السحب الأفقي عليها بيمرّر شريط الاحتياطي زي شاشة «فريقي». */
+.squad-screen [data-squad-slot]:not([data-squad-slot="bench"]){touch-action:none;-webkit-user-select:none;user-select:none}
+.squad-screen [data-squad-slot]{-webkit-user-select:none;user-select:none}
+.squad-screen.ss-season-squad .squad-sheet .bench-grid{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.squad-screen [data-squad-slot].ss-drop{outline:2.5px solid #46e89a;outline-offset:2px;border-radius:14px;box-shadow:0 0 18px rgba(70,232,154,.55)}/* ================= الشاشات كلها تقفل في ٣٩٠×٨٤٤ =================
+   مفيش سكرول في الصفحة خالص: الشاشة بارتفاع الفيو، الهيدر ثابت فوق،
+   والقوايم هي اللي بتسكرول جوه بوكسها. */
+html:has(.ss){overflow:hidden}
+/* شاشة اللوبي بقت صفحة عادية: الصفحة هي اللي بتسكرول، مش شاشة مقفولة بسكرول جواها.
+   شاشة الليجات مش هنا: هي ٣ بوكسات بالظبط، كل واحد بسكرول جواه. */
+html:has(.ss-lobby){overflow:auto}
+#app:has(.ss){padding:0; min-height:0}
+.ss{min-height:0; height:100dvh; overflow:hidden; padding-bottom:calc(12px + var(--sab))}
+/* استثناء اللوبي: ارتفاع طبيعي، مفيش سكرول داخلي، والكروت بتكمل مع الصفحة */
+.ss.ss-lobby{height:auto; max-height:none; min-height:100dvh; overflow:visible;
+  padding-bottom:calc(18px + var(--sab))}
+/* كل شاشات الموسم: مساحة شريط الحالة + هيدر ثابت فوق */
+.ss{padding-top:calc(10px + var(--sat, 0px))}
+.ss > .ss-top{position:sticky; top:0; z-index:6}
+.ss > .ss-list{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain}
+.ss-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.ss-box{min-height:0}
+.ss-tablebox{flex:0 1 auto; display:flex; flex-direction:column}
+.ss-table{min-height:0; overflow-y:auto}
+.ss-fixbox{flex:0 1 auto; display:flex; flex-direction:column}
+.ss-fixlist{min-height:0; overflow-y:auto}
+.ss-table-full{min-height:0; overflow-y:auto}
+.ss-hub{gap:8px}
+.ss-table-screen .ss-tablebox{flex:1 1 auto; min-height:0}
+
+/* ================= تشكيلة الموسم: تصميم خاص بيها =================
+   لغة التصميم من شاشة اختيار اللاعب في الدريفت (06a-choice-draft.js و .choice-draft-screen):
+   بانلات مشطوفة بالـclip-path، إطارات وألوان سماوي/تركواز، وهيدر بهوية الدوري.
+   كل حاجة متسكوبة على .ss-squad-screen، والكروت والملعب والأزرار مكوّنات اللعبة نفسها. */
+.squad-screen.ss-squad-screen{
+  --sq-cy:#5be3ff; --sq-cy2:#2bb6d9; --sq-cy-soft:rgba(91,227,255,.38);
+  --sq-p1:rgba(10,58,70,.94); --sq-p2:rgba(5,26,34,.97); --sq-ink:#02141b;
+  --sq-cut:11px;
+  background:transparent;
+}
+#app:has(.ss-squad-screen){
+  background:radial-gradient(130% 70% at 50% -12%, #0d4a5a 0%, #062b36 42%, #02141b 80%, #010b10 100%) !important;
+}
+
+/* ---------- الملعب: تربة تركواز وإطار تكنو ---------- */
+.squad-screen.ss-squad-screen .squad-pitch.fut-pitch{padding-top:106px !important; padding-bottom:44px !important}
+.squad-screen.ss-squad-screen .pitch.squad-pitch.fut-pitch{
+  border:1px solid var(--sq-cy-soft) !important;
+  border-radius:16px !important;
+  background:none !important;
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.10), inset 0 0 80px rgba(0,0,0,.62) !important;
+}
+.squad-screen.ss-squad-screen .pitch.squad-pitch.fut-pitch::before{display:none !important}
+.squad-screen.ss-squad-screen .pitch.squad-pitch.fut-pitch::after{
+  content:""; position:absolute; inset:0; width:auto; height:auto; z-index:5; display:block !important; pointer-events:none;
+  border:0 !important; border-radius:16px;
+  background:
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px top 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px top 8px / 2px 20px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px top 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px top 8px / 2px 20px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px bottom 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) left 8px bottom 8px / 2px 20px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px bottom 8px / 20px 2px no-repeat,
+    linear-gradient(var(--sq-cy),var(--sq-cy)) right 8px bottom 8px / 2px 20px no-repeat;
+}/* ---------- الهيدر: بار مشطوف بهوية الدوري والجولة ---------- */
+.squad-screen.ss-squad-screen .squad-topline{
+  top:6px; left:6px; right:6px;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:8px; padding:6px 8px; filter:none;
+  background:linear-gradient(180deg,var(--sq-p1),var(--sq-p2));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.42), 0 10px 22px rgba(0,0,0,.5);
+  clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.squad-screen.ss-squad-screen .ss-sq-back{
+  width:34px; height:34px; border-radius:0; font-size:22px; padding:0 1px 3px 0;
+  color:#d7f7ff; border:0; background:linear-gradient(180deg,rgba(17,80,96,.95),rgba(6,32,42,.98));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.45);
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+}
+.squad-screen.ss-squad-screen .ss-sq-back:active{transform:translateY(1px)}
+.squad-screen.ss-squad-screen .ss-sq-id{display:flex; flex-direction:column; gap:1px; min-width:0; direction:rtl; text-align:right}
+.squad-screen.ss-squad-screen .ss-sq-id b{
+  font-size:11.5px; font-weight:900; color:#e8fbff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  text-shadow:0 0 10px rgba(91,227,255,.35);
+}
+.squad-screen.ss-squad-screen .ss-sq-id span{font-size:9.5px; font-weight:800; color:rgba(151,222,238,.85)}
+
+/* ---------- OVR: كبسولة سماوي بإطار مشطوف وأرقام دهبي ---------- */
+.squad-screen.ss-squad-screen .squad-overall{
+  width:auto; height:44px; min-width:62px; padding:3px 10px 4px; gap:0; border-radius:0; justify-content:center;
+  background:linear-gradient(180deg,rgba(9,52,64,.96),rgba(4,22,30,.98)) !important;
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.55), inset 0 0 14px rgba(91,227,255,.16) !important;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+.squad-screen.ss-squad-screen .squad-overall::before{display:none}
+.squad-screen.ss-squad-screen .squad-overall span{
+  margin:0; line-height:1; font-size:8px; letter-spacing:.16em; color:#8fe6ff; font-weight:900;
+}
+.squad-screen.ss-squad-screen .squad-overall b{
+  font-size:19px !important; line-height:1.05;
+  background:linear-gradient(180deg,#fff7cf,#f5c451); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* ---------- شارة النادي ---------- */
+.squad-screen.ss-squad-screen .gg-ti-chip{
+  padding:4px 9px 4px 7px; gap:6px; border-radius:0; color:#e6fbff;
+  --tk-c1:rgba(91,227,255,.98); --tk-c2:rgba(91,227,255,.40);
+  --tk-bg1:rgba(10,58,70,.90); --tk-bg2:rgba(5,26,34,.94); --tk-glow:rgba(91,227,255,.18);
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.40) !important;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+.squad-screen.ss-squad-screen .gg-ti-chip .gg-ti-chip-name{font-size:10.5px; font-weight:900; max-width:74px}
+
+/* ---------- أزرار الموسم: بانلات مشطوفة سماوي ---------- */
+.squad-screen.ss-squad-screen .ss-sq-btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:36px; padding:0 12px; border:0; cursor:pointer; font-family:inherit;
+  font-size:12.5px; font-weight:900; color:#e9fcff; text-shadow:0 1px 6px rgba(0,0,0,.55);
+  background:
+    linear-gradient(135deg, rgba(91,227,255,.55) 0, transparent 14px) top left / 100% 100% no-repeat,
+    linear-gradient(315deg, rgba(91,227,255,.55) 0, transparent 14px) bottom right / 100% 100% no-repeat,
+    linear-gradient(180deg, rgba(12,66,80,.94), rgba(5,26,34,.97));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.42), inset 0 0 16px rgba(91,227,255,.10);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  -webkit-tap-highlight-color:transparent;
+}
+.squad-screen.ss-squad-screen .ss-sq-btn::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,255,255,.14) 50%, transparent 58%);
+}
+.squad-screen.ss-squad-screen .ss-sq-btn:active{transform:translateY(1px)}
+.squad-screen.ss-squad-screen .ss-sq-btn.ghost{
+  color:#c9f4ff;
+  background:linear-gradient(180deg, rgba(8,44,56,.92), rgba(3,18,26,.96));
+  box-shadow:inset 0 0 0 1px rgba(91,227,255,.30);
+}
+
+/* ---------- شريط الأدوات تحت الهيدر ---------- */
+.squad-screen.ss-squad-screen .squad-substrip{
+  top:56px; left:6px; right:6px; display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.squad-screen.ss-squad-screen .squad-substrip .ss-sq-btn{width:100%}
+
+/* ---------- شريط تحت الملعب: الاحتياطي + المدرب ---------- */
+.squad-screen.ss-squad-screen .squad-pitch-actions{
+  bottom:6px; left:6px; right:6px; display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; height:40px;
+}
+.squad-screen.ss-squad-screen .squad-pitch-actions .ss-sq-btn{width:100%; min-height:40px; height:40px}
+.squad-screen.ss-squad-screen .ss-sq-coach{
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0;
+  min-width:0; padding:3px 10px; direction:rtl; text-align:right;
+  background:linear-gradient(180deg, rgba(70,50,8,.86), rgba(24,16,3,.94));
+  box-shadow:inset 0 0 0 1px rgba(245,196,81,.40), inset 0 0 14px rgba(245,196,81,.10);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.squad-screen.ss-squad-screen .ss-sq-coach small{font-size:8.5px; font-weight:900; letter-spacing:.1em; color:rgba(255,224,150,.72)}
+.squad-screen.ss-squad-screen .ss-sq-coach b{
+  max-width:100%; font-size:12px; font-weight:900; color:#fff3d0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* ---------- لوحة الاحتياطي ---------- */
+.squad-screen.ss-squad-screen .squad-sheet{
+  left:6px; right:6px; bottom:54px; gap:6px; padding:7px 8px 8px;
+  border:1px solid rgba(91,227,255,.34); border-radius:0;
+  background:linear-gradient(180deg, rgba(9,50,62,.96), rgba(3,20,28,.97));
+  box-shadow:0 -10px 26px rgba(0,0,0,.5), inset 0 0 0 1px rgba(91,227,255,.10);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.squad-screen.ss-squad-screen .ss-sq-bench-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.squad-screen.ss-squad-screen .ss-sq-bench-head b{font-size:11.5px; font-weight:900; color:#e8fbff}
+.squad-screen.ss-squad-screen .ss-sq-bench-head span{font-size:9px; font-weight:800; color:rgba(151,222,238,.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* زر الرجوع في تشكيلة الموسم لازم يبان (قاعدة الشريط السفلي بتخفيه في «فريقي») */
+.squad-screen.ss-squad-screen .squad-back.ss-sq-back{visibility:visible !important; pointer-events:auto !important}
+
+/* لوحة الاحتياطي قاعدة فوق آخر الملعب: بنسيب مساحة تحتها في الفريم
+   عشان الحارس وصف الدفاع مايتغطوش بالبانل (الملعب كامل باين). */
+.squad-screen.ss-squad-screen.has-squad-sheet .squad-pitch.fut-pitch{padding-bottom:206px !important}
+
+/* صف الاحتياطي: صف أفقي واحد جوه البانل. الكروت بتتقسم على العرض (٧ كروت تبان كلها
+   من غير سكرول)، ولو الاحتياطي أكتر من كده الصف بيتسحب باللمس بدل ما يطلع بره الشاشة. */
+.squad-screen.ss-squad-screen .squad-sheet{display:flex; flex-direction:column; gap:6px; overflow:hidden}
+.squad-screen.ss-squad-screen .squad-sheet .bench-grid{
+  display:flex; direction:rtl; gap:6px; width:100%; min-width:0; padding:2px 1px 4px;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.squad-screen.ss-squad-screen .squad-sheet .bench-grid::-webkit-scrollbar{display:none}
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot{flex:0 0 58px}
+/* خانة الاحتياطي بنفس شكل «فريقي» بالظبط: الكارت واخد عرض الخانة، والخانة الفاضية
+   بتيجي من emptySlotCardHTML/flexibleBenchSlotHTML مش مربع بكلمة */
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot .empty-slot-card{width:100%;max-width:none}
+.squad-screen.ss-squad-screen .squad-sheet .bench-slot > small{font-size:9.5px;font-weight:900;color:rgba(214,240,226,.82);white-space:nowrap}
+
+/* ================= لوبي الموسم الأونلاين · ستايل (css/season.css) ================= */
+/* نفس لغة .ss: أخضر غامق، حواف مستديرة، وحدود ناعمة. مفيش أي كلاس قديم اتغير. */
+
+/* ---------- شاشة الليجات ---------- */
+.ss-leagues .ss-list{display:flex; flex-direction:column; gap:8px}
+/* البوكسات التلاتة (في حالة انتظار / بتلعب حالياً / لسه ما بدأش) */
+.ss-leagues > .hdr{margin:0 2px}
+.ss-leagues > .hdr, .ss-leagues > .ss-lead{flex:0 0 auto}
+/* ---------- تبويبات شاشة الليجات: دورياتي / في حالة انتظار / بتلعب حاليا / انشاء دوري ---------- */
+.ss-tabs{display:flex; gap:6px; flex:0 0 auto; padding:0 2px 8px}
+.ss-tabs button{flex:1 1 0; min-width:0; min-height:40px; padding:6px 3px; border-radius:12px; border:1.5px solid var(--line);
+  background:rgba(4,26,18,.62); color:var(--soft); font:inherit; font-size:10.5px; font-weight:900; line-height:1.2;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  white-space:normal; overflow:hidden; cursor:pointer}
+.ss-tabs button.on{background:linear-gradient(180deg,#a9ffd4,#2ee08a 55%,#0f9c63); color:#04130b; border-color:#04281a}
+/* جوه كل تبويب: جريد (٢ في الصف) مش صفوف طويلة تحت بعض */
+.ss-lg-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:2px 2px 10px}
+.ss-lg-grid-1{grid-template-columns:1fr}
+.ss-lg-cell{display:flex; flex-direction:column; gap:6px; min-width:0}
+.ss-lg-grid .ss-pick{position:relative; flex-direction:column; align-items:flex-start; gap:6px; padding:10px; border-radius:14px}
+.ss-lg-grid .ss-pick-logo{width:32px; height:32px}
+.ss-lg-grid .ss-pick-txt b{font-size:12.5px; line-height:1.25}
+.ss-lg-grid .ss-pick-txt small{display:block; font-size:10px; margin-top:2px}
+.ss-lg-grid .ss-lg-chip{position:absolute; top:8px; left:8px}
+/* زرار المشاركة في مساره جوه الكارت (مش فوق النص) */
+.ss-lg-grid .ss-lg-share{position:static; align-self:flex-start; margin-top:2px}
+.ss-lg-out{width:100%; padding:8px 6px; font-size:12px}/* جريد أندية الدوري في شيت اختيار الفريق */
+.ss-cg-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
+  position:sticky; top:0; z-index:2; background:#07251b; padding:2px 0 6px}/* بار البحث في شيت اختيار الفريق: عربي وإنجليزي، ويفلتر الجريد وهو بيكتب */
+.ss-cg-search{flex:1 1 auto; min-width:0; padding:8px 12px; border-radius:999px; border:1.5px solid var(--line);
+  background:rgba(4,26,18,.62); color:#eafff5; font:inherit; font-size:12.5px; font-weight:800}
+.ss-cg-search::placeholder{color:#7fa894; font-weight:700}
+.ss-cg-search:focus{outline:none; border-color:rgba(126,240,184,.55)}
+.ss-club-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 2px}
+.ss-cg{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 6px; border-radius:14px;
+  border:1.5px solid var(--line); background:linear-gradient(160deg,#12543a,#072c1d); color:#eafff5;
+  font:inherit; text-align:center; cursor:pointer; min-width:0}
+.ss-cg b{font-size:12px; font-weight:900; line-height:1.2}
+.ss-cg small{font-size:10px; color:var(--soft); line-height:1.2}
+.ss-cg.off{filter:grayscale(1); opacity:.45; cursor:default}
+/* [hidden] لازم يتغلّب على display:flex بتاع الكارت عشان الفلترة تشتغل */
+.ss-cg[hidden]{display:none !important}
+/* التلات بوكسات بيتقاسموا طول الشاشة بالتساوي، وكل واحد بيسكرول جواه لو الدوريات كتير */
+.ss-lg-wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:10px}.ss-lg-box .ss-box-head{flex:0 0 auto; position:sticky; top:0; z-index:2;
+  background:#07251b; border-radius:18px 18px 0 0; box-shadow:0 6px 10px -8px rgba(0,0,0,.85)}
+/* تلاشي تحت العنوان عشان الكارت اللي بيدخل تحته ما يبانش مقطوع */
+.ss-lg-box .ss-box-head::after{content:""; position:absolute; left:0; right:0; top:100%; height:18px;
+  background:linear-gradient(180deg, #07251b, rgba(7,37,27,0)); pointer-events:none}/* هيدر صفحة بعنوان في النص: عمودين متساويين حوالين العنوان، وزرار الرجوع في الطرف */
+.ss-hdr-center{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
+.ss-hdr-center .l{grid-column:2; min-width:0; text-align:center}
+.ss-hdr-center .pos{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-hdr-center #bk{grid-column:3; justify-self:end}
+.ss-hdr-sp{grid-column:1}
+/* عدّاد أول جولة: أرقام ثابتة العرض عشان النص ما يتحركش كل ثانية */
+.ss-lg-clock{font-variant-numeric:tabular-nums; direction:ltr; min-width:66px; text-align:center; letter-spacing:.5px}
+.ss-lg{position:relative; align-items:center}
+.ss-lg-chip{flex:0 0 auto; font-size:10px; font-weight:900; padding:4px 9px; border-radius:999px;
+  border:1px solid rgba(126,240,184,.34); color:#bdf7d8; background:rgba(4,40,26,.55); white-space:nowrap}
+.ss-lg-chip.wait{color:#ffe6a6; border-color:rgba(255,216,115,.45); background:rgba(255,216,115,.12)}
+.ss-lg-chip.live{color:#04130b; border-color:transparent; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+.ss-lg-chip.done{color:#cfe6da; border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08)}
+.ss-lg-chip.open{color:#bdf7d8}
+
+/* ---------- شاشة اللوبي ---------- */
+.ss-lobby{display:flex; flex-direction:column; gap:10px}
+.ss-lobby-hero{gap:8px}
+.ss-lobby-badge{align-self:flex-start; flex:0 0 auto; font-size:10.5px; font-weight:900; padding:5px 10px;
+  border-radius:999px; border:1px solid rgba(126,240,184,.34); color:#bdf7d8; background:rgba(4,40,26,.55)}
+.ss-lobby-badge.wait{color:#ffe6a6; border-color:rgba(255,216,115,.45); background:rgba(255,216,115,.12)}
+.ss-lobby-badge.live{color:#04130b; border-color:transparent; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+.ss-lobby-badge.done{color:#cfe6da; border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08)}
+.ss-lobby-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+/* خانتين بس (عدد اللاعبين / أماكن متاحة) بعرض البوكس كله */
+.ss-lobby-stats-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss-lobby-stats-2 span{padding:9px 6px; font-size:11px}
+.ss-lobby-stats span{display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px;
+  border-radius:12px; font-size:10px; font-weight:700; color:var(--soft);
+  background:rgba(4,26,18,.55); border:1px solid var(--line)}
+.ss-lobby-stats b{font-size:15px; font-weight:900; color:#eafff5}.ss-seat.me{border-color:rgba(46,224,138,.6); background:rgba(46,224,138,.12)}.ss-seat-tag.you{color:#04130b; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}.ss-seat-tag.cpu{color:#cfe6da; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16)}.ss-free .ss-club-ovr{width:30px; height:30px; font-size:12px}.ss-lobby-acts .ss-btn{width:100%}/* الليستة بتملأ لحد الزرارين، فمش محتاجين padding زيادة تحت اللوبي */
+.ss-lobby:has(.ss-lobby-acts){padding-bottom:0}
+.ss-btn.danger{background:linear-gradient(180deg,#ff9d9d,#e5484d 60%,#a32226); color:#2a0506;
+  box-shadow:0 4px 0 #2a0506, inset 0 2px 0 rgba(255,255,255,.4)}
+.ss-confirm b{font-size:15px; font-weight:900}
+.ss-confirm p{margin:0; font-size:12px; line-height:1.65; color:var(--soft)}
+.ss-confirm-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px}/* اللوبي: الصناديق تاخد طولها الطبيعي، والصفحة هي اللي بتسكرول (مش قايمة جوّه قايمة) */
+.ss-lobby .ss-box, .ss-lobby .ss-hero, .ss-lobby .ss-acts, .ss-lobby .ss-lobby-hint{flex:0 0 auto}
+/* #app مقفول على طول الشاشة، فالليجات واللوبي بقوا صفحات عادية بتسكرول مع الصفحة.
+   (الارتفاع والسكرول بتاعهم فوق عند قاعدة .ss.ss-leagues و .ss.ss-lobby) */
+
+/* شريط «انت في لوبي …» + زرار انسحاب فوري */
+.ss-mybox{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px;
+  background:rgba(46,224,138,.12); border:1px solid rgba(46,224,138,.45); cursor:pointer}/* ---------- معاينة فريق قبل العقد ---------- */
+/* نفس شاشة التشكيلة، بس للقراءة: هيدر اللعبة بعنوان في النص، الملعب، الاحتياطي، وزرار العقد تحتهم */
+.squad-screen.ss-pv-screen{gap:8px}
+.squad-screen.ss-pv-screen .hdr{margin:0 2px; flex:0 0 auto}
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding:4px 2px !important}.squad-screen.ss-pv-screen .ss-pv-bench{flex:0 0 auto}
+.ss-pv-bench{display:flex; flex-direction:column; gap:3px; padding:5px 8px; border-radius:14px;
+  background:rgba(7,19,13,.92); border:1px solid var(--line)}
+.ss-pv-bench .bench-grid{display:flex; gap:6px; margin:0; padding-bottom:2px; overflow-x:auto;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.ss-pv-bench .bench-grid::-webkit-scrollbar{display:none}
+.ss-pv-bench .bench-slot{flex:0 0 52px; min-height:0}.ss-pv-sign{flex:0 0 auto; width:100%}
+
+/* ================= وضع المشاهدة =================
+   شاشة الماتش نفسها هي شاشة اللعب العادية (07-game-end.js) — مش تصميم جديد.
+   اللي هنا بس شارة «مشاهدة مباشر/إعادة» وسطر الملاحظة اللي تحت النتيجة. */
+.ggw-badge{display:block; width:max-content; margin:6px auto 2px; padding:4px 12px; border-radius:999px;
+  font:900 11px Cairo,system-ui,sans-serif; text-align:center}
+.ggw-badge.live{color:#2a0506; background:linear-gradient(180deg,#ff9d9d,#e5484d);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3), 0 0 16px rgba(229,72,77,.5); animation:ggwLive 1.8s ease-in-out infinite}
+.ggw-badge.replay{color:#cfe6da; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18)}
+@keyframes ggwLive{0%,100%{opacity:1}50%{opacity:.62}}
+.ggw-note{margin:8px 2px 0; font:700 11.5px Cairo,system-ui,sans-serif; color:#a9c8b7; text-align:center; line-height:1.6}
+.ggw-note.warn{color:#ffb3b3}.ss-hdr-code .ss-i{width:11px; height:11px}/* أيقونة المشاركة جنب شيب العدّاد في كارت اللوبي */
+.ss-lg-share{flex:0 0 auto; display:grid; place-items:center; width:28px; height:28px; padding:0;
+  border-radius:999px; border:1px solid rgba(126,240,184,.34); background:rgba(4,40,26,.55); color:#bdf7d8; cursor:pointer}
+.ss-lg-share .ss-i{width:14px; height:14px}
+.ss-lg-share:active{transform:scale(.94)}
+/* الكارت بقى div عشان جوّاه زرار مشاركة */
+.ss-lg[role="button"]{cursor:pointer}
+/* شيت المشاركة */
+.ss-share{gap:10px}
+.ss-share-head{display:flex; align-items:center; gap:8px}
+.ss-share-head b{flex:1; min-width:0; font-size:15px; font-weight:900}
+.ss-share-x{border:0; background:transparent; color:var(--soft); font-size:15px; line-height:1; padding:4px 6px}
+.ss-share-lead{margin:0; font-size:11.5px; line-height:1.65; color:var(--soft)}
+.ss-share-code{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:14px;
+  background:rgba(4,26,18,.62); border:1px dashed rgba(126,240,184,.4)}
+.ss-share-code span{flex:1; min-width:0; text-align:center; font-size:16px; font-weight:900; letter-spacing:1.6px; color:#eafff5}
+.ss-share-copy{flex:0 0 auto; font-size:11.5px; padding:8px 12px; min-height:0}
+.ss-share-title{font-size:11px; font-weight:900; color:var(--soft); margin:2px 2px 0}
+.ss-share-list{display:flex; flex-direction:column; gap:6px; max-height:38dvh; overflow:auto; -webkit-overflow-scrolling:touch}
+.ss-share-list .ss-empty{padding:14px 10px}
+.ss-share-fr{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:12px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:#eafff5; font-size:12.5px; font-weight:800}
+.ss-share-fr em{font-style:normal; color:var(--gold); font-weight:900; font-size:11.5px}
+.ss-share-fr[data-sent="1"] em{color:#9bf7c6}
+/* رسالة دعوة الدوري جوه الشات */
+.ggf-season-code{display:inline-block; margin:4px 0 2px; padding:2px 9px; border-radius:999px;
+  border:1px solid rgba(126,240,184,.32); background:rgba(4,40,26,.55); color:#bdf7d8;
+  font:900 11px Cairo,sans-serif; letter-spacing:1.2px; direction:ltr}
+/* على ٣٦٠px الكارت بيضيق: بنصغّر الأيقونة والشيب شوية عشان سطر الأرقام يفضل في سطر واحد */
+@media (max-width:375px){
+  .ss-lg-share{width:24px; height:24px}
+  .ss-lg-share .ss-i{width:12px; height:12px}
+  .ss-lg-chip{font-size:9.5px; padding:3px 7px}
+  .ss-lg-clock{min-width:56px; letter-spacing:0}
+}
+
+/* ===== شاشة التشكيلة الموسمية بالقشرة الأساسية ===== */
+.ss-bench-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  width:100%; height:100%; min-height:64px; border-radius:9px; border:1px dashed rgba(46,224,138,.35);
+  background:rgba(255,255,255,.03); color:var(--soft)}
+.ss-bench-empty b{font-size:10px; font-weight:900; color:#cfeee0}
+.ss-bench-empty small{font-size:9px; color:var(--soft)}.ss-extra-list{display:flex; flex-direction:column; gap:6px; max-height:52dvh; overflow:auto; -webkit-overflow-scrolling:touch}
+.ss-extra-row{display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:12px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:#eafff5; text-align:right}
+.ss-extra-card{flex:0 0 auto; width:38px}
+.ss-extra-card .fc{width:100%}
+.ss-extra-name{flex:1; min-width:0; font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-extra-row em{font-style:normal; font-size:10.5px; font-weight:900; color:var(--gold)}
+/* معاينة فريق: نفس ترتيب شاشة التشكيلة — الملعب بيملا الشاشة، سطر المعلومات جواه
+   فوق، ومساحة تحت عشان شيب المركز بتاع الحارس ما يتقطعش */
+/* نفس padding ملعب شاشة التشكيلة، وسطر المعلومات في نفس مكان شريط الأدوات */
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{padding:96px 0 40px !important}
+.squad-screen.ss-pv-screen .ss-pv-topline{top:4px}
+.ss-pv-strip{position:absolute; top:88px; left:10px; right:10px; z-index:4;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.ss-pv-chip{display:flex; align-items:center; justify-content:center; gap:4px; min-width:0;
+  padding:8px 6px; border-radius:12px; font-size:10.5px; font-weight:900; color:#d8f7e7;
+  background:rgba(4,26,18,.62); border:1px solid rgba(126,240,184,.26);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-pv-chip b{color:#eafff5}
+.ss-pv-chip i{font-style:normal}
+/* علامة صغيرة جوه شريحة النادي بتقول إن دي تشكيلة الموسم (مش شاشة فريقي) */
+/* العلامة فوق اسم النادي جوه الشريحة: عرض الشريحة بيبقى عرض الاسم مش الاسم + العلامة */
+.squad-screen.ss-season-squad .gg-ti-chip-name{display:flex; flex-direction:column; gap:1px; min-width:0; line-height:1.05}
+.ss-mode-tag{font-style:normal; font-weight:800; font-size:9px; opacity:.7; margin:0}
+/* زرار الرجوع في تشكيلة الموسم بنفس شكل «رجوع» بتاع باقي الشاشات، مكانه فوق شمال */
+.squad-screen.ss-season-squad .squad-topline .ss-sq-back{justify-self:start; align-self:center; min-width:0}
+/* مساحة سفلية كفاية لزرار «إخفاء الاحتياطي» والمدرب: مش لازقين في حد الشاشة،
+   وبيحسبوا منطقة الأمان بتاعة الموبايل (شريط الهوم على الآيفون) */
+.squad-screen.ss-season-squad .squad-pitch-actions{bottom:calc(24px + var(--sab,0px))}
+.squad-screen.ss-season-squad .squad-sheet{bottom:calc(66px + var(--sab,0px))}
+.squad-screen.ss-pv-screen .squad-pitch.fut-pitch{
+  padding-top:var(--ss-pv-top,96px) !important;
+  padding-bottom:var(--ss-pv-bottom,calc(52px + var(--sab,0px))) !important;
+}
+/* الاحتياطي مقفول (زي شاشة «فريقي»): الشريط موجود في الشاشة بس مخفي، وبيظهر
+   وقت ما اللاعب يسحب لاعب من الملعب عشان يبدّل، أو لما يدوس زرار الاحتياطي */
+.squad-screen.ss-season-squad.ss-bench-off .squad-sheet{visibility:hidden; pointer-events:none}
+.ss-drag-on .squad-screen.ss-season-squad.ss-bench-off .squad-sheet{visibility:visible; pointer-events:auto}
+/* الاحتياطي مفتوح: الملعب بيحجز مساحة الشريط (بتتحسب في JS) عشان آخر صف —
+   حارس المرمى — يبان كامل فوقه. ارتفاع الصف بيتحسب لوحده من مساحة الملعب
+   الباقية (cqh بيقيس صندوق المحتوى بعد الحشو)، فمفيش طرح تاني للشريط هنا:
+   الطرح المزدوج كان بيصغّر كروت التشكيلات اللي بتترسم صفوف لـ25px. */
+.squad-screen.ss-season-squad.has-squad-sheet .squad-pitch.fut-pitch{
+  padding-bottom:var(--ss-sheet-reserve,180px) !important;
+}
+
+
+/* شاشة التشكيلة الموسمية والمعاينة: بتحسب شريط التبويبات السفلي، فشريط الأدوات
+   ما بيغطيهوش الشريط على الشاشات القصيرة (٣٦٠×٦٤٠). */
+body.gg-bar-on .squad-screen.ss-season-squad,
+body.gg-bar-on .squad-screen.ss-pv-screen{
+  height:max(calc(100dvh - 18px - var(--gg-bar-h,68px) - var(--gg-bar-gap,12px) - var(--sat,0px) - var(--sab,0px)), 0px) !important;
+}
+
+/* ---------- سوق الموسم: ٤ تبويبات + كشافه + عروض اللاعيبة ---------- */
+.ss-tabs.ss-tabs-4{grid-template-columns:repeat(4,1fr); gap:6px}
+.ss-tabs.ss-tabs-4 button{padding:8px 4px; font-size:11.5px}
+.ss-skel{opacity:.55}
+.ss-skel .ss-tcard{height:60px; border-radius:8px; background:rgba(255,255,255,.08)}
+.ss-skel .ss-ttxt i{display:block; height:9px; border-radius:5px; background:rgba(255,255,255,.10); margin:6px 0}
+.ss-skel .ss-ttxt i:last-child{width:60%}
+
+/* الكشافه */
+.ss-scout{display:flex; flex-direction:column; gap:10px; padding-bottom:6px}
+.ss-scout-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ss-scout-head b{font-size:14px; font-weight:900; color:#eafff5}
+.ss-scout-head span{font-size:11px; color:var(--soft); font-weight:800}
+.ss-scout-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.ss-scout-slot{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:14px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line); min-height:150px; justify-content:center; text-align:center}
+.ss-scout-slot.on{border-color:#2ee08a; box-shadow:0 0 0 1px rgba(46,224,138,.25) inset}
+.ss-scout-slot.signed{opacity:.62; border-color:#0b2b1e}
+.ss-scout-back{display:flex; align-items:center; justify-content:center; width:64px; height:82px; border-radius:10px;
+  background:linear-gradient(160deg,#123d2a,#04170f); border:1.5px solid #0b2b1e; color:#2ee08a}
+.ss-scout-back .ss-i{width:26px; height:26px}
+.ss-scout-card{width:64px; display:block}
+.ss-scout-card .fc{width:100%}
+.ss-scout-slot b{font-size:11px; font-weight:900; color:#eafff5; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ss-scout-slot small{font-size:9.5px; color:var(--soft)}
+.ss-scout-slot em{font-style:normal; font-size:11.5px; font-weight:900; color:var(--gold)}
+.ss-scout-slot .ss-mini{min-width:0; width:100%; padding:6px 4px; font-size:11px}
+.ss-scout-done{font-size:10px; font-weight:900; color:#2ee08a}
+.ss-scout-done.muted{color:var(--soft)}
+
+/* ورقة اللاعب */
+.ss-sheet-in.ss-pcard{max-height:88dvh; overflow:auto; position:relative}
+.ss-pcard-x{position:absolute; top:8px; left:8px; border:0; background:transparent; color:var(--soft); font-size:16px; z-index:2}
+.ss-pcard-hero{display:flex; align-items:center; gap:12px; padding-left:18px}
+.ss-pcard-img{flex:0 0 auto; width:84px}
+.ss-pcard-img .fc{width:100%}
+.ss-pcard-id{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+.ss-pcard-id b{font-size:15px; font-weight:900; color:#eafff5}
+.ss-pcard-id small{font-size:11px; color:var(--soft)}
+.ss-pcard-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+.ss-pcard-chips span{font-size:10.5px; font-weight:800; color:#bcd8c9; padding:3px 7px; border-radius:999px;
+  background:rgba(4,26,18,.7); border:1px solid var(--line)}
+.ss-pcard-chips span b{color:#eafff5}
+.ss-pcard-chips .gold{color:var(--gold); border-color:rgba(255,216,115,.4)}
+.ss-pcard-chips .bad{color:#ff8b8b; border-color:rgba(255,91,91,.4)}
+.ss-cond-row{display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--soft); font-weight:800}
+.ss-cond-row b{color:#eafff5}
+.ss-pcard .ss-cond{position:relative; left:auto; right:auto; bottom:auto; height:6px; border-radius:4px; display:block}
+.ss-price-row{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line); font-size:11.5px; color:var(--soft); font-weight:800}
+.ss-price-row b{margin-left:auto; color:var(--gold); font-size:13px}
+.ss-price-row small{font-size:10px; color:var(--soft); font-weight:700}
+
+/* خانة سعر العرض */
+.ss-price-input{width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); color:var(--tx); font:inherit; font-size:16px; font-weight:800; text-align:center; margin:6px 0}
+.ss-price-input.is-bad{border-color:#e05252; color:#e05252; box-shadow:0 0 0 2px rgba(224,82,82,.16)}
+.ss-price-input::-webkit-outer-spin-button,.ss-price-input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.ss-price-input{-moz-appearance:textfield; appearance:textfield}
+.ss-band{text-align:center; padding:0 0 6px}
+
+/* بوب التفاصيل */
+.ss-sheet.ss-details-wrap{align-items:center; justify-content:center; padding:16px}
+.ss-details{position:relative; width:min(100%,360px); border-radius:22px; padding:16px 14px 14px;
+  background:linear-gradient(170deg,#0d3a27,#04170f); border:1.5px solid var(--line); display:flex; flex-direction:column; gap:12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.ss-details-top{display:flex; align-items:center; gap:12px; padding-left:14px}
+.ss-details-img{flex:0 0 auto; width:72px}
+.ss-details-img .fc{width:100%}
+.ss-details-id{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.ss-details-id b{font-size:15px; font-weight:900; color:#eafff5}
+.ss-details-id small{font-size:11px; color:var(--soft)}
+.ss-details-id em{font-style:normal; font-size:20px; font-weight:900; color:var(--gold)}
+.ss-details-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ss-stat{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 6px; border-radius:14px;
+  background:rgba(4,26,18,.75); border:1px solid var(--line)}
+.ss-stat small{font-size:10.5px; color:var(--soft); font-weight:800}
+.ss-stat b{font-size:19px; font-weight:900; color:#eafff5}
+.ss-stat.gold{border-color:rgba(255,216,115,.35)}
+.ss-stat.gold b{color:var(--gold)}
+.ss-details-note{margin:0; text-align:center; font-size:10.5px; color:var(--soft)}
+
+/* ---------- عروضي: المعاملات والتفاوض ---------- */
+.ss-offers-wrap{display:flex; flex-direction:column; gap:12px; padding-bottom:8px}
+.ss-offers-box{display:flex; flex-direction:column; gap:8px}
+.ss-offer{display:flex; align-items:flex-start; gap:10px; padding:10px; border-radius:16px;
+  background:rgba(4,26,18,.6); border:1px solid var(--line)}
+.ss-offer.done{opacity:.72}
+.ss-offer-card{flex:0 0 auto; width:46px}
+.ss-offer-card .fc{width:100%}
+.ss-offer-main{flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.ss-offer-main b{width:100%; font-size:12.5px; font-weight:900; color:#eafff5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ss-offer-main small{width:100%; font-size:10.5px; color:var(--soft)}
+.ss-offer-price{font-size:13px; font-weight:900; color:var(--gold)}
+.ss-offer-chip{font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px;
+  background:rgba(46,224,138,.14); color:#8dffc4; border:1px solid rgba(46,224,138,.35)}
+.ss-offer-chip.accepted{background:rgba(46,224,138,.22); color:#eafff5}
+.ss-offer-chip.rejected{background:rgba(255,91,91,.16); color:#ffb3b3; border-color:rgba(255,91,91,.4)}
+.ss-offer-chip.ended{background:rgba(255,255,255,.08); color:var(--soft); border-color:var(--line)}
+.ss-offer-turn{font-size:10px; font-weight:800; color:#bcd8c9}
+.ss-offer-acts{flex:0 0 auto; display:flex; flex-direction:column; gap:6px}
+.ss-offer-acts .ss-mini{min-width:64px; font-size:11px; padding:7px 8px}
+.ss-mini.ghost{background:rgba(4,26,18,.8); color:#d9ffe9; border-color:#2ee08a; box-shadow:none}
+.ss-offer-notice{display:flex; align-items:center; gap:10px; width:100%; box-sizing:border-box; margin:0 0 8px;
+  padding:11px 12px; border-radius:14px; text-align:right; border:1.5px solid rgba(255,216,115,.45);
+  background:linear-gradient(180deg,rgba(255,216,115,.16),rgba(4,26,18,.75)); color:#fff6d8}
+.ss-offer-notice .ss-i{width:20px; height:20px; flex:0 0 auto; color:#ffd873}
+.ss-offer-notice span{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.ss-offer-notice b{font-size:12.5px; font-weight:900}
+.ss-offer-notice small{font-size:10.5px; color:#d9ffe9; font-weight:700}
+.ss-offer-notice em{font-style:normal; font-size:16px; color:#ffd873}
+.ss-tabs.ss-tabs-3{grid-template-columns:repeat(3,1fr); gap:6px}
+.ss-tabs.ss-tabs-3 button{padding:8px 4px; font-size:11.5px}
+.ss-tabs.ss-tabs-3 button b{font-weight:900; color:#04130b}
+/* تبويبة فيها جديد: إطار ذهبي ورقم صغير */
+.ss-tabs button.has-new{border-color:rgba(255,216,115,.75); color:#ffe9b0; box-shadow:0 0 0 1px rgba(255,216,115,.25) inset}
+.ss-tabs button.has-new.on{border-color:#04281a}
+.ss-tabs button i{display:inline-flex; align-items:center; justify-content:center; min-width:15px; height:15px;
+  margin-inline-start:4px; padding:0 3px; border-radius:999px; background:#ffd873; color:#3a2405;
+  font-style:normal; font-size:9.5px; font-weight:900; vertical-align:middle}
+.ss-tabs button.on i{background:#04281a; color:#a9ffd4}
+.ss-tabs button b{font-weight:900; color:#8dffc4; font-size:10px}
+
+/* زراير بوكس «قدم سعر» جنب بعض في نص الخانة (RTL: الأول يمين والتاني شماله) */
+.ss-offer-btns{display:flex; gap:10px; justify-content:center; align-items:center; margin-top:10px}
+.ss-offer-btns .ss-btn{width:auto; flex:0 1 auto; min-width:112px; margin:0}
+/* بوكس «قدم سعر» في وسط الشاشة (رأسي وأفقي) بنفس الخلفية والظل */
+.ss-sheet.ss-sheet-center{align-items:center}
+.ss-sheet.ss-sheet-center .ss-sheet-box{margin:auto; max-height:min(80dvh,540px); box-shadow:0 16px 44px rgba(0,0,0,.62)}
+.ss-row-acts{flex:0 0 auto; display:flex; flex-direction:row; gap:6px; align-items:center}
+.ss-row-acts .ss-mini{min-width:52px; font-size:11px; padding:7px 6px}
+
+/* ---------- هيدر الهب: الإشعارات يمين، الكوينز في النص، الانسحاب والرجوع شمال ---------- */
+/* تلات خانات متساوية: الإشعارات ملزوقة على اليمين، الكوينز في نص الشاشة بالظبط،
+   والرجوع ملزوق على الشمال. (في RTL بداية الخانة = يمينها) */
+.ss-top-hub{display:grid; grid-template-columns:1fr auto 1fr; gap:8px}
+.ss-hub-acts{display:flex; align-items:center; gap:6px; justify-self:start}
+.ss-top-hub .ss-bell{justify-self:start}
+.ss-news-btn{display:flex; align-items:center; gap:5px; height:40px; padding:0 12px; border-radius:14px;
+  border:2px solid #04281a; background:linear-gradient(180deg,#1d6b4a,#0b3d29); color:#eafff5;
+  font-size:12px; font-weight:900; box-shadow:0 3px 0 #04281a, inset 0 2px 0 rgba(255,255,255,.14)}
+.ss-news-btn .ss-i{width:18px; height:18px}
+.ss-news-btn b{font-weight:900}
+.ss-top-hub .btn.sm{justify-self:end}
+.ss-coins{display:flex; align-items:center; justify-self:center; gap:5px; padding:6px 12px; border-radius:999px;
+  font-size:13px; font-weight:900; color:var(--gold); background:rgba(255,216,115,.12); border:1px solid rgba(255,216,115,.4)}
+.ss-coins .ss-i{width:16px; height:16px; fill:var(--gold); stroke:var(--gold)}
+
+/* ---------- بوكس الخصم: فريقي ضد الخصم ---------- */
+.ss-hero-vs{padding:14px 12px}
+.ss-vsrow{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px}
+.ss-vsside{display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 6px; border-radius:16px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(126,240,184,.16); color:inherit; font:inherit; cursor:pointer}
+.ss-vsside:active{transform:scale(.98)}
+.ss-vsside-txt b{display:block; font-size:12.5px; font-weight:900; text-align:center; line-height:1.2}
+.ss-vsside-txt small{display:block; font-size:10.5px; color:var(--soft); font-weight:700; text-align:center; margin-top:2px}
+.ss-vsmid{display:flex; flex-direction:column; align-items:center; gap:14px; min-width:66px; padding:2px 0}
+.ss-vsscore{display:flex; flex-direction:column; align-items:center; gap:6px}
+.ss-vsmid b{font-size:12px; font-weight:900; color:var(--soft)}
+.ss-hero-vs .ss-clock{font-size:14px; margin-top:0}
+.ss-hero-vs .ss-open{margin-top:0; font-size:10px}
+
+/* ---------- تقرير الخصم: شاشة واحدة من غير سكرول ---------- */
+.ss-report{display:flex; flex-direction:column; gap:8px; overflow:hidden}
+.ss-report .ss-scroll{display:flex; flex-direction:column; gap:8px; min-height:0; overflow:hidden}
+.ss-report .ss-hint{margin:0; font-size:11px}
+.ss-report .ss-keys{padding:8px 10px}
+.ss-report .ss-rep-block{display:flex; flex-direction:column; min-height:0}
+.ss-report .ss-rep-block .match-pitch.single.fut-pitch{
+  --pitch-h:clamp(220px, calc(100dvh - var(--sat) - var(--sab) - 430px), 430px)}
+
+/* ---------- الشريط السفلي في الهب: السوق + انسحاب (بوكسين متساويين) ---------- */
+.ss-acts-2{grid-template-columns:1fr 1fr}
+.ss-acts .ss-act-danger{border-color:#3b0d0d; background:linear-gradient(180deg,#ff9a9a,#e5484d 60%,#b02a2f); color:#2a0507;
+  font-size:15px; font-weight:900; justify-content:center; padding:12px 8px; letter-spacing:.2px}
+/* «تدريب» جنب «أفضل تشكيلة» و«الخطة» في شاشة التشكيلة */
+.ss-squad-substrip-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.ss-squad-substrip-3 .btn{font-size:11.5px; padding:9px 4px}
+
+/* زرار الشير فوق «ضد» في بوكس الخصم */
+.ss-vsshare{width:30px; height:30px; border-radius:10px; border:1px solid rgba(126,240,184,.28);
+  background:rgba(6,40,26,.65); color:#8df9bf; display:grid; place-items:center; padding:0}
+.ss-vsshare .ss-i{width:15px; height:15px; color:#8df9bf}
+
+/* ---------- بوكس الجولة: قايمة منسدلة لاختيار الجولة (على الشمال) ---------- */
+.ss-round-head{justify-content:space-between}
+/* عدد الجولات / الجولة المعروضة (زي 19/2) على يمين البوكس */
+.ss-round-count{font-size:12px; font-weight:900; color:var(--soft); letter-spacing:.5px}
+.ss-round-pick{display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px;
+  border:1.5px solid rgba(126,240,184,.35); background:rgba(6,40,26,.75); color:#dff9ec;
+  font-size:12px; font-weight:900}
+.ss-round-pick i{font-style:normal; font-size:10px; color:#8df9bf}
+.ss-round-list{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:46vh; overflow:auto; padding:2px}
+.ss-round-item{padding:10px 6px; border-radius:12px; border:1.5px solid rgba(126,240,184,.2);
+  background:rgba(6,40,26,.6); color:#dff9ec; font-size:12.5px; font-weight:900}
+.ss-round-item.done{color:#8df9bf}
+.ss-round-item.on{border-color:#2ee08a; background:rgba(46,224,138,.18); color:#04130b; background-image:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+
+#ssRoundClose{width:100%; margin-top:10px}
+
+/* حالة تحميل الهب قبل ما رد السيرفر يوصل */
+.ss-hub-loading{flex:1 1 auto; display:grid; place-items:center; min-height:60dvh}
+.ss-spin{width:34px; height:34px; border-radius:50%; border:3px solid rgba(46,224,138,.22);
+  border-top-color:#2ee08a; animation:ssspin .8s linear infinite}
+@keyframes ssspin{to{transform:rotate(360deg)}}.ss-season{flex:0 0 auto; font:inherit; font-size:11px; font-weight:900; line-height:1.5; padding:5px 11px; border-radius:999px;
+  border:1px solid rgba(126,240,184,.28); color:#c8f5e0; background:rgba(4,40,26,.55);
+  white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.ss-season.on{color:#04130b; border-color:transparent; background:linear-gradient(180deg,#a9ffd4,#2ee08a)}
+.ss-season:active{transform:scale(.98)}
+@media (max-width:374px){
+  .ss-season{font-size:10px; padding:6px 9px}
+}
+
+/* غلاف محتوى الهب: موسم واحد = شفاف (display:contents) فالشكل مايتغيرش،
+   وأكتر من موسم = بيسكرول لوحده عشان الشريط السفلي يفضل ثابت. */
+.ss-hub-scroll{display:contents}
+/* «عندك كود دوري؟» في شاشة الليجات + خانة كتابة الكود */
+.ss-lg-code-row{display:flex; justify-content:flex-end; padding:2px 2px 8px}
+.ss-lg-code-row .ss-btn{width:auto; padding:7px 14px; font-size:12px}
+.ss-code-in{margin:10px 0 2px; width:100%; text-align:center; letter-spacing:1px; font-weight:900}
+/* كود الدوري: رسالة الخطأ جوّه الشيت (مش توست بيطير) + حالة error على الزرار والخانة */
+.ss-code-err{margin:8px 0 0; font-size:12px; font-weight:800; line-height:1.55; color:#ffb3b3; text-align:center}
+.ss-code-err[hidden]{display:none}
+.ss-code-in[data-error]{border-color:#e5484d; box-shadow:0 0 0 1px rgba(229,72,77,.55) inset}
+.ss-btn[data-state="error"]{background:linear-gradient(180deg,#ff9d9d,#e5484d 60%,#a32226); color:#2a0506;
+  box-shadow:0 4px 0 #6d1418, inset 0 2px 0 rgba(255,255,255,.18)}
+.ss-btn[data-state="busy"]{opacity:.72}
+/* أسامي المواسم الشغالة في تحذير «أكتر من موسم شغال» */
+.ss-ms-list{display:block; margin:8px 0 6px}
+.ss-ms-item{display:block; padding:6px 10px; margin-top:5px; border-radius:10px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); font-weight:800; font-size:12px}
+/* وضع اختيار الفريق جوه شاشة الموسم: الهيرو + الفرق + الجدول + الجولات بيسكرولوا مع بعض */
+.ss-hub-pick .ss-hub-scroll{display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0;
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.ss-hub-pick .ss-hub-scroll > .ss-hero,
+.ss-hub-pick .ss-hub-scroll > .ss-box{flex:0 0 auto}
+.ss-hub-pick .ss-hub-scroll > .ss-fixbox .ss-fixlist{overflow:visible}
+.ss-hub-scroll.multi{display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0; overflow-y:auto;
+  overscroll-behavior-y:contain; padding-bottom:2px}
+.ss-hub-scroll.multi > .ss-hero,
+.ss-hub-scroll.multi > .ss-box{flex:0 0 auto}
+.ss-hub-scroll.multi > .ss-fixbox .ss-fixlist{overflow:visible}
+
+/* ميزانية الموسم: رقم مختلف عن رصيد الكوينز، فلازم يبان اسمه جنبه. */
+.ss-coins-lbl{font-size:9px;font-weight:800;color:var(--mu);letter-spacing:0;white-space:nowrap}
+.ss-coins{gap:6px}
+.ss-budget .ss-coins-lbl{font-size:9px}
