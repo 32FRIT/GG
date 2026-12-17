@@ -1,15 +1,19 @@
 -- =====================================================================
 -- GG NEWS · sql/gg-news-filter.sql
--- فلتر بوستات الماتشات: مش كل ماتش يعمل خبر في الفيد.
--- البوست بيتنشر بس لو واحد من الشروط دي صح:
---   1) فارق ٣ أهداف أو أكتر
---   2) نهائي أو فوز ببطولة (بوستات الكؤوس شغالة من gg_news_on_cup_won زي ما هي)
---   3) أول ماتش في الموسم
---   4) الفريقين تقييمهم ٨٠ أو أكتر
---   5) ديربي معروف — بينشر مهما كانت النتيجة، واسم الديربي بيدخل العنوان
--- الباقي بيتسجل في جداول اللعبة زي ما هو، من غير بوست.
--- الكروت (pack) والانتقالات (transfer) والعقود زي ما هي، مش متأثرة.
--- التنفيذ: Supabase SQL Editor بعد sql/gg-news-events.sql. كل حاجة idempotent.
+-- مطابق للحي بتاريخ ١٧ ديسمبر ٢٠٢٦ — الدالة الفعالة gg_news_squad_ovr_v2
+--
+-- فلتر بوستات الماتشات:
+--   الموسم   → gg_news_match_postable (فرق ٣ أهداف، أول جولة، آخر جولة،
+--              الفريقين ٨٠+، ديربي)
+--   الديفيجن → تريجر gg_news_on_division_match بشروطه الأربعة
+--              (فرق أهداف، الفريقين ٨٠+، مفاجأة، تحرك ترتيب ٢٠ نقطة)
+--              + سقف ٢٠ بوست ديفيجن في اليوم
+--
+-- ⚠ تعريفات الدوال تحت منقولة حرفيًا من pg_get_functiondef في قاعدة البيانات.
+--   ممنوع تتعدل بالتحرير اليدوي: تتعدل في القاعدة الأول، وبعدها يتولّد الملف
+--   من pg_get_functiondef تاني. أي فرق بين الملف والقاعدة معناه إن الملف قديم.
+--
+-- التنفيذ: Supabase SQL Editor. كل حاجة idempotent.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -52,54 +56,81 @@ insert into public.gg_news_derbies (club_a, club_b, label) values
   ('marseille',          'paris-saint-germain',  'الكلاسيكو الفرنسي')
 on conflict (club_a, club_b) do update set label = excluded.label;
 
-create or replace function public.gg_news_derby(p_a text, p_b text) returns text
-language sql stable security definer set search_path = public as $$
+-- ---------------------------------------------------------------------
+-- 2) الدوال — منقولة حرفيًا من pg_get_functiondef
+-- ---------------------------------------------------------------------
+
+-- gg_news_slug: تنضيف الاسم لكي ديربي: حروف صغيرة، من غير تشكيل، وكل حاجة مش حرف/رقم بتبقى شرطة.
+CREATE OR REPLACE FUNCTION public.gg_news_slug(p text)
+ RETURNS text
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'pg_catalog', 'public', 'extensions', 'pg_temp'
+AS $function$
+  select btrim(regexp_replace(
+           lower(translate(coalesce(p, ''),
+             'áàâäãåéèêëíìîïóòôöõúùûüñçšžýÿÁÀÂÄÃÅÉÈÊËÍÌÎÏÓÒÔÖÕÚÙÛÜÑÇŠŽÝ',
+             'aaaaaaeeeeiiiiooooouuuuncszyyaaaaaaeeeeiiiiooooouuuuncszyy')),
+           '[^a-z0-9]+', '-', 'g'), '-');
+$function$
+
+-- gg_news_derby: اسم الديربي لو الماتش بين ناديين معروفين، وإلا NULL.
+CREATE OR REPLACE FUNCTION public.gg_news_derby(p_a text, p_b text)
+ RETURNS text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
   select d.label
     from public.gg_news_derbies d
    where (d.club_a = public.gg_news_slug(p_a) and d.club_b = public.gg_news_slug(p_b))
       or (d.club_a = public.gg_news_slug(p_b) and d.club_b = public.gg_news_slug(p_a))
    limit 1;
-$$;
+$function$
 
--- ---------------------------------------------------------------------
--- 2) قرار النشر — مكان واحد للفلتر كله
--- ---------------------------------------------------------------------
-create or replace function public.gg_news_match_postable(
-  p_gf     int,
-  p_ga     int,
-  p_first  boolean default false,   -- أول ماتش في الموسم
-  p_final  boolean default false,   -- نهائي / آخر جولة
-  p_ovr_a  int     default null,    -- تقييم فريقي
-  p_ovr_b  int     default null,    -- تقييم فريق الخصم
-  p_derby  text    default null     -- اسم الديربي لو الماتش ديربي
-) returns boolean
-language sql immutable as $$
+-- gg_news_match_postable: قرار النشر في الموسم — مكان واحد لشروط الموسم.
+CREATE OR REPLACE FUNCTION public.gg_news_match_postable(p_gf integer, p_ga integer, p_first boolean DEFAULT false, p_final boolean DEFAULT false, p_ovr_a integer DEFAULT NULL::integer, p_ovr_b integer DEFAULT NULL::integer, p_derby text DEFAULT NULL::text)
+ RETURNS boolean
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'pg_catalog', 'public', 'extensions', 'pg_temp'
+AS $function$
   select coalesce(btrim(p_derby), '') <> ''
       or coalesce(p_final, false)
       or coalesce(p_first, false)
       or abs(coalesce(p_gf, 0) - coalesce(p_ga, 0)) >= 3
       or (coalesce(p_ovr_a, 0) >= 80 and coalesce(p_ovr_b, 0) >= 80);
-$$;
+$function$
 
--- ---------------------------------------------------------------------
--- 3) تقييم الفريق — من التشكيلة الأساسية (11 كارت) في gg_state
--- ---------------------------------------------------------------------
-create or replace function public.gg_news_squad_ovr(p_uid uuid) returns int
-language sql stable security definer set search_path = public as $$
+-- gg_news_squad_ovr: قديمة (superseded): كانت بتقرا gg_state وتقارن الاسم بـcard_ref فبترجع NULL دايمًا. سايبينها للتوافق، مفيش حاجة بتنادي عليها.
+CREATE OR REPLACE FUNCTION public.gg_news_squad_ovr(p_uid uuid)
+ RETURNS integer
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
   select round(avg(c.rating))::int
     from public.gg_state s
     cross join lateral jsonb_array_elements_text(coalesce(s.club -> 'starters', '[]'::jsonb)) as e(card_ref)
     join public.gg_card_catalog c on c.card_ref = e.card_ref
    where s.user_id = p_uid;
-$$;
+$function$
 
--- ---------------------------------------------------------------------
--- 4) طرفي جولة الموسم: النادي والتقييم من state بتاع gg_season_runs
---    (الموسم هو الوضع الوحيد اللي الأندية فيه أندية حقيقية معروفة على السيرفر)
--- ---------------------------------------------------------------------
-create or replace function public.gg_news_season_sides(p_uid uuid, p_season int, p_round int)
-returns table (club_a text, club_b text, ovr_a int, ovr_b int, is_last boolean)
-language plpgsql stable security definer set search_path = public as $$
+-- gg_news_squad_ovr_v2: الفعالة: تقييم التشكيلة الأساسية من حفظ اللاعب الحي في gg_profiles، مطابقة بـcard_ref، وبترجع NULL لو أقل من ٩ من الـ١١ اتحلّوا.
+CREATE OR REPLACE FUNCTION public.gg_news_squad_ovr_v2(p_uid uuid)
+ RETURNS integer
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$ with club as ( select (p.data ->> 'gg_guest_progress_v1')::jsonb -> 'club' as c from public.gg_profiles p where p.user_id = p_uid and left(coalesce(p.data ->> 'gg_guest_progress_v1', ''), 1) = '{' limit 1 ), rated as ( select cc.rating from club cross join lateral jsonb_array_elements_text(coalesce(club.c -> 'starters', '[]'::jsonb)) as e(card_ref) join public.gg_card_catalog cc on cc.card_ref = e.card_ref ) select case when count(*) >= 9 then round(avg(rating))::int end from rated; $function$
+
+-- gg_news_season_sides: طرفي جولة الموسم (النادي والتقييم) من state بتاع gg_season_runs.
+CREATE OR REPLACE FUNCTION public.gg_news_season_sides(p_uid uuid, p_season integer, p_round integer)
+ RETURNS TABLE(club_a text, club_b text, ovr_a integer, ovr_b integer, is_last boolean)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
   st jsonb;
   v_me text;
@@ -148,98 +179,67 @@ begin
   ovr_b  := v_ovr_b;
   is_last := (p_round is not null and v_last >= 0 and p_round >= v_last);
   return next;
-end $$;
+end $function$
 
--- ---------------------------------------------------------------------
--- 5) نوع البوست «ديربي»
--- ---------------------------------------------------------------------
-do $$
-declare c record;
-begin
-  for c in
-    select conname from pg_constraint
-     where conrelid = 'public.gg_news'::regclass
-       and contype = 'c'
-       and pg_get_constraintdef(oid) ilike '%kind%'
-  loop
-    execute format('alter table public.gg_news drop constraint %I', c.conname);
-  end loop;
-end $$;
-
-alter table public.gg_news add constraint gg_news_kind_check
-  check (kind in ('transfer', 'contract', 'fixture', 'result', 'coach', 'pack', 'match', 'cup', 'derby'));
-
--- ---------------------------------------------------------------------
--- 6) تريجر ماتشات الديفيجن — بالفلتر
---    الديفيجن مش متسجل فيه أندية على السيرفر (كل لاعب بيلعب بتشكيلته)،
---    فالديربي مش بيتحسب هنا. تقييم الفريق بيتحسب من تشكيلة اللاعبين.
--- ---------------------------------------------------------------------
-create or replace function public.gg_news_on_division_match() returns trigger
-language plpgsql security definer set search_path = public as $$
+-- gg_news_on_division_match: تريجر ماتشات الديفيجن — بالفلتر والسقف اليومي، وبينادي gg_news_squad_ovr_v2.
+CREATE OR REPLACE FUNCTION public.gg_news_on_division_match()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
 declare
   v_user text; v_opp text; v_verb text; v_delta text;
-  v_first boolean; v_ovr_a int; v_ovr_b int;
+  v_ovr_a int; v_ovr_b int; v_diff int; v_notable boolean := false;
+  v_cap int := 20; v_today int; v_reason text := '';
 begin
   begin
     v_user := public.gg_news_uname(new.user_id);
     if v_user is null or v_user ilike 'test%' then return new; end if;
+    if new.gf is null or new.ga is null then return new; end if;
 
-    /* أول ماتش في الموسم = مفيش ماتش قبله لنفس اللاعب في نفس رقم الموسم */
-    v_first := not exists (
-      select 1 from public.gg_division_matches m
-       where m.user_id = new.user_id
-         and m.season_no = new.season_no
-         and (m.created_at, m.id) < (new.created_at, new.id)
-    );
+    v_ovr_a := public.gg_news_squad_ovr_v2(new.user_id);
+    if new.opp_id is not null then v_ovr_b := public.gg_news_squad_ovr_v2(new.opp_id); end if;
+    v_diff := abs(coalesce(new.gf,0) - coalesce(new.ga,0));
 
-    v_ovr_a := public.gg_news_squad_ovr(new.user_id);
-    if new.opp_id is not null then
-      v_ovr_b := public.gg_news_squad_ovr(new.opp_id);
+    /* 1) فرق أهداف 3 أو أكتر */
+    if v_diff >= 3 then v_notable := true; v_reason := 'فرق أهداف'; end if;
+    /* 2) ماتش كبير: الفريقين 80+ */
+    if coalesce(v_ovr_a,0) >= 80 and coalesce(v_ovr_b,0) >= 80 then v_notable := true; v_reason := 'ماتش كبير'; end if;
+    /* 3) مفاجأة: فرق تقييم التشكيلتين 5+ والنتيجة ضد الترشيح */
+    if abs(coalesce(v_ovr_a,0) - coalesce(v_ovr_b,0)) >= 5
+       and ((coalesce(v_ovr_a,0) < coalesce(v_ovr_b,0) and new.gf > new.ga)
+         or (coalesce(v_ovr_a,0) > coalesce(v_ovr_b,0) and new.gf < new.ga)) then
+      v_notable := true; v_reason := 'مفاجأة';
     end if;
+    /* 4) تحرك ترتيب كبير: 20 نقطة تقييم أو أكتر في ماتش واحد */
+    if abs(coalesce(new.rating_delta,0)) >= 20 then v_notable := true; v_reason := 'تحرك ترتيب'; end if;
 
-    if not public.gg_news_match_postable(new.gf, new.ga, v_first, false, v_ovr_a, v_ovr_b, null) then
-      return new;
-    end if;
+    if not v_notable then return new; end if;
+
+    /* سقف يومي (بتوقيت القاهرة) عشان الفيد مايغرقش */
+    select count(*) into v_today from public.gg_news
+     where event_ref like 'div:%'
+       and published_at >= (date_trunc('day', (now() at time zone 'Africa/Cairo')) at time zone 'Africa/Cairo');
+    if v_today >= v_cap then return new; end if;
 
     v_opp := public.gg_news_uname(new.opp_id);
-    v_verb := case when new.gf > new.ga then 'كسب'
-                   when new.gf = new.ga then 'تعادل'
-                   else 'خسر' end;
-    v_delta := case when coalesce(new.rating_delta, 0) >= 0
-                    then '+' || coalesce(new.rating_delta, 0)::text
-                    else coalesce(new.rating_delta, 0)::text end;
+    v_verb := case when new.gf > new.ga then 'كسب' when new.gf = new.ga then 'تعادل' else 'خسر' end;
+    v_delta := case when coalesce(new.rating_delta,0) >= 0 then '+' || coalesce(new.rating_delta,0)::text else coalesce(new.rating_delta,0)::text end;
 
-    perform public.gg_news_push(
-      'match',
-      'div:' || coalesce(new.match_key, new.id::text),
-      new.user_id,
-      v_user || ' ' || v_verb || ' بنتيجة ' || public.gg_news_score(new.gf, new.ga)
-        || ' في ديفيجن ' || coalesce(new.division::text, '-'),
-      case when v_opp is not null then 'الخصم: ' || v_opp || '. ' else '' end
-        || 'الريتينج ' || v_delta || '.',
-      jsonb_build_object(
-        'home_score', new.gf,
-        'away_score', new.ga,
-        'competition', 'ديفيجن',
-        'source', 'ديفيجن',
-        'published_at', coalesce(new.created_at, now()))
-    );
-  exception when others then
-    null;
-  end;
+    perform public.gg_news_push('match','div:' || coalesce(new.match_key,new.id::text), new.user_id,
+      v_user || ' ' || v_verb || ' بنتيجة ' || public.gg_news_score(new.gf,new.ga) || ' في ديفيجن ' || coalesce(new.division::text,'-'),
+      case when v_opp is not null then 'الخصم: ' || v_opp || '. ' else '' end || 'الريتينج ' || v_delta || '. ' || v_reason || '.',
+      jsonb_build_object('home_score',new.gf,'away_score',new.ga,'competition','ديفيجن','source','ديفيجن','published_at',coalesce(new.created_at,now())));
+  exception when others then null; end;
   return new;
-end $$;
+end $function$
 
-drop trigger if exists gg_news_division_match_trg on public.gg_division_matches;
-create trigger gg_news_division_match_trg
-  after insert on public.gg_division_matches
-  for each row execute function public.gg_news_on_division_match();
-
--- ---------------------------------------------------------------------
--- 7) تريجر جولات الموسم — بالفلتر + اسم الديربي ولوجوهات الناديين
--- ---------------------------------------------------------------------
-create or replace function public.gg_news_on_season_round() returns trigger
-language plpgsql security definer set search_path = public as $$
+-- gg_news_on_season_round: تريجر جولات الموسم — بالفلتر + اسم الديربي ولوجوهات الناديين.
+CREATE OR REPLACE FUNCTION public.gg_news_on_season_round()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
   v_user text; v_verb text;
   s record;
@@ -298,15 +298,46 @@ begin
     null;
   end;
   return new;
+end $function$
+
+-- ---------------------------------------------------------------------
+-- 3) نوع البوست «ديربي»
+-- ---------------------------------------------------------------------
+do $$
+declare c record;
+begin
+  for c in
+    select conname from pg_constraint
+     where conrelid = 'public.gg_news'::regclass
+       and contype = 'c'
+       and pg_get_constraintdef(oid) ilike '%kind%'
+  loop
+    execute format('alter table public.gg_news drop constraint %I', c.conname);
+  end loop;
 end $$;
 
+alter table public.gg_news add constraint gg_news_kind_check
+  check (kind in ('transfer', 'contract', 'fixture', 'result', 'coach', 'pack', 'match', 'cup', 'derby'));
+
+-- ---------------------------------------------------------------------
+-- 4) تريجر ماتشات الديفيجن
+-- ---------------------------------------------------------------------
+drop trigger if exists gg_news_division_match_trg on public.gg_division_matches;
+create trigger gg_news_division_match_trg
+  after insert on public.gg_division_matches
+  for each row execute function public.gg_news_on_division_match();
+
+-- ---------------------------------------------------------------------
+-- 5) تريجر جولات الموسم
+-- ---------------------------------------------------------------------
 drop trigger if exists gg_news_season_round_trg on public.gg_season_rounds;
 create trigger gg_news_season_round_trg
   after insert on public.gg_season_rounds
   for each row execute function public.gg_news_on_season_round();
 
 -- ---------------------------------------------------------------------
--- 8) صلاحيات: الدالة الجديدة للسيرفر بس (زي gg_news_push)
+-- 6) صلاحيات: الدوال دي للسيرفر بس (زي gg_news_push)
 -- ---------------------------------------------------------------------
 revoke all on function public.gg_news_squad_ovr(uuid) from public, anon, authenticated;
+revoke all on function public.gg_news_squad_ovr_v2(uuid) from public, anon, authenticated;
 revoke all on function public.gg_news_season_sides(uuid, int, int) from public, anon, authenticated;
