@@ -11,6 +11,7 @@
       stopTeamResultRetry();
       pickOutClear();
       readyOutClear();
+      srvClear();
       oppWaitReset();
       localTeamResult = null;
       try { conn && conn.close() } catch (e) { }
@@ -415,6 +416,127 @@
       if (readyOut && readyOut.msg && readyOut.msg.t === kind) readyOutClear();
     }
 
+    /* ---------- سجل الاختيارات على السيرفر (سلطة أخيرة، مش بديل للقناة) ----------
+       كل اختيار بيتكتب في gg_match_picks عن طريق RPC، والجولة بتتقرأ منه لو
+       القناة ضاعت. المضيف بيعمل الماتش مرة واحدة ويبعت رقمه مع معرفه للضيف،
+       والضيف بينضم بيه وبيرد بمعرفه. لو مفيش سحابة أو اللاعب مش مسجل، كل
+       الدوال دي بترجع null واللعبة بتكمل على القناة لوحدها زي ما كانت. */
+    let srvMatch = null, srvMe = null, srvOpp = null, srvPending = null;
+
+    function srvSession() {
+      try {
+        if (!window.ggCloud || typeof window.ggCloud.session !== "function") return null;
+        return window.ggCloud.session() || null;
+      } catch (e) { return null; }
+    }
+
+    function srvReady() {
+      const s = srvSession();
+      return !!(srvMatch && s && typeof window.ggCloud.rpc === "function");
+    }
+
+    function srvCall(name, body) {
+      if (!srvReady()) return Promise.resolve(null);
+      try { return Promise.resolve(window.ggCloud.rpc(name, body)).catch(() => null) }
+      catch (e) { return Promise.resolve(null) }
+    }
+
+    function srvSetMatch(matchId, oppId) {
+      const s = srvSession();
+      srvMatch = matchId || null;
+      srvMe = (s && s.user_id) || null;
+      if (oppId) srvOpp = oppId;
+      /* اختيار اتاخد قبل ما رقم الماتش يوصل: بنكتبه دلوقتي بدل ما يضيع */
+      if (srvMatch && srvPending) {
+        const pend = srvPending;
+        srvPending = null;
+        srvPutPick(pend.round, pend.card, null, false);
+      }
+    }
+
+    function srvClear() {
+      srvMatch = null; srvMe = null; srvOpp = null; srvPending = null;
+    }
+
+    function srvSendHello(matchId) {
+      const s = srvSession();
+      const uid = (s && s.user_id) || null;
+      if (!uid) return;
+      if (!conn || !conn.open) return;
+      try { conn.send({ t: "srv", m: matchId || null, u: uid }) }
+      catch (e) { /* القناة مقفولة: المطابقة الجاية (resync) هتغطي */ }
+    }
+
+    /* المضيف: بيعمل الماتش مرة واحدة بس، وبعدين يبعت رقمه للضيف */
+    function srvStartHost() {
+      if (srvMatch || srvPending) return;
+      if (!srvSession() || typeof window.ggCloud.rpc !== "function") return;
+      let p;
+      try { p = window.ggCloud.rpc("gg_match_create", { p_mode: draftMode === "choice" ? "choice" : "draft" }) }
+      catch (e) { return; }
+      Promise.resolve(p).then(id => {
+        if (typeof id !== "string" || !id) return;
+        srvSetMatch(id, null);
+        srvSendHello(id);
+      }).catch(() => null);
+    }
+
+    /* الضيف: بينضم للماتش اللي جاله رقمها، وبيرد بمعرفه عشان المضيف يعرف يكتب له */
+    function srvOnHello(d) {
+      const s = srvSession();
+      if (s && s.user_id) srvMe = s.user_id;
+      if (d.m && !srvMatch) {
+        const id = d.m;
+        let p;
+        try { p = window.ggCloud.rpc("gg_match_join", { p_match: id }) }
+        catch (e) { p = null; }
+        Promise.resolve(p).then(r => {
+          if (!r || !r.ok) return;
+          srvSetMatch(id, d.u || (r.host === srvMe ? r.guest : r.host));
+          srvSendHello(null);
+        }).catch(() => null);
+        return;
+      }
+      if (d.u) srvOpp = d.u;
+    }
+
+    /* كتابة اختياري، أو اختيار عشوائي باسم الخصم لو اختياره ماجاش */
+    function srvPutPick(round, card, forUser, random) {
+      if (!card) return Promise.resolve(null);
+      if (!srvMatch) {
+        if (!forUser) srvPending = { round, card };
+        return Promise.resolve(null);
+      }
+      return srvCall("gg_pick_put", {
+        p_match: srvMatch, p_round: round, p_card: card,
+        p_random: !!random, p_user: forUser || null
+      });
+    }
+
+    /* قراءة الجولة من السجل: اختياري أنا واختيار الخصم */
+    function srvPullRound(round) {
+      return srvCall("gg_pick_round", { p_match: srvMatch, p_round: round }).then(r => {
+        if (!r || !r.ok || !Array.isArray(r.picks)) return null;
+        return {
+          mine: r.picks.find(x => x.user_id === srvMe) || null,
+          theirs: r.picks.find(x => x.user_id !== srvMe) || null
+        };
+      });
+    }
+
+    /* بعد كتابة اختيار عشوائي للخصم: بنقرأ اللي السيرفر حطه فعلًا (أول كتابة
+       بتكسب) ونتبناه بدل تخميننا المحلي. محاولتين وخلاص. */
+    function srvAdoptOppPick(round, fallback, tries) {
+      if (!srvMatch) return Promise.resolve(fallback);
+      const left = tries == null ? 2 : tries;
+      return srvPullRound(round).then(r => {
+        const card = r && r.theirs && r.theirs.card;
+        if (card) return card;
+        if (left <= 0) return fallback;
+        return new Promise(res => setTimeout(res, 400)).then(() => srvAdoptOppPick(round, fallback, left - 1));
+      });
+    }
+
     /* مطابقة الجولة: كل طرف بيبعت رقم جولته والاختيارات اللي عنده، والتاني
        بيلزق اللي ناقص عنده. تكرارها مش بيضر لأننا بنملأ الفاضي بس. */
     function sendResync() {
@@ -580,6 +702,10 @@
           pickAck(d.i);
           return;
         }
+        if (d.t === "srv") {
+          srvOnHello(d);
+          return;
+        }
         if (d.t === "resync") {
           mergeOppPicks(d.opp);
           try { connection.send({ t: "resync-state", i: S ? S.i : -1, opp: OPPK.slice() }) }
@@ -685,6 +811,7 @@
            الطرفين مش على نفس الرقم بيتصلحوا على طول بدل ما يستنوا بعض */
         pickOutSend();
         sendResync();
+        if (isHost) srvStartHost();
       };
       if (connection.open) onOpen(); else connection.on("open", onOpen);
     }

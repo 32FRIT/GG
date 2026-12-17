@@ -346,6 +346,8 @@
       /* مفيش إرسال مباشر ولا ابتلاع للأخطاء: sendPickReliable بتحتفظ بالاختيار
          لحد ما يوصل إقرار من الطرف التاني، وبتعيد لو القناة مقفولة */
       if (conn) sendPickReliable({ t: "pick", i: S.i, n: x.n, s: [...S.shown][0] || null, p: S.pool.map(y => y.n) });
+      /* ونفس الاختيار بيتسجل على السيرفر، عشان الجولة تتقري منه لو الرسالة ضاعت */
+      srvPutPick(S.i, x.n);
       revealAll(k);
     }
 
@@ -424,6 +426,13 @@
         oppWaitTimer = null;
         if (!S || S.phase !== "opp") return;
         if (OPPK[S.i]) { paintOpp(); return; }
+        /* كل محاولة بتسأل السجل كمان: اختيار الخصم ممكن يكون اتكتب على
+           السيرفر والرسالة بس هي اللي ضاعت */
+        srvPullRound(S.i).then(r => {
+          if (!S || S.phase !== "opp" || OPPK[S.i]) return;
+          const card = r && r.theirs && r.theirs.card;
+          if (card) { OPPK[S.i] = card; OPPS[S.i] = null; paintOpp(); }
+        });
         askForOppPick();
       }, 2500);
     }
@@ -451,6 +460,17 @@
       if (pick) { OPPK[S.i] = pick; OPPS[S.i] = null; }
       /* بنقولها للاعب بصراحة: اختيار الخصم في الجولة دي مش اختياره */
       try { toast("الاتصال اتقطع، واختيار الخصم في الجولة دي اتعمل عشوائي") } catch (e) { }
+      /* وبنكتبه على السيرفر باسم الخصم (أول كتابة بتكسب)، وبعدها بنتبنى اللي
+         السيرفر حطه فعلًا لو مختلف عن تخميننا — الاتنين يقروا نفس الكارت */
+      if (pick && srvOpp) {
+        const round = S.i;
+        srvPutPick(round, pick, srvOpp, true)
+          .then(() => srvAdoptOppPick(round, pick))
+          .then(card => {
+            if (!S || S.phase !== "opp") return;
+            if (card && card !== OPPK[round]) { OPPK[round] = card; OPPS[round] = null; paintOpp(); }
+          });
+      }
       paintOpp();
     }
 
