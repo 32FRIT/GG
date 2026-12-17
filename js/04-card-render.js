@@ -172,6 +172,18 @@
       const eff = slotEffectiveRating(x, role);
       return eff !== null && eff !== base ? eff : null;
     }
+    /* المركز اللي بيتطبع على الكارت في الملعب = مركز الخانة اللي اللاعب نازل فيها،
+       مش مركزه الأصلي (طارق، ١٧ ديسمبر ٢٠٢٦). لو الخانة من مراكزه البديلة، مركزه الأصلي
+       بينزل مكانها في عمود البدائل عشان يفضل باين. من غير role (السوق/الباك/البروفايل)
+       بنرجع null فالكارت بيفضل على مركزه الأصلي. */
+    function slotCardPositions(x, role) {
+      if (!x || !role) return null;
+      const own = x.role || "";
+      if (!own || role === own) return null;
+      const alts = Array.isArray(x.alt) ? x.alt.slice() : [];
+      if (alts.includes(role)) return { main: role, alts: alts.map(value => value === role ? own : value) };
+      return { main: role, alts: alts };
+    }
     function slotCardKey(x, role, rating) {
       return (x.art || "") + "|" + (role || "") + "|" + (rating === null || rating === undefined ? "" : rating);
     }
@@ -1298,8 +1310,11 @@
 .fc.shield-card.r-icon .shf-rating{left:7.8%;top:16.9%;font-size:17cqw;
   background:none;color:#fff;-webkit-text-fill-color:#fff;
   text-shadow:0 .1cqw .18cqw rgba(0,0,0,.55),0 .45cqw .9cqw rgba(0,0,0,.5)}
-.fc.shield-card.r-icon .shf-pos{left:16.85%;top:28.6%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:5.9cqw;color:#fff;
+.fc.shield-card.r-icon .shf-pos{left:16.85%;top:32%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:9.2cqw;color:#fff;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55),0 .35cqw .7cqw rgba(0,0,0,.5)}
+.fc.shield-card .shf-pos-w{position:relative;display:inline-block}
+/* اللاعب اللي في خانة مش مركزه ومش من مراكزه البديلة: المركز نفسه بيتكتب أحمر بدل أي علامة (طارق، ١٧ ديسمبر ٢٠٢٦) */
+.fc.shield-card .shf-pos.is-wrong{color:#ff2f3a !important}
 .fc.shield-card .shf-tab{display:none}
 /* تاب النوتش: كلمة «أيقون» والشرطتين مقصوصين من مرجع طارق نفسه (PNG شفاف) — مش نص بخطنا،
    وبنفس مكانهم ومقاسهم اللي اتقاسوا في مرجعه. */
@@ -1478,8 +1493,20 @@
         });
       } catch (e) { }
     }
-    function shieldCardHTML(x, cls, extra) {
+    function shieldCardHTML(x, cls, extra, role) {
       shieldCSS();
+      /* الرقم المطبوع = التقييم اللي المحاكي بيستخدمه في الخانة دي بالظبط (slotEffectiveRating)،
+         فاللاعب بره مركزه بيظهر على كارت الملعب بالرقم المخفّض. السوق/الباك/البروفايل بيفضلوا
+         على التقييم الأساسي لأنهم بينادوا من غير role. */
+      const slotRatingShown = slotCardRating(x, role);
+      /* والمركز كمان: مركز الخانة اللي اللاعب فيها، بنفس منطق slotEffectiveRating.
+         ولو اللاعب بره مركزه (نفس الخط أو خط تاني) بنحط «!» جنب المركز المطبوع — نفس علامة
+         شاشة الماتش ونفس كلامها (مركز غير مناسب). */
+      const slotPos = slotCardPositions(x, role);
+      const slotState = (slotPos && typeof slotRoleState === "function") ? slotRoleState(x, role) : "";
+      const slotWarn = slotState === "group" || slotState === "out";
+      /* الأحمر بس للحالة اللي مش مركزه ومش من بدائله — نفس الخط أو خط تاني (طارق، ١٧ ديسمبر ٢٠٢٦). */
+      const slotWrong = slotState === "group" || slotState === "out";
       /* shieldPhotoOf بيرجع مسار لكل لاعب، واللي بيأكد إن الصورة المقطوعة موجودة فعلًا
          هو المانيفست (shieldPhotoAvailable). مش موجودة؟ بنستخدم كارت الصورة نفسه. */
       const cutPhoto = shieldPhotoAvailable(x);
@@ -1516,10 +1543,10 @@
       /* شعار النادي جنب العلم (كروت الأيقون: علم بس) */
       const clubName = x.club || rec.club || "";
       const clubFile = (!bw && clubName && clubLogoAvailable(clubName)) ? `assets/clubs/${shieldSlug(clubName)}.webp` : "";
-      const mainPos = x.role || rec.role || x.p || "";
+      const mainPos = slotPos ? slotPos.main : (x.role || rec.role || x.p || "");
       /* كارت اللجندري بيعرض 3 بادجات دايماً زي كارت نيمار المعتمد: لو البدائل أقل من 3
          بندخل المركز الأساسي معاهم عشان العمود يبقى كامل. */
-      const altsRaw = (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
+      const altsRaw = slotPos ? slotPos.alts : (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
       /* البادج فوق يمين = أول مركز بديل (زي شيت طارق: مبابي ST تحت التقييم و LW في البادج)،
          والنص تحت التقييم = المركز الأساسي. الاتنين مقصودين يختلفوا، مش باج. */
       /* كارت الأيقون بيعرض كل المراكز البديلة في عمود واحد تحت اللوجو (طارق، ١٧ ديسمبر ٢٠٢٦)؛
@@ -1560,8 +1587,8 @@
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${/market-player-card|pack-player-card/.test(String(cls || "")) ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
-  <b class="shf-rating">${x.r}</b>
-  <div class="shf-pos">${esc(mainPos)}</div>
+  <b class="shf-rating">${slotRatingShown === null ? x.r : slotRatingShown}</b>
+  <div class="shf-pos${slotWrong ? " is-wrong" : ""}"${slotWarn ? ` aria-label="${escAttr(mainPos)} · مركز غير مناسب"` : ""}><span class="shf-pos-w">${esc(mainPos)}</span></div>
   ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-band"></div>
   ${iconFace ? `<div class="shf-tab"><img src="assets/card-faces/notch-word.png" alt=""></div>` : ""}
@@ -1601,8 +1628,11 @@
          لو مفيش آرت أصلًا، بيرجع لوش الصورة زي أي كارت تاني. */
       const silverArtCard = x.rarity === "silver" && !x.isIcon && !!cardArt;
       /* كارت من غير ملف آرت لازم ياخد وش الدرع حتى لو مفيش صورة مقطوعة — أحسن من كارت فاضي */
-      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard) && (shieldPhotoAvailable(x) || !cardArt));
-      if (shieldFace) return shieldCardHTML(x, cls, extra);
+      /* كارت الأيقونة اللي لسه معاه صورة الكارت القديمة: لو له صورة لاعب مقطوعة، الوش الجديد بياخد مكانه
+         في كل الشاشات (مش السوق والباك بس) — طارق، ١٧ ديسمبر ٢٠٢٦. اللي مالهوش صورة مقطوعة بيفضل على القديم. */
+      const iconPhotoFace = (x.rarity === "icon" || x.isIcon) && shieldPhotoAvailable(x);
+      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard || iconPhotoFace) && (shieldPhotoAvailable(x) || !cardArt));
+      if (shieldFace) return shieldCardHTML(x, cls, extra, role);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */
       const topFromData = !!(cardArt && x.isCustom && x.noTop);
