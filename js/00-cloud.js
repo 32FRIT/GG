@@ -1154,7 +1154,7 @@
       '<button type="button" class="btn w" id="ggc-lp-login">تسجيل الدخول</button>' +
       '<button type="button" class="btn g" id="ggc-lp-signup">حساب جديد</button>' +
       '<button type="button" class="btn g" id="ggc-lp-forgot">نسيت الباسورد؟</button>' +
-      '<button type="button" class="btn g" id="ggc-lp-guest">كمّل كضيف</button>' +
+      '<button type="button" class="btn g" id="ggc-lp-guest">إغلاق</button>' +
       "</div></div>";
     document.body.appendChild(overlay);
 
