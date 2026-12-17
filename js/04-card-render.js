@@ -1206,6 +1206,7 @@
   overflow:hidden}
 /* كارت الأيقونة على قالب طارق (16 ديسمبر 2026): شباك الصورة بعرض الكارت تقريبًا،
    وحوافه السفلية مقطوعة بنفس شكل شريط الاسم المحروق في القالب (وسط أعلى وأكتاف مايلة). */
+.fc.shield-card.r-icon{border-radius:6.14% / 4.1%}
 .fc.shield-card.r-icon .shf-photo{left:6.35%;width:87.5%;top:4.2%;height:79.6%;
   clip-path:polygon(0 0,100% 0,100% 100%,83.7% 100%,80.2% 95.6%,19.2% 95.6%,15.9% 100%,0 100%)}
 /* صور من غير خلفية شفافة: تلاشي بيضاوي على الحواف بدل مستطيل باين */
@@ -1325,11 +1326,11 @@
 .fc.shield-card.r-icon .shf-name.len-2{font-size:6.0cqw}
 .fc.shield-card.r-icon .shf-name.len-3{font-size:5.0cqw}
 /* الأرقام في مرجع طارق على سطر واحد: التسمية قبل الرقم (DEF 45) مش فوقه */
-.fc.shield-card.r-icon .shf-stats .st{top:92.2%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
+.fc.shield-card.r-icon .shf-stats .st{top:90.54%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
 .fc.shield-card.r-icon .shf-stats .st b{font-size:4.6cqw;color:#fff;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55)}
 .fc.shield-card.r-icon .shf-stats .st i{font-size:4.1cqw;color:#efefea;margin-top:0;letter-spacing:.01em;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5)}
-.fc.shield-card.r-icon .shf-stats .sep{top:92.4%;height:3.0%;
+.fc.shield-card.r-icon .shf-stats .sep{top:92.91%;height:3.0%;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.85),rgba(255,255,255,.2))}
 .fc.shield-card.r-icon .shf-logos{left:84.4%;top:77%;gap:0}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:10.6cqw;height:6.6cqw;border-radius:.7cqw;
