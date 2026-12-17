@@ -1255,7 +1255,7 @@
 .fc.shield-card .shf-stats .st b{font-family:inherit;font-size:5.3cqw;font-weight:900;line-height:1;color:#573f14}
 .fc.shield-card .shf-stats .st i{font-style:normal;font-family:inherit;font-size:1.95cqw;font-weight:700;
   line-height:1;color:#56431c;margin-top:.55cqw;letter-spacing:.06em}
-.fc.shield-card .shf-stats .sep{position:absolute;top:74.2%;height:4.1%;width:1px;
+.fc.shield-card .shf-stats .sep{position:absolute;top:74.2%;height:4.1%;width:1px;transform:translateX(-50%);
   background:linear-gradient(180deg,rgba(176,138,58,.25),rgba(176,138,58,.85),rgba(176,138,58,.25))}
 /* العلم: بادج صغير بحدود دهبي جنب النجمة اللي في الوش */
 .fc.shield-card .shf-logos{position:absolute;left:44.3%;top:79.4%;z-index:3;display:flex;align-items:center;gap:1.2cqw}
@@ -1570,14 +1570,20 @@
       const faceH = iconFace ? 1050 : (goldPath || special) ? 945 : 854;
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
       const st0 = cardStatsOf(x);
-      /* كارت الأيقونة (قالب طارق، 16 ديسمبر 2026): الأرقام الأربعة بترتيب DEF · MID · ATK · GK
-         زي مرجعه بالحرف، وأعمدة متساوية البُعد تحت شريط الاسم. باقي الكروت زي ما هي. */
-      const st = st0 ? (iconFace ? [st0[2], st0[1], st0[0], st0[3]] : st0) : null;
-      const stLabels = iconFace ? ["DEF", "MID", "ATK", "GK"] : ["ATK", "MID", "DEF", "GK"];
-      const stLeft = iconFace ? ["18.4%", "40.8%", "62.1%", "83.4%"]
-        : goldPath ? ["29.6%", "44.1%", "58.4%", "73.1%"] : ["33%", "44.5%", "55.8%", "67%"];
-      const seps = iconFace ? ["29.6%", "51%", "74%"]
-        : goldPath ? ["36.76%", "51.22%", "65.68%"] : ["38.7%", "50.1%", "61.5%"];
+      /* الأرقام الأربعة بترتيب ATK · MID · DEF · GK على كل الأوشة (طارق، ١٧ ديسمبر ٢٠٢٦).
+         الترتيب جاي من cardStatsOf (atk,mid,def,gk) فمفيش أي إعادة ترتيب هنا. */
+      const st = st0;
+      const stLabels = ["ATK", "MID", "DEF", "GK"];
+      /* هندسة صف الأرقام: أربع خانات متساوية العرض، والشرطات التلاتة على حدود الخانات بالظبط،
+         ومركز كل «رقم + تسمية» في نص خانته. mid = منتصف الصف، cell = عرض الخانة، لكل وش قيمه. */
+      const stGeom = iconFace ? { mid: 51, cell: 22.2 }
+        : goldPath ? { mid: 51.22, cell: 14.46 } : { mid: 50.1, cell: 11.4 };
+      const sepVals = [stGeom.mid - stGeom.cell, stGeom.mid, stGeom.mid + stGeom.cell];
+      const stVals = [sepVals[0] - stGeom.cell / 2, (sepVals[0] + sepVals[1]) / 2,
+        (sepVals[1] + sepVals[2]) / 2, sepVals[2] + stGeom.cell / 2];
+      const pc = v => (Math.round(v * 100) / 100).toFixed(2) + "%";
+      const stLeft = stVals.map(pc);
+      const seps = sepVals.map(pc);
       const statsHTML = st ? `<div class="shf-stats">${st.map((v, i) =>
         `<span class="st" style="left:${stLeft[i]}"><b>${v}</b><i>${stLabels[i]}</i></span>`).join("")}${
         seps.map(l => `<span class="sep" style="left:${l}"></span>`).join("")}</div>` : "";
