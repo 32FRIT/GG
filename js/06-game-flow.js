@@ -429,7 +429,17 @@
         /* كل محاولة بتسأل السجل كمان: اختيار الخصم ممكن يكون اتكتب على
            السيرفر والرسالة بس هي اللي ضاعت */
         srvPullRound(S.i).then(r => {
-          if (!S || S.phase !== "opp" || OPPK[S.i]) return;
+          if (!S || S.phase !== "opp") return;
+          /* لو السجل فيه اختيار تاني باسمي في الجولة دي (حد كتبه عشوائي لما
+             اختياري ضاع)، بنتبناه — الاتنين لازم يقرروا نفس الكارت */
+          if (r && r.mine && S.team[S.i] && r.mine.card !== S.team[S.i].n) {
+            const mineNow = PLAYER_BY_NAME.get(r.mine.card);
+            if (mineNow) {
+              S.team[S.i] = mineNow;
+              if (r.mine.random) { try { toast("اختيارك في الجولة دي اتعمل عشوائي لأن الاتصال اتقطع") } catch (e) { } }
+            }
+          }
+          if (OPPK[S.i]) { paintOpp(); return; }
           const card = r && r.theirs && r.theirs.card;
           if (card) { OPPK[S.i] = card; OPPS[S.i] = null; paintOpp(); }
         });
