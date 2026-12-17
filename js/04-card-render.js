@@ -1288,7 +1288,7 @@
 .fc.shield-card.r-legendary .shf-stats .st{top:72.6%}
 .fc.shield-card.r-legendary .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-legendary .shf-stats .st i{color:#e8d6a6}
-.fc.shield-card.r-legendary .shf-stats .sep{top:73.2%;
+.fc.shield-card.r-legendary .shf-stats .sep{top:71.3%;height:13.2%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
 /* ===== كارت الأيقون على قالب طارق: كل اللي تحت بيتحط من الداتا فوق الوش المحروق =====
    الوش نفسه فيه الإطار الفضي المزدوج وزخرفة الأركان والنافذة بشواطها المنحنية وشعار GG
@@ -1335,7 +1335,7 @@
 .fc.shield-card.r-icon .shf-stats::before{top:90.3%}
 .fc.shield-card.r-gold .shf-stats::before,.fc.shield-card.r-silver .shf-stats::before{top:78.5%}
 .fc.shield-card.r-legendary .shf-stats::before,.fc.shield-card.r-special .shf-stats::before{top:71.3%}
-.fc.shield-card.r-icon .shf-stats .sep{top:91.4%;height:3.4%;
+.fc.shield-card.r-icon .shf-stats .sep{top:90.3%;height:6.6%;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.85),rgba(255,255,255,.2))}
 .fc.shield-card.r-icon .shf-logos{left:84.4%;top:77%;gap:0}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:10.6cqw;height:6.6cqw;border-radius:.7cqw;
@@ -1389,7 +1389,7 @@
 .fc.shield-card.r-special .shf-stats .st{top:72.6%}
 .fc.shield-card.r-special .shf-stats .st b{color:#f7d97a;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .fc.shield-card.r-special .shf-stats .st i{color:#e8d6a6}
-.fc.shield-card.r-special .shf-stats .sep{top:73.2%;
+.fc.shield-card.r-special .shf-stats .sep{top:71.3%;height:14.7%;
   background:linear-gradient(180deg,rgba(214,175,90,.2),rgba(236,206,134,.9),rgba(214,175,90,.2))}
 .fc.shield-card.r-special .shf-logos{left:0;right:0;top:80.3%;justify-content:center;gap:1.2cqw;align-items:center}
 .fc.shield-card.r-special .shf-logos img{height:4.6cqw;width:5cqw;object-fit:contain;
@@ -1421,7 +1421,7 @@
 .fc.shield-card.r-gold .shf-stats .st,.fc.shield-card.r-silver .shf-stats .st{top:80.1%}
 .fc.shield-card.r-gold .shf-stats .st b,.fc.shield-card.r-silver .shf-stats .st b{font-size:4.85cqw;color:#fff9c9}
 .fc.shield-card.r-gold .shf-stats .st i,.fc.shield-card.r-silver .shf-stats .st i{font-size:2.05cqw;color:#fff4ac;margin-top:.5cqw;letter-spacing:.05em}
-.fc.shield-card.r-gold .shf-stats .sep,.fc.shield-card.r-silver .shf-stats .sep{top:79.8%;height:5.66%;
+.fc.shield-card.r-gold .shf-stats .sep,.fc.shield-card.r-silver .shf-stats .sep{top:78.5%;height:13.5%;
   background:linear-gradient(180deg,rgba(255,247,205,.25),rgba(255,247,205,.9),rgba(255,247,205,.25))}
 .fc.shield-card.r-gold .shf-logos,.fc.shield-card.r-silver .shf-logos{left:0;right:0;top:87.0%;justify-content:center;gap:2.4cqw}
 .fc.shield-card.r-gold .shf-logos img,.fc.shield-card.r-silver .shf-logos img{height:5cqw;width:auto;object-fit:contain;
@@ -1813,4 +1813,3 @@
         <span class="empty-slot-diamond">◆</span>
       </div>`;
     }
-
