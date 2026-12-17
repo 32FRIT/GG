@@ -11142,7 +11142,7 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 52,
       "gk": 1
     },
-    "isCustom": true,
+    "isCustom": true, "club": "Levadiakos",
     "frame": {
       "zoom": 100,
       "x": 50.0,
