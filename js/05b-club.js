@@ -347,7 +347,7 @@
           data-squad-slot="starter" data-index="${index}" data-position="${position}" data-role="${role || ""}" aria-pressed="${!!selected}"${place}
           aria-label="${player ? `اختيار ${esc(player.n)}` : `إضافة ${POS_NAME[role]}`}">
           ${player ? cardHTML(player, "squad-player-card", "", role) : emptySlotCardHTML(role)}
-          ${player && role ? `<span class="match-role-tag" dir="ltr" aria-hidden="true"><i>${POS_SHORT[role] || role}</i><b>◆</b></span>` : ""}
+          ${player && role ? `<span class="match-role-tag${warn ? " warn" : ""}${roleState === "alt" ? " alt" : ""}" dir="ltr" aria-label="${POS_SHORT[role] || role}${warn ? " · مركز غير مناسب" : roleState === "alt" ? " · مركز بديل" : ""}"><i>${POS_SHORT[role] || role}</i><b aria-hidden="true">${warn ? "!" : "◆"}</b></span>` : ""}
         </button>`;
       };
       const shellStyle = `--rows:${formation.lines.length};--cols:${Math.max(...formation.lines.map(line => line[1]))}`;
