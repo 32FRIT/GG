@@ -520,7 +520,11 @@
     paint('<main class="ss ss-hub">' +
       /* الشريط العلوي: الإشعارات يمين، الكوينز في النص، والانسحاب والرجوع على الشمال. */
       '<header class="ss-top ss-top-hub">' +
+      /* زرار «أخبار» بيفتح فيد إكس (screenNews) وبيظهر دايمًا؛ الجرس فضل على screenSeasonNews. */
+      '<div class="ss-hub-acts">' +
       '<button class="ss-bell" id="ssBell" type="button" aria-label="الإشعارات" title="الإشعارات">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
+      '<button class="ss-news-btn" id="ssNews" type="button" aria-label="الأخبار" title="الأخبار">' + icon("news") + '<b>أخبار</b></button>' +
+      '</div>' +
       '<div class="ss-coins" title="ميزانية الموسم — غير رصيد الكوينز">' + icon("coin") + '<b>' + num(S.budget) + '</b><small class="ss-coins-lbl">ميزانية الموسم</small></div>' +
       '<button class="btn g sm" id="ssBack" type="button">رجوع</button>' +
       '</header>' +
@@ -563,7 +567,10 @@
           row.onclick = () => openSeasonReplay(Number(row.dataset.replay));
         });
         const news = el("ssNews");
-        if (news) news.onclick = screenSeasonNews;
+        if (news) news.onclick = function () {
+          if (typeof window.screenNews === "function") return window.screenNews();
+          return screenSeasonNews();
+        };
         /* جنب فريقي = «تشكيلتي»، وجنب الخصم = تقرير الخصم.
            بنبعت اسم نادي الخصم صريح، وكمان من غير ما الـevent يتسرب كأول باراميتر. */
         const vsMine = el("ssVsMine");
@@ -810,7 +817,6 @@
     return '<section class="ss-hero ss-hero-vs">' +
       '<div class="ss-vsrow">' + row + '</div>' +
       '<div class="ss-hero-btns">' +
-      '<button type="button" class="ss-btn ghost" id="ssNews">أخبار</button>' +
       matchButtonHTML(openNow) +
       '</div></section>';
   }
