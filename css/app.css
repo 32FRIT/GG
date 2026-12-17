@@ -3375,9 +3375,16 @@ html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-scr
     .coord-pitch .squad-slot { position: absolute; transform: translate(-50%, -50%); width: var(--card-w); height: auto; padding: 0; justify-content: flex-start }
     .coord-pitch .squad-slot.empty { width: var(--card-w); aspect-ratio: 3/4.05; height: auto }
     .coord-pitch .squad-slot > .fc { width: 100%; margin: 0 }
-    /* شارة المركز اتشالت من على وش الكارت في التشكيلات بالإحداثيات: المركز مكتوب في ركن الكارت نفسه.
-       كده العلم والنجمة اللي تحت الكارت باينين، ومفيش شارة بتنزل على كارت الصف اللي تحته. */
+    /* شارة المركز في التشكيلات بالإحداثيات: المركز نفسه بقى مطبوع في ركن الكارت، فبنخفي الشارة
+       العادية ونسيب شارة التحذير الحمرا بس (لاعب بره مركزه) - نفس علامة «!» ونفس كلام شاشة
+       الماتش، ونفس الاستايل بالظبط لأن الملعبين الاتنين fut-pitch. */
     .coord-pitch .squad-slot > .match-role-tag { display: none }
+    /* كارت الدرع (أيقونة/جولد): علامة «!» بتبقى جوه الكارت جنب المركز المطبوع، فمش محتاجين شارة تحته. */
+    .coord-pitch .squad-slot > .match-role-tag.warn {
+      display: inline-flex; position: absolute; left: 50%; bottom: -9px; margin: 0;
+      translate: -50% 0; z-index: 7;
+    }
+    .coord-pitch .squad-slot:has(> .fc.shield-card) > .match-role-tag.warn { display: none }
     /* الخانة الفاضية: اسم المركز بيتكتب على سطرين عشان يبان كامل على كارت صغير */
     .coord-pitch .empty-slot-name { white-space: normal; text-overflow: clip; font-size: clamp(6px, 5cqw, 10px); line-height: 1.15 }
     /* اللاعب اللي مش في مركزه الأساسي ولا البديل: تقييمه بينقص جوه الكارت نفسه بدل أي علامة تحذير.
