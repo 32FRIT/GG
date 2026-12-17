@@ -33,7 +33,9 @@
       { id: "r82", label: "82+", min: 82, max: 84, price: 140000 },
       { id: "r85", label: "85+", min: 85, max: 89, price: 285000 },
       { id: "r90", label: "90+", min: 90, max: 92, price: 1150000 },
-      { id: "r92", label: "92+", min: 92, max: 93, price: 1550000 }
+      /* باك اليورو بيسحب تقييم 92 بس — 93+ طريقه الكوينز، فمفيش أيقونة 93 تطلع من طريق اليورو
+         (قرار طارق، 17 ديسمبر 2026). */
+      { id: "r92", label: "92+", min: 92, max: 92, price: 3000000 }
     ];
     /* وصف واحد مشترك تحت كل باك (قرار طارق، 14 ديسمبر 2026): من غير تفاصيل تقنية
        ومن غير نسب. بيتغيّر من هنا بس، وبيسري على باكات اليورو وباكات العملة مع بعض. */
@@ -349,13 +351,17 @@
     }
 
     /* كشف اللاعبين */
-    function showPlayersReveal(title, tierId, players, note, done, backLabel) {
+    /* opts.hideTier: العنوان من غير شريحة الفئة (قرار طارق، 17 ديسمبر 2026).
+       opts.hideNote: من غير سطر تحت الكارت خالص. */
+    function showPlayersReveal(title, tierId, players, note, done, backLabel, opts) {
+      const o = opts || {};
       const tier = SP_TIERS[tierId];
-      const el = overlay(`<div class="sp-title">${title}</div>${revealCardHTML(backLabel)}`);
+      const head = `<div class="sp-title">${title}${o.hideTier ? "" : ` · <span class="${tier.cls}" style="padding:2px 8px;border-radius:8px;border:1px solid">${tier.name}</span>`}</div>`;
+      const el = overlay(`${head}${revealCardHTML(backLabel)}`);
       setTimeout(() => {
-        el.querySelector(".sp-box").innerHTML = `<div class="sp-title">${title} · <span class="${tier.cls}" style="padding:2px 8px;border-radius:8px;border:1px solid">${tier.name}</span></div>
+        el.querySelector(".sp-box").innerHTML = `${head}
           <div class="sp-in"><div class="sp-cards n${players.length}" style="grid-template-columns:repeat(${players.length === 1 ? 1 : players.length <= 4 ? 2 : 3},1fr)">${players.map(p => cardHTML(p, "pack-player-card")).join("")}</div></div>
-          <p class="sp-note">${note}</p><button class="btn w" id="sp-ok">تم</button>`;
+          ${o.hideNote || !note ? "" : `<p class="sp-note">${note}</p>`}<button class="btn w" id="sp-ok">تم</button>`;
         $("sp-ok").onclick = () => { el.remove(); done(); };
       }, 900);
     }
@@ -575,13 +581,27 @@
       const releasePrice = cardSalePrice(player);
       const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
         (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
-      showPlayersReveal(`🃏 حزمة <bdi dir="ltr">${pack.label}</bdi>`, tierOf(player.r), [player],
+      showPlayersReveal(`🃏 حزمة ${pack.label}`, tierOf(player.r), [player],
         status === "added" ? addedNote
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
               : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
         () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: () => screenMarket() })
           : status === "storage" ? screenClubStore() : screenMarket(), pack.label);
+    }
+
+    /* هل الباكة دي فيها كارت يتسلّم دلوقتي؟ نفس فلتر مسار الفتح بالظبط.
+       الباس بيسأل قبل ما يسجّل الاستلام، عشان اللاعب مايخسرش جايزة باك فاضي. */
+    function canDeliverPack(pack) {
+      return !!pack && P.some(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !packExcluded(pack, p));
+    }
+
+    /* استبعاد الكارت من الباك: القاعدة العامة (أيقونة فوق 87 ممنوعة + سقف 94+)
+       ماعدا الباكات اللي طارق سمح فيها بالأيقونات (باك 93+، 17 ديسمبر 2026):
+       ساعتها سقف 94+ هو اللي بيمنع بس. */
+    function packExcluded(pack, card) {
+      if (pack && pack.allowIcons) return !!card && card.r >= PACK_RATING_CAP;
+      return isPackExcluded(card);
     }
 
     /* مسار واحد لفتح باكة بالنقاط: بيتنادى بالشراء (خصم) أو كجايزة جاهزة من الباس (من غير خصم).
@@ -592,7 +612,7 @@
       const after = () => (typeof done === "function" ? done() : screenMarket());
       const club = guestProgress.club;
       if (!club) { toast("اختار تشكيلتك الأول"); return false; }
-      const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !isPackExcluded(p));
+      const pool = P.filter(p => p.r >= pack.min && p.r <= pack.max && !spOwned(p) && !packExcluded(pack, p));
       if (!pool.length) { toast("مفيش كروت متاحة في الباكة دي"); return false; }
       const player = pool[Math.floor(Math.random() * pool.length)];
       if (!free) {
@@ -609,19 +629,18 @@
         return false;
       }
       ggBell(`باكة ${pack.label} · كسبت ${player.n} · تقييم ${player.r}`);
-      const releasePrice = cardSalePrice(player);
-      const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
-        (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
+      /* العنوان «باكة 93+» بس، من غير شريحة الفئة ومن غير سطر البيانات تحت الكارت
+         (قرار طارق، 17 ديسمبر 2026). رسايل الحالة اللي بتحتاج تصرّف بتفضل زي ما هي. */
       const title = free
-        ? `🎁 باكة <bdi dir="ltr">${pack.label}</bdi> · جايزة`
-        : `🃏 باكة <bdi dir="ltr">${pack.label}</bdi> · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Coins"}`;
+        ? `🎁 باكة ${pack.label}`
+        : `🃏 باكة ${pack.label} · ${pack.cost} ${(window.GG_CURRENCY || {}).unit || "GG Coins"}`;
       showPlayersReveal(title, tierOf(player.r), [player],
-        status === "added" ? addedNote
+        status === "added" ? ""
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
               : "تشكيلتك ممتلئة · اختار تستبدل لاعب أو تتخلى عن الجديد.",
         () => status === "full" ? openPackWinChoice({ player, allowLater: false, onDone: after })
-          : status === "storage" ? screenClubStore() : after(), pack.label);
+          : status === "storage" ? screenClubStore() : after(), pack.label, { hideTier: true });
       return true;
     }
     function buyPointsPack(pack) { return deliverPointsPack(pack, {}); }
@@ -653,7 +672,7 @@
       const releasePrice = cardSalePrice(player);
       const addedNote = `اتضاف لخانة في التشكيلة · سعره في السوق ${formatCoins(playerMarketValue(player))} 🪙` +
         (releasePrice ? ` · بيتخلى عنه بـ ${formatCoins(releasePrice)} 🪙` : "");
-      showPlayersReveal(`🏅 باكة الأسبوع <bdi dir="ltr">${PREMIUM_PACK.label}</bdi>`, tierOf(player.r), [player],
+      showPlayersReveal(`🏅 باكة الأسبوع ${PREMIUM_PACK.label}`, tierOf(player.r), [player],
         status === "added" ? addedNote
           : status === "bench" ? "الأساسي ممتلئ في المركز ده، اتضاف للاحتياطي."
             : status === "storage" ? "تشكيلتك كاملة · اتحفظ في أضافي اللاعبين."
@@ -693,7 +712,7 @@
             <div class="pkb ${PACK_STADIUM_TIER[pk.id] || "pkb-tier-bronze"}">
               <i class="pkb-shot" style="background-image:url(${PACK_STADIUM_ART[pk.id] || PACK_STADIUM_ART.r80})"></i>
               <i class="pkb-scrim"></i>
-              <div class="pkb-txt"><b class="pkb-title">باك <span dir="ltr">${pk.label}</span></b><p class="pkb-desc">${PACK_DESC}</p></div>
+              <div class="pkb-txt"><b class="pkb-title">باك ${pk.label}</b><p class="pkb-desc">${PACK_DESC}</p></div>
               <div class="pkb-art">${packCard(pk)}</div>
               <button type="button" class="pkb-price" data-rp-buy="${pk.id}" ${off ? "disabled" : ""}><span class="pkb-coin" aria-hidden="true">🪙</span>${formatCoins(pk.price)}</button>
             </div>
@@ -743,7 +762,7 @@
       }
       if (!drawn.length) return { ok: false, why: "مفيش كروت متاحة" };
       if (!commitClubProgress(previous)) { saveClubStore(previousStore); return { ok: false, why: "مش قادر أحفظ التغيير" }; }
-      showPlayersReveal(`🎁 عرض · باك <bdi dir="ltr">${pack.label}</bdi>`, tierOf(drawn[0].r), drawn,
+      showPlayersReveal(`🎁 عرض · باك ${pack.label}`, tierOf(drawn[0].r), drawn,
         `الكروت بقت في تشكيلتك أو في أضافي اللاعبين · ${drawn.length} من ${count}`, () => screenMarket(), pack.label);
       return { ok: true, count: drawn.length };
     }
@@ -822,7 +841,7 @@
             <div class="pkb pkb-points ${PACK_STADIUM_TIER[p.id] || "pkb-tier-gold"}">
               <i class="pkb-shot" style="background-image:url(${PACK_STADIUM_ART[p.id] || PACK_STADIUM_ART.g93})"></i>
               <i class="pkb-scrim"></i>
-              <div class="pkb-txt"><b class="pkb-title">باك <span dir="ltr">${p.label}</span></b><p class="pkb-desc">${PACK_DESC}</p></div>
+              <div class="pkb-txt"><b class="pkb-title">باك ${p.label}</b><p class="pkb-desc">${PACK_DESC}</p></div>
               <div class="pkb-art">${packCard(p)}</div>
               <button type="button" class="pkb-price" data-pp-buy="${p.id}" ${can ? "" : "disabled"}><img src="assets/home/gg-coin-96.png" alt="" aria-hidden="true">${formatCoins(p.cost)}</button>
             </div>
@@ -884,6 +903,8 @@
       glowHomeMarketButton(pending);
     }
 
-    return { render, renderBags, bind, buyPointsPack, grantPack, RATING_PACKS, offerPlayerCards, offerPackOpenings, PACK_DESC, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
+    /* packCard كمان بره: الباس بيرسم نفس شكل الباك الحقيقي اللي في السوق (مصدر واحد للشكل والأصل).
+       ensureStyle كمان: ستايل .pkc/.pkc-label متعرّف هنا، فأي شاشة بتعرض الباك لازم تتأكد إنه محمّل. */
+    return { render, renderBags, bind, buyPointsPack, grantPack, packCard, ensureStyle, canDeliverPack, RATING_PACKS, offerPlayerCards, offerPackOpenings, PACK_DESC, mountHomeGifts, pendingCount, giftState, claimAndReveal, showDelivery, openPremiumPack, premiumReady: () => premiumPackPool().length, PREMIUM_PACK, SP_GROUP_ORDER, SP_GROUPS, SP_TIERS, _t: { add: addPlayersToClub, drawFromTier, tierOf, rollTier, giftState, slotCounts, STARTER_ODDS } };
     })();
     window.SlotPacks = SlotPacks;

@@ -175,8 +175,8 @@
   const coinPacks = () => {
     const list = Array.isArray(window.GG_TOPUP_PACKS) ? window.GG_TOPUP_PACKS.slice() : [];
     CARD_PACKS.forEach((c) => list.push(c));
-    /* GG plus+ كارت خامس في نفس الرصة (كان صف تحت الرصة) */
-    list.push({ id: "season_pro", plus: true, price: String(window.GG_SEASON_PRO_PRICE || ""), sub: "جوايز أكتر في GG PASS · موسم كامل" });
+    /* كارت GG plus+ اتشال من الرصة (قرار طارق، 18 ديسمبر 2026): البلص بيتباع من شاشة الباس
+       بـ1,200 كوينز، ومكانه هنا بقى باك كوينز عادي 1,200 بـ75 ج.م جوه TOPUP_PACKS. */
     return list;
   };
   let coCard = 0;          /* كارت الكوينز المفتوح */

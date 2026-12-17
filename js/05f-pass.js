@@ -17,11 +17,14 @@
 
       /* ================= إعدادات الشحن (عدّل من هنا بس) ================= */
       const SEASON_PRO_PRICE = "75 ج.م";           /* سعر ⁦GG plus+⁩ للموسم */
+      /* الأرقام النهائية (وافق عليها طارق، 18 ديسمبر 2026):
+         400 · 1,000 · 1,250 · 2,100 · 4,500 مقابل 25 · 60 · 75 · 120 · 250 ج.م. */
       const TOPUP_PACKS = [                        /* باقات الكوينز: عدّل الأرقام والأسعار براحتك */
-        { id: "coins_100k", coins: 100000, price: "25 ج.م" },
-        { id: "coins_300k", coins: 300000, price: "60 ج.م", badge: "الأكثر شعبية" },
-        { id: "coins_750k", coins: 750000, price: "120 ج.م" },
-        { id: "coins_2m", coins: 2000000, price: "250 ج.م", badge: "أفضل قيمة" }
+        { id: "coins_100k", coins: 400, price: "25 ج.م" },
+        { id: "coins_300k", coins: 1000, price: "60 ج.م", badge: "الأكثر شعبية" },
+        { id: "coins_1200", coins: 1250, price: "75 ج.م" },
+        { id: "coins_750k", coins: 2100, price: "120 ج.م" },
+        { id: "coins_2m", coins: 4500, price: "250 ج.م", badge: "أفضل قيمة" }
       ];
       /* 05l (شاشة شحن الكوينز الجديدة) بتقرا نفس الباقات من هنا — مصدر واحد، مفيش أرقام جديدة */
       window.GG_TOPUP_PACKS = TOPUP_PACKS;
@@ -44,7 +47,7 @@
       const SEASON_DAYS = 30;
       const SEASON_EPOCH = new Date(2026, 11, 1).getTime(); /* أول موسم يبدأ 1 ديسمبر 2026 */
       const SEASON_TIERS = [
-        { pts: 8,   free: { coins: 25000 },                            pro: { coins: 75000 } },
+        { pts: 8,   free: { coins: 25000, pack: "g90" },              pro: { coins: 75000, pack: "g93" } },
         { pts: 16,  free: { coins: 30000 },                            pro: { coins: 90000 } },
         { pts: 24,  free: { coins: 35000 },                            pro: { coins: 105000 } },
         { pts: 32,  free: { coins: 40000 },                            pro: { coins: 120000 } },
@@ -342,11 +345,36 @@
         r.packs ? (r.packs === 1 ? "فرصة فتح 🎁" : r.packs === 2 ? "فرصتين فتح 🎁" : `${r.packs} فرص فتح 🎁`) : "",
         r.pack ? `باك ${packLabel(r.pack)}` : ""
       ].filter(Boolean).join(" + ");
-      /* نفس الجايزة بس مقطّعة أجزاء ما تتكسرش في نص السطر جوه كارت المستوى */
-      const rewardHTML = r => [
+      /* نفس الجايزة بس مقطّعة أجزاء ما تتكسرش في نص السطر جوه كارت المستوى.
+         الباك مبقاش نص: بقى شكل الباك الحقيقي نفسه (نفس أصل باكات السوق) بحجم صغير جوه الخانة،
+         وهو الزرار اللي بيفتحه — مفيش «كسبت فتحة» مكتوبة ولا صورة باك مالية الكارت.
+         تلات أشكال للعرض بيتغيّروا من localStorage وقت المراجعة (gg_pass_pk_variant)،
+         وبعد ما طارق يختار واحد بيتثبّت في PASS_PACK_VARIANT. */
+      const PASS_PACK_VARIANTS = ["v1", "v2", "v3"];
+      const PASS_PACK_VARIANT = "v3";   /* v1 | v2 | v3 — طارق اختار ٣ (17 ديسمبر 2026): الباك مايل شوية مع إضاءة أقوى */
+      function passPackVariant() {
+        if (PASS_PACK_VARIANT) return PASS_PACK_VARIANT;
+        try {
+          const v = localStorage.getItem("gg_pass_pk_variant");
+          if (PASS_PACK_VARIANTS.includes(v)) return v;
+        } catch (_) { }
+        return "v1";
+      }
+      /* فرصة الفتح (باكات الأحداث) مالهاش أصل في السوق، فبتاخد درع الباك الدهبي من غير رقم. */
+      const PACK_CHANCE_ART = "assets/pack-art/pack-blue.webp";
+      function packChipHTML(id, meta) {
+        const pack = id ? packReward(id) : null;
+        const art = pack && window.SlotPacks && typeof window.SlotPacks.packCard === "function"
+          ? window.SlotPacks.packCard(pack)
+          : `<div class="pkc"><img class="pkc-img" src="${PACK_CHANCE_ART}" alt=""></div>`;
+        const label = pack ? `باك ${packLabel(id)}` : "فتحة باك";
+        const state = meta.claimed ? "claimed" : meta.ready ? "ready" : "locked";
+        const count = meta.count > 1 ? `<i class="gp-pk-x" aria-hidden="true">×${meta.count}</i>` : "";
+        return `<button type="button" class="gp-pk ${state}" data-gp-pack="${meta.track}:${meta.index}" aria-label="${label}">${art}${count}</button>`;
+      }
+      const rewardHTML = (r, meta) => [
         r.coins ? `<span class="gg-rw">${formatCoins(r.coins)} 🪙</span>` : "",
-        r.packs ? `<span class="gg-rw">${r.packs === 1 ? "فرصة فتح" : r.packs === 2 ? "فرصتين فتح" : `${r.packs} فرص فتح`} 🎁</span>` : "",
-        r.pack ? `<span class="gg-rw">باك <bdi dir="ltr">${packLabel(r.pack)}</bdi> 🎴</span>` : ""
+        (r.packs || r.pack) ? `<span class="gg-rw gp-rw-pack">${packChipHTML(r.pack || "", { ...meta, count: r.packs || 1 })}</span>` : ""
       ].filter(Boolean).join('<i class="gg-rw-plus">+</i>');
       /* نقاط المسار الذهبي بتتعرض في شريحة لوحدها جوه الخانة، عشان الأرقام العربية
          والإنجليزية ما يتلخبطوش مع بعض في نفس السطر. */
@@ -361,6 +389,17 @@
         });
         return count;
       }
+      /* هل جايزة المستوى فيها باك فاضي؟ الباس بيسأل قبل ما يسجّل الاستلام. */
+      const rewardDeliverable = r => {
+        if (!r || !r.pack) return true;
+        const pk = packReward(r.pack);
+        const sp = window.SlotPacks || {};
+        if (!pk) return false;
+        if (typeof sp.canDeliverPack !== "function") return true;
+        if (sp.canDeliverPack(pk)) return true;
+        toast("مفيش كروت متاحة في الباكة دي");
+        return false;
+      };
       function grantReward(r) {
         const coins = r.coins || 0, packs = r.packs || 0;
         if (coins) {
@@ -402,11 +441,15 @@
         }).catch(() => { tierBusy = false; srvDown(); });
       }
       function claimSeasonTier(track, index) {
+        const tier = SEASON_TIERS[index];
+        if (!tier) return;
+        /* باك فاضي (مفيش كارت يتسلّم) مبيتحسبش استلام: اللاعب بيخد الجايزة لما الباك يبقى جاهز
+           بدل ما يضيّعها على استلام مش بيفتح حاجة. */
+        if (!rewardDeliverable(track === "pro" ? tier.pro : tier.free)) return;
         const c = srv();
         if (c) return claimSeasonTierServer(c, track, index);
         const s = seasonState();
-        const tier = SEASON_TIERS[index];
-        if (!tier || s.points < tier.pts) return;
+        if (s.points < tier.pts) return;
         if (track === "pro" && !s.pro) return;
         const claimed = track === "pro" ? s.claimedPro : s.claimedFree;
         if (claimed.includes(index)) return;
@@ -417,6 +460,19 @@
         toast(`جايزة المستوى ${index + 1}: ${rewardText(reward)}`);
         ggBell(`GG PASS · المستوى ${index + 1}: ${rewardText(reward)}`);
         screenSeason();
+      }
+
+      /* دوسة على الباك جوه كارت المستوى: نفس شروط الاستلام، ولو جايزة المستوى جاهزة
+         بندخل نفس مسار الاستلام اللي بيفتح الباك على طول (showPlayersReveal). */
+      function openTierPack(track, index) {
+        const s = seasonState();
+        const tier = SEASON_TIERS[index];
+        if (!tier) return;
+        if (s.points < tier.pts) return toast("لسه ماوصلتش المستوى ده");
+        if (track === "pro" && !s.pro) return toast("الباك ده في المسار الذهبي · افتح GG Pass Plus");
+        const claimed = track === "pro" ? s.claimedPro : s.claimedFree;
+        if (claimed.includes(index)) return toast("الجايزة دي اتستلمت خلاص");
+        claimSeasonTier(track, index);
       }
 
       /* كل مباراة (عادية أو أونلاين) بتضيف نقط للباس: فوز 3، تعادل 1، خسارة 0 */
@@ -490,48 +546,38 @@
         ensureStyle();
         const s = seasonState();
         const info = seasonInfo();
-        const nextIndex = SEASON_TIERS.findIndex(t => s.points < t.pts);
-        const done = nextIndex === -1;
-        const prevPts = done ? 0 : (nextIndex === 0 ? 0 : SEASON_TIERS[nextIndex - 1].pts);
-        const nextTier = done ? null : SEASON_TIERS[nextIndex];
-        const barPct = done ? 100 : Math.min(100, Math.round((s.points - prevPts) / (nextTier.pts - prevPts) * 100));
         app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">GG PASS</span><span class="cnt">الموسم ${info.number} · باقي ${info.daysLeft} يوم</span></div>
   <button class="btn g sm" id="bk">رجوع</button></div>
-  <div class="gp-hero">
-    <i class="gp-hero-bg" aria-hidden="true"></i>
-    <i class="gp-hero-scrim" aria-hidden="true"></i>
-    <div class="gp-hero-txt">
-      <b>GG Pass · الموسم ${info.number}</b>
-      <small>${done ? "خلّصت كل مستويات الباس 🎉 · استنى الموسم الجديد" : `المستوى ${nextIndex + 1} · <bdi dir="ltr">${s.points - prevPts}/${nextTier.pts - prevPts} ${curU()}</bdi> للمستوى الجاي`}</small>
-      <div class="gp-hero-bar"><i style="width:${barPct}%"></i><span dir="ltr">${barPct}%</span></div>
-    </div>
-    <button type="button" class="gp-hero-chip" id="pass-points-chip">
-      <img src="assets/home/gg-coin-96.png" alt="" aria-hidden="true">
-      <bdi dir="ltr"><b>${formatCoins(window.GGPoints ? window.GGPoints.balance() : 0)}</b><small>${curU()}</small></bdi>
-      <span>شحن</span>
+  <div class="gp-bal">
+    <button type="button" class="gp-bal-pill" id="pass-bal-money" aria-label="رصيدك ${formatMoney(guestProgress.coins, { bare: true })} يورو · شحن الرصيد">
+      <span class="gp-bal-sym" aria-hidden="true">${GG_MONEY.symbol}</span>
+      <b class="gp-bal-v" dir="ltr">${formatMoney(guestProgress.coins, { bare: true })}</b>
+      <span class="gp-bal-plus" aria-hidden="true">+</span>
+    </button>
+    <button type="button" class="gp-bal-pill" id="pass-bal-coins" aria-label="رصيدك ${formatCoins(window.GGPoints ? window.GGPoints.balance() : 0)} GG Coins · شحن الكوينز">
+      <img class="gp-bal-ic" src="assets/home/gg-coin-36.png" width="18" height="18" alt="" aria-hidden="true">
+      <b class="gp-bal-v" dir="ltr">${formatCoins(window.GGPoints ? window.GGPoints.balance() : 0)}</b>
+      <span class="gp-bal-plus" aria-hidden="true">+</span>
     </button>
   </div>
-  <div class="gp-plus ${s.pro ? "owned" : ""}">
+  ${s.pro ? "" : `<div class="gp-plus">
     <i class="gp-plus-bg" aria-hidden="true"></i>
     <i class="gp-plus-scrim" aria-hidden="true"></i>
     <div class="gp-plus-txt">
-      <b>${s.pro ? "GG Pass Plus · مفعّل" : "GG Pass Plus"}</b>
-      <p>المسار الذهبي ${s.pro ? "مفتوح" : "كامل"} · نقاطه جوه كروت المستويات</p>
+      <b>GG Pass Plus</b>
+      <p>المسار الذهبي كامل · نقاطه جوه كروت المستويات</p>
     </div>
     <div class="gp-plus-art" aria-hidden="true">
       <img src="assets/pack-art/pack-shield-icon.webp" alt="">
     </div>
-    ${s.pro
-      ? `<span class="gp-plus-price owned">✓ مفتوح</span>`
-      : `<button class="gp-plus-price" id="season-pro-buy"><bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi></button>`}
-  </div>
-  <div class="gp-plus-note">كل ${PASS_POINTS_EVERY} مستويات ترجّع <bdi dir="ltr">${formatCoins(PASS_POINTS_STEP)} ${curU()}</bdi> جوه كارت المستوى، مع الكوينز وفرص الفتح</div>
+    <button class="gp-plus-price" id="season-pro-buy"><bdi dir="ltr">${formatCoins(PASS_PLUS_COST)} ${curU()}</bdi></button>
+  </div>`}
   ${s.pro ? "" : `<div class="gp-plus-note">${(window.GGPoints ? window.GGPoints.balance() : 0) >= PASS_PLUS_COST
     ? "رصيدك كافي · اضغط الزرار وتفتح المسار الذهبي"
     : `محتاج <bdi dir="ltr">${formatCoins(PASS_PLUS_COST - (window.GGPoints ? window.GGPoints.balance() : 0))} ${curU()}</bdi> كمان · اشحن من الشريط اللي فوق`}</div>`}
   <div class="gg-pass-track-head"><b>مستويات الموسم</b><small><bdi dir="ltr">${SEASON_TIERS.length}</bdi> مستوى</small></div>
-  <div class="gg-pass-track">${SEASON_TIERS.map((t, i) => {
+  <div class="gg-pass-track gp-pk-${passPackVariant()}">${SEASON_TIERS.map((t, i) => {
           const reached = s.points >= t.pts;
           const freeDone = s.claimedFree.includes(i);
           const proDone = s.claimedPro.includes(i);
@@ -549,9 +595,9 @@
     <div class="gg-pass-body">
       <div class="gg-pass-tier-head"><b>المستوى ${i + 1}</b><span><bdi dir="ltr">${t.pts} ${curU()}</bdi></span></div>
       <div class="gg-pass-cells">
-        <div class="gg-pass-cell"><small>مجاني</small><span class="gg-pass-reward">${rewardHTML(t.free)}</span>
+        <div class="gg-pass-cell"><small>مجاني</small><span class="gg-pass-reward">${rewardHTML(t.free, { track: "free", index: i, ready: freeReady, claimed: freeDone })}</span>
         <button type="button" class="btn ${freeReady ? "gg-claim" : "g"} sm" data-season-claim="free:${i}" ${freeReady ? "" : "disabled"}>${freeDone ? "اتستلمت" : freeReady ? "استلم" : "مقفول"}</button></div>
-        <div class="gg-pass-cell pro"><small>👑 ذهبي</small><span class="gg-pass-reward">${rewardHTML(t.pro)}</span>
+        <div class="gg-pass-cell pro"><small>👑 ذهبي</small><span class="gg-pass-reward">${rewardHTML(t.pro, { track: "pro", index: i, ready: proReady, claimed: proDone })}</span>
         ${t.pro.points ? `<span class="gg-pass-pts"><bdi dir="ltr">+${formatCoins(t.pro.points)} ${curU()}</bdi></span>` : ""}
         <button type="button" class="btn ${proReady ? "gg-claim gold" : "g"} sm" data-season-claim="pro:${i}" ${proReady ? "" : "disabled"}>${proDone ? "اتستلمت" : s.pro ? (proReady ? "استلم" : "مقفول") : "🔒 ذهبي"}</button></div>
       </div>
@@ -560,9 +606,13 @@
         }).join("")}</div>
   ${s.prevPoints ? `<p class="note">${curU()} الموسم اللي فات: <bdi dir="ltr">${s.prevPoints}</bdi></p>` : ""}`;
         $("bk").onclick = () => navBack(screenHome);
-        const passChip = $("pass-points-chip");
-        if (passChip) passChip.onclick = () => {
-          if (typeof window.screenGGPoints === "function") window.screenGGPoints("topup");
+        /* الرصيد فوق: العملتين مع بعض زي الشاشة الرئيسية — اليورو والكوينز، وكل واحدة بتفتح شحنها */
+        const balMoney = $("pass-bal-money");
+        if (balMoney) balMoney.onclick = () => { if (typeof window.screenTopup === "function") window.screenTopup(); };
+        const balCoins = $("pass-bal-coins");
+        if (balCoins) balCoins.onclick = () => {
+          if (typeof window.screenCoinTopup === "function") window.screenCoinTopup();
+          else if (typeof window.screenTopup === "function") window.screenTopup();
         };
         const proBuy = $("season-pro-buy");
         if (proBuy) proBuy.onclick = () => {
@@ -583,6 +633,11 @@
         app.querySelectorAll("[data-season-claim]").forEach(b => b.onclick = () => {
           const parts = b.dataset.seasonClaim.split(":");
           claimSeasonTier(parts[0], Number(parts[1]));
+        });
+        /* دوسة على الباك نفسه في الكارت = استلام المستوى وفتح الباك على طول (نفس مسار الاستلام) */
+        app.querySelectorAll("[data-gp-pack]").forEach(b => b.onclick = () => {
+          const parts = b.dataset.gpPack.split(":");
+          openTierPack(parts[0], Number(parts[1]));
         });
         if (noPush !== true) {
           const c = srv();
@@ -618,6 +673,9 @@
       /* ---------- ستايل GG والشحن ---------- */
       function ensureStyle() {
         if (document.getElementById("gg-daily-style")) return;
+        /* الباك جوه كارت المستوى بيرسم بـ.pkc اللي متعرّف في ستايل السوق، فبنحمّله الأول
+           (قبل ستايلنا) عشان نفس شكل الباك يبقى في المكانين، وستايل الباس يفضل هو الأخير. */
+        try { if (window.SlotPacks && typeof window.SlotPacks.ensureStyle === "function") window.SlotPacks.ensureStyle(); } catch (_) { }
         const st = document.createElement("style");
         st.id = "gg-daily-style";
         st.textContent = `
@@ -698,26 +756,18 @@
 .gg-topup-step span{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(46,224,138,.15);color:var(--ac);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .gg-topup-step p{margin:0;font-size:12.5px;line-height:1.8;color:var(--tx)}
 
-/* ===== شاشة الباس بالتصميم الجديد: بانرات ستاد + أصول الباك ===== */
-.gp-hero{position:relative;width:100%;aspect-ratio:2.05/1;border-radius:16px;overflow:hidden;isolation:isolate;margin:6px 0 12px;
-  border:1.5px solid #2ee08a;box-shadow:0 0 0 1px rgba(46,224,138,.35),0 10px 22px rgba(0,0,0,.55),0 0 22px rgba(46,224,138,.28)}
-.gp-hero-bg{position:absolute;inset:0;background:url(assets/pack-stadium/stadium-neon.webp) center/cover no-repeat;filter:brightness(.82) saturate(.95) contrast(1.06)}
-.gp-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,14,.74) 0%,rgba(4,8,14,.42) 40%,rgba(4,8,14,.55) 64%,rgba(4,8,14,.9) 100%)}
-.gp-hero-txt{position:absolute;top:11px;right:14px;left:14px;z-index:2;text-align:right}
-.gp-hero-txt b{display:block;font-size:19px;font-weight:900;color:#fff;line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,.85)}
-.gp-hero-txt small{display:block;margin-top:4px;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.84);text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.gp-hero-days{font-size:10.5px!important;color:rgba(255,255,255,.62)!important}
-.gp-hero-bar{position:relative;height:11px;margin:9px 0 6px;border-radius:999px;background:rgba(8,14,22,.72);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12)}
-.gp-hero-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1db866,#5eeaa0);box-shadow:0 0 10px rgba(46,224,138,.5);transition:width .5s ease}
-.gp-hero-bar span{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);font-size:8.5px;font-weight:900;color:#eafff4;text-shadow:0 1px 3px rgba(0,0,0,.8)}
-.gp-hero-chip{position:absolute;z-index:3;bottom:12px;inset-inline-start:14px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
-  border:1.5px solid rgba(245,196,81,.85);background:linear-gradient(180deg,rgba(58,44,10,.95),rgba(20,15,4,.96));color:#ffe9a8;font:inherit;font-size:12px;font-weight:900;cursor:pointer;
-  box-shadow:0 5px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
-.gp-hero-chip img{width:16px;height:16px;border-radius:50%}
-.gp-hero-chip b{font-size:12.5px}
-.gp-hero-chip small{font-size:9.5px;opacity:.8;margin-inline-start:3px}
-.gp-hero-chip>span{font-size:10px;font-weight:900;color:#04150d;background:var(--ac);border-radius:999px;padding:2px 7px}
-.gp-hero-chip:active{transform:scale(.97)}
+/* ===== شاشة الباس: الرصيد فوق بالعملتين (زي الشاشة الرئيسية) ===== */
+.gp-bal{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:6px 2px 10px;flex-wrap:nowrap}
+.gp-bal-pill{display:inline-flex;align-items:center;gap:7px;flex:0 1 auto;min-width:0;padding:7px 9px 7px 8px;border-radius:999px;border:1.5px solid rgba(245,196,81,.5);
+  background:linear-gradient(180deg,rgba(12,22,16,.96),rgba(4,10,8,.99));color:#fff;font:inherit;cursor:pointer;direction:ltr;
+  box-shadow:0 3px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.gp-bal-pill:active{transform:scale(.97)}
+.gp-bal-sym{width:18px;height:18px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 10.5px/1 Cairo,sans-serif;color:#ffe9a8;
+  background:radial-gradient(circle at 35% 30%,#14321f,#06120c);border:1.5px solid #f5c451;box-shadow:0 0 6px rgba(245,196,81,.45),inset 0 0 5px rgba(245,196,81,.35)}
+.gp-bal-ic{width:18px;height:18px;flex:none;display:block;border-radius:50%;border:1px solid rgba(255,226,150,.9);box-shadow:0 0 5px rgba(245,196,81,.4)}
+.gp-bal-v{font:900 13.5px/1 Cairo,sans-serif;color:#fff;letter-spacing:.2px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap}
+.gp-bal-plus{width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid rgba(245,196,81,.8);display:grid;place-items:center;
+  font:900 12px/1 Cairo,sans-serif;color:#ffe9a8;background:rgba(6,14,9,.6);box-shadow:inset 0 0 6px rgba(245,196,81,.15)}
 
 .gp-plus{position:relative;width:100%;aspect-ratio:2.32/1;border-radius:16px;overflow:hidden;isolation:isolate;margin:0 0 8px;
   border:1.5px solid #ffd479;box-shadow:0 0 0 1px rgba(255,212,121,.35),0 10px 22px rgba(0,0,0,.55),0 0 22px rgba(255,212,121,.3)}
@@ -745,6 +795,33 @@
 .gg-pass-pts{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:1px;padding:2px 7px;border-radius:8px;
   background:linear-gradient(180deg,rgba(58,44,10,.95),rgba(20,15,4,.95));box-shadow:inset 0 0 0 1px rgba(255,224,150,.85);
   color:#ffe9a8;font-size:10.5px;font-weight:900;white-space:nowrap}
+
+/* ===== الباك جوه كارت المستوى =====
+   أصل الباك الحقيقي (نفس صورة السوق) بحجم صغير جوه الخانة، وهو الزرار اللي بيفتحه.
+   مفيش صورة باك مالية الكارت ولا نص «كسبت فتحة». */
+.gp-pk{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;flex:none;height:40px;width:32px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .18s ease}
+/* مقاس ثابت للباك (مش auto): .pkc عندها container-type:inline-size، فلو سبناها auto العرض بيبقى صفر */
+.gp-pk .pkc{height:100%;width:100%}
+.gp-pk .pkc-img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 9px rgba(0,0,0,.6))}
+.gp-pk .pkc-label{font-size:9px;padding:.1em .3em .06em;border-radius:.24em;box-shadow:0 1px 2px rgba(0,0,0,.8),0 0 0 1px rgba(255,214,120,.5)}
+.gp-pk:active{transform:scale(.93)}
+.gp-pk.locked{filter:grayscale(.45) brightness(.72)}
+.gp-pk.claimed{opacity:.42}
+.gp-pk-x{position:absolute;inset-inline-start:-5px;bottom:-2px;min-width:15px;height:15px;padding:0 4px;border-radius:999px;font-style:normal;font-size:9.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ffe08a,#f0b72e);color:#3a2a00;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+/* v1: صغير جنب الكوينز جوه الخانة، وتوهج أخضر لما يبقى جاهز */
+.gp-pk-v1 .gp-pk.ready .pkc-img{filter:drop-shadow(0 4px 9px rgba(0,0,0,.6)) drop-shadow(0 0 7px rgba(46,224,138,.55))}
+/* v2: أكبر، في سطر لوحده في نص الخانة، بإضاءة دهبية هادية */
+.gp-pk-v2 .gp-rw-pack{display:flex;justify-content:center;width:100%;margin:1px 0 2px}
+.gp-pk-v2 .gg-rw-plus{display:none}
+.gp-pk-v2 .gp-pk{height:62px;width:48px}
+.gp-pk-v2 .gp-pk .pkc-label{font-size:12px}
+.gp-pk-v2 .gp-pk.ready{animation:gp-pk-breathe 2.4s ease-in-out infinite}
+@keyframes gp-pk-breathe{0%,100%{filter:drop-shadow(0 0 0 rgba(255,214,120,0))}50%{filter:drop-shadow(0 0 9px rgba(255,214,120,.6))}}
+/* v3: مايل شوية مع إضاءة قوية على الباك */
+.gp-pk-v3 .gp-pk{height:52px;width:40px;transform:rotate(-8deg)}
+.gp-pk-v3 .gp-pk:active{transform:rotate(-8deg) scale(.93)}
+.gp-pk-v3 .gp-pk.ready{filter:drop-shadow(0 0 9px rgba(255,214,120,.65))}
 `;
         document.head.appendChild(st);
       }
