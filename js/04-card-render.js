@@ -1321,7 +1321,7 @@
    وبنفس مكانهم ومقاسهم اللي اتقاسوا في مرجعه. */
 .fc.shield-card.r-icon .shf-tab{display:block;position:absolute;left:25.96%;top:81.09%;width:47.48%;height:3.37%;z-index:3}
 .fc.shield-card.r-icon .shf-tab img{display:block;width:100%;height:100%}
-.fc.shield-card.r-icon .shf-name{top:86.0%;left:13%;right:13%;font-size:6.6cqw;font-weight:900;color:#fff;
+.fc.shield-card.r-icon .shf-name{top:86.6%;left:13%;right:13%;font-size:6.6cqw;font-weight:900;color:#fff;
   text-shadow:0 .12cqw .2cqw rgba(0,0,0,.6),0 .4cqw .85cqw rgba(0,0,0,.55)}
 .fc.shield-card.r-icon .shf-name.len-2{font-size:6.0cqw}
 .fc.shield-card.r-icon .shf-name.len-3{font-size:5.0cqw}
