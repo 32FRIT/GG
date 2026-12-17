@@ -1326,11 +1326,11 @@
 .fc.shield-card.r-icon .shf-name.len-2{font-size:6.0cqw}
 .fc.shield-card.r-icon .shf-name.len-3{font-size:5.0cqw}
 /* الأرقام في مرجع طارق على سطر واحد: التسمية قبل الرقم (DEF 45) مش فوقه */
-.fc.shield-card.r-icon .shf-stats .st{top:90.54%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
+.fc.shield-card.r-icon .shf-stats .st{top:91.4%;flex-direction:row-reverse;align-items:baseline;gap:1.1cqw}
 .fc.shield-card.r-icon .shf-stats .st b{font-size:4.6cqw;color:#fff;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55)}
 .fc.shield-card.r-icon .shf-stats .st i{font-size:4.1cqw;color:#efefea;margin-top:0;letter-spacing:.01em;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5)}
-.fc.shield-card.r-icon .shf-stats .sep{top:90.54%;height:3.4%;
+.fc.shield-card.r-icon .shf-stats .sep{top:91.4%;height:3.4%;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.85),rgba(255,255,255,.2))}
 .fc.shield-card.r-icon .shf-logos{left:84.4%;top:77%;gap:0}
 .fc.shield-card.r-icon .shf-logos .shf-flag{width:10.6cqw;height:6.6cqw;border-radius:.7cqw;
