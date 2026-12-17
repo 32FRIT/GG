@@ -1330,6 +1330,11 @@
 .fc.shield-card.r-icon .shf-stats .st b{font-size:4.6cqw;color:#fff;text-shadow:0 .1cqw .16cqw rgba(0,0,0,.55)}
 .fc.shield-card.r-icon .shf-stats .st i{font-size:4.1cqw;color:#efefea;margin-top:0;letter-spacing:.01em;
   text-shadow:0 .1cqw .16cqw rgba(0,0,0,.5)}
+.fc.shield-card .shf-stats::before{content:"";position:absolute;left:7%;right:7%;top:71.3%;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42) 16%,rgba(255,255,255,.42) 84%,rgba(255,255,255,0));box-shadow:0 1px 0 rgba(0,0,0,.28)}
+/* فاصل رفيع هادي بين الاسم وصف الأرقام — على كل وش */
+.fc.shield-card.r-icon .shf-stats::before{top:90.3%}
+.fc.shield-card.r-gold .shf-stats::before,.fc.shield-card.r-silver .shf-stats::before{top:78.5%}
+.fc.shield-card.r-legendary .shf-stats::before,.fc.shield-card.r-special .shf-stats::before{top:71.3%}
 .fc.shield-card.r-icon .shf-stats .sep{top:91.4%;height:3.4%;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.85),rgba(255,255,255,.2))}
 .fc.shield-card.r-icon .shf-logos{left:84.4%;top:77%;gap:0}
@@ -1808,5 +1813,4 @@
         <span class="empty-slot-diamond">◆</span>
       </div>`;
     }
-
 
