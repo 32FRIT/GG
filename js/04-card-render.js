@@ -1321,7 +1321,7 @@
    وبنفس مكانهم ومقاسهم اللي اتقاسوا في مرجعه. */
 .fc.shield-card.r-icon .shf-tab{display:block;position:absolute;left:25.96%;top:81.09%;width:47.48%;height:3.37%;z-index:3}
 .fc.shield-card.r-icon .shf-tab img{display:block;width:100%;height:100%}
-.fc.shield-card.r-icon .shf-name{top:86.6%;left:13%;right:13%;font-size:6.6cqw;font-weight:900;color:#fff;
+.fc.shield-card.r-icon .shf-name{top:85.6%;left:13%;right:13%;font-size:6.6cqw;font-weight:900;color:#fff;
   text-shadow:0 .12cqw .2cqw rgba(0,0,0,.6),0 .4cqw .85cqw rgba(0,0,0,.55)}
 .fc.shield-card.r-icon .shf-name.len-2{font-size:6.0cqw}
 .fc.shield-card.r-icon .shf-name.len-3{font-size:5.0cqw}
@@ -1414,7 +1414,7 @@
   background:none;-webkit-text-fill-color:#2c1b00;color:#2c1b00}
 .fc.shield-card.r-gold .shf-pos,.fc.shield-card.r-silver .shf-pos{left:22.4%;top:28.45%;transform:translateX(-50%);text-align:center;
   white-space:nowrap;font-size:5.6cqw;font-weight:900;color:#2c1b00;letter-spacing:.01em}
-.fc.shield-card.r-gold .shf-name,.fc.shield-card.r-silver .shf-name{top:72.3%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
+.fc.shield-card.r-gold .shf-name,.fc.shield-card.r-silver .shf-name{top:72.78%;font-size:6.5cqw;font-weight:900;color:#fff8d7;
   text-shadow:0 .16cqw .4cqw rgba(64,38,0,.45)}
 .fc.shield-card.r-gold .shf-name.len-2,.fc.shield-card.r-silver .shf-name.len-2{font-size:6.2cqw}
 .fc.shield-card.r-gold .shf-name.len-3,.fc.shield-card.r-silver .shf-name.len-3{font-size:5.2cqw}
@@ -1812,4 +1812,4 @@
         <span class="empty-slot-name">${esc(name)}</span>
         <span class="empty-slot-diamond">◆</span>
       </div>`;
-    }
+        }
