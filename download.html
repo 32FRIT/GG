@@ -1,26 +1,631 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GG KORA — لعبة كروت الكورة</title>
-<link rel="canonical" href="./">
-<meta http-equiv="refresh" content="0;url=./">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="GG KORA">
-<meta property="og:title" content="GG KORA — لعبة كروت الكورة">
-<meta property="og:description" content="كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. نزّل التطبيق مجانًا على أندرويد وآيفون.">
-<meta property="og:image" content="https://ggkora.pages.dev/assets/download/og-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://ggkora.pages.dev/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ggkora.pages.dev/assets/download/og-card.jpg">
-<style>body{margin:0;background:#07130d;color:#eef7f1;font-family:Cairo,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#f5c451}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>GG KORA — لعبة كروت الكورة على موبايلك</title>
+  <meta name="theme-color" content="#07130d">
+  <meta name="description" content="كوّن فريقك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. نزّل GG KORA مجانًا على أندرويد وآيفون.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GG KORA">
+  <meta property="og:title" content="GG KORA — لعبة كروت الكورة">
+  <meta property="og:description" content="كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. نزّل التطبيق مجانًا على أندرويد وآيفون.">
+  <meta property="og:image" content="https://ggkora.pages.dev/assets/download/og-card.jpg">
+  <meta property="og:image:secure_url" content="https://ggkora.pages.dev/assets/download/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="شعار GG KORA مع كروت لاعبين من اللعبة">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:url" content="https://ggkora.pages.dev/download">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GG KORA — لعبة كروت الكورة">
+  <meta name="twitter:description" content="كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. مجاني على أندرويد وآيفون.">
+  <meta name="twitter:image" content="https://ggkora.pages.dev/assets/download/og-card.jpg">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
+  <link rel="apple-touch-icon" href="./assets/icon-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GG KORA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+  <style>
+    :root {
+      --bg: #07130d;
+      --card: #0e2418;
+      --card2: #123020;
+      --tx: #eef7f1;
+      --mu: #90a99c;
+      --ac: #2ee08a;
+      --gold: #f5c451;
+      --line: rgba(255, 255, 255, .09);
+      --hdr: 58px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+
+    html, body { height: 100%; margin: 0; overflow: hidden }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(85% 46% at 82% -6%, rgba(46, 224, 138, .17), transparent 62%),
+        radial-gradient(70% 38% at 4% 2%, rgba(245, 196, 81, .10), transparent 60%),
+        linear-gradient(180deg, #08160f 0%, #07130d 46%, #050e09 100%);
+    }
+
+    /* ===== الهيدر (ثابت) ===== */
+    .hdr {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: var(--hdr);
+      padding: 0 14px;
+      background: rgba(7, 19, 13, .78);
+      backdrop-filter: blur(16px) saturate(1.15);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .hdr .logo { width: 32px; height: 32px; border-radius: 10px; display: block; box-shadow: 0 6px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(245, 196, 81, .45) }
+    .hdr .nm { font-weight: 900; font-size: 16px; letter-spacing: .3px }
+    .hdr .nm b { color: var(--gold) }
+    .hdr .acts { margin-inline-start: auto; display: flex; align-items: center; gap: 7px }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 900;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1;
+      transition: transform .12s ease;
+    }
+
+    .btn:active { transform: scale(.98) }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe6a3, #f5c451 48%, #d59c25);
+      color: #1e1603;
+      box-shadow: 0 8px 20px rgba(245, 196, 81, .25), inset 0 1px 0 rgba(255, 255, 255, .5);
+    }
+
+    .btn-ghost { background: rgba(255, 255, 255, .06); color: var(--tx); box-shadow: inset 0 0 0 1px var(--line); font-weight: 700 }
+    .btn svg { width: 15px; height: 15px }
+
+    /* ===== البلوكات ===== */
+    .snap {
+      position: relative;
+      z-index: 1;
+      height: 100svh;
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+
+    .snap.dragging { cursor: grabbing; scroll-behavior: auto; scroll-snap-type: none }
+
+    .snap::-webkit-scrollbar { display: none }
+
+    .blk {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100svh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: calc(var(--hdr) + 6px) 16px calc(86px + env(safe-area-inset-bottom));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .blk-in { width: 100%; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; min-height: 0 }
+
+    .sec-head h2 { font-size: 18px; font-weight: 900; margin: 0; display: flex; align-items: center; gap: 8px }
+    .sec-head h2::before { content: ""; width: 3px; height: 17px; border-radius: 2px; background: linear-gradient(180deg, #f8d878, #d59c25); flex: 0 0 auto }
+    .sec-head p { margin: 2px 0 0; color: var(--mu); font-size: 12.5px; font-weight: 600 }
+
+    /* ===== ١) رأس الصفحة (زي صفحة المتجر) ===== */
+    .apphead { text-align: start }
+    .apphead .blk-in { flex: 1 1 auto; justify-content: space-evenly; gap: 14px }
+    .banner { border-radius: 20px; overflow: hidden; height: 40svh; min-height: 180px; box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 0 1px var(--line) }
+    .banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block }
+    .approw { display: flex; align-items: center; gap: 12px }
+    .appicon { width: 66px; height: 66px; border-radius: 17px; flex: 0 0 auto; box-shadow: 0 12px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(245, 196, 81, .28) }
+    .appname { min-width: 0; flex: 1 1 auto }
+    .appname h1 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -.3px; line-height: 1.15 }
+    .appname p { margin: 4px 0 0; color: #a9c2b4; font-size: 12.5px; font-weight: 600; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
+    .approw .get { flex: 0 0 auto; padding: 11px 22px; font-size: 14.5px; border-radius: 999px; letter-spacing: .2px }
+    .facts { display: flex; align-items: stretch; background: rgba(255, 255, 255, .02); border-top: 1px solid rgba(255, 255, 255, .07); border-bottom: 1px solid rgba(255, 255, 255, .07); padding: 12px 0; margin-inline: -16px }
+    .fact { flex: 1 1 0; text-align: center; padding: 0 4px; border-inline-start: 1px solid var(--line); min-width: 0 }
+    .fact:first-child { border-inline-start: 0 }
+    .fact span { display: block; color: rgba(144, 169, 156, .95); font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase }
+    .fact .dev { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: -.1px; font-weight: 900; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; border-bottom: 1px solid rgba(245, 196, 81, .45); padding-bottom: 1px; -webkit-tap-highlight-color: transparent }
+    .fact .dev:active { opacity: .7 }
+    .fact b { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 900; letter-spacing: -.2px; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .playlink { text-align: center; color: var(--mu); font-size: 11.5px; font-weight: 700; text-decoration: none }
+
+    /* ===== ٢) الفيديو ===== */
+    .vid { display: flex; justify-content: center; min-height: 0 }
+    .vid video {
+      height: 62svh;
+      max-height: 100%;
+      width: auto;
+      max-width: 100%;
+      border-radius: 20px;
+      background: #04100a;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .65), 0 0 0 1px var(--line);
+      display: block;
+    }
+
+    /* ===== ٣) صور الشاشات ===== */
+    .gallery {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      direction: ltr;
+      padding-bottom: 4px;
+      mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+    }
+
+    .gallery::-webkit-scrollbar { display: none }
+
+    .gallery .shot {
+      flex: 0 0 auto;
+      width: 58vw;
+      max-width: 300px;
+      scroll-snap-align: center;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #0a1712;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .55), 0 0 0 1px var(--line);
+    }
+
+    .gallery .shot img { width: 100%; height: 58svh; object-fit: cover; object-position: top center; display: block }
+    .gallery .shot .cap {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 22px 11px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -.1px;
+      color: #fff;
+      background: linear-gradient(to top, rgba(4, 12, 8, .95), rgba(4, 12, 8, .5) 60%, transparent);
+    }
+
+    /* ===== ٣) فيديو + شاشات جنب بعض ===== */
+    .duoblk .blk-in { gap: 12px }
+    .duo { display: grid; grid-template-columns: 45% 1fr; gap: 10px; height: 56svh; min-height: 0 }
+    .duo .vid { height: 100%; min-width: 0; display: block }
+    .duo .vid video { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 18px }
+    .duo .gallery { height: 100%; min-width: 0; align-items: stretch; direction: rtl; mask-image: none; -webkit-mask-image: none }
+    .duo .gallery .shot { flex: 0 0 100%; width: 100%; height: 100% }
+    .duo .gallery .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center }
+    .duo .gallery .shot .cap { font-size: 11px; padding: 18px 8px 8px; line-height: 1.35 }
+
+    /* ===== ٤) أقوى ٦ كروت ===== */
+
+    /* ===== ٥) التثبيت ===== */
+    .steps { display: grid; gap: 8px }
+    .step { display: block; text-decoration: none; color: inherit; background: linear-gradient(170deg, rgba(18, 48, 32, .95), rgba(14, 36, 24, .95)); border-radius: 16px; padding: 12px 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 10px 24px rgba(0, 0, 0, .3) }
+    .step .go { margin-inline-start: auto; color: var(--gold); font-weight: 900; font-size: 16px; line-height: 1 }
+    .step:active { transform: scale(.99) }
+    .step h3 { margin: 0 0 6px; font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 8px }
+    .step h3 .os { font-size: 9.5px; font-weight: 900; color: #0b1a12; background: linear-gradient(180deg, #6bf0b0, #2ee08a); border-radius: 6px; padding: 3px 7px; letter-spacing: .2px }
+    .step p { margin: 0; color: #cfe4d8; font-size: 12px; line-height: 1.75; font-weight: 600 }
+    .step b { color: var(--gold) }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--mu); font-size: 11px; font-weight: 600; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .06) }
+    .foot a { color: #cfe4d8; text-decoration: none; font-weight: 700 }
+
+    /* ===== نقاط البلوكات ===== */
+    .dots { position: fixed; z-index: 61; left: 50%; transform: translateX(-50%); bottom: calc(74px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 2px; padding: 3px 6px; border-radius: 999px; background: rgba(9, 22, 16, .74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07) }
+    .dot { width: 24px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent }
+    .dot::after { content: ""; display: block; width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .3); transition: width .18s ease, background .18s ease }
+    .dot.on::after { width: 18px; background: linear-gradient(180deg, #f8d878, #e5a72a) }
+
+    /* ===== تاب بار عائم زي اللعبة ===== */
+    .tabbar {
+      position: fixed;
+      z-index: 60;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 400px);
+      display: flex;
+      gap: 2px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(9, 22, 16, .9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .08);
+    }
+    .tab {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 2px 6px;
+      border-radius: 999px;
+      border: 0;
+      background: none;
+      color: var(--mu);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .tab svg { width: 19px; height: 19px; stroke-width: 2 }
+    .tab.on { color: #0b1a12; background: linear-gradient(180deg, #f8d878, #e5a72a); box-shadow: 0 6px 14px rgba(245, 196, 81, .3) }
+    .tab.on svg { stroke-width: 2.3 }
+
+    @media (min-width: 760px) {
+      .blk-in { max-width: 1080px }
+      .apphead .blk-in { max-width: 940px; gap: 20px; justify-content: center }
+      .apphead .facts { margin-inline: 0 }
+      .apphead .approw { justify-content: center; gap: 16px }
+      .apphead .appname { flex: 0 1 auto }
+      .banner { height: 40svh; min-height: 0; border-radius: 24px }
+      .appicon { width: 92px; height: 92px; border-radius: 22px }
+      .appname h1 { font-size: 32px }
+      .appname p { font-size: 15.5px }
+      .appname p { font-size: 15px }
+      .approw .get { padding: 14px 34px; font-size: 17px }
+      .fact span { font-size: 11px }
+      .fact b { font-size: 16px; margin-top: 3px }
+      .playlink { font-size: 13px }
+      .sec-head h2 { font-size: 26px }
+      .sec-head p { font-size: 14.5px }
+      .gallery { gap: 16px; justify-content: center }
+      .gallery .shot { width: 300px; max-width: 300px }
+      .gallery .shot img { height: 56svh }
+      .duoblk .blk-in { max-width: 1080px }
+      .duoblk .sec-head { text-align: start }
+      .duo { grid-template-columns: calc(64svh * 430 / 932) minmax(0, 1fr); height: 64svh; gap: 20px }
+      .duo .vid { height: 100%; min-width: 0 }
+      .duo .vid video { width: 100%; height: 100%; border-radius: 22px }
+      .duo .gallery { height: 100%; min-width: 0; mask-image: linear-gradient(to left, #000 calc(100% - 30px), transparent); -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 30px), transparent) }
+      .duo .gallery .shot { flex: 0 0 auto; width: auto; aspect-ratio: 430 / 932; height: 100% }
+      .duo .gallery .shot img { width: 100%; height: 100% }
+      .duo .gallery .shot .cap { font-size: 12px; padding: 22px 11px 10px }
+        .steps { grid-template-columns: 1fr 1fr; gap: 12px; max-width: 820px; margin: 0 auto; width: 100% }
+      .step { padding: 14px 16px }
+      .step h3 { font-size: 15px }
+      .step p { font-size: 13.5px }
+      .hint { font-size: 13px }
+      .blk { padding: calc(var(--hdr) + 16px) 32px 92px }
+    }
+
+    /* ===== صفحة التحميل: مفتاح الجهاز وخطواته ===== */
+    .osswitch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line) }
+    .osseg { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 6px; border: 0; border-radius: 999px; background: none; color: var(--mu); font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer }
+    .osseg svg { width: 17px; height: 17px; fill: currentColor }
+    .osseg.on { color: #0b1a12; background: linear-gradient(180deg, #f8d878, #e5a72a); box-shadow: 0 6px 14px rgba(245, 196, 81, .3) }
+    .osview[hidden] { display: none }
+    .osview { display: flex; flex-direction: column; gap: 10px }
+    .oshead { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06) }
+    .oshead .osicon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; color: var(--gold); background: linear-gradient(170deg, rgba(245, 196, 81, .16), rgba(245, 196, 81, .04)); box-shadow: inset 0 0 0 1px rgba(245, 196, 81, .25); flex: 0 0 auto }
+    .oshead .osicon svg { width: 28px; height: 28px; fill: currentColor }
+    .oshead b { display: block; font-size: 16px; font-weight: 900 }
+    .oshead i { display: block; font-style: normal; color: var(--mu); font-size: 12px; font-weight: 700; margin-top: 3px }
+    .step .n { width: 21px; height: 21px; border-radius: 7px; display: grid; place-items: center; background: rgba(245, 196, 81, .16); color: var(--gold); font-size: 11.5px; font-weight: 900; flex: 0 0 auto }
+    .dlnote { margin: 0; text-align: center; color: var(--mu); font-size: 11.5px; font-weight: 700; line-height: 1.7 }
+    @media (min-width: 760px) {
+      .osswitch { max-width: 420px; margin: 0 auto }
+      .osview { max-width: 620px; margin: 0 auto; width: 100% }
+      .oshead { padding: 14px 16px }
+      .oshead .osicon { width: 62px; height: 62px; border-radius: 18px }
+      .oshead .osicon svg { width: 32px; height: 32px }
+      .oshead b { font-size: 18px }
+      .step h3 { font-size: 14.5px }
+      .step p { font-size: 13px }
+    }
+  </style>
 </head>
+
 <body>
-<p>بنوديك على <a href="./">صفحة GG KORA</a>…</p>
-<script>location.replace("./");</script>
+  <header class="hdr">
+    <img class="logo" src="./assets/icon-512.png" alt="GG KORA">
+    <div class="nm">GG <b>KORA</b></div>
+    <div class="acts">
+      <a class="btn btn-ghost" href="./about.html">About us</a>
+    </div>
+  </header>
+
+  <main class="snap" id="snap">
+
+    <section class="blk apphead">
+      <div class="blk-in">
+        <div class="banner"><img src="./assets/home/hero.webp" alt="فن GG KORA" width="1200" height="675"></div>
+        <div class="approw">
+          <img class="appicon" src="./assets/icon-512.png" alt="أيقونة GG KORA" width="512" height="512">
+          <div class="appname">
+            <h1>GG KORA</h1>
+            <p>لعبة كروت الكورة — كوّن فريقك ونافس صحابك أونلاين</p>
+          </div>
+          <button class="btn btn-gold get" id="dlBtn2" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
+            تحميل
+          </button>
+        </div>
+        <div class="facts">
+          <div class="fact"><span>السعر</span><b>مجاني</b></div>
+          <div class="fact"><span>اللغة</span><b>عربي</b></div>
+          <div class="fact"><span>اللعب</span><b>أونلاين</b></div>
+          <div class="fact"><span>المطور</span><a class="dev" id="devName" href="https://www.facebook.com/tarik.mabrouq/" target="_blank" rel="noopener noreferrer" title="Tarik Mabrouk على فيسبوك">Tarik Mabrouk</a></div>
+        </div>
+        <a class="playlink" href="./game.html">أو العب في المتصفح من غير تحميل</a>
+      </div>
+    </section>
+
+    <section class="blk" id="install">
+      <div class="blk-in">
+        <div class="sec-head">
+          <h2>التثبيت في دقيقة</h2>
+          <p>اختار جهازك وامشي على الخطوات</p>
+        </div>
+
+        <div class="osswitch" role="tablist" aria-label="اختار جهازك">
+          <button class="osseg on" type="button" role="tab" data-os="android" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M8.4 9.2 7 6.8a.5.5 0 0 1 .9-.5l1.4 2.5a6.6 6.6 0 0 1 5.4 0L16.1 6.3a.5.5 0 0 1 .9.5l-1.4 2.4H8.4Z"/><path d="M6 10.4h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 17.4v-7Z"/><path d="M4.4 10.6a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Zm15.2 0a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Z"/><path d="M8.6 19.4h6.8v1.9a1.1 1.1 0 0 1-2.2 0v-1.9h-2.4v1.9a1.1 1.1 0 0 1-2.2 0v-1.9Z"/></svg> أندرويد</button>
+          <button class="osseg" type="button" role="tab" data-os="iphone" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6s1.7-.9 2.4-1.9c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.1-3.2Z"/><path d="M14.6 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1Z"/></svg> آيفون</button>
+        </div>
+
+        <div class="osview" data-os="android">
+          <div class="oshead">
+            <span class="osicon"><svg viewBox="0 0 24 24"><path d="M8.4 9.2 7 6.8a.5.5 0 0 1 .9-.5l1.4 2.5a6.6 6.6 0 0 1 5.4 0L16.1 6.3a.5.5 0 0 1 .9.5l-1.4 2.4H8.4Z"/><path d="M6 10.4h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 17.4v-7Z"/><path d="M4.4 10.6a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Zm15.2 0a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Z"/><path d="M8.6 19.4h6.8v1.9a1.1 1.1 0 0 1-2.2 0v-1.9h-2.4v1.9a1.1 1.1 0 0 1-2.2 0v-1.9Z"/></svg></span>
+            <div><b>أندرويد</b><i>من متصفح Chrome</i></div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3><span class="n">1</span> افتح GG KORA في Chrome</h3>
+              <p>التثبيت على أندرويد بيشتغل من متصفح <b>Chrome</b>.</p>
+            </div>
+            <div class="step">
+              <h3><span class="n">2</span> النقط التلاتة ⋮ ← «تثبيت التطبيق»</h3>
+              <p>من فوق على اليمين، ولو مش لاقيها اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
+            </div>
+            <div class="step">
+              <h3><span class="n">3</span> اضغط «تثبيت»</h3>
+              <p>الأيقونة هتنزل على الشاشة الرئيسية، وافتح اللعبة من عندها.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="osview" data-os="iphone" hidden>
+          <div class="oshead">
+            <span class="osicon"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6s1.7-.9 2.4-1.9c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.1-3.2Z"/><path d="M14.6 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1Z"/></svg></span>
+            <div><b>آيفون</b><i>من متصفح Safari</i></div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3><span class="n">1</span> افتح GG KORA في Safari</h3>
+              <p>التثبيت على الآيفون بيشتغل من <b>Safari</b> بس.</p>
+            </div>
+            <div class="step">
+              <h3><span class="n">2</span> زرار المشاركة ⬆️ تحت</h3>
+              <p>اضغط زرار المشاركة في الشريط اللي تحت.</p>
+            </div>
+            <div class="step">
+              <h3><span class="n">3</span> «إضافة إلى الشاشة الرئيسية» ← «إضافة»</h3>
+              <p>الأيقونة هتنزل على الشاشة الرئيسية، وافتح اللعبة من عندها.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="dlnote">مجاني ومفيش متجر — التطبيق بيتثبت من المتصفح على طول.</p>
+
+        <div class="foot">
+          <span>© GG KORA</span>
+          <a href="./about.html">About us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var deferred = null;
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+
+      function go() {
+        if (deferred) {
+          var d = deferred; deferred = null;
+          try { d.prompt(); } catch (e) { }
+          return;
+        }
+        var inst = document.getElementById("install");
+        if (inst) inst.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      var b = document.getElementById("dlBtn2");
+      if (b) b.addEventListener("click", go);
+
+      var segs = document.querySelectorAll(".osseg");
+      var views = document.querySelectorAll(".osview");
+      function pick(os, push) {
+        for (var i = 0; i < segs.length; i++) {
+          var on = segs[i].getAttribute("data-os") === os;
+          segs[i].classList.toggle("on", on);
+          segs[i].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        for (var k = 0; k < views.length; k++) {
+          var show = views[k].getAttribute("data-os") === os;
+          if (show) views[k].removeAttribute("hidden"); else views[k].setAttribute("hidden", "");
+        }
+        if (push && history.replaceState) history.replaceState(null, "", "#" + os);
+      }
+      for (var i = 0; i < segs.length; i++) {
+        segs[i].addEventListener("click", function () { pick(this.getAttribute("data-os"), true); });
+      }
+      function fromHash() {
+        var h = (location.hash || "").replace("#", "").toLowerCase();
+        if (h === "android" || h === "iphone") return h;
+        return /iphone|ipad|ipod/i.test(navigator.userAgent) ? "iphone" : "android";
+      }
+      pick(fromHash(), false);
+      window.addEventListener("hashchange", function () { pick(fromHash(), false); });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initDots);
+      } else {
+        initDots();
+      }
+
+      function initDots() {
+        var snapEl = document.getElementById("snap");
+        var dotsEl = document.getElementById("dots");
+        if (!snapEl || !dotsEl) return;
+        var blocks = [].slice.call(snapEl.querySelectorAll(".blk"));
+        if (!blocks.length) return;
+        var goTo = function (b) { b.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }); };
+        blocks.forEach(function (b, i) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.className = "dot";
+          d.setAttribute("aria-label", "بلوك " + (i + 1) + " من " + blocks.length);
+          d.addEventListener("click", function () { goTo(b); });
+          dotsEl.appendChild(d);
+        });
+        var dots = [].slice.call(dotsEl.children);
+        var currentIndex = function () {
+          var mid = snapEl.getBoundingClientRect().left + snapEl.clientWidth / 2;
+          var i = 0, best = Infinity;
+          for (var k = 0; k < blocks.length; k++) {
+            var r = blocks[k].getBoundingClientRect();
+            var d = Math.abs((r.left + r.width / 2) - mid);
+            if (d < best) { best = d; i = k; }
+          }
+          return i;
+        };
+        var sync = function () {
+          var i = currentIndex();
+          for (var j = 0; j < dots.length; j++) dots[j].classList.toggle("on", j === i);
+        };
+        snapEl.addEventListener("scroll", sync, { passive: true });
+        window.addEventListener("resize", sync);
+        sync();
+
+        /* سحب بالماوس على الديسكتوب + عجلة الماوس */
+        var rtl = getComputedStyle(snapEl).direction === "rtl";
+        var down = false, startX = 0, startScroll = 0, moved = false;
+        snapEl.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0) return;
+          if (e.target.closest("a,button,video,input,select,textarea")) return;
+          down = true; moved = false;
+          startX = e.clientX; startScroll = snapEl.scrollLeft;
+          snapEl.classList.add("dragging");
+        });
+        snapEl.addEventListener("pointermove", function (e) {
+          if (!down) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 4) moved = true;
+          snapEl.scrollLeft = startScroll + (rtl ? dx : -dx);
+        });
+        var endDrag = function () {
+          if (!down) return;
+          down = false;
+          snapEl.classList.remove("dragging");
+          if (moved) {
+            var mid = snapEl.getBoundingClientRect().left + snapEl.clientWidth / 2;
+            var i = 0, best = Infinity;
+            for (var k = 0; k < blocks.length; k++) {
+              var r = blocks[k].getBoundingClientRect();
+              var d = Math.abs((r.left + r.width / 2) - mid);
+              if (d < best) { best = d; i = k; }
+            }
+            goTo(blocks[i]);
+          }
+        };
+        snapEl.addEventListener("pointerup", endDrag);
+        snapEl.addEventListener("pointercancel", endDrag);
+        snapEl.addEventListener("pointerleave", endDrag);
+        snapEl.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+        var wheelLock = 0;
+        snapEl.addEventListener("wheel", function (e) {
+          var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (!d) return;
+          e.preventDefault();
+          var now = Date.now();
+          if (now < wheelLock) return;
+          wheelLock = now + 420;
+          var cur = currentIndex();
+          var next = Math.min(blocks.length - 1, Math.max(0, cur + (d > 0 ? 1 : -1)));
+          if (next !== cur) goTo(blocks[next]);
+        }, { passive: false });
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          var cur = currentIndex();
+          var step = e.key === "ArrowLeft" ? (rtl ? -1 : 1) : (rtl ? 1 : -1);
+          var next = Math.min(blocks.length - 1, Math.max(0, cur + step));
+          goTo(blocks[next]);
+        });
+      }
+      if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () { }); });
+      }
+    })();
+  </script>
+
+  <div class="dots" id="dots" role="group" aria-label="تنقل بين البلوكات"></div>
+
+  <nav class="tabbar" aria-label="تنقل">
+    <a class="tab on" id="tabDl" href="./download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
+      تحميل
+    </a>
+    <a class="tab" id="tabHome" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      الرئيسية
+    </a>
+    <a class="tab" href="./about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.1"/></svg>
+      About us
+    </a>
+  </nav>
+
 </body>
+
 </html>
