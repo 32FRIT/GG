@@ -104,6 +104,18 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
 #app .hp-account-actions button .hp-aa-ic { width: 20px; height: 20px; flex: none; color: #7ef0b8 }
 #app .hp-account-actions #hp-aa-reset { color: #fb7185; border-color: rgba(251,113,133,.3) }
 #app .hp-account-actions #hp-aa-reset .hp-aa-ic { color: #fb7185 }
+/* شاشة الحساب على شاشة قصيرة (ديسكتوب 720 أو موبايل بارتفاع صغير): المحتوى أطول من
+   الشاشة، فآخر صفوف «مسح البيانات» ولينك «تواصل معنا» كانوا بيقعوا تحت شريط التنقل.
+   بنضغط المسافات شوية (نفس الشكل، مسافات أقل) عشان الكل يظهر فوق الشريط. */
+@media (max-height: 800px) {
+  #app .hp-account-actions { margin-top: 10px; gap: 6px }
+  #app .hp-account-actions .hp-aa-title { padding: 0 4px; font-size: 11.5px }
+  #app .hp-account-actions button { padding: 10px 14px; border-radius: 13px }
+  #app .hp-account-actions button .hp-aa-ic { width: 18px; height: 18px }
+  #app .ggc-contact-link { margin: 7px 0 2px }
+  #app .ggc-account-actions { gap: 8px; margin-top: 10px }
+  #app .ggc-account-actions .btn { min-height: 44px; padding: 11px 18px }
+}
 
 @media (min-width: 420px) {
   #app .hp4-grid { gap: 12px }
@@ -423,7 +435,8 @@ body:not(.gg-bar-on) #app .start-screen.hp4 { height: calc(100dvh - var(--sab, 0
       /* الموسم = مود الموسم (دُر موسم كامل بنادي حقيقي) */
       hpOn("hp-mode-season", () => { buzz(8); if (window.ggSeason && typeof window.ggSeason.open === "function") window.ggSeason.open(); else if (typeof toast === "function") toast("مود الموسم مش متحمّل — اعمل تحديث للصفحة"); });
       hpOn("hp-mode-market", () => { buzz(8); openMarket("ALL", null, "home"); });
-      hpOn("hp-mode-clubs", () => { buzz(8); if (typeof screenMyTeam === "function") screenMyTeam(); });
+      /* «الأندية» = كتالوج أندية اللعبة (تشكيلة كل نادي وتقييمه)، مش شاشة «فريقي» */
+      hpOn("hp-mode-clubs", () => { buzz(8); if (typeof window.screenClubs === "function") window.screenClubs(); else if (typeof toast === "function") toast("شاشة الأندية مش متاحة"); });
       hpOn("hp-mode-challenges", () => { buzz(8); if (window.GGGuess && typeof window.GGGuess.open === "function") window.GGGuess.open(); else if (typeof toast === "function") toast("شاشة التحديات مش متاحة"); });
       if (typeof window.renderAssetPanel === "function") window.renderAssetPanel();
       hpMountAccountActions();

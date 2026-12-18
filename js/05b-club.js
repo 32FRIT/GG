@@ -13,7 +13,7 @@
   <div class="wallet-badge">🪙 <b>${formatCoins(guestProgress.coins)}</b></div>
   <div class="formation-grid mt">
     ${FORMATIONS.map(formation => `<button class="formation-option" data-club-formation="${formation.id}">
-      ${formationThumbHTML(formation)}<b>${formation.id}</b>
+      ${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b>
     </button>`).join("")}
   </div>`;
       $("bk").onclick = () => navBack(screenHome);
@@ -1152,3 +1152,150 @@
         button.onclick = () => removeDraftClubCoach(Number(button.dataset.removeDraftCoach));
       });
     }
+
+    /* ================= شاشة الأندية · js/05b-club.js ================= */
+    /* زر «الأندية» في الرئيسية كان بيفتح شاشة «فريقي» (نفس الشاشة)، ومكانش في اللعبة
+       شاشة أندية خالص. الشاشة دي كتالوج أندية اللعبة الحقيقية: شعار النادي وعدد كروته
+       ومتوسط تقييمه، ومن هنا تدوس على أي نادي تشوف كروته. */
+    function ggClubsSlug(name) {
+      return String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+    function ggClubsCrest(name, px) {
+      const size = px || 34;
+      const initials = String(name || "").split(/\s+/).filter(Boolean).slice(0, 2)
+        .map(w => (w[0] || "")).join("");
+      return '<span class="ggc-club-crest" style="width:' + size + 'px;height:' + size + 'px">' +
+        '<b>' + esc(initials) + '</b>' +
+        '<img src="./assets/clubs/' + ggClubsSlug(name) + '.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>';
+    }
+    /* الكتالوج من دوريات الموسم (نفس أندية اللعبة)، ولو مش متاح بنجمّع الأندية من كروت
+       اللاعبين نفسها عشان الشاشة تشتغل في أي حالة. */
+    function ggClubsCatalog() {
+      const out = [];
+      const seen = new Set();
+      try {
+        const leagues = window.GGSeasonEngine && typeof window.GGSeasonEngine.leagues === "function"
+          ? window.GGSeasonEngine.leagues() : [];
+        leagues.forEach(l => {
+          const clubs = (l.clubs || []).map(c => ({
+            club: c.club, rating: Number(c.rating) || 0, depth: Number(c.depth) || 0
+          })).filter(c => c.club && !seen.has(c.club.toLowerCase()));
+          clubs.forEach(c => seen.add(c.club.toLowerCase()));
+          if (clubs.length) out.push({ id: l.id, name: l.ar || l.name || l.id, clubs: clubs });
+        });
+      } catch (e) { }
+      if (out.length) return out;
+      const byClub = new Map();
+      (window.GG_CUSTOM_PLAYERS || []).forEach(p => {
+        const club = String(p && p.club || "").trim();
+        if (!club) return;
+        const key = club.toLowerCase();
+        const row = byClub.get(key) || { club: club, sum: 0, n: 0 };
+        row.sum += Number(p.r) || 0; row.n += 1;
+        byClub.set(key, row);
+      });
+      const clubs = [...byClub.values()]
+        .map(r => ({ club: r.club, rating: Math.round(r.sum / Math.max(1, r.n)), depth: r.n }))
+        .sort((a, b) => b.rating - a.rating || String(a.club).localeCompare(String(b.club)));
+      return clubs.length ? [{ id: "all", name: "كل الأندية", clubs: clubs }] : [];
+    }
+    function ggClubsPlayers(clubName) {
+      const want = String(clubName || "").toLowerCase();
+      const names = (window.GG_CUSTOM_PLAYERS || [])
+        .filter(p => String(p && p.club || "").toLowerCase() === want)
+        .map(p => p.n);
+      const cards = names.map(n => (typeof findPlayer === "function" ? findPlayer(n) : null)).filter(Boolean);
+      return cards.sort((a, b) => (Number(b.r) || 0) - (Number(a.r) || 0));
+    }
+    let ggClubsLeagueId = "all";
+    function ggClubsStyle() {
+      if (document.getElementById("gg-clubs-style")) return;
+      const s = document.createElement("style");
+      s.id = "gg-clubs-style";
+      s.textContent = [
+        '#app .ggc-clubs-search{width:100%;padding:12px 14px;border-radius:13px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eafff6;font:800 13.5px Cairo,sans-serif;margin-bottom:10px}',
+        '#app .ggc-clubs-search:focus{outline:none;border-color:rgba(46,224,138,.55)}',
+        '#app .ggc-clubs-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:2px;scrollbar-width:none}',
+        '#app .ggc-clubs-tabs::-webkit-scrollbar{display:none}',
+        '#app .ggc-clubs-tab{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#bfe8d2;font:800 12px Cairo,sans-serif;cursor:pointer;white-space:nowrap}',
+        '#app .ggc-clubs-tab.on{background:rgba(46,224,138,.16);border-color:rgba(46,224,138,.5);color:#fff}',
+        '#app .ggc-clubs-list{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}',
+        '#app .ggc-club{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#eafff6;font:inherit;text-align:right;cursor:pointer}',
+        '#app .ggc-club:active{background:rgba(255,255,255,.09)}',
+        '#app .ggc-club[hidden]{display:none}',
+        '#app .ggc-club-crest{position:relative;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);overflow:hidden}',
+        '#app .ggc-club-crest b{font:900 11px Cairo,sans-serif;color:#bfe8d2}',
+        '#app .ggc-club-crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}',
+        '#app .ggc-club-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}',
+        '#app .ggc-club-tx b{font:900 13.5px Cairo,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+        '#app .ggc-club-tx small{font:700 11px Cairo,sans-serif;color:#9fb8ab}',
+        '#app .ggc-club-ovr{flex:none;min-width:34px;text-align:center;padding:5px 8px;border-radius:10px;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.35);color:#ffe9a8;font:900 13px Cairo,sans-serif}',
+        '#app .ggc-clubs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;padding-bottom:18px}',
+        '#app .ggc-clubs-grid .fc{width:100%;margin:0}',
+        '#app .ggc-clubs-empty{padding:18px 6px;text-align:center;color:#9fb8ab;font:800 13px Cairo,sans-serif}'
+      ].join("\n");
+      document.head.appendChild(s);
+    }
+    function screenClubs() {
+      ggClubsStyle();
+      _origPush(screenClubs);
+      const catalog = ggClubsCatalog();
+      if (!catalog.length) {
+        app.innerHTML = '<div class="hdr"><div class="l"><span class="pos">الأندية</span></div>' +
+          '<button class="btn g sm" id="bk" type="button">رجوع</button></div>' +
+          '<p class="note">كتالوج الأندية مش متحمّل — جرّب تحديث الصفحة.</p>';
+        $("bk").onclick = () => navBack(screenHome);
+        return;
+      }
+      if (!catalog.some(l => l.id === ggClubsLeagueId)) ggClubsLeagueId = catalog[0].id;
+      const league = catalog.find(l => l.id === ggClubsLeagueId) || catalog[0];
+      const tabs = catalog.length > 1
+        ? '<div class="ggc-clubs-tabs" id="ggc-clubs-tabs">' + catalog.map(l =>
+          '<button type="button" class="ggc-clubs-tab' + (l.id === league.id ? " on" : "") +
+          '" data-clubs-league="' + esc(l.id) + '">' + esc(l.name) + '</button>').join("") + '</div>'
+        : "";
+      const rows = league.clubs.slice().sort((a, b) => b.rating - a.rating)
+        .map(c => '<button type="button" class="ggc-club" data-club="' + esc(c.club) + '" data-q="' +
+          esc(String(c.club).toLowerCase()) + '">' + ggClubsCrest(c.club, 34) +
+          '<span class="ggc-club-tx"><b>' + esc(c.club) + '</b><small>' + c.depth + ' كارت</small></span>' +
+          '<span class="ggc-club-ovr">' + (c.rating || "—") + '</span></button>').join("");
+      app.innerHTML = '<div class="hdr"><div class="l"><span class="pos">الأندية</span></div>' +
+        '<button class="btn g sm" id="bk" type="button">رجوع</button></div>' +
+        '<input class="ggc-clubs-search" id="ggc-clubs-q" type="search" dir="auto" autocomplete="off" placeholder="ابحث باسم النادي">' +
+        tabs +
+        '<div class="ggc-clubs-list" id="ggc-clubs-list">' + (rows || '<p class="ggc-clubs-empty">مفيش أندية في الدوري ده</p>') + '</div>';
+      $("bk").onclick = () => navBack(screenHome);
+      const list = $("ggc-clubs-list");
+      if (list) list.querySelectorAll("[data-club]").forEach(b => {
+        b.onclick = () => screenClubCards(b.getAttribute("data-club"));
+      });
+      const tabsBox = $("ggc-clubs-tabs");
+      if (tabsBox) tabsBox.querySelectorAll("[data-clubs-league]").forEach(b => {
+        b.onclick = () => { ggClubsLeagueId = b.getAttribute("data-clubs-league"); screenClubs(); };
+      });
+      const search = $("ggc-clubs-q");
+      if (search && list) {
+        /* الفلترة على الصفوف نفسها من غير إعادة رسم، عشان الكتابة ماتفقدش الفوكس */
+        search.addEventListener("input", () => {
+          const q = String(search.value || "").trim().toLowerCase();
+          list.querySelectorAll("[data-club]").forEach(b => {
+            b.hidden = !!q && String(b.getAttribute("data-q") || "").indexOf(q) === -1;
+          });
+        });
+      }
+    }
+    function screenClubCards(clubName) {
+      ggClubsStyle();
+      _origPush(() => screenClubCards(clubName));
+      const cards = ggClubsPlayers(clubName);
+      const avg = cards.length ? Math.round(cards.reduce((sum, p) => sum + (Number(p.r) || 0), 0) / cards.length) : 0;
+      const grid = cards.map(p => cardHTML(p, "pick")).join("");
+      app.innerHTML = '<div class="hdr"><div class="l"><span class="pos">' + esc(clubName) + '</span></div>' +
+        '<button class="btn g sm" id="bk" type="button">رجوع</button></div>' +
+        '<p class="note">' + cards.length + ' كارت · متوسط التقييم ' + (avg || "—") + '</p>' +
+        (cards.length ? '<div class="ggc-clubs-grid">' + grid + '</div>'
+          : '<p class="ggc-clubs-empty">مفيش كروت للنادي ده في الكتالوج</p>');
+      $("bk").onclick = () => navBack(screenClubs);
+    }
+    window.screenClubs = screenClubs;

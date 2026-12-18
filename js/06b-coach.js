@@ -281,6 +281,10 @@
 .ggm-live{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:900;color:var(--mu)}
 .ggm-livewrap{min-height:calc(100dvh - 26px)}
 .ggm-news{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:10px 0 0}
+/* كارت الحدث الحالي بياخد مساحته بس، والمساحة اللي تحته بقت «سجل الأحداث» الحي
+   (ggm-feed) — قبل كده كانت بتفضل فاضية لما مفيش حدث معروض. */
+.ggm-livewrap .ggm-news{flex:0 0 auto}
+.ggm-livewrap .ggm-feed{flex:1 1 auto;min-height:0;max-height:none;padding:0 2px}
 .ggm-news-in{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;animation:overlay-in .22s ease both}
 .ggm-news-top{display:flex;align-items:center;gap:8px;font:900 11px Cairo,sans-serif;color:var(--mu)}
 .ggm-news-top b{color:var(--ac);font-size:12.5px}
@@ -316,7 +320,7 @@
 .ggm-coach-caption{font-size:9px;font-weight:800;color:var(--mu);line-height:1.2}
 .ggm-coach-performance{display:flex;align-items:center;gap:5px}
 .ggm-coach-performance small{font-size:8.5px;font-weight:800;color:var(--mu)}
-.ggm-coach-rating{font-size:11px;font-weight:900}
+.ggm-coach-rating{font-size:11px;font-weight:900;position:static;top:auto;right:auto;display:inline-flex;align-items:center;padding:1px 7px}
 .ggm-ovr{display:inline-flex;align-items:center;gap:3px;margin-inline-start:6px;padding:0 6px;border:1px solid rgba(245,196,81,.45);border-radius:999px;background:rgba(245,196,81,.1);color:#f5c451}
 .ggm-ovr small{font-size:8.5px;font-weight:900;letter-spacing:.04em;opacity:.85}
 .ggm-ovr b{font-size:12px;font-weight:900;color:inherit}
@@ -919,6 +923,7 @@
   function showNews(event) {
     const box = el("ggm-news");
     if (!box) return;
+    renderFeed();
     clearTimeout(newsTimer);
     if (event.type === "sub") {
       const incoming = findPlayer(event.for), outgoing = findPlayer(event.who);
@@ -1017,6 +1022,7 @@
     </div>
     <div class="ggm-live"><b><i></i> مباشر</b><span>وضع المدرب</span></div>
     <div class="ggm-news" id="ggm-news"><div class="ggm-empty">بدأت المباراة…</div></div>
+    <div class="ggm-feed" id="ggm-feed"></div>
     <div class="ggm-coaches">
       ${coachCardHTML(CG.coach, "me", "مدربك", teamPower().power)}
       ${coachCardHTML(CG.opp && CG.opp.coach, "opp", "مدرب الخصم", CG.opp ? CG.opp.avg : 0)}

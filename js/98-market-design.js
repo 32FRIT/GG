@@ -174,7 +174,7 @@ html.mkd-market{background:#04101a}
 /* body ليه خلفية معتمة في app.css، فلازم تتشال عشان طبقة ::before تبان */
 html.mkd-market body{background:transparent}
 html.mkd-market body::before{background:#04101a url(assets/market-kit/stadium.png) center top/cover no-repeat}
-html[data-mkd="4"] .market-sticky{padding-top:calc(12px + var(--sat));margin:calc(-14px - var(--sat)) 0 0;padding-bottom:6px;
+html[data-mkd="4"] .market-sticky{padding-top:calc(28px + var(--sat));margin:calc(-14px - var(--sat)) 0 0;padding-bottom:6px;
   background:linear-gradient(180deg,rgba(4,16,26,.97) 0%,rgba(4,16,26,.94) 72%,rgba(4,16,26,.88) 100%);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(120,180,200,.14);z-index:15;
   margin-inline:-14px;padding-inline:14px}

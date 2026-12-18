@@ -206,7 +206,7 @@
       S.phase = "choice-formation";
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">اختار التشكيلة</span><span class="cnt">الجولة الأولى</span></div><button class="btn g sm" id="quit">انسحاب</button></div>
         <div class="formation-grid">${FORMATIONS.map(formation => `<button class="formation-option ${formation.id === selectedFormation ? "active" : ""}" data-choice-formation="${formation.id}" aria-pressed="${formation.id === selectedFormation}">
-          ${formationThumbHTML(formation)}<b>${formation.id}</b>
+          ${formationThumbHTML(formation)}<b dir="ltr">${formation.id}</b>
         </button>`).join("")}</div>`;
       bindQuitButton();
       app.querySelectorAll("[data-choice-formation]").forEach(button => {

@@ -206,6 +206,13 @@
       window.ggOpenSupportDetail = openSupportDetail;
 
       /* نافذة الإشعارات: القايمة + زرار تحت لتحديد الكل كمقروء + زرار لحذف كل الرسايل */
+      /* نص الإشعار عربي وفيه أرقام وأسماء لاتينية («إضافة مدرب للتجهيز: 30,000 Ignazio Abate -
+         هيتخصم عند التأكيد»): الـbidi بيقلب ترتيب المقاطع اللاتينية/الرقمية جوه الجملة العربية.
+         بنعزل كل مقطع لاتيني/رقمي بـU+2068…U+2069 عشان يظهر في مكانه زي ما اتكتب. */
+      function bidiText(text) {
+        const latin = /[A-Za-z0-9\u20ac$][A-Za-z0-9\u20ac$.,:%+\-\/']*(?:[ \t]+[A-Za-z0-9\u20ac$][A-Za-z0-9\u20ac$.,:%+\-\/']*)*/g;
+        return String(text == null ? "" : text).replace(latin, m => "\u2068" + m + "\u2069");
+      }
       function openNotifications() {
         const list = readNotifs();
         const fmtTime = ts => {
@@ -215,8 +222,8 @@
         const el = hubOverlay(`
           <div class="gg-hub-head"><span class="gg-hub-title">🔔 الإشعارات</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
           ${list.length ? `<div class="gg-hub-list">${list.map(n => n.kind === "support"
-            ? `<button type="button" class="gg-hub-item gg-hub-item-btn ${n.read ? "" : "unread"}" data-gg-notif="${esc(n.id)}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(n.t)}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></button>`
-            : `<div class="gg-hub-item ${n.read ? "" : "unread"}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(n.t)}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></div>`).join("")}</div>
+            ? `<button type="button" class="gg-hub-item gg-hub-item-btn ${n.read ? "" : "unread"}" data-gg-notif="${esc(n.id)}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(bidiText(n.t))}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></button>`
+            : `<div class="gg-hub-item ${n.read ? "" : "unread"}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(bidiText(n.t))}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></div>`).join("")}</div>
           <div class="gg-hub-actions"><button type="button" class="btn g sm" id="gg-notif-read">تحديد الكل كمقروء</button><button type="button" class="btn g sm" id="gg-notif-del">حذف كل الإشعارات</button></div>`
           : `<div class="gg-hub-empty">مفيش إشعارات لسه</div>`}
         `);

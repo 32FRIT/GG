@@ -60,7 +60,7 @@
       const live = S.phase === "pick";
       const left = live ? Math.max(0, Math.ceil((tEnd - netMono()) / 1000)) : 0;
       return `<div class="hdr">
-    <div class="l"><span class="pos">${POS_SHORT[S.roles[S.i]]} · ${POS_NAME[S.roles[S.i]]}</span><span class="cnt">الاختيار ${S.i + 1} من 11 · ${formationById(S.formation).id}</span></div>
+    <div class="l"><span class="pos">${POS_SHORT[S.roles[S.i]]} · ${POS_NAME[S.roles[S.i]]}</span><span class="cnt">الاختيار ${S.i + 1} من 11 · <bdi dir="ltr">${formationById(S.formation).id}</bdi></span></div>
     <div class="timer ${live && left <= 10 ? "warn" : ""}" id="tm">${live ? left : "—"}</div>
     <button class="btn g sm" id="quit">انسحاب</button>
   </div>
@@ -70,7 +70,7 @@
     function coachHeaderHTML() {
       const left = Math.max(0, Math.ceil((tEnd - netMono()) / 1000));
       return `<div class="hdr">
-    <div class="l"><span class="pos">اختيار المدرب</span><span class="cnt">الاختيار 12 من 12 · ${formationById(S.formation).id}</span></div>
+    <div class="l"><span class="pos">اختيار المدرب</span><span class="cnt">الاختيار 12 من 12 · <bdi dir="ltr">${formationById(S.formation).id}</bdi></span></div>
     <div class="timer ${left <= 10 ? "warn" : ""}" id="tm">${left}</div>
     <button class="btn g sm" id="quit">انسحاب</button>
   </div>

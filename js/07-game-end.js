@@ -16,7 +16,7 @@
       <div class="rating-card">
         <div class="label">تقييم فريقك</div>
         <div class="value">${avg}</div>
-        <small>${esc(S.coach.n)} · ${formationById(S.formation).id}</small>
+        <small>${esc(S.coach.n)} · <bdi dir="ltr">${formationById(S.formation).id}</bdi></small>
       </div>
       <div class="rating-card opponent">
         <div class="label">تقييم الخصم</div>
@@ -273,7 +273,7 @@
           comparison.innerHTML = `<div class="rating-card">
         <div class="label">تقييم فريقك</div>
         <div class="value">${me}</div>
-        <small>${esc(S.coach.n)} · ${formationById(S.formation).id}</small>
+        <small>${esc(S.coach.n)} · <bdi dir="ltr">${formationById(S.formation).id}</bdi></small>
       </div>
       <div class="rating-card opponent">
         <div class="label">تقييم الخصم</div>
@@ -290,12 +290,12 @@
         comparison.innerHTML = `<div class="rating-card">
         <div class="label">تقييم فريقك</div>
         <div class="value">${me}</div>
-        <small>${esc(S.coach.n)} · ${formationById(S.formation).id}</small>
+        <small>${esc(S.coach.n)} · <bdi dir="ltr">${formationById(S.formation).id}</bdi></small>
       </div>
       <div class="rating-card opponent">
         <div class="label">تقييم الخصم</div>
         <div class="value">${OPP.avg}</div>
-        <small>${esc(OPP.coach.n)} · ${formationById(OPP.formation).id}</small>
+        <small>${esc(OPP.coach.n)} · <bdi dir="ltr">${formationById(OPP.formation).id}</bdi></small>
       </div>`;
       }
       ensureMatchBadgeStyle();

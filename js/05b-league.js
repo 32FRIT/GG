@@ -345,6 +345,10 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 .lg-chip.n{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.5);color:#ff6b6b}
 .lg-chip.w{color:var(--muted,#9fb0a6)}
 .lg-board{display:flex;flex-direction:column;gap:6px}
+/* «الترتيب» جنب «العب»: كان بزرار شفاف من غير حدود واضحة فكان بيتقري كأنه معطّل.
+   بقى زرار تانوي واضح بنفس ارتفاع «العب»: خلفية خضرا خفيفة وحدود وأيقونة. */
+#lg-board{background:rgba(46,224,138,.10);border:1.5px solid rgba(46,224,138,.42);color:#c6f7dd;box-shadow:none;font-weight:800}
+#lg-board:active{background:rgba(46,224,138,.2)}
 .lg-row{display:grid;grid-template-columns:42px 1fr 34px 52px 62px;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
 .lg-row.top{border-color:rgba(245,197,66,.45)}
 .lg-row.me{background:linear-gradient(150deg,#123a26,#0d2418);border-color:rgba(46,224,138,.5)}
