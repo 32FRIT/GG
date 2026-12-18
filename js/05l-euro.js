@@ -189,12 +189,12 @@
       const cardsState = isCards && typeof window.ggOfferState === "function" ? window.ggOfferState(p.id) : "available";
       const low = !isCoin && p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < priceOf(p);
       const go = isCards ? "افتح" : isCoin ? "شحن" : p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
+      const priceLb = isCards ? nf(p.cost) : isCoin ? String(p.price || "") : p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
       const goInner = isCards
         ? (cardsState === "available"
           ? `<small style="font-size:15px;font-weight:900">${esc(priceLb)}</small><img src="assets/home/gg-coin-96.png" alt="" style="width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">`
           : `<small style="font-size:14px;font-weight:900">${cardsState === "bought" ? "اتشترى" : "بيتجدد"}</small>`)
         : `<b>${go}</b><small>${esc(priceLb)}</small>`;
-      const priceLb = isCards ? nf(p.cost) : isCoin ? String(p.price || "") : p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
       const amt = isCoin ? (isPlus ? "" : nf(p.coins)) : money(p.euro);
       const off = i - idx;
       const isBest = isCoin ? !!p.badge : p.id === bestValueId(p.pay);
