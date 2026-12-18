@@ -22,7 +22,7 @@ body{{font-family:"Cairo",sans-serif}}
 </style></head><body>
 <div id="wrap">
 <div class="fc shield-card t-elite r-special">
-  <img class="shf-face" src="../assets/card-faces/face-special.webp" width="700" height="945">
+  <img class="shf-face" src="../assets/card-faces/face-special-cut.webp" width="700" height="945">
   <div class="shf-photo"><img src="../assets/custom-cards/photo/lamine-yamal.webp" style="left:-5.4%;top:12.3%;width:100%"></div>
   <b class="shf-rating">91</b>
   <div class="shf-pos">RW</div>

@@ -6,7 +6,7 @@ css=open(os.path.join(root,'shield.css'),encoding='utf-8').read()
 app=open(os.path.join(repo,'css/app.css'),encoding='utf-8').read()
 m=re.search(r'\n    \.fc \{(.*?)\n    \}', app, re.S); base='.fc {'+m.group(1)+'\n}'
 special = 'r-special' in cls
-face = 'face-special.webp' if special else 'face-hero.webp'
+face = 'face-special-cut.webp' if special else 'face-hero.webp'
 faceH = 945 if special else 854
 photo_html=f'<div class="shf-photo is-bw"><img src="{photo}" style="left:{l};top:{t};width:{w}"></div>' if photo!='-' else ''
 ln = ' len-3' if len(name)>19 else ' len-2' if len(name)>14 else ''

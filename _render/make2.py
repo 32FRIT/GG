@@ -17,7 +17,7 @@ html = f'''<!doctype html><html><head><meta charset="utf-8">
 #wrap{{width:700px;height:945px;overflow:hidden}}
 #wrap .fc{{width:100%;height:945px;aspect-ratio:auto}}</style></head><body>
 <div id="wrap"><div class="fc shield-card t-elite r-special">
-  <img class="shf-face" src="../assets/card-faces/face-special.webp" width="700" height="945">
+  <img class="shf-face" src="../assets/card-faces/face-special-cut.webp" width="700" height="945">
   <div class="shf-photo"><img src="{photo}" style="left:{left};top:{top};width:{width}"></div>
   <b class="shf-rating">91</b><div class="shf-pos">RW</div>
   <div class="shf-alts"><span>RM</span></div><div class="shf-band"></div>
