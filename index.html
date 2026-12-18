@@ -43,389 +43,401 @@
       --ac: #2ee08a;
       --gold: #f5c451;
       --line: rgba(255, 255, 255, .09);
+      --hdr: 58px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
 
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
+    html, body { height: 100%; margin: 0; overflow: hidden }
 
     body {
-      margin: 0;
       background: var(--bg);
       color: var(--tx);
       font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(85% 50% at 80% -6%, rgba(46, 224, 138, .16), transparent 62%),
-        radial-gradient(70% 40% at 6% 2%, rgba(245, 196, 81, .10), transparent 60%),
-        linear-gradient(180deg, #08160f 0%, #07130d 42%, #050e09 100%);
+        radial-gradient(85% 46% at 82% -6%, rgba(46, 224, 138, .17), transparent 62%),
+        radial-gradient(70% 38% at 4% 2%, rgba(245, 196, 81, .10), transparent 60%),
+        linear-gradient(180deg, #08160f 0%, #07130d 46%, #050e09 100%);
     }
 
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px }
-
-    /* ===== الهيدر ===== */
+    /* ===== الهيدر (ثابت) ===== */
     .hdr {
-      position: sticky;
+      position: fixed;
+      inset-inline: 0;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      background: linear-gradient(#07130d 70%, rgba(7, 19, 13, .6) 90%, rgba(7, 19, 13, 0));
+      gap: 9px;
+      height: var(--hdr);
+      padding: 0 14px;
+      background: linear-gradient(#07130d 62%, rgba(7, 19, 13, .55) 86%, rgba(7, 19, 13, 0));
       backdrop-filter: blur(10px);
     }
 
-    .hdr .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: block;
-      box-shadow: 0 0 0 1px rgba(245, 196, 81, .35), 0 6px 14px rgba(0, 0, 0, .5);
-    }
-
-    .hdr .nm { font-weight: 900; font-size: 18px; letter-spacing: .3px }
+    .hdr .logo { width: 30px; height: 30px; border-radius: 9px; display: block; box-shadow: 0 0 0 1px rgba(245, 196, 81, .35) }
+    .hdr .nm { font-weight: 900; font-size: 16px; letter-spacing: .3px }
     .hdr .nm b { color: var(--gold) }
-    .hdr .sp { margin-inline-start: auto }
-    .hdr .acts { display: flex; align-items: center; gap: 8px }
+    .hdr .acts { margin-inline-start: auto; display: flex; align-items: center; gap: 7px }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       font-family: inherit;
       font-weight: 900;
-      font-size: 15px;
       border: 0;
-      border-radius: 13px;
-      padding: 11px 18px;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 13.5px;
       cursor: pointer;
       text-decoration: none;
       line-height: 1;
-      transition: transform .12s ease, box-shadow .2s ease;
+      transition: transform .12s ease;
     }
 
-    .btn:active { transform: translateY(1px) scale(.99) }
+    .btn:active { transform: scale(.98) }
 
     .btn-gold {
       background: linear-gradient(180deg, #ffe6a3, #f5c451 48%, #d59c25);
       color: #1e1603;
-      box-shadow: 0 10px 24px rgba(245, 196, 81, .26), inset 0 1px 0 rgba(255, 255, 255, .5);
+      box-shadow: 0 8px 20px rgba(245, 196, 81, .25), inset 0 1px 0 rgba(255, 255, 255, .5);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, .06);
-      color: var(--tx);
-      box-shadow: inset 0 0 0 1px var(--line);
-      font-weight: 700;
+    .btn-ghost { background: rgba(255, 255, 255, .06); color: var(--tx); box-shadow: inset 0 0 0 1px var(--line); font-weight: 700 }
+    .btn svg { width: 15px; height: 15px }
+
+    /* ===== البلوكات ===== */
+    .snap {
+      position: relative;
+      z-index: 1;
+      height: 100svh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
-    .btn-sm { font-size: 13px; padding: 9px 14px; border-radius: 11px }
+    .snap::-webkit-scrollbar { display: none }
 
-    .btn svg { width: 17px; height: 17px }
-
-    /* ===== الهيرو ===== */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 26px;
-      align-items: center;
-      padding: 16px 0 8px;
+    .blk {
+      height: 100svh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: calc(var(--hdr) + 6px) 16px 16px;
+      overflow: hidden;
+      position: relative;
     }
 
+    .blk-in { width: 100%; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; min-height: 0 }
+
+    .sec-head h2 { font-size: 18px; font-weight: 900; margin: 0 }
+    .sec-head p { margin: 2px 0 0; color: var(--mu); font-size: 12.5px; font-weight: 600 }
+
+    /* ===== ١) الهيرو ===== */
+    .hero { align-items: stretch; text-align: center }
+    .hero .pic { height: 33svh; min-height: 150px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 44px rgba(0, 0, 0, .6), 0 0 0 1px var(--line) }
+    .hero .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block }
+    .hero h1 { font-size: clamp(24px, 7vw, 34px); line-height: 1.12; font-weight: 900; margin: 2px 0 0; letter-spacing: -.4px }
+    .hero h1 .gold { background: linear-gradient(180deg, #fff3cd, #f5c451 55%, #cf9524); -webkit-background-clip: text; background-clip: text; color: transparent }
+    .hero .lead { color: #cfe4d8; font-size: 13px; line-height: 1.6; margin: 0; font-weight: 600 }
+    .hero .cta { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap }
+    .hero .meta { display: flex; gap: 12px; justify-content: center; color: var(--mu); font-size: 11.5px; font-weight: 700 }
+    .hero .meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--ac); display: inline-block; margin-inline-end: 4px; vertical-align: middle }
     .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
+      align-self: center;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ac);
       background: rgba(46, 224, 138, .1);
       box-shadow: inset 0 0 0 1px rgba(46, 224, 138, .22);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
+      display: inline-block;
     }
 
-    .hero h1 {
-      font-size: clamp(30px, 6.4vw, 46px);
-      line-height: 1.15;
-      font-weight: 900;
-      margin: 14px 0 10px;
-      letter-spacing: -.3px;
-    }
-
-    .hero h1 .gold {
-      background: linear-gradient(180deg, #fff3cd, #f5c451 55%, #cf9524);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .lead { color: #cfe4d8; font-size: 15.5px; line-height: 1.75; margin: 0 0 18px; max-width: 430px }
-
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
-
-    .meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; color: var(--mu); font-size: 12.5px; font-weight: 700 }
-    .meta span { display: inline-flex; align-items: center; gap: 6px }
-    .meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); display: block }
-
-    .hero-art { position: relative; display: flex; justify-content: center }
-    .hero-art img { width: 100%; max-width: 420px; border-radius: 22px; display: block; box-shadow: 0 26px 60px rgba(0, 0, 0, .6), 0 0 0 1px var(--line) }
-
-    /* ===== شريط الكروت ===== */
-    .strip-sec { padding: 18px 0 6px }
-    .strip-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px }
-    .strip-head h2 { font-size: 17px; font-weight: 900; margin: 0 }
-    .strip-head span { font-size: 12px; color: var(--mu); font-weight: 700 }
-
+    /* ===== ٢) شريط الكروت (شكل المتجر) ===== */
     .strip {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
       align-items: flex-start;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 12px;
+      padding: 2px 2px 6px;
       direction: ltr;
       scrollbar-width: none;
-      mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
-      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
-      scroll-padding-inline-start: 0;
+      mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
     }
 
     .strip::-webkit-scrollbar { display: none }
 
-    .strip img {
+    .strip figure {
       flex: 0 0 auto;
-      width: 132px;
-      height: auto;
-      align-self: flex-start;
-      border-radius: 12px;
+      width: 36vw;
+      max-width: 156px;
+      margin: 0;
       scroll-snap-align: start;
-      background: #0a1712;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06);
+      align-self: flex-start;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55));
+    }
+
+    .strip img { width: 100%; height: auto; display: block }
+    .hint { text-align: center; color: var(--mu); font-size: 11.5px; font-weight: 700 }
+
+    /* ===== ٣) الفيديو ===== */
+    .vid { display: flex; justify-content: center; min-height: 0 }
+    .vid video {
+      height: 62svh;
+      max-height: 100%;
+      width: auto;
+      max-width: 100%;
+      border-radius: 20px;
+      background: #04100a;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .65), 0 0 0 1px var(--line);
       display: block;
     }
 
-    /* ===== الأقسام ===== */
-    .sec { padding: 26px 0 6px }
-    .sec-head { margin-bottom: 12px }
-    .sec-head h2 { font-size: 20px; font-weight: 900; margin: 0 0 4px }
-    .sec-head p { margin: 0; color: var(--mu); font-size: 13.5px; font-weight: 600 }
-
-    /* الفيديو */
-    .vid-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      margin: 0 auto;
-      border-radius: 26px;
-      padding: 8px;
-      background: linear-gradient(160deg, #17351f, #0b1a12);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(255, 255, 255, .07);
+    /* ===== ٤) صور الشاشات ===== */
+    .gallery {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      direction: ltr;
+      padding-bottom: 4px;
+      mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
     }
 
-    .vid-wrap video { width: 100%; display: block; border-radius: 20px; background: #04100a }
+    .gallery::-webkit-scrollbar { display: none }
 
-    /* الصور */
-    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px }
-    .shot { position: relative; border-radius: 18px; overflow: hidden; background: #0a1712; box-shadow: 0 16px 34px rgba(0, 0, 0, .5), 0 0 0 1px var(--line) }
-    .shot img { width: 100%; display: block; order: 1 }
-    .shot .cap { order: 2 }
-    .shot { display: flex; flex-direction: column }
-    .shot .cap {
-      position: static;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #eaf6ef;
-      background: #0b1a12;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
-    }
-
-    .feature {
-      margin-top: 12px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #0a1712;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 0 1px var(--line);
-    }
-
-    .feature img { width: 100%; display: block }
-    .feature .cap { padding: 12px 14px 14px; font-size: 13px; font-weight: 800; color: #dff0e7 }
-    .feature .cap small { display: block; font-size: 12px; font-weight: 600; color: var(--mu); margin-top: 3px }
-
-    /* خطوات التثبيت */
-    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px }
-    .step {
-      background: linear-gradient(170deg, var(--card2), var(--card));
+    .gallery .shot {
+      flex: 0 0 auto;
+      width: 58vw;
+      max-width: 300px;
+      scroll-snap-align: center;
       border-radius: 16px;
-      padding: 14px;
-      box-shadow: inset 0 0 0 1px var(--line);
+      overflow: hidden;
+      position: relative;
+      background: #0a1712;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .55), 0 0 0 1px var(--line);
     }
 
-    .step h3 { margin: 0 0 8px; font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 8px }
-    .step h3 .os { font-size: 11px; font-weight: 800; color: #0b1a12; background: var(--ac); border-radius: 6px; padding: 3px 7px }
-    .step ol { margin: 0; padding-inline-start: 18px; color: #cfe4d8; font-size: 13px; line-height: 1.9 }
+    .gallery .shot img { width: 100%; height: 58svh; object-fit: cover; object-position: top center; display: block }
+    .gallery .shot .cap {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 20px 10px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(to top, rgba(4, 12, 8, .95), rgba(4, 12, 8, .5) 60%, transparent);
+    }
+
+    /* ===== ٥) أقوى ٦ كروت ===== */
+    .top6 { display: flex; justify-content: center; align-items: center; min-height: 0 }
+    .top6 img {
+      max-height: 66svh;
+      max-width: 100%;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .55));
+    }
+
+    /* ===== ٦) التثبيت ===== */
+    .steps { display: grid; gap: 8px }
+    .step { background: linear-gradient(170deg, var(--card2), var(--card)); border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--line) }
+    .step h3 { margin: 0 0 4px; font-size: 12.5px; font-weight: 900; display: flex; align-items: center; gap: 7px }
+    .step h3 .os { font-size: 10px; font-weight: 800; color: #0b1a12; background: var(--ac); border-radius: 5px; padding: 2px 6px }
+    .step p { margin: 0; color: #cfe4d8; font-size: 11.5px; line-height: 1.7; font-weight: 600 }
     .step b { color: var(--gold) }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--mu); font-size: 11px; font-weight: 600; padding-top: 4px }
+    .foot a { color: #cfe4d8; text-decoration: none; font-weight: 700 }
 
-    /* ===== الفوتر ===== */
-    footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; color: var(--mu); font-size: 12.5px; font-weight: 600 }
-    footer nav { display: flex; gap: 14px; flex-wrap: wrap }
-    footer a { color: #cfe4d8; text-decoration: none; font-weight: 700 }
-    footer a:hover { color: var(--gold) }
-
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; gap: 16px; padding-top: 6px }
-      .hero-art { order: -1 }
-      .hero-art img { max-width: 300px }
-      .lead { font-size: 14.5px; margin-bottom: 14px }
-      .shots, .steps { grid-template-columns: 1fr }
-      .shots { gap: 10px }
-      .strip img { width: 116px }
-      .hdr .nm { font-size: 16px }
-      .hdr .tag { display: none }
+    @media (min-width: 760px) {
+      .blk-in { max-width: 1080px }
+      .hero .blk-in { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 34px; text-align: start }
+      .hero .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0 }
+      .hero .pic { height: 66svh; order: 2 }
+      .hero h1 { font-size: clamp(38px, 3.6vw, 52px); line-height: 1.08 }
+      .hero .lead { font-size: 16.5px; max-width: 30ch }
+      .hero .cta { justify-content: flex-start }
+      .hero .meta { justify-content: flex-start; font-size: 13px }
+      .kicker { align-self: flex-start; font-size: 13px; padding: 7px 14px }
+      .sec-head h2 { font-size: 26px }
+      .sec-head p { font-size: 14.5px }
+      .strip { gap: 16px; justify-content: center }
+      .strip figure { width: 168px; max-width: 168px }
+      .gallery { gap: 16px; justify-content: center }
+      .gallery .shot { width: 300px; max-width: 300px }
+      .gallery .shot img { height: 56svh }
+      .vidblk .blk-in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 44px }
+      .vidblk .sec-head { text-align: start }
+      .vid video { height: 68svh }
+      .top6 picture { display: block; width: 100% }
+      .top6 img { max-height: 70svh; width: 100%; max-width: 1000px; height: auto }
+      .steps { grid-template-columns: 1fr 1fr; gap: 12px; max-width: 820px; margin: 0 auto; width: 100% }
+      .step { padding: 14px 16px }
+      .step h3 { font-size: 15px }
+      .step p { font-size: 13.5px }
+      .hint { font-size: 13px }
+      .blk { padding: calc(var(--hdr) + 16px) 32px 24px }
     }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
-    <header class="hdr">
-      <img class="logo" src="./assets/icon-512.png" alt="GG KORA">
-      <div class="nm">GG <b>KORA</b></div>
-      <div class="sp"></div>
-      <div class="acts">
-        <a class="btn btn-ghost btn-sm" href="./about.html">About us</a>
-        <button class="btn btn-gold btn-sm" id="dlBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
-          تحميل
-        </button>
-      </div>
-    </header>
+  <header class="hdr">
+    <img class="logo" src="./assets/icon-512.png" alt="GG KORA">
+    <div class="nm">GG <b>KORA</b></div>
+    <div class="acts">
+      <a class="btn btn-ghost" href="./about.html">About us</a>
+      <button class="btn btn-gold" id="dlBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
+        تحميل
+      </button>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div>
+  <main class="snap" id="snap">
+
+    <section class="blk hero">
+      <div class="blk-in">
+        <div class="pic"><img src="./assets/home/hero.webp" alt="GG KORA"></div>
+        <div class="txt">
         <span class="kicker">● مجاني على أندرويد وآيفون</span>
         <h1>لعبة كروت الكورة<br><span class="gold">اللي في جيبك</span></h1>
-        <p class="lead">كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. سوق لاعبين، باكات، ودوري كامل.</p>
-        <div class="cta-row">
+        <p class="lead">كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات.</p>
+        <div class="cta">
           <button class="btn btn-gold" id="dlBtn2" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
             حمّل التطبيق
           </button>
           <a class="btn btn-ghost" href="./game.html">العب في المتصفح</a>
         </div>
-        <div class="meta"><span><i></i> مجاني</span><span><i></i> أندرويد وآيفون</span><span><i></i> مفيش تسجيل إجباري</span></div>
-      </div>
-      <div class="hero-art"><img src="./assets/home/hero.webp" alt="GG KORA"></div>
-    </section>
-
-    <section class="strip-sec">
-      <div class="strip-head">
-        <h2>كروت النجوم</h2>
-        <span>اسحب لتشوف أكتر</span>
-      </div>
-      <div class="strip" id="strip">
-        <img src="./assets/download/cards/card-1.png" alt="كارت ميسي">
-        <img src="./assets/download/cards/card-2.png" alt="كارت رونالدو">
-        <img src="./assets/download/cards/card-3.png" alt="كارت بيليه">
-        <img src="./assets/download/cards/card-4.png" alt="كارت مارادونا">
-        <img src="./assets/download/cards/card-5.png" alt="كارت نيمار">
-        <img src="./assets/download/cards/card-6.png" alt="كارت رونالدينيو">
-        <img src="./assets/download/cards/card-7.png" alt="كارت مبابي">
-        <img src="./assets/download/cards/card-8.png" alt="كارت هالاند">
-        <img src="./assets/download/cards/card-9.png" alt="كارت زيدان">
-        <img src="./assets/download/cards/card-10.png" alt="كارت رونالدو الظاهرة">
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <h2>من جوه اللعبة</h2>
-        <p>السوق — لف على اللاعبين واشتري نجمك</p>
-      </div>
-      <div class="vid-wrap">
-        <video id="heroVid" src="./assets/download/clip-market.mp4" poster="./assets/download/poster-market.webp" muted loop playsinline preload="none" disablepictureinpicture></video>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <h2>شوف اللعبة</h2>
-        <p>شاشات حقيقية من التطبيق</p>
-      </div>
-      <div class="shots">
-        <div class="shot"><img src="./assets/download/site-match.webp" alt="ماتش"><span class="cap">ماتش — العب ضد الكمبيوتر أو أونلاين</span></div>
-        <div class="shot"><img src="./assets/download/site-modes.webp" alt="طرق اللعب"><span class="cap">طرق اللعب — مباريات وبطولات ودوري</span></div>
-        <div class="shot"><img src="./assets/download/site-lineup.webp" alt="التشكيلة"><span class="cap">التشكيلة — رتّب فريقك على الملعب</span></div>
-        <div class="shot"><img src="./assets/download/site-challenges.webp" alt="التحديات"><span class="cap">تحديات — نافس صحابك</span></div>
-      </div>
-      <div class="feature">
-        <img src="./assets/download/top6.webp" alt="أقوى كروت في اللعبة">
-        <div class="cap">أقوى كروت في اللعبة<small>ميسي 98، رونالدو 95، بيليه 95، مارادونا 95، نيمار 95، رونالدينيو 95</small></div>
-      </div>
-    </section>
-
-    <section class="sec" id="install">
-      <div class="sec-head">
-        <h2>التثبيت في دقيقة</h2>
-        <p>التطبيق بيتثبت من المتصفح — مفيش متجر</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <h3><span class="os">أندرويد</span> من Chrome</h3>
-          <ol>
-            <li>افتح الموقع على <b>Chrome</b></li>
-            <li>دوس على النقط التلاتة <b>⋮</b> فوق</li>
-            <li>اختار <b>«تثبيت التطبيق»</b> أو «إضافة للشاشة الرئيسية»</li>
-            <li>افتحه من الشاشة الرئيسية — هيفتح اللعبة على طول</li>
-          </ol>
-        </div>
-        <div class="step">
-          <h3><span class="os">آيفون</span> من Safari</h3>
-          <ol>
-            <li>افتح الموقع على <b>Safari</b></li>
-            <li>دوس على زرار المشاركة <b>⬆️</b> تحت</li>
-            <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b></li>
-            <li>افتحه من الشاشة الرئيسية — هيفتح اللعبة على طول</li>
-          </ol>
+        <div class="meta"><span><i></i>مجاني</span><span><i></i>أندرويد وآيفون</span><span><i></i>مفيش تسجيل إجباري</span></div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <div>© GG KORA — كل الحقوق محفوظة</div>
-      <nav>
-        <a href="./about.html">About us</a>
-        <a href="./game.html">اللعبة</a>
-        <a href="#install">طريقة التثبيت</a>
-      </nav>
-    </footer>
-  </div>
+    <section class="blk">
+      <div class="blk-in">
+        <div class="sec-head">
+          <h2>كروت النجوم</h2>
+          <p>زي المتجر — اسحب لآخر الشريط</p>
+        </div>
+        <div class="strip" id="strip">
+          <figure><img loading="lazy" src="./assets/download/cards/star-1.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-2.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-3.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-4.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-5.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-6.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-7.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-8.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-9.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-10.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-11.webp" alt="كارت لاعب" width="340" height="458"></figure>
+          <figure><img loading="lazy" src="./assets/download/cards/star-12.webp" alt="كارت لاعب" width="340" height="458"></figure>
+        </div>
+        <div class="hint">+2000 كارت من كل الأجيال</div>
+      </div>
+    </section>
+
+    <section class="blk vidblk">
+      <div class="blk-in">
+        <div class="sec-head">
+          <h2>من جوه اللعبة</h2>
+          <p>السوق — لف على اللاعبين واشتري نجمك</p>
+        </div>
+        <div class="vid">
+          <video id="heroVid" src="./assets/download/clip-market.mp4" poster="./assets/download/poster-market.webp" muted loop playsinline preload="none" disablepictureinpicture></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="blk-in">
+        <div class="sec-head">
+          <h2>شوف اللعبة</h2>
+          <p>شاشات حقيقية من التطبيق — اسحب</p>
+        </div>
+        <div class="gallery">
+          <div class="shot"><img loading="lazy" src="./assets/download/site-match.webp" alt="ماتش"><span class="cap">ماتش — ضد الكمبيوتر أو أونلاين</span></div>
+          <div class="shot"><img loading="lazy" src="./assets/download/site-modes.webp" alt="طرق اللعب"><span class="cap">طرق اللعب — مباريات وبطولات</span></div>
+          <div class="shot"><img loading="lazy" src="./assets/download/site-lineup.webp" alt="التشكيلة"><span class="cap">التشكيلة — رتّب فريقك</span></div>
+          <div class="shot"><img loading="lazy" src="./assets/download/site-challenges.webp" alt="التحديات"><span class="cap">تحديات — نافس صحابك</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="blk-in">
+        <div class="sec-head">
+          <h2>أقوى ٦ كروت في اللعبة</h2>
+          <p>ميسي ٩٨ · رونالدو وبيليه ومارادونا ونيمار ورونالدينيو ٩٥</p>
+        </div>
+        <div class="top6"><picture>
+          <source media="(min-width: 760px)" srcset="./assets/download/top6-wide.webp" width="1200" height="251">
+          <img src="./assets/download/top6.webp" alt="أقوى ٦ كروت" width="900" height="1822" loading="lazy">
+        </picture></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="blk-in">
+        <div class="sec-head">
+          <h2>التثبيت في دقيقة</h2>
+          <p>بيتثبت من المتصفح — مفيش متجر</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3><span class="os">أندرويد</span> من Chrome</h3>
+            <p>النقط التلاتة <b>⋮</b> فوق ← <b>«تثبيت التطبيق»</b>، وبعدها افتحه من الشاشة الرئيسية.</p>
+          </div>
+          <div class="step">
+            <h3><span class="os">آيفون</span> من Safari</h3>
+            <p>زرار المشاركة <b>⬆️</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدها افتحه من الشاشة الرئيسية.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <span>© GG KORA</span>
+          <a href="./about.html">About us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <script>
     (function () {
       var deferred = null;
-      window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();
-        deferred = e;
-      });
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
       function go() {
         if (deferred) { deferred.prompt(); deferred = null; return; }
-        var el = document.getElementById("install");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        var s = document.getElementById("snap");
+        if (s) s.scrollTo({ top: s.scrollHeight, behavior: "smooth" });
       }
       ["dlBtn", "dlBtn2"].forEach(function (id) {
         var b = document.getElementById(id);
@@ -438,15 +450,13 @@
         if ("IntersectionObserver" in window) {
           new IntersectionObserver(function (es) {
             es.forEach(function (e) { if (e.isIntersecting) { vid.preload = "auto"; play(); } else { vid.pause(); } });
-          }, { threshold: 0.25 }).observe(vid);
+          }, { threshold: 0.3 }).observe(vid);
         } else { vid.preload = "auto"; play(); }
         vid.addEventListener("touchstart", play, { passive: true });
         vid.addEventListener("click", play);
       }
       if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("./sw.js").catch(function () { });
-        });
+        window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () { }); });
       }
     })();
   </script>
