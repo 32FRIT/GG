@@ -177,6 +177,8 @@
       return list.map(g => `<button class="star-keeper-pack-tile div-pack-tile" data-div-pack="${esc(g.pack)}"><span class="star-keeper-pack-tile-copy"><b>${esc(divisionPackLabel(g.pack))}</b><small>مكافأة موسم الديفيجن · اضغط للفتح</small></span></button>`).join("");
     }
     async function openDivisionPack(packId, button, opts) {
+      /* صوت الكشف جوه الضغطة نفسها (iOS) قبل أي await */
+      if (typeof ggRevealUnlock === "function") ggRevealUnlock();
       if (button) button.disabled = true;
       let opened = null;
       try { opened = await ggPackOpenRemote(packId); } catch (_) { opened = null; }
@@ -197,6 +199,9 @@
         if (!(opts && opts.noRerender)) renderPacksScreen();
         return;
       }
+      /* كشف الكارت (١٠ ثواني) على باك مكافأة الديفيجن */
+      try { if (typeof ggCardReveal === "function") await ggCardReveal(winner, { title: divisionPackLabel(packId) }); }
+      catch (revealError) { console.warn("Card reveal failed.", revealError); }
       const result = addPackPlayerToClub(winner);
       if (result === "full") openPackWinChoice({ player: winner, onDone: () => renderPacksScreen() });
       else toast(`كسبت ${winner.n} من ${divisionPackLabel(packId)}`);
@@ -531,6 +536,8 @@
       };
       ggPackSyncChances().then(() => ggPackRefreshCounters());
       $("buy-star-keeper-pack").onclick = async event => {
+        /* فتح صوت الكشف لازم يحصل جوه الضغطة نفسها (iOS) قبل أي await */
+        if (typeof ggRevealUnlock === "function") ggRevealUnlock();
         const eligible = availableStarKeeperPlayers(packPlayers);
         if (!freePackChances || !eligible.length) return;
         const button = event.currentTarget, back = $("bk");
@@ -570,6 +577,9 @@
         const count = $("keeper-opening-count"); if (count) count.textContent = String(freePackChances);
         button.textContent = "جاري فتح الحزمة…";
         await animateStarKeeperPackOpening(winner.n);
+        /* كشف الكارت (١٠ ثواني): بياخد الكارت اللي كسبه ويركبه على الأنيميشن */
+        try { if (typeof ggCardReveal === "function") await ggCardReveal(winner, { title: "كأس حارس النجوم" }); }
+        catch (revealError) { console.warn("Card reveal failed.", revealError); }
         const winnerCard = Array.from(app.querySelectorAll(".keeper-pack-row")).find(card => card.dataset.playerName === winner.n);
         if (winnerCard) { winnerCard.classList.add("is-owned"); winnerCard.insertAdjacentHTML("beforeend", `<span class="keeper-pack-owned-tag">فزت به</span>`) }
         const result = addWonKeeperToClub(winner);
@@ -675,6 +685,8 @@
       };
       ggPackSyncChances().then(() => ggPackRefreshCounters());
       $("open-pack").onclick = async event => {
+        /* فتح صوت الكشف لازم يحصل جوه الضغطة نفسها (iOS) قبل أي await */
+        if (typeof ggRevealUnlock === "function") ggRevealUnlock();
         const eligible = packEligiblePlayers(pack);
         if (!freePackChances || !eligible.length) return;
         const button = event.currentTarget, back = $("bk");
@@ -709,6 +721,9 @@
         const count = $("pack-opening-count"); if (count) count.textContent = String(freePackChances);
         button.textContent = "جاري فتح الحزمة…";
         await animateStarKeeperPackOpening(winner.n);
+        /* كشف الكارت (١٠ ثواني): نفس الأنيميشن على كارت الحزمة اللي كسبه */
+        try { if (typeof ggCardReveal === "function") await ggCardReveal(winner, { title: pack && pack.name }); }
+        catch (revealError) { console.warn("Card reveal failed.", revealError); }
         const winnerCard = Array.from(app.querySelectorAll(".keeper-pack-row")).find(card => card.dataset.playerName === winner.n);
         if (winnerCard) { winnerCard.classList.add("is-owned"); winnerCard.insertAdjacentHTML("beforeend", `<span class="keeper-pack-owned-tag">فزت به</span>`) }
         const result = addPackPlayerToClub(winner);

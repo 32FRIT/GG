@@ -355,6 +355,14 @@
        opts.hideNote: من غير سطر تحت الكارت خالص. */
     function showPlayersReveal(title, tierId, players, note, done, backLabel, opts) {
       const o = opts || {};
+      /* كشف الكارت الجديد (١٠ ثواني) لما يكون كارت واحد — باكات الشراء والهدايا.
+         الكشف القديم بيفضل شغال لأي كشف فيه أكتر من كارت، ولو ملف الكشف مش متحمّل. */
+      if (players && players.length === 1 && !o.legacyReveal && typeof window.ggCardReveal === "function") {
+        if (typeof window.ggRevealUnlock === "function") window.ggRevealUnlock();
+        window.ggCardReveal(players[0], { title: title, role: o.role })
+          .then(() => { if (typeof done === "function") done(); });
+        return;
+      }
       const tier = SP_TIERS[tierId];
       const head = `<div class="sp-title">${title}${o.hideTier ? "" : ` · <span class="${tier.cls}" style="padding:2px 8px;border-radius:8px;border:1px solid">${tier.name}</span>`}</div>`;
       const el = overlay(`${head}${revealCardHTML(backLabel)}`);
