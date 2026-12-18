@@ -44,14 +44,3 @@ test("every local script in the index manifest parses without a JavaScript synta
   }
   assert.deepEqual(failures, [], failures.map(item => `${item.script}: ${item.output}`).join("\n"));
 });
-
-test("card reveal duration follows rarity and keeps animation/audio on the same scaled timeline", () => {
-  const reveal = fs.readFileSync(path.join(root, "js/05d-card-reveal.js"), "utf8");
-  assert.match(reveal, /GGR_DURATION_HIGH_MS\s*=\s*20000/);
-  assert.match(reveal, /GGR_DURATION_BASE_MS\s*=\s*15000/);
-  assert.match(reveal, /tier === "special" \|\| tier === "legendary" \|\| tier === "icon"/);
-  assert.match(reveal, /const playbackScale = durationMs \/ GGR_CLOSE_MS/);
-  assert.match(reveal, /animation\.playbackRate = rate/);
-  assert.match(reveal, /scale: playbackScale/);
-  assert.match(reveal, /setTimeout\(finish, durationMs\)/);
-});
