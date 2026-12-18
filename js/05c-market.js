@@ -120,6 +120,9 @@
     }
 
     function buyMarketCoachLocal(coach, serverPaid) {
+      const club = guestProgress.club;
+      const price = coachPrice(coach);
+      if (!club) return toast("اختار تشكيلتك الأول");
       const target = marketContext.target;
       const oldName = target && target.replaceName;
       const oldCost = oldName ? club.assetCosts.coaches[oldName] : 0;
