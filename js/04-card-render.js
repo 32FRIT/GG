@@ -1978,6 +1978,61 @@
   width:auto !important;height:auto !important;max-width:9cqw !important;max-height:4.8% !important;
   object-fit:contain !important;border:0 !important;border-radius:0 !important;background:none !important;
   box-shadow:none !important;z-index:4 !important}
+/* ===== البرونز: الوش الجديد بتاع طارق (١٩ ديسمبر ٢٠٢٦) بنفس قواعد الجولد بالحرف =====
+   الفريم المطبوع في الوش (face-bronze.webp، ٧٠٠×٩٤٥) اتقاس بالبكسل على خط الدهبي:
+   شمال x=132، يمين x=245، فوق y=492، تحت y=562 → 18.86٪..35.0٪ أفقي و52.06٪..59.47٪ رأسي،
+   الداخل 113×70px، ومحوره الرأسي على 26.93٪.
+   التقييم 17.8cqw، المركز 6.9cqw/900، النادي 15.864cqw، والعلم جوّه الفريم مصغّر لحد ما يقعد جواه،
+   وشيبس المراكز البديلة بقيم الجولد بالحرف. مفيش صفيحة ولا خلفية وراهم ومفيش شعار دوري. */
+.fc.shield-card.r-bronze .shf-logos{position:absolute !important;left:0 !important;top:0 !important;
+  width:100% !important;height:100% !important;display:block !important;z-index:5 !important;
+  margin:0 !important;padding:0 !important;gap:0 !important;justify-content:flex-start !important}
+.fc.shield-card.r-bronze .shf-rating{left:26.93% !important;top:17.6% !important;
+  transform:translateX(-50%) !important;font-size:17.8cqw !important;line-height:.92 !important;
+  text-align:center !important;z-index:6 !important;background:none !important}
+.fc.shield-card.r-bronze .shf-pos{left:26.93% !important;top:30.8% !important;
+  transform:translateX(-50%) !important;font-size:6.9cqw !important;font-weight:900 !important;
+  text-align:center !important;white-space:nowrap !important;z-index:6 !important;background:none !important}
+.fc.shield-card.r-bronze .shf-logos .shf-club{position:absolute !important;
+  left:26.93% !important;top:37.797% !important;transform:translateX(-50%) !important;
+  width:15.864cqw !important;height:auto !important;max-width:none !important;max-height:none !important;
+  object-fit:contain !important;border:0 !important;border-radius:0 !important;background:none !important;
+  box-shadow:none !important;z-index:6 !important}
+.fc.shield-card.r-bronze .shf-logos .shf-flag{position:absolute !important;
+  left:26.93% !important;top:52.8% !important;transform:translateX(-50%) !important;
+  width:auto !important;height:auto !important;max-width:15.4cqw !important;max-height:5.9% !important;
+  object-fit:contain !important;border:0 !important;border-radius:.3cqw !important;background:none !important;
+  box-shadow:none !important;z-index:6 !important}
+.fc.shield-card.r-bronze .shf-logos .shf-league{display:none !important}
+/* الشيبس: وش البرونز أضيق من الجولد (حد الوش المطبوع عند ٨٩٪ من العرض مش ١٠٠٪)،
+   فنفس هامش الجولد البصري (٢٨px على ٧٠٠ = ٤٪) بيتقاس من حد الوش المطبوع: ٦٢٣ − ٢٨ = ٥٩٥ → right 15.0٪. */
+.fc.shield-card.r-bronze .shf-alts{left:auto !important;right:15.0% !important;top:25.53% !important;
+  align-items:flex-end !important;flex-direction:column !important;gap:.9cqw !important;z-index:7 !important}
+.fc.shield-card.r-bronze .shf-alts span{
+  width:13.2cqw !important;height:5.8cqw !important;min-width:0 !important;padding:0 !important;
+  border-radius:1cqw !important;background:rgba(5,7,10,.88) !important;background-image:none !important;
+  border:.2cqw solid rgba(233,204,136,.6) !important;
+  color:#fff !important;-webkit-text-fill-color:#fff !important;
+  font-size:4.3cqw !important;font-weight:800 !important;line-height:1 !important;letter-spacing:.03em !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;
+  box-shadow:0 .18cqw .5cqw rgba(0,0,0,.55) !important;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.6) !important}
+/* الاسم والأرقام على الوش الجديد: صفيحة البرونز المطبوعة أعلى من الجولد،
+   فالاسم بيتطلع فوقها، والأرقام بتقعد تحت التسميات المطبوعة (ATK/MID/DF/GK)
+   على نفس محاورها، والتسميات الصغيرة المكرّرة والفاصل بيتشالوا. */
+.fc.shield-card.r-bronze .shf-name{top:60.0% !important;left:6% !important;right:6% !important;
+  font-size:9.2cqw !important;color:#fff6d8 !important;
+  text-shadow:0 .2cqw .5cqw rgba(40,20,8,.55) !important}
+.fc.shield-card.r-bronze .shf-stats .st{top:76.4% !important;width:auto !important;
+  transform:translateX(-50%) !important;text-align:center !important;align-items:center !important}
+.fc.shield-card.r-bronze .shf-stats .st b{font-size:4.2cqw !important;color:#4a3210 !important;text-shadow:none !important}
+.fc.shield-card.r-bronze .shf-stats .st i{display:none !important}
+.fc.shield-card.r-bronze .shf-stats .st:nth-of-type(1){left:29.5% !important}
+.fc.shield-card.r-bronze .shf-stats .st:nth-of-type(2){left:44.9% !important}
+.fc.shield-card.r-bronze .shf-stats .st:nth-of-type(3){left:59.5% !important}
+.fc.shield-card.r-bronze .shf-stats .st:nth-of-type(4){left:73.1% !important}
+.fc.shield-card.r-bronze .shf-stats .sep{display:none !important}
+.fc.shield-card.r-bronze .shf-stats::before{display:none !important}
 `;
       document.head.appendChild(st);
     }
@@ -1997,6 +2052,17 @@
       const legend = x.rarity === "legendary" && !x.isIcon;
       const special = x.rarity === "special" && !x.isIcon;
       return !legend && !special && !bw && (x.rarity === "silver" || (!x.rarity && x.r >= 82 && x.r < 85));
+    }
+    /* كارت البرونز (طارق، ١٩ ديسمبر ٢٠٢٦): نفس تقسيم دروع الباكات — أي كارت مش
+       سيلفر/جولد/سبيشيال/لجند/أيقون وتقييمه أقل من ٨٢ هو برونز. */
+    function isBronzeFaceCard(x) {
+      if (!x) return false;
+      const bw = x.rarity === "icon" || x.isIcon;
+      const legend = x.rarity === "legendary" && !x.isIcon;
+      const special = x.rarity === "special" && !x.isIcon;
+      if (legend || special || bw) return false;
+      if (x.rarity === "silver" || x.rarity === "gold") return false;
+      return x.rarity === "bronze" || (!x.rarity && Number(x.r) < 82);
     }
     /* عيّنة الفضي على قالب الجولد الجديد (١٨ ديسمبر ٢٠٢٦): أربع كروت حقيقية بس،
        لحد ما طارق يشوف العيّنة ويوافق. بعد الموافقة القائمة بتتفضّى والباقي بيتحوّل. */
@@ -2051,7 +2117,8 @@
       const special = x.rarity === "special" && !x.isIcon;
       return legend ? SHIELD_FACE.legendary : special ? SHIELD_FACE.special
         : isSilverFaceCard(x) ? SHIELD_FACE.silver
-        : isGoldFaceCard(x) ? SHIELD_FACE.gold : SHIELD_FACE.hero;
+        : isGoldFaceCard(x) ? SHIELD_FACE.gold
+        : isBronzeFaceCard(x) ? SHIELD_FACE.bronze : SHIELD_FACE.hero;
     }
     /* تحميل مسبق لكروت الملعب: وش الكارت وصورة اللاعب بيبدأوا التحميل بدري، فالماتش ما يفتحش بكروت لسه بتجيب صورها. */
     function preloadCardFaces(players) {
@@ -2157,15 +2224,17 @@
       const goldFace = isGoldFaceCard(x);
       const goldArt = goldFace ? (GOLD_ART[x.n] || "") : "";
       const silverFace = isSilverFaceCard(x);
+      const bronzeFace = !iconFace && isBronzeFaceCard(x);
       const goldPath = goldFace || silverFace;
       /* الترتيب: لجندري → سبيشال → فضي → جولد → الهيرو العادي */
       const faceSrc = iconFace ? SHIELD_FACE.icon
         : legend ? SHIELD_FACE.legendary : special ? SHIELD_FACE.special
         : silverFace ? SHIELD_FACE.silver
-        : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
+        : goldFace ? SHIELD_FACE.gold
+        : bronzeFace ? SHIELD_FACE.bronze : SHIELD_FACE.hero;
       /* وشوف الجولد والسبيشال 700x945 (نفس نسبة كارت الدرع)، والهيرو 700x854 زي ما كان،
          ووش الأيقونة (قالب طارق) 700x1050 بنسبة 2:3 زي كارت اللاعب. */
-      const faceH = iconFace ? 945 : legend ? 945 : special ? 945 : goldPath ? 945 : 854;
+      const faceH = iconFace ? 945 : legend ? 945 : special ? 945 : goldPath ? 945 : bronzeFace ? 945 : 854;
       /* الطبقة العلوية (الفريم + الصفيحة) للجولد والفضي — الصورة بتعدّي ورا الصفيحة. */
       const faceTop = goldFace ? SHIELD_FACE_TOP.gold : silverFace ? SHIELD_FACE_TOP.silver : "";
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
@@ -2198,7 +2267,7 @@
       const goldPatchPos = slotPos ? slotPos.main : goldPrintedPos;
       const goldPatch = false; /* الجولد زي ما هو: الريندرر مش بيكتب أي حاجة فوق المطبوع */
       const goldPatchHTML = goldPatch ? `<div class="shf-patch"><b>${goldPatchRating}</b><i>${esc(goldPatchPos)}</i></div>` : "";
-      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
+      return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${bronzeFace ? "r-bronze" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${/market-player-card|pack-player-card/.test(String(cls || "")) ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_WIDE.has(x.n) ? " pe-wide" : ""}"${iconFitStyle(x)}><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   ${goldArt ? `<img class="shf-gold-art" src="${goldArt}" alt="" loading="eager" decoding="async" onload="this.parentNode&&this.parentNode.classList.add('has-gold-art')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.remove('has-gold-art')">` : ""}
