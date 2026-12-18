@@ -168,7 +168,8 @@
     .fact { flex: 1 1 0; text-align: center; padding: 0 4px; border-inline-start: 1px solid var(--line); min-width: 0 }
     .fact:first-child { border-inline-start: 0 }
     .fact span { display: block; color: rgba(144, 169, 156, .95); font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase }
-    .fact b.dev { font-size: 12.5px; letter-spacing: -.1px }
+    .fact .dev { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: -.1px; font-weight: 900; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; border-bottom: 1px solid rgba(245, 196, 81, .45); padding-bottom: 1px; -webkit-tap-highlight-color: transparent }
+    .fact .dev:active { opacity: .7 }
     .fact b { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 900; letter-spacing: -.2px; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     .playlink { text-align: center; color: var(--mu); font-size: 11.5px; font-weight: 700; text-decoration: none }
 
@@ -350,7 +351,7 @@
           <div class="fact"><span>السعر</span><b>مجاني</b></div>
           <div class="fact"><span>اللغة</span><b>عربي</b></div>
           <div class="fact"><span>اللعب</span><b>أونلاين</b></div>
-          <div class="fact"><span>المطور</span><b class="dev" id="devName" title="Tarik Mabrouk">Tarik Mabrouk</b></div><!-- رابط فيسبوك المطور يتحط هنا لما طارق يبعته -->
+          <div class="fact"><span>المطور</span><a class="dev" id="devName" href="https://www.facebook.com/tarik.mabrouq/" target="_blank" rel="noopener noreferrer" title="Tarik Mabrouk على فيسبوك">Tarik Mabrouk</a></div>
         </div>
         <a class="playlink" href="./game.html">أو العب في المتصفح من غير تحميل</a>
       </div>
