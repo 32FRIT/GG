@@ -413,6 +413,16 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 
   /* سطر واحد قصير: الجولة أو الريتينج، وشريط التقدم */
   function progressInfo(side) {
+    /* القسم بقى من الريتينج: السيرفر بيبعت المسافة للقسم اللي فوق */
+    if (side && side.next_at !== undefined) {
+      if (side.next_at === null) return { pct: 100, line: "القمة · قسم 1" };
+      const from = Number(side.band_from) || 0;
+      const to = Number(side.next_at) || 0;
+      const need = Math.max(0, Math.round(Number(side.rating_to_next) || 0));
+      const span = Math.max(1, to - from);
+      const pct = clamp(Math.round(100 * (span - need) / span), 0, 100);
+      return { pct, line: `محتاج <b dir="ltr">${need}</b> ريتينج للقسم <b dir="ltr">${side.next_division}</b>` };
+    }
     const d = side.division;
     if (d >= 4) {
       const need = CFG.PROMOTE_AT[d];
@@ -1062,11 +1072,13 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   let OPP_AS_PLAYER = false;
 
   function sideFromServer(r) {
-    return { division: r.division, rating: r.my_rating !== undefined ? r.my_rating : r.rating, round_matches: r.round_matches, round_points: r.round_points, stay_at: r.stay_at, need_points: r.need_points };
+    return { division: r.division, rating: r.my_rating !== undefined ? r.my_rating : r.rating, round_matches: r.round_matches, round_points: r.round_points, stay_at: r.stay_at, need_points: r.need_points,
+      next_at: r.next_at, next_division: r.next_division, rating_to_next: r.rating_to_next, band_from: r.band_from };
   }
   function rememberOnline(r) {
     const st = load();
-    st.on = { rating: r.my_rating !== undefined ? r.my_rating : r.rating, division: r.division, round_matches: r.round_matches, round_points: r.round_points, best_division: r.best_division, rank: r.rank, at: Date.now() };
+    st.on = { rating: r.my_rating !== undefined ? r.my_rating : r.rating, division: r.division, round_matches: r.round_matches, round_points: r.round_points, best_division: r.best_division, rank: r.rank, at: Date.now(),
+      next_at: r.next_at, next_division: r.next_division, rating_to_next: r.rating_to_next, band_from: r.band_from };
     save(st);
   }
   /* آخر نتيجة ماتش أونلاين (أو بديله) عشان تتعرض في تاب الأونلاين */
