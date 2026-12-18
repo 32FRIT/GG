@@ -5,6 +5,7 @@ on:
     paths:
       - "supabase/functions/gg-match/**"
       - "js/06b-coach.js"
+      - "js/05d-card-reveal.js"
       - "js/07d-division-server.js"
       - ".github/workflows/gg-match-tests.yml"
   pull_request:
