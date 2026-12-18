@@ -233,8 +233,6 @@
         var s = sessionFrom(json, username);
         if (!s) { var e = new Error("no_session"); e.code = "no_session"; throw e; }
         return claimAccount(s, username, mail).then(function () {
-          try { if (localStorage.getItem(INSTALL_SEEN_KEY) !== "1") localStorage.setItem(INSTALL_PENDING_KEY, "1"); } catch (e) { }
-          setTimeout(maybeShowInstallGuide, 2500);
           return s;
         }, function (err) {
           /* الاسم اتاخد في نفس اللحظة: بنقفل الجلسة عشان مايفضلش حساب من غير ملف */
@@ -1397,125 +1395,6 @@
   }
 
 
-  /* ---------- دليل تثبيت اللعبة على الموبايل ---------- */
-  /* ggcloud_ مش بيتزامن مع الحساب: التثبيت لكل جهاز. */
-  var INSTALL_SEEN_KEY = "ggcloud_install_seen_v1";
-  var INSTALL_PENDING_KEY = "ggcloud_install_pending_v1";
-  var installPrompt = null;
-  try {
-    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installPrompt = e; });
-    window.addEventListener("appinstalled", function () {
-      installPrompt = null;
-      try { localStorage.setItem(INSTALL_SEEN_KEY, "1"); localStorage.removeItem(INSTALL_PENDING_KEY); } catch (x) { }
-      closeInstallGuide();
-    });
-  } catch (e) { }
-
-  function installPlatform() {
-    var ua = navigator.userAgent || "";
-    if (/Android/i.test(ua)) return "android";
-    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
-    return "other";
-  }
-  function isStandalone() {
-    try {
-      return navigator.standalone === true || !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-    } catch (e) { return false; }
-  }
-  function closeInstallGuide() {
-    var old = document.querySelector("[data-ggc-install]");
-    if (old) old.remove();
-  }
-  function markInstallSeen() {
-    try { localStorage.setItem(INSTALL_SEEN_KEY, "1"); localStorage.removeItem(INSTALL_PENDING_KEY); } catch (e) { }
-  }
-  function installGuideSteps(which) {
-    if (which === "ios") {
-      var ua = navigator.userAgent || "";
-      var notSafari = /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
-      return {
-        note: notSafari ? "الخطوات دي لـ Safari. لو فاتح اللعبة من متصفح تاني، انسخ اللينك وافتحه في Safari الأول." : "",
-        steps: [
-          "افتح اللعبة في <b>Safari</b>.",
-          "دوس على زرار المشاركة <b>Share</b>. هتلاقيه في الشريط اللي تحت، أو جوه قايمة <b>…</b> جنب شريط العنوان.",
-          "انزل في القايمة ودوس <b>Add to Home Screen</b>. لو مش ظاهر، انزل لآخر القايمة ودوس <b>Edit Actions</b> وضيفه.",
-          "لو ظهر خيار <b>Open as Web App</b> سيبه شغّال، وبعدين دوس <b>Add</b>.",
-          "هتلاقي أيقونة GG على الشاشة الرئيسية. افتح اللعبة منها."
-        ]
-      };
-    }
-    return {
-      note: "",
-      steps: [
-        "افتح اللعبة في <b>Chrome</b>.",
-        "دوس على الثلاث نقط <b>⋮</b> (More) فوق عند شريط العنوان.",
-        "دوس <b>Install app</b> أو <b>Install and create shortcut</b> (الاسم بيختلف حسب نسخة Chrome). اختار التثبيت مش مجرد اختصار.",
-        "كمّل الرسايل اللي بتظهر ودوس <b>Install</b>.",
-        "هتلاقي GG بين تطبيقاتك. افتح اللعبة منها."
-      ]
-    };
-  }
-  function openInstallGuide(manual) {
-    if (document.querySelector("[data-ggc-install]")) return;
-    var detected = installPlatform();
-    var which = detected === "android" ? "android" : "ios";
-    var overlay = document.createElement("div");
-    overlay.className = "pick-overlay";
-    overlay.style.zIndex = "9000";
-    overlay.setAttribute("data-ggc-install", "");
-    function paint() {
-      var g = installGuideSteps(which);
-      var list = g.steps.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-      var native = which === "android" && installPrompt
-        ? '<button type="button" class="btn w" id="ggc-ig-native">ثبّت اللعبة دلوقتي</button>' : "";
-      overlay.innerHTML = '<div class="pick-dialog ggc-dialog ggc-ig" role="dialog" aria-modal="true">' +
-        "<h2>ثبّت اللعبة على موبايلك</h2>" +
-        "<p>تفتحها من أيقونة زي أي تطبيق، وبملء الشاشة.</p>" +
-        '<div class="ggc-ig-tabs">' +
-        '<button type="button" class="ggc-ig-tab' + (which === "ios" ? " on" : "") + '" data-ig="ios">آيفون (Safari)</button>' +
-        '<button type="button" class="ggc-ig-tab' + (which === "android" ? " on" : "") + '" data-ig="android">أندرويد (Chrome)</button></div>' +
-        (g.note ? '<div class="ggc-ig-note">' + g.note + "</div>" : "") +
-        (native ? "<p>تقدر تثبّتها بضغطة واحدة، أو اتبع الخطوات:</p>" : "") +
-        native +
-        '<ol class="ggc-ig-steps">' + list + "</ol>" +
-        '<div class="pick-actions"><button type="button" class="btn ' + (native ? "g" : "w") + '" id="ggc-ig-ok">فهمت</button></div></div>';
-      var tabs = overlay.querySelectorAll("[data-ig]");
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].onclick = function () { which = this.getAttribute("data-ig"); paint(); };
-      }
-      var ok = overlay.querySelector("#ggc-ig-ok");
-      if (ok) ok.onclick = function () { markInstallSeen(); closeInstallGuide(); };
-      var nb = overlay.querySelector("#ggc-ig-native");
-      if (nb) nb.onclick = function () {
-        var ev = installPrompt;
-        if (!ev || !ev.prompt) return;
-        installPrompt = null;
-        try {
-          ev.prompt();
-          if (ev.userChoice && ev.userChoice.then) {
-            ev.userChoice.then(function (c) { if (c && c.outcome === "accepted") { markInstallSeen(); closeInstallGuide(); } else paint(); });
-          }
-        } catch (e) { paint(); }
-      };
-    }
-    overlay.addEventListener("click", function (event) { if (event.target === overlay) { markInstallSeen(); closeInstallGuide(); } });
-    paint();
-    document.body.appendChild(overlay);
-  }
-  /* بيظهر مرة واحدة بس بعد إنشاء أول حساب على الموبايل، ومش لو اللعبة متثبّتة فعلاً. */
-  function maybeShowInstallGuide(tries) {
-    try {
-      if (localStorage.getItem(INSTALL_PENDING_KEY) !== "1" || localStorage.getItem(INSTALL_SEEN_KEY) === "1") return;
-    } catch (e) { return; }
-    if (isStandalone() || installPlatform() === "other") { markInstallSeen(); return; }
-    /* لو شاشة تحميل الصور لسه قدامه، نستنى لحد ما تخلص */
-    if (document.querySelector("[data-asset-progress], [data-ggc-dialog]") && (tries || 0) < 40) {
-      setTimeout(function () { maybeShowInstallGuide((tries || 0) + 1); }, 1500);
-      return;
-    }
-    openInstallGuide(false);
-  }
-
   /* ---------- شاشة الحساب ---------- */
   function openAccount() {
     try { if (typeof _origPush === "function") _origPush(ggAccountScreen); } catch (e) { }
@@ -1602,7 +1481,6 @@
       '<div class="ggc-err" id="ggc-err" hidden></div>' +
       (state.needsRelogin ? '<div class="ggc-note">الجلسة بقت قديمة والسحابة مش بتقبلها. اكتب الباسورد مرة واحدة بس في "دخول تاني" وهترجع المزامنة زي الأول. تقدمك على الجهاز مش هيضيع.</div>' +
         '<div class="ggc-account-actions"><button class="btn w" id="ggc-relogin">دخول تاني</button>' : '<div class="ggc-account-actions">') +
-      (isStandalone() ? "" : '<button class="btn g w" id="ggc-install">تثبيت اللعبة على الموبايل</button>') +
       '<button class="btn g w" id="ggc-passwd">تغيير الباسورد</button>' +
       '<button class="btn sell w ggc-logout" id="ggc-logout">تسجيل خروج</button>' +
       '</div>';
@@ -2276,8 +2154,6 @@
     var back = document.getElementById("ggc-back");
     if (back) back.onclick = function () { return navBack(screenHome); };
 
-    var installBtn = document.getElementById("ggc-install");
-    if (installBtn) installBtn.onclick = function () { openInstallGuide(true); };
     var copyBtn = document.getElementById("ggc-copy");
     if (copyBtn) copyBtn.onclick = function () {
       var id = (state.account && state.account.player_id) || "";
@@ -2453,7 +2329,6 @@
         new MutationObserver(function () { injectHomeButton(); }).observe(appNode, { childList: true });
       }
     } catch (e) { }
-    setTimeout(maybeShowInstallGuide, 3000);
     state.session = readSession();
     if (state.session) saveSession(state.session);
     notifyName();
