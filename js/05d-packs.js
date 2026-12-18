@@ -187,6 +187,8 @@
       }
       freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : freePackChances;
       savePackChances();
+      /* الفوز بيتسجل على السيرفر، وبنحفظه على الجهاز كمان عشان مايضيعش لو التشكيلة فاضية */
+      setPackPending(packId, opened.card_ref, true);
       const winner = await resolvePackWinner(opened.card_ref);
       if (!winner) { toast("اتفتح الباك والكارت اتسجل في حسابك · حدّث الصفحة"); return renderPacksScreen(); }
       const result = addPackPlayerToClub(winner);
