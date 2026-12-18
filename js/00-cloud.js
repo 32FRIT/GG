@@ -418,6 +418,7 @@
      بعد ما تحفظ نسخة منها كملف على الجهاز، والدالة على السيرفر بتتحقق من كل id
      في كتالوج الكروت قبل ما تضيفه. */
   var INV_SYNC_KEY = "gg_inv_sync_done_v1";
+  var INV_BACKUP_KEY = "gg_inv_backup_done_v1";
   function localCardMap() {
     var out = {};
     ["gg_owned_cards_v1", "gg_club_store_v1"].forEach(function (k) {
@@ -448,7 +449,7 @@
     var map = localCardMap(), n = Object.keys(map).length;
     if (!n) return;
     invSyncBusy = true;
-    backupCards(map);
+    try { if (localStorage.getItem(INV_BACKUP_KEY) !== "1") { backupCards(map); localStorage.setItem(INV_BACKUP_KEY, "1"); } } catch (e) { }
     api("/rest/v1/rpc/gg_inventory_sync", { method: "POST", body: { p_items: map }, token: s.access_token })
       .then(function (r) {
         invSyncBusy = false;
@@ -467,7 +468,7 @@
       runInventorySync();
       var done = false;
       try { done = localStorage.getItem(INV_SYNC_KEY) === "1"; } catch (e) { }
-      if (done || tries > 30) clearInterval(t);
+      if (done || tries >= 5) clearInterval(t);
     }, 4000);
   })();
   })();
