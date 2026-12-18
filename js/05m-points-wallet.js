@@ -167,6 +167,12 @@
     setTimeout(tick, 1500);
   })();
   window.addEventListener("online", () => { setTimeout(pull, 2500); });
+  /* اللاعب سايب اللعبة مفتوحة والمالك وافق من عنده: أول ما يرجع للتاب بنسحب الرصيدين */
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    try { pull(); } catch (_) { }
+    try { if (typeof window.ggWalletOwnerGrant === "function") window.ggWalletOwnerGrant(0); } catch (_) { }
+  });
 
   window.ggPointsWallet = { pull: pull, sync: afterChange, state: () => ({ server: serverPoints, queue: queue.slice(), missing: serverMissing }) };
 })();

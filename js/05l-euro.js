@@ -556,6 +556,10 @@
     const decide = async (id, next) => {
       try {
         await rpc("gg_euro_owner_decide", { p_id: id, p_status: next, p_note: "" });
+        /* الرصيد اللي اتزوّد لازم يبان على طول من غير reload: بنسحب المحفظتين
+           (اليورو والكوينز) بعد أي موافقة. */
+        try { if (typeof window.ggWalletOwnerGrant === "function") window.ggWalletOwnerGrant(0); } catch (_) { }
+        try { if (window.ggPointsWallet && typeof window.ggPointsWallet.pull === "function") window.ggPointsWallet.pull(); } catch (_) { }
         toastSafe(next === "approved" ? "اتضاف الرصيد ✓" : "اترفض");
         screenEuroRequests(st);
       } catch (_) { toastSafe("مش قادر أنفّذ القرار"); }
