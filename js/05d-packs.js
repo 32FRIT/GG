@@ -176,7 +176,7 @@
       if (!list.length) return "";
       return list.map(g => `<button class="star-keeper-pack-tile div-pack-tile" data-div-pack="${esc(g.pack)}"><span class="star-keeper-pack-tile-copy"><b>${esc(divisionPackLabel(g.pack))}</b><small>مكافأة موسم الديفيجن · اضغط للفتح</small></span></button>`).join("");
     }
-    async function openDivisionPack(packId, button) {
+    async function openDivisionPack(packId, button, opts) {
       if (button) button.disabled = true;
       let opened = null;
       try { opened = await ggPackOpenRemote(packId); } catch (_) { opened = null; }
@@ -192,8 +192,10 @@
       const result = addPackPlayerToClub(winner);
       if (result === "full") openPackWinChoice({ player: winner, onDone: () => renderPacksScreen() });
       else toast(`كسبت ${winner.n} من ${divisionPackLabel(packId)}`);
-      renderPacksScreen();
+      if (!(opts && opts.noRerender)) renderPacksScreen();
     }
+    /* بتتنادى من شاشة الليج بعد استلام مكافأة الموسم: الباك بيتفتح على طول */
+    window.ggPacksOpenDivision = openDivisionPack;
     function ggPackRefreshCounters() {
       const count = document.getElementById("keeper-opening-count") || document.getElementById("pack-opening-count");
       if (count) count.textContent = String(freePackChances);
