@@ -417,7 +417,7 @@
      السيرفر هو المرجع. المزامنة بترفع قايمة الكروت اللي على الجهاز مرة واحدة بس،
      بعد ما تحفظ نسخة منها كملف على الجهاز، والدالة على السيرفر بتتحقق من كل id
      في كتالوج الكروت قبل ما تضيفه. */
-  var INV_SYNC_KEY = "gg_inv_sync_done_v1";
+  var INV_SYNC_KEY = "gg_inv_sync_done_v2";
   var INV_BACKUP_KEY = "gg_inv_backup_done_v1";
   function localCardMap() {
     var out = {};
@@ -449,6 +449,7 @@
     var map = localCardMap(), n = Object.keys(map).length;
     if (!n) return;
     invSyncBusy = true;
+    try { console.log("[gg] inventory sync: uploading", n, "cards"); } catch (e) { }
     try { if (localStorage.getItem(INV_BACKUP_KEY) !== "1") { backupCards(map); localStorage.setItem(INV_BACKUP_KEY, "1"); } } catch (e) { }
     api("/rest/v1/rpc/gg_inventory_sync", { method: "POST", body: { p_items: map }, token: s.access_token })
       .then(function (r) {
