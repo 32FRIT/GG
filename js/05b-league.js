@@ -16,8 +16,8 @@
     PTS: { W: 3, D: 1, L: 0 },
     /* نقاط الترقية لكل ديفيجن من 10 لـ 4 */
     PROMOTE_AT: { 10: 18, 9: 18, 8: 18, 7: 18, 6: 20, 5: 20, 4: 20 },
-    /* ديفيجن 6 لـ 4 بس فيها نزول: أقل من REMAIN_AT بعد 10 مباريات */
-    REMAIN_AT: { 6: 10, 5: 10, 4: 10 },
+    /* النزول بالنقاط في 4-9: أقل من REMAIN_AT بعد 10 مباريات (والأرضية 9 بتمنع 9→10) */
+    REMAIN_AT: { 9: 10, 8: 10, 7: 10, 6: 10, 5: 10, 4: 10 },
     /* ديفيجن 3 لـ 1 بالريتينج */
     UP_RATING: { 3: 1300, 2: 1500 },
     DOWN_RATING: { 1: 1450, 2: 1250 },
@@ -26,10 +26,10 @@
     /* أرضيات الأمان: مفيش نزول تحت 9 / 6 / 3 في نفس المرحلة.
        الفلور بتاعة القسم = أقل قسم مسموح تنزل له من القسم ده. */
     SAFE_FLOOR: { 1: 3, 2: 3, 3: 3, 4: 6, 5: 6, 6: 6, 7: 9, 8: 9, 9: 9, 10: 10 },
-    /* مفيش حماية وسط الموسم للأقسام 1-3: النزول بالريتينج شغال من 1 و2 عادي (قرار طارق، 18 ديسمبر 2026) */
-    PROTECT_TOP3: false,
-    /* إعادة تعيين آخر الموسم حسب أعلى قسم وصله اللاعب (مش +3 من قسمه الحالي) */
-    RESET_TO: { 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 9, 8: 9, 9: 9, 10: 10 }
+    /* حماية الأقسام 1-3 وسط المرحلة: مفيش هبوط منهم خالص (eFootball v5.5.0، وطارق 18 ديسمبر 2026) */
+    PROTECT_TOP3: true,
+    /* إعادة تعيين آخر الموسم من أعلى قسم وصله (eFootball، قاعدة 12/6/2025) */
+    RESET_TO: { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 9, 9: 9, 10: 10 }
   };
 
   /* الهبوط مسموح بس لو مش بيعدّي أرضية الأمان */
@@ -114,11 +114,12 @@
     return { side: s, change, delta, before };
   }
 
-  /* نهاية الشهر (فيز جديدة): مفيش نزول — الموسم الجديد بيبدأ من القسم اللي خلص فيه،
-     والريتينج بيرجع نص المسافة لـ 1000 (قرار طارق، 18 ديسمبر 2026) */
+  /* نهاية المرحلة (28 يوم): الموسم الجديد بيبدأ من أعلى قسم وصله اللاعب في المرحلة،
+     والريتينج بيرجع نص المسافة لـ 1000 (eFootball، قاعدة 12/6/2025) */
   function phaseReset(prev) {
     const s = Object.assign(newSide(), JSON.parse(JSON.stringify(prev || {})));
-    s.division = clamp(Math.round(s.division) || 10, 1, 10);
+    const best = clamp(Math.min(clamp(Math.round(s.best_division) || s.division, 1, 10), clamp(Math.round(s.division) || 10, 1, 10)), 1, 10);
+    s.division = CFG.RESET_TO[best] || clamp(Math.round(s.division) || 10, 1, 10);
     s.round_matches = 0; s.round_points = 0;
     s.rating = Math.round(CFG.START_RATING + (s.rating - CFG.START_RATING) / 2);
     s.best_division = s.division;
@@ -549,7 +550,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       const rank = res && res.rank;
       const total = res && res.total;
       const list = rows.filter(Boolean).map(function (row, index) {
-        const isMe = meId && row.user_id === meId;
+        const isMe = row.is_me !== undefined ? !!row.is_me : !!(meId && row.user_id === meId);
         const uname = row.name ? String(row.name) : "";
         const nameHTML = uname
           ? `<b dir="auto">${esc2(uname)}</b>`
@@ -572,6 +573,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       const seasonLine = rank
         ? `<b>مركزك #${rank} من ${total || rows.length}</b>`
         : (se && !se.over ? `باقي ${se.daysLeft} يوم` : "خلص");
+      const bandNote = res && res.band === "from_division_3" ? `<div class="lg-legend">الترتيب من قسم 3 وطالع</div>` : "";
       const body = loading
         ? `<div class="lg-row"><span class="nm">بيتحمّل…</span></div>`
         : (list || `<div class="lg-row"><span class="nm">لسه مفيش لاعبين في الترتيب</span></div>`);
@@ -593,6 +595,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     <div class="lg-season"><b>موسم ${se ? se.index : 1} · كل اللاعبين</b><span>${seasonLine}</span></div>
     ${note ? `<div class="lg-note">${esc2(note)}</div>` : ""}
     ${claimBar}
+    ${bandNote}
     <div class="lg-thead"><span>#</span><span>اللاعب</span><span>الريت</span><span>الديفيجن</span></div>
     <div class="lg-board">${body}</div>
     ${pinned}
@@ -625,6 +628,19 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
         }).catch(function () { });
       }
     };
+    /* الترتيب من قسم 3 وطالع (eFootball): الدالة بتاعة السيرفر، وبعدها الترتيب القديم كاحتياطي */
+    if (loggedIn()) {
+      paint(null, null, true);
+      RPC("gg_division_leaderboard").then(function (r) {
+        if (r && r.status === "ok") return paint(r, null);
+        throw new Error("no_band");
+      }).catch(function () {
+        if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
+          window.ggDivisionServer.global().then(function (r) { paint(r, null); }, function () { paint(null, "السيرفر مش متاح دلوقتي"); });
+        } else paint(null, "الترتيب بيظهر لما تكون داخل بحسابك");
+      });
+      return;
+    }
     if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
       paint(null, null, true);
       window.ggDivisionServer.global().then(function (r) { paint(r, null); }, function () { paint(null, "السيرفر مش متاح دلوقتي"); });
