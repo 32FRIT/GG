@@ -1,0 +1,132 @@
+name: Unpack gold-art-v2 batch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unpack-gold-art-v2
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node for the asset manifest
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate, extract, and commit the approved gold batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            echo "Build attempt $attempt"
+            git fetch origin main
+            git reset --hard origin/main
+
+            gold_count=$(git ls-tree -r --name-only HEAD -- assets/custom-cards/gold-art-v2 | wc -l | tr -d ' ')
+            if [ "$gold_count" -eq 492 ] && \
+               [ ! -e gold-incoming/gold-art-v2-part1.zip ] && \
+               [ ! -e gold-incoming/gold-art-v2-part2.zip ] && \
+               [ ! -e gold-incoming/gold-art-v2-part3.zip ]; then
+              echo "The 492 gold-art-v2 images are already committed."
+              exit 0
+            fi
+            if [ "$gold_count" -ne 0 ]; then
+              echo "Refusing to replace a pre-existing partial gold-art-v2 directory ($gold_count files)."
+              exit 1
+            fi
+
+            for archive in \
+              gold-incoming/gold-art-v2-part1.zip \
+              gold-incoming/gold-art-v2-part2.zip \
+              gold-incoming/gold-art-v2-part3.zip; do
+              if [ ! -f "$archive" ]; then
+                echo "Required archive is missing: $archive"
+                exit 1
+              fi
+            done
+
+            rm -rf assets/custom-cards/gold-art-v2
+            python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import re
+          import zipfile
+
+          archives = [
+              (Path("gold-incoming/gold-art-v2-part1.zip"), 165),
+              (Path("gold-incoming/gold-art-v2-part2.zip"), 164),
+              (Path("gold-incoming/gold-art-v2-part3.zip"), 163),
+          ]
+          target = Path("assets/custom-cards/gold-art-v2")
+          expected_prefix = ("assets", "custom-cards", "gold-art-v2")
+          basename_pattern = re.compile(r"[a-z0-9-]+\.webp\Z")
+          seen = set()
+          total_bytes = 0
+
+          target.mkdir(parents=True, exist_ok=True)
+          for archive, expected_count in archives:
+              with zipfile.ZipFile(archive) as bundle:
+                  files = [entry for entry in bundle.infolist() if not entry.is_dir()]
+                  if len(files) != expected_count:
+                      raise SystemExit(f"Unexpected file count in {archive.name}")
+                  for entry in files:
+                      name = PurePosixPath(entry.filename)
+                      if name.is_absolute() or ".." in name.parts or "\\" in entry.filename:
+                          raise SystemExit(f"Unsafe archive path in {archive.name}")
+                      if name.parts[:3] != expected_prefix or len(name.parts) != 4:
+                          raise SystemExit(f"Unexpected archive path in {archive.name}")
+                      if name.suffix.lower() != ".webp" or not basename_pattern.fullmatch(name.name):
+                          raise SystemExit(f"Unexpected non-WebP filename in {archive.name}")
+                      if name.name in seen or " (2)" in name.name:
+                          raise SystemExit(f"Duplicate or suffixed filename in {archive.name}")
+                      if entry.file_size > 1_000_000:
+                          raise SystemExit(f"Unreasonably large WebP in {archive.name}")
+                      data = bundle.read(entry)
+                      if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+                          raise SystemExit(f"Invalid WebP data in {archive.name}")
+                      total_bytes += len(data)
+                      if total_bytes > 60_000_000:
+                          raise SystemExit("Unpacked batch exceeds the 60 MB safety limit")
+                      destination = target / name.name
+                      with destination.open("xb") as image:
+                          image.write(data)
+                      seen.add(name.name)
+
+          if len(seen) != 492:
+              raise SystemExit(f"Expected 492 unique WebPs, got {len(seen)}")
+          print(f"Validated and extracted {len(seen)} WebPs ({total_bytes} bytes).")
+          PY
+
+            node tools/build-manifest.mjs
+            git rm --quiet -- \
+              gold-incoming/gold-art-v2-part1.zip \
+              gold-incoming/gold-art-v2-part2.zip \
+              gold-incoming/gold-art-v2-part3.zip
+            git add -- assets/custom-cards/gold-art-v2 assets-manifest.json sw.js
+            git commit -m "Add gold-art-v2 player images"
+
+            if git push origin HEAD:main; then
+              echo "Gold-art-v2 images committed to main."
+              exit 0
+            fi
+            echo "Main moved during push; retrying from the latest main."
+            sleep 2
+          done
+
+          echo "Could not commit gold-art-v2 after 5 attempts."
+          exit 1
