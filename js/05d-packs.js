@@ -190,12 +190,39 @@
       /* الفوز بيتسجل على السيرفر، وبنحفظه على الجهاز كمان عشان مايضيعش لو التشكيلة فاضية */
       setPackPending(packId, opened.card_ref, true);
       const winner = await resolvePackWinner(opened.card_ref);
-      if (!winner) { toast("اتفتح الباك والكارت اتسجل في حسابك · حدّث الصفحة"); return renderPacksScreen(); }
+      if (!winner) {
+        /* الكارت مش في كتالوج الجهاز (كروت الباكات الخاصة لسه بتنزل): بنعرضه من بيانات السيرفر
+           نفسه — اسم وريتينج — بدل ما اللاعب يشوف «حدّث الصفحة» من غير كارت. */
+        showDivisionRewardCard(opened, packId);
+        if (!(opts && opts.noRerender)) renderPacksScreen();
+        return;
+      }
       const result = addPackPlayerToClub(winner);
       if (result === "full") openPackWinChoice({ player: winner, onDone: () => renderPacksScreen() });
       else toast(`كسبت ${winner.n} من ${divisionPackLabel(packId)}`);
       if (!(opts && opts.noRerender)) renderPacksScreen();
     }
+    /* كارت مكافأة الديفيجن لما الكارت نفسه لسه مش في كتالوج الجهاز */
+    function showDivisionRewardCard(opened, packId) {
+      const old = document.getElementById("div-pack-reveal");
+      if (old) old.remove();
+      const box = document.createElement("div");
+      box.id = "div-pack-reveal";
+      box.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(3,12,8,.78);backdrop-filter:blur(3px);padding:18px";
+      box.innerHTML = `<div style="width:100%;max-width:340px;background:linear-gradient(160deg,#123a26,#0a1f14);border:1px solid rgba(46,224,138,.55);border-radius:18px;padding:18px;text-align:center;color:#eafff5;font-weight:800">
+        <div style="font-size:12.5px;color:#9fb0a6">${esc(divisionPackLabel(packId))}</div>
+        <div style="margin-top:10px;font-size:26px;font-weight:900">${esc(opened.name || "كارت")}</div>
+        ${Number(opened.rating) ? `<div style="margin-top:6px;font-size:40px;font-weight:900;color:#2ee08a;direction:ltr">${Number(opened.rating)}</div>` : ""}
+        ${opened.featured ? `<div style="margin-top:4px;font-size:12px;color:#f5c542">كارت مميز</div>` : ""}
+        <div style="margin-top:10px;font-size:12px;color:#9fb0a6">الكارت اتسجل في حسابك وبيضاف لتشكيلتك</div>
+        <button type="button" id="div-reveal-ok" style="margin-top:14px;width:100%;padding:11px;border-radius:12px;border:0;background:#2ee08a;color:#06140d;font:inherit;font-weight:900">تمام</button>
+      </div>`;
+      document.body.appendChild(box);
+      const close = () => box.remove();
+      box.querySelector("#div-reveal-ok").onclick = close;
+      box.onclick = e => { if (e.target === box) close(); };
+    }
+
     /* بتتنادى من شاشة الليج بعد استلام مكافأة الموسم: الباك بيتفتح على طول */
     window.ggPacksOpenDivision = openDivisionPack;
     function ggPackRefreshCounters() {
