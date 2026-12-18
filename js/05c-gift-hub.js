@@ -68,8 +68,11 @@
         badge.textContent = count > 99 ? "99+" : String(count);
       }
       function refreshHeaderBadges() {
-        setBadge("home-notifs", unreadCount());
-        setBadge("home-gifts", giftsCount());
+        /* بادچ واحد بس على الهيدر: الهدايا (لو فيه حاجة تستلمها) وإلا الإشعارات.
+           الاتنين مع بعض كانوا بيطلعوا نفس الرقم مرتين على أيقونتين ورا بعض. */
+        const nGifts = giftsCount();
+        setBadge("home-gifts", nGifts);
+        setBadge("home-notifs", nGifts > 0 ? 0 : unreadCount());
         if (typeof hpRefreshDailyCard === "function") hpRefreshDailyCard();
         /* تحديث عداد فرص الحزم في زرار الرئيسية لو الشاشة الرئيسية مفتوحة */
         const packsBtn = $("home-packs");
@@ -263,7 +266,13 @@
         const giftTiles = pending.map(g => {
           const cfg = SlotPacks.SP_GROUPS[g];
           const tier = state[g].tier ? SlotPacks.SP_TIERS[state[g].tier] : null;
-          return `<button type="button" class="gg-gift-daily ready" data-gg-gift="${g}"><b>🎁 ${cfg.name}</b>${tier ? `<small>${tier.name} · جاهزة للفتح لما تفضّي خانة</small>` : ""}</button>`;
+          /* كل حزمة بتقول عدد اللاعبين اللي جواها + إنها مجانية،
+             عشان الصف مايبقاش اسم وإيموجي والمساحة فاضية */
+          let slots = 0;
+          try { slots = (SlotPacks._t && SlotPacks._t.slotCounts) ? SlotPacks._t.slotCounts(g).total : 0; } catch (_) { }
+          const sub = tier ? `${tier.name} · جاهزة للفتح لما تفضّي خانة`
+            : (slots > 0 ? `حزمة مجانية · ${slots} ${slots === 1 ? "لاعب" : "لاعبين"}` : "حزمة مجانية");
+          return `<button type="button" class="gg-gift-daily ready" data-gg-gift="${g}"><b>🎁 ${cfg.name}</b><small>${sub}</small></button>`;
         }).join("");
         const tourneys = tourneyPending();
         const tourneyTiles = tourneys.map(d => `<button type="button" class="gg-gift-daily ready" data-gg-tourney="${d.event}"><b>${d.icon} ${d.name}${d.count > 1 ? ` ×${d.count}` : ""}</b></button>`).join("");

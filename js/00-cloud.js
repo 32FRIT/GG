@@ -27,6 +27,26 @@
     "gg_device_backup_v1": 1
   };
   var LOCK_KEY = "ggcloud_refresh_lock_v1";   /* عشان تابين مايجدّدوش بنفس التوكن في نفس اللحظة */
+
+  /* تسجيل الخروج: أول حاجة بتحصل في التحميل الجديد هي مسح بيانات اللاعب المحلية،
+     قبل أي موديول تاني يقراها (المحفظة بتقرا localStorage وهي بتتحمل).
+     من غير كده الجهاز كان بيرجع ضيف بس شايل رصيد اللاعب اللي خرج. */
+  (function purgeOnBoot() {
+    try {
+      if (localStorage.getItem("gg_purge_on_boot_v1") !== "1") return;
+      localStorage.removeItem("gg_purge_on_boot_v1");
+      var ks = [], i;
+      for (i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i));
+      for (i = 0; i < ks.length; i++) {
+        var k = ks[i];
+        if (!k) continue;
+        if (k.indexOf("gg_") === 0 || k === "gg_device_backup_v1" ||
+            k === "ggcloud_last_user_v1" || k === "ggcloud_session_v1" || k === "ggcloud_refresh_lock_v1") {
+          try { localStorage.removeItem(k); } catch (e) { }
+        }
+      }
+    } catch (e) { }
+  })();
   var POLL_MS = 4000;
   var PUSH_DELAY = 1200;
   var MAX_BYTES = 600000;
@@ -128,6 +148,29 @@
     writeJSON(SESSION_KEY, s);
   }
   function clearSession() { state.session = null; state.ready = false; try { localStorage.removeItem(SESSION_KEY); } catch (e) { } notifyName(); }
+
+  /* تسجيل الخروج = الجهاز يرجع ضيف نضيف.
+     بنمسح كل بيانات اللاعب المحلية (الرصيد، التشكيلة، الديفيجن، الهدايا، الحزم،
+     آخر اسم، الجلسة) عشان محدش يفتح الجهاز يكمّل بحساب أو رصيد حد تاني. */
+  function purgePlayerState() {
+    try {
+      allKeys().forEach(function (k) {
+        /* gg_wallet_v1 مستثنى من مزامنة السحابة (SKIP) بس هو رصيد اللاعب، فلازم يتمسح هنا */
+        if (isGameKey(k) || k === "gg_wallet_v1" || k === "gg_device_backup_v1") { try { localStorage.removeItem(k); } catch (e) { } }
+      });
+      [SESSION_KEY, LAST_USER_KEY, LOCK_KEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { } });
+    } catch (e) { }
+    state.session = null; state.account = null; state.accountTried = false;
+    state.ready = false; state.pushedSig = ""; state.lastError = "";
+    state.needsRelogin = false; state.deadSince = 0;
+    try {
+      var meta = getMeta();
+      delete meta.accountId; delete meta.cloudSeen; delete meta.pushedSig; delete meta.pendingReset;
+      saveMeta(meta);
+    } catch (e) { }
+    notifyName();
+  }
+  window.ggPurgePlayerState = purgePlayerState;
 
   /* ---------- اسم اللاعب اللي بيتعرض في الهيدر ----------
      صف الحساب هو الحقيقة، وبعده الاسم المحفوظ في الجلسة. بيرجع "" معناها
@@ -2219,17 +2262,21 @@
     var outBtn = document.getElementById("ggc-logout");
     if (outBtn) outBtn.onclick = function () {
       dialog("تسجيل خروج؟",
-        ["تقدمك هيفضل محفوظ على الحساب في السحابة. اللي على الجهاز ده هيفضل زي ما هو كمان، فتقدر تلعب من غير حساب."],
+        ["تقدمك محفوظ على الحساب في السحابة. اللي على الجهاز ده هيتشال خالص (الرصيد والتشكيلة والديفيجن)، والجهاز هيرجع ضيف من الأول."],
         [{
           label: "تسجيل الخروج", kind: "w", run: function () {
             var s = state.session;
             clearSession();
+            purgePlayerState();
             paintBadge("guest");
             if (s && s.access_token) {
               api("/auth/v1/logout", { method: "POST", token: s.access_token }).catch(function () { });
             }
             safeToast("تم تسجيل الخروج");
-            ggAccountScreen();
+            /* إعادة تحميل = كل حالة اللعبة في الذاكرة تتصفّر معاها،
+               وأول حاجة في التحميل الجديد بتمسح أي أثر للاعب القديم. */
+            try { localStorage.setItem("gg_purge_on_boot_v1", "1"); } catch (e) { }
+            setTimeout(function () { try { location.reload(); } catch (e) { } }, 200);
           }
         }, { label: "إلغاء", kind: "g", run: function () { } }]);
     };

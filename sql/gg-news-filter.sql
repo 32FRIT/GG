@@ -204,10 +204,10 @@ begin
     if v_diff >= 3 then v_notable := true; v_reason := 'فرق أهداف'; end if;
     /* 2) ماتش كبير: الفريقين 80+ */
     if coalesce(v_ovr_a,0) >= 80 and coalesce(v_ovr_b,0) >= 80 then v_notable := true; v_reason := 'ماتش كبير'; end if;
-    /* 3) مفاجأة: فرق تقييم التشكيلتين 5+ والنتيجة ضد الترشيح */
-    if abs(coalesce(v_ovr_a,0) - coalesce(v_ovr_b,0)) >= 5
-       and ((coalesce(v_ovr_a,0) < coalesce(v_ovr_b,0) and new.gf > new.ga)
-         or (coalesce(v_ovr_a,0) > coalesce(v_ovr_b,0) and new.gf < new.ga)) then
+    /* 3) مفاجأة: لازم تقييم الفريقين معروف، فرقهم 5+، والنتيجة ضد الترشيح */
+    if coalesce(v_ovr_a,0) > 0 and coalesce(v_ovr_b,0) > 0
+       and abs(v_ovr_a - v_ovr_b) >= 5
+       and ((v_ovr_a < v_ovr_b and new.gf > new.ga) or (v_ovr_a > v_ovr_b and new.gf < new.ga)) then
       v_notable := true; v_reason := 'مفاجأة';
     end if;
     /* 4) تحرك ترتيب كبير: 20 نقطة تقييم أو أكتر في ماتش واحد */
