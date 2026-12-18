@@ -2,7 +2,7 @@
 /* شاشة شحن اليورو: باقات بـ GG Coins وباقات بالفلوس (تحويل محفظة + صورة).
    الأسعار كلها في EURO_CFG.packs تحت — مكان واحد بس.
    الطلبات بتتحفظ على السيرفر (gg_euro_requests) والصورة في مخزن gg-euro-shots،
-   والمالك بيراجعها من شاشة «طلبات شحن اليورو» جوه اللعبة. */
+   والمالك بيراجعها من لوحة المالك على جهازه — مفيش أي شاشة مالك جوه اللعبة. */
 (function () {
   "use strict";
 
@@ -76,12 +76,6 @@
 .eu-coin.gg{font-size:13px;letter-spacing:-.4px;text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .eu-grp{display:flex;align-items:center;gap:8px;margin:10px 0 7px;font-size:12.5px;font-weight:900;color:#cfe9db}
 .eu-grp::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,#ffe9a8,#d99a12)}
-.eu-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;margin:0 0 8px;border-radius:16px;border:1px solid rgba(214,196,128,.4);background:linear-gradient(160deg,rgba(24,66,48,.94),rgba(7,30,22,.96));color:var(--tx);font:inherit;text-align:right;position:relative}
-.eu-row-amt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.eu-row-amt b{font-size:17px;font-weight:900;color:#fff3c9;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-.eu-row-amt small{font-size:10.5px;color:#9fc7b4}
-.eu-row-go{flex:none;min-width:74px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.6);box-shadow:0 2px 7px rgba(0,0,0,.4)}
-.eu-row-go.low{color:#3a1f00;background:linear-gradient(180deg,#ffe08a,#e8a92a 60%,#c07d10)}
 .eu-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:4px 18px;font-size:10.5px;font-weight:900;color:#3a2a00;white-space:nowrap;background:linear-gradient(180deg,#fff3c9,#f0c14a 55%,#d89b00);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);box-shadow:0 5px 14px rgba(0,0,0,.55)}
 .eu-badge i{font-style:normal;font-size:9px;opacity:.85}
 .eu-note{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#8fb7a4;text-align:center}
@@ -140,10 +134,6 @@
 .eu-file-btn{flex:none;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:900;color:#04281a;background:linear-gradient(180deg,#8ef0b6,#2fa96c 60%,#127a4a);border:1px solid rgba(214,196,128,.55)}
 .eu-file-name{flex:1;min-width:0;font-size:11.5px;color:#9fc7b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eu-file-name.has{color:#bff5d6;font-weight:800}
-.eu-own[hidden]{display:none!important}
-.eu-row.has-badge{margin-top:12px}
-.eu-own{display:block;width:100%;margin:10px 0 0;padding:10px;border-radius:14px;border:1px dashed rgba(214,196,128,.5);background:rgba(10,34,24,.7);color:#ffe9a8;font:inherit;font-size:12px;font-weight:800}
-.eu-own-n{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:linear-gradient(180deg,#ffd76a,#c8892a);color:#2a1a04;font-size:11px;font-weight:900;vertical-align:middle}
 `;
     document.head.appendChild(st);
   }
@@ -229,7 +219,7 @@
   <div class="eu-deck" id="eu-deck">${packs.map(card).join("")}</div>
   <div class="eu-dots" id="eu-dots" dir="ltr"${isCoin ? ` style="margin:8px 0 0"` : ""}>${packs.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("")}</div>
   <p class="eu-note">التحويل على محفظة ${esc(EURO_CFG.walletNote)} — بعد التحويل ابعت صورة التحويل وكود حسابك.</p>
-  ${isCoin ? "" : `<button type="button" class="eu-own" id="eu-owner" hidden>طلبات شحن اليورو (مالك)</button>`}`;
+  `;
     $("eu-back").onclick = () => (typeof navBack === "function" ? navBack(typeof screenHome === "function" ? screenHome : null) : history.back());
     /* كروت الرصيد زراير: كارت الكوينز يفتح شحن الكوينز، وكارت اليورو يفتح شحن اليورو */
     app.querySelectorAll("[data-eu-bal]").forEach((b) => {
@@ -287,23 +277,6 @@
     deck.addEventListener("pointerup", finish);
     deck.addEventListener("pointercancel", finish);
     deck.addEventListener("pointerleave", finish);
-    /* زر المالك بيظهر بس لو السيرفر قال إن الحساب مالك */
-    if (!isCoin && token()) {
-      rpc("gg_is_owner", {}).then((ok) => {
-        if (ok === true) {
-          const b = $("eu-owner");
-          if (b) {
-            b.hidden = false;
-            b.onclick = () => screenEuroRequests();
-            /* المالك مش بيوصله إشعار، فالعدّاد على الزرار هو الإشارة إن فيه طلبات مستنية */
-            rpc("gg_euro_owner_list", { p_status: "pending" }).then((rows) => {
-              const n = Array.isArray(rows) ? rows.length : 0;
-              b.innerHTML = `طلبات شحن اليورو (مالك)${n ? ` <span class="eu-own-n">${n} مستنية</span>` : ""}`;
-            }).catch(() => { });
-          }
-        }
-      }).catch(() => { });
-    }
   }
   function screenEuroTopup() { return deckScreen("euro"); }
   function screenCoinTopup() { return deckScreen("coins"); }
@@ -389,16 +362,6 @@
     return path;
   }
 
-  async function signedShotUrl(path) {
-    const res = await fetch(`${CLOUD.url}/storage/v1/object/sign/${CLOUD.bucket}/${encodeURI(path)}`, {
-      method: "POST",
-      headers: { apikey: CLOUD.key, Authorization: "Bearer " + token(), "Content-Type": "application/json" },
-      body: JSON.stringify({ expiresIn: 3600 })
-    });
-    const j = await res.json().catch(() => null);
-    if (!res.ok || !j || !j.signedURL) return "";
-    return CLOUD.url + "/storage/v1" + j.signedURL;
-  }
 
   /* ---------- شيت التحويل: رقم المحفظة + كود الحساب + صورة التحويل ---------- */
   /* شيت الطلب: بيخدم طلبات اليورو (بالفلوس) وطلبات شحن الكوينز.
@@ -516,58 +479,6 @@
     openTransferSheet({ id: pack.id, kind: "coins", coins: pack.coins, priceLabel: pack.price || "", title: `شحن ${nf(pack.coins)} GG Coins` });
   };
 
-  const statusLabel = (st) => (st === "approved" ? "تمت" : st === "rejected" ? "مرفوض" : "مستني");
-
-  /* ---------- شاشة المالك: طلبات شحن اليورو ---------- */
-  async function screenEuroRequests(status) {
-    if (typeof _origPush === "function") _origPush(screenEuroRequests);
-    ensureStyle();
-    const st = status || "pending";
-    let rows = [];
-    try { rows = await rpc("gg_euro_owner_list", { p_status: st }); }
-    catch (err) { toastSafe("مش قادر أجيب الطلبات"); return; }
-    const list = Array.isArray(rows) ? rows : [];
-    app.innerHTML = `
-  <div class="eu-bg" aria-hidden="true"></div>
-  <div class="eu-head"><h1 class="eu-title">طلبات شحن اليورو</h1><button class="eu-back" id="eu-r-back" type="button">رجوع</button></div>
-  <div class="eu-grp">${st === "pending" ? "مستنية المراجعة" : st === "approved" ? "تمت الموافقة" : st === "rejected" ? "مرفوضة" : "كل الطلبات"} · ${list.length}</div>
-  ${list.length ? list.map((r) => `<div class="eu-row" style="flex-direction:column;align-items:stretch;gap:6px" data-eu-req="${esc(r.id)}">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="eu-row-amt"><b>${r.kind === "coins" ? nf(r.coins) + " GG Coins" : money(r.euro)}</b><small><b style="color:#eafff3">${esc(r.username || "لاعب")}</b> · ${esc(r.player_id || "")}</small><small>${r.kind === "coins" ? "شحن كوينز" : "تحويل يورو"} · ${esc(r.price_label || "")}</small></span>
-        <span class="eu-row-go" style="min-width:auto">${esc(statusLabel(r.status))}</span>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${r.note ? `<span class="eu-badge" style="position:static">${esc(r.note)}</span>` : ""}
-      </div>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <button type="button" class="eu-back" data-eu-shot="${esc(r.shot_path || "")}" style="padding:6px 10px;font-size:11px">صورة التحويل</button>
-        ${r.status === "pending" ? `<button type="button" class="eu-row-go" data-eu-ok="${esc(r.id)}">موافقة</button>
-        <button type="button" class="eu-row-go low" data-eu-no="${esc(r.id)}">رفض</button>` : ""}
-      </div>
-    </div>`).join("") : `<p class="eu-note">مفيش طلبات هنا.</p>`}`;
-    $("eu-r-back").onclick = () => screenEuroTopup();
-    app.querySelectorAll("[data-eu-shot]").forEach((b) => {
-      b.onclick = async () => {
-        const p = b.dataset.euShot;
-        if (!p) { toastSafe("مفيش صورة"); return; }
-        const url = await signedShotUrl(p);
-        if (url) window.open(url, "_blank"); else toastSafe("مش قادر أفتح الصورة");
-      };
-    });
-    const decide = async (id, next) => {
-      try {
-        await rpc("gg_euro_owner_decide", { p_id: id, p_status: next, p_note: "" });
-        /* الرصيد اللي اتزوّد لازم يبان على طول من غير reload: بنسحب المحفظتين
-           (اليورو والكوينز) بعد أي موافقة. */
-        try { if (typeof window.ggWalletOwnerGrant === "function") window.ggWalletOwnerGrant(0); } catch (_) { }
-        try { if (window.ggPointsWallet && typeof window.ggPointsWallet.pull === "function") window.ggPointsWallet.pull(); } catch (_) { }
-        toastSafe(next === "approved" ? "اتضاف الرصيد ✓" : "اترفض");
-        screenEuroRequests(st);
-      } catch (_) { toastSafe("مش قادر أنفّذ القرار"); }
-    };
-    app.querySelectorAll("[data-eu-ok]").forEach((b) => { b.onclick = () => decide(b.dataset.euOk, "approved"); });
-    app.querySelectorAll("[data-eu-no]").forEach((b) => { b.onclick = () => decide(b.dataset.euNo, "rejected"); });
-  }
-  window.screenEuroRequests = screenEuroRequests;
 
   /* ---------- مدخل شحن الكوينز: الرصة الجديدة هي الصفحة الرسمية ---------- */
   /* الصفحة القديمة (screenTopup في 05f) اتشالت خلاص — كل الأزرار بتنده window.screenTopup */
