@@ -692,16 +692,16 @@
       "custom-sergio-busquets-1b6owk6-pack": "assets/custom-cards/photo/sergio-busquets-pack.webp",
       "custom-xavi-hernandez-8dwr8wa": "assets/custom-cards/photo/xavi-hernandez.webp",
       "custom-xavi-hernandez-8dwr8wa-pack": "assets/custom-cards/photo/xavi-hernandez-pack.webp",
-      "Ashley Cole": "assets/custom-cards/photo/ashley-cole.webp",
-      "Bobby Charlton": "assets/custom-cards/photo/bobby-charlton.webp",
-      "Gerd Müller": "assets/custom-cards/photo/gerd-muller.webp",
-      "Cafu": "assets/custom-cards/photo/cafu.webp",
+      "Ashley Cole": "assets/custom-cards/photo/ashley-cole-v2.webp",
+      "Bobby Charlton": "assets/custom-cards/photo/bobby-charlton-v3.webp",
+      "Gerd Müller": "assets/custom-cards/photo/gerd-muller-v2.webp",
+      "Cafu": "assets/custom-cards/photo/cafu-v14.webp",
       "Carlos Alberto": "assets/custom-cards/photo/carlos-alberto.webp",
       "Franco Baresi": "assets/custom-cards/photo/franco-baresi.webp",
       "Marco van Basten": "assets/custom-cards/photo/marco-van-basten.webp",
       "Oliver Kahn": "assets/custom-cards/photo/oliver-kahn.webp",
       "Sergio Ramos": "assets/custom-cards/photo/sergio-ramos.webp",
-      "Roberto Baggio": "assets/custom-cards/photo/roberto-baggio.webp",
+      "Roberto Baggio": "assets/custom-cards/photo/roberto-baggio-v2.webp",
       "Cha Bum Kun": "assets/custom-cards/photo/cha-bum-kun.webp",
       "Pepe": "assets/custom-cards/photo/pepe.webp",
       "Roberto Carlos": "assets/custom-cards/photo/roberto-carlos.webp",
@@ -711,8 +711,8 @@
       "Alessandro Del Piero": "assets/custom-cards/photo/alessandro-del-piero.webp",
       "Andrea Pirlo": "assets/custom-cards/photo/andrea-pirlo.webp",
       "Bobby Moore": "assets/custom-cards/photo/bobby-moore.webp",
-      "Iker Casillas": "assets/custom-cards/photo/iker-casillas.webp",
-      "Dennis Bergkamp": "assets/custom-cards/photo/dennis-bergkamp.webp",
+      "Iker Casillas": "assets/custom-cards/photo/iker-casillas-v2.webp",
+      "Dennis Bergkamp": "assets/custom-cards/photo/dennis-bergkamp-v3.webp",
       "George Best": "assets/custom-cards/photo/george-best.webp",
       "Ricardo Kaká": "assets/custom-cards/photo/ricardo-kaka.webp",
       "Kenny Dalglish": "assets/custom-cards/photo/kenny-dalglish.webp",
@@ -723,7 +723,7 @@
       "Rivellino": "assets/custom-cards/photo/rivellino.webp",
       "Toni Kroos": "assets/custom-cards/photo/toni-kroos.webp",
       "Wayne Rooney": "assets/custom-cards/photo/wayne-rooney.webp",
-      "Alan Shearer": "assets/custom-cards/photo/alan-shearer.webp",
+      "Alan Shearer": "assets/custom-cards/photo/alan-shearer-v3.webp",
       "Andriy Shevchenko": "assets/custom-cards/photo/andriy-shevchenko.webp",
       "Fabio Cannavaro": "assets/custom-cards/photo/fabio-cannavaro.webp",
       "Carles Puyol": "assets/custom-cards/photo/carles-puyol.webp",
@@ -774,11 +774,11 @@
       "Petr Čech": "assets/custom-cards/photo/petr-cech.webp",
       "Raphaël Varane": "assets/custom-cards/photo/raphael-varane.webp",
       "Robin van Persie": "assets/custom-cards/photo/robin-van-persie.webp",
-      "Steven Gerrard": "assets/custom-cards/photo/steven-gerrard.webp",
+      "Steven Gerrard": "assets/custom-cards/photo/steven-gerrard-v2.webp",
       "Claude Makélélé": "assets/custom-cards/photo/claude-madelele.webp",
       "Fernando Torres": "assets/custom-cards/photo/fernando-torres.webp",
       "Ian Rush": "assets/custom-cards/photo/ian-rush.webp",
-      "Robert Pirès": "assets/custom-cards/photo/robert-pires.webp",
+      "Robert Pirès": "assets/custom-cards/photo/robert-pires-v2.webp",
       "Gennaro Gattuso": "assets/custom-cards/photo/gennaro-gattuso.webp",
       "Michaël Essien": "assets/custom-cards/photo/michael-essien.webp",
       "Dunga": "assets/custom-cards/photo/dunga.webp",
@@ -793,7 +793,7 @@
       "Hernán Crespo": "assets/custom-cards/photo/hernan-crespo.webp",
       "Ian Wright": "assets/custom-cards/photo/ian-wright.webp",
       "Cesc Fàbregas": "assets/custom-cards/photo/cesc-fabregas.webp",
-      "Arjen Robben": "assets/custom-cards/photo/arjen-robben.webp",
+      "Arjen Robben": "assets/custom-cards/photo/arjen-robben-v3.webp",
       "Davor Šuker": "assets/custom-cards/photo/davor-suker.webp",
       "Ahmed Hassan": "assets/custom-cards/photo/ahmed-hassan.webp",
       "David Silva": "assets/custom-cards/photo/david-silva.webp",
@@ -843,7 +843,7 @@
     /* قميص فاتح تحت الوش بيلوح كلوح أبيض على الملعب الغامق: تظليل بسيط للصدر */
     const SHIELD_PHOTO_DIM = new Set(["Pelé"]);
     /* صور خلفيتها مش شفافة (استاد/أرضية): بنلاشي الحواف عشان ما يبانش مستطيل الصورة */
-    const SHIELD_PHOTO_EDGE = new Set(["Garrincha", "Ashley Cole", "Alessandro Nesta", "Bobby Moore", "George Best", "Alan Shearer", "Didier Drogba", "Emilio Butragueño", "Gabriel Batistuta", "Marcel Desailly", "Franck Ribéry", "Juan Román Riquelme", "Maicon", "Emmanuel Petit", "Sol Campbell", "George Weah", "Wesley Sneijder", "Jay-Jay Okocha", "Jürgen Klinsmann"]);
+    const SHIELD_PHOTO_EDGE = new Set(["Garrincha", "Ashley Cole", "Alessandro Nesta", "Bobby Moore", "George Best", "Didier Drogba", "Emilio Butragueño", "Gabriel Batistuta", "Marcel Desailly", "Franck Ribéry", "Juan Román Riquelme", "Maicon", "Emmanuel Petit", "Sol Campbell", "George Weah", "Wesley Sneijder", "Jay-Jay Okocha", "Jürgen Klinsmann"]);
     /* صور فيها حاجة زيادة على الحافة (قميص/جوانتي) بنقطعها ببيضاوي ناعم في الكورنر */
     const SHIELD_PHOTO_SOFT = new Set(["Kenny Dalglish"]);
     /* ===== خريطة قصّ صورة كارت الأيقونة — قالب طارق (16 ديسمبر 2026) =====
@@ -1156,7 +1156,7 @@
       gold: "assets/card-faces/face-gold-v2.webp",
       special: "assets/card-faces/face-special-cut.webp",
       legendary: "assets/card-faces/face-legendary.webp",
-      icon: "assets/card-faces/face-icon-v2.webp"
+      icon: "assets/card-faces/face-icon-v27.webp"
     };
     /* طبقة الفريم العلوية لكارت الجولد: الحدود + اللوجو + شريط «جولد» + الصفيحة،
        ووسطها شفاف عشان صورة اللاعب تعدّي ورا الشريط والصفيحة. */
@@ -1211,8 +1211,14 @@
 /* كارت الأيقونة على قالب طارق (16 ديسمبر 2026): شباك الصورة بعرض الكارت تقريبًا،
    وحوافه السفلية مقطوعة بنفس شكل شريط الاسم المحروق في القالب (وسط أعلى وأكتاف مايلة). */
 .fc.shield-card.r-icon{border-radius:6.14% / 4.1%}
-.fc.shield-card.r-icon .shf-photo{left:6.35%;width:87.5%;top:4.2%;height:79.6%;
-  clip-path:polygon(0 0,100% 0,100% 100%,83.7% 100%,80.2% 95.6%,19.2% 95.6%,15.9% 100%,0 100%)}
+.fc.shield-card.r-icon .shf-photo{left:40.5% !important;width:43% !important;top:6% !important;height:63% !important;
+  overflow:hidden !important;z-index:4;background:none !important;box-shadow:none !important;border:0 !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 74%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,rgba(0,0,0,.45) 86%,transparent 100%) !important;
+  -webkit-mask-composite:source-in !important;
+  mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 74%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,rgba(0,0,0,.45) 86%,transparent 100%) !important;
+  mask-composite:intersect !important;
+  -webkit-mask-repeat:no-repeat !important;mask-repeat:no-repeat !important;
+  -webkit-mask-size:100% 100% !important;mask-size:100% 100% !important}
 /* صور من غير خلفية شفافة: تلاشي بيضاوي على الحواف بدل مستطيل باين */
 .fc.shield-card.r-icon .shf-photo.pe-edge{-webkit-mask-image:radial-gradient(ellipse 80% 94% at 50% 38%,#000 60%,transparent 100%),linear-gradient(to bottom,#000 0 96%,transparent 100%);
   mask-image:radial-gradient(ellipse 80% 94% at 50% 38%,#000 60%,transparent 100%),linear-gradient(to bottom,#000 0 96%,transparent 100%);
@@ -1348,6 +1354,139 @@
    على العمود الشمال تحت المركز — نفس المقاس والموضع اللي اتوافق عليه في العرض. */
 .fc.shield-card.r-icon .shf-iconic{position:absolute;left:15%;top:37.797%;width:15.864cqw;
   transform:translateX(-50%);z-index:9;pointer-events:none;display:block}
+/* ===== كارت الأيقون الجديد (تصميم طاريك، ١٧ ديسمبر ٢٠٢٦) =====
+   درع عاجي بتشققات دهبية وحدود دهبية، الصورة طالعة فوق الحد شوية، التقييم والمركز
+   والشارة والعلم على عمود شمال، والمراكز البديلة شرايط غامقة يمين. */
+.fc.shield-card.r-icon{background:transparent;border:0;overflow:visible;border-radius:0}
+.fc.shield-card.r-icon .shf-face{width:100%;height:auto;display:block}
+.fc.shield-card.r-icon .shf-photo{left:19%;width:66%;top:-1.5%;height:66%;overflow:visible}
+.fc.shield-card.r-icon .shf-photo img{filter:grayscale(1) contrast(1.03)}
+.fc.shield-card.r-icon .shf-rating{left:13%;top:11%;font-size:15.5cqw;color:#4a3a12;font-weight:900;
+  text-shadow:none;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.fc.shield-card.r-icon .shf-pos{left:15.5%;top:26.5%;font-size:8.6cqw;color:#4a3a12;font-weight:800;
+  transform:translateX(-50%);text-align:center;text-shadow:none;background:none;border:0;padding:0}
+.fc.shield-card.r-icon .shf-iconic{left:15.5%;top:33%;width:18%;transform:translateX(-50%);z-index:6}
+.fc.shield-card.r-icon .shf-logos{left:15.5%;top:50.5%;transform:translateX(-50%);gap:0;z-index:5}
+.fc.shield-card.r-icon .shf-logos .shf-flag{width:16cqw;height:10.4cqw;border-radius:.6cqw;
+  border:.28cqw solid #fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.22);object-fit:cover}
+.fc.shield-card.r-icon .shf-alts{left:auto;right:6.5%;top:19%;flex-direction:column;align-items:flex-end;gap:1.1cqw}
+.fc.shield-card.r-icon .shf-alts span{width:14.6cqw;height:6.2cqw;min-width:0;padding:0;border-radius:1cqw;
+  background:#16241b;color:#f6ecd2;font-size:4.4cqw;font-weight:800;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.28)}
+.fc.shield-card.r-icon .shf-alts span+span::before{content:none;display:none}
+.fc.shield-card.r-icon .shf-name{top:63.5%;left:11%;right:11%;font-size:8.4cqw;font-weight:900;
+  color:#4a3a12;text-transform:uppercase;letter-spacing:.01em;text-shadow:none;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.fc.shield-card.r-icon .shf-name.len-2{font-size:7.6cqw}
+.fc.shield-card.r-icon .shf-name.len-3{font-size:6.4cqw}
+.fc.shield-card.r-icon .shf-stats .st{top:71.5%;flex-direction:column;align-items:center;gap:.2cqw}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:8.6cqw;color:#4a3a12;font-weight:800;text-shadow:none;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.fc.shield-card.r-icon .shf-stats .st i{font-size:5.2cqw;color:#6b5c34;order:-1;letter-spacing:.02em;
+  text-shadow:none;font-weight:700}
+.fc.shield-card.r-icon .shf-stats::before{display:none}
+.fc.shield-card.r-icon .shf-stats .sep{display:none}
+.fc.shield-card.r-icon .shf-tab{display:none}
+.fc.shield-card.r-icon .shf-band{display:none !important}
+/* ضبط تاني بعد أول رندر: الصورة على يمين الكارت، التقييم غامق ومش متغطي،
+   والاسم والصف الأرقام جوه حدود الدرع. */
+.fc.shield-card.r-icon .shf-photo{left:32%;width:56%;top:3%;height:61%}
+.fc.shield-card.r-icon .shf-rating{left:12.5% !important;top:11% !important;font-size:15.4cqw !important;z-index:8;
+  background:linear-gradient(180deg,#6f5828 0%,#45341b 55%,#2b2111 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent !important}
+.fc.shield-card.r-icon .shf-pos{left:17% !important;top:26.6% !important;font-size:7.2cqw !important;z-index:8}
+.fc.shield-card.r-icon .shf-iconic{left:15.5% !important;top:33.5% !important;width:17% !important;z-index:7}
+.fc.shield-card.r-icon .shf-logos{left:15.5% !important;top:50.5% !important;z-index:6}
+.fc.shield-card.r-icon .shf-name{top:66.5% !important;left:14% !important;right:14% !important;
+  font-size:9.4cqw !important;z-index:8}
+.fc.shield-card.r-icon .shf-stats{left:13% !important;right:13% !important;z-index:8}
+.fc.shield-card.r-icon .shf-stats .st{top:75% !important}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:8cqw !important}
+.fc.shield-card.r-icon .shf-stats .st i{font-size:5cqw !important}
+.fc.shield-card.r-icon .shf-alts{top:17% !important;right:7% !important;z-index:8}
+/* التصميم الجديد: قالب تاريك نفسه كخلفية كاملة (926×1120)، وكل موضع تحت ده مقيس
+   من صورته image-8ccecc18.png كنسبة من أبعاد الكارت — مش بالتقدير. */
+.fc.shield-card.r-icon{aspect-ratio:926/1120;height:auto !important;overflow:visible !important}
+.fc.shield-card.r-icon .shf-photo.pe-dim::after{display:none !important}
+.fc.shield-card.r-icon .shf-photo{left:40.5% !important;width:43% !important;top:6% !important;height:63% !important;
+  overflow:hidden !important;z-index:4;background:none !important;box-shadow:none !important;border:0 !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 74%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,rgba(0,0,0,.45) 86%,transparent 100%) !important;
+  -webkit-mask-composite:source-in !important;
+  mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 74%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,rgba(0,0,0,.45) 86%,transparent 100%) !important;
+  mask-composite:intersect !important;
+  -webkit-mask-repeat:no-repeat !important;mask-repeat:no-repeat !important;
+  -webkit-mask-size:100% 100% !important;mask-size:100% 100% !important}
+.fc.shield-card.r-icon .shf-photo.pe-wide{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,rgba(0,0,0,.45) 86%,transparent 100%) !important;
+  -webkit-mask-composite:source-in !important;
+  mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,rgba(0,0,0,.45) 86%,transparent 100%) !important;
+  mask-composite:intersect !important;
+  -webkit-mask-size:100% 100% !important;mask-size:100% 100% !important}
+.fc.shield-card.r-icon .shf-photo img{width:100% !important;height:auto !important;left:0 !important;top:0 !important;
+  filter:grayscale(1) contrast(1.2) brightness(1.06) !important;mix-blend-mode:normal !important;opacity:1 !important;
+  transform-origin:0 0 !important;transform:translate(var(--tx,0%),var(--ty,0%)) scale(var(--s,1)) !important}
+.fc.shield-card.r-icon .shf-rating{left:15.5% !important;top:13.9% !important;font-size:12.4cqw !important;line-height:1 !important;z-index:6;
+  background:linear-gradient(180deg,#7a6229 0%,#4a3a17 55%,#2c2311 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent !important}
+.fc.shield-card.r-icon .shf-pos{left:15.5% !important;top:22.6% !important;font-size:7.6cqw !important;z-index:6;
+  color:#4a3a12 !important;text-align:left !important;transform:none !important}
+.fc.shield-card.r-icon .shf-iconic-img{display:block;position:absolute;left:19.87%;top:33.75%;width:15.77%;z-index:9;pointer-events:none}
+.fc.shield-card.r-icon .shf-iconic{display:block !important;position:absolute;left:13% !important;top:33% !important;
+  width:13.5cqw !important;transform:none !important;z-index:9 !important}
+/* العلم: مقاسه ونسبته من تصميمه 146×97 بكسل = 15.8cqw × 10.5cqw، عند 19.7% / 51.7% */
+.fc.shield-card.r-icon .shf-logos{left:19.52% !important;top:52.86% !important;transform:none !important;z-index:5}
+.fc.shield-card.r-icon .shf-logos .shf-flag{width:15.72cqw !important;height:9.05cqw !important;border-radius:.35cqw !important;
+  border:0 !important;box-shadow:none !important;object-fit:cover}
+/* الاسم على شريط الاسم الفاتح (y 0.545–0.629 في تصميمه) */
+.fc.shield-card.r-icon .shf-name{top:61.5% !important;left:12% !important;right:12% !important;font-size:8.2cqw !important;z-index:6;
+  color:#3f3315 !important;text-shadow:none !important}
+/* الأرقام: مراكز الأعمدة في تصميمه 0.294 / 0.450 / 0.601 / 0.735 من العرض */
+.fc.shield-card.r-icon .shf-stats{left:22.05% !important;right:19.15% !important;z-index:6}
+/* الاسم الطويل: تصغير تدريجي بدل ما يطلع بره الشريط */
+/* المراكز البديلة: العمود يتظبط لوحده لما يبقى فيه مراكز كتير (١ + N) */
+.fc.shield-card.r-icon .shf-alts{gap:min(1.6cqw,calc(9cqw / var(--an,2))) !important}
+.fc.shield-card.r-icon .shf-alts span{height:min(6.5cqw,calc(40cqw / var(--an,2))) !important;
+  font-size:min(3.8cqw,calc(23cqw / var(--an,2))) !important}
+/* حجم خط الاسم: مقيس لكل اسم على حدة من عرض النص الحقيقي (٨٨٪ من خانته) */
+.fc.shield-card.r-icon .shf-name{font-size:var(--nfs,9.24cqw) !important}
+.fc.shield-card.r-icon .shf-stats .st{top:78.5% !important;height:auto !important;width:25% !important;display:flex !important;
+  flex-direction:column !important;align-items:center !important;gap:1.5cqw !important;text-align:center !important}
+.fc.shield-card.r-icon .shf-stats .st i{order:1 !important}
+.fc.shield-card.r-icon .shf-stats .st b{order:2 !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(1){left:0 !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(2){left:25% !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(3){left:50% !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(4){left:75% !important}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:7cqw !important;color:#4a3a17 !important}
+.fc.shield-card.r-icon .shf-stats .st i{display:block !important;font-size:4.5cqw !important;font-weight:800 !important;
+  color:#6a5526 !important;letter-spacing:.02em !important;font-style:normal !important;line-height:1 !important}
+/* المراكز البديلة: مربعات 98×60 و99×61 و101×63 بكسل، مسافة 15–16 بكسل */
+.fc.shield-card.r-icon .shf-alts{top:22.7% !important;right:auto !important;left:80.5% !important;
+  flex-direction:column;align-items:flex-start;gap:1.6cqw;z-index:7}
+.fc.shield-card.r-icon .shf-alts span{width:10.6cqw !important;height:6.5cqw !important;min-width:0;padding:0;border-radius:1cqw;
+  background:#12100c;color:#f4e7c6;font-size:3.8cqw;font-weight:800;display:flex;align-items:center;justify-content:center;
+  border:.15cqw solid rgba(210,170,80,.55);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.35)}
+.fc.shield-card.r-icon .shf-alts span+span::before{content:none;display:none}
+/* ضبط المقاسات من قياس الإنك في صورته: ارتفاع حبر الاسم 0.063 من الطول،
+   التسميات 0.036، الأرقام 0.046، وأعمدة الأرقام على 0.295 / 0.450 / 0.603 / 0.737 */
+.fc.shield-card.r-icon .shf-name{top:64.0% !important;font-size:9.24cqw !important}
+.fc.shield-card.r-icon .shf-stats .st b{font-size:7.41cqw !important}
+.fc.shield-card.r-icon .shf-stats .st i{display:none !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(1){left:12.96% !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(2){left:38.84% !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(3){left:63.64% !important}
+.fc.shield-card.r-icon .shf-stats .st:nth-of-type(4){left:86.96% !important}
+.fc.shield-card.r-icon .shf-logos{left:19.5% !important;top:52.9% !important}
+/* خط تصميمه مضغوط: بنضغط عرض النص بدل ما نكبّر الخط عشان يفضل بنفس ارتفاعه ومش يطلع برة الدرع */
+.fc.shield-card.r-icon .shf-name{font-size:8.6cqw !important;transform:scaleX(.82) !important;transform-origin:50% 50% !important;white-space:nowrap !important}
+.fc.shield-card.r-icon .shf-rating{left:19.9% !important;top:15.8% !important;font-size:14.9cqw !important;
+  transform:scaleX(.86) !important;transform-origin:left center !important}
+.fc.shield-card.r-icon .shf-pos{left:19.5% !important;top:26.2% !important;font-size:9.7cqw !important;width:15.4cqw !important;
+  transform:scaleX(.8) !important;transform-origin:center center !important;text-align:center !important}
+.fc.shield-card.r-icon .shf-photo img{-webkit-mask-image:linear-gradient(to bottom,#000 0 76%,rgba(0,0,0,.55) 90%,transparent 100%) !important;
+  mask-image:linear-gradient(to bottom,#000 0 76%,rgba(0,0,0,.55) 90%,transparent 100%) !important}
 .fc.shield-card.r-legendary .shf-logos{left:0;right:0;top:78.8%;justify-content:center;gap:.9cqw;align-items:center}
 .fc.shield-card.r-legendary .shf-logos img{height:4.0cqw;width:4.4cqw;object-fit:contain;
   background:#eef2f7;border:.16cqw solid #c8a95f;border-radius:.9cqw;padding:.35cqw;
@@ -1469,8 +1608,8 @@
 .fc.shield-card.r-gold .shf-photo img{width:98%;left:1%;top:7.5%;
   /* فيد خفيف على آخر ٧٪ من حافة الصورة تحت وعلى اليمين — الحافتين الحادين بيقفلوا الصورة
      ويبانوا كخط على الذهبي (طارق، ١٧ ديسمبر ٢٠٢٦). مفيش أي جزء من الصورة بيتشال، بيتلاشى بس. */
-  -webkit-mask-image:linear-gradient(180deg,#000 93%,rgba(0,0,0,0) 100%),linear-gradient(90deg,#000 93%,rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(180deg,#000 93%,rgba(0,0,0,0) 100%),linear-gradient(90deg,#000 93%,rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 11%,#000 89%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#000 0,#000 88%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 11%,#000 89%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#000 0,#000 88%,rgba(0,0,0,0) 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 .fc.shield-card.r-gold .shf-face-top{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 /* المراكز البديلة على الجولد في نفس مكان كارت الأيقون بالظبط: عمود على اليمين تحت لوجو GG،
@@ -1522,6 +1661,8 @@
 .fc.shield-card.r-icon .shf-stats .st{top:auto;bottom:4.4%}
 .fc.shield-card.r-gold .shf-stats .sep,
 .fc.shield-card.r-icon .shf-stats .sep{top:auto;bottom:5.2%;height:5.6%}
+/* حجم خط الاسم: مقيس لكل اسم على حدة من عرض النص الحقيقي (٨٨٪ من خانته) — آخر قاعدة عشان تكسب */
+.fc.shield-card.r-icon .shf-name{font-size:var(--nfs,9.24cqw) !important}
 `;
       document.head.appendChild(st);
     }
@@ -1544,11 +1685,46 @@
     }
     /* شارة الأيقون: درع ذهبي بكلمة Icon مكان النجمة (تصميم A اللي اختاره طاريك).
        SVG مباشرة عشان تفضل حادة في كل المقاسات، ومفيش أي ملف جديد للتحميل. */
-    const SHIELD_ICONIC_BADGE = `<svg class="shf-iconic" viewBox="0 0 100 116" aria-hidden="true">
-  <path d="M6 6 H94 V64 L50 110 L6 64 Z" fill="#f3c64f" stroke="#8a6a1a" stroke-width="4"/>
-  <path d="M14 14 H86 V61 L50 100 L14 61 Z" fill="#12201a"/>
-  <text x="50" y="53" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
-    font-size="32" font-weight="800" letter-spacing="0.2" fill="#ffdf8a">Icon</text>
+    /* شارة الأيقون الجديدة (تصميم طاريك، ١٧ ديسمبر ٢٠٢٦): درع فضي-ذهبي فيه ٣ نجوم
+       وكلمة ICON وإكليل غار. SVG عشان تفضل حادة في كل المقاسات. */
+    /* كارت الأيقون بيعرض اسم العيلة بس (زي التصميم: MARADONA)، وباقي الأنواع بالاسم الكامل. */
+    function iconDisplayName(full) {
+      const parts = String(full || "").trim().split(/\s+/);
+      return parts.length > 1 ? parts[parts.length - 1] : String(full || "");
+    }
+    /* شارة الأيقون (تصميم طاريك، ١٧ ديسمبر ٢٠٢٦): درع فيه ٣ نجوم + كلمة ICON
+       + إكليل غار على الجانبين. SVG عشان تفضل حادة في كل المقاسات. */
+    const SHIELD_ICONIC_BADGE = `<svg class="shf-iconic" viewBox="0 0 160 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="icb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefdf9"/><stop offset="45%" stop-color="#efe8d7"/>
+      <stop offset="100%" stop-color="#cdc2a6"/>
+    </linearGradient>
+    <linearGradient id="icg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d59a"/><stop offset="100%" stop-color="#b99a4e"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 12 H130 V118 Q130 156 80 178 Q30 156 30 118 Z" fill="url(#icb)" stroke="url(#icg)" stroke-width="7"/>
+  <path d="M40 22 H120 V116 Q120 148 80 166 Q40 148 40 116 Z" fill="none" stroke="#cfc4a9" stroke-width="2.5"/>
+  <g fill="#8b805f">
+    <path d="M80 30 l5 11 12 1.5 -8.5 8.5 2.5 12 -11 -6 -11 6 2.5 -12 -8.5 -8.5 12 -1.5z"/>
+    <path d="M58 48 l4 8 9 1 -6.5 6.5 2 9 -8.5 -4.5 -8.5 4.5 2 -9 -6.5 -6.5 9 -1z"/>
+    <path d="M102 48 l4 8 9 1 -6.5 6.5 2 9 -8.5 -4.5 -8.5 4.5 2 -9 -6.5 -6.5 9 -1z"/>
+  </g>
+  <text x="80" y="126" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+    font-size="34" font-weight="800" letter-spacing="0.5" fill="#6f6549">ICON</text>
+  <g stroke="#7d7256" stroke-width="4.5" fill="none" stroke-linecap="round">
+    <path d="M30 132 q-16 14 -12 34 q14 -4 22 -18"/>
+    <path d="M130 132 q16 14 12 34 q-14 -4 -22 -18"/>
+  </g>
+  <g fill="#7d7256">
+    <ellipse cx="22" cy="140" rx="7" ry="4.5" transform="rotate(-35 22 140)"/>
+    <ellipse cx="18" cy="154" rx="7" ry="4.5" transform="rotate(-20 18 154)"/>
+    <ellipse cx="24" cy="166" rx="6.5" ry="4.2" transform="rotate(-5 24 166)"/>
+    <ellipse cx="138" cy="140" rx="7" ry="4.5" transform="rotate(35 138 140)"/>
+    <ellipse cx="142" cy="154" rx="7" ry="4.5" transform="rotate(20 142 154)"/>
+    <ellipse cx="136" cy="166" rx="6.5" ry="4.2" transform="rotate(5 136 166)"/>
+  </g>
 </svg>`;
     /* وش الكارت من نفس الداتا اللي الرسم بيستخدمها، عشان التحميل المسبق يطلب نفس الملف اللي الكارت هيرسمه. */
     function shieldFaceSrcOf(x) {
@@ -1653,7 +1829,9 @@
          والنص تحت التقييم = المركز الأساسي. الاتنين مقصودين يختلفوا، مش باج. */
       /* كارت الأيقون بيعرض كل المراكز البديلة في عمود واحد تحت اللوجو (طارق، ١٧ ديسمبر ٢٠٢٦)؛
          باقي الكروت زي ما هي — ٣ بالكتير. */
-      const altList = iconFace ? altsRaw : altsRaw.slice(0, 3);
+      /* كارت الأيقون: العمود يبدأ بالمركز الأساسي وبعده البدائل (قرار طارق، ٤:٥٠ م)
+         — عدد المربعات = ١ + عدد البدائل. */
+      const altList = iconFace ? [mainPos].concat(altsRaw.filter(a => a && a !== mainPos)) : altsRaw.slice(0, 3);
       /* وش الكارت: اللجندري وشه البنفسجي/الذهبي، والجولد وشه الدهبي الجديد (تصميم طارق،
          15 ديسمبر 2026: زوايا مدببة وشرايط لمعان واستاد بعرض الكارت)، والباقي وش الهيرو. */
       const legend = x.rarity === "legendary" && !x.isIcon;
@@ -1668,13 +1846,13 @@
         : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
       /* وشوف الجولد والسبيشال 700x945 (نفس نسبة كارت الدرع)، والهيرو 700x854 زي ما كان،
          ووش الأيقونة (قالب طارق) 700x1050 بنسبة 2:3 زي كارت اللاعب. */
-      const faceH = iconFace ? 1050 : (goldPath || special) ? 945 : 854;
+      const faceH = iconFace ? 846 : (goldPath || special) ? 945 : 854;
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
       const st0 = cardStatsOf(x);
       /* الأرقام الأربعة بترتيب ATK · MID · DEF · GK على كل الأوشة (طارق، ١٧ ديسمبر ٢٠٢٦).
          الترتيب جاي من cardStatsOf (atk,mid,def,gk) فمفيش أي إعادة ترتيب هنا. */
       const st = st0;
-      const stLabels = ["ATK", "MID", "DEF", "GK"];
+      const stLabels = iconFace ? ["ATK", "MID", "DF", "GK"] : ["ATK", "MID", "DEF", "GK"];
       /* هندسة صف الأرقام: أربع خانات متساوية العرض، والشرطات التلاتة على حدود الخانات بالظبط،
          ومركز كل «رقم + تسمية» في نص خانته. mid = منتصف الصف، cell = عرض الخانة، لكل وش قيمه. */
       const stGeom = iconFace ? { mid: 51, cell: 22.2 }
@@ -1694,20 +1872,25 @@
       const leagueFile = (!bw && (legend || goldPath || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${/market-player-card|pack-player-card/.test(String(cls || "")) ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
-  ${photo ? `<div class="shf-photo${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}"><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
+  ${photo ? `<div class="shf-photo${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_WIDE.has(x.n) ? " pe-wide" : ""}"${iconFitStyle(x)}><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   ${SHIELD_FACE_TOP.gold && goldFace ? `<img class="shf-face-top" src="${SHIELD_FACE_TOP.gold}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" width="700" height="945">` : ""}
   <b class="shf-rating">${slotRatingShown === null ? x.r : slotRatingShown}</b>
   <div class="shf-pos${slotWrong ? " is-wrong" : ""}"${slotWarn ? ` aria-label="${escAttr(mainPos)} · مركز غير مناسب"` : ""}><span class="shf-pos-w">${esc(mainPos)}</span></div>
-  ${altList.length ? `<div class="shf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
+  ${altList.length ? `<div class="shf-alts" style="--an:${altList.length}">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-band"></div>
   ${iconFace ? `<div class="shf-tab"><img src="assets/card-faces/notch-word.png" alt=""></div>` : ""}
-  <div class="shf-name${x.n.length > 19 ? " len-3" : x.n.length > 14 ? " len-2" : ""}">${esc(x.n)}</div>
+  <div class="shf-name${(iconFace ? iconDisplayName(x.n) : x.n).length > 19 ? " len-3" : (iconFace ? iconDisplayName(x.n) : x.n).length > 14 ? " len-2" : ""}"${iconFace ? iconNameFit(x.n) : ""}>${esc(iconFace ? iconDisplayName(x.n) : x.n)}</div>
   ${statsHTML}
-  ${bw ? SHIELD_ICONIC_BADGE : ""}
+  ${iconFace ? "" : (bw ? SHIELD_ICONIC_BADGE : "")}
   ${goldFace ? `${clubFile ? `<img class="shf-crest-g" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${flag ? `<img class="shf-flag-g" src="assets/flags-badge/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}` : `<div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp"${legend ? ` style="${logoH(`assets/flags/${flag}.webp`)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" style="${logoH(leagueFile)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}"${legend ? ` style="${logoH(clubFile)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>`}
 </div>`;
     }
 
+const SHIELD_PHOTO_WIDE = new Set(["Carles Puyol", "Andrea Pirlo", "Ashley Cole", "Gabriel Batistuta", "Gerd Müller", "Iker Casillas", "Kenny Dalglish", "Mario Kempes", "Robert Pirès", "Roberto Baggio", "Ruud Gullit", "Sergio Ramos", "Steven Gerrard"]);
+const ICON_PHOTO_FIT = {"Adriano": {"s": 1.738, "tx": -43.4, "ty": 28.0}, "Ahmed Hassan": {"s": 1.404, "tx": -25.4, "ty": 14.0}, "Alan Shearer": {"s": 1.524, "tx": -29.7, "ty": -1.3}, "Alessandro Del Piero": {"s": 0.926, "tx": -1.6, "ty": 24.7}, "Alessandro Nesta": {"s": 1.378, "tx": -24.5, "ty": 38.4}, "Alfredo Di Stéfano": {"s": 1.323, "tx": -25.1, "ty": 21.7}, "Andrea Pirlo": {"s": 1.322, "tx": -15.2, "ty": 29.4}, "Andriy Shevchenko": {"s": 1.632, "tx": -52.2, "ty": 20.1}, "Arjen Robben": {"s": 1.121, "tx": 14.9, "ty": 19.2}, "Ashley Cole": {"s": 1.32, "tx": -0.8, "ty": 22.7}, "Bobby Charlton": {"s": 1.615, "tx": -34.9, "ty": 21.2}, "Bobby Moore": {"s": 1.444, "tx": -23.5, "ty": 18.8}, "Cafu": {"s": 0.88, "tx": -8.3, "ty": 22.0}, "Carles Puyol": {"s": 1.739, "tx": -18.3, "ty": 15.0}, "Carlos Alberto": {"s": 1.393, "tx": -24.1, "ty": 21.7}, "Carlos Tévez": {"s": 1.301, "tx": -8.1, "ty": 30.2}, "Cesc Fàbregas": {"s": 1.233, "tx": -17.1, "ty": 24.7}, "Cha Bum Kun": {"s": 1.574, "tx": -24.1, "ty": 26.1}, "Clarence Seedorf": {"s": 1.185, "tx": -8.8, "ty": 35.3}, "Claude Makélélé": {"s": 1.154, "tx": -12.4, "ty": 37.9}, "Dani Alves": {"s": 1.132, "tx": -9.7, "ty": 29.7}, "David Beckham": {"s": 1.341, "tx": -19.0, "ty": 18.5}, "David Villa": {"s": 1.272, "tx": -27.7, "ty": 18.0}, "Davor Šuker": {"s": 1.254, "tx": -18.8, "ty": 22.3}, "Deco": {"s": 1.078, "tx": -4.7, "ty": 25.6}, "Dennis Bergkamp": {"s": 0.899, "tx": 6.8, "ty": 27.7}, "Didier Drogba": {"s": 1.179, "tx": -13.5, "ty": 24.3}, "Diego Armando Maradona": {"s": 0.947, "tx": -1.6, "ty": 37.0}, "Dunga": {"s": 1.175, "tx": -13.6, "ty": 23.9}, "Eden Hazard": {"s": 1.139, "tx": -2.8, "ty": 27.0}, "Edgar Davids": {"s": 1.089, "tx": -8.1, "ty": 30.1}, "Edwin van der Sar": {"s": 1.472, "tx": -13.3, "ty": -5.0}, "Emilio Butragueño": {"s": 1.217, "tx": -10.1, "ty": 18.6}, "Emmanuel Petit": {"s": 1.413, "tx": -27.4, "ty": 24.9}, "Eric Cantona": {"s": 1.278, "tx": -25.4, "ty": 29.9}, "Essam El Hadary": {"s": 1.241, "tx": -18.9, "ty": 13.6}, "Eusébio": {"s": 1.141, "tx": -8.8, "ty": 33.1}, "Fabio Cannavaro": {"s": 1.201, "tx": -13.1, "ty": 33.3}, "Ferenc Puskás": {"s": 0.631, "tx": 20.0, "ty": 17.5}, "Fernando Hierro": {"s": 1.007, "tx": -1.1, "ty": 28.0}, "Fernando Torres": {"s": 1.341, "tx": -37.8, "ty": 14.7}, "Francesco Totti": {"s": 1.351, "tx": -23.6, "ty": 26.6}, "Franck Ribéry": {"s": 1.146, "tx": -8.7, "ty": 26.3}, "Franco Baresi": {"s": 1.461, "tx": -19.8, "ty": 17.4}, "Frank Lampard": {"s": 1.276, "tx": -14.2, "ty": 28.4}, "Frank Rijkaard": {"s": 1.366, "tx": -20.0, "ty": 11.0}, "Franz Beckenbauer": {"s": 1.1, "tx": -4.1, "ty": 31.6}, "Gabriel Batistuta": {"s": 1.456, "tx": -7.6, "ty": 11.7}, "Gareth Bale": {"s": 1.208, "tx": -12.9, "ty": 13.0}, "Garrincha": {"s": 1.799, "tx": -11.5, "ty": 10.6}, "Gennaro Gattuso": {"s": 0.932, "tx": -21.5, "ty": 18.9}, "Geoff Hurst": {"s": 1.315, "tx": -19.4, "ty": 12.5}, "George Best": {"s": 0.902, "tx": -3.2, "ty": 26.6}, "George Weah": {"s": 1.14, "tx": -12.8, "ty": 22.5}, "Gerard Piqué": {"s": 1.247, "tx": 11.7, "ty": 17.9}, "Gerd Müller": {"s": 1.195, "tx": -11.9, "ty": 22.1}, "Gheorghe Hagi": {"s": 1.146, "tx": -10.7, "ty": 30.4}, "Gianluca Zambrotta": {"s": 1.246, "tx": -13.8, "ty": 30.5}, "Gianluigi Buffon": {"s": 2.053, "tx": -67.1, "ty": 22.9}, "Giorgio Chiellini": {"s": 1.058, "tx": -2.0, "ty": 23.0}, "Gonzalo Higuaín": {"s": 1.108, "tx": -9.6, "ty": 34.0}, "Hernán Crespo": {"s": 1.326, "tx": -19.2, "ty": 24.6}, "Hossam Hassan": {"s": 1.05, "tx": -4.9, "ty": 33.9}, "Hristo Stoichkov": {"s": 1.344, "tx": -27.3, "ty": 33.1}, "Hugo Lloris": {"s": 1.019, "tx": -5.2, "ty": 39.5}, "Hugo Sánchez": {"s": 1.135, "tx": -7.3, "ty": 23.5}, "Iago Aspas": {"s": 1.72, "tx": -38.8, "ty": 51.6}, "Ian Rush": {"s": 0.957, "tx": -5.6, "ty": 20.1}, "Ian Wright": {"s": 0.955, "tx": -0.2, "ty": 28.5}, "Iker Casillas": {"s": 1.14, "tx": -9.0, "ty": 14.1}, "Iniesta": {"s": 1.563, "tx": -29.1, "ty": 31.6}, "Ivan Rakitić": {"s": 1.189, "tx": -39.7, "ty": 18.1}, "Jairzinho": {"s": 1.342, "tx": -17.5, "ty": 20.9}, "Javier Mascherano": {"s": 1.252, "tx": -17.1, "ty": 34.9}, "Javier Zanetti": {"s": 1.43, "tx": -31.9, "ty": 27.6}, "Jay-Jay Okocha": {"s": 1.605, "tx": -20.0, "ty": 19.4}, "Jean-Pierre Papin": {"s": 1.226, "tx": -23.4, "ty": 22.1}, "Johan Cruyff": {"s": 1.134, "tx": -10.3, "ty": 27.9}, "John Barnes": {"s": 1.153, "tx": -8.6, "ty": 34.2}, "John Terry": {"s": 1.212, "tx": -16.8, "ty": 25.2}, "Jordi Alba": {"s": 1.365, "tx": -11.6, "ty": 20.0}, "Juan Román Riquelme": {"s": 1.202, "tx": -17.9, "ty": 37.3}, "Jürgen Klinsmann": {"s": 1.417, "tx": -19.9, "ty": 25.1}, "Karim Benzema": {"s": 1.176, "tx": -6.1, "ty": 28.9}, "Karl-Heinz Rummenigge": {"s": 1.157, "tx": -4.2, "ty": 14.1}, "Kenny Dalglish": {"s": 1.305, "tx": -31.8, "ty": 23.4}, "Laurent Blanc": {"s": 0.981, "tx": -3.3, "ty": 22.9}, "Lev Yashin": {"s": 1.033, "tx": -4.0, "ty": 27.8}, "Lilian Thuram": {"s": 1.152, "tx": 2.0, "ty": 25.4}, "Lothar Matthäus": {"s": 0.95, "tx": -3.6, "ty": 22.0}, "Luís Figo": {"s": 1.787, "tx": -37.3, "ty": 21.4}, "Lúcio": {"s": 1.117, "tx": -5.6, "ty": 44.7}, "Maicon": {"s": 1.169, "tx": -9.7, "ty": 36.1}, "Marcel Desailly": {"s": 1.163, "tx": -5.8, "ty": 26.2}, "Marcelo": {"s": 1.276, "tx": 3.6, "ty": 15.3}, "Marco van Basten": {"s": 1.749, "tx": -36.2, "ty": 22.6}, "Mario Kempes": {"s": 1.154, "tx": -14.7, "ty": 26.1}, "Mesut Özil": {"s": 1.145, "tx": -0.5, "ty": 23.0}, "Michael Ballack": {"s": 1.212, "tx": -17.1, "ty": 27.7}, "Michael Laudrup": {"s": 1.273, "tx": -13.0, "ty": 16.8}, "Michael Owen": {"s": 1.265, "tx": -9.7, "ty": 26.1}, "Michaël Essien": {"s": 1.18, "tx": -14.8, "ty": 25.8}, "Michel Platini": {"s": 1.539, "tx": -23.4, "ty": 15.8}, "Miroslav Klose": {"s": 1.354, "tx": -13.4, "ty": 26.1}, "Mohamed Aboutrika": {"s": 1.28, "tx": -15.3, "ty": 24.8}, "Mohamed Barakat": {"s": 1.114, "tx": 0.7, "ty": 19.5}, "Nemanja Vidić": {"s": 1.147, "tx": -13.1, "ty": 26.2}, "Oliver Kahn": {"s": 1.339, "tx": -21.3, "ty": 34.1}, "Paolo Maldini": {"s": 1.097, "tx": -8.2, "ty": 22.0}, "Patrick Kluivert": {"s": 1.17, "tx": -15.5, "ty": 24.4}, "Patrick Vieira": {"s": 1.093, "tx": 0.4, "ty": 27.7}, "Paul Scholes": {"s": 1.299, "tx": -17.4, "ty": 28.0}, "Pavel Nedvěd": {"s": 1.109, "tx": -1.3, "ty": 21.0}, "Pedro Rodríguez": {"s": 1.19, "tx": -15.5, "ty": 26.3}, "Pelé": {"s": 2.244, "tx": -82.7, "ty": -20.2}, "Pepe": {"s": 0.942, "tx": 1.1, "ty": 25.3}, "Peter Schmeichel": {"s": 1.229, "tx": -9.9, "ty": 17.0}, "Petr Čech": {"s": 1.565, "tx": -17.5, "ty": 18.9}, "Philipp Lahm": {"s": 1.086, "tx": 2.5, "ty": 26.4}, "Raphaël Varane": {"s": 1.143, "tx": -11.3, "ty": 21.9}, "Raúl": {"s": 1.46, "tx": -28.3, "ty": 23.4}, "Raúl García": {"s": 0.81, "tx": 3.4, "ty": 51.0}, "Ricardo Kaká": {"s": 2.007, "tx": -52.2, "ty": 9.7}, "Rio Ferdinand": {"s": 1.188, "tx": -6.9, "ty": 35.0}, "Rivaldo": {"s": 1.216, "tx": -19.3, "ty": 31.3}, "Rivellino": {"s": 1.697, "tx": -11.6, "ty": 14.6}, "Robert Pirès": {"s": 1.054, "tx": -4.5, "ty": 18.8}, "Roberto Baggio": {"s": 1.006, "tx": 4.0, "ty": 22.2}, "Roberto Carlos": {"s": 1.002, "tx": -3.3, "ty": 32.8}, "Robin van Persie": {"s": 1.183, "tx": -15.2, "ty": 25.9}, "Romário": {"s": 1.23, "tx": -7.8, "ty": 29.7}, "Ronald Koeman": {"s": 1.307, "tx": -11.1, "ty": 15.6}, "Ronaldinho": {"s": 3.991, "tx": -161.2, "ty": 18.2}, "Ronaldo": {"s": 1.061, "tx": -4.8, "ty": 49.4}, "Roy Keane": {"s": 1.175, "tx": -8.3, "ty": 27.3}, "Ruud Gullit": {"s": 1.309, "tx": -13.4, "ty": 29.6}, "Ruud van Nistelrooy": {"s": 1.14, "tx": -10.5, "ty": 22.1}, "Samuel Eto'o": {"s": 0.852, "tx": 7.0, "ty": 33.6}, "Schweinsteiger": {"s": 1.176, "tx": -6.0, "ty": 29.6}, "Sergio Agüero": {"s": 1.384, "tx": -32.5, "ty": 19.6}, "Sergio Busquets": {"s": 2.237, "tx": -77.7, "ty": 16.1}, "Sergio Ramos": {"s": 1.748, "tx": -34.3, "ty": 24.8}, "Sol Campbell": {"s": 1.477, "tx": 3.4, "ty": 31.9}, "Steven Gerrard": {"s": 1.959, "tx": -4.5, "ty": 18.9}, "Sócrates": {"s": 1.272, "tx": -10.4, "ty": 18.6}, "Thierry Henry": {"s": 1.355, "tx": -32.4, "ty": 30.5}, "Tim Ream": {"s": 1.011, "tx": -4.3, "ty": 47.7}, "Toni Kroos": {"s": 1.371, "tx": -31.5, "ty": 33.2}, "Víctor Valdés": {"s": 1.026, "tx": 22.9, "ty": 21.1}, "Wayne Rooney": {"s": 1.643, "tx": -29.4, "ty": 28.6}, "Wesley Sneijder": {"s": 1.218, "tx": -16.4, "ty": 32.4}, "Xabi Alonso": {"s": 1.249, "tx": -14.9, "ty": 26.6}, "Xavi Hernández": {"s": 1.672, "tx": -54.1, "ty": 20.7}, "Yaya Touré": {"s": 1.228, "tx": -8.7, "ty": 28.9}, "Zico": {"s": 1.126, "tx": -5.4, "ty": 28.9}, "Zinedine Zidane": {"s": 2.758, "tx": -153.3, "ty": 24.9}, "Zlatan Ibrahimović": {"s": 1.241, "tx": -13.9, "ty": 24.8},"custom-iniesta-jqrefwa": {"s": 1.399, "tx": -24.7, "ty": 32.7},"custom-iniesta-jqrefwa-pack": {"s": 2.196, "tx": -54.8, "ty": 19.7},"custom-xavi-hernandez-8dwr8wa": {"s": 1.546, "tx": -50.1, "ty": 23.4},"custom-xavi-hernandez-8dwr8wa-pack": {"s": 1.041, "tx": -21.7, "ty": 27.7},"custom-sergio-busquets-1b6owk6": {"s": 1.942, "tx": -64.8, "ty": 23.5},"custom-sergio-busquets-1b6owk6-pack": {"s": 1.442, "tx": -32.8, "ty": 23.9}};
+    function iconFitStyle(p){const k=(p&&p.id)||p;const f=ICON_PHOTO_FIT[k]||ICON_PHOTO_FIT[(p&&p.n)||k];return f?` style="--s:${f.s};--tx:${f.tx}%;--ty:${f.ty}%"`:"";}
+const ICON_NAME_FIT = {"Adriano": 9.24, "Ahmed Hassan": 9.24, "Alan Shearer": 9.24, "Alessandro Del Piero": 9.24, "Alessandro Nesta": 9.24, "Alfredo Di Stéfano": 9.24, "Andrea Pirlo": 9.24, "Andriy Shevchenko": 8.6, "Arjen Robben": 9.24, "Ashley Cole": 9.24, "Bobby Charlton": 9.24, "Bobby Moore": 9.24, "Cafu": 9.24, "Carles Puyol": 9.24, "Carlos Alberto": 9.24, "Carlos Tévez": 9.24, "Cesc Fàbregas": 9.24, "Cha Bum Kun": 9.24, "Clarence Seedorf": 9.24, "Claude Makélélé": 9.24, "Dani Alves": 9.24, "David Beckham": 9.24, "David Villa": 9.24, "Davor Šuker": 9.24, "Deco": 9.24, "Dennis Bergkamp": 9.24, "Didier Drogba": 9.24, "Diego Armando Maradona": 9.24, "Dunga": 9.24, "Eden Hazard": 9.24, "Edgar Davids": 9.24, "Edwin van der Sar": 9.24, "Emilio Butragueño": 8.47, "Emmanuel Petit": 9.24, "Eric Cantona": 9.24, "Essam El Hadary": 9.24, "Eusébio": 9.24, "Fabio Cannavaro": 9.24, "Ferenc Puskás": 9.24, "Fernando Hierro": 9.24, "Fernando Torres": 9.24, "Francesco Totti": 9.24, "Franck Ribéry": 9.24, "Franco Baresi": 9.24, "Frank Lampard": 9.24, "Frank Rijkaard": 9.24, "Franz Beckenbauer": 8.01, "Gabriel Batistuta": 9.24, "Gareth Bale": 9.24, "Garrincha": 9.24, "Gennaro Gattuso": 9.24, "Geoff Hurst": 9.24, "George Best": 9.24, "George Weah": 9.24, "Gerard Piqué": 9.24, "Gerd Müller": 9.24, "Gheorghe Hagi": 9.24, "Gianluca Zambrotta": 9.24, "Gianluigi Buffon": 9.24, "Giorgio Chiellini": 9.24, "Gonzalo Higuaín": 9.24, "Hernán Crespo": 9.24, "Hossam Hassan": 9.24, "Hristo Stoichkov": 9.24, "Hugo Lloris": 9.24, "Hugo Sánchez": 9.24, "Iago Aspas": 9.24, "Ian Rush": 9.24, "Ian Wright": 9.24, "Iker Casillas": 9.24, "Iniesta": 9.24, "Ivan Rakitić": 9.24, "Jairzinho": 9.24, "Javier Mascherano": 8.29, "Javier Zanetti": 9.24, "Jay-Jay Okocha": 9.24, "Jean-Pierre Papin": 9.24, "Johan Cruyff": 9.24, "John Barnes": 9.24, "John Terry": 9.24, "Jordi Alba": 9.24, "Juan Román Riquelme": 9.24, "Jürgen Klinsmann": 9.24, "Karim Benzema": 9.24, "Karl-Heinz Rummenigge": 8.48, "Kenny Dalglish": 9.24, "Laurent Blanc": 9.24, "Lev Yashin": 9.24, "Lilian Thuram": 9.24, "Lothar Matthäus": 9.24, "Luís Figo": 9.24, "Lúcio": 9.24, "Maicon": 9.24, "Marcel Desailly": 9.24, "Marcelo": 9.24, "Marco van Basten": 9.24, "Mario Kempes": 9.24, "Mesut Özil": 9.24, "Michael Ballack": 9.24, "Michael Laudrup": 9.24, "Michael Owen": 9.24, "Michaël Essien": 9.24, "Michel Platini": 9.24, "Miroslav Klose": 9.24, "Mohamed Aboutrika": 9.24, "Mohamed Barakat": 9.24, "Nemanja Vidić": 9.24, "Oliver Kahn": 9.24, "Paolo Maldini": 9.24, "Patrick Kluivert": 9.24, "Patrick Vieira": 9.24, "Paul Scholes": 9.24, "Pavel Nedvěd": 9.24, "Pedro Rodríguez": 9.24, "Pelé": 9.24, "Pepe": 9.24, "Peter Schmeichel": 9.13, "Petr Čech": 9.24, "Philipp Lahm": 9.24, "Raphaël Varane": 9.24, "Raúl": 9.24, "Raúl García": 9.24, "Ricardo Kaká": 9.24, "Rio Ferdinand": 9.24, "Rivaldo": 9.24, "Rivellino": 9.24, "Robert Pirès": 9.24, "Roberto Baggio": 9.24, "Roberto Carlos": 9.24, "Robin van Persie": 9.24, "Romário": 9.24, "Ronald Koeman": 9.24, "Ronaldinho": 8.7, "Ronaldo": 9.24, "Roy Keane": 9.24, "Ruud Gullit": 9.24, "Ruud van Nistelrooy": 9.24, "Samuel Eto'o": 9.24, "Schweinsteiger": 6.59, "Sergio Agüero": 9.24, "Sergio Busquets": 9.24, "Sergio Ramos": 9.24, "Sol Campbell": 9.24, "Steven Gerrard": 9.24, "Sócrates": 9.24, "Thierry Henry": 9.24, "Tim Ream": 9.24, "Toni Kroos": 9.24, "Víctor Valdés": 9.24, "Wayne Rooney": 9.24, "Wesley Sneijder": 9.24, "Xabi Alonso": 9.24, "Xavi Hernández": 9.24, "Yaya Touré": 9.24, "Zico": 9.24, "Zinedine Zidane": 9.24, "Zlatan Ibrahimović": 8.7};
+    function iconNameFit(n){const f=ICON_NAME_FIT[n];return f?` style="--nfs:${f}cqw"`:"";}
     function cardHTML(x, cls, extra, role) {
       /* كل داتا الكارت من الكستوم بلايرز: الصورة والمركز والتقييم زي ما هما في بيانات اللاعب.
          لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
