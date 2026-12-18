@@ -159,8 +159,40 @@
       return ggPackRpc("gg_pack_chances").then(res => {
         const left = Number(res && res.chances_left);
         if (Number.isFinite(left)) { freePackChances = left; savePackChances(); }
+        /* باكات مكافأة الديفيجن (من السيرفر) بتظهر كتذاكر لحد ما تتفتح */
+        if (res && Array.isArray(res.grants)) {
+          window.__ggDivGrants = res.grants.filter(g => /^div-/.test(String((g && g.pack) || "")));
+        }
         return res;
       }).catch(() => null);
+    }
+
+    /* ===== باكات مكافأة الديفيجن ===== */
+    function divisionPackLabel(id) {
+      return ({ "div-90": "باك 90+", "div-92": "باك 92+", "div-95-icon": "باك نيمار 95+", "div-98-icon": "باك رونالدينيو 98+" })[id] || "باك الديفيجن";
+    }
+    function divisionGrantTilesHTML() {
+      const list = window.__ggDivGrants || [];
+      if (!list.length) return "";
+      return list.map(g => `<button class="star-keeper-pack-tile div-pack-tile" data-div-pack="${esc(g.pack)}"><span class="star-keeper-pack-tile-copy"><b>${esc(divisionPackLabel(g.pack))}</b><small>مكافأة موسم الديفيجن · اضغط للفتح</small></span></button>`).join("");
+    }
+    async function openDivisionPack(packId, button) {
+      if (button) button.disabled = true;
+      let opened = null;
+      try { opened = await ggPackOpenRemote(packId); } catch (_) { opened = null; }
+      if (!opened || opened.status !== "ok") {
+        if (button) button.disabled = false;
+        toast(opened && opened.status === "all_won" ? "جمعت كل لاعبي الباك" : "الباك مش اتفتح — جرّب تاني");
+        return;
+      }
+      freePackChances = Number.isFinite(Number(opened.chances_left)) ? Number(opened.chances_left) : freePackChances;
+      savePackChances();
+      const winner = await resolvePackWinner(opened.card_ref);
+      if (!winner) { toast("اتفتح الباك والكارت اتسجل في حسابك · حدّث الصفحة"); return renderPacksScreen(); }
+      const result = addPackPlayerToClub(winner);
+      if (result === "full") openPackWinChoice({ player: winner, onDone: () => renderPacksScreen() });
+      else toast(`كسبت ${winner.n} من ${divisionPackLabel(packId)}`);
+      renderPacksScreen();
     }
     function ggPackRefreshCounters() {
       const count = document.getElementById("keeper-opening-count") || document.getElementById("pack-opening-count");
@@ -399,11 +431,17 @@
       const packs = Object.values(window.GG_PACKS || {}).filter(validPack);
       app.innerHTML = `<div class="hdr"><div class="l"><span class="pos">الحزم</span><span class="cnt">${freePackChances} فرصة فتح متاحة</span></div><button class="btn g sm" id="bk">رجوع</button></div>
         <button class="star-keeper-pack-tile" id="open-star-keeper-pack"><span class="star-keeper-pack-tile-copy"><b>حزمة حارس نجم</b><small>${freePackChances} فرصة فتح</small></span>${starKeeperCoverHTML()}</button>
-        ${packs.map(pack => `<button class="star-keeper-pack-tile" data-open-pack="${esc(pack.id)}"><span class="star-keeper-pack-tile-copy"><b>${esc(pack.name)}</b><small>${freePackChances} فرصة فتح</small></span>${packCoverHTML(pack)}</button>`).join("")}`;
+        ${packs.map(pack => `<button class="star-keeper-pack-tile" data-open-pack="${esc(pack.id)}"><span class="star-keeper-pack-tile-copy"><b>${esc(pack.name)}</b><small>${freePackChances} فرصة فتح</small></span>${packCoverHTML(pack)}</button>`).join("")}
+        ${divisionGrantTilesHTML()}`;
       $("bk").onclick = () => navBack(screenHome);
       $("open-star-keeper-pack").onclick = screenStarKeeperPackDetails;
       app.querySelectorAll("[data-open-pack]").forEach(button => button.onclick = () => screenPackDetails(button.dataset.openPack));
-      ggPackSyncChances().then(() => ggPackRefreshCounters());
+      app.querySelectorAll("[data-div-pack]").forEach(button => button.onclick = () => openDivisionPack(button.dataset.divPack, button));
+      ggPackSyncChances().then(() => {
+        ggPackRefreshCounters();
+        const sig = (window.__ggDivGrants || []).map(g => g.pack).join(",");
+        if (sig !== (window.__ggDivSig || "")) { window.__ggDivSig = sig; renderPacksScreen(); }
+      });
     }
 
     function screenPacks() {
