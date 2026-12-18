@@ -1250,6 +1250,22 @@
 .fc.shield-card.has-gold-art:has(> .shf-gold-art) > *:not(.shf-gold-art){display:none !important}
 .fc.shield-card.has-gold-art:has(> .shf-gold-art){background:transparent !important}
 
+/* كروت الجولد المطبوعة (gold-art): الصورة فيها الرقم والمركز محروقين. لو اللاعب نزل في غير مركزه
+   أو تقييمه اتغيّر (خصم/تقوية)، بنغطّي المطبوع ببقعة من لون الشريط ونكتب المحسوبين مكانه —
+   بنفس خط ولون الجولد، من غير ما يبان رقمين فوق بعض (طارق، ١٨ ديسمبر ٢٠٢٦). */
+.fc.shield-card.has-gold-art:has(> .shf-gold-art) > .shf-patch{display:block !important;z-index:9;
+  position:absolute;left:19.6%;top:15.4%;width:21.2%;height:20.6%;
+  background:linear-gradient(180deg,#d2ae5e 0%,#d5b271 40%,#d7b783 72%,#dabe94 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-composite:intersect;border-radius:0;pointer-events:none}
+.fc.shield-card .shf-patch{display:none}
+.fc.shield-card .shf-patch > b{position:absolute;left:4.2%;top:-1.5%;font-size:14.6cqw;line-height:1;
+  font-weight:900;color:#3c2a08;letter-spacing:-.02em;direction:ltr;font-family:inherit}
+.fc.shield-card .shf-patch > i{position:absolute;left:7.2%;top:64%;font-size:6.9cqw;line-height:1;
+  font-weight:800;color:#4a3410;font-style:normal;direction:ltr;font-family:inherit}
+
 .fc.shield-card .shf-rating{position:absolute;left:20.4%;top:25.6%;z-index:3;margin:0;
   font-family:inherit;font-size:10.6cqw;font-weight:900;line-height:1;letter-spacing:-.02em;
   direction:ltr;unicode-bidi:isolate;
@@ -1947,10 +1963,17 @@
       const lgName = x.league || rec.league || "";
       const lgSlug = lgName ? (LEAGUE_ALIAS[shieldSlug(lgName)] || shieldSlug(lgName)) : "";
       const leagueFile = (!bw && (legend || goldPath || special) && lgSlug) ? `assets/leagues/${lgSlug}.webp` : "";
+      /* كارت الجولد المطبوع: بقعة بالرقم والمركز المحسوبين لما يختلفوا عن المطبوع */
+      const goldPrintedPos = x.role || rec.role || "";
+      const goldPatchRating = slotRatingShown !== null ? slotRatingShown : (typeof x.baseRating === "number" ? x.baseRating : x.r);
+      const goldPatchPos = slotPos ? slotPos.main : goldPrintedPos;
+      const goldPatch = !!goldArt && (slotRatingShown !== null || goldPatchPos !== goldPrintedPos);
+      const goldPatchHTML = goldPatch ? `<div class="shf-patch"><b>${goldPatchRating}</b><i>${esc(goldPatchPos)}</i></div>` : "";
       return `<div class="fc shield-card t-elite ${legend ? "r-legendary" : ""} ${special ? "r-special" : ""} ${bw ? "r-icon" : ""} ${goldFace ? "r-gold" : ""} ${silverFace ? "r-silver" : ""} ${cls || ""} ${extra || ""}" data-gg-card="${escAttr(x.n)}">
   <img class="shf-face" src="${faceSrc}" alt="" loading="${eager ? "eager" : "lazy"}"${/market-player-card|pack-player-card/.test(String(cls || "")) ? ` fetchpriority="high"` : ""} decoding="async" width="700" height="${faceH}">
   ${photo ? `<div class="shf-photo${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_DIM.has(x.n) ? " pe-dim" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_EDGE.has(x.n) ? " pe-edge" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_SOFT.has(x.n) ? " pe-soft" : ""}${(x.rarity === "icon" || x.isIcon) && SHIELD_PHOTO_WIDE.has(x.n) ? " pe-wide" : ""}"${iconFitStyle(x)}><img src="${photo}" alt="" loading="eager" decoding="async" style="${fitCSS}" onerror="this.parentNode.remove()"></div>` : artPhoto ? `<div class="shf-photo is-art${bw ? " is-bw" : ""}"><img src="${escAttr(artPhoto)}" alt="" loading="eager" decoding="async" style="${artFitCSS}" onerror="this.parentNode.remove()"></div>` : ""}
   ${goldArt ? `<img class="shf-gold-art" src="${goldArt}" alt="" loading="eager" decoding="async" onload="this.parentNode&&this.parentNode.classList.add('has-gold-art')" onerror="var p=this.parentNode;this.remove();if(p)p.classList.remove('has-gold-art')">` : ""}
+  ${goldPatchHTML}
   ${faceTop ? `<img class="shf-face-top" src="${faceTop}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" width="700" height="945">` : ""}
   <b class="shf-rating">${slotRatingShown === null ? x.r : slotRatingShown}</b>
   <div class="shf-pos${slotWrong ? " is-wrong" : ""}"${slotWarn ? ` aria-label="${escAttr(mainPos)} · مركز غير مناسب"` : ""}><span class="shf-pos-w">${esc(mainPos)}</span></div>
