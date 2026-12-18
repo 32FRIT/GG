@@ -214,6 +214,44 @@
   };
   const offerPlayer = name => (typeof P !== "undefined" && Array.isArray(P) ? P.find(p => p.n === name) : null);
 
+  /* ---------- شراء عرض بالكوينز: مسار واحد ----------
+     شاشة العروض ورصة الشحن (js/05l-euro.js) بينادوا على الدالة دي، عشان كل زرار يعمل
+     اللي مكتوب عليه بالظبط: «3 باك 91+» بيدي 3 فتحات، و«مثلث برمودا» بيدي 3 كروت.
+     (كان كارت 800 في رصة الشحن بيودّي لصفحة العروض بدل ما يفتح الفتحات — اتصلح 18 ديسمبر 2026.) */
+  function buyOffer(id, opts) {
+    const offer = OFFERS.find(o => o.id === id);
+    if (!offer) return false;
+    const after = () => {
+      if (opts && typeof opts.after === "function") opts.after();
+      else screenGGPoints("offers");
+    };
+    if (offerState(offer) !== "available") {
+      toast(offer.once ? "العرض اتشترى خلاص" : "العرض مش متاح دلوقتي");
+      return false;
+    }
+    if (store.balance() < offer.cost) { toast("الرصيد مش كافي"); return false; }
+    const packs = window.SlotPacks;
+    if (!packs || typeof packs.offerPlayerCards !== "function") { toast("العروض مش متاحة دلوقتي"); return false; }
+    if (!store.spend(offer.cost, "offer_" + offer.id)) { toast("الرصيد مش كافي"); return false; }
+    const gemPack = offer.kind === "pack" ? POINTS_PACKS.find(p => p.id === offer.packId) : null;
+    const result = offer.kind === "cards"
+      ? packs.offerPlayerCards(offer.players)
+      : packs.offerPackOpenings(gemPack, offer.openings);
+    if (!result || !result.ok) {
+      store.add(offer.cost, "refund_" + offer.id);
+      toast((result && result.why) || "العرض متمّش");
+      return false;
+    }
+    const state = offersState();
+    if (offer.once) state.bought[offer.id] = Date.now();
+    else state.daily[offer.id] = todayKey();
+    saveOffers(state);
+    after();
+    return true;
+  }
+  window.ggBuyOffer = buyOffer;
+  window.ggOfferState = id => { const o = OFFERS.find(x => x.id === id); return o ? offerState(o) : "available"; };
+
   /* ---------- شاشة العملة: تابين، الشحن والعروض ---------- */
   function screenGGPoints(tab) {
     /* الشحن خلاص على رصة الكوينز الجديدة (js/05l-euro.js) — الصفحة القديمة اتشالت.
@@ -265,28 +303,7 @@
       window.SlotPacks.buyPointsPack(pack);
       screenGGPoints("topup");
     });
-    app.querySelectorAll("[data-gp-offer]").forEach(btn => btn.onclick = () => {
-      const offer = OFFERS.find(o => o.id === btn.dataset.gpOffer);
-      if (!offer) return;
-      if (offerState(offer) !== "available") return toast("العرض مش متاح دلوقتي");
-      if (store.balance() < offer.cost) return toast("الرصيد مش كافي");
-      const packs = window.SlotPacks;
-      if (!packs || typeof packs.offerPlayerCards !== "function") return toast("العروض مش متاحة دلوقتي");
-      if (!store.spend(offer.cost, "offer_" + offer.id)) return toast("الرصيد مش كافي");
-      const gemPack = offer.kind === "pack" ? POINTS_PACKS.find(p => p.id === offer.packId) : null;
-      const result = offer.kind === "cards"
-        ? packs.offerPlayerCards(offer.players)
-        : packs.offerPackOpenings(gemPack, offer.openings);
-      if (!result || !result.ok) {
-        store.add(offer.cost, "refund_" + offer.id);
-        return toast((result && result.why) || "العرض متمّش");
-      }
-      const state = offersState();
-      if (offer.once) state.bought[offer.id] = Date.now();
-      else state.daily[offer.id] = todayKey();
-      saveOffers(state);
-      screenGGPoints("offers");
-    });
+    app.querySelectorAll("[data-gp-offer]").forEach(btn => btn.onclick = () => buyOffer(btn.dataset.gpOffer));
   }
   window.screenGGPoints = screenGGPoints;
 

@@ -186,8 +186,14 @@
     const card = (p, i) => {
       const isPlus = isCoin && !!p.plus;
       const isCards = isCoin && !!p.cards;
+      const cardsState = isCards && typeof window.ggOfferState === "function" ? window.ggOfferState(p.id) : "available";
       const low = !isCoin && p.pay === "coins" && (window.GGPoints ? window.GGPoints.balance() : 0) < priceOf(p);
       const go = isCards ? "افتح" : isCoin ? "شحن" : p.pay === "coins" ? (low ? "اشحن كوينز" : "شحن") : "تحويل";
+      const goInner = isCards
+        ? (cardsState === "available"
+          ? `<small style="font-size:15px;font-weight:900">${esc(priceLb)}</small><img src="assets/home/gg-coin-96.png" alt="" style="width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">`
+          : `<small style="font-size:14px;font-weight:900">${cardsState === "bought" ? "اتشترى" : "بيتجدد"}</small>`)
+        : `<b>${go}</b><small>${esc(priceLb)}</small>`;
       const priceLb = isCards ? nf(p.cost) : isCoin ? String(p.price || "") : p.pay === "coins" ? gg(priceOf(p)) : nf(priceOf(p)) + " ج.م";
       const amt = isCoin ? (isPlus ? "" : nf(p.coins)) : money(p.euro);
       const off = i - idx;
@@ -203,7 +209,7 @@
         <span class="eu-card-grp">${isPlus ? "\u2066GG plus+\u2069" : isCoin || p.pay === "coins" ? "GG Coins" : "تحويل"}</span>
         ${art}
         ${isCards ? `<b class="eu-card-amt" style="font-size:27px">${esc(p.label)}</b><span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : isPlus ? `<span class="eu-card-sub" style="max-width:210px;text-align:center;line-height:1.5">${esc(p.sub)}</span>` : `<b class="eu-card-amt" dir="ltr">${amt}</b>`}
-        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"${isCards ? ` style="flex-direction:row;align-items:center;gap:7px;padding:8px 20px"` : ""}>${isCards ? `<small style="font-size:15px;font-weight:900">${esc(priceLb)}</small><img src="assets/home/gg-coin-96.png" alt="" style="width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))">` : `<b>${go}</b><small>${esc(priceLb)}</small>`}</span>
+        <span class="eu-card-go${low ? " low" : ""}" data-eu-go="1"${isCards ? ` style="flex-direction:row;align-items:center;gap:7px;padding:8px 20px"` : ""}>${goInner}</span>
       </div>`;
     };
     const ggBal = () => { try { return (window.GGPoints && window.GGPoints.balance()) || 0; } catch (_) { return 0; } };
@@ -241,7 +247,16 @@
         e.stopPropagation();
         if (el.dataset.off !== "0") { goTo(Number(el.dataset.euCard)); return; }
         if (isCoin) {
-          if (pack.cards) { if (typeof window.screenGGPoints === "function") window.screenGGPoints("offers"); return; }
+          /* كروت العروض (3 كروت / 3 فتحات): بتشتري بنفس مسار شاشة العروض وتفضل على الرصة.
+             قبل كده كانت بتودّي لصفحة العروض بدل ما تفتح اللي مكتوب على الكارت. */
+          if (pack.cards) {
+            if (typeof window.ggBuyOffer === "function") {
+              window.ggBuyOffer(pack.id, { after: () => { if (typeof window.screenCoinTopup === "function") window.screenCoinTopup(); } });
+              return;
+            }
+            if (typeof window.screenGGPoints === "function") window.screenGGPoints("offers");
+            return;
+          }
           /* GG plus+ بيتفتح من شاشة الموسم (GG Pass) — الشحن القديم اتشال */
           if (pack.plus) { if (typeof window.screenSeason === "function") window.screenSeason(); return; }
           /* نفس مسار طلب شحن الكوينز الموجود بالحرف — نفس الباقة ونفس السعر */
