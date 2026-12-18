@@ -257,8 +257,8 @@
     .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--mu); font-size: 11px; font-weight: 600; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .06) }
     .foot a { color: #cfe4d8; text-decoration: none; font-weight: 700 }
 
-    /* ===== نقاط البلوكات ===== */
-    .dots { position: fixed; z-index: 61; left: 50%; transform: translateX(-50%); bottom: calc(74px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 2px; padding: 3px 6px; border-radius: 999px; background: rgba(9, 22, 16, .74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07) }
+    /* ===== نقاط البلوكات (جوه البلوك، تحت المحتوى على طول) ===== */
+    .blk .dots { align-self: center; flex: 0 0 auto; display: flex; align-items: center; gap: 2px; margin-top: 2px; padding: 3px 6px; border-radius: 999px; background: rgba(9, 22, 16, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06) }
     .dot { width: 24px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent }
     .dot::after { content: ""; display: block; width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .3); transition: width .18s ease, background .18s ease }
     .dot.on::after { width: 18px; background: linear-gradient(180deg, #f8d878, #e5a72a) }
@@ -306,8 +306,8 @@
       .blk-in { max-width: 1080px }
       .apphead .blk-in { max-width: 940px; gap: 20px; justify-content: center }
       .apphead .facts { margin-inline: 0 }
-      .apphead .approw { justify-content: center; gap: 16px }
-      .apphead .appname { flex: 0 1 auto }
+      .apphead .approw { justify-content: space-between; gap: 16px; width: 100% }
+      .apphead .appname { flex: 1 1 auto; text-align: start }
       .banner { height: 40svh; min-height: 0; border-radius: 24px }
       .appicon { width: 92px; height: 92px; border-radius: 22px }
       .appname h1 { font-size: 32px }
@@ -471,20 +471,28 @@
     (function () {
       function initDots() {
         var snapEl = document.getElementById("snap");
-        var dotsEl = document.getElementById("dots");
-        if (!snapEl || !dotsEl) return;
+        if (!snapEl) return;
         var blocks = [].slice.call(snapEl.querySelectorAll(".blk"));
         if (!blocks.length) return;
         var goTo = function (b) { b.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }); };
-        blocks.forEach(function (b, i) {
-          var d = document.createElement("button");
-          d.type = "button";
-          d.className = "dot";
-          d.setAttribute("aria-label", "بلوك " + (i + 1) + " من " + blocks.length);
-          d.addEventListener("click", function () { goTo(b); });
-          dotsEl.appendChild(d);
+        var rows = [];
+        blocks.forEach(function (b) {
+          var host = b.querySelector(".blk-in") || b;
+          var row = document.createElement("div");
+          row.className = "dots";
+          row.setAttribute("role", "group");
+          row.setAttribute("aria-label", "تنقل بين البلوكات");
+          blocks.forEach(function (target, ti) {
+            var d = document.createElement("button");
+            d.type = "button";
+            d.className = "dot";
+            d.setAttribute("aria-label", "بلوك " + (ti + 1) + " من " + blocks.length);
+            d.addEventListener("click", function (e) { e.stopPropagation(); goTo(target); });
+            row.appendChild(d);
+          });
+          host.appendChild(row);
+          rows.push(row);
         });
-        var dots = [].slice.call(dotsEl.children);
         var currentIndex = function () {
           var mid = snapEl.getBoundingClientRect().left + snapEl.clientWidth / 2;
           var i = 0, best = Infinity;
@@ -497,7 +505,9 @@
         };
         var sync = function () {
           var i = currentIndex();
-          for (var j = 0; j < dots.length; j++) dots[j].classList.toggle("on", j === i);
+          rows.forEach(function (row) {
+            for (var j = 0; j < row.children.length; j++) row.children[j].classList.toggle("on", j === i);
+          });
         };
         snapEl.addEventListener("scroll", sync, { passive: true });
         window.addEventListener("resize", sync);
@@ -586,8 +596,6 @@
       }
     })();
   </script>
-  <div class="dots" id="dots" role="group" aria-label="تنقل بين البلوكات"></div>
-
   <nav class="tabbar" aria-label="تنقل">
     <a class="tab" id="tabDl" href="./download">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
