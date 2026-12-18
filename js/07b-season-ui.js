@@ -514,7 +514,7 @@
     /* نادي في راحة الجولة (دوري بعدد أندية فردي): الجولة بتتقفل لوحدها على السيرفر */
     const onBye = !S.done && !match && openNow;
     const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow)
-      : (onBye ? '<section class="ss-hero"><b>ناديك في راحة الجولة دي</b><small>مفيش ماتش ليك في الجولة ' + (S.round + 1) + ' — الجولة بتتقفل لوحدها.</small></section>'
+      : (onBye ? '<section class="ss-hero"><b>ناديك في راحة الجولة دي</b><small>مفيش ماتش ليك في الجولة ' + (S.round + 1) + ' — الجولة بتتقفل لوحدها.</small><div class="ss-hero-btns">' + newsBtnHTML() + '</div></section>'
         : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>'));
 
     paint('<main class="ss ss-hub">' +
@@ -523,7 +523,6 @@
       /* زرار «أخبار» بيفتح فيد إكس (screenNews) وبيظهر دايمًا؛ الجرس فضل على screenSeasonNews. */
       '<div class="ss-hub-acts">' +
       '<button class="ss-bell" id="ssBell" type="button" aria-label="الإشعارات" title="الإشعارات">' + icon("bell") + (unread ? '<i>' + unread + '</i>' : '') + '</button>' +
-      '<button class="ss-news-btn" id="ssNews" type="button" aria-label="الأخبار" title="الأخبار">' + icon("news") + '<b>أخبار</b></button>' +
       '</div>' +
       '<div class="ss-coins" title="ميزانية الموسم — غير رصيد الكوينز">' + icon("coin") + '<b>' + num(S.budget) + '</b><small class="ss-coins-lbl">ميزانية الموسم</small></div>' +
       '<button class="btn g sm" id="ssBack" type="button">رجوع</button>' +
@@ -799,6 +798,11 @@
   /* بوكس الخصم: فريقي ضد الخصم. الجنب بيتحدد حسب صاحب الأرض — على أرضي فريقي
      على الشمال، وبرّه فريقي على اليمين. الجنبين قابلين للضغط: فريقي بيفتح
      «تشكيلتي»، والخصم بيفتح تقريره. */
+  /* زرار «أخبار»: مكانه الأصلي جنب العداد/زرار الماتش تحت الفريقين (قرار طارق). */
+  function newsBtnHTML() {
+    return '<button type="button" class="ss-news-btn" id="ssNews" aria-label="الأخبار" title="الأخبار">' +
+      icon("news") + '<b>أخبار</b></button>';
+  }
   function matchHero(match, openNow) {
     const opp = match.opp;
     const me = EN.myClub(S) || {};
@@ -817,7 +821,7 @@
     return '<section class="ss-hero ss-hero-vs">' +
       '<div class="ss-vsrow">' + row + '</div>' +
       '<div class="ss-hero-btns">' +
-      matchButtonHTML(openNow) +
+      matchButtonHTML(openNow) + newsBtnHTML() +
       '</div></section>';
   }
   function doneHero(row) {
@@ -825,7 +829,7 @@
       '<div class="ss-vs"><span class="ss-medal">' + icon("cup") + '</span>' +
       '<div class="ss-vs-txt"><b>المركز ' + (row ? row.pos : "-") + '</b><small>' + (row ? row.pts : 0) + ' نقطة</small>' +
       '<em class="ss-open">مكافآتك مستنية</em></div></div>' +
-      '<div class="ss-hero-btns"><button type="button" class="ss-btn" id="ssEnd">شوف المكافأة</button></div></section>';
+      '<div class="ss-hero-btns"><button type="button" class="ss-btn" id="ssEnd">شوف المكافأة</button>' + newsBtnHTML() + '</div></section>';
   }
 
   /* ---------- الجدول الكامل ---------- */
