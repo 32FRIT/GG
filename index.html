@@ -6,32 +6,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#07130d">
   <script>
-    /* بوابة الدخول: اللعبة بتفتح من التطبيق المثبت بس (standalone).
-       أي متصفح عادي بياخده على صفحة التحميل.
-       طريق احتياطي مخفي لطارق: ?web=1 يفتح اللعبة في المتصفح، و?web=0 يرجّعه للبوابة. */
-    (function () {
-      try {
-        var q = location.search || "";
-        if (/[?&]web=1(?:&|$)/.test(q)) { try { localStorage.setItem("gg_web_mode", "1"); } catch (e) { } }
-        else if (/[?&]web=0(?:&|$)/.test(q)) { try { localStorage.removeItem("gg_web_mode"); } catch (e) { } }
-        var bypass = false;
-        try { bypass = localStorage.getItem("gg_web_mode") === "1"; } catch (e) { }
-        if (bypass) return;
-        /* لو النسخة الأوفلاين رجّعت شل اللعبة على عنوان صفحة التحميل، مانحوّلش تاني */
-        if (/\/download(?:\.html)?$/.test(location.pathname)) return;
-        var installed = window.navigator.standalone === true;
-        if (!installed && window.matchMedia) {
-          var modes = ["(display-mode: standalone)", "(display-mode: fullscreen)",
-            "(display-mode: minimal-ui)", "(display-mode: window-controls-overlay)"];
-          for (var i = 0; i < modes.length; i++) {
-            try { if (window.matchMedia(modes[i]).matches) { installed = true; break; } } catch (e) { }
-          }
-        }
-        if (!installed) location.replace("./download");
-      } catch (e) { }
-    })();
+    /* البوابة اتشالت بقرار طارق (١٨ ديسمبر ٦:١٩ م): اللعبة تفتح في أي متصفح.
+       صفحة التحميل فضلت على /download لكنها مش إجبارية. */
+    try { localStorage.removeItem("gg_web_mode"); } catch (e) { }
   </script>
-  <meta name="description" content="GG KORA">
+  <meta name="description" content="لعبة كروت كورة: كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. نزّل التطبيق مجانًا على أندرويد وآيفون.">
   <!-- معاينة اللينك (تليجرام/واتساب/فيسبوك/تويتر) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GG KORA">
@@ -49,7 +28,7 @@
   <meta name="twitter:title" content="GG KORA — لعبة كروت الكورة">
   <meta name="twitter:description" content="كوّن تشكيلتك من كروت النجوم، نافس صحابك أونلاين، واكسب البطولات. مجاني على أندرويد وآيفون.">
   <meta name="twitter:image" content="https://ggkora.pages.dev/assets/download/og-card.jpg">
-  <title>GG KORA</title>
+  <title>GG KORA — لعبة كروت الكورة: كوّن فريقك ونافس أونلاين</title>
   <link rel="apple-touch-icon" href="./assets/icon-512.png">
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
   <link rel="manifest" href="./manifest.webmanifest">
