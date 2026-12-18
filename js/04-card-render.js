@@ -1160,8 +1160,8 @@
       bronze: "assets/card-faces/face-bronze.webp",
       silver: "assets/card-faces/face-silver-v2.webp",
       gold: "assets/card-faces/face-gold-v2.webp",
-      special: "assets/card-faces/face-special-cut.webp",
-      legendary: "assets/card-faces/face-legendary.webp",
+      special: "assets/card-faces/face-special-v2.webp",
+      legendary: "assets/card-faces/face-legendary-v2.webp",
       icon: "assets/card-faces/face-icon-v27-945.webp"
     };
     /* طبقة الفريم العلوية لكارت الجولد: الحدود + اللوجو + شريط «جولد» + الصفيحة،
@@ -1253,17 +1253,16 @@
 /* كروت الجولد المطبوعة (gold-art): الصورة فيها الرقم والمركز محروقين. لو اللاعب نزل في غير مركزه
    أو تقييمه اتغيّر (خصم/تقوية)، بنغطّي المطبوع ببقعة من لون الشريط ونكتب المحسوبين مكانه —
    بنفس خط ولون الجولد، من غير ما يبان رقمين فوق بعض (طارق، ١٨ ديسمبر ٢٠٢٦). */
+/* صندوق التقييم/المركز على كارت الجولد المطبوع: بقى نص بس من غير خلفية ولا ماسك —
+   الصور الجديدة (gold-art-v4) مفيهاش رقم ولا مركز مطبوعين، فالصندوق مش محتاج يغطّي حاجة. */
 .fc.shield-card.has-gold-art:has(> .shf-gold-art) > .shf-patch{display:block !important;z-index:9;
   position:absolute;left:19.6%;top:15.4%;width:21.2%;height:20.6%;
-  background:linear-gradient(180deg,#d2ae5e 0%,#d5b271 40%,#d7b783 72%,#dabe94 100%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);
-  mask-composite:intersect;border-radius:0;pointer-events:none}
+  background:none;border-radius:0;pointer-events:none}
 .fc.shield-card .shf-patch{display:none}
-.fc.shield-card .shf-patch > b{position:absolute;left:4.2%;top:-1.5%;font-size:14.6cqw;line-height:1;
+/* الرقم والمركز في نص الصندوق: المركز بيقعد تحت نص الرقم بالظبط (طارق، ١٨ ديسمبر ٢٠٢٦) */
+.fc.shield-card .shf-patch > b{position:absolute;left:0;right:0;top:-1.5%;text-align:center;font-size:14.6cqw;line-height:1;
   font-weight:900;color:#3c2a08;letter-spacing:-.02em;direction:ltr;font-family:inherit}
-.fc.shield-card .shf-patch > i{position:absolute;left:7.2%;top:64%;font-size:6.9cqw;line-height:1;
+.fc.shield-card .shf-patch > i{position:absolute;left:0;right:0;top:64%;text-align:center;font-size:6.9cqw;line-height:1;
   font-weight:800;color:#4a3410;font-style:normal;direction:ltr;font-family:inherit}
 
 .fc.shield-card .shf-rating{position:absolute;left:20.4%;top:25.6%;z-index:3;margin:0;
@@ -1749,30 +1748,164 @@
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 18%,#000 82%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 0,#000 30%,#000 80%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 18%,#000 82%,rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 0,#000 30%,#000 80%,rgba(0,0,0,0) 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
-
-/* ===== الأيقونة والجولد (١٨ ديسمبر ٢٠٢٦) =====
-   حبر موحّد للاسم والتقييم والمركز: أسود بولد بحد كريمي متوهج. */
-.fc.shield-card.r-icon .shf-name,.fc.shield-card.r-icon .shf-pos,.fc.shield-card.r-icon .shf-rating,
-.fc.shield-card.r-gold .shf-name,.fc.shield-card.r-gold .shf-pos,.fc.shield-card.r-gold .shf-rating{
-  color:#0d0b08 !important;-webkit-text-fill-color:#0d0b08 !important;
-  -webkit-text-stroke:.042em #f7edd8 !important;paint-order:stroke fill !important;
-  text-shadow:0 0 .10em rgba(247,237,216,.9),0 0 .26em rgba(247,237,216,.45) !important;background:none !important}
-/* مقاس واحد للاسم على الأيقونة والجولد */
-.fc.shield-card.r-icon .shf-name,.fc.shield-card.r-gold .shf-name{font-weight:900 !important;font-size:9.2cqw !important;
+/* ===== كارت الأيقونة: الاسم والأرقام جوه الفريم (١٨ ديسمبر ٢٠٢٦) =====
+   الاسم كان على ٦٤٪ فوق صف التسميات المحروق في الوش (ATK MID DF GK) فكان بيقرأ
+   "AMARADONAGK"، والأرقام كانت على ٧٨.٥٪ فبتطلع تحت حرف الدرع. الاسم بقى على
+   شريط العلم (٥٢٪) وبعد شباك العلم (٣٧٪) عشان العلم ما يغطّيش أول حرف، والأرقام
+   تحت التسميات مباشرة (٧٠.٥٪) — كله جوه الفريم. مقاسات الخط في ICON_NAME_FIT
+   اتعادت على الخانة الجديدة. */
+.fc.shield-card.r-icon .shf-name{top:52% !important;left:37% !important;right:11% !important}
+.fc.shield-card.r-icon .shf-stats .st{top:70.5% !important;bottom:auto !important}
+/* ===== حبر موحّد على كل الكروت (١٨ ديسمبر ٢٠٢٦): الاسم والمركز والتقييم أسود
+   بولد بحد كريمي متوهج حواليهم. الأسود بيتحط كـ text-fill عشان الكروت اللي
+   بتستخدم background-clip:text (اللجندري والسبيشيال) ما تفضلش ملوّنة.
+   كارت الصورة (الفضي/الذهبي القديم، .fc-ph-*) ليه كلاس اسم لوحده فمتغطّي هنا. ===== */
+.fc .fc-ph-name,
+.fc.shield-card .shf-name,
+.fc.shield-card .shf-pos,
+.fc.shield-card .shf-rating,
+.fc.shield-card .shf-patch b,
+.fc.shield-card .shf-patch i{color:#0d0b08 !important;
+  -webkit-text-fill-color:#0d0b08 !important;
+  -webkit-text-stroke:.042em #f7edd8 !important;
+  paint-order:stroke fill !important;
+  text-shadow:0 0 .10em rgba(247,237,216,.9),0 0 .26em rgba(247,237,216,.45) !important}
+/* مقاس واحد لكل الأنواع — السيلكتورز بتكرر اسم الريريتي عشان تغلب قواعد كل وش
+   اللي جاية قبلها بنفس الـ!important. */
+.fc.shield-card.r-icon .shf-name,
+.fc.shield-card.r-legendary .shf-name,
+.fc.shield-card.r-special .shf-name,
+.fc.shield-card.r-gold .shf-name,
+.fc.shield-card.r-silver .shf-name{font-weight:900 !important;font-size:9.2cqw !important;
   transform:scaleX(var(--sx,1)) !important;transform-origin:50% 50% !important;white-space:nowrap !important}
-/* اسم الأيقونة بنفس عيلة الخط وحالة الحروف بتاع باقي الأنواع، ومتوسّط في نص الإطار */
-.fc.shield-card.r-icon .shf-name,.fc.shield-card.r-icon .shf-rating,.fc.shield-card.r-icon .shf-pos{
-  font-family:inherit !important;text-transform:none !important;letter-spacing:0 !important}
+.fc.shield-card.r-icon .shf-pos,
+.fc.shield-card.r-legendary .shf-pos,
+.fc.shield-card.r-special .shf-pos,
+.fc.shield-card.r-gold .shf-pos,
+.fc.shield-card.r-silver .shf-pos{font-size:9.7cqw !important}
+.fc.shield-card.r-icon .shf-rating,
+.fc.shield-card.r-legendary .shf-rating,
+.fc.shield-card.r-special .shf-rating,
+.fc.shield-card.r-gold .shf-rating,
+.fc.shield-card.r-silver .shf-rating{font-size:17.8cqw !important}
+/* ===== ضبط نهائي (١٨ ديسمبر ٢٠٢٦): الحبر الأسود بيتكرر لكل ريريتي عشان يغلب قواعد
+   الوش اللي بتحدد لون بني/كريمي بنفس الـ!important، واسم الأيقونة بقى متمركز على
+   شريط العلم بعرضه الطبيعي وبينضغط أفقي بس لما يعدّي الشريط. ===== */
+.fc .fc-ph-name,
+.fc.shield-card.r-icon .shf-name,.fc.shield-card.r-legendary .shf-name,
+.fc.shield-card.r-special .shf-name,.fc.shield-card.r-gold .shf-name,
+.fc.shield-card.r-silver .shf-name,
+.fc.shield-card.r-icon .shf-pos,.fc.shield-card.r-legendary .shf-pos,
+.fc.shield-card.r-special .shf-pos,.fc.shield-card.r-gold .shf-pos,
+.fc.shield-card.r-silver .shf-pos,
+.fc.shield-card.r-icon .shf-rating,.fc.shield-card.r-legendary .shf-rating,
+.fc.shield-card.r-special .shf-rating,.fc.shield-card.r-gold .shf-rating,
+.fc.shield-card.r-silver .shf-rating{color:#0d0b08 !important;
+  -webkit-text-fill-color:#0d0b08 !important;
+  -webkit-text-stroke:.042em #f7edd8 !important;
+  paint-order:stroke fill !important;
+  text-shadow:0 0 .10em rgba(247,237,216,.9),0 0 .26em rgba(247,237,216,.45) !important;
+  background:none !important}
+/* اسم وتقييم ومركز الأيقونة بنفس عيلة الخط وحالة الحروف والمقاس بتاع باقي الأنواع */
 .fc.shield-card.r-icon .shf-rating{font-size:13.5cqw !important;transform:none !important}
 .fc.shield-card.r-icon .shf-pos{font-size:6.4cqw !important;transform:none !important}
-/* ===== وش الأيقونة بقى ٧٠٠×٩٤٥ زي الجولد (نفس الرسم، حواليه 49px شفاف فوق وتحت)،
-   فكل عناصر الريندرر اتنقلت بنسبة (y×847+49)/945 عشان تفضل في مكانها على الرسم. ===== */
+
+.fc.shield-card.r-icon .shf-name,.fc.shield-card.r-icon .shf-rating,.fc.shield-card.r-icon .shf-pos{
+  font-family:inherit !important;text-transform:none !important;letter-spacing:0 !important}
+.fc.shield-card.r-icon .shf-name{top:52% !important;left:63% !important;right:auto !important;
+  width:max-content !important;max-width:none !important;display:block !important;
+  -webkit-line-clamp:unset !important;-webkit-box-orient:horizontal !important;overflow:visible !important;
+  transform:translateX(-50%) scaleX(var(--sx,1)) !important;transform-origin:50% 50% !important}
+/* ===== الوش الجديد للجندري والسبيشيال (١٨ ديسمبر ٢٠٢٦، تصميم طارق) =====
+   الوش ٧٠٠×٩٠٩ للجندري (فيه بانر LEGENDARY) و٧٠٠×٩٣٦ للسبيشيال (بدون بانر).
+   النافذة جوه الإطار، الاسم فوق الصفيحة، التقييم والمركز تحت البانر على الشمال،
+   والأرقام الأربعة تحت تسميات ATK/MID/DF/GK المحروقة، ومفيش خطوط فاصلة. */
+.fc.shield-card.r-legendary,.fc.shield-card.r-special{aspect-ratio:700/945;height:auto !important}
+.fc.shield-card.r-legendary .shf-photo,.fc.shield-card.r-special .shf-photo{left:14% !important;width:72% !important;top:11.5% !important;height:49% !important;overflow:hidden !important;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%) !important;mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 5%,#000 13%,#000 93%,rgba(0,0,0,0) 100%) !important}
+.fc.shield-card.r-legendary .shf-photo img,.fc.shield-card.r-special .shf-photo img{width:100% !important;height:auto !important;left:0 !important;top:0 !important}
+.fc.shield-card.r-legendary .shf-name,.fc.shield-card.r-special .shf-name{top:65.4% !important;left:6% !important;right:6% !important;font-size:9.2cqw !important}
+.fc.shield-card.r-legendary .shf-rating,.fc.shield-card.r-special .shf-rating{left:13.45% !important;top:16.35% !important;font-size:14.35cqw !important;transform:none !important;text-align:left !important}
+.fc.shield-card.r-legendary .shf-pos,.fc.shield-card.r-special .shf-pos{left:22.4% !important;top:28.45% !important;font-size:5.6cqw !important;transform:translateX(-50%) !important;text-align:center !important;white-space:nowrap !important}
+.fc.shield-card.r-legendary .shf-stats .st,.fc.shield-card.r-special .shf-stats .st{top:80.6% !important;width:auto !important;transform:translateX(-50%) !important;text-align:center !important;align-items:center !important}
+.fc.shield-card.r-legendary .shf-stats .st b,.fc.shield-card.r-special .shf-stats .st b{font-size:4.85cqw !important}
+/* التسميات محروقة كبيرة في الوش، فبنشيل التسمية الصغيرة المكرّرة جوه الأرقام */
+.fc.shield-card.r-legendary .shf-stats .st i,.fc.shield-card.r-special .shf-stats .st i{display:none !important}
+.fc.shield-card.r-legendary .shf-stats .st:nth-of-type(1),.fc.shield-card.r-special .shf-stats .st:nth-of-type(1){left:30% !important}
+.fc.shield-card.r-legendary .shf-stats .st:nth-of-type(2),.fc.shield-card.r-special .shf-stats .st:nth-of-type(2){left:46.7% !important}
+.fc.shield-card.r-legendary .shf-stats .st:nth-of-type(3),.fc.shield-card.r-special .shf-stats .st:nth-of-type(3){left:63% !important}
+.fc.shield-card.r-legendary .shf-stats .st:nth-of-type(4),.fc.shield-card.r-special .shf-stats .st:nth-of-type(4){left:78.3% !important}
+.fc.shield-card.r-legendary .shf-stats .sep,.fc.shield-card.r-special .shf-stats .sep{display:none !important}
+.fc.shield-card.r-legendary .shf-stats::before,.fc.shield-card.r-special .shf-stats::before{display:none !important}
+/* اللوجوهات (النادي + العلم) في الفراغ الشمال جوه الصفيحة، تحت التسميات */
+.fc.shield-card.r-legendary .shf-logos,.fc.shield-card.r-special .shf-logos{left:0 !important;right:0 !important;top:84.3% !important;
+  justify-content:center !important;gap:2cqw !important;flex-direction:row !important;align-items:center !important}
+.fc.shield-card.r-special .shf-logos{top:84.3% !important}
+.fc.shield-card.r-legendary .shf-photo img,.fc.shield-card.r-special .shf-photo img{left:6% !important;width:100% !important;height:auto !important;top:0 !important}
+/* المراكز البديلة على اللجندري والسبيشيال: نفس شيبس كارت الأيقونة بالحرف
+   (بوكس غامق #12100c، حد دهبي رفيع، نص كريمي 3.8cqw، مقاس 10.6×6.5cqw، مسافة 1.6cqw، والحرف على 1cqw) */
+.fc.shield-card.r-legendary .shf-alts,.fc.shield-card.r-special .shf-alts{
+  left:auto !important;right:12.2% !important;flex-direction:column !important;
+  align-items:flex-end !important;gap:1.6cqw !important;direction:ltr !important;white-space:nowrap !important;z-index:7 !important}
+.fc.shield-card.r-legendary .shf-alts span,.fc.shield-card.r-special .shf-alts span{
+  width:10.6cqw !important;height:6.5cqw !important;min-width:0 !important;padding:0 !important;
+  border-radius:1cqw !important;background:#12100c !important;background-image:none !important;
+  color:#f4e7c6 !important;font-size:3.8cqw !important;font-weight:800 !important;line-height:1 !important;
+  letter-spacing:.03em !important;display:flex !important;align-items:center !important;justify-content:center !important;
+  text-align:center !important;border:.15cqw solid rgba(210,170,80,.55) !important;
+  box-shadow:0 .2cqw .4cqw rgba(0,0,0,.35) !important;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.6) !important}
+.fc.shield-card.r-legendary .shf-alts span+span::before,.fc.shield-card.r-special .shf-alts span+span::before{content:none !important;display:none !important}
+/* المراكز البديلة ملزوقة في حد الإطار الداخلي زي كارت الأيقونة:
+   حد الشيبس اليمين على 91.8% من عرض الكارت للجندري و92.8% للسبيشيال
+   (خط الإطار الداخلي المقيس على الوش: 90.9% للجندري و92.0% للسبيشيال، والشيبس بيركب عليه ~1%). */
+/* المراكز البديلة = نفس شيبس الأيقونة بالحرف (مقاس/خط/مسافة/لون/سماكة حد)،
+   وعمودها على نفس ارتفاع الأيقونة (25.53%)، وحد البوكس اليمين على حد الرسم نفسه:
+   الأيقونة 91.0% (وش الأيقونة بيخلص هناك)، اللجندري 96.0%، السبيشيال 97.3%
+   — يعني مفيش شريط إطار ظاهر على يمين البوكسات، زي الأيقونة بالظبط. */
+.fc.shield-card.r-legendary .shf-alts,.fc.shield-card.r-special .shf-alts{
+  left:auto !important;right:4.0% !important;top:25.53% !important;
+  align-items:flex-end !important;flex-direction:column !important}
+.fc.shield-card.r-special .shf-alts{right:2.7% !important}
+/* المراكز البديلة على السبيشيال = قيم كارت الجولد بالحرف (طارق، ١٩ ديسمبر ٢٠٢٦):
+   بوكس 13.2×5.8cqw، خلفية rgba(5,7,10,.88)، حد .2cqw دهبي rgba(233,204,136,.6)،
+   حرف 1cqw، نص أبيض 4.3cqw/800، مسافة .9cqw، ظل 0 .18cqw .5cqw rgba(0,0,0,.55).
+   المكان زي ما هو (right 2.7% / top 25.53%) — مفيش أي حاجة تانية اتغيرت. */
+.fc.shield-card.r-special .shf-alts{gap:.9cqw !important}
+.fc.shield-card.r-special .shf-alts span{
+  width:13.2cqw !important;height:5.8cqw !important;min-width:0 !important;padding:0 !important;
+  border-radius:1cqw !important;background:rgba(5,7,10,.88) !important;background-image:none !important;
+  border:.2cqw solid rgba(233,204,136,.6) !important;
+  color:#fff !important;-webkit-text-fill-color:#fff !important;
+  font-size:4.3cqw !important;font-weight:800 !important;line-height:1 !important;letter-spacing:.03em !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;
+  box-shadow:0 .18cqw .5cqw rgba(0,0,0,.55) !important;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.6) !important}
+/* المراكز البديلة على اللجندري كمان = قيم كارت الجولد بالحرف (طارق، ١٩ ديسمبر ٢٠٢٦):
+   بوكس 13.2×5.8cqw، خلفية rgba(5,7,10,.88)، حد .2cqw دهبي rgba(233,204,136,.6)،
+   حرف 1cqw، نص أبيض 4.3cqw/800، مسافة .9cqw، ظل 0 .18cqw .5cqw rgba(0,0,0,.55).
+   المكان زي ما هو (right 4.0% / top 25.53%) — مفيش أي حاجة تانية اتغيرت. */
+.fc.shield-card.r-legendary .shf-alts{gap:.9cqw !important}
+.fc.shield-card.r-legendary .shf-alts span{
+  width:13.2cqw !important;height:5.8cqw !important;min-width:0 !important;padding:0 !important;
+  border-radius:1cqw !important;background:rgba(5,7,10,.88) !important;background-image:none !important;
+  border:.2cqw solid rgba(233,204,136,.6) !important;
+  color:#fff !important;-webkit-text-fill-color:#fff !important;
+  font-size:4.3cqw !important;font-weight:800 !important;line-height:1 !important;letter-spacing:.03em !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;
+  box-shadow:0 .18cqw .5cqw rgba(0,0,0,.55) !important;
+  text-shadow:0 .1cqw .16cqw rgba(0,0,0,.6) !important}
+.fc.shield-card.r-legendary .shf-logos img,.fc.shield-card.r-special .shf-logos img,
+.fc.shield-card.r-legendary .shf-logos .shf-flag,.fc.shield-card.r-special .shf-logos .shf-flag{
+  width:4.8cqw !important;height:4.8cqw !important;object-fit:contain !important;border-radius:.7cqw !important;padding:0 !important}
+/* أرقام الإحصائيات بنفس البني الغامق بتاع باقي الكروت عشان تبان على الصفيحة الفاتحة */
+.fc.shield-card.r-legendary .shf-stats .st b,.fc.shield-card.r-special .shf-stats .st b{color:#573f14 !important;text-shadow:none !important}
+.fc.shield-card.r-legendary .shf-stats .st i,.fc.shield-card.r-special .shf-stats .st i{color:#56431c !important}
+/* ===== الأيقونة بنفس مقاس الجولد بالحرف =====
+   وش الأيقونة بقى 700×945 زي الجولد (نفس الرسم، بس حواليه 49px شفاف فوق وتحت)،
+   فكل عناصر الريندرر اتنقلت بنسبة (y×847+49)/945 عشان تفضل في مكانها على الرسم. */
 .fc.shield-card.r-icon .shf-rating{top:19.34% !important}
 .fc.shield-card.r-icon .shf-pos{top:28.67% !important}
-.fc.shield-card.r-icon .shf-name{top:62.55% !important;left:50% !important;right:auto !important;
-  width:max-content !important;max-width:none !important;display:block !important;
-  -webkit-line-clamp:unset !important;overflow:visible !important;
-  transform:translateX(-50%) scaleX(var(--sx,1)) !important;transform-origin:50% 50% !important}
+.fc.shield-card.r-icon .shf-name{top:62.55% !important;left:50% !important;right:auto !important;transform:translateX(-50%) scaleX(var(--sx,1)) !important}
 .fc.shield-card.r-icon .shf-stats .st{top:75.55% !important}
 .fc.shield-card.r-icon .shf-logos{top:52.6% !important}
 .fc.shield-card.r-icon .shf-alts{top:25.53% !important}
@@ -1783,6 +1916,68 @@
 .fc.shield-card.r-icon .shf-stats::before{top:86.12% !important}
 .fc.shield-card.r-icon .shf-stats .sep{top:86.12% !important;height:5.91% !important}
 
+/* ===== السبيشيال: العلم جوّه الفريم المربع المطبوع في الوش، وفوقه النادي والمركز والتقييم =====
+   الفريم المطبوع في الوش (face-special-v2.webp، ٧٠٠×٩٣٦) اتقاس بالبكسل على خط الدهبي:
+   شمال x=123، يمين x=251، فوق y=505، تحت y=582 → 17.57٪..35.86٪ أفقي و53.95٪..62.18٪ رأسي
+   من مقاس الكارت (٧٠٠×٩٤٥)، والداخل 124×73px، ومحوره الرأسي على 26.72٪.
+   الفريم ده للعلم بس (طارق، ١٨ ديسمبر ٢٠٢٦)، فالعلم بيتحط جوّاه متمركز على المحور،
+   وفوقه النادي، وفوقه المركز، وفوقه التقييم — بنفس ترتيب الجولد ومقاساته (التقييم 17.8cqw،
+   المركز 6.9cqw، النادي 15.864cqw، العلم 18.108cqw/8.4٪ مصغّر لحد ما يقعد جوّه الفريم)
+   ونفس التوسيط على المحور. مفيش صفيحة ولا خلفية وراهم. */
+.fc.shield-card.r-special .shf-logos{position:absolute !important;left:0 !important;top:0 !important;
+  width:100% !important;height:100% !important;display:block !important;z-index:5 !important;
+  margin:0 !important;padding:0 !important;gap:0 !important;justify-content:flex-start !important}
+.fc.shield-card.r-special .shf-rating{left:26.72% !important;top:17.6% !important;
+  transform:translateX(-50%) !important;font-size:17.8cqw !important;line-height:.92 !important;
+  text-align:center !important;z-index:6 !important;background:none !important}
+.fc.shield-card.r-special .shf-pos{left:26.72% !important;top:30.8% !important;
+  transform:translateX(-50%) !important;font-size:6.9cqw !important;font-weight:900 !important;
+  text-align:center !important;white-space:nowrap !important;z-index:6 !important;background:none !important}
+.fc.shield-card.r-special .shf-logos .shf-club{position:absolute !important;
+  left:26.72% !important;top:37.797% !important;transform:translateX(-50%) !important;
+  width:15.864cqw !important;height:auto !important;max-width:none !important;max-height:none !important;
+  object-fit:contain !important;border:0 !important;border-radius:0 !important;background:none !important;
+  box-shadow:none !important;z-index:6 !important}
+.fc.shield-card.r-special .shf-logos .shf-flag{position:absolute !important;
+  left:26.72% !important;top:54.3% !important;transform:translateX(-50%) !important;
+  width:auto !important;height:auto !important;max-width:17.4cqw !important;max-height:7.5% !important;
+  object-fit:contain !important;border:0 !important;border-radius:.3cqw !important;background:none !important;
+  box-shadow:none !important;z-index:6 !important}
+.fc.shield-card.r-special .shf-logos .shf-league{position:absolute !important;
+  left:50% !important;top:84.3% !important;transform:translateX(-50%) !important;
+  width:auto !important;height:auto !important;max-width:9cqw !important;max-height:4.8% !important;
+  object-fit:contain !important;border:0 !important;border-radius:0 !important;background:none !important;
+  box-shadow:none !important;z-index:4 !important}
+/* ===== اللجندري: نفس ترتيب الجولد بالحرف — العلم جوّه الفريم المطبوع، وفوقه النادي والمركز والتقييم =====
+   الفريم المطبوع في وش اللجندري (face-legendary-v2.webp، ٧٠٠×٩٠٩) اتقاس بالبكسل على خط الدهبي:
+   شمال x=136، يمين x=255، فوق y=487، تحت y=557 → 19.43٪..36.43٪ أفقي و53.58٪..61.27٪ رأسي
+   من مقاس الكارت (٧٠٠×٩٤٥)، الداخل 119×70px، ومحوره الرأسي على 27.93٪.
+   المقاسات كلها من كارت الجولد بالحرف: التقييم 17.8cqw، المركز 6.9cqw، النادي 15.864cqw،
+   والعلم 18.108cqw/8.4٪ مصغّر لحد ما يقعد جوّه الفريم. مفيش صفيحة ولا خلفية وراهم. */
+.fc.shield-card.r-legendary .shf-logos{position:absolute !important;left:0 !important;top:0 !important;
+  width:100% !important;height:100% !important;display:block !important;z-index:5 !important;
+  margin:0 !important;padding:0 !important;gap:0 !important;justify-content:flex-start !important}
+.fc.shield-card.r-legendary .shf-rating{left:27.93% !important;top:17.6% !important;
+  transform:translateX(-50%) !important;font-size:17.8cqw !important;line-height:.92 !important;
+  text-align:center !important;z-index:6 !important;background:none !important}
+.fc.shield-card.r-legendary .shf-pos{left:27.93% !important;top:30.8% !important;
+  transform:translateX(-50%) !important;font-size:6.9cqw !important;font-weight:900 !important;
+  text-align:center !important;white-space:nowrap !important;z-index:6 !important;background:none !important}
+.fc.shield-card.r-legendary .shf-logos .shf-club{position:absolute !important;
+  left:27.93% !important;top:37.797% !important;transform:translateX(-50%) !important;
+  width:15.864cqw !important;height:auto !important;max-width:none !important;max-height:none !important;
+  object-fit:contain !important;border:0 !important;border-radius:0 !important;background:none !important;
+  box-shadow:none !important;z-index:6 !important}
+.fc.shield-card.r-legendary .shf-logos .shf-flag{position:absolute !important;
+  left:27.93% !important;top:53.8% !important;transform:translateX(-50%) !important;
+  width:auto !important;height:auto !important;max-width:17cqw !important;max-height:7.4% !important;
+  object-fit:contain !important;border:0 !important;border-radius:.3cqw !important;background:none !important;
+  box-shadow:none !important;z-index:6 !important}
+.fc.shield-card.r-legendary .shf-logos .shf-league{position:absolute !important;
+  left:50% !important;top:84.3% !important;transform:translateX(-50%) !important;
+  width:auto !important;height:auto !important;max-width:9cqw !important;max-height:4.8% !important;
+  object-fit:contain !important;border:0 !important;border-radius:0 !important;background:none !important;
+  box-shadow:none !important;z-index:4 !important}
 `;
       document.head.appendChild(st);
     }
@@ -1970,7 +2165,7 @@
         : goldFace ? SHIELD_FACE.gold : SHIELD_FACE.hero;
       /* وشوف الجولد والسبيشال 700x945 (نفس نسبة كارت الدرع)، والهيرو 700x854 زي ما كان،
          ووش الأيقونة (قالب طارق) 700x1050 بنسبة 2:3 زي كارت اللاعب. */
-      const faceH = iconFace ? 945 : (goldPath || special) ? 945 : 854;
+      const faceH = iconFace ? 945 : legend ? 945 : special ? 945 : goldPath ? 945 : 854;
       /* الطبقة العلوية (الفريم + الصفيحة) للجولد والفضي — الصورة بتعدّي ورا الصفيحة. */
       const faceTop = goldFace ? SHIELD_FACE_TOP.gold : silverFace ? SHIELD_FACE_TOP.silver : "";
       /* نفس الأرقام الأربعة اللي كانت على الكارت القديم، بنفس القيم من الداتا */
@@ -2014,7 +2209,7 @@
   ${altList.length ? `<div class="shf-alts" style="--an:${altList.length}">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
   <div class="shf-band"></div>
   ${iconFace ? `<div class="shf-tab"><img src="assets/card-faces/notch-word.png" alt=""></div>` : ""}
-  <div class="shf-name${(iconFace ? iconDisplayName(x.n) : x.n).length > 19 ? " len-3" : (iconFace ? iconDisplayName(x.n) : x.n).length > 14 ? " len-2" : ""}"${iconFace ? iconNameFit(x.n) : ""}>${esc(iconFace ? iconDisplayName(x.n) : x.n)}</div>
+  <div class="shf-name${(iconFace ? iconDisplayName(x.n) : x.n).length > 19 ? " len-3" : (iconFace ? iconDisplayName(x.n) : x.n).length > 14 ? " len-2" : ""}"${iconFace ? iconNameFit(x.n) : ""} style="--sx:${shieldNameSqueeze(iconFace ? iconDisplayName(x.n) : x.n, iconFace ? 52 : (goldFace || silverFace ? 88 : 84), iconFace || goldFace)}">${esc(iconFace ? iconDisplayName(x.n) : x.n)}</div>
   ${statsHTML}
   ${iconFace ? "" : (bw ? SHIELD_ICONIC_BADGE : "")}
   ${goldFace ? `${clubFile ? `<img class="shf-crest-g" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${flag ? `<img class="shf-flag-g" src="assets/flags-badge/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}` : silverFace ? `${clubFile ? `<img class="shf-crest-g" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${flag ? `<img class="shf-plate-flag" src="assets/flags-badge/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}` : `<div class="shf-logos">${flag ? `<img class="shf-flag" src="assets/flags/${flag}.webp"${legend ? ` style="${logoH(`assets/flags/${flag}.webp`)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${leagueFile ? `<img class="shf-league" src="${leagueFile}" style="${logoH(leagueFile)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}${clubFile ? `<img class="shf-club" src="${clubFile}"${legend ? ` style="${logoH(clubFile)}"` : ""} alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>`}
@@ -2024,9 +2219,11 @@
 const SHIELD_PHOTO_WIDE = new Set(["Carles Puyol", "Andrea Pirlo", "Ashley Cole", "Gabriel Batistuta", "Gerd Müller", "Iker Casillas", "Kenny Dalglish", "Mario Kempes", "Robert Pirès", "Roberto Baggio", "Ruud Gullit", "Sergio Ramos", "Steven Gerrard"]);
 const ICON_PHOTO_FIT = {"Adriano": {"s": 1.738, "tx": -43.4, "ty": 28.0}, "Ahmed Hassan": {"s": 1.404, "tx": -25.4, "ty": 14.0}, "Alan Shearer": {"s": 1.524, "tx": -29.7, "ty": -1.3}, "Alessandro Del Piero": {"s": 0.926, "tx": -1.6, "ty": 24.7}, "Alessandro Nesta": {"s": 1.378, "tx": -24.5, "ty": 38.4}, "Alfredo Di Stéfano": {"s": 1.323, "tx": -25.1, "ty": 21.7}, "Andrea Pirlo": {"s": 1.322, "tx": -15.2, "ty": 29.4}, "Andriy Shevchenko": {"s": 1.632, "tx": -52.2, "ty": 20.1}, "Arjen Robben": {"s": 1.121, "tx": 14.9, "ty": 19.2}, "Ashley Cole": {"s": 1.32, "tx": -0.8, "ty": 22.7}, "Bobby Charlton": {"s": 1.615, "tx": -34.9, "ty": 21.2}, "Bobby Moore": {"s": 1.444, "tx": -23.5, "ty": 18.8}, "Cafu": {"s": 0.88, "tx": -8.3, "ty": 22.0}, "Carles Puyol": {"s": 1.739, "tx": -18.3, "ty": 15.0}, "Carlos Alberto": {"s": 1.393, "tx": -24.1, "ty": 21.7}, "Carlos Tévez": {"s": 1.301, "tx": -8.1, "ty": 30.2}, "Cesc Fàbregas": {"s": 1.233, "tx": -17.1, "ty": 24.7}, "Cha Bum Kun": {"s": 1.574, "tx": -24.1, "ty": 26.1}, "Clarence Seedorf": {"s": 1.185, "tx": -8.8, "ty": 35.3}, "Claude Makélélé": {"s": 1.154, "tx": -12.4, "ty": 37.9}, "Dani Alves": {"s": 1.132, "tx": -9.7, "ty": 29.7}, "David Beckham": {"s": 1.341, "tx": -19.0, "ty": 18.5}, "David Villa": {"s": 1.272, "tx": -27.7, "ty": 18.0}, "Davor Šuker": {"s": 1.254, "tx": -18.8, "ty": 22.3}, "Deco": {"s": 1.078, "tx": -4.7, "ty": 25.6}, "Dennis Bergkamp": {"s": 0.899, "tx": 6.8, "ty": 27.7}, "Didier Drogba": {"s": 1.179, "tx": -13.5, "ty": 24.3}, "Diego Armando Maradona": {"s": 0.947, "tx": -1.6, "ty": 37.0}, "Dunga": {"s": 1.175, "tx": -13.6, "ty": 23.9}, "Eden Hazard": {"s": 1.139, "tx": -2.8, "ty": 27.0}, "Edgar Davids": {"s": 1.089, "tx": -8.1, "ty": 30.1}, "Edwin van der Sar": {"s": 1.472, "tx": -13.3, "ty": -5.0}, "Emilio Butragueño": {"s": 1.217, "tx": -10.1, "ty": 18.6}, "Emmanuel Petit": {"s": 1.413, "tx": -27.4, "ty": 24.9}, "Eric Cantona": {"s": 1.278, "tx": -25.4, "ty": 29.9}, "Essam El Hadary": {"s": 1.241, "tx": -18.9, "ty": 13.6}, "Eusébio": {"s": 1.141, "tx": -8.8, "ty": 33.1}, "Fabio Cannavaro": {"s": 1.201, "tx": -13.1, "ty": 33.3}, "Ferenc Puskás": {"s": 0.631, "tx": 20.0, "ty": 17.5}, "Fernando Hierro": {"s": 1.007, "tx": -1.1, "ty": 28.0}, "Fernando Torres": {"s": 1.341, "tx": -37.8, "ty": 14.7}, "Francesco Totti": {"s": 1.351, "tx": -23.6, "ty": 26.6}, "Franck Ribéry": {"s": 1.146, "tx": -8.7, "ty": 26.3}, "Franco Baresi": {"s": 1.461, "tx": -19.8, "ty": 17.4}, "Frank Lampard": {"s": 1.276, "tx": -14.2, "ty": 28.4}, "Frank Rijkaard": {"s": 1.366, "tx": -20.0, "ty": 11.0}, "Franz Beckenbauer": {"s": 1.1, "tx": -4.1, "ty": 31.6}, "Gabriel Batistuta": {"s": 1.456, "tx": -7.6, "ty": 11.7}, "Gareth Bale": {"s": 1.208, "tx": -12.9, "ty": 13.0}, "Garrincha": {"s": 1.799, "tx": -11.5, "ty": 10.6}, "Gennaro Gattuso": {"s": 0.932, "tx": -21.5, "ty": 18.9}, "Geoff Hurst": {"s": 1.315, "tx": -19.4, "ty": 12.5}, "George Best": {"s": 0.902, "tx": -3.2, "ty": 26.6}, "George Weah": {"s": 1.14, "tx": -12.8, "ty": 22.5}, "Gerard Piqué": {"s": 1.247, "tx": 11.7, "ty": 17.9}, "Gerd Müller": {"s": 1.195, "tx": -11.9, "ty": 22.1}, "Gheorghe Hagi": {"s": 1.146, "tx": -10.7, "ty": 30.4}, "Gianluca Zambrotta": {"s": 1.246, "tx": -13.8, "ty": 30.5}, "Gianluigi Buffon": {"s": 2.053, "tx": -67.1, "ty": 22.9}, "Giorgio Chiellini": {"s": 1.058, "tx": -2.0, "ty": 23.0}, "Gonzalo Higuaín": {"s": 1.108, "tx": -9.6, "ty": 34.0}, "Hernán Crespo": {"s": 1.326, "tx": -19.2, "ty": 24.6}, "Hossam Hassan": {"s": 1.05, "tx": -4.9, "ty": 33.9}, "Hristo Stoichkov": {"s": 1.344, "tx": -27.3, "ty": 33.1}, "Hugo Lloris": {"s": 1.019, "tx": -5.2, "ty": 39.5}, "Hugo Sánchez": {"s": 1.135, "tx": -7.3, "ty": 23.5}, "Iago Aspas": {"s": 1.72, "tx": -38.8, "ty": 51.6}, "Ian Rush": {"s": 0.957, "tx": -5.6, "ty": 20.1}, "Ian Wright": {"s": 0.955, "tx": -0.2, "ty": 28.5}, "Iker Casillas": {"s": 1.14, "tx": -9.0, "ty": 14.1}, "Iniesta": {"s": 1.563, "tx": -29.1, "ty": 31.6}, "Ivan Rakitić": {"s": 1.189, "tx": -39.7, "ty": 18.1}, "Jairzinho": {"s": 1.342, "tx": -17.5, "ty": 20.9}, "Javier Mascherano": {"s": 1.252, "tx": -17.1, "ty": 34.9}, "Javier Zanetti": {"s": 1.43, "tx": -31.9, "ty": 27.6}, "Jay-Jay Okocha": {"s": 1.605, "tx": -20.0, "ty": 19.4}, "Jean-Pierre Papin": {"s": 1.226, "tx": -23.4, "ty": 22.1}, "Johan Cruyff": {"s": 1.134, "tx": -10.3, "ty": 27.9}, "John Barnes": {"s": 1.153, "tx": -8.6, "ty": 34.2}, "John Terry": {"s": 1.212, "tx": -16.8, "ty": 25.2}, "Jordi Alba": {"s": 1.365, "tx": -11.6, "ty": 20.0}, "Juan Román Riquelme": {"s": 1.202, "tx": -17.9, "ty": 37.3}, "Jürgen Klinsmann": {"s": 1.417, "tx": -19.9, "ty": 25.1}, "Karim Benzema": {"s": 1.176, "tx": -6.1, "ty": 28.9}, "Karl-Heinz Rummenigge": {"s": 1.157, "tx": -4.2, "ty": 14.1}, "Kenny Dalglish": {"s": 1.305, "tx": -31.8, "ty": 23.4}, "Laurent Blanc": {"s": 0.981, "tx": -3.3, "ty": 22.9}, "Lev Yashin": {"s": 1.033, "tx": -4.0, "ty": 27.8}, "Lilian Thuram": {"s": 1.152, "tx": 2.0, "ty": 25.4}, "Lothar Matthäus": {"s": 0.95, "tx": -3.6, "ty": 22.0}, "Luís Figo": {"s": 1.787, "tx": -37.3, "ty": 21.4}, "Lúcio": {"s": 1.117, "tx": -5.6, "ty": 44.7}, "Maicon": {"s": 1.169, "tx": -9.7, "ty": 36.1}, "Marcel Desailly": {"s": 1.163, "tx": -5.8, "ty": 26.2}, "Marcelo": {"s": 1.276, "tx": 3.6, "ty": 15.3}, "Marco van Basten": {"s": 1.749, "tx": -36.2, "ty": 22.6}, "Mario Kempes": {"s": 1.154, "tx": -14.7, "ty": 26.1}, "Mesut Özil": {"s": 1.145, "tx": -0.5, "ty": 23.0}, "Michael Ballack": {"s": 1.212, "tx": -17.1, "ty": 27.7}, "Michael Laudrup": {"s": 1.273, "tx": -13.0, "ty": 16.8}, "Michael Owen": {"s": 1.265, "tx": -9.7, "ty": 26.1}, "Michaël Essien": {"s": 1.18, "tx": -14.8, "ty": 25.8}, "Michel Platini": {"s": 1.539, "tx": -23.4, "ty": 15.8}, "Miroslav Klose": {"s": 1.354, "tx": -13.4, "ty": 26.1}, "Mohamed Aboutrika": {"s": 1.28, "tx": -15.3, "ty": 24.8}, "Mohamed Barakat": {"s": 1.114, "tx": 0.7, "ty": 19.5}, "Nemanja Vidić": {"s": 1.147, "tx": -13.1, "ty": 26.2}, "Oliver Kahn": {"s": 1.339, "tx": -21.3, "ty": 34.1}, "Paolo Maldini": {"s": 1.097, "tx": -8.2, "ty": 22.0}, "Patrick Kluivert": {"s": 1.17, "tx": -15.5, "ty": 24.4}, "Patrick Vieira": {"s": 1.093, "tx": 0.4, "ty": 27.7}, "Paul Scholes": {"s": 1.299, "tx": -17.4, "ty": 28.0}, "Pavel Nedvěd": {"s": 1.109, "tx": -1.3, "ty": 21.0}, "Pedro Rodríguez": {"s": 1.19, "tx": -15.5, "ty": 26.3}, "Pelé": {"s": 2.244, "tx": -82.7, "ty": -20.2}, "Pepe": {"s": 0.942, "tx": 1.1, "ty": 25.3}, "Peter Schmeichel": {"s": 1.229, "tx": -9.9, "ty": 17.0}, "Petr Čech": {"s": 1.565, "tx": -17.5, "ty": 18.9}, "Philipp Lahm": {"s": 1.086, "tx": 2.5, "ty": 26.4}, "Raphaël Varane": {"s": 1.143, "tx": -11.3, "ty": 21.9}, "Raúl": {"s": 1.46, "tx": -28.3, "ty": 23.4}, "Raúl García": {"s": 0.81, "tx": 3.4, "ty": 51.0}, "Ricardo Kaká": {"s": 2.007, "tx": -52.2, "ty": 9.7}, "Rio Ferdinand": {"s": 1.188, "tx": -6.9, "ty": 35.0}, "Rivaldo": {"s": 1.216, "tx": -19.3, "ty": 31.3}, "Rivellino": {"s": 1.697, "tx": -11.6, "ty": 14.6}, "Robert Pirès": {"s": 1.054, "tx": -4.5, "ty": 18.8}, "Roberto Baggio": {"s": 1.006, "tx": 4.0, "ty": 22.2}, "Roberto Carlos": {"s": 1.002, "tx": -3.3, "ty": 32.8}, "Robin van Persie": {"s": 1.183, "tx": -15.2, "ty": 25.9}, "Romário": {"s": 1.23, "tx": -7.8, "ty": 29.7}, "Ronald Koeman": {"s": 1.307, "tx": -11.1, "ty": 15.6}, "Ronaldinho": {"s": 3.991, "tx": -161.2, "ty": 18.2}, "Ronaldo": {"s": 1.061, "tx": -4.8, "ty": 49.4}, "Roy Keane": {"s": 1.175, "tx": -8.3, "ty": 27.3}, "Ruud Gullit": {"s": 1.309, "tx": -13.4, "ty": 29.6}, "Ruud van Nistelrooy": {"s": 1.14, "tx": -10.5, "ty": 22.1}, "Samuel Eto'o": {"s": 0.852, "tx": 7.0, "ty": 33.6}, "Schweinsteiger": {"s": 1.176, "tx": -6.0, "ty": 29.6}, "Sergio Agüero": {"s": 1.384, "tx": -32.5, "ty": 19.6}, "Sergio Busquets": {"s": 2.237, "tx": -77.7, "ty": 16.1}, "Sergio Ramos": {"s": 1.748, "tx": -34.3, "ty": 24.8}, "Sol Campbell": {"s": 1.477, "tx": 3.4, "ty": 31.9}, "Steven Gerrard": {"s": 1.959, "tx": -4.5, "ty": 18.9}, "Sócrates": {"s": 1.272, "tx": -10.4, "ty": 18.6}, "Thierry Henry": {"s": 1.355, "tx": -32.4, "ty": 30.5}, "Tim Ream": {"s": 1.011, "tx": -4.3, "ty": 47.7}, "Toni Kroos": {"s": 1.371, "tx": -31.5, "ty": 33.2}, "Víctor Valdés": {"s": 1.026, "tx": 22.9, "ty": 21.1}, "Wayne Rooney": {"s": 1.643, "tx": -29.4, "ty": 28.6}, "Wesley Sneijder": {"s": 1.218, "tx": -16.4, "ty": 32.4}, "Xabi Alonso": {"s": 1.249, "tx": -14.9, "ty": 26.6}, "Xavi Hernández": {"s": 1.672, "tx": -54.1, "ty": 20.7}, "Yaya Touré": {"s": 1.228, "tx": -8.7, "ty": 28.9}, "Zico": {"s": 1.126, "tx": -5.4, "ty": 28.9}, "Zinedine Zidane": {"s": 2.758, "tx": -153.3, "ty": 24.9}, "Zlatan Ibrahimović": {"s": 1.241, "tx": -13.9, "ty": 24.8},"custom-iniesta-jqrefwa": {"s": 1.399, "tx": -24.7, "ty": 32.7},"custom-iniesta-jqrefwa-pack": {"s": 2.196, "tx": -54.8, "ty": 19.7},"custom-xavi-hernandez-8dwr8wa": {"s": 1.546, "tx": -50.1, "ty": 23.4},"custom-xavi-hernandez-8dwr8wa-pack": {"s": 1.041, "tx": -21.7, "ty": 27.7},"custom-sergio-busquets-1b6owk6": {"s": 1.942, "tx": -64.8, "ty": 23.5},"custom-sergio-busquets-1b6owk6-pack": {"s": 1.442, "tx": -32.8, "ty": 23.9}};
     function iconFitStyle(p){const k=(p&&p.id)||p;const f=ICON_PHOTO_FIT[k]||ICON_PHOTO_FIT[(p&&p.n)||k];return f?` style="--s:${f.s};--tx:${f.tx}%;--ty:${f.ty}%"`:"";}
-const ICON_NAME_FIT = {"Adriano": 9.24, "Ahmed Hassan": 9.24, "Alan Shearer": 9.24, "Alessandro Del Piero": 9.24, "Alessandro Nesta": 9.24, "Alfredo Di Stéfano": 9.24, "Andrea Pirlo": 9.24, "Andriy Shevchenko": 8.6, "Arjen Robben": 9.24, "Ashley Cole": 9.24, "Bobby Charlton": 9.24, "Bobby Moore": 9.24, "Cafu": 9.24, "Carles Puyol": 9.24, "Carlos Alberto": 9.24, "Carlos Tévez": 9.24, "Cesc Fàbregas": 9.24, "Cha Bum Kun": 9.24, "Clarence Seedorf": 9.24, "Claude Makélélé": 9.24, "Dani Alves": 9.24, "David Beckham": 9.24, "David Villa": 9.24, "Davor Šuker": 9.24, "Deco": 9.24, "Dennis Bergkamp": 9.24, "Didier Drogba": 9.24, "Diego Armando Maradona": 9.24, "Dunga": 9.24, "Eden Hazard": 9.24, "Edgar Davids": 9.24, "Edwin van der Sar": 9.24, "Emilio Butragueño": 8.47, "Emmanuel Petit": 9.24, "Eric Cantona": 9.24, "Essam El Hadary": 9.24, "Eusébio": 9.24, "Fabio Cannavaro": 9.24, "Ferenc Puskás": 9.24, "Fernando Hierro": 9.24, "Fernando Torres": 9.24, "Francesco Totti": 9.24, "Franck Ribéry": 9.24, "Franco Baresi": 9.24, "Frank Lampard": 9.24, "Frank Rijkaard": 9.24, "Franz Beckenbauer": 8.01, "Gabriel Batistuta": 9.24, "Gareth Bale": 9.24, "Garrincha": 9.24, "Gennaro Gattuso": 9.24, "Geoff Hurst": 9.24, "George Best": 9.24, "George Weah": 9.24, "Gerard Piqué": 9.24, "Gerd Müller": 9.24, "Gheorghe Hagi": 9.24, "Gianluca Zambrotta": 9.24, "Gianluigi Buffon": 9.24, "Giorgio Chiellini": 9.24, "Gonzalo Higuaín": 9.24, "Hernán Crespo": 9.24, "Hossam Hassan": 9.24, "Hristo Stoichkov": 9.24, "Hugo Lloris": 9.24, "Hugo Sánchez": 9.24, "Iago Aspas": 9.24, "Ian Rush": 9.24, "Ian Wright": 9.24, "Iker Casillas": 9.24, "Iniesta": 9.24, "Ivan Rakitić": 9.24, "Jairzinho": 9.24, "Javier Mascherano": 8.29, "Javier Zanetti": 9.24, "Jay-Jay Okocha": 9.24, "Jean-Pierre Papin": 9.24, "Johan Cruyff": 9.24, "John Barnes": 9.24, "John Terry": 9.24, "Jordi Alba": 9.24, "Juan Román Riquelme": 9.24, "Jürgen Klinsmann": 9.24, "Karim Benzema": 9.24, "Karl-Heinz Rummenigge": 8.48, "Kenny Dalglish": 9.24, "Laurent Blanc": 9.24, "Lev Yashin": 9.24, "Lilian Thuram": 9.24, "Lothar Matthäus": 9.24, "Luís Figo": 9.24, "Lúcio": 9.24, "Maicon": 9.24, "Marcel Desailly": 9.24, "Marcelo": 9.24, "Marco van Basten": 9.24, "Mario Kempes": 9.24, "Mesut Özil": 9.24, "Michael Ballack": 9.24, "Michael Laudrup": 9.24, "Michael Owen": 9.24, "Michaël Essien": 9.24, "Michel Platini": 9.24, "Miroslav Klose": 9.24, "Mohamed Aboutrika": 9.24, "Mohamed Barakat": 9.24, "Nemanja Vidić": 9.24, "Oliver Kahn": 9.24, "Paolo Maldini": 9.24, "Patrick Kluivert": 9.24, "Patrick Vieira": 9.24, "Paul Scholes": 9.24, "Pavel Nedvěd": 9.24, "Pedro Rodríguez": 9.24, "Pelé": 9.24, "Pepe": 9.24, "Peter Schmeichel": 9.13, "Petr Čech": 9.24, "Philipp Lahm": 9.24, "Raphaël Varane": 9.24, "Raúl": 9.24, "Raúl García": 9.24, "Ricardo Kaká": 9.24, "Rio Ferdinand": 9.24, "Rivaldo": 9.24, "Rivellino": 9.24, "Robert Pirès": 9.24, "Roberto Baggio": 9.24, "Roberto Carlos": 9.24, "Robin van Persie": 9.24, "Romário": 9.24, "Ronald Koeman": 9.24, "Ronaldinho": 8.7, "Ronaldo": 9.24, "Roy Keane": 9.24, "Ruud Gullit": 9.24, "Ruud van Nistelrooy": 9.24, "Samuel Eto'o": 9.24, "Schweinsteiger": 6.59, "Sergio Agüero": 9.24, "Sergio Busquets": 9.24, "Sergio Ramos": 9.24, "Sol Campbell": 9.24, "Steven Gerrard": 9.24, "Sócrates": 9.24, "Thierry Henry": 9.24, "Tim Ream": 9.24, "Toni Kroos": 9.24, "Víctor Valdés": 9.24, "Wayne Rooney": 9.24, "Wesley Sneijder": 9.24, "Xabi Alonso": 9.24, "Xavi Hernández": 9.24, "Yaya Touré": 9.24, "Zico": 9.24, "Zinedine Zidane": 9.24, "Zlatan Ibrahimović": 8.7};
-    /* قياس عرض الاسم بعنصر حقيقي في الصفحة (مش كانفس) — الكانفس بيقيس أقل من الحقيقي
-       بحوالي ٢٥٪ فالأسماء كانت بتتقطع. */
+const ICON_NAME_FIT = {"Adriano":8.69,"Ahmed Hassan":8.69,"Alan Shearer":8.69,"Alessandro Del Piero":8.69,"Alessandro Nesta":8.69,"Alfredo Di Stéfano":8.69,"Andrea Pirlo":8.69,"Andriy Shevchenko":7.33,"Arjen Robben":8.69,"Ashley Cole":8.69,"Bobby Charlton":8.69,"Bobby Moore":8.69,"Cafu":8.69,"Carles Puyol":8.69,"Carlos Alberto":8.69,"Carlos Tévez":8.69,"Cesc Fàbregas":8.69,"Cha Bum Kun":8.69,"Clarence Seedorf":8.69,"Claude Makélélé":8.69,"Dani Alves":8.69,"David Beckham":8.69,"David Villa":8.69,"Davor Šuker":8.69,"Deco":8.69,"Dennis Bergkamp":8.69,"Didier Drogba":8.69,"Diego Armando Maradona":8.07,"Dunga":8.69,"Eden Hazard":8.69,"Edgar Davids":8.69,"Edwin van der Sar":8.69,"Emilio Butragueño":7.11,"Emmanuel Petit":8.69,"Eric Cantona":8.69,"Essam El Hadary":8.69,"Eusébio":8.69,"Fabio Cannavaro":7.72,"Ferenc Puskás":8.69,"Fernando Hierro":8.69,"Fernando Torres":8.69,"Francesco Totti":8.69,"Franck Ribéry":8.69,"Franco Baresi":8.69,"Frank Lampard":8.69,"Frank Rijkaard":8.69,"Franz Beckenbauer":6.9,"Gabriel Batistuta":8.69,"Gareth Bale":8.69,"Garrincha":8.18,"Gennaro Gattuso":8.69,"Geoff Hurst":8.69,"George Best":8.69,"George Weah":8.69,"Gerard Piqué":8.69,"Gerd Müller":8.69,"Gheorghe Hagi":8.69,"Gianluca Zambrotta":7.94,"Gianluigi Buffon":8.69,"Giorgio Chiellini":8.69,"Gonzalo Higuaín":8.69,"Hernán Crespo":8.69,"Hristo Stoichkov":8.61,"Hugo Lloris":8.69,"Hugo Sánchez":8.69,"Iago Aspas":8.69,"Ian Rush":8.69,"Ian Wright":8.69,"Iker Casillas":8.69,"Iniesta":8.69,"Ivan Rakitić":8.69,"Jairzinho":8.69,"Javier Mascherano":6.87,"Javier Zanetti":8.69,"Jay-Jay Okocha":8.69,"Jean-Pierre Papin":8.69,"Johan Cruyff":8.69,"John Barnes":8.69,"John Terry":8.69,"Jordi Alba":8.69,"Juan Román Riquelme":8.69,"Jürgen Klinsmann":7.97,"Karim Benzema":8.69,"Karl-Heinz Rummenigge":7.03,"Kenny Dalglish":8.69,"Laurent Blanc":8.69,"Lev Yashin":8.69,"Lilian Thuram":8.69,"Lothar Matthäus":8.69,"Luís Figo":8.69,"Lúcio":8.69,"Maicon":8.69,"Marcel Desailly":8.69,"Marcelo":8.69,"Marco van Basten":8.69,"Mario Kempes":8.69,"Mesut Özil":8.69,"Michael Ballack":8.69,"Michael Laudrup":8.69,"Michael Owen":8.69,"Michaël Essien":8.69,"Michel Platini":8.69,"Miroslav Klose":8.69,"Mohamed Aboutrika":8.43,"Mohamed Barakat":8.69,"Nemanja Vidić":8.69,"Oliver Kahn":8.69,"Paolo Maldini":8.69,"Patrick Kluivert":8.69,"Patrick Vieira":8.69,"Paul Scholes":8.69,"Pavel Nedvěd":8.69,"Pedro Rodríguez":8.51,"Pelé":8.69,"Pepe":8.69,"Peter Schmeichel":7.81,"Petr Čech":8.69,"Philipp Lahm":8.69,"Raphaël Varane":8.69,"Raúl":8.69,"Raúl García":8.69,"Ricardo Kaká":8.69,"Rio Ferdinand":8.38,"Rivaldo":8.69,"Rivellino":8.69,"Robert Pirès":8.69,"Roberto Baggio":8.69,"Roberto Carlos":8.69,"Robin van Persie":8.69,"Romário":8.69,"Ronald Koeman":8.69,"Ronaldinho":7.14,"Ronaldo":8.69,"Roy Keane":8.69,"Ruud Gullit":8.69,"Ruud van Nistelrooy":8.0,"Samuel Eto'o":8.69,"Schweinsteiger":5.7,"Sergio Agüero":8.69,"Sergio Busquets":8.69,"Sergio Ramos":8.69,"Sol Campbell":8.69,"Steven Gerrard":8.69,"Sócrates":8.69,"Thierry Henry":8.69,"Tim Ream":8.69,"Toni Kroos":8.69,"Víctor Valdés":8.69,"Wayne Rooney":8.69,"Wesley Sneijder":8.69,"Xabi Alonso":8.69,"Xavi Hernández":7.92,"Yaya Touré":8.69,"Zico":8.69,"Zinedine Zidane":8.69,"Zlatan Ibrahimović":7.2};
+
+    /* قياس عرض الاسم بعنصر حقيقي في الصفحة (مش كانفس): الكانفس بيقيس أقل من الحقيقي
+       بحوالي ٢٥٪ فالأسماء كانت بتتقطع. بنقيس بنفس الخط والوزن وبحروف كبيرة لو الكارت
+       بيعرضها كبيرة. */
     let NAME_MEASURE_EL = null;
     const NAME_W_CACHE = new Map();
     function nameWidthEm(text, upper) {
@@ -2047,14 +2244,14 @@ const ICON_NAME_FIT = {"Adriano": 9.24, "Ahmed Hassan": 9.24, "Alan Shearer": 9.
       NAME_W_CACHE.set(ck, w);
       return w;
     }
-    /* الاسم على ٩.٢cqw؛ لو عرضه أكبر من شريطه بنقصّه أفقي (scaleX) مش بنصغّر الخط */
+    /* الاسم على ٩.٢cqw على كل الكروت؛ لو عرضه أكبر من شريطه بنقصّه أفقي (scaleX) مش بنصغّره */
     function shieldNameSqueeze(text, bandCqw, upper) {
       const natural = nameWidthEm(text, upper) * 9.2;
       const limit = bandCqw * 0.88;
       if (!(natural > 0) || natural <= limit) return 1;
       return Math.max(0.5, +(limit / natural).toFixed(3));
     }
-    function iconNameFit(n){const f=ICON_NAME_FIT[n];const sx=shieldNameSqueeze(iconDisplayName(n),52,true);return ` style="--nfs:${f||9.24}cqw;--sx:${sx}"`;}
+    function iconNameFit(n){const f=ICON_NAME_FIT[n];return f?` style="--nfs:${f}cqw"`:"";}
     function cardHTML(x, cls, extra, role) {
       /* كل داتا الكارت من الكستوم بلايرز: الصورة والمركز والتقييم زي ما هما في بيانات اللاعب.
          لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
