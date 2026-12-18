@@ -54,7 +54,7 @@ writeFileSync(join(root, "assets-manifest.json"),
   JSON.stringify({ count: imageFiles.length, bytes, files, sizes }, null, 0) + "\n");
 
 /* 2) نسخة الكود */
-const codeFiles = [join(root, "index.html"), join(root, "download.html"), join(root, "manifest.webmanifest"),
+const codeFiles = [join(root, "game.html"), join(root, "index.html"), join(root, "about.html"), join(root, "download.html"), join(root, "manifest.webmanifest"),
   ...walk(join(root, "css"), () => true), ...walk(join(root, "js"), () => true),
   ...walk(join(root, "data"), () => true), ...walk(join(root, "packs"), () => true)].sort();
 const h = createHash("sha1");

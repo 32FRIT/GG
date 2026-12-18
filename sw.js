@@ -10,7 +10,8 @@ const LEGACY_IMAGE_CACHE = "gg-app-v1"; /* بيتنقل لـ gg-images-v1 من a
 const KEEP = [CACHE, IMAGE_CACHE, LEGACY_IMAGE_CACHE];
 const SHELL = [
   "./",
-  "./index.html",
+  "./game.html",
+  "./about.html",
   "./download",
   "./download.html",
   "./Background.jpg",

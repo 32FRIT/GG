@@ -5,7 +5,7 @@
   "description": "لعبة كروت كرة القدم: كوّن فريقك، نافس صحابك، واكسب البطولات",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./game.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
