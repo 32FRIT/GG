@@ -513,6 +513,13 @@
 
   /* ---------- كتابة بيانات السحابة على الجهاز ---------- */
   function applyData(data) {
+    /* نسخة محلية احتياطية قبل ما نكتب فوق حالة الجهاز */
+    try {
+      var localSnap = snapshot();
+      if (localSnap && Object.keys(localSnap).length) {
+        localStorage.setItem("gg_device_backup_v1", JSON.stringify({ at: new Date().toISOString(), data: localSnap }));
+      }
+    } catch (e) { }
     state.paused = true;
     try {
       allKeys().forEach(function (k) {
@@ -567,7 +574,12 @@
     var adoptedSig = sigOf(data);
     if (alreadyAdopted(adoptedSig)) return;
     markAdopted(adoptedSig);
-    safeToast("تم تنزيل تقدم الحساب");
+    if (state.pushBlocked) {
+      state.pushBlocked = false;
+      safeToast("في نسخة أحدث من حسابك على السيرفر، فالتغيير ده ماتحفظش");
+    } else {
+      safeToast("تم تنزيل تقدم الحساب");
+    }
     setTimeout(function () { location.reload(); }, 400);
   }
 
@@ -646,7 +658,7 @@
     }
     state.syncing = true;
     return guardBeforePush(data, opts).then(function (guarded) {
-      if (guarded === null) { state.syncing = false; state.lastError = "النسخة السحابية أحدث — هنحدّث الجهاز بدل ما نكتب فوقها"; return false; }
+      if (guarded === null) { state.syncing = false; state.pushBlocked = true; state.lastError = "النسخة السحابية أحدث — هنحدّث الجهاز بدل ما نكتب فوقها"; return false; }
       return saveProfile(guarded, opts.keepalive);
     }).then(function (row) {
       if (!row) { state.syncing = false; return false; }
