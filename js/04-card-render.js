@@ -1418,7 +1418,7 @@
 .fc.shield-card.r-icon .shf-alts{top:17% !important;right:7% !important;z-index:8}
 /* التصميم الجديد: قالب تاريك نفسه كخلفية كاملة (926×1120)، وكل موضع تحت ده مقيس
    من صورته image-8ccecc18.png كنسبة من أبعاد الكارت — مش بالتقدير. */
-.fc.shield-card.r-icon{aspect-ratio:926/1120;height:auto !important;overflow:visible !important}
+.fc.shield-card.r-icon{aspect-ratio:3/4.05;height:auto !important;overflow:visible !important}
 .fc.shield-card.r-icon .shf-photo.pe-dim::after{display:none !important}
 .fc.shield-card.r-icon .shf-photo{left:40.5% !important;width:43% !important;top:6% !important;height:63% !important;
   overflow:hidden !important;z-index:4;background:none !important;box-shadow:none !important;border:0 !important;
