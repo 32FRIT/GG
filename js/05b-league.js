@@ -610,7 +610,10 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
           if (pack) parts.push(pack);
           if (amount > 0) parts.push("+" + formatCoins(amount) + " 🪙");
           toast(parts.length ? "مكافأة الديفيجن: " + parts.join(" · ") : "مفيش مكافأة مستحقة");
-          screenTable();
+          /* الباك بيتفتح على طول والكارت بيظهر، مش تذكرة سايبة */
+          if (r2 && r2.pack && typeof window.ggPacksOpenDivision === "function") {
+            window.ggPacksOpenDivision(r2.pack, null, { noRerender: true }).then(function () { screenTable(); });
+          } else screenTable();
         }, function () { claimBtn.disabled = false; claimBtn.textContent = "استلم"; toast("المكافأة مش اتاستلمت — جرّب تاني"); });
       };
       /* الباك بييجي من جدول المكافآت (مش من رد الترتيب) — بنحدّث السطر لما يوصل */
