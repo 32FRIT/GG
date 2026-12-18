@@ -21,7 +21,10 @@
   var SKIP = {
     "ggcloud_session_v1": 1, "ggcloud_meta_v1": 1, "ggcloud_device_v1": 1,
     "gg_asset_hashes_v1": 1, "gg_assets_v1": 1,
-    "gg_wallet_v1": 1   /* رصيد الحساب مصدره محفظة السيرفر، مش مزامنة LocalStorage */
+    "gg_wallet_v1": 1,   /* رصيد الحساب مصدره محفظة السيرفر، مش مزامنة LocalStorage */
+    /* النسخة الاحتياطية للجهاز: لو دخلت المزامنة بتتمسح فورًا بعد ما تتكتب
+       (applyData بيمسح أي مفتاح gg_ مش في نسخة السحابة) وبتتضخم جوّه نفسها. */
+    "gg_device_backup_v1": 1
   };
   var LOCK_KEY = "ggcloud_refresh_lock_v1";   /* عشان تابين مايجدّدوش بنفس التوكن في نفس اللحظة */
   var POLL_MS = 4000;
@@ -118,6 +121,8 @@
     saveMeta(meta);
     state.pushedSig = meta.pushedSig || "";
     state.session = s;
+    writeJSON(SESSION_KEY, s);
+    try { if (clubState.booted && clubGameReady()) clubPull("login").catch(function () { }); } catch (e) { }
     writeJSON(SESSION_KEY, s);
   }
   function clearSession() { state.session = null; state.ready = false; try { localStorage.removeItem(SESSION_KEY); } catch (e) { } notifyName(); }
@@ -555,7 +560,7 @@
     try { sessionStorage.setItem(ADOPT_ONCE_KEY, String(sig || "")); } catch (e) { }
   }
 
-  function adoptCloud(row, data) {
+  function adoptCloud(row, data, opts) {
     applyData(data);
     var meta = getMeta();
     meta.cloudSeen = row.updated_at || new Date().toISOString();
@@ -574,8 +579,11 @@
     var adoptedSig = sigOf(data);
     if (alreadyAdopted(adoptedSig)) return;
     markAdopted(adoptedSig);
-    if (state.pushBlocked) {
-      state.pushBlocked = false;
+    /* أي تغيير محلي بيترمي لازم اللاعب يعرف: لو الرفع اتمنع (pushBlocked) أو
+       السحب سبق الرفع وفيه تغيير على الجهاز لسه ماتحفظش (opts.dropped). */
+    var dropped = state.pushBlocked || !!(opts && opts.dropped);
+    state.pushBlocked = false;
+    if (dropped) {
       safeToast("في نسخة أحدث من حسابك على السيرفر، فالتغيير ده ماتحفظش");
     } else {
       safeToast("تم تنزيل تقدم الحساب");
@@ -600,6 +608,12 @@
       try { co = typeof cv === "string" ? JSON.parse(cv) : cv; } catch (e) { return; }
       if (!lo || !co || typeof lo !== "object" || typeof co !== "object") return;
       var lc = lo.club, cc = co.club;
+      /* الجهاز مالوش نادي خالص (مسح بيانات/جهاز جديد) والسيرفر عنده: ناخد نادي السيرفر
+         بدل ما نرفع null فوق نسخة فيها تشكيلة ومدرب. */
+      if (cc && typeof cc === "object" && (!lc || typeof lc !== "object")) {
+        lo.club = cc;
+        lc = cc;
+      }
       if (lc && cc && typeof lc === "object" && typeof cc === "object") {
         ["coaches", "starters", "bench", "formation"].forEach(function (f) {
           var a = lc[f], b = cc[f];
@@ -825,14 +839,14 @@
       }
       /* نفس نسخة السحابة اتسحبت قبل شوية والجهاز لسه فاضي: مفيش داعي نسحب تاني
          (ده اللي كان بيعمل reload لا نهائي على جهاز جديد). */
-      if (progressEmpty(localData) && !alreadyAdopted(cloudSig)) { adoptCloud(row, cloudData); return; }
+      if (progressEmpty(localData) && !alreadyAdopted(cloudSig)) { adoptCloud(row, cloudData, { dropped: false }); return; }
       if (progressEmpty(cloudData)) { return pushNow({ force: true }); }
       /* المالك شحن كوينز من لوحة التحكم: ندمج الشحن بدل ما نسأل اللاعب */
       if (cloudChanged && applyOwnerGrant(cloudData, localData)) { return; }
       /* الجهاز ده لسه ماشافش الحساب ده قبل كده: تقدمين مختلفين = اسأل */
       if (!seen) { askConflict(row, cloudData); return; }
-      if (cloudChanged && localChanged) { askConflict(row, cloudData); return; }
-      if (cloudChanged) { adoptCloud(row, cloudData); return; }
+      if (cloudChanged && localChanged) { askConflict(row, cloudData, { dropped: true }); return; }
+      if (cloudChanged) { adoptCloud(row, cloudData, { dropped: localChanged }); return; }
       return pushNow({ force: true });
     }).catch(function (err) {
       state.busy = false;
@@ -840,6 +854,364 @@
       paintBadge("bad");
       handleAuthError(err);
       if (reason === "manual") throw err;
+    });
+  }
+
+
+  /* ================= حالة النادي على السيرفر (gg_club_state) ================= */
+  /* التشكيلة والخطة والمدرب والتأكيد بقوا محفوظين على السيرفر كمان، مش على الجهاز بس:
+     جهاز قديم بيرفع نسخة مايمسحش شغل جهاز تاني، ولوحة المالك تقدر تعدّلهم.
+     القواعد: (1) السيرفر هو المرجع لو نسخته أحدث، (2) بنرفع الحقول اللي اتغيرت بس
+     عشان الدمج مايمسحش تعديل حد تاني، (3) ممنوع نرفع نسخة فاضية فوق نسخة فيها نادي،
+     (4) لو السيرفر وقع اللعبة بتكمل على الجهاز زي ما هي. */
+  var CLUB_META_KEY = "ggclub_cloud_v1";   /* مش gg_ → مش بيتزامن ومش بيتمسح مع مسح البيانات */
+  var CLUB_SLOTS = { starters: 11, bench: 12 };
+  var clubState = {
+    booted: false, saveHooked: false, busy: false, pulled: false,
+    timer: null, retry: null, lastPullAt: 0,
+    ts: 0,        /* آخر client_ts اتعاملنا معاه */
+    last: null    /* آخر حالة معروفة من السيرفر (عشان نرفع اللي اتغير بس) */
+  };
+
+  function clubMeta() { return readJSON(CLUB_META_KEY, {}); }
+  function saveClubMeta() {
+    writeJSON(CLUB_META_KEY, { ts: clubState.ts || 0, at: Date.now(), state: clubState.last || null });
+  }
+  function clubGameReady() {
+    return typeof window.snapshotClubProgress === "function" &&
+      typeof window.restoreClubProgress === "function" &&
+      typeof window.saveGuestProgress === "function";
+  }
+
+  function clubLocalSnap() {
+    try {
+      if (typeof window.snapshotClubProgress !== "function") return null;
+      var snap = window.snapshotClubProgress();
+      return snap && typeof snap === "object" ? snap : null;
+    } catch (e) { return null; }
+  }
+  /* التشكيلة مصفوفة مراكز: الفاضي فيها null. أي دمج لازم يحافظ على مكان كل لاعب،
+     عشان لاعب في مركز 6 مايتحولش لمركز 5 لمجرد إن فيه مركز فاضي قبله. */
+  function clubSlotOut(list) {
+    var out = (Array.isArray(list) ? list : []).map(function (ref) { return typeof ref === "string" && ref ? ref : null; });
+    while (out.length && out[out.length - 1] === null) out.pop();
+    return out;
+  }
+  function clubSlotIn(list, size) {
+    var src = Array.isArray(list) ? list : [];
+    var out = [], unknown = [];
+    for (var i = 0; i < size; i++) {
+      var ref = src[i];
+      if (typeof ref !== "string" || !ref) { out.push(null); continue; }
+      var ok = false;
+      try { ok = typeof window.findPlayer === "function" && !!window.findPlayer(ref); } catch (e) { ok = false; }
+      if (ok) out.push(ref); else { out.push(null); unknown.push(ref); }
+    }
+    /* الكروت اللي النسخة دي ماتعرفهاش بتتسجل بدل ما تختفي من غير أثر */
+    if (unknown.length && typeof window.noteUnknownCards === "function") { try { window.noteUnknownCards(unknown); } catch (e) { } }
+    return out;
+  }
+  function clubAnyRef(list) {
+    return (Array.isArray(list) ? list : []).some(function (ref) { return typeof ref === "string" && !!ref; });
+  }
+  /* الحقول اللي بنبعتها للسيرفر من نادي الجهاز — الحقل الفاضي مايتبعتش خالص */
+  function clubPayloadOf(club) {
+    var out = {};
+    if (!club) return out;
+    var starters = clubSlotOut(club.starters), bench = clubSlotOut(club.bench);
+    if (clubAnyRef(starters) || clubAnyRef(bench)) out.players = { starters: starters, bench: bench };
+    if (typeof club.formation === "string" && club.formation) out.formation = club.formation;
+    if (typeof club.coach === "string" && club.coach) out.coach = club.coach;
+    if (club.confirmed === true) out.confirmed = true;
+    return out;
+  }
+  function clubPayloadOfServer(server) {
+    var out = {};
+    if (!server) return out;
+    if (server.players && (clubAnyRef(server.players.starters) || clubAnyRef(server.players.bench))) {
+      out.players = { starters: clubSlotOut(server.players.starters), bench: clubSlotOut(server.players.bench) };
+    }
+    if (server.formation) out.formation = server.formation;
+    if (server.coach) out.coach = server.coach;
+    if (server.confirmed === true) out.confirmed = true;
+    return out;
+  }
+  function clubDiff(payload, last) {
+    var out = {}, changed = false;
+    ["players", "formation", "coach", "confirmed"].forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(payload, k)) return;
+      var a = payload[k], b = last ? last[k] : undefined;
+      if (JSON.stringify(a) === JSON.stringify(b)) return;
+      out[k] = a; changed = true;
+    });
+    return changed ? out : null;
+  }
+  function clubServerState(row) {
+    var s = row && typeof row === "object" ? row : {};
+    var players = s.players, starters = [], bench = [];
+    if (players && typeof players === "object" && !Array.isArray(players)) {
+      starters = clubSlotOut(players.starters); bench = clubSlotOut(players.bench);
+    } else if (Array.isArray(players)) {
+      starters = clubSlotOut(players);
+    }
+    return {
+      players: { starters: starters, bench: bench },
+      formation: typeof s.formation === "string" && s.formation ? s.formation : null,
+      coach: typeof s.coach === "string" && s.coach ? s.coach : null,
+      confirmed: s.confirmed === true,
+      client_ts: Math.max(0, Number(s.client_ts) || 0)
+    };
+  }
+  function clubHasPlayers(server) {
+    return !!(server && server.players && clubAnyRef(server.players.starters));
+  }
+  function clubLocalHasPlayers(snap) {
+    return !!(snap && snap.club && clubAnyRef(snap.club.starters));
+  }
+  function clubFormationKnown(id) {
+    if (!id) return false;
+    try { return typeof formationById === "function" && !!formationById(id); } catch (e) { return false; }
+  }
+  function clubCoachKnown(name) {
+    if (!name) return false;
+    try { return typeof COACHES !== "undefined" && Array.isArray(COACHES) && COACHES.some(function (c) { return c && c.n === name; }); } catch (e) { return false; }
+  }
+  function clubBlank(formation) {
+    return {
+      formation: formation || null,
+      confirmed: false,
+      ownedFormations: formation ? [formation] : [],
+      starters: [],
+      bench: [],
+      coaches: [],
+      coach: null,
+      assetCosts: { players: {}, coaches: {}, formations: formation ? (function () { var f = {}; f[formation] = 0; return f; })() : {} }
+    };
+  }
+
+  /* نسخة السيرفر على الجهاز: بندمج الحقول اللي السيرفر عنده بس، والباقي بيفضل زي ما هو */
+  function clubApplyServer(server) {
+    var snap = clubLocalSnap();
+    if (!snap || !clubHasPlayers(server)) return false;
+    /* مباراة أو درافت شغال: مانلمسش التشكيلة في نص اللعب */
+    if (matchOnScreen()) return false;
+    var club = snap.club && typeof snap.club === "object" ? snap.club : null;
+    var fresh = !club;
+    if (fresh) club = clubBlank(clubFormationKnown(server.formation) ? server.formation : null);
+    var changed = fresh;
+    var starters = clubSlotIn(server.players.starters, CLUB_SLOTS.starters);
+    var bench = clubSlotIn(server.players.bench, CLUB_SLOTS.bench);
+    if (JSON.stringify(starters) !== JSON.stringify(Array.isArray(club.starters) ? club.starters : [])) { club.starters = starters; changed = true; }
+    if (JSON.stringify(bench) !== JSON.stringify(Array.isArray(club.bench) ? club.bench : [])) { club.bench = bench; changed = true; }
+    if (clubFormationKnown(server.formation) && club.formation !== server.formation) {
+      club.formation = server.formation;
+      if (!Array.isArray(club.ownedFormations)) club.ownedFormations = [];
+      if (club.ownedFormations.indexOf(server.formation) === -1) club.ownedFormations = club.ownedFormations.concat([server.formation]);
+      if (club.assetCosts && club.assetCosts.formations && club.assetCosts.formations[server.formation] === undefined) {
+        club.assetCosts.formations[server.formation] = 0;
+      }
+      changed = true;
+    }
+    if (clubCoachKnown(server.coach) && club.coach !== server.coach) {
+      club.coach = server.coach;
+      if (!Array.isArray(club.coaches)) club.coaches = [];
+      if (club.coaches.indexOf(server.coach) === -1) club.coaches = club.coaches.concat([server.coach]);
+      if (club.assetCosts && club.assetCosts.coaches && club.assetCosts.coaches[server.coach] === undefined) {
+        club.assetCosts.coaches[server.coach] = 0;
+      }
+      changed = true;
+    }
+    if (server.confirmed === true && club.confirmed !== true) { club.confirmed = true; changed = true; }
+    if (!changed) return false;
+    /* نادي جديد لازم يكون له خطة معروفة، وإلا شاشة فريقي مش هتعرف ترسمه */
+    if (!clubFormationKnown(club.formation)) return false;
+    snap.club = club;
+    /* بنسجّل الحالة اللي على الجهاز دلوقتي (مش اللي على السيرفر) قبل الحفظ،
+       عشان الـhook بتاع الحفظ مايرفعش حاجة من نفسه تاني. */
+    clubState.last = clubPayloadOf(club);
+    clubState.ts = server.client_ts || clubState.ts;
+    saveClubMeta();
+    try { window.restoreClubProgress(snap); } catch (e) { return false; }
+    try { if (typeof window.saveGuestProgress === "function") window.saveGuestProgress(); } catch (e) { }
+    clubRefreshScreen();
+    return true;
+  }
+
+  /* لو شاشة فريقي مفتوحة، بنعيد رسمها بالحالة الجديدة */
+  function clubRefreshScreen() {
+    try {
+      var app = appEl();
+      if (app && app.querySelector(".squad-screen") && typeof window.screenMyTeam === "function") window.screenMyTeam();
+    } catch (e) { }
+  }
+
+  function scheduleClubRetry(delay) {
+    if (clubState.retry) return;
+    clubState.retry = setTimeout(function () {
+      clubState.retry = null;
+      clubSyncOnce().catch(function () { });
+    }, Math.max(1500, delay || 6000));
+  }
+
+  /* رفع الحقول اللي اتغيرت بس. بيرجع true لو السيرفر قبل النسخة. */
+  function clubSyncOnce(opts) {
+    opts = opts || {};
+    if (!state.session || !clubGameReady()) return Promise.resolve(false);
+    if (!clubState.pulled && !opts.afterPull) return clubPull("change");
+    if (clubState.busy) return Promise.resolve(false);
+    var snap = clubLocalSnap();
+    if (!snap || !snap.club) return Promise.resolve(false);
+    var diff = clubDiff(clubPayloadOf(snap.club), clubState.last);
+    if (!diff) return Promise.resolve(false);
+    /* ممنوع نرفع تشكيلة فاضية فوق نسخة فيها نادي: الحقل الفاضي بيتشال ويفضل اللي على السيرفر */
+    if (diff.players && !clubAnyRef(diff.players.starters) && !clubAnyRef(diff.players.bench)) delete diff.players;
+    if (!Object.keys(diff).length) return Promise.resolve(false);
+    clubState.busy = true;
+    var ts = Date.now();
+    /* قبل أي كتابة بنقرا نسخة السيرفر: لو حد كتب بعدنا (جهاز تاني أو لوحة المالك)
+       السيرفر هو اللي يكسب، والتغيير المحلي مايتبعتش. من غير الخطوة دي،
+       p_client_ts = Date.now() كان هيخلي أي جهاز قديم يكتب فوق الأحدث. */
+    return ensureToken().then(function (s) {
+      return api("/rest/v1/rpc/gg_club_get", { method: "POST", token: s.access_token, body: {} }).then(function (row) {
+        return { token: s.access_token, server: clubServerState(row) };
+      });
+    }).then(function (fresh) {
+      var server = fresh.server;
+      if (clubHasPlayers(server) && server.client_ts > clubState.ts) {
+        clubState.busy = false;
+        clubState.pulled = true;
+        clubState.last = clubPayloadOfServer(server);
+        clubState.ts = server.client_ts;
+        saveClubMeta();
+        if (!clubApplyServer(server)) {
+          /* مش قادرين نطبّق دلوقتي (مباراة شغالة مثلًا): بنسيب الجهاز زي ما هو
+             ونمنع أي محاولة رفع تانية، والحالة بتتحل مع أول تحميل. */
+          clubState.last = clubPayloadOf(snap.club);
+          saveClubMeta();
+        }
+        safeToast("تشكيلتك اتعدّلت من جهاز تاني، فالتغيير ده ماتحفظش");
+        return false;
+      }
+      /* نعيد حساب الفرق على نسخة السيرفر الحالية عشان نرفع اللي اتغير فعلًا */
+      var freshDiff = clubDiff(clubPayloadOf(snap.club), clubPayloadOfServer(server));
+      if (freshDiff && freshDiff.players && !clubAnyRef(freshDiff.players.starters) && !clubAnyRef(freshDiff.players.bench)) delete freshDiff.players;
+      if (!freshDiff || !Object.keys(freshDiff).length) {
+        clubState.busy = false;
+        clubState.pulled = true;
+        clubState.last = clubPayloadOfServer(server);
+        if (server.client_ts > clubState.ts) clubState.ts = server.client_ts;
+        saveClubMeta();
+        return false;
+      }
+      return api("/rest/v1/rpc/gg_club_sync", { method: "POST", token: fresh.token, body: { p_state: freshDiff, p_client_ts: ts } }).then(function (row2) {
+        clubState.busy = false;
+        clubState.pulled = true;
+        var after = clubServerState(row2);
+        clubState.last = clubPayloadOfServer(after);
+        clubState.ts = after.client_ts || ts;
+        saveClubMeta();
+        if (after.client_ts > ts) {
+          /* اترفض في نفس اللحظة (كتب حد بين القراءة والكتابة) */
+          if (!clubApplyServer(after)) {
+            clubState.last = clubPayloadOf(snap.club);
+            saveClubMeta();
+          }
+          safeToast("تشكيلتك اتعدّلت من جهاز تاني، فالتغيير ده ماتحفظش");
+          return false;
+        }
+        return true;
+      });
+    }).catch(function () {
+      /* السيرفر وقع أو الشبكة قطعت: الشغل بيفضل على الجهاز وبنحاول تاني بهدوء */
+      clubState.busy = false;
+      scheduleClubRetry(6000);
+      return false;
+    });
+  }
+
+  /* سحب حالة النادي من السيرفر ومقارنتها بالجهاز */
+  function clubPull(reason) {
+    if (!state.session || !clubGameReady()) return Promise.resolve(false);
+    if (reason === "focus") {
+      if (Date.now() - clubState.lastPullAt < 8000) return Promise.resolve(false);
+      if (matchOnScreen()) return Promise.resolve(false);
+    }
+    clubState.lastPullAt = Date.now();
+    return ensureToken().then(function (s) {
+      return api("/rest/v1/rpc/gg_club_get", { method: "POST", token: s.access_token, body: {} });
+    }).then(function (row) {
+      var server = clubServerState(row);
+      var snap = clubLocalSnap();
+      var serverWins = clubHasPlayers(server) && (!clubLocalHasPlayers(snap) || server.client_ts > clubState.ts);
+      clubState.pulled = true;
+      if (serverWins) {
+        var changed = clubApplyServer(server);
+        if (!changed) {
+          clubState.last = clubPayloadOfServer(server);
+          clubState.ts = server.client_ts || clubState.ts;
+          saveClubMeta();
+        }
+        if (changed && reason === "boot") safeToast("تم تنزيل تشكيلة حسابك");
+        /* ملف الحساب كمان بياخد نفس التشكيلة عشان الجهازين مايتخانقوش */
+        if (changed) schedulePush();
+        return true;
+      }
+      if (!clubState.last) clubState.last = clubPayloadOfServer(server);
+      if (server.client_ts > clubState.ts) clubState.ts = server.client_ts;
+      saveClubMeta();
+      return clubSyncOnce({ afterPull: true });
+    }).catch(function () {
+      /* مفيش سيرفر: اللعبة ماشية على الجهاز عادي */
+      return false;
+    });
+  }
+
+  /* بيتنده مع كل حفظ: لو النادي اتغيّر، بنرفعه بعد لحظة */
+  function clubCheck() {
+    if (!state.session || clubState.busy || !clubGameReady()) return;
+    var snap = clubLocalSnap();
+    if (!snap || !snap.club) return;
+    if (!clubDiff(clubPayloadOf(snap.club), clubState.last)) return;
+    if (clubState.timer) return;
+    clubState.timer = setTimeout(function () {
+      clubState.timer = null;
+      clubSyncOnce().catch(function () { });
+    }, 1200);
+  }
+
+  function clubHookSave() {
+    if (clubState.saveHooked) return;
+    if (typeof window.saveGuestProgress !== "function") return;
+    clubState.saveHooked = true;
+    var original = window.saveGuestProgress;
+    window.saveGuestProgress = function () {
+      var result = original.apply(this, arguments);
+      try { clubCheck(); } catch (e) { }
+      return result;
+    };
+  }
+
+  function clubBoot() {
+    if (clubState.booted) return;
+    clubState.booted = true;
+    var meta = clubMeta();
+    clubState.ts = Number(meta.ts) || 0;
+    clubState.last = meta.state && typeof meta.state === "object" ? meta.state : null;
+    var tries = 0;
+    (function waitGame() {
+      if (!clubGameReady()) {
+        if (tries++ < 80) setTimeout(waitGame, 400);
+        return;
+      }
+      clubHookSave();
+      if (state.session) clubPull("boot").catch(function () { });
+    })();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden || !state.session) return;
+      clubPull("focus").catch(function () { });
+    });
+    window.addEventListener("online", function () {
+      if (state.session) clubPull("focus").catch(function () { });
     });
   }
 
@@ -1938,12 +2310,12 @@
   /* السيرفر هو الأصل: مفيش خيار «امسح التقدم التاني» خالص. بنحتفظ بنسخة من تقدم
      الجهاز محليًا (احتياطي، من غير ما يظهر للاعب) وبعدين بنظبط الجهاز على تقدم
      الحساب — من غير مسح لأي حاجة ومن غير سؤال. */
-  function askConflict(row, cloudData) {
+  function askConflict(row, cloudData, opts) {
     try {
       var local = snapshot();
       if (local) localStorage.setItem("gg_device_backup_v1", JSON.stringify({ at: Date.now(), data: local }));
     } catch (e) { }
-    adoptCloud(row, cloudData);
+    adoptCloud(row, cloudData, opts || { dropped: true });
   }
 
   /* ---------- مسح البيانات من اللعبة وهو مسجّل ----------
@@ -2018,6 +2390,7 @@
 
   /* ---------- التشغيل ---------- */
   function boot() {
+    clubBoot();
     injectStyle();
     recoveryFromHash();
     injectHomeButton();
