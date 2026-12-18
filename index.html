@@ -420,13 +420,20 @@
       var deferred = null;
       window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
       function go() {
-        if (deferred) { deferred.prompt(); deferred = null; return; }
         var s = document.getElementById("snap");
         if (s) s.scrollTo({ top: s.scrollHeight, behavior: "smooth" });
+        if (deferred) {
+          var d = deferred; deferred = null;
+          try { d.prompt(); } catch (e) { }
+        }
       }
       ["dlBtn", "dlBtn2", "tabDl"].forEach(function (id) {
         var b = document.getElementById(id);
         if (b) b.addEventListener("click", go);
+      });
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest("#tabDl") : null;
+        if (t) { e.preventDefault(); go(); }
       });
       var vid = document.getElementById("heroVid");
       if (vid) {
