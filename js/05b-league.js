@@ -22,8 +22,41 @@
     UP_RATING: { 3: 1300, 2: 1500 },
     DOWN_RATING: { 1: 1450, 2: 1250 },
     DIV3_ENTRY_FLOOR: 1100,
-    PHASE_DROP: 3
+    PHASE_DROP: 3,
+    /* أرضيات الأمان: مفيش نزول تحت 9 / 6 / 3 في نفس المرحلة.
+       الفلور بتاعة القسم = أقل قسم مسموح تنزل له من القسم ده. */
+    SAFE_FLOOR: { 1: 3, 2: 3, 3: 3, 4: 6, 5: 6, 6: 6, 7: 9, 8: 9, 9: 9, 10: 10 },
+    /* مفيش حماية وسط الموسم للأقسام 1-3: النزول بالريتينج شغال من 1 و2 عادي (قرار طارق، 18 ديسمبر 2026) */
+    PROTECT_TOP3: false,
+    /* إعادة تعيين آخر الموسم حسب أعلى قسم وصله اللاعب (مش +3 من قسمه الحالي) */
+    RESET_TO: { 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 9, 8: 9, 9: 9, 10: 10 }
   };
+
+  /* الهبوط مسموح بس لو مش بيعدّي أرضية الأمان */
+  function canRelegate(div) {
+    const floor = CFG.SAFE_FLOOR[div];
+    if (floor === undefined) return true;
+    return (div + 1) <= floor;
+  }
+
+  /* خط النجاة: كام نقطة محتاج عشان يفضل في نفس القسم (أقسام 4-6 بس) */
+  function lifelineInfo(side) {
+    const d = clamp(Math.round(Number(side && side.division)) || 0, 0, 10);
+    const stay = side && side.stay_at !== undefined ? side.stay_at : CFG.REMAIN_AT[d];
+    if (stay === undefined || stay === null) return null;
+    const pts = Math.max(0, Math.round(Number(side.round_points) || 0));
+    const need = side && side.need_points !== undefined && side.need_points !== null
+      ? Math.max(0, Math.round(Number(side.need_points)))
+      : Math.max(0, stay - pts);
+    return { div: d, stay: stay, pts: pts, need: need };
+  }
+  function lifelineHTML(side) {
+    const info = lifelineInfo(side);
+    if (!info) return "";
+    if (info.need === 0) return `<div class="lg-life ok">ضمنت البقاء في د${info.div}</div>`;
+    const word = info.need === 1 ? "نقطة" : info.need === 2 ? "نقطتين" : "نقاط";
+    return `<div class="lg-life">محتاج <b dir="ltr">${info.need}</b> ${word} تفضل في د${info.div}</div>`;
+  }
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -68,23 +101,24 @@
         s.division = div - 1; s.round_matches = 0; s.round_points = 0; change = "promoted";
         if (s.division === 3) s.rating = Math.max(s.rating, CFG.DIV3_ENTRY_FLOOR);
       } else if (s.round_matches >= CFG.ROUND_MATCHES) {
-        if (CFG.REMAIN_AT[div] !== undefined && s.round_points < CFG.REMAIN_AT[div]) { s.division = div + 1; change = "relegated"; }
+        if (CFG.REMAIN_AT[div] !== undefined && s.round_points < CFG.REMAIN_AT[div] && canRelegate(div)) { s.division = div + 1; change = "relegated"; }
         s.round_matches = 0; s.round_points = 0;
       }
     } else {
       s.round_matches = 0; s.round_points = 0;
       if (CFG.UP_RATING[div] !== undefined && s.rating >= CFG.UP_RATING[div]) { s.division = div - 1; change = "promoted"; }
-      else if (CFG.DOWN_RATING[div] !== undefined && s.rating < CFG.DOWN_RATING[div]) { s.division = div + 1; change = "relegated"; }
+      else if (!CFG.PROTECT_TOP3 && CFG.DOWN_RATING[div] !== undefined && s.rating < CFG.DOWN_RATING[div] && canRelegate(div)) { s.division = div + 1; change = "relegated"; }
     }
     s.best_division = Math.min(s.best_division, s.division);
     s.last = { res, gf, ga, delta, change, from: before.division };
     return { side: s, change, delta, before };
   }
 
-  /* نهاية الشهر (فيز جديدة): نزول 3 ديفيجنات، والريتينج بيرجع نص المسافة لـ 1000 */
+  /* نهاية الشهر (فيز جديدة): مفيش نزول — الموسم الجديد بيبدأ من القسم اللي خلص فيه،
+     والريتينج بيرجع نص المسافة لـ 1000 (قرار طارق، 18 ديسمبر 2026) */
   function phaseReset(prev) {
     const s = Object.assign(newSide(), JSON.parse(JSON.stringify(prev || {})));
-    s.division = Math.min(10, s.division + CFG.PHASE_DROP);
+    s.division = clamp(Math.round(s.division) || 10, 1, 10);
     s.round_matches = 0; s.round_points = 0;
     s.rating = Math.round(CFG.START_RATING + (s.rating - CFG.START_RATING) / 2);
     s.best_division = s.division;
@@ -114,7 +148,7 @@
     }
   }
 
-  const Core = { CFG, expectedScore, ratingDelta, newSide, applyResult, phaseReset, computerLevel, phaseKey };
+  const Core = { CFG, expectedScore, ratingDelta, newSide, applyResult, phaseReset, computerLevel, phaseKey, canRelegate, lifelineInfo };
   if (typeof window !== "undefined") window.GGLeagueCore = Core;
   if (typeof module !== "undefined" && module.exports) module.exports = Core;
   if (typeof document === "undefined" || typeof app === "undefined") return;
@@ -289,6 +323,9 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
 .lg-rating b{font-size:18px;font-weight:900;direction:ltr}
 .lg-line{font-size:12.5px;font-weight:800;color:var(--muted,#9fb0a6)}
 .lg-line b{color:#fff;font-size:13px}
+.lg-life{font-size:12.5px;font-weight:800;color:#f5c542;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.3);border-radius:10px;padding:5px 9px}
+.lg-life b{color:#fff;font-size:13px}
+.lg-life.ok{color:#2ee08a;background:rgba(46,224,138,.1);border-color:rgba(46,224,138,.3)}
 .lg-bar{width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;direction:ltr}
 .lg-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee08a,#9bf0c3);border-radius:99px}
 .lg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
@@ -370,6 +407,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   /* ---------- الشاشة ---------- */
   let tab = "off";
   const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  /* باكات مكافأة آخر الموسم حسب أعلى قسم وصله اللاعب */
+  const DIV_PACK_LABEL = { "div-90": "باك 90+", "div-92": "باك 92+", "div-95-icon": "باك نيمار 95+", "div-98-icon": "باك رونالدينيو 98+" };
 
   /* سطر واحد قصير: الجولة أو الريتينج، وشريط التقدم */
   function progressInfo(side) {
@@ -437,6 +476,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     <div class="lg-rating"><small>ريتينج</small><b dir="ltr">${side.rating}</b></div>
     <div class="lg-bar"><i style="width:${pi.pct}%"></i></div>
     <div class="lg-line">${pi.line}</div>
+    ${lifelineHTML(side)}
     <div class="lg-stats">
       <div><b>${side.wins}</b><small>فوز</small></div>
       <div><b>${side.draws}</b><small>تعادل</small></div>
@@ -479,6 +519,17 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     screenLeague(["موسم جديد: ديفيجن " + st.off.division]);
   }
 
+  /* سطر مكافأة آخر الموسم: الباك حسب أعلى قسم + الكوينز + المركز */
+  function claimRewardLine(rw) {
+    const bits = [];
+    if (rw && rw.pack) bits.push(DIV_PACK_LABEL[rw.pack] || "باك");
+    const amount = Number(rw && rw.amount) || 0;
+    if (amount > 0) bits.push("+" + formatCoins(amount) + " 🪙");
+    const rank = Number(rw && rw.rank) || 0;
+    if (rank) bits.push("المركز " + rank);
+    return bits.length ? bits.join(" · ") : "مكافأة الموسم";
+  }
+
   /* جدول الديفيجن: 11 فريق (أنت + 10)، الترتيب بالنقاط وفرق الأهداف */
   /* ترتيب الديفيجن: لاعبيين حقيقيين بس من السيرفر. فرق الـAI مش بتظهر في أي جدول. */
   function screenTable() {
@@ -515,8 +566,8 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       </div>`;
       }).join("");
       /* مكافأة موسم الديفيجن: بتتسجل على السيرفر، والصرف مرة واحدة بزرار */
-      const claimBar = reward && !reward.claimed && Number(reward.amount) > 0
-        ? `<div class="lg-claim"><div><b>مكافأة موسم الديفيجن</b><small>المركز ${Number(reward.rank) || "—"} · +${formatCoins(Number(reward.amount) || 0)} 🪙</small></div><button class="btn sm" id="dv-claim" type="button">استلم</button></div>`
+      const claimBar = reward && !reward.claimed && (Number(reward.amount) > 0 || reward.pack)
+        ? `<div class="lg-claim"><div><b>مكافأة موسم الديفيجن</b><small>${claimRewardLine(reward)}</small></div><button class="btn sm" id="dv-claim" type="button">استلم</button></div>`
         : "";
       const seasonLine = rank
         ? `<b>مركزك #${rank} من ${total || rows.length}</b>`
@@ -554,10 +605,22 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
         claimBtn.textContent = "بنجيب…";
         window.ggDivisionServer.claim().then(function (r2) {
           const amount = Number(r2 && r2.amount) || 0;
-          toast(amount > 0 ? "مكافأة الديفيجن: +" + formatCoins(amount) + " 🪙" : "مفيش مكافأة مستحقة");
+          const pack = r2 && r2.pack ? (DIV_PACK_LABEL[r2.pack] || "باك") : "";
+          const parts = [];
+          if (pack) parts.push(pack);
+          if (amount > 0) parts.push("+" + formatCoins(amount) + " 🪙");
+          toast(parts.length ? "مكافأة الديفيجن: " + parts.join(" · ") : "مفيش مكافأة مستحقة");
           screenTable();
         }, function () { claimBtn.disabled = false; claimBtn.textContent = "استلم"; toast("المكافأة مش اتاستلمت — جرّب تاني"); });
       };
+      /* الباك بييجي من جدول المكافآت (مش من رد الترتيب) — بنحدّث السطر لما يوصل */
+      if (claimBtn && reward && !reward.claimed) {
+        RPC("gg_division_reward_mine").then(function (rw) {
+          const r0 = rw && rw.reward;
+          const small = document.querySelector(".lg-claim small");
+          if (r0 && small) small.textContent = claimRewardLine(r0);
+        }).catch(function () { });
+      }
     };
     if (window.ggDivisionServer && window.ggDivisionServer.ready()) {
       paint(null, null, true);
@@ -948,7 +1011,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   let OPP_AS_PLAYER = false;
 
   function sideFromServer(r) {
-    return { division: r.division, rating: r.my_rating !== undefined ? r.my_rating : r.rating, round_matches: r.round_matches, round_points: r.round_points };
+    return { division: r.division, rating: r.my_rating !== undefined ? r.my_rating : r.rating, round_matches: r.round_matches, round_points: r.round_points, stay_at: r.stay_at, need_points: r.need_points };
   }
   function rememberOnline(r) {
     const st = load();
@@ -990,6 +1053,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     <div class="lg-rating"><small>ريتينج</small><b dir="ltr">${side.rating}</b>${r.rank ? `<small>#${r.rank}</small>` : ""}</div>
     <div class="lg-bar"><i style="width:${pi.pct}%"></i></div>
     <div class="lg-line">${pi.line}</div>
+    ${lifelineHTML(side)}
     <div class="lg-stats">
       <div><b>${r.wins || 0}</b><small>فوز</small></div>
       <div><b>${r.draws || 0}</b><small>تعادل</small></div>
