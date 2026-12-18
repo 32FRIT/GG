@@ -514,7 +514,7 @@
     /* نادي في راحة الجولة (دوري بعدد أندية فردي): الجولة بتتقفل لوحدها على السيرفر */
     const onBye = !S.done && !match && openNow;
     const hero = S.done ? doneHero(row) : (match ? matchHero(match, openNow)
-      : (onBye ? '<section class="ss-hero"><b>ناديك في راحة الجولة دي</b><small>مفيش ماتش ليك في الجولة ' + (S.round + 1) + ' — الجولة بتتقفل لوحدها.</small><div class="ss-hero-btns">' + newsBtnHTML() + '</div></section>'
+      : (onBye ? '<section class="ss-hero"><b>ناديك في راحة الجولة دي</b><small>مفيش ماتش ليك في الجولة ' + (S.round + 1) + ' — الجولة بتتقفل لوحدها.</small><div class="ss-hero-btns ss-hero-btns-1">' + newsBtnHTML() + '</div></section>'
         : '<section class="ss-hero"><b>استنى الجولة الجاية</b></section>'));
 
     paint('<main class="ss ss-hub">' +
@@ -800,7 +800,7 @@
      «تشكيلتي»، والخصم بيفتح تقريره. */
   /* زرار «أخبار»: مكانه الأصلي جنب العداد/زرار الماتش تحت الفريقين (قرار طارق). */
   function newsBtnHTML() {
-    return '<button type="button" class="ss-news-btn" id="ssNews" aria-label="الأخبار" title="الأخبار">' +
+    return '<button type="button" class="ss-btn ss-btn-news" id="ssNews" aria-label="الأخبار" title="الأخبار">' +
       icon("news") + '<b>أخبار</b></button>';
   }
   function matchHero(match, openNow) {
