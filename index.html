@@ -153,6 +153,12 @@
     .sec-head h2 { font-size: 18px; font-weight: 900; margin: 0; display: flex; align-items: center; gap: 8px }
     .sec-head h2::before { content: ""; width: 3px; height: 17px; border-radius: 2px; background: linear-gradient(180deg, #f8d878, #d59c25); flex: 0 0 auto }
     .sec-head p { margin: 2px 0 0; color: var(--mu); font-size: 12.5px; font-weight: 600 }
+    .sec-head .lead { margin: 0; color: var(--tx); font-size: 14px; font-weight: 800 }
+    .ioshint { margin: 0; text-align: center; color: #cfe4d8; font-size: 11.5px; font-weight: 700; line-height: 1.7; background: rgba(245, 196, 81, .09); box-shadow: inset 0 0 0 1px rgba(245, 196, 81, .22); border-radius: 12px; padding: 8px 10px }
+    .ioshint b { color: var(--gold) }
+    .ioshint[hidden] { display: none }
+    .ioshint.flash { animation: hintFlash .9s ease 2 }
+    @keyframes hintFlash { 50% { background: rgba(245, 196, 81, .22) } }
 
     /* ===== ١) رأس الصفحة (زي صفحة المتجر) ===== */
     .apphead { text-align: start }
@@ -357,10 +363,10 @@
             <h1>GG KORA</h1>
             <p>لعبة كروت الكورة — كوّن فريقك ونافس صحابك أونلاين</p>
           </div>
-          <a class="btn btn-gold get" id="dlBtn2" href="./download">
+          <button class="btn btn-gold get" id="dlBtn2" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
             تحميل
-          </a>
+          </button>
         </div>
         <div class="facts">
           <div class="fact"><span>السعر</span><b>مجاني</b></div>
@@ -369,6 +375,7 @@
           <div class="fact"><span>المطور</span><a class="dev" id="devName" href="https://www.facebook.com/tarik.mabrouq/" target="_blank" rel="noopener noreferrer" title="Tarik Mabrouk على فيسبوك">Tarik Mabrouk</a></div>
         </div>
         <a class="playlink" href="./game.html">أو العب في المتصفح من غير تحميل</a>
+        <p class="ioshint" id="iosHint" hidden>آيفون: من Safari ← زرار المشاركة <b>⬆️</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b></p>
       </div>
     </section>
 
@@ -390,29 +397,6 @@
           <div class="shelfitem"><div class="frame"><img loading="lazy" src="./assets/download/site-challenges.webp" alt="التحديات" width="430" height="932"><span class="cap">تحديات — نافس صحابك</span></div></div>
         </div>
         <div class="dots" id="shelfDots" role="group" aria-label="تنقل بين البلوكات"></div>
-      </div>
-    </section>
-
-    <section class="blk">
-      <div class="blk-in">
-        <div class="sec-head">
-          <h2>التثبيت في دقيقة</h2>
-          <p>بيتثبت من المتصفح — مفيش متجر</p>
-        </div>
-        <div class="steps">
-          <a class="step" href="./download#android">
-            <h3><span class="os">أندرويد</span> من Chrome<span class="go">›</span></h3>
-            <p>النقط التلاتة <b>⋮</b> فوق ← <b>«تثبيت التطبيق»</b>، وبعدها افتحه من الشاشة الرئيسية.</p>
-          </a>
-          <a class="step" href="./download#iphone">
-            <h3><span class="os">آيفون</span> من Safari<span class="go">›</span></h3>
-            <p>زرار المشاركة <b>⬆️</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدها افتحه من الشاشة الرئيسية.</p>
-          </a>
-        </div>
-        <div class="foot">
-          <span>© GG KORA</span>
-          <a href="./about.html">About us</a>
-        </div>
       </div>
     </section>
 
@@ -488,6 +472,46 @@
         }, { passive: false });
       }
 
+      var deferred = null;
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+      function isIOS() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+      var hint = document.getElementById("iosHint");
+      if (hint && isIOS()) hint.hidden = false;
+      function flashHint() {
+        if (!hint || hint.hidden) return false;
+        hint.classList.remove("flash");
+        void hint.offsetWidth;
+        hint.classList.add("flash");
+        try { hint.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { }
+        return true;
+      }
+      /* التثبيت من الزرار مباشرة: أندرويد ← برومبت كروم، آيفون ← السطر الإرشادي في نفس الصفحة،
+         وأي حالة تانية مفيش فيها برومبت ← صفحة التحميل. */
+      function installApp() {
+        if (isIOS()) {
+          if (flashHint()) return;
+          if (location.pathname.indexOf("/download") === -1) location.href = "./download";
+          return;
+        }
+        if (deferred) {
+          var d = deferred; deferred = null;
+          try { d.prompt(); } catch (e) { }
+          return;
+        }
+        if (location.pathname.indexOf("/download") === -1) location.href = "./download";
+      }
+      function wireInstall() {
+        ["dlBtn2", "tabDl"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) b.addEventListener("click", function (e) { e.preventDefault(); installApp(); });
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireInstall);
+      else wireInstall();
+
       function initGallery() {
         var gs = document.querySelectorAll(".gallery");
         for (var i = 0; i < gs.length; i++) gs[i].scrollLeft = 0;
@@ -517,10 +541,10 @@
     })();
   </script>
   <nav class="tabbar" aria-label="تنقل">
-    <a class="tab" id="tabDl" href="./download">
+    <button class="tab" id="tabDl" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
       تحميل
-    </a>
+    </button>
     <a class="tab on" id="tabHome" href="./">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
       الرئيسية

@@ -331,6 +331,11 @@
     }
 
     /* ===== صفحة التحميل: مفتاح الجهاز وخطواته ===== */
+    .ioshint { margin: 0; text-align: center; color: #cfe4d8; font-size: 11.5px; font-weight: 700; line-height: 1.7; background: rgba(245, 196, 81, .09); box-shadow: inset 0 0 0 1px rgba(245, 196, 81, .22); border-radius: 12px; padding: 8px 10px }
+    .ioshint b { color: var(--gold) }
+    .ioshint[hidden] { display: none }
+    .ioshint.flash { animation: hintFlash .9s ease 2 }
+    @keyframes hintFlash { 50% { background: rgba(245, 196, 81, .22) } }
     .osswitch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line) }
     .osseg { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 6px; border: 0; border-radius: 999px; background: none; color: var(--mu); font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer }
     .osseg svg { width: 17px; height: 17px; fill: currentColor }
@@ -389,69 +394,7 @@
           <div class="fact"><span>المطور</span><a class="dev" id="devName" href="https://www.facebook.com/tarik.mabrouq/" target="_blank" rel="noopener noreferrer" title="Tarik Mabrouk على فيسبوك">Tarik Mabrouk</a></div>
         </div>
         <a class="playlink" href="./game.html">أو العب في المتصفح من غير تحميل</a>
-      </div>
-    </section>
-
-    <section class="blk" id="install">
-      <div class="blk-in">
-        <div class="sec-head">
-          <h2>التثبيت في دقيقة</h2>
-          <p>اختار جهازك وامشي على الخطوات</p>
-        </div>
-
-        <div class="osswitch" role="tablist" aria-label="اختار جهازك">
-          <button class="osseg on" type="button" role="tab" data-os="android" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M8.4 9.2 7 6.8a.5.5 0 0 1 .9-.5l1.4 2.5a6.6 6.6 0 0 1 5.4 0L16.1 6.3a.5.5 0 0 1 .9.5l-1.4 2.4H8.4Z"/><path d="M6 10.4h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 17.4v-7Z"/><path d="M4.4 10.6a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Zm15.2 0a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Z"/><path d="M8.6 19.4h6.8v1.9a1.1 1.1 0 0 1-2.2 0v-1.9h-2.4v1.9a1.1 1.1 0 0 1-2.2 0v-1.9Z"/></svg> أندرويد</button>
-          <button class="osseg" type="button" role="tab" data-os="iphone" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6s1.7-.9 2.4-1.9c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.1-3.2Z"/><path d="M14.6 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1Z"/></svg> آيفون</button>
-        </div>
-
-        <div class="osview" data-os="android">
-          <div class="oshead">
-            <span class="osicon"><svg viewBox="0 0 24 24"><path d="M8.4 9.2 7 6.8a.5.5 0 0 1 .9-.5l1.4 2.5a6.6 6.6 0 0 1 5.4 0L16.1 6.3a.5.5 0 0 1 .9.5l-1.4 2.4H8.4Z"/><path d="M6 10.4h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 17.4v-7Z"/><path d="M4.4 10.6a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Zm15.2 0a1.1 1.1 0 0 1 1.1 1.1v4.9a1.1 1.1 0 0 1-2.2 0v-4.9a1.1 1.1 0 0 1 1.1-1.1Z"/><path d="M8.6 19.4h6.8v1.9a1.1 1.1 0 0 1-2.2 0v-1.9h-2.4v1.9a1.1 1.1 0 0 1-2.2 0v-1.9Z"/></svg></span>
-            <div><b>أندرويد</b><i>من متصفح Chrome</i></div>
-          </div>
-          <div class="steps">
-            <div class="step">
-              <h3><span class="n">1</span> افتح GG KORA في Chrome</h3>
-              <p>التثبيت على أندرويد بيشتغل من متصفح <b>Chrome</b>.</p>
-            </div>
-            <div class="step">
-              <h3><span class="n">2</span> النقط التلاتة ⋮ ← «تثبيت التطبيق»</h3>
-              <p>من فوق على اليمين، ولو مش لاقيها اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
-            </div>
-            <div class="step">
-              <h3><span class="n">3</span> اضغط «تثبيت»</h3>
-              <p>الأيقونة هتنزل على الشاشة الرئيسية، وافتح اللعبة من عندها.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="osview" data-os="iphone" hidden>
-          <div class="oshead">
-            <span class="osicon"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6s1.7-.9 2.4-1.9c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.1-3.2Z"/><path d="M14.6 6.4c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.4-1.1Z"/></svg></span>
-            <div><b>آيفون</b><i>من متصفح Safari</i></div>
-          </div>
-          <div class="steps">
-            <div class="step">
-              <h3><span class="n">1</span> افتح GG KORA في Safari</h3>
-              <p>التثبيت على الآيفون بيشتغل من <b>Safari</b> بس.</p>
-            </div>
-            <div class="step">
-              <h3><span class="n">2</span> زرار المشاركة ⬆️ تحت</h3>
-              <p>اضغط زرار المشاركة في الشريط اللي تحت.</p>
-            </div>
-            <div class="step">
-              <h3><span class="n">3</span> «إضافة إلى الشاشة الرئيسية» ← «إضافة»</h3>
-              <p>الأيقونة هتنزل على الشاشة الرئيسية، وافتح اللعبة من عندها.</p>
-            </div>
-          </div>
-        </div>
-
-        <p class="dlnote">مجاني ومفيش متجر — التطبيق بيتثبت من المتصفح على طول.</p>
-
-        <div class="foot">
-          <span>© GG KORA</span>
-          <a href="./about.html">About us</a>
-        </div>
+        <p class="ioshint" id="iosHint" hidden>آيفون: من Safari ← زرار المشاركة <b>⬆️</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b></p>
       </div>
     </section>
 
@@ -462,42 +405,40 @@
       var deferred = null;
       window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
 
-      function go() {
-        if (deferred) {
-          var d = deferred; deferred = null;
-          try { d.prompt(); } catch (e) { }
-          return;
-        }
-        var inst = document.getElementById("install");
-        if (inst) inst.scrollIntoView({ behavior: "smooth", block: "start" });
+      function isIOS() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       }
-      var b = document.getElementById("dlBtn2");
-      if (b) b.addEventListener("click", go);
 
-      var segs = document.querySelectorAll(".osseg");
-      var views = document.querySelectorAll(".osview");
-      function pick(os, push) {
-        for (var i = 0; i < segs.length; i++) {
-          var on = segs[i].getAttribute("data-os") === os;
-          segs[i].classList.toggle("on", on);
-          segs[i].setAttribute("aria-selected", on ? "true" : "false");
-        }
-        for (var k = 0; k < views.length; k++) {
-          var show = views[k].getAttribute("data-os") === os;
-          if (show) views[k].removeAttribute("hidden"); else views[k].setAttribute("hidden", "");
-        }
-        if (push && history.replaceState) history.replaceState(null, "", "#" + os);
+      var hint = document.getElementById("iosHint");
+      if (hint && isIOS()) hint.hidden = false;
+
+      /* تحميل فعلي: أندرويد ← برومبت تثبيت Chrome (PWA على الشاشة الرئيسية).
+         آيفون ← مفيش API للتثبيت في Safari، فبنوضّح الخطوة في سطر تحت الزرار. */
+      function flashHint() {
+        if (!hint || hint.hidden) return;
+        hint.classList.remove("flash");
+        void hint.offsetWidth;
+        hint.classList.add("flash");
+        try { hint.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { }
       }
-      for (var i = 0; i < segs.length; i++) {
-        segs[i].addEventListener("click", function () { pick(this.getAttribute("data-os"), true); });
+
+      function wireInstall() {
+        ["dlBtn2", "tabDl"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) b.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (isIOS()) { flashHint(); return; }
+            if (deferred) {
+              var d = deferred; deferred = null;
+              try { d.prompt(); } catch (err) { }
+              return;
+            }
+          });
+        });
       }
-      function fromHash() {
-        var h = (location.hash || "").replace("#", "").toLowerCase();
-        if (h === "android" || h === "iphone") return h;
-        return /iphone|ipad|ipod/i.test(navigator.userAgent) ? "iphone" : "android";
-      }
-      pick(fromHash(), false);
-      window.addEventListener("hashchange", function () { pick(fromHash(), false); });
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireInstall);
+      else wireInstall();
 
       if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
         window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () { }); });
@@ -506,10 +447,10 @@
   </script>
 
   <nav class="tabbar" aria-label="تنقل">
-    <a class="tab on" id="tabDl" href="./download">
+    <button class="tab on" id="tabDl" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
       تحميل
-    </a>
+    </button>
     <a class="tab" id="tabHome" href="./">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
       الرئيسية
