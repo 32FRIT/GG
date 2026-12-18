@@ -412,7 +412,65 @@
         else { state.lastError = authErrorText(err); paintBadge("bad"); }
         throw err;
       });
-    })();
+  
+  /* ---------- مزامنة كروت الجهاز مرة واحدة (18 ديسمبر 2026) ----------
+     السيرفر هو المرجع. المزامنة بترفع قايمة الكروت اللي على الجهاز مرة واحدة بس،
+     بعد ما تحفظ نسخة منها كملف على الجهاز، والدالة على السيرفر بتتحقق من كل id
+     في كتالوج الكروت قبل ما تضيفه. */
+  var INV_SYNC_KEY = "gg_inv_sync_done_v1";
+  function localCardMap() {
+    var out = {};
+    ["gg_owned_cards_v1", "gg_club_store_v1"].forEach(function (k) {
+      var v = null;
+      try { v = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { v = null; }
+      if (!v) return;
+      var arr = Array.isArray(v) ? v : (Array.isArray(v.cards) ? v.cards : Object.keys(v || {}));
+      arr.forEach(function (id) { if (typeof id === "string" && id) out[id] = (out[id] || 0) + 1; });
+    });
+    return out;
+  }
+  function backupCards(map) {
+    try {
+      var blob = new Blob([JSON.stringify({ at: new Date().toISOString(), cards: map }, null, 1)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gg-cards-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) { } }, 4000);
+    } catch (e) { }
+  }
+  var invSyncBusy = false;
+  function runInventorySync() {
+    var s = state.session;
+    if (invSyncBusy || !s || !s.access_token) return;
+    try { if (localStorage.getItem(INV_SYNC_KEY) === "1") return; } catch (e) { }
+    var map = localCardMap(), n = Object.keys(map).length;
+    if (!n) return;
+    invSyncBusy = true;
+    backupCards(map);
+    api("/rest/v1/rpc/gg_inventory_sync", { method: "POST", body: { p_items: map }, token: s.access_token })
+      .then(function (r) {
+        invSyncBusy = false;
+        try { localStorage.setItem(INV_SYNC_KEY, "1"); } catch (e) { }
+        console.log("[gg] inventory sync done:", r);
+      })
+      .catch(function (e) {
+        invSyncBusy = false;
+        console.warn("[gg] inventory sync failed:", e && e.message);
+      });
+  }
+  (function invSyncWatch() {
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      runInventorySync();
+      var done = false;
+      try { done = localStorage.getItem(INV_SYNC_KEY) === "1"; } catch (e) { }
+      if (done || tries > 30) clearInterval(t);
+    }, 4000);
+  })();
+  })();
     return state.refreshing;
   }
 
@@ -1154,7 +1212,7 @@
       '<button type="button" class="btn w" id="ggc-lp-login">تسجيل الدخول</button>' +
       '<button type="button" class="btn g" id="ggc-lp-signup">حساب جديد</button>' +
       '<button type="button" class="btn g" id="ggc-lp-forgot">نسيت الباسورد؟</button>' +
-      '<button type="button" class="btn g" id="ggc-lp-guest">إغلاق</button>' +
+      '<button type="button" class="btn g" id="ggc-lp-guest">كمّل كضيف</button>' +
       "</div></div>";
     document.body.appendChild(overlay);
 
