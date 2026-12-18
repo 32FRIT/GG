@@ -285,7 +285,9 @@
 /* كارت الحدث الحالي بياخد مساحته بس، والمساحة اللي تحته بقت «سجل الأحداث» الحي
    (ggm-feed) — قبل كده كانت بتفضل فاضية لما مفيش حدث معروض. */
 .ggm-livewrap .ggm-news{flex:0 0 auto}
-.ggm-livewrap .ggm-feed{flex:1 1 auto;min-height:0;max-height:none;padding:0 2px}
+.ggm-livewrap .ggm-feed{flex:1 1 auto;min-height:0;max-height:none;padding:0 2px;justify-content:center}
+/* مفيش أحداث لسه: سطر هادي في نص المساحة بدل فراغ أسود */
+.ggm-livewrap .ggm-feed:empty::after{content:"المباراة بتبدأ…";color:#9fb8ab;font:800 12.5px Cairo,sans-serif;text-align:center;padding:14px}
 .ggm-news-in{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;animation:overlay-in .22s ease both}
 .ggm-news-top{display:flex;align-items:center;gap:8px;font:900 11px Cairo,sans-serif;color:var(--mu)}
 .ggm-news-top b{color:var(--ac);font-size:12.5px}
@@ -1022,7 +1024,7 @@
       <div class="ggm-mom"><span>إيقاع المباراة</span><i><b id="ggm-mom"></b></i></div>
     </div>
     <div class="ggm-live"><b><i></i> مباشر</b><span>وضع المدرب</span></div>
-    <div class="ggm-news" id="ggm-news"><div class="ggm-empty">بدأت المباراة…</div></div>
+    <div class="ggm-news" id="ggm-news"></div>
     <div class="ggm-feed" id="ggm-feed"></div>
     <div class="ggm-coaches">
       ${coachCardHTML(CG.coach, "me", "مدربك", teamPower().power)}
