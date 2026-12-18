@@ -106,9 +106,9 @@ function ggrCrowd(ctx, out, t, dur, vol) {
   bp.type = "bandpass"; bp.frequency.value = 820; bp.Q.value = .55;
   lp.type = "lowpass"; lp.frequency.value = 3600;
   g.gain.setValueAtTime(.0001, t);
-  g.gain.linearRampToValueAtTime(vol, t + .34);
+  g.gain.linearRampToValueAtTime(vol, t + .34 * ggrAudioScale);
   for (let i = 0; i < 14; i++) {
-    g.gain.linearRampToValueAtTime(vol * (.6 + Math.random() * .4), t + .34 + i * (dur / 14));
+    g.gain.linearRampToValueAtTime(vol * (.6 + Math.random() * .4), t + .34 * ggrAudioScale + i * (dur / 14));
   }
   g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(out);
@@ -145,12 +145,12 @@ function ggrUlulate(ctx, out, t, dur) {
   osc.type = "sawtooth";
   osc.frequency.setValueAtTime(520, t);
   osc.frequency.linearRampToValueAtTime(900, t + dur);
-  lfo.frequency.value = 7.5;
+  lfo.frequency.value = 7.5 / ggrAudioScale;
   lfoGain.gain.value = 55;
   lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
   band.type = "bandpass"; band.frequency.value = 1250; band.Q.value = 1.1;
   gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(.17, t + .12);
+  gain.gain.linearRampToValueAtTime(.17, t + .12 * ggrAudioScale);
   gain.gain.linearRampToValueAtTime(0, t + dur);
   osc.connect(band); band.connect(gain); gain.connect(out);
   osc.start(t); osc.stop(t + dur + .05);
