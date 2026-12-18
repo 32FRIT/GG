@@ -8,11 +8,16 @@ const root = path.resolve(__dirname, "../../../..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
 function loadOrder() {
-  const start = html.indexOf('var V = Math.floor');
-  const end = html.indexOf('].forEach(function (f)', start);
-  assert.notEqual(start, -1, "index.html script manifest start must exist");
+  // Anchor on the loader call, then walk back to the "[" that opens the array.
+  // The old start anchor ("var V = Math.floor") broke whenever index.html's
+  // cache-busting line changed, which made this test fail while the game was fine.
+  const end = html.indexOf('].forEach(function (f)');
   assert.notEqual(end, -1, "index.html script manifest end must exist");
+  const start = html.lastIndexOf("[", end);
+  assert.notEqual(start, -1, "index.html script manifest start must exist");
+  assert.ok(start < end, "index.html script manifest start must come before its end");
   const manifest = html.slice(start, end);
+  assert.ok(!manifest.includes("]"), "index.html script manifest start must be the array opener");
   return [...manifest.matchAll(/"((?:js|data|packs)\/[^"]+\.js)"/g)].map(match => match[1]);
 }
 
