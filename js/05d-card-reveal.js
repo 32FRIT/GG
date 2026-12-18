@@ -1,15 +1,19 @@
-/* ================= كشف الكارت (١٥ أو ٢٠ ثانية حسب الندرة) =================
-   حركة واحدة مشتركة لكل الكروت؛ مدة التشغيل تتحدد من ندرة الكارت:
-   Special وما فوقها ٢٠ ثانية، وما دون Special ١٥ ثانية.
-   سرعة كل طبقات الحركة والصوت تتغير معًا بنفس النسبة، مع الحفاظ على ترتيب
-   طلوع الباكيتة وفتحها وخروج الكارت والقلبة والكشف وظهور البيانات.
-   الوش بيتولد من cardHTML نفسه والبيانات من داتا اللاعب الحقيقية. */
+/* ================= كشف الكارت (١٠ ثواني) =================
+   طاريك، ١٧ ديسمبر ٢٠٢٦: الكارت اللي اللاعب بيكسبه بيظهر بأنيميشن واحد عام
+   (مش أنيميشن لكل كارت)، والتوقيت اللي اختاره:
+     ٠.٠–١.٨  الباكيتة تطلع من تحت الشاشة وتتفتح ونور يخرج منها
+     ١.٨–٥.٠  الكارت يخرج منها ويلف ٣ لفات ويهدى ويقف (وضهره عليه لوجو GG)
+     ٥.٠–٦.٢  يقلب على وشه ويقف على اللاعب
+     ٦.٢–٧.٦  شرارات + اهتزاز خفيف حسب الندرة (جولد: دهبي وشعلة، أيقون: برق)
+     ٧.٦–١٠.٠ يستقر في خانته والبيانات تظهر تحته
+
+   الوش بيتولد من cardHTML نفسه (رندر اللعبة المشترك)، والبيانات من داتا اللاعب
+   الحقيقية، فمفيش أي نسخة مثبّتة من شكل الكارت: أي وش جديد يظهر هنا لوحده.
+   التوقيت في CSS (css/app.css، قسم «كشف الكارت») والصوت متولّد في المتصفح
+   ومجدول على نفس اللحظات على AudioContext. */
 
 const GGR_TOTAL_MS = 10600;
-/* زمن الحركة الأساسي قبل ضبطه إلى مدة الندرة المطلوبة. */
 const GGR_CLOSE_MS = 11800;
-const GGR_DURATION_HIGH_MS = 20000;
-const GGR_DURATION_BASE_MS = 15000;
 const GGR_SKIP_AFTER_MS = 6600;
 const GGR_SOUND_KEY = "gg_reveal_sound";
 const GGR_DEFAULT_PACK = "assets/pack-art/pack-green.webp";
@@ -50,7 +54,7 @@ const GGR_TIER = {
 };
 
 /* ---------- الصوت ---------- */
-let ggrAC = null, ggrNoiseBuf = null, ggrAudioScale = 1;
+let ggrAC = null, ggrNoiseBuf = null;
 
 function ggrAudio() {
   try {
@@ -73,42 +77,41 @@ function ggrNoiseBuffer(ctx) {
 }
 
 function ggrBeep(ctx, out, o) {
-  const t = o.t, dur = (o.dur || .2) * ggrAudioScale;
+  const t = o.t, dur = o.dur || .2;
   const osc = ctx.createOscillator(), g = ctx.createGain();
   osc.type = o.type || "sine";
   osc.frequency.setValueAtTime(Math.max(1, o.f0), t);
-  if (o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.f1), t + ((o.sweep || (o.dur || .2)) * ggrAudioScale));
+  if (o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.f1), t + (o.sweep || dur));
   g.gain.setValueAtTime(.0001, t);
-  g.gain.linearRampToValueAtTime(o.vol, t + ((o.attack || .012) * ggrAudioScale));
+  g.gain.linearRampToValueAtTime(o.vol, t + (o.attack || .012));
   g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   osc.connect(g); g.connect(out);
   osc.start(t); osc.stop(t + dur + .05);
 }
 
 function ggrAir(ctx, out, o) {
-  const t = o.t, dur = (o.dur || .4) * ggrAudioScale;
+  const t = o.t, dur = o.dur || .4;
   const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
   src.buffer = ggrNoiseBuffer(ctx); src.loop = true;
   f.type = o.filter || "bandpass"; f.Q.value = o.q == null ? 1 : o.q;
   f.frequency.setValueAtTime(Math.max(20, o.f0), t);
   if (o.f1) f.frequency.exponentialRampToValueAtTime(Math.max(20, o.f1), t + dur);
   g.gain.setValueAtTime(.0001, t);
-  g.gain.linearRampToValueAtTime(o.vol, t + ((o.attack || Math.min(.12, (o.dur || .4) * .25)) * ggrAudioScale));
+  g.gain.linearRampToValueAtTime(o.vol, t + (o.attack || Math.min(.12, dur * .25)));
   g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   src.connect(f); f.connect(g); g.connect(out);
   src.start(t); src.stop(t + dur + .05);
 }
 
 function ggrCrowd(ctx, out, t, dur, vol) {
-  dur *= ggrAudioScale;
   const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
   src.buffer = ggrNoiseBuffer(ctx); src.loop = true;
   bp.type = "bandpass"; bp.frequency.value = 820; bp.Q.value = .55;
   lp.type = "lowpass"; lp.frequency.value = 3600;
   g.gain.setValueAtTime(.0001, t);
-  g.gain.linearRampToValueAtTime(vol, t + .34 * ggrAudioScale);
+  g.gain.linearRampToValueAtTime(vol, t + .34);
   for (let i = 0; i < 14; i++) {
-    g.gain.linearRampToValueAtTime(vol * (.6 + Math.random() * .4), t + .34 * ggrAudioScale + i * (dur / 14));
+    g.gain.linearRampToValueAtTime(vol * (.6 + Math.random() * .4), t + .34 + i * (dur / 14));
   }
   g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(out);
@@ -139,18 +142,17 @@ function ggrSetTiming(el) {
 
 /* زغرودة الكروت العالية: نغمة بتطلع لفوق بهزّة سريعة فوق هتاف الجمهور */
 function ggrUlulate(ctx, out, t, dur) {
-  dur *= ggrAudioScale;
   const osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
   const gain = ctx.createGain(), band = ctx.createBiquadFilter();
   osc.type = "sawtooth";
   osc.frequency.setValueAtTime(520, t);
   osc.frequency.linearRampToValueAtTime(900, t + dur);
-  lfo.frequency.value = 7.5 / ggrAudioScale;
+  lfo.frequency.value = 7.5;
   lfoGain.gain.value = 55;
   lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
   band.type = "bandpass"; band.frequency.value = 1250; band.Q.value = 1.1;
   gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(.17, t + .12 * ggrAudioScale);
+  gain.gain.linearRampToValueAtTime(.17, t + .12);
   gain.gain.linearRampToValueAtTime(0, t + dur);
   osc.connect(band); band.connect(gain); gain.connect(out);
   osc.start(t); osc.stop(t + dur + .05);
@@ -164,8 +166,6 @@ function ggrRevealSound(tier, ctx, opts) {
   ctx = ctx || ggrAudio();
   if (!ctx) return null;
   const o = opts || {}, T = GGR_T, rating = Number(o.rating) || 0;
-  const scale = Math.max(.1, Number(o.scale) || 1);
-  ggrAudioScale = scale;
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -16; comp.knee.value = 22; comp.ratio.value = 6;
   comp.attack.value = .004; comp.release.value = .25;
@@ -173,7 +173,7 @@ function ggrRevealSound(tier, ctx, opts) {
   master.gain.value = .85;
   comp.connect(master); master.connect(ctx.destination);
   const t0 = ctx.currentTime + .06;
-  const at = s => t0 + s * scale;
+  const at = s => t0 + s;
 
   /* ١) الباكيتة بتطلع وتتوهج — بيبدأ مع .ggr-pack3d */
   ggrAir(ctx, comp, { t: at(T.rise), f0: 180, f1: 860, dur: .95, vol: .12, q: .9 });
@@ -238,7 +238,6 @@ function ggrRevealSound(tier, ctx, opts) {
   [T.stat + .99, T.stat + 1.07].forEach((ms, i) => ggrBeep(ctx, comp, { t: at(ms), f0: 1980 + i * 520, dur: .1, vol: .025, type: "triangle" }));
   ggrBeep(ctx, comp, { t: at(T.stat + 1.15), f0: 98, f1: 58, dur: .5, vol: .1, sweep: .4 });
 
-  ggrAudioScale = 1;
   return {
     ctx: ctx,
     stop: () => {
@@ -253,7 +252,6 @@ function ggrRevealSound(tier, ctx, opts) {
 
 /* تصفيق: نبضات نويز قصيرة عشوائية — بيبان إيدين بتصفق مش موجة واحدة */
 function ggrApplause(ctx, out, t, dur, vol) {
-  dur *= ggrAudioScale;
   const n = Math.floor(dur * 22);
   for (let i = 0; i < n; i++) {
     const when = t + (i / n) * dur + Math.random() * .03;
@@ -539,9 +537,6 @@ function ggCardReveal(player, opts) {
 
   const tier = ggrTier(player);
   const meta = GGR_TIER[tier] || GGR_TIER.normal;
-  const highTier = tier === "special" || tier === "legendary" || tier === "icon";
-  const durationMs = highTier ? GGR_DURATION_HIGH_MS : GGR_DURATION_BASE_MS;
-  const playbackScale = durationMs / GGR_CLOSE_MS;
   const el = document.createElement("div");
   el.id = "ggr-overlay";
   el.className = `ggr tier-${tier} fx-${meta.fx}`;
@@ -593,17 +588,9 @@ function ggCardReveal(player, opts) {
       const begin = () => {
         if (!el.isConnected || finished || el.classList.contains("is-playing")) return;
         el.classList.add("is-playing");
-        /* إبطاء كل طبقات CSS animations وتأخيراتها بنفس نسبة مدة الكشف. */
-        requestAnimationFrame(() => {
-          if (!el.isConnected || !el.getAnimations) return;
-          const rate = 1 / playbackScale;
-          el.getAnimations({ subtree: true }).forEach(animation => {
-            try { animation.playbackRate = rate; } catch (_) { }
-          });
-        });
-        if (ggrSoundOn()) audio = ggrRevealSound(meta.tone, null, { rating: shownRating, scale: playbackScale });
-        countT = setTimeout(() => ggrCountUp(rateEl, ggrShownRating(player, opts.role)), 7500 * playbackScale);
-        autoT = setTimeout(finish, durationMs);
+        if (ggrSoundOn()) audio = ggrRevealSound(meta.tone, null, { rating: shownRating });
+        countT = setTimeout(() => ggrCountUp(rateEl, ggrShownRating(player, opts.role)), 7500);
+        autoT = setTimeout(finish, GGR_CLOSE_MS);
       };
       const vid = el.querySelector(".ggr-vid");
       if (!vid) { begin(); return; }
@@ -632,7 +619,7 @@ function ggCardReveal(player, opts) {
     Promise.race([Promise.all(waits), new Promise(done => setTimeout(done, 700))]).then(start);
 
     /* شبكة أمان: الكشف بيقفل لوحده مهما حصل عشان فتح الحزمة ما يعلّقش */
-    safety = setTimeout(finish, durationMs + 2000);
+    safety = setTimeout(finish, GGR_CLOSE_MS + 2000);
 
     /* بعد ما الكارت يستقر: السحب بيميل الكارت، واللمعة والهولوغرام بيتحركوا مع الميل */
     const card = el.querySelector(".ggr-card3d");
@@ -660,7 +647,7 @@ function ggCardReveal(player, opts) {
 
     el.addEventListener("pointerdown", event => {
       if (event.target.closest(".ggr-sound") || event.target.closest(".ggr-done")) return;
-      if (performance.now() - born < GGR_SKIP_AFTER_MS * playbackScale) return;
+      if (performance.now() - born < GGR_SKIP_AFTER_MS) return;
       if (event.target.closest(".ggr-card3d")) {
         dragging = true; pid = event.pointerId;
         sx = event.clientX; sy = event.clientY;
