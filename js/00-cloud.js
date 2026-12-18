@@ -1019,14 +1019,21 @@
   }
 
   /* نسخة السيرفر على الجهاز: بندمج الحقول اللي السيرفر عنده بس، والباقي بيفضل زي ما هو */
-  function clubApplyServer(server) {
+  /* force: السيرفر هو المرجع (client_ts أحدث) — يعني حتى لو التشكيلة أو المدرب
+     فاضيين دول فاضيين بقرار من لوحة المالك، مش «لسه مفيش». */
+  function clubApplyServer(server, opts) {
     var snap = clubLocalSnap();
-    if (!snap || !clubHasPlayers(server)) return false;
+    if (!snap) return false;
+    var forced = !!(opts && opts.force);
+    if (!forced && !clubHasPlayers(server)) return false;
     /* مباراة أو درافت شغال: مانلمسش التشكيلة في نص اللعب */
     if (matchOnScreen()) return false;
     var club = snap.club && typeof snap.club === "object" ? snap.club : null;
     var fresh = !club;
-    if (fresh) club = clubBlank(clubFormationKnown(server.formation) ? server.formation : null);
+    if (fresh) {
+      if (!clubHasPlayers(server)) return false;   /* جهاز فاضي وسيرفر فاضي: مفيش حاجة نعملها */
+      club = clubBlank(clubFormationKnown(server.formation) ? server.formation : null);
+    }
     var changed = fresh;
     var starters = clubSlotIn(server.players.starters, CLUB_SLOTS.starters);
     var bench = clubSlotIn(server.players.bench, CLUB_SLOTS.bench);
@@ -1041,7 +1048,11 @@
       }
       changed = true;
     }
-    if (clubCoachKnown(server.coach) && club.coach !== server.coach) {
+    if (forced && !server.coach && club.coach) {
+      /* المدرب اتشال من لوحة المالك: بنشيله هنا كمان (الملكية بتفضل في coaches) */
+      club.coach = null;
+      changed = true;
+    } else if (clubCoachKnown(server.coach) && club.coach !== server.coach) {
       club.coach = server.coach;
       if (!Array.isArray(club.coaches)) club.coaches = [];
       if (club.coaches.indexOf(server.coach) === -1) club.coaches = club.coaches.concat([server.coach]);
@@ -1051,6 +1062,7 @@
       changed = true;
     }
     if (server.confirmed === true && club.confirmed !== true) { club.confirmed = true; changed = true; }
+    else if (forced && server.confirmed !== true && club.confirmed === true) { club.confirmed = false; changed = true; }
     if (!changed) return false;
     /* نادي جديد لازم يكون له خطة معروفة، وإلا شاشة فريقي مش هتعرف ترسمه */
     if (!clubFormationKnown(club.formation)) return false;
@@ -1107,13 +1119,13 @@
       });
     }).then(function (fresh) {
       var server = fresh.server;
-      if (clubHasPlayers(server) && server.client_ts > clubState.ts) {
+      if (server.client_ts > clubState.ts) {
         clubState.busy = false;
         clubState.pulled = true;
         clubState.last = clubPayloadOfServer(server);
         clubState.ts = server.client_ts;
         saveClubMeta();
-        if (!clubApplyServer(server)) {
+        if (!clubApplyServer(server, { force: true })) {
           /* مش قادرين نطبّق دلوقتي (مباراة شغالة مثلًا): بنسيب الجهاز زي ما هو
              ونمنع أي محاولة رفع تانية، والحالة بتتحل مع أول تحميل. */
           clubState.last = clubPayloadOf(snap.club);
@@ -1142,7 +1154,7 @@
         saveClubMeta();
         if (after.client_ts > ts) {
           /* اترفض في نفس اللحظة (كتب حد بين القراءة والكتابة) */
-          if (!clubApplyServer(after)) {
+          if (!clubApplyServer(after, { force: true })) {
             clubState.last = clubPayloadOf(snap.club);
             saveClubMeta();
           }
@@ -1173,16 +1185,24 @@
     }).then(function (row) {
       var server = clubServerState(row);
       var snap = clubLocalSnap();
-      var serverWins = clubHasPlayers(server) && (!clubLocalHasPlayers(snap) || server.client_ts > clubState.ts);
+      /* نسخة السيرفر أحدث = هي المرجع حتى لو التشكيلة فاضية (لوحة المالك فضّتها).
+         السيرفر اللي لسه مفيش عليه كتابة (client_ts = 0) مش «فاضي بقرار». */
+      var newer = server.client_ts > clubState.ts;
+      var clubLocalHadPlayers = clubLocalHasPlayers(snap);
+      var serverWins = newer || (clubHasPlayers(server) && !clubLocalHasPlayers(snap));
       clubState.pulled = true;
       if (serverWins) {
-        var changed = clubApplyServer(server);
+        var changed = clubApplyServer(server, { force: newer });
         if (!changed) {
           clubState.last = clubPayloadOfServer(server);
           clubState.ts = server.client_ts || clubState.ts;
           saveClubMeta();
         }
-        if (changed && reason === "boot") safeToast("تم تنزيل تشكيلة حسابك");
+        if (changed && reason === "boot") {
+          /* التشكيلة اختفت من السيرفر (لوحة المالك فضّتها): لازم اللاعب يعرف ليه */
+          var emptied = clubLocalHadPlayers && !clubHasPlayers(server);
+          safeToast(emptied ? "تم تحديث تشكيلة حسابك من السيرفر" : "تم تنزيل تشكيلة حسابك");
+        }
         /* ملف الحساب كمان بياخد نفس التشكيلة عشان الجهازين مايتخانقوش */
         if (changed) schedulePush();
         return true;
