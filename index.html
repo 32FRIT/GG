@@ -18,7 +18,7 @@
         try { bypass = localStorage.getItem("gg_web_mode") === "1"; } catch (e) { }
         if (bypass) return;
         /* لو النسخة الأوفلاين رجّعت شل اللعبة على عنوان صفحة التحميل، مانحوّلش تاني */
-        if (/\/download\.html$/.test(location.pathname)) return;
+        if (/\/download(?:\.html)?$/.test(location.pathname)) return;
         var installed = window.navigator.standalone === true;
         if (!installed && window.matchMedia) {
           var modes = ["(display-mode: standalone)", "(display-mode: fullscreen)",
@@ -27,7 +27,7 @@
             try { if (window.matchMedia(modes[i]).matches) { installed = true; break; } } catch (e) { }
           }
         }
-        if (!installed) location.replace("./download.html");
+        if (!installed) location.replace("./download");
       } catch (e) { }
     })();
   </script>
