@@ -400,7 +400,6 @@ function ggrMarkup(player, opts, tier) {
   <div class="ggr-flood l" aria-hidden="true"></div>
   <div class="ggr-flood r" aria-hidden="true"></div>
   <div class="ggr-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <video class="ggr-vid" src="assets/pack-art/reveal-footage.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="ggr-vfx" aria-hidden="true">
     <span class="ggr-vfx-gem">
       <span class="ggr-gem-aura"></span>
@@ -548,6 +547,9 @@ function ggCardReveal(player, opts) {
   el.innerHTML = ggrMarkup(player, opts, tier);
   document.body.appendChild(el);
   ggrSetTiming(el);
+  /* الخلفية من غير أي كارت: ملعب + إضاءة + جزيئات، والباكيتة البلورية بتطلع وتتفتح.
+     مفيش فيديو بكارت مكبّر ورا الكارت المكشوف. */
+  el.classList.add("ggr-video-failed");
   ggrScatter(el, tier);
 
   const born = performance.now();
