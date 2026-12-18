@@ -5,15 +5,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#07130d">
-  <meta name="description" content="GG">
-  <title>GG</title>
+  <script>
+    /* بوابة الدخول: اللعبة بتفتح من التطبيق المثبت بس (standalone).
+       أي متصفح عادي بياخده على صفحة التحميل.
+       طريق احتياطي مخفي لطارق: ?web=1 يفتح اللعبة في المتصفح، و?web=0 يرجّعه للبوابة. */
+    (function () {
+      try {
+        var q = location.search || "";
+        if (/[?&]web=1(?:&|$)/.test(q)) { try { localStorage.setItem("gg_web_mode", "1"); } catch (e) { } }
+        else if (/[?&]web=0(?:&|$)/.test(q)) { try { localStorage.removeItem("gg_web_mode"); } catch (e) { } }
+        var bypass = false;
+        try { bypass = localStorage.getItem("gg_web_mode") === "1"; } catch (e) { }
+        if (bypass) return;
+        /* لو النسخة الأوفلاين رجّعت شل اللعبة على عنوان صفحة التحميل، مانحوّلش تاني */
+        if (/\/download\.html$/.test(location.pathname)) return;
+        var installed = window.navigator.standalone === true;
+        if (!installed && window.matchMedia) {
+          var modes = ["(display-mode: standalone)", "(display-mode: fullscreen)",
+            "(display-mode: minimal-ui)", "(display-mode: window-controls-overlay)"];
+          for (var i = 0; i < modes.length; i++) {
+            try { if (window.matchMedia(modes[i]).matches) { installed = true; break; } } catch (e) { }
+          }
+        }
+        if (!installed) location.replace("./download.html");
+      } catch (e) { }
+    })();
+  </script>
+  <meta name="description" content="GG KORA">
+  <title>GG KORA</title>
   <link rel="apple-touch-icon" href="./assets/icon-512.png">
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="GG">
+  <meta name="apple-mobile-web-app-title" content="GG KORA">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/coach-card.css">
   <link rel="stylesheet" href="./css/season.css">

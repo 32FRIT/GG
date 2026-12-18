@@ -1,15 +1,26 @@
 {
-  "name": "GG Football",
-  "short_name": "GG",
-  "description": "لعبة كروت كرة القدم: كوّن فريقك ونافس صحابك",
+  "id": "./",
+  "name": "GG KORA",
+  "short_name": "GG KORA",
+  "description": "لعبة كروت كرة القدم: كوّن فريقك، نافس صحابك، واكسب البطولات",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#07130d",
   "theme_color": "#07130d",
+  "categories": [
+    "games",
+    "sports",
+    "entertainment"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./assets/icon-512.png",
