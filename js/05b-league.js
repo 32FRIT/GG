@@ -424,6 +424,35 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     return { pct: clamp(Math.round(100 * (side.rating - from) / (up - from)), 0, 100), line: `للصعود <b dir="ltr">${side.rating}/${up}</b>` };
   }
 
+  /* ---- مدة المرحلة: من السيرفر (28 يوم)، مش من كود الجهاز (30) ---- */
+  let PHASE = null;
+  function phaseDaysLeft() {
+    if (!PHASE || !PHASE.ends_at) return null;
+    const ms = Date.parse(PHASE.ends_at) - Date.now();
+    if (!isFinite(ms)) return null;
+    return Math.max(0, Math.ceil(ms / 86400000));
+  }
+  function loadPhase(done) {
+    const run = function () {
+      const d = phaseDaysLeft();
+      if (done && d !== null) done(d);
+    };
+    if (phaseDaysLeft() !== null) { run(); return; }
+    if (!loggedIn()) return;
+    RPC("gg_division_phase").then(function (r) {
+      if (!r || r.status !== "ok" || !r.ends_at) return;
+      PHASE = { ends_at: r.ends_at, days_total: r.days_total, at: Date.now() };
+      run();
+    }).catch(function () { });
+  }
+  function paintSeasonLine() {
+    const el = document.getElementById("lg-season-line");
+    if (!el) return;
+    const d = phaseDaysLeft();
+    if (d === null) return;
+    el.textContent = d <= 0 ? "خلص" : d === 1 ? "آخر يوم" : "باقي " + d + " يوم";
+  }
+
   /* شعار النادي/الفريق: نفس دالة الهوية (13-team-identity.js) عشان الشكل يبقى واحد */
   function crestHTML(identity, px) {
     try { if (typeof tiCrestSVG === "function") return tiCrestSVG(identity || {}, px || 22); } catch (e) { }
@@ -459,6 +488,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     if (play) play.onclick = playOffline;
     const claim = document.getElementById("lg-claim");
     if (claim) claim.onclick = claimSeason;
+    loadPhase(paintSeasonLine);
   }
 
   /* تاب الأوفلاين: الموسم، الديفيجن، الترتيب، وزرار اللعب */
@@ -468,7 +498,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
     const opp = EN && st.table && !over ? EN.opponentOf(st.table) : null;
     const meRow = st.table && st.table.rows ? st.table.rows.me : null;
     const played = meRow ? meRow.p : 0;
-    const seasonLine = se ? `<div class="lg-season"><b>موسم ${se.index}</b><span>${se.over ? "خلص" : se.daysLeft === 1 ? "آخر يوم" : "باقي " + se.daysLeft + " يوم"}</span></div>` : "";
+    const seasonLine = se ? `<div class="lg-season"><b>موسم ${se.index}</b><span id="lg-season-line">${se.over ? "خلص" : se.daysLeft === 1 ? "آخر يوم" : "باقي " + se.daysLeft + " يوم"}</span></div>` : "";
     const endCard = over ? seasonEndHTML(st, se) : "";
     const doneCard = EN && st.table && st.table.done ? `<div class="lg-note">خلصت مباريات الجدول${st.lastTable ? " · مركزك #" + st.lastTable.position + " من " + (EN.CFG.TEAMS) : ""}. الجدول الجاي بيبدأ لما تلعب.</div>` : "";
     /* مصدر واحد للتاب ده كله: st.off. حالة الأونلاين (st.on) وعدّاد st.ai مابيدخلوش هنا. */
@@ -573,6 +603,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       const seasonLine = rank
         ? `<b>مركزك #${rank} من ${total || rows.length}</b>`
         : (se && !se.over ? `باقي ${se.daysLeft} يوم` : "خلص");
+      const seasonLineID = "lg-season-line";
       const bandNote = res && res.band === "from_division_3" ? `<div class="lg-legend">الترتيب من قسم 3 وطالع</div>` : "";
       const body = loading
         ? `<div class="lg-row"><span class="nm">بيتحمّل…</span></div>`
@@ -592,7 +623,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
       app.innerHTML = `
   <div class="hdr"><div class="l"><span class="pos">الترتيب العام</span></div><button class="btn g sm" id="bk" type="button">رجوع</button></div>
   <div class="lg-wrap">
-    <div class="lg-season"><b>موسم ${se ? se.index : 1} · كل اللاعبين</b><span>${seasonLine}</span></div>
+    <div class="lg-season"><b>موسم ${se ? se.index : 1} · كل اللاعبين</b><span id="${seasonLineID}">${seasonLine}</span></div>
     ${note ? `<div class="lg-note">${esc2(note)}</div>` : ""}
     ${claimBar}
     ${bandNote}
@@ -602,6 +633,7 @@ body:has(.lg-wrap){height:100dvh;overflow:hidden}
   </div>`;
       const back = document.getElementById("bk");
       if (back) back.onclick = () => navBack(() => screenLeague(null, "off"));
+      loadPhase(paintSeasonLine);
       const claimBtn = document.getElementById("dv-claim");
       if (claimBtn) claimBtn.onclick = function () {
         claimBtn.disabled = true;
