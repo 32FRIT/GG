@@ -80,11 +80,13 @@
       gap: 9px;
       height: var(--hdr);
       padding: 0 14px;
-      background: linear-gradient(#07130d 62%, rgba(7, 19, 13, .55) 86%, rgba(7, 19, 13, 0));
-      backdrop-filter: blur(10px);
+      background: rgba(7, 19, 13, .78);
+      backdrop-filter: blur(16px) saturate(1.15);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
     }
 
-    .hdr .logo { width: 30px; height: 30px; border-radius: 9px; display: block; box-shadow: 0 0 0 1px rgba(245, 196, 81, .35) }
+    .hdr .logo { width: 32px; height: 32px; border-radius: 10px; display: block; box-shadow: 0 6px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(245, 196, 81, .45) }
     .hdr .nm { font-weight: 900; font-size: 16px; letter-spacing: .3px }
     .hdr .nm b { color: var(--gold) }
     .hdr .acts { margin-inline-start: auto; display: flex; align-items: center; gap: 7px }
@@ -147,7 +149,8 @@
 
     .blk-in { width: 100%; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; min-height: 0 }
 
-    .sec-head h2 { font-size: 18px; font-weight: 900; margin: 0 }
+    .sec-head h2 { font-size: 18px; font-weight: 900; margin: 0; display: flex; align-items: center; gap: 8px }
+    .sec-head h2::before { content: ""; width: 3px; height: 17px; border-radius: 2px; background: linear-gradient(180deg, #f8d878, #d59c25); flex: 0 0 auto }
     .sec-head p { margin: 2px 0 0; color: var(--mu); font-size: 12.5px; font-weight: 600 }
 
     /* ===== ١) رأس الصفحة (زي صفحة المتجر) ===== */
@@ -156,16 +159,17 @@
     .banner { border-radius: 20px; overflow: hidden; height: 40svh; min-height: 180px; box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 0 1px var(--line) }
     .banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block }
     .approw { display: flex; align-items: center; gap: 12px }
-    .appicon { width: 64px; height: 64px; border-radius: 16px; flex: 0 0 auto; box-shadow: 0 8px 18px rgba(0, 0, 0, .45), 0 0 0 1px var(--line) }
+    .appicon { width: 66px; height: 66px; border-radius: 17px; flex: 0 0 auto; box-shadow: 0 12px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(245, 196, 81, .28) }
     .appname { min-width: 0; flex: 1 1 auto }
-    .appname h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -.3px }
-    .appname p { margin: 3px 0 0; color: var(--mu); font-size: 12px; font-weight: 600; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
-    .approw .get { flex: 0 0 auto; padding: 10px 20px; font-size: 14px; border-radius: 999px }
-    .facts { display: flex; align-items: stretch; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 11px 0; margin-inline: -16px }
+    .appname h1 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -.3px; line-height: 1.15 }
+    .appname p { margin: 4px 0 0; color: #a9c2b4; font-size: 12.5px; font-weight: 600; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
+    .approw .get { flex: 0 0 auto; padding: 11px 22px; font-size: 14.5px; border-radius: 999px; letter-spacing: .2px }
+    .facts { display: flex; align-items: stretch; background: rgba(255, 255, 255, .02); border-top: 1px solid rgba(255, 255, 255, .07); border-bottom: 1px solid rgba(255, 255, 255, .07); padding: 12px 0; margin-inline: -16px }
     .fact { flex: 1 1 0; text-align: center; padding: 0 4px; border-inline-start: 1px solid var(--line); min-width: 0 }
     .fact:first-child { border-inline-start: 0 }
-    .fact span { display: block; color: var(--mu); font-size: 10px; font-weight: 800; letter-spacing: .3px }
-    .fact b { display: block; margin-top: 3px; font-size: 14px; font-weight: 900; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .fact span { display: block; color: rgba(144, 169, 156, .95); font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase }
+    .fact b.dev { font-size: 12.5px; letter-spacing: -.1px }
+    .fact b { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 900; letter-spacing: -.2px; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     .playlink { text-align: center; color: var(--mu); font-size: 11.5px; font-weight: 700; text-decoration: none }
 
     /* ===== ٢) الفيديو ===== */
@@ -214,9 +218,10 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      padding: 20px 10px 9px;
-      font-size: 11.5px;
+      padding: 22px 11px 10px;
+      font-size: 12px;
       font-weight: 800;
+      letter-spacing: -.1px;
       color: #fff;
       background: linear-gradient(to top, rgba(4, 12, 8, .95), rgba(4, 12, 8, .5) 60%, transparent);
     }
@@ -233,12 +238,12 @@
 
     /* ===== ٥) التثبيت ===== */
     .steps { display: grid; gap: 8px }
-    .step { background: linear-gradient(170deg, var(--card2), var(--card)); border-radius: 14px; padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--line) }
-    .step h3 { margin: 0 0 4px; font-size: 12.5px; font-weight: 900; display: flex; align-items: center; gap: 7px }
-    .step h3 .os { font-size: 10px; font-weight: 800; color: #0b1a12; background: var(--ac); border-radius: 5px; padding: 2px 6px }
-    .step p { margin: 0; color: #cfe4d8; font-size: 11.5px; line-height: 1.7; font-weight: 600 }
+    .step { background: linear-gradient(170deg, rgba(18, 48, 32, .95), rgba(14, 36, 24, .95)); border-radius: 16px; padding: 12px 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 10px 24px rgba(0, 0, 0, .3) }
+    .step h3 { margin: 0 0 6px; font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 8px }
+    .step h3 .os { font-size: 9.5px; font-weight: 900; color: #0b1a12; background: linear-gradient(180deg, #6bf0b0, #2ee08a); border-radius: 6px; padding: 3px 7px; letter-spacing: .2px }
+    .step p { margin: 0; color: #cfe4d8; font-size: 12px; line-height: 1.75; font-weight: 600 }
     .step b { color: var(--gold) }
-    .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--mu); font-size: 11px; font-weight: 600; padding-top: 4px }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--mu); font-size: 11px; font-weight: 600; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .06) }
     .foot a { color: #cfe4d8; text-decoration: none; font-weight: 700 }
 
     /* ===== تاب بار عائم زي اللعبة ===== */
@@ -288,7 +293,8 @@
       .apphead .appname { flex: 0 1 auto }
       .banner { height: 50svh; border-radius: 24px }
       .appicon { width: 92px; height: 92px; border-radius: 22px }
-      .appname h1 { font-size: 30px }
+      .appname h1 { font-size: 32px }
+      .appname p { font-size: 15.5px }
       .appname p { font-size: 15px }
       .approw .get { padding: 14px 34px; font-size: 17px }
       .fact span { font-size: 11px }
@@ -344,7 +350,7 @@
           <div class="fact"><span>السعر</span><b>مجاني</b></div>
           <div class="fact"><span>اللغة</span><b>عربي</b></div>
           <div class="fact"><span>اللعب</span><b>أونلاين</b></div>
-          <div class="fact"><span>المطور</span><b>GG KORA</b></div>
+          <div class="fact"><span>المطور</span><b class="dev" id="devName" title="Tarik Mabrouk">Tarik Mabrouk</b></div><!-- رابط فيسبوك المطور يتحط هنا لما طارق يبعته -->
         </div>
         <a class="playlink" href="./game.html">أو العب في المتصفح من غير تحميل</a>
       </div>
@@ -489,7 +495,7 @@
     </a>
     <a class="tab" href="./about.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.1"/></svg>
-      أبوت اس
+      About us
     </a>
   </nav>
 
