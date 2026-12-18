@@ -122,7 +122,9 @@
     state.pushedSig = meta.pushedSig || "";
     state.session = s;
     writeJSON(SESSION_KEY, s);
-    try { if (clubState.booted && clubGameReady()) clubPull("login").catch(function () { }); } catch (e) { }
+    try {
+      if (clubState.booted && clubGameReady()) { clubUseAccount(); clubPull("login").catch(function () { }); }
+    } catch (e) { }
     writeJSON(SESSION_KEY, s);
   }
   function clearSession() { state.session = null; state.ready = false; try { localStorage.removeItem(SESSION_KEY); } catch (e) { } notifyName(); }
@@ -540,6 +542,13 @@
               /* رصيد الحساب لا يأتي من نسخة Cloud قديمة أو من جهاز آخر. */
               if (current && Object.prototype.hasOwnProperty.call(current, "coins")) incoming.coins = current.coins;
               else delete incoming.coins;
+              /* نسخة سحابة ناديها ناقص أو فاضي (نسخة قديمة/بايظة) مايمسحش نادي الجهاز:
+                 بنكمّل بنادي الجهاز والسحب اللي بعده بيرجّعه للسيرفر. */
+              var inClub = incoming.club, curClub = current && current.club;
+              var inClubEmpty = !inClub || typeof inClub !== "object" || !clubAnyRef(inClub.starters);
+              if (inClubEmpty && curClub && typeof curClub === "object" && clubAnyRef(curClub.starters)) {
+                incoming.club = curClub;
+              }
               localStorage.setItem(k, JSON.stringify(incoming));
               return;
             }
@@ -867,7 +876,7 @@
   var CLUB_META_KEY = "ggclub_cloud_v1";   /* مش gg_ → مش بيتزامن ومش بيتمسح مع مسح البيانات */
   var CLUB_SLOTS = { starters: 11, bench: 12 };
   var clubState = {
-    booted: false, saveHooked: false, busy: false, pulled: false,
+    booted: false, saveHooked: false, busy: false, pulled: false, account: "",
     timer: null, retry: null, lastPullAt: 0,
     ts: 0,        /* آخر client_ts اتعاملنا معاه */
     last: null    /* آخر حالة معروفة من السيرفر (عشان نرفع اللي اتغير بس) */
@@ -875,7 +884,27 @@
 
   function clubMeta() { return readJSON(CLUB_META_KEY, {}); }
   function saveClubMeta() {
-    writeJSON(CLUB_META_KEY, { ts: clubState.ts || 0, at: Date.now(), state: clubState.last || null });
+    writeJSON(CLUB_META_KEY, {
+      account: clubState.account || "",
+      ts: clubState.ts || 0,
+      at: Date.now(),
+      state: clubState.last || null
+    });
+  }
+  /* المفتاح ده على الجهاز، والحساب ممكن يتغير عليه (تسجيل خروج ودخول بحساب تاني).
+     لو الحساب اتغير، اللي محفوظ من الحساب القديم مايتحسبش: صفر ونبدأ من الأول،
+     وإلا الجهاز يفتكر إن السيرفر عنده نفس التشكيلة ومايرفعش حاجة أبدًا. */
+  function clubUseAccount() {
+    var uid = (state.session && state.session.user_id) || "";
+    if (clubState.account === uid) return;
+    clubState.account = uid;
+    var meta = clubMeta();
+    if (meta.account && uid && meta.account !== uid) {
+      clubState.ts = 0;
+      clubState.last = null;
+      clubState.pulled = false;
+      saveClubMeta();
+    }
   }
   function clubGameReady() {
     return typeof window.snapshotClubProgress === "function" &&
@@ -1057,6 +1086,7 @@
   function clubSyncOnce(opts) {
     opts = opts || {};
     if (!state.session || !clubGameReady()) return Promise.resolve(false);
+    clubUseAccount();
     if (!clubState.pulled && !opts.afterPull) return clubPull("change");
     if (clubState.busy) return Promise.resolve(false);
     var snap = clubLocalSnap();
@@ -1132,6 +1162,7 @@
   /* سحب حالة النادي من السيرفر ومقارنتها بالجهاز */
   function clubPull(reason) {
     if (!state.session || !clubGameReady()) return Promise.resolve(false);
+    clubUseAccount();
     if (reason === "focus") {
       if (Date.now() - clubState.lastPullAt < 8000) return Promise.resolve(false);
       if (matchOnScreen()) return Promise.resolve(false);
@@ -1169,6 +1200,7 @@
   /* بيتنده مع كل حفظ: لو النادي اتغيّر، بنرفعه بعد لحظة */
   function clubCheck() {
     if (!state.session || clubState.busy || !clubGameReady()) return;
+    clubUseAccount();
     var snap = clubLocalSnap();
     if (!snap || !snap.club) return;
     if (!clubDiff(clubPayloadOf(snap.club), clubState.last)) return;
@@ -1195,6 +1227,7 @@
     if (clubState.booted) return;
     clubState.booted = true;
     var meta = clubMeta();
+    clubState.account = meta.account || "";
     clubState.ts = Number(meta.ts) || 0;
     clubState.last = meta.state && typeof meta.state === "object" ? meta.state : null;
     var tries = 0;
