@@ -572,6 +572,61 @@
   }
 
   /* ---------- الرفع ---------- */
+  /* ---------- حماية من الكتابة فوق نسخة أحدث (فقدان بيانات) ---------- */
+  var PROTECTED_KEYS = ["gg_guest_progress_v1"];
+
+  /* بيملا الحقول الناقصة في نسخة الجهاز من نسخة السحابة بدل ما يمسحها */
+  function mergeProtected(localData, cloudData) {
+    if (!cloudData || typeof cloudData !== "object") return localData;
+    var out = localData;
+    PROTECTED_KEYS.forEach(function (k) {
+      var lv = out[k], cv = cloudData[k];
+      if (cv === undefined) return;
+      if (lv === undefined || lv === null || lv === "") { out[k] = cv; return; }
+      var lo, co;
+      try { lo = typeof lv === "string" ? JSON.parse(lv) : lv; } catch (e) { return; }
+      try { co = typeof cv === "string" ? JSON.parse(cv) : cv; } catch (e) { return; }
+      if (!lo || !co || typeof lo !== "object" || typeof co !== "object") return;
+      var lc = lo.club, cc = co.club;
+      if (lc && cc && typeof lc === "object" && typeof cc === "object") {
+        ["coaches", "starters", "bench", "formation"].forEach(function (f) {
+          var a = lc[f], b = cc[f];
+          var aEmpty = a === undefined || a === null || a === "" || (Array.isArray(a) && a.length === 0);
+          var bHas = b !== undefined && b !== null && b !== "" && (!Array.isArray(b) || b.length > 0);
+          if (aEmpty && bHas) lc[f] = b;
+        });
+        if (lc.confirmed !== true && cc.confirmed === true) lc.confirmed = true;
+      }
+      out[k] = lo;
+    });
+    return out;
+  }
+
+  /* نسخة احتياطية للسحابة قبل أي كتابة — لو الجدول مش موجود بنكمّل عادي */
+  function backupCloudRow(row) {
+    if (!row || !row.data) return Promise.resolve(false);
+    return ensureToken().then(function (s) {
+      return api("/rest/v1/gg_profile_backups", {
+        method: "POST",
+        token: s.access_token,
+        headers: { "Prefer": "return=minimal" },
+        body: [{ user_id: s.user_id, data: row.data, cloud_updated_at: row.updated_at || null }]
+      });
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+
+  function guardBeforePush(data, opts) {
+    return fetchProfile().then(function (row) {
+      if (!row) return data;
+      var meta = getMeta();
+      var seen = meta.cloudSeen ? Date.parse(meta.cloudSeen) : 0;
+      var cloudAt = row.updated_at ? Date.parse(row.updated_at) : 0;
+      /* السحابة أحدث من آخر نسخة شفناها: مش بنكتب فوقها، بنسيب السحب يحدّث الجهاز */
+      if (!opts.force && seen && cloudAt > seen + 1500) return null;
+      return backupCloudRow(row).then(function () { return mergeProtected(data, row.data); });
+    }).catch(function () { return data; });
+  }
+
   function pushNow(opts) {
     opts = opts || {};
     if (!state.session) return Promise.resolve(false);
@@ -590,7 +645,11 @@
       return Promise.resolve(false);
     }
     state.syncing = true;
-    return saveProfile(data, opts.keepalive).then(function (row) {
+    return guardBeforePush(data, opts).then(function (guarded) {
+      if (guarded === null) { state.syncing = false; state.lastError = "النسخة السحابية أحدث — هنحدّث الجهاز بدل ما نكتب فوقها"; return false; }
+      return saveProfile(guarded, opts.keepalive);
+    }).then(function (row) {
+      if (!row) { state.syncing = false; return false; }
       state.syncing = false;
       state.ready = true;
       state.pushedSig = sig;
