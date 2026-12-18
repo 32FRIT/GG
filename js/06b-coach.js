@@ -284,8 +284,8 @@
 .ggm-news{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:10px 0 0}
 /* كارت الحدث الحالي بياخد مساحته بس، والمساحة اللي تحته بقت «سجل الأحداث» الحي
    (ggm-feed) — قبل كده كانت بتفضل فاضية لما مفيش حدث معروض. */
-.ggm-livewrap .ggm-news{flex:0 0 auto}
-.ggm-livewrap .ggm-feed{flex:1 1 auto;min-height:0;max-height:none;padding:0 2px;justify-content:center}
+.ggm-livewrap .ggm-news{flex:1 1 auto;justify-content:center}
+.ggm-livewrap .ggm-feed{flex:0 1 auto;min-height:0;max-height:44%;padding:0 2px;justify-content:flex-start;overflow:auto}
 /* مفيش أحداث لسه: سطر هادي في نص المساحة بدل فراغ أسود */
 .ggm-livewrap .ggm-feed:empty::after{content:"المباراة بتبدأ…";color:#9fb8ab;font:800 12.5px Cairo,sans-serif;text-align:center;padding:14px}
 .ggm-news-in{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;animation:overlay-in .22s ease both}
