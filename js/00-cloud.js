@@ -597,7 +597,7 @@
         });
         if (lc.confirmed !== true && cc.confirmed === true) lc.confirmed = true;
       }
-      out[k] = lo;
+      out[k] = (typeof lv === "string") ? JSON.stringify(lo) : lo;
     });
     return out;
   }
