@@ -16,6 +16,23 @@
     }
 
     /* ---- كشف أماكن المراكز تلقائيا على الكروت الجديدة (أي كارت من card-maker، من غير إحداثيات يدوية) ---- */
+    /* إحداثيات ثابتة لتصميم السبيشال الجديد (٧٧٤×١٠٩٨ = 3/4.257): المركز تحت الرقم في العمود
+       الشمال، والبدائل بيل على حد الكارت من اليمين تحت اللوجو. الكشف التلقائي بيدوّر على شريط
+       بدائل مش موجود في التصميم ده، فبنستخدم الإحداثيات المعروفة بدل ما نفشل أو نرسم غلط. */
+    const SPECIAL_DESIGN = { posX: 0.232, posY: 0.35, posW: 0.17, posH: 0.058,
+      altRight: 0.96, altW: 0.121, altH: 0.053, altTop: 0.32, altGap: 0.011 };
+    function specialPosLayout(W, H, altCount, frame) {
+      const s = SPECIAL_DESIGN;
+      const fx = frame ? frame.x0 : 0, fy = frame ? frame.y0 : 0;
+      const fw = frame ? frame.x1 - frame.x0 : W, fh = frame ? frame.y1 - frame.y0 : H;
+      const main = { cover: [fx + fw * s.posX - fw * s.posW / 2, fy + fh * s.posY - fh * s.posH / 2, fw * s.posW, fh * s.posH] };
+      const alts = [];
+      for (let i = 0; i < altCount; i++) {
+        const top = fy + fh * s.altTop + i * fw * (s.altH + s.altGap);
+        alts.push({ cover: [fx + fw * s.altRight - fw * s.altW, top, fw * s.altW, fw * s.altH] });
+      }
+      return { w: W, h: H, main, alts, color: "#fdf1c9" };
+    }
     function detectPosLayout(ctx, W, H, altCount, frame) {
       let THR = 80;
       const img = ctx.getImageData(0, 0, W, H), d = img.data;
@@ -471,7 +488,7 @@
             const frame = cardFrame(ctx, canvas.width, canvas.height);
             /* كشف صندوق الرقم على الصورة الأصلية قبل رسم شارة المركز */
             const ratingBox = rating !== null ? detectRatingBox(ctx, canvas.width, canvas.height) : null;
-            const layout = pos ? detectPosLayout(ctx, canvas.width, canvas.height, pos.alts.length, frame) : null;
+            const layout = pos ? (isSpecialDesign(x) ? specialPosLayout(canvas.width, canvas.height, pos.alts.length, frame) : detectPosLayout(ctx, canvas.width, canvas.height, pos.alts.length, frame)) : null;
             const k = 1;
             const origAlts = Array.isArray(x.alt) ? x.alt : [];
             const items = pos ? [[layout.main, pos.main, pos.main === x.role],
@@ -2252,6 +2269,45 @@ const ICON_NAME_FIT = {"Adriano":8.69,"Ahmed Hassan":8.69,"Alan Shearer":8.69,"A
       return Math.max(0.5, +(limit / natural).toFixed(3));
     }
     function iconNameFit(n){const f=ICON_NAME_FIT[n];return f?` style="--nfs:${f}cqw"`:"";}
+    /* ===== وش كارت السبيشال الجديد (قالب طارق المعتمد، ١٩ ديسمبر ٢٠٢٦) =====
+       أي كارت سبيشال من غير صورة مطبوخة بيترندر على القالب السادة نفسه: الصورة المقطوعة في
+       شباكها، والتقييم والمركز من الداتا (مش محروقين)، والاسم والنادي والعلم والأرقام والبدائل
+       من الداتا. القالب ٧٧٤×١٠٩٨ = 3/4.257، والإحداثيات في css/app.css على نفس الشبكة. */
+    const SPECIAL_FACE_BASE = "assets/cards/special-face.webp";
+    const SPECIAL_FACE_PANEL = "assets/cards/special-face-panel.webp";
+    /* ضبط الصورة لكل لاعب جوه الشباك: y = موضع الصورة رأسياً، w = عرضها بالنسبة للشباك، x = إزاحة أفقية */
+    const SPECIAL_FACE_FIT = {};
+    function isSpecialDesign(x) { return !!(x && x.rarity === "special" && !x.isIcon); }
+    function specialFaceHTML(x, cls, extra, role) {
+      const rec = Object.assign({}, customPlayerRecord(x.n),
+        (typeof PLAYER_BY_NAME !== "undefined" && PLAYER_BY_NAME.get(x.n)) || {});
+      const photo = shieldPhotoOf(x);
+      const fit = SPECIAL_FACE_FIT[x.n] || {};
+      const rating = slotCardRating(x, role);
+      const slotPos = slotCardPositions(x, role);
+      const mainPos = slotPos ? slotPos.main : (x.role || rec.role || x.p || "");
+      const altsRaw = slotPos ? slotPos.alts : (Array.isArray(x.alt) ? x.alt : (Array.isArray(rec.alt) ? rec.alt : []));
+      const altList = altsRaw.filter(a => a && a !== mainPos).slice(0, 3);
+      const natName = x.nat || rec.nat || "";
+      const flag = SHIELD_FLAG[natName] || "";
+      const clubName = x.club || rec.club || "";
+      const clubFile = (clubName && clubLogoAvailable(clubName)) ? `assets/clubs/${shieldSlug(clubName)}.webp` : "";
+      const st = cardStatsOf(x);
+      const stLeft = ["25.70%", "44.30%", "61.70%", "77.80%"];
+      const statsHTML = st ? st.map((v, i) => `<span class="sf-st" style="left:${stLeft[i]}">${v}</span>`).join("") : "";
+      const altsHTML = altList.length ? `<div class="sf-alts">${altList.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : "";
+      return `<div class="fc special-face ${cls || ""} ${x.isCustom ? "custom-player-card" : ""}" data-gg-card="${escAttr(x.n)}" ${extra || ""}>
+  <img class="sf-img sf-base" src="${SPECIAL_FACE_BASE}" alt="" loading="lazy" decoding="async">
+  ${photo ? `<img class="sf-photo" src="${photo}" alt="" loading="eager" decoding="async" style="--sfy:${fit.y || "2%"};--sfw:${fit.w || 100};--sfx:${fit.x || 0}" onerror="this.remove()">` : ""}
+  <img class="sf-img sf-panel" src="${SPECIAL_FACE_PANEL}" alt="" loading="lazy" decoding="async">
+  <b class="sf-rating">${rating === null ? x.r : rating}</b>
+  <i class="sf-pos">${esc(mainPos)}</i>
+  ${clubFile ? `<img class="sf-crest" src="${clubFile}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+  ${flag ? `<img class="sf-flag" src="assets/flags-badge/${flag}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+  <div class="sf-name">${esc(x.n)}</div>
+  ${statsHTML}${altsHTML}
+</div>`;
+    }
     function cardHTML(x, cls, extra, role) {
       /* كل داتا الكارت من الكستوم بلايرز: الصورة والمركز والتقييم زي ما هما في بيانات اللاعب.
          لو اللاعب نزل في خانة مش خانته، الكارت بيتعاد رسمه بنفس طريقة الكارت ميكر:
@@ -2276,7 +2332,10 @@ const ICON_NAME_FIT = {"Adriano":8.69,"Ahmed Hassan":8.69,"Alan Shearer":8.69,"A
       const legendFaceCard = x.rarity === "legendary" && !x.isIcon;
       /* والسبيشال كمان: كارت الصورة المطبوخ بتاعه اتشال من assets/custom-cards،
          فلازم ياخد وش السبيشال في التشكيلة والبنش والماتش زي السوق بالظبط. */
-      const specialFaceCard = x.rarity === "special" && !x.isIcon;
+      /* وش السبيشال الجديد (قالب طارق المعتمد، ١٩ ديسمبر ٢٠٢٦): أي كارت سبيشال من غير صورة
+         مطبوخة بيترندر على القالب نفسه. الكارت اللي له صورة مطبوخة بيفضل على صورته. */
+      if (x.rarity === "special" && !x.isIcon && !cardArt && shieldPhotoAvailable(x)) return specialFaceHTML(x, cls, extra, role);
+      const specialFaceCard = x.rarity === "special" && !x.isIcon && !cardArt;
       /* السيلفر مش وش صورة: مفيش له layout صورة في وش الدرع (الراس بتتقص والاسم
          بيركب على الأرقام)، فبيفضل على الآرت بتاعه في كل شاشة زي التشكيلة بالظبط.
          لو مفيش آرت أصلًا، بيرجع لوش الصورة زي أي كارت تاني. */
@@ -2321,7 +2380,7 @@ const ICON_NAME_FIT = {"Adriano":8.69,"Ahmed Hassan":8.69,"Alan Shearer":8.69,"A
     <div class="fc-name">${esc(x.n)}</div>
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
-      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""}" data-gg-card="${escAttr(x.n)}" ${extra || ""}>
+      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""} ${x.rarity === "special" && !x.isIcon && cardArt ? "special-art" : ""}" data-gg-card="${escAttr(x.n)}" ${extra || ""}>
     ${cardContent}${cardArt && x.isCustom && !x.baked ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
   </div>`;
     }
