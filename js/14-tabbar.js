@@ -96,7 +96,8 @@
     if (app.querySelector(".ss, .ss-squad-screen, .ss-season-squad, .ss-pv-screen")) return null;
     if (app.querySelector(".start-screen")) return { tab: "home", root: true };
     if (app.querySelector(".squad-screen")) return { tab: "team", root: true };
-    if (app.querySelector(".play-menu") && topName() === "screenModes") return { tab: "play", root: true };
+    /* شاشة «اختار طريقة اللعب» من غير تاب بار (طلب تاريك، 19 ديسمبر 2026) */
+    if (app.querySelector(".play-menu.pm") && topName() === "screenModes") return null;
     if (app.querySelector("#ggc-login, #ggc-signup, .ggc-account-card")) return { tab: "acct", root: true };
     if (app.querySelector("#market-wallet")) {
       var ctx = null;

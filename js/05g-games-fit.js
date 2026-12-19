@@ -1,46 +1,41 @@
 /* ================= شاشة «اختار طريقة اللعب» · المقاس · 05g-games-fit.js ================= */
 /* ملف مستقل بيملك مقاس شاشة اختيار طريقة اللعب بس، والشكل نفسه في 05g-games.js.
-   التصميم اللي تاريك بعته (11 ديسمبر 2026) مقاسه 390×844، وفيه 7 كتل فوق بعض:
-   ديفيجن 117 · كارت صغير 59.5 × 4 · صف المربعين 104، بينهم مسافة 12.5.
-   القواعد هنا بتخلي الشاشة تاخد قد الشاشة بالظبط (100dvh، والبادينج السفلي بتاعها فيه
-   ارتفاع شريط التبويبات + المسافة الآمنة)، والكتل بتقف على نفس مقاسات التصميم، ولو الشاشة
-   أقصر بتنضغط بنفس النسب (flex-shrink) من غير سكرول ومفيش حاجة مستخبية ورا الشريط.
-   الشاشات التانية اللي بتستخدم .play-menu (الأحداث والبطولات، دريفت الكروت) مش متأثرة،
-   لأن كل القواعد هنا متقفلة على .play-menu.pm.
-   التحميل: يتضاف "js/05g-games-fit.js" في قائمة السكريبتات في index.html بعد "js/05g-games.js"،
+   الشاشة كلها صور أصول (assets/play/) وعرضها نسبة من عرض الشاشة، فمفيش أي مقاس ثابت
+   بالبكسل: الصور بتصغر وتكبر مع الشاشة وبتفضل بنفس النسب على أي موبايل.
+   المسافات بين الكروت ماخوذة من تصميم طارق نفسه كنسبة من عرض الشاشة
+   (جنب 4.86% · بين الصفوف 2.5% · بين كروت الصف الواحد 2.36% · الديفيجن 321:309)، والكروت بتتقسم على قد الشاشة
+   بالظبط (100dvh، مفيش سكرول)، والمحتوى مترصّ من فوق والفراغ الزايد تحت زي الموكاب.
+   من غير تاب بار على الشاشة دي (14-tabbar.js).
+   التحميل: يتضاف "js/05g-games-fit.js" في قائمة السكريبتات في game.html بعد "js/05g-games.js"،
    وsw.js بياخد ليستة js/ لوحده من tools/build-manifest.mjs. */
 (function () {
   "use strict";
   if (document.getElementById("pm-fit-style")) return;
 
   var CSS = [
-    /* الشاشة بالظبط قد الشاشة، ومفيش سكرول جواها، ومسافة الجنب زي التصميم (12) */
-    "#app:has(.play-menu.pm){height:100dvh;min-height:0;overflow:hidden;padding-left:calc(12px + var(--sal));padding-right:calc(12px + var(--sar))}",
-    ".play-menu.pm{min-height:0;overflow:hidden;gap:clamp(6px,1.45dvh,12.5px);padding:0}",
-    ".play-menu .pm-head{flex:0 0 auto}",
+    /* الشاشة بالظبط قد الشاشة، مفيش سكرول جواها، ومسافة الجنب نسبة من العرض */
+    "#app:has(.play-menu.pm){height:100dvh;min-height:0;overflow:hidden;padding:calc(4.5dvh + var(--sat)) calc(4.86vw + var(--sar)) calc(6px + var(--sab)) calc(4.86vw + var(--sal))}",
 
-    /* مقاسات الكتل زي التصميم بالظبط على 390×844 */
-    ".play-menu .pm-hero{flex:0 1 117px;height:117px;min-height:0}",
-    ".play-menu .pm-card{flex:0 1 59.5px;height:59.5px;min-height:0}",
-    ".play-menu .pm-gold{flex:0 1 59.5px;height:59.5px;min-height:0}",
-    ".play-menu .pm-row{flex:0 1 104px;height:104px;min-height:0}",
-    ".play-menu .pm-row .pm-tile{min-height:0;height:100%}",
+    /* مسافات التصميم: 3% من العرض بين الصفوف. المحتوى مترصّ من فوق والفراغ الزايد تحت، زي الموكاب */
+    ".play-menu.pm{min-height:0;height:100%;overflow:hidden;padding:0;display:flex;flex-direction:column;justify-content:flex-start;row-gap:0;column-gap:2.4vw}",
 
-    /* على الشاشات الأقصر: نفس النسب بس بحد أدنى معقول للنص */
-    "@media (max-height:760px){",
-    ".play-menu .pm-hero{flex:0 1 104px;height:104px}",
-    ".play-menu .pm-card{flex:0 1 54px;height:54px}",
-    ".play-menu .pm-gold{flex:0 1 54px;height:54px}",
-    ".play-menu .pm-row{flex:0 1 92px;height:92px}",
+    /* المسافة الرأسية لكل صف مقاسة لوحدها من الموكاب (px عند عرض 720 → نسبة من العرض) */
+    ".play-menu.pm .pm-hero{margin-top:2.5vw}",
+    ".play-menu.pm .pm-duo{margin-top:2.08vw}",
+    ".play-menu.pm .pm-trio{margin-top:2.64vw}",
+    ".play-menu.pm #mInfo{margin-top:2.36vw}",
+    ".play-menu.pm #mEvents{margin-top:2.5vw}",
+    ".play-menu.pm .pm-title,.play-menu.pm .pm-block{flex:0 0 auto;min-height:0}",
+    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm .pm-wide{flex:0 0 auto}",
+
+    /* على الشاشات القصيرة: العنوان والمسافات يصغروا شوية عشان مفيش حاجة تقطع */
+    "@media (max-height:700px){",
+    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm #mInfo,.play-menu.pm #mEvents{margin-top:1.9vw}",
+    ".play-menu.pm .pm-title img{width:min(46%,180px)}",
     "}",
-
-    /* موبايل بالعرض (ارتفاع أقل من 560): نرجع للتمرير بدل ما نحشر السبعة في مسافة مش كفاية */
-    "@media (max-height:560px){",
-    "#app:has(.play-menu.pm){height:auto;min-height:100dvh;overflow:visible}",
-    ".play-menu.pm{overflow:visible;padding-bottom:8px}",
-    ".play-menu .pm-hero{flex:0 0 auto;height:104px}",
-    ".play-menu .pm-card,.play-menu .pm-gold{flex:0 0 auto;height:54px}",
-    ".play-menu .pm-row{flex:0 0 auto;height:92px}",
+    "@media (max-height:620px){",
+    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm #mInfo,.play-menu.pm #mEvents{margin-top:1.6vw}",
+    ".play-menu.pm .pm-title img{width:min(40%,152px)}",
     "}"
   ].join("\n");
 
