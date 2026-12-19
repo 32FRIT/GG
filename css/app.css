@@ -4192,3 +4192,7 @@ html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-scr
 .fc.special-face .sf-st { position: absolute; top: 84.8%; transform: translate(-50%, -50%); z-index: 4; font: 900 6.9cqw/1 "Cairo", system-ui, sans-serif; color: #3b1d05; text-shadow: 0 .1cqw .25cqw rgba(255,255,255,.35) }
 .fc.special-face .sf-alts { position: absolute; right: 4%; top: 32%; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 1.1cqw; direction: ltr }
 .fc.special-face .sf-alts span { display: flex; align-items: center; justify-content: center; width: 12.1cqw; height: 5.3cqw; border-radius: 2.65cqw; background: linear-gradient(180deg, #4c3818 0%, #33240c 55%, #241905 100%); border: .28cqw solid #c3a35c; color: #efdcae; font: 800 2.9cqw/1 "Cairo", system-ui, sans-serif; letter-spacing: .04em; box-shadow: 0 1px 3px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.18) }
+
+/* ===== كارت الخالد المطبوخ (baked): الصورة 1400×1890 = 0.7407، فالصندوق لازم ياخد نفس النسبة
+   بدل 700/854 عشان الكارت ما يتكبسش أفقيًا ===== */
+.fc.baked-card { aspect-ratio: 1400 / 1890 !important; }
