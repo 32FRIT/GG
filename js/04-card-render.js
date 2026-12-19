@@ -2392,8 +2392,8 @@ const ICON_NAME_FIT = {"Adriano":8.69,"Ahmed Hassan":8.69,"Alan Shearer":8.69,"A
     <div class="fc-name">${esc(x.n)}</div>
     <div class="fc-rule"></div>
     <div class="fc-meta">${esc(x.nat)}<br>${esc(x.club)}</div>`;
-      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""}" data-gg-card="${escAttr(x.n)}" ${extra || ""}>
-    ${cardContent}${cardArt && x.isCustom && !x.baked ? statsOverlayHTML(x) : ""}${topFromData ? topOverlayHTML(x, role, slotRating) : ""}
+      return `<div class="fc ${tier(x)} ${cls || ""} ${cardArt ? "has-card-art" : ""} ${x.baked ? "baked-card" : ""} ${x.isCustom ? "custom-player-card" : ""} ${x.rarity === "special" && !x.isIcon && cardArt ? "special-art" : ""}" data-gg-card="${escAttr(x.n)}" ${extra || ""}>
+    ${cardContent}${cardArt && x.isCustom && !x.baked ? statsOverlayHTML(x) : ""}${topFromData && !x.baked ? topOverlayHTML(x, role, slotRating) : ""}
   </div>`;
     }
     /* ===== إحصائيات الكارت (ATK/MID/DEF/GK): بتترسم فوق صورة الكارت من بيانات custom-players.js =====

@@ -4173,3 +4173,8 @@ html.gg-dragging .squad-screen .squad-pitch-actions, html.gg-dragging .squad-scr
 /* لو الفيديو فشل: البلورة المبنية بالكود تظهر بدلًا منه */
 .ggr-pack3d { display: none }
 .ggr-video-failed .ggr-pack3d { display: block }
+
+/* ===== كارت الخالد المطبوخ (baked): الصورة 1400×1890 = 0.7407، فالصندوق لازم ياخد نفس النسبة
+   بدل 700/854 عشان الكارت ما يتكبسش أفقيًا ===== */
+.fc.baked-card { aspect-ratio: 1400 / 1890 !important; }
+
