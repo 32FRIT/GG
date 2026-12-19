@@ -170,6 +170,31 @@
 .gg-tier-mid{border-color:#4aa3ff!important;background:rgba(74,163,255,.12)!important}
 .gg-tier-high{border-color:#b56bff!important;background:rgba(181,107,255,.16)!important}
 .gg-tier-legend{border-color:#ffc83d!important;background:linear-gradient(135deg,rgba(255,200,61,.28),rgba(255,120,30,.2))!important}
+.ggn-filters{display:flex;gap:6px;padding:2px 14px 10px;overflow-x:auto;scrollbar-width:none}
+.ggn-filters::-webkit-scrollbar{display:none}
+.ggn-chip{height:28px;padding:0 11px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:800;color:var(--mu);display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer;font-family:inherit}
+.ggn-chip.on{background:rgba(46,224,138,.14);border-color:rgba(46,224,138,.55);color:#2ee08a}
+.ggn-list{display:flex;flex-direction:column;gap:8px;padding:0 14px}
+.ggn-item{position:relative;display:flex;gap:9px;align-items:flex-start;padding:10px 13px 10px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10)}
+.ggn-item.unread{background:rgba(46,224,138,.07);border-color:rgba(46,224,138,.30)}
+.ggn-item.unread::before{content:"";position:absolute;right:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:#2ee08a}
+.ggn-item-tap{cursor:pointer}
+.ggn-ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:9.5px;font-weight:900}
+.ggn-ic.match{background:rgba(46,224,138,.14);color:#2ee08a}
+.ggn-ic.prize{background:rgba(255,200,61,.16);color:#ffc83d}
+.ggn-ic.sys{background:rgba(120,170,255,.14);color:#8fb6e8}
+.ggn-tx{flex:1;min-width:0}
+.ggn-tx b{display:block;font-size:12.5px;font-weight:800;line-height:1.6;word-break:break-word}
+.ggn-tx p{font-size:11px;color:var(--mu);margin-top:3px;line-height:1.6}
+.ggn-meta{font-size:10px;color:var(--mu);margin-top:5px}
+.ggn-mark{flex:none;align-self:center;height:26px;padding:0 10px;border-radius:99px;border:1px solid rgba(46,224,138,.45);background:rgba(46,224,138,.10);color:#2ee08a;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+.ggn-mark:active{transform:scale(.96)}
+.ggn-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 24px}
+.ggn-cnt{font-size:10.5px;color:var(--mu)}
+.ggn-foot-acts{display:flex;gap:12px;align-items:center}
+.ggn-link{background:none;border:0;font:inherit;font-size:10.5px;font-weight:800;color:#2ee08a;cursor:pointer;padding:0}
+.ggn-link.del{color:#ff9b9b}
+.ggn-empty{text-align:center;color:var(--mu);font-size:12.5px;padding:28px 0}
 `;
         document.head.appendChild(st);
       }
@@ -213,41 +238,126 @@
          هيتخصم عند التأكيد»): الـbidi بيقلب ترتيب المقاطع اللاتينية/الرقمية جوه الجملة العربية.
          بنعزل كل مقطع لاتيني/رقمي بـU+2068…U+2069 عشان يظهر في مكانه زي ما اتكتب. */
       function bidiText(text) {
-        const latin = /[A-Za-z0-9\u20ac$][A-Za-z0-9\u20ac$.,:%+\-\/']*(?:[ \t]+[A-Za-z0-9\u20ac$][A-Za-z0-9\u20ac$.,:%+\-\/']*)*/g;
+        const latin = /[A-Za-z0-9\u20ac$][A-Za-z0-9\u20ac$._.,:%+\-\/']*(?:[ \t]+[A-Za-z0-9\u20ac$][A-Za-z0-9\u20ac$._.,:%+\-\/']*)*/g;
         return String(text == null ? "" : text).replace(latin, m => "\u2068" + m + "\u2069");
       }
-      function openNotifications() {
+      /* ===== شاشة الإشعارات (تصميم ١٥) =====
+         شاشة كاملة بهيدر اللعبة العادي وزرار «رجوع» زي باقي الشاشات، مش نافذة فوق الرئيسية.
+         فلتر بالأنواع + شريط أخضر لغير المقروء + وقت LTR + «مقروء» لكل إشعار. */
+      const NOTIF_CATS = [
+        { key: "all", label: "الكل" },
+        { key: "match", label: "ماتشات" },
+        { key: "prize", label: "جوائز" },
+        { key: "sys", label: "نظام" }
+      ];
+      const NOTIF_CAT_LABEL = { match: "ماتش", prize: "جائزة", sys: "نظام" };
+      /* النوع من kind لو موجود (رد الإدارة = نظام)، وإلا من نص الإشعار نفسه */
+      function notifCat(n) {
+        const k = String((n && n.kind) || "");
+        if (k === "support") return "sys";
+        const t = String((n && n.t) || "");
+        if (/ماتش|مبارا|فوز|خسار|تعادل|هزيم|ديفيجن|ريتينج|دوري|جول|تحدي/.test(t)) return "match";
+        if (/هدي|جائز|مكافأ|باك|كوين|رصيد|استلم|فتحت/.test(t)) return "prize";
+        return "sys";
+      }
+      function notifTime(ts) {
+        const d = new Date(ts), now = new Date(), pad = n => String(n).padStart(2, "0");
+        const key = x => x.getFullYear() + "-" + x.getMonth() + "-" + x.getDate();
+        const yest = new Date(now.getTime() - 86400000);
+        const hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
+        if (key(d) === key(now)) return "اليوم · " + hm;
+        if (key(d) === key(yest)) return "أمس · " + hm;
+        return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " · " + hm;
+      }
+      let notifTab = "all";
+
+      function renderNotifications(tab) {
+        notifTab = NOTIF_CATS.some(c => c.key === tab) ? tab : "all";
+        const app = document.getElementById("app");
+        if (!app) return;
         const list = readNotifs();
-        const fmtTime = ts => {
-          const d = new Date(ts), pad = n => String(n).padStart(2, "0");
-          return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        const counts = { all: list.length, match: 0, prize: 0, sys: 0 };
+        list.forEach(n => { counts[notifCat(n)] += 1; });
+        const unread = list.reduce((sum, n) => sum + (n.read ? 0 : 1), 0);
+        const read = list.length - unread;
+
+        const chips = NOTIF_CATS.map(c => {
+          const n = counts[c.key];
+          const label = c.key === "all" || n > 0 ? c.label + " · " + n : c.label;
+          return `<button type="button" class="ggn-chip ${notifTab === c.key ? "on" : ""}" data-ggn-tab="${c.key}">${label}</button>`;
+        }).join("");
+
+        const rows = list.map((n, i) => {
+          const cat = notifCat(n);
+          const support = n.kind === "support" && n.reply;
+          return `<div class="ggn-item ${n.read ? "" : "unread"} ${support ? "ggn-item-tap" : ""}" ${support ? `data-ggn-open="${i}"` : ""}>
+            <span class="ggn-ic ${cat}" aria-hidden="true">${NOTIF_CAT_LABEL[cat]}</span>
+            <div class="ggn-tx"><b>${esc(bidiText(n.t))}</b>${support ? `<p>${esc(bidiText(String(n.reply).slice(0, 90)))}</p>` : ""}<div class="ggn-meta"><span dir="ltr">${notifTime(n.ts)}</span></div></div>
+            ${n.read ? "" : `<button type="button" class="ggn-mark" data-ggn-read="${i}">مقروء</button>`}
+          </div>`;
+        });
+
+        const shown = notifTab === "all" ? rows : rows.filter((_, i) => notifCat(list[i]) === notifTab);
+
+        app.innerHTML = `
+  <main class="play-menu gg-notif-screen">
+    <header class="hdr"><div class="l"><span class="pos">الإشعارات</span><span class="cnt">${unread ? unread + " غير مقروء" : "كله مقروء"}</span></div><button class="btn g sm" id="bk">رجوع</button></header>
+    <div class="ggn-filters">${chips}</div>
+    <div class="ggn-list">${shown.length ? shown.join("") : `<div class="ggn-empty">${list.length ? "مفيش إشعارات في القسم ده" : "مفيش إشعارات لسه"}</div>`}</div>
+    ${list.length ? `<div class="ggn-foot"><span class="ggn-cnt">${list.length} إشعار · ${read} مقروء</span><div class="ggn-foot-acts">${unread ? `<button type="button" class="ggn-link" id="ggn-readall">تحديد الكل كمقروء</button>` : ""}<button type="button" class="ggn-link del" id="ggn-del">حذف الكل</button></div></div>` : ""}
+  </main>`;
+
+        const bk = document.getElementById("bk");
+        if (bk) bk.onclick = () => {
+          if (typeof navBack === "function") navBack(typeof screenHome === "function" ? screenHome : null);
+          else if (typeof screenHome === "function") screenHome();
         };
-        const el = hubOverlay(`
-          <div class="gg-hub-head"><span class="gg-hub-title">🔔 الإشعارات</span><button type="button" class="btn g sm" id="gg-hub-close">إغلاق</button></div>
-          ${list.length ? `<div class="gg-hub-list">${list.map(n => n.kind === "support"
-            ? `<button type="button" class="gg-hub-item gg-hub-item-btn ${n.read ? "" : "unread"}" data-gg-notif="${esc(n.id)}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(bidiText(n.t))}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></button>`
-            : `<div class="gg-hub-item ${n.read ? "" : "unread"}"><span class="gg-hub-dot ${n.read ? "read" : ""}" aria-hidden="true"></span><span class="gg-hub-text">${esc(bidiText(n.t))}<span class="gg-hub-time">${fmtTime(n.ts)}</span></span></div>`).join("")}</div>
-          <div class="gg-hub-actions"><button type="button" class="btn g sm" id="gg-notif-read">تحديد الكل كمقروء</button><button type="button" class="btn g sm" id="gg-notif-del">حذف كل الإشعارات</button></div>`
-          : `<div class="gg-hub-empty">مفيش إشعارات لسه</div>`}
-        `);
-        el.querySelector("#gg-hub-close").onclick = () => el.remove();
-        el.querySelectorAll("[data-gg-notif]").forEach(btn => {
-          btn.onclick = () => {
-            const id = btn.getAttribute("data-gg-notif");
-            const item = readNotifs().find(n => n && n.id === id);
-            if (!item) return;
-            writeNotifs(readNotifs().map(n => (n && n.id === id ? Object.assign({}, n, { read: true }) : n)));
-            btn.classList.remove("unread");
-            const dot = btn.querySelector(".gg-hub-dot");
-            if (dot) dot.classList.add("read");
+        app.querySelectorAll("[data-ggn-tab]").forEach(btn => {
+          btn.onclick = () => renderNotifications(btn.getAttribute("data-ggn-tab"));
+        });
+        app.querySelectorAll("[data-ggn-read]").forEach(btn => {
+          btn.onclick = event => {
+            event.stopPropagation();
+            const i = Number(btn.getAttribute("data-ggn-read"));
+            const cur = readNotifs();
+            if (!cur[i]) return;
+            cur[i] = Object.assign({}, cur[i], { read: true });
+            writeNotifs(cur);
             refreshHeaderBadges();
+            renderNotifications(notifTab);
+          };
+        });
+        app.querySelectorAll("[data-ggn-open]").forEach(row => {
+          row.onclick = () => {
+            const i = Number(row.getAttribute("data-ggn-open"));
+            const cur = readNotifs();
+            const item = cur[i];
+            if (!item) return;
+            if (!item.read) { cur[i] = Object.assign({}, item, { read: true }); writeNotifs(cur); refreshHeaderBadges(); }
             openSupportDetail(item);
           };
         });
-        const readBtn = el.querySelector("#gg-notif-read");
-        if (readBtn) readBtn.onclick = () => { writeNotifs(readNotifs().map(n => Object.assign({}, n, { read: true }))); refreshHeaderBadges(); el.remove(); openNotifications(); };
-        const delBtn = el.querySelector("#gg-notif-del");
-        if (delBtn) delBtn.onclick = () => { writeNotifs([]); refreshHeaderBadges(); el.remove(); openNotifications(); };
+        const readAll = document.getElementById("ggn-readall");
+        if (readAll) readAll.onclick = () => {
+          writeNotifs(readNotifs().map(n => Object.assign({}, n, { read: true })));
+          refreshHeaderBadges();
+          renderNotifications(notifTab);
+        };
+        const del = document.getElementById("ggn-del");
+        if (del) del.onclick = () => {
+          if (!confirm("تحذف كل الإشعارات؟")) return;
+          writeNotifs([]);
+          refreshHeaderBadges();
+          renderNotifications(notifTab);
+        };
+      }
+
+      /* الدخول للشاشة من جرس الهيدر: صفحة جديدة في سجل التنقل، فزرار الرجوع بيرجع
+         للصفحة اللي كانت مفتوحة (الرئيسية عادةً). */
+      function openNotifications() {
+        ensureHubStyle();
+        if (typeof _origPush === "function") _origPush(openNotifications, "notifications");
+        renderNotifications("all");
       }
       window.ggOpenNotifications = openNotifications;
 
