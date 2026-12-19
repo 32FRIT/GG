@@ -1,12 +1,12 @@
 أصول شاشة «اختار طريقة اللعب» — GG
 =====================================
 
-1) صورة الخلفية: bg.jpg
-   المصدر: Pexels — "Illuminated Stadium at Night" للمصور Ersin Baştürk
-   الرابط: https://www.pexels.com/photo/illuminated-stadium-at-night-15779126/
-   الترخيص: Pexels License — مجانية للاستخدام التجاري وغير التجاري، مفيش شرط ذكر المصدر.
-   اتقصّت واتظبطت (780×1580، JPEG) عشان تناسب شاشة الموبايل.
+1) خلفية الشاشة: assets/market-kit/stadium.png
+   نفس ملف خلفية شاشة السوق بالظبط (مش نسخة معدلة)، بنفس معالجته في js/98-market-design.js:
+   html.mkd-market body::before{background:#04101a url(assets/market-kit/stadium.png) center top/cover no-repeat}
+   اتقرر بتاريخ 19 ديسمبر 2026 إن شاشة «اختار طريقة اللعب» تاخد نفس الخلفية دي.
 
-2) أيقونات الأوضاع (stadium / ball / shield / calendar / cards / clipboard / quiz / trophy)
-   مولّدة بموديل صور لصالح GG بتاريخ 11 ديسمبر 2026، بخلفية ماجنتا اتشالت برمجياً،
-   الناتج 320×320 PNG بخلفية شفافة. مفيش حقوق طرف تالت.
+2) الكروت: الصور اللي طارق بعتها (title / mode-division / mode-quick / mode-league /
+   mode-tile-1..3 / mode-row-1..2) — خلفيتها البيضا اتشالت وبقت شفافة (WebP).
+   أيقونات التصميم القديمة (ball / calendar / cards / clipboard / quiz / shield / stadium /
+   trophy) اتشالت من assets/play بتاريخ 19 ديسمبر 2026 لأن الشاشة مبقتش بتستخدمها.
