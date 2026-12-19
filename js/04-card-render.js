@@ -2345,8 +2345,10 @@ const ICON_NAME_FIT = {"Adriano":8.69,"Ahmed Hassan":8.69,"Alan Shearer":8.69,"A
       /* كارت من غير ملف آرت لازم ياخد وش الدرع حتى لو مفيش صورة مقطوعة — أحسن من كارت فاضي */
       /* كارت الأيقونة اللي لسه معاه صورة الكارت القديمة: لو له صورة لاعب مقطوعة، الوش الجديد بياخد مكانه
          في كل الشاشات (مش السوق والباك بس) — طارق، ١٧ ديسمبر ٢٠٢٦. اللي مالهوش صورة مقطوعة بيفضل على القديم. */
-      const iconPhotoFace = (x.rarity === "icon" || x.isIcon) && shieldPhotoAvailable(x);
-      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard || iconPhotoFace) && (shieldPhotoAvailable(x) || !cardArt));
+      /* الكارت اللي آرته مطبوخ (baked) بيتعرض بصورته زي ما هي في كل الشاشات، مش وش الدرع */
+      const bakedArt = !!(cardArt && x.isCustom && x.baked);
+      const iconPhotoFace = (x.rarity === "icon" || x.isIcon) && !bakedArt && shieldPhotoAvailable(x);
+      const shieldFace = keysRowCard || (((marketOrPack && !silverArtCard && !bakedArt) || !cardArt || goldFaceCard || legendFaceCard || specialFaceCard || iconPhotoFace) && (shieldPhotoAvailable(x) || !cardArt));
       if (shieldFace) return shieldCardHTML(x, cls, extra, role);
       /* الكروت اللي نصها العلوي مش محروق في الصورة (noTop): النص بيترسم فوق الصورة من الداتا،
          فمفيش داعي لإعادة رسم الكارت في كانفس لما اللاعب ينزل في خانة تانية. */

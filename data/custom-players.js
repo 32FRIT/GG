@@ -28,7 +28,9 @@ window.GG_CUSTOM_PLAYERS = [
     "age": 39,
     "history": [{"c": "Barcelona", "from": 2004, "to": 2021}, {"c": "Paris Saint-Germain", "from": 2021, "to": 2023}, {"c": "Inter Miami", "from": 2023, "to": null}]
   },
-  {"id": "custom-diego-armando-maradona-1fe6jvy", 
+  {"id": "custom-diego-armando-maradona-1fe6jvy",
+    "art": "./assets/custom-cards/immortal-maradona.webp",
+    "baked": true, 
     "n": "Diego Armando Maradona", "ar": "دييغو أرماندو مارادونا",
     "p": "M",
     "role": "CAM",
@@ -51,7 +53,9 @@ window.GG_CUSTOM_PLAYERS = [
     "noTop": true,
     "isCustom": true
   },
-  {"id": "custom-pel-op08z1", 
+  {"id": "custom-pel-op08z1",
+    "art": "./assets/custom-cards/immortal-pele.webp",
+    "baked": true, 
     "n": "Pelé", "ar": "بيليه",
     "p": "M",
     "role": "CAM",
@@ -75,7 +79,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "history": [{"c": "Santos", "from": 1956, "to": 1974}, {"c": "New York Cosmos", "from": 1975, "to": 1977}]
   },
-  {"id": "custom-ronaldo-1ix82q4", 
+  {"id": "custom-ronaldo-1ix82q4",
+    "art": "./assets/custom-cards/immortal-ronaldo.webp",
+    "baked": true, 
     "n": "Ronaldo", "ar": "رونالدو",
     "p": "F",
     "role": "ST",
@@ -179,7 +185,9 @@ window.GG_CUSTOM_PLAYERS = [
     "isCustom": true,
     "history": [{"c": "Cannes", "from": 1989, "to": 1992}, {"c": "Bordeaux", "from": 1992, "to": 1996}, {"c": "Juventus", "from": 1996, "to": 2001}, {"c": "Real Madrid", "from": 2001, "to": 2006}]
   },
-  {"id": "custom-ronaldinho-cm1rl9", 
+  {"id": "custom-ronaldinho-cm1rl9",
+    "art": "./assets/custom-cards/immortal-ronaldinho.webp",
+    "baked": true, 
     "n": "Ronaldinho", "ar": "رونالدينيو",
     "p": "F",
     "role": "LW",
@@ -462,7 +470,8 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 62,
       "gk": 8
     },
-    "id":"custom-iniesta-jqrefwa", "noTop": false, "baked": true,
+    "id":"custom-iniesta-jqrefwa",
+    "art": "./assets/custom-cards/immortal-iniesta.webp", "noTop": false, "baked": true,
     "isCustom": true
   },
   {
@@ -896,7 +905,8 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 94,
       "gk": 8
     },
-    "id":"custom-sergio-busquets-1b6owk6", "noTop": false, "baked": true,
+    "id":"custom-sergio-busquets-1b6owk6",
+    "art": "./assets/custom-cards/immortal-busquets.webp", "noTop": false, "baked": true,
     "isCustom": true,
     "history": [{"c": "Barcelona", "from": 2008, "to": 2023}, {"c": "Inter Miami", "from": 2023, "to": 2025}]
   },
@@ -1163,7 +1173,8 @@ window.GG_CUSTOM_PLAYERS = [
       "def": 68,
       "gk": 10
     },
-    "id":"custom-xavi-hernandez-8dwr8wa", "noTop": false, "baked": true,
+    "id":"custom-xavi-hernandez-8dwr8wa",
+    "art": "./assets/custom-cards/immortal-xavi.webp", "noTop": false, "baked": true,
     "isCustom": true,
     "history": [{"c": "Barcelona", "from": 1998, "to": 2015}, {"c": "Al Sadd", "from": 2015, "to": 2019}]
   },
