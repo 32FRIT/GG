@@ -30,12 +30,14 @@
 
     /* على الشاشات القصيرة: العنوان والمسافات يصغروا شوية عشان مفيش حاجة تقطع */
     "@media (max-height:700px){",
-    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm #mInfo,.play-menu.pm #mEvents{margin-top:1.9vw}",
-    ".play-menu.pm .pm-title img{width:min(46%,180px)}",
+    "#app:has(.play-menu.pm){padding-top:calc(0.9dvh + var(--sat))}",
+    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm #mInfo,.play-menu.pm #mEvents{margin-top:1.1vw}",
+    ".play-menu.pm .pm-title img{width:min(34%,132px)}",
     "}",
-    "@media (max-height:620px){",
-    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm #mInfo,.play-menu.pm #mEvents{margin-top:1.6vw}",
-    ".play-menu.pm .pm-title img{width:min(40%,152px)}",
+    "@media (max-height:600px){",
+    "#app:has(.play-menu.pm){padding-top:calc(0.6dvh + var(--sat))}",
+    ".play-menu.pm .pm-hero,.play-menu.pm .pm-duo,.play-menu.pm .pm-trio,.play-menu.pm #mInfo,.play-menu.pm #mEvents{margin-top:1vw}",
+    ".play-menu.pm .pm-title img{width:min(28%,110px)}",
     "}"
   ].join("\n");
 
